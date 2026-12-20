@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7a458249227497ab018ccda86bdca48, type: 3}
+  m_Name: MotorPool
+  m_EditorClassIdentifier:
+  models:
+  - name: Alder  •  Sedan
+    width: 1.8
+    length: 4.2
+    mass: 1290
+    power: 4.6
+    top: 24
+    brake: 9
+    steer: 0.59
+    wheelbase: 2.56
+    tank: 42
+    burn: 0.041
+    grip: 0.63
+    armor: 1
+    pitch: 1
+    storage: 26
+    seats: 4
+  - name: Summit  •  SUV
+    width: 1.96
+    length: 4.65
+    mass: 2140
+    power: 3.95
+    top: 21
+    brake: 7.9
+    steer: 0.52
+    wheelbase: 2.87
+    tank: 68
+    burn: 0.068
+    grip: 0.91
+    armor: 1.52
+    pitch: 0.79
+    storage: 54
+    seats: 5

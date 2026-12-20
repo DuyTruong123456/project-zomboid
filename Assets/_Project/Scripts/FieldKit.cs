@@ -1,0 +1,279 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using System.Collections.Generic;
+
+namespace Greywood
+{
+    public sealed partial class GameBootstrapper
+    {
+        int drag=-1,dropConfirm=-1;
+        Fitting lootSource;
+        float pressTime;
+        void UseItem(int i)
+        {
+            Item item=(Item)game.bag.ids[i];
+            int slot=Pack.Gear(item);
+            if(slot==5){if(Switch((int)item+1,i))Show(ScreenMode.Play);else game.Tell("Hands busy");}
+            else if(slot>=0)game.Equip(i);
+            else if(item==Item.Ammo){if(!game.pistolDrawn)game.Tell("Draw the pistol first");else{ReloadWeapon();if(game.reloading>0)Show(ScreenMode.Play);}}
+            else if(item==Item.Journal){game.Tell("Mercy hospital lies northeast. Supplies at the freight depot.");game.LogEntry(game.notice);}
+            else if(item==Item.Cell){game.bag.Take(item);game.battery=100;game.Tell("High beam charged");}
+            else game.Consume(item);
+            selected=drag=dropConfirm=-1;split=false;
+        }
+        void QuickUse(Fitting o)
+        {
+            if(o==null || game.searching!=null)return;
+            if(o.kind==Fixture.Stairs){game.Tell("Walk onto the steps to change floors");return;}
+            if(o.Container && !o.state.locked && !o.state.broken && !o.state.open)game.Act(o,"Open");
+            if(o.kind==Fixture.Drop){game.Act(o,"Pick up");return;}
+            if(game.Secured(o)){game.Act(o,"Release");return;}
+            if(o.Passage && o.state.locked){game.Act(o,"Unlock");return;}
+            foreach(var action in o.Actions(game)){ActOn(o,action);return;}
+        }
+        void ActOn(Fitting source,string action)
+        {
+            if(action=="Take" || action=="Pick up"){lootSource=source;Show(ScreenMode.Loot);}
+            else if(action=="Place")placeSlot=0;
+            else {game.Act(source,action);if(game.searching!=null)context=false;}
+        }
+        void LootPanel()
+        {
+            var o=lootSource;var s=o.state;bool floor=o.kind==Fixture.Drop;
+            var item=floor || o.kind==Fixture.Table?(Item)s.item:o.loot;
+            int id=(int)item,qty=s.removed?0:floor?1:s.stock;
+            float x=w/2-480;
+            Panel(new Rect(x-32,42,1024,716),ink);
+            Text(x,73,448,o.Title,27,Gold);
+            Text(x+493,73,465,Tr("Pack")+"    /    "+game.bag.Load+" / "+game.bag.limit+" kg",24,Gold);
+            for(int i=0;i<12;i++)
+            {
+                float a=x+493+i%4*117,b=148+i/4*122;
+                Panel(new Rect(a,b,111,116),Tint(0x293129));
+                if(game.bag.counts[i]==0)continue;
+                Icon(game.bag.ids[i],a+14,b+3,82);
+                Text(a+6,b+82,99,Tr(Pack.Labels[game.bag.ids[i]])+" ×"+game.bag.counts[i],15);
+            }
+            if(qty<=0){Text(x,180,420,"Empty",24);return;}
+            Icon(id,x+110,118,206);
+            Text(x,327,446,Tr(Pack.Labels[id])+"   × "+qty+"    /    "+Pack.Weight[id]+" kg",24);
+            Text(x,378,446,ItemCatalog.Notes[id],17,Ivory,62);
+            bool weapon=Pack.Gear(item)==5;
+            if(weapon)Text(x,450,460,$"Melee   {s.condition}%    /    {Weapon.For(item).power} hit   vs   {game.Melee.name} {game.Melee.power}",18,Green);
+            bool equip=weapon && Button(x,589,431,"Take and equip",false,58);
+            bool all=qty>1 && Button(x+220,516,211,"Take all",false,58);
+            bool half=qty>2 && Button(x,589,431,"Take half",false,58);
+            if(Button(x,516,qty>1?207:431,"Take one",true,58) || equip || all || half)
+            {
+                int dest=System.Array.IndexOf(game.bag.counts,0);
+                int before=game.bag.Count(item);
+                for(int i=0;i<(all?qty:half?qty/2:1);i++)
+                {
+                    game.Act(o,floor?"Pick up":"Take");
+                    if(game.bag.Count(item)==before+i)break;
+                }
+                int taken=game.bag.Count(item)-before;
+                if(taken>0)
+                {
+                    game.Tell(Tr(Pack.Labels[id])+"   +"+taken+(all && taken<qty?"   /   "+Tr("Pack full"):""));
+                    if(equip && !Switch(id+1,dest))game.Tell("Stored in pack • hands busy");
+                    if(equip || taken==qty)Show(ScreenMode.Play);
+                }
+            }
+            Text(x,680,950,game.noticeTime>0?Message(game.notice):"",18,Gold);
+        }
+        bool work;
+        static readonly string[] labels={"Head","Body","Legs","Feet","Backpack","Primary","Secondary","Belt","Light"};
+        static readonly string[] starter={"—","Jacket","Jeans","Boots","Daypack","Bat","Pistol","—","Pocket light"};
+        void Icon(int id,float x,float y,float size)
+        {
+            GUI.DrawTexture(new Rect(x,y,size,size),catalog.icons[id],ScaleMode.ScaleToFit,true);
+        }
+        void Inventory()
+        {
+            float x=w/2-490;
+            Panel(new Rect(x-32,42,1044,716),ink);
+            Panel(new Rect(x-32,42,1044,4),Tint(Gold));
+            bool depot=game.Depot;
+            if(!depot)storage=false;
+            var pack=storage?game.Stores:game.bag;
+            Text(x,72,560,(storage?Tr("Locker").ToUpper():Tr("Field pack").ToUpper())+"   /   "+pack.Load+" / "+pack.limit+" kg",25,Gold);
+            Text(x+862,70,116,pack.Load*100/pack.limit+"%",20,pack.Load>=pack.limit?Red:Green);
+            Panel(new Rect(x,113,570f*pack.Load/pack.limit,4),Tint(Gold));
+            if(Button(x+620,64,225,work?"Equipment":"Shelter workbench"))work=!work;
+            int hover=-1;
+            var ev=Event.current;
+            for(int i=0;i<12;i++)
+            {
+                float a=x+i%4*145,b=131+i/4*112;
+                var rect=new Rect(a,b,136,103);
+                bool over=rect.Contains(ev.mousePosition);
+                int n=pack.counts[i],id=pack.ids[i];
+                Panel(rect,Tint(i==selected?0x545c48:over?0x434a39:0x292e26));
+                if(i==selected)Panel(new Rect(a,b,4,103),Tint(Gold));
+                if(n>0)
+                {
+                    Icon(id,a+30,b+3,75);
+                    Text(a+9,b+70,120,Pack.Labels[id],15);
+                    Text(a+92,b+4,36,"×"+n,15,Gold,25,TextAnchor.MiddleRight);
+                    if(Pack.Gear((Item)id)>=0) Panel(new Rect(a+9,b+97,115*(1-pack.wear[i]/100f),3),Tint(Green));
+                }
+                if(!over)continue;
+                if(n>0) hover=i;
+                if(ev.type==EventType.MouseDown)
+                {
+                    dropConfirm=-1;
+                    if(ev.button==1){selected=n>0?i:-1;drag=-1;}
+                    else if(!storage && n>0 && ev.clickCount==2 && !Mobile)UseItem(i);
+                    else {drag=i;pressTime=Time.unscaledTime;}
+                    ev.Use();
+                }
+                if(ev.type==EventType.MouseUp && drag>=0)
+                {
+                    int from=drag!=i?drag:selected;
+                    if(drag==i && Time.unscaledTime-pressTime>.38f)selected=n>0?i:-1;
+                    else if(from>=0 && from!=i && pack.counts[from]>0 && (drag!=i || n==0 || split)){pack.Move(from,i,split);selected=-1;split=false;}
+                    else {selected=i==selected?-1:n>0?i:-1;split=false;}
+                    drag=-1;ev.Use();
+                }
+            }
+            if(ev.type==EventType.MouseUp)drag=-1;
+            if(drag>=0 && pack.counts[drag]>0 && ev.type==EventType.Repaint)Icon(pack.ids[drag],ev.mousePosition.x-26,ev.mousePosition.y-26,52);
+            if(selected>=0 && pack.counts[selected]>1 && Button(x,478,112,"Split",split))split=!split;
+            if(depot)
+            {
+                if(Button(x+121,478,131,storage?"Backpack":"Locker")){storage=!storage;split=false;selected=drag=dropConfirm=-1;return;}
+                if(selected>=0 && Button(x+262,478,144,storage?"Take one":"Store one"))
+                {
+                    var to=storage?game.bag:game.Stores;
+                    if(to.Insert((Item)pack.ids[selected],pack.wear[selected])){pack.counts[selected]--;game.Tell(Tr(storage?"Pack":"Locker")+"   +1   "+Tr(Pack.Labels[pack.ids[selected]]));}else game.Tell("No room");
+                    selected=-1;
+                }
+            }
+            if(selected>=0 && !storage && Button(x+420,478,150,dropConfirm==selected?"Confirm drop":"Drop one",dropConfirm==selected)){if(dropConfirm!=selected)dropConfirm=selected;else{game.Drop(selected);selected=dropConfirm=-1;}}
+            int detail=selected>=0?selected:hover;
+            if(detail>=0 && pack.counts[detail]>0)
+            {
+                int id=pack.ids[detail];var item=(Item)id;int slot=Pack.Gear(item);
+                Icon(id,x,544,83);
+                Text(x+97,542,471,Tr(Pack.Labels[id])+"   × "+pack.counts[detail]+"    /    "+Pack.Weight[id]+" "+Tr("kg each    /    1 slot"),18,Gold);
+                Text(x+97,572,488,Tr(ItemCatalog.Notes[id])+(slot==5?"   /   "+Weapon.For(item).power+" hit   •   "+Weapon.For(item).reach+" m":""),15);
+                Text(x+97,599,482,Tr("Condition")+" "+(100-pack.wear[detail])+"%   •   "+Tr("Stack limit")+" "+Pack.Stack(item)+(item==Item.Ration?"   •   "+Tr(game.Fresh):""),15,Green);
+                if(selected>=0 && !storage)
+                {
+                    bool usable=item is Item.Food or Item.Water or Item.Kit or Item.Bandage or Item.Antiseptic or Item.Ammo or Item.Ration or Item.Journal or Item.Cell or Item.Apple;
+                    if((slot>=0||usable) && Button(x,638,145,slot>=0?"Equip":item==Item.Journal?"Read":item==Item.Ammo?"Reload":"Use",true))
+                    {
+                        UseItem(selected);
+                    }
+                    if(slot>=0 && pack.wear[detail]>0 && Button(x+165,638,215,"Repair • 1 scrap"))
+                    { if(pack.Take(Item.Parts))pack.wear[detail]=0;else game.Tell("Need scrap"); }
+                }
+            }
+            else Text(x,562,590,"Drag or tap twice to move stacks. Select an item for actions.",16,Green);
+            if(work)
+            {
+                Text(x+620,148,360,Tr("SHELTER   /   RANK")+" "+(1+game.crafts),20,Gold);
+                Text(x+620,202,360,game.Home?Tr("Door frame")+" "+game.reinforcement+" / 2":"Return home to craft",18,Green);
+                if(game.Home)
+                {
+                    if(Button(x+620,267,355,"Salve   /   Cloth + herbs"))game.Craft(0);
+                    if(Button(x+620,331,355,"Frame   /   2 planks + scrap"))game.Craft(1);
+                    if(Button(x+620,395,355,"Signal   /   Radio + 2 scrap"))game.Craft(2);
+                    if(game.fishingRig)Text(x+620,466,355,Tr("Fishing rig ready"),18,Green);
+                    else if(Button(x+620,459,355,Tr("Fishing rig • plank + cloth + scrap")))game.Craft(3);
+                }
+            }
+            else
+            {
+                Text(x+620,132,355,"WORN & CARRIED",18,Gold);
+                for(int j=0;j<9;j++)
+                {
+                    int id=game.gear[j]-1;float y=177+j*54;
+                    Panel(new Rect(x+613,y,368,50),Tint(0x252b24));
+                    Text(x+622,y+9,111,labels[j],15,Green);
+                    if(id>=0)Icon(id,x+715,y+2,47);
+                    Text(x+769,y+9,149,id<0?starter[j]:Pack.Labels[id],16);
+                    if(id>=0 && Button(x+916,y+3,62,"Off",false,43,15)){if(j!=5)game.Unequip(j);else if(Switch(0))Show(ScreenMode.Play);else game.Tell("Hands busy");}
+                }
+                Text(x+616,668,374,Tr("Melee")+" "+(100-game.Wear)+"%     "+Tr("High beam")+" "+(int)game.battery+"%",16,Gold);
+            }
+            Text(x,702,982,game.noticeTime>0?Message(game.notice):"Time paused",17,Green);
+        }
+        void ObjectPanel()
+        {
+            if(wheel || game.switching>0 || game.reloading>0)return;
+            if(game.grab>0){if(Button(w*.5f-116,493,232,Mobile?"Break free":"Space • Break free",true))game.Push();return;}
+            if(game.ReachFire()!=null && !context)return;
+            if(!context && game.TalkNear() is Resident nearby){if(Button(w/2-131,615,262,Mobile?"Talk • "+nearby.Name:"E    /    Talk to "+nearby.Name,true)){Show(ScreenMode.Camp);response=game.Recruit(nearby,"Talk");}return;}
+            if(focus==null || game.climb>0)return;
+            var o=focus;
+            if(game.searching!=null)
+            {
+                Panel(new Rect(w/2-171,490,342,58),ink);
+                Text(w/2-148,497,300,Tr("Searching")+" "+Tr(game.searching.Title),17);
+                Panel(new Rect(w/2-150,535,300*(1-game.remaining/game.period),5),Tint(Gold));return;
+            }
+            if(!context)
+            {
+                if(o.kind==Fixture.Stairs)
+                {
+                    Panel(new Rect(w/2-180,Mobile?567:620,360,45),ink);
+                    Text(w/2-174,Mobile?567:620,348,Tr("Walk onto the steps to change floors"),17,Gold,45,TextAnchor.MiddleCenter);
+                    if(Button(w/2+184,Mobile?563:620,82,Mobile?"More":"Q  +"))context=true;
+                    return;
+                }
+                string verb="Inspect";foreach(var action in o.Actions(game)){verb=action;break;}
+                if(o.Container && !o.state.searched && !o.state.locked)verb="Search";
+                if(game.Secured(o))verb="Release";else if(o.Passage && o.state.locked)verb="Unlock";
+                if(!Mobile && Button(w/2-156,620,312,"E    /    "+Tr(verb)+" "+Tr(o.Title),true))QuickUse(o);
+                if(Button(w/2+160,Mobile?563:620,82,Mobile?"More":"Q  +"))context=true;
+                if(Mobile && game.Prompt.Length==0){
+                    Panel(new Rect(w/2-141,567,282,45),ink);
+                    Text(w/2-137,567,274,Tr(verb)+" "+Tr(o.Title),17,Gold,45,TextAnchor.MiddleCenter);}
+                return;
+            }
+            float x=w-390,y=281;
+            if(Application.isMobilePlatform)x=w*.5f-177;
+            Panel(new Rect(x,y,360,377),ink);
+            Text(x+17,y+12,252,o.Title,22,Gold);
+            if(Button(x+298,y+8,50,"×",false,40))context=false;
+            if(choices.Count>1 && Button(x+14,y+56,330,Tr("Next nearby")+"    "+(choice%choices.Count+1)+" / "+choices.Count+"    ›",false,41))
+            { choice=(choice+1)%choices.Count;placeSlot=-1;return; }
+            var s=o.state;
+            string state=s.boarded?"Barricaded":s.broken?"Broken":s.locked?"Locked":s.open?"Open":s.on?"On":o.Container||o.Passage?"Closed":"Ready";
+            if(o.Passage)state=Tr(state)+"    •    "+(s.boarded?s.barricadeIntegrity:s.condition)+"% integrity";
+            else if(o.house!=null)state=Tr(state)+"    •    "+Tr(o.house.Power?"Powered":"No mains");
+            if(o.Container && s.open && s.searched || o.kind==Fixture.Table && s.stock>0)
+            {
+                int id=o.kind==Fixture.Table?s.item:(int)o.loot;
+                if(s.stock>0)Icon(id,x+18,y+99,49);
+                state=s.stock==0?"Empty":Tr(Pack.Labels[id])+"   × "+s.stock;
+            }
+            Text(x+72,y+109,280,state,15,Green);
+            int j=0;
+            if(placeSlot>=0)
+            {
+                for(int i=0;i<12;i++)if(game.bag.counts[i]>0)
+                {
+                    if(Button(x+14+j%3*113,y+152+j/3*52,107,Pack.Labels[game.bag.ids[i]],false,46,14))
+                    {game.Act(o,"Place",i);placeSlot=-1;break;}
+                    j++;
+                }
+                if(j==0){game.Tell("Pack empty");placeSlot=-1;}
+                return;
+            }
+            foreach(var action in o.Actions(game))
+            {
+                float a=x+14+j%2*169,b=y+151+j/2*52;
+                string icon=action switch {"Search"=>"?","Open"=>"›","Close"=>"‹","Take" or "Pick up"=>"+","Inspect"=>"i","Break"=>"!","Board"=>"=",_=>"·"};
+                if(Button(a,b,161,icon+"   "+Tr(action),j==0,46,16))
+                {
+                    ActOn(o,action);
+                    break;
+                }
+                j++;
+            }
+        }
+    }
+}

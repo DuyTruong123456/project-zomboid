@@ -1,0 +1,143 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Greywood
+{
+    // Reusable mono voices. Waveforms and noise envelopes are built once at startup.
+    public sealed class Soundscape
+    {
+        readonly Dictionary<string,AudioClip> clips=new();
+        readonly AudioSource[] pool=new AudioSource[16];
+        readonly AudioSource wind,rain,breath,engine,tires,fire;
+        public float fireLevel;
+        readonly Transform ear;
+        Expedition run;
+        int next;
+        public float Volume=.65f,Effects=1,Ambient=1;
+        public bool Spatial=true;
+        public void Click()
+        {
+            var source=pool[next++%pool.Length];
+            source.spatialBlend=0; source.volume=Volume*Effects*.26f;source.clip=clips["click"];source.Play();
+        }
+        public Soundscape()
+        {
+            ear=new GameObject("Listener").transform;
+            ear.gameObject.AddComponent<AudioListener>();
+            for(int i=0;i<pool.Length;i++)
+            {
+                var voice=new GameObject("Spatial voice").AddComponent<AudioSource>();
+                voice.spatialBlend=.93f; voice.minDistance=3; voice.maxDistance=32;
+                voice.rolloffMode=AudioRolloffMode.Linear; voice.dopplerLevel=0;
+                pool[i]=voice;
+            }
+            Make("alarm",1.16f,620,.05f,1);Make("pour",.8f,284,.88f,1);Make("repair",.61f,140,.63f,4);
+            Make("thump",.21f,57,.29f,5);Make("starter",.74f,96,.46f,2);Make("horn",.9f,364,.04f,.8f);Make("crash",.62f,70,.93f,5);Make("stall",.5f,51,.72f,3);
+            Make("draw",.31f,135,.94f,3); Make("click",.12f,705,.56f,6);
+            Make("wind",4,58,.8f,0); Make("rain",4,0,1,0); Make("breath",2,90,.98f,0);
+            Make("step",.13f,95,.56f,7); Make("splash",.19f,147,.92f,5); Make("gun",.55f,118,.8f,9);
+            Make("chime",.94f,687,.11f,3.2f);MakeCrowCall();
+            Make("door",.46f,66,.38f,6); Make("swing",.23f,170,.85f,5); Make("clatter",.52f,410,.79f,6);
+            Make("bite",.41f,108,.45f,4); Make("hit",.25f,79,.7f,7);
+            Make("growl",1.6f,68,.23f,2);Make("shade",.86f,95,.72f,2.7f); Make("caller",1.35f,128,.31f,2.2f); Make("glass",1,1540,.74f,6);
+            Make("knock",1.25f,80,.36f,7);
+            Make("scratch",1.45f,370,.86f,1.5f); Make("floorboards",2.1f,64,.49f,6);
+            Make("interference",1.8f,875,.77f,1.8f);
+            Make("rustle",1.31f,109,.94f,1.2f);
+            Make("engine",2,48,.22f,0);Make("rolling",2,90,.91f,0);Make("blaze",3,56,.91f,0);
+            engine=Loop("engine");tires=Loop("rolling");fire=Loop("blaze");
+            wind=Loop("wind"); rain=Loop("rain"); breath=Loop("breath");
+        }
+        void Make(string name,float duration,float pitch,float noise,float decay)
+        {
+            int n=(int)(duration*22050);
+            var samples=new float[n];
+            var random=new System.Random(n);
+            float low=0;
+            for(int i=0;i<n;i++)
+            {
+                float t=(float)i/n,phase=6.28318f*pitch*duration*t;
+                float hiss=(float)random.NextDouble()*2-1;
+                low+=(hiss-low)*.09f;
+                float env=decay==0?.52f+.38f*Mathf.Sin(6.28318f*t):
+                    Mathf.Exp(-decay*(name=="knock" || name=="floorboards"?t*3%1:t))*Mathf.Min(1,i*.01f);
+                float tone=Mathf.Sin(phase*(1-.24f*t)+Mathf.Sin(31*t)*2);
+                if(name=="engine")
+                {
+                    samples[i]=.39f*Mathf.Sin(phase)+.2f*Mathf.Sin(phase*2)+.09f*Mathf.Sin(phase*4)+.1f*low;
+                    continue;
+                }
+                if(name=="blaze")tone=hiss>.982f?hiss*5:low;
+                if(name=="growl") tone*=.6f+.4f*Mathf.Sin(93*t);
+                if(name=="shade")tone=(tone*.45f+.55f*Mathf.Sin(phase*.39f))*Mathf.Pow(Mathf.Sin(t*Mathf.PI),.7f);
+                if(name=="caller")tone=(tone*.69f+.31f*Mathf.Sin(phase*.54f))*Mathf.Pow(Mathf.Sin(t*Mathf.PI),.65f);
+                if(name=="interference")
+                {
+                    float burst=Mathf.Clamp01(Mathf.Sin(t*46)+Mathf.Sin(t*23)*.65f);
+                    samples[i]=env*(.56f*burst*(hiss-low)+.23f*Mathf.Sin(phase)*Mathf.Clamp01(1-6*Mathf.Abs(t-.43f)));
+                    continue;
+                }
+                if(name=="rustle" || name=="scratch")env*=.18f+.72f*Mathf.Pow(Mathf.Abs(Mathf.Sin(13*t)),4);
+                samples[i]=env*((1-noise)*tone+noise*(name=="rain" || name=="glass" || name=="gun"?hiss:low*2));
+            }
+            var clip=AudioClip.Create(name,n,1,22050,false);
+            clip.SetData(samples,0); clips[name]=clip;
+        }
+        void MakeCrowCall()
+        {
+            const int rate=22050;float[] data=new float[(int)(rate*1.12f)];var rng=new System.Random(438);
+            float phase=0;
+            for(int n=0;n<data.Length;n++)
+            {
+                float t=(float)n/rate,local=t%.34f;
+                if(local>.23f || t>1.0f)continue;
+                float bend=625-145*local/.23f+25*Mathf.Sin(t*21);
+                phase+=2*Mathf.PI*bend/rate;
+                float env=Mathf.Sin(Mathf.PI*local/.23f);
+                float rasp=.6f+.4f*Mathf.Sin(phase*.17f);
+                data[n]=env*rasp*(.37f*Mathf.Sin(phase)+.22f*Mathf.Sin(phase*2.03f)+.09f*Mathf.Sin(phase*3.01f)+.18f*((float)rng.NextDouble()*2-1));
+            }
+            var clip=AudioClip.Create("crow",data.Length,1,rate,false);clip.SetData(data,0);clips["crow"]=clip;
+        }
+        AudioSource Loop(string name)
+        {
+            var source=ear.gameObject.AddComponent<AudioSource>();
+            source.clip=clips[name]; source.loop=true; source.volume=0; source.Play();
+            return source;
+        }
+        public void Attach(Expedition game)
+        {
+            if(run!=null) run.Sound=null;
+            run=game; game.Sound=Play;
+        }
+        void Play(string key,float x,float z)
+        {
+            if(key=="motor")return;
+            var voice=pool[next++%pool.Length];
+            voice.transform.position=new Vector3(x,1,z);
+            voice.clip=clips[key];
+            voice.spatialBlend=Spatial?.93f:0;voice.volume=Volume*Effects*(run.Clear(x,z,run.X,run.Z)?1:.38f)*(key=="step"?.18f:key=="splash"?.31f:key=="crow"?.39f:.72f);
+            voice.Play();
+        }
+        public void Tick(bool paused)
+        {
+            ear.SetPositionAndRotation(new Vector3(run.X,1,run.Z),Quaternion.Euler(0,-45,0));
+            var car=run.Car;
+            float v=paused?0:Volume*Ambient;
+            fire.volume=v*fireLevel*.71f;
+            if(car!=null && !paused)
+            {
+                float speed=Mathf.Abs(car.speed);
+                float rpm=1+speed*.102f-Mathf.Floor(speed/7)*.33f;
+                engine.pitch=car.Spec.pitch*rpm*(1+(100-car.parts[0])*.0006f*Mathf.Sin(Time.unscaledTime*27));
+                engine.volume=car.running?Volume*Effects*.62f:0;
+                tires.pitch=car.braking?2.7f:.6f+speed*.07f;
+                tires.volume=Volume*Effects*Mathf.Clamp01(speed*.14f)*(car.braking?.72f:.24f);
+            }
+            else engine.volume=tires.volume=0;
+            wind.volume=v*(run.Indoors?.045f:.14f);
+            rain.volume=run.Raining?v*((run.Indoors || run.RainCover)?.045f:.16f):0;
+            breath.volume=v*(1-run.Energy)*.32f;
+        }
+    }
+}

@@ -1,0 +1,173 @@
+using System;
+namespace Greywood
+{
+    public enum Item { Food,Water,Bandage,Wood,Ammo,Kit,Cloth,Parts,Herbs,Radio,Axe,Antiseptic,Knife,Spear,Hammer,Journal,Fuel,Coat,Rucksack,Helmet,Jeans,Boots,Belt,Torch,Ration,Cell,Fish,Apple,Venison }
+    [Serializable]
+    public sealed class Pack
+    {
+        public int[] ids=new int[12],counts=new int[12];
+        public int limit=24;
+        public int[] wear=new int[12];
+        public static int Gear(Item i)=>i switch {
+            Item.Helmet=>0,Item.Coat=>1,Item.Jeans=>2,Item.Boots=>3,Item.Rucksack=>4,
+            Item.Axe or Item.Spear or Item.Knife or Item.Hammer=>5,Item.Belt=>7,Item.Torch=>8,_=>-1};
+        public bool Insert(Item item,int used)
+        {
+            if(Gear(item)<0) return Add(item);
+            int slot=Array.IndexOf(counts,0);
+            if(slot<0 || !Add(item)) return false;
+            wear[slot]=used;return true;
+        }
+        public static readonly string[] Labels={"Beans","Water","Bandage","Plank","Rounds","Med kit","Cloth","Scrap","Herbs","Radio","Axe","Salve","Knife","Spear","Hammer","Book","Fuel","Coat","Trail pack","Helmet","Jeans","Boots","Belt","Torch","Meal","Battery","Raw fish","Apple","Raw venison"};
+        public static readonly int[] Weight={1,1,1,2,0,2,1,1,1,2,3,1,1,2,1,1,2,2,2,1,1,1,1,1,1,1,1,1,2};
+        public static int Stack(Item item)=>item==Item.Ammo?12:item is Item.Fish or Item.Venison?2:Gear(item)>=0?1:4;
+        public int Load
+        {
+            get { int n=0; for(int i=0;i<12;i++) n+=Weight[ids[i]]*counts[i]; return n; }
+        }
+        public int Count(Item item)
+        {
+            int n=0;
+            for(int i=0;i<12;i++) if(ids[i]==(int)item) n+=counts[i];
+            return n;
+        }
+        public bool Add(Item item,int n=1)
+        {
+            if(n<=0 || Load+n*Weight[(int)item]>limit) return false;
+            int room=0;
+            for(int i=0;i<12;i++) if(counts[i]==0 || ids[i]==(int)item) room+=Stack(item)-counts[i];
+            if(room<n) return false;
+            for(int pass=0;pass<2;pass++)
+            for(int i=0;i<12 && n>0;i++)
+            {
+                if(pass==0 ? counts[i]==0 || ids[i]!=(int)item : counts[i]!=0) continue;
+                int amount=Math.Min(n,Stack(item)-counts[i]);
+                if(counts[i]==0) wear[i]=0; ids[i]=(int)item; counts[i]+=amount; n-=amount;
+            }
+            return true;
+        }
+        public bool Take(Item item,int n=1)
+        {
+            if(n<=0 || Count(item)<n) return false;
+            for(int i=0;i<12 && n>0;i++) if(ids[i]==(int)item)
+            {
+                int amount=Math.Min(n,counts[i]); counts[i]-=amount; n-=amount;
+            }
+            return true;
+        }
+        public void Move(int from,int to,bool split)
+        {
+            if(from==to || counts[from]==0) return;
+            if(counts[to]>0 && (ids[to]!=ids[from] || Stack((Item)ids[from])==1))
+            {
+                if(split) return;
+                (ids[to],ids[from])=(ids[from],ids[to]);
+                (wear[to],wear[from])=(wear[from],wear[to]);
+                (counts[to],counts[from])=(counts[from],counts[to]);
+                return;
+            }
+            int amount=Math.Min(split?(counts[from]+1)/2:counts[from],Stack((Item)ids[from])-counts[to]);
+            if(amount<=0)return;
+            wear[to]=wear[from]; ids[to]=ids[from]; counts[to]+=amount; counts[from]-=amount;
+        }
+        public bool Valid()
+        {
+            if(wear==null || wear.Length!=12 || ids==null || counts==null || ids.Length!=12 || counts.Length!=12) return false;
+            for(int i=0;i<12;i++)
+                if(wear[i]<0 || wear[i]>100 || ids[i]<0 || ids[i]>=Labels.Length || counts[i]<0 || counts[i]>Stack((Item)ids[i])) return false;
+            return Load<=limit;
+        }
+    }
+
+    public sealed partial class Expedition
+    {
+        public Pack bag=new Pack(),locker=new Pack{limit=90};
+        public float hunger=32,thirst=37,fatigue=22,minutes=16*60,footTimer;
+        public int day=1;
+        public const double DaySeconds=600;
+        public double clockResidual;
+        public float hungerPerHour=2.5f,thirstPerHour=3.6f,fatiguePerHour=2.4f;
+        public void TickClock(double seconds)
+        {
+            if(seconds<=0 || health<=0)return;
+            TickScrap(seconds);AdvanceMinutes(seconds*(1440/DaySeconds));
+        }
+        public bool hardcore,flashlight;
+        public string notice="";
+        public float noticeTime;
+        public void Tell(string text) { notice=text; noticeTime=3.5f; }
+        public void Advance(float amount)=>AdvanceMinutes(amount);
+        void AdvanceMinutes(double amount)
+        {
+            if(camp.claimed && amount>5)
+            {
+                while(amount>0){double part=Math.Min(5,amount);AdvanceSlice(part,true);amount-=part;}
+                return;
+            }
+            AdvanceSlice(amount,false);
+        }
+        void AdvanceSlice(double delta,bool skipping)
+        {
+            double exact=minutes+clockResidual+delta;
+            // Round only the midnight boundary, before day-dependent effects run.
+            while(exact>=1440-1e-8){exact=Math.Max(0,exact-1440);day++;}
+            minutes=Math.Min(1439.99988f,(float)exact);
+            clockResidual=exact-minutes;
+            float amount=(float)delta;
+            foreach(var c in changes)
+                if(c.expires>0 && c.on && day*1440+minutes>=c.expires)
+                {
+                    int used=1+(int)((day*1440+minutes-c.expires)/180);
+                    c.fuel=Math.Max(0,c.fuel-used);
+                    c.on=c.fuel>0;c.expires=c.on?c.expires+used*180:0;
+                }
+            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);
+            hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
+            thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
+            fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);
+            health=Math.Max(0,health-amount*(bleeding*.14f+(hunger>=100?.08f:0)+(thirst>=100?.15f:0)));
+        }
+        public void Consume(Item item)
+        {
+            if(bag.Count(item)==0) { Tell("No "+Pack.Labels[(int)item]+" left"); return; }
+            bool meaningfulCare=(item==Item.Bandage || item==Item.Antiseptic || item==Item.Kit) &&
+                (bleeding>0 || woundLoad>=12 || health<=75);
+            switch(item)
+            {
+                case Item.Ration: hunger=Math.Max(0,hunger-(Fresh=="Fresh"?68:19));break;
+                case Item.Food: hunger=Math.Max(0,hunger-44); break;
+                case Item.Water: thirst=Math.Max(0,thirst-55); break;
+                case Item.Kit: bleeding=0; health=Math.Min(100,health+56); break;
+                case Item.Bandage: bleeding=0; health=Math.Min(100,health+8); break;
+                case Item.Antiseptic: bleeding=0; health=Math.Min(100,health+24); break;
+                case Item.Fish:Tell("Cook fish before eating");return;
+                case Item.Venison:Tell("Cook venison before eating");return;
+                case Item.Apple:hunger=Math.Max(0,hunger-18);thirst=Math.Max(0,thirst-7);break;
+                default: Tell("Use at the shelter workbench"); return;
+            }
+            WoundCare(item);bag.Take(item);if(meaningfulCare)GainSkill(PlayerSkill.Care,1); Tell("Used "+Pack.Labels[(int)item]);
+        }
+        public void Reload()
+        {
+            int n=Math.Min(6-rounds,bag.Count(Item.Ammo));
+            if(n>0 && bag.Take(Item.Ammo,n)) { rounds+=n; weaponDelay=.7f; Tell("Pistol loaded"); }
+            else Tell(rounds==6?"Magazine full":"Out of spare rounds");
+        }
+        void Metabolism(float dt,float magnitude,bool fast,bool crouch)
+        {
+            if(flashlight)
+            {
+                battery=Math.Max(0,battery-dt*(gear[8]>0?.22f:.34f));
+                if(battery<=0){flashlight=false;Tell("Flashlight battery empty");}
+            }
+            noticeTime-=dt; footTimer-=dt;
+            
+            if(magnitude>.1f && footTimer<=0)
+            {
+                footTimer=fast?.28f:crouch?.78f:.46f;
+                bool wading=ShoreWading;
+                Noise(X,Z,(wading?(fast?16:crouch?3.25f:7):ShoreMud?(fast?14:crouch?2.2f:5.5f):fast?13:crouch?1.4f:4)*(crouch?QuietFootMultiplier:1),wading?"splash":"step");
+            }
+        }
+    }
+}

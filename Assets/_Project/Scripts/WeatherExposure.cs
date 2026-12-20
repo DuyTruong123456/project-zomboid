@@ -1,0 +1,87 @@
+using System;
+
+namespace Greywood
+{
+    public sealed partial class Expedition
+    {
+        public float wetness, chill;
+        public string WetState=>wetness<15?"Dry":wetness<55?"Damp":"Soaked";
+        public string ChillState=>chill<35?"Comfortable":chill<65?"Cold":"Shivering";
+        public float WeatherRecovery=>1-Math.Max(0,chill-25)*.0055f;
+
+        public bool RainCover
+        {
+            get
+            {
+                if(driver!=0 || level!=0 || inside!=null || Home || Foxglove.Cover(X,Z))return true;
+                // Only the physical tarp blocks rain, not the entire turnout.
+                if(Math.Abs(X-Rainbreak.X)<2.18f && Math.Abs(Z-Rainbreak.Z)<5 && ByKey(Rainbreak.Lodge) is Parcel lodge)
+                {
+                    float dz=lodge.z-lodge.d-Z;
+                    if(dz>.08f && dz<2.51f)return true;
+                }
+                return false;
+            }
+        }
+        internal void RestoreWeather()
+        {
+            wetness=ValidPercent(wetness);chill=ValidPercent(chill);
+        }
+        static float ValidPercent(float v)=>float.IsNaN(v)||v<0?0:Math.Min(100,v);
+
+        bool HotHearth()
+        {
+            if(level!=0 || driver!=0 || wetness<.01f && chill<.01f)return false;
+            if(FieldFireWarm)return true;
+            bool Near(Settlement b)
+            {
+                if(!b.claimed || Range(b.X,b.Z)>18)return false;
+                foreach(var s in b.sites)
+                    if(s.kind==Facility.Hearth && s.Ready && s.processing>.02f && Range(s.X,s.Z)<=2.5f)return true;
+                return false;
+            }
+            if(Near(camp))return true;
+            foreach(var b in outposts)if(Near(b))return true;
+            return false;
+        }
+
+        void WeatherExposure(float amount)
+        {
+            if(amount<=0)return;
+            bool cover=RainCover, wading=ShoreWading&&driver==0, hot=HotHearth();
+            bool coat=gear[1]>0, boots=gear[3]>0;
+            // The weather schedule changes in 150-minute blocks; sampling at the start of
+            // each short interval also works when resting over a weather or midnight boundary.
+            double end=(day-1)*1440d+minutes+clockResidual;
+            for(double t=end-amount;t<end-1e-6;)
+            {
+                float step=(float)Math.Min(5,end-t);
+                int d=1+(int)Math.Floor(Math.Max(0,t)/1440d);
+                float m=(float)(Math.Max(0,t)%1440);
+                bool rain=(d*7+(int)(m/150))%4==2, night=m<300 || m>=1140;
+                float wetRate=wading?(boots?.86f:1.28f):rain&&!cover?(coat?.29f:.65f):hot?-1.2f:cover?-.49f:night?-.095f:-.26f;
+                wetness=ValidPercent(wetness+step*wetRate);
+                float effect=.35f+wetness*.011f;
+                float chillRate=hot?-.95f:cover&&!wading?-.46f:
+                    wetness>=35 && (night || rain || wading)?effect*(coat?.54f:1)-(night?0:.20f):
+                    -.24f;
+                chill=ValidPercent(chill+step*chillRate);
+                if(chill>=70)fatigue=Math.Min(100,fatigue+step*(chill-65)*.0025f);
+                t+=step;
+            }
+        }
+        public string DryAtHearth(Installation s)
+        {
+            if(s==null || s.kind!=Facility.Hearth || !s.Ready || !Current.sites.Contains(s) ||
+               !Current.claimed || !AtCamp || level!=0 || Combat)return "Return to a safe camp stove";
+            if(wetness<15 && chill<35)return "Clothes are already dry";
+            bool lit=s.processing>.02f;
+            if(!lit && !Pay(Item.Wood,1))return "Need one plank to light the stove";
+            Advance(15);
+            wetness=Math.Max(0,wetness-57);
+            chill=Math.Max(0,chill-55);
+            Sound?.Invoke("rustle",s.X,s.Z);
+            return "Dried and warmed up";
+        }
+    }
+}

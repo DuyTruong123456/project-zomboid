@@ -1,0 +1,188 @@
+using UnityEngine;
+using System.Collections.Generic;
+namespace Greywood
+{
+    public sealed partial class GameBootstrapper
+    {
+        sealed class CarRig
+        {
+            public Transform root,shell,glass,bonnet,boot;
+            public Transform[] wheel=new Transform[4],door=new Transform[2];
+            public Renderer[] front=new Renderer[2],tail=new Renderer[2],reverse=new Renderer[2];
+            public readonly List<Mesh> meshes=new();
+            public Light beams;public bool ruined;
+        }
+        readonly Dictionary<Vehicle,CarRig> rigs=new();
+        readonly List<Vehicle> retire=new();
+        readonly Dictionary<int,Material> finishes=new();
+        Material Enamel(int color,bool lit=false)
+        {
+            int key=color+(lit?0x1000000:0);
+            if(finishes.TryGetValue(key,out var m))return m;
+            m=new Material(surface);m.color=Tint(color);
+            m.SetFloat("_Smoothness",color==0x18191b?.14f:.54f);
+            m.SetFloat("_Metallic",.29f);
+            if(lit){m.EnableKeyword("_EMISSION");m.SetColor("_EmissionColor",(Color)Tint(color)*3.2f);}
+            return finishes[key]=m;
+        }
+        static GameObject VisualMesh(string shape)
+        {
+            var go=new GameObject(shape);
+            go.AddComponent<MeshFilter>().sharedMesh=Resources.GetBuiltinResource<Mesh>(shape+".fbx");
+            go.AddComponent<MeshRenderer>();
+            return go;
+        }
+        CarRig Coachwork(Vehicle car)
+        {
+            var rig=new CarRig{ruined=car.Ruined};
+            const int tire=0x18191b,steel=0x93948b,trim=0x29292b,glass=0x20343b;
+            bool apparatus=car.type==2,suv=car.type!=0,burn=car.wreck==Wreck.Burnt,crush=car.Ruined;
+            int paint=burn?0x322922:crush?0x744637:apparatus?0x96312a:suv?0x49634e:car.id==1?0x933934:0xc1bca7;
+            Transform Node(string name,Transform parent,float x=0,float y=0,float z=0)
+            {
+                var t=new GameObject(name).transform;t.SetParent(parent,false);t.localPosition=new Vector3(x,y,z);return t;
+            }
+            var root=rig.root=Node(car.Spec.name,null);
+            var shell=rig.shell=Node("Chassis",root);
+            Transform Part(Transform parent,int color,float x,float y,float z,float w,float h,float d,float tilt=0,bool round=false)
+            {
+                var go=VisualMesh(round?"Cylinder":"Cube");
+                var t=go.transform;t.SetParent(parent,false);t.localPosition=new Vector3(x,y,z);
+                t.localScale=new Vector3(w,h,d);t.localRotation=Quaternion.Euler(tilt,0,round?90:0);
+                go.GetComponent<Renderer>().sharedMaterial=Enamel(color);return t;
+            }
+            // Transverse sections run from the rear fascia to the nose.
+            Transform Loft(Transform parent,int color,params (float z,float w,float low,float high)[] sections)
+            {
+                var t=Node("Coachwork",parent);var pts=new List<Vector3>();var indices=new List<int>();
+                void Tri(int a,int b,int c){indices.Add(a);indices.Add(b);indices.Add(c);}
+                foreach(var s in sections)
+                {
+                    int n=pts.Count;float r=(s.high-s.low)*.17f;
+                    pts.Add(new Vector3(-s.w*.92f,s.low,s.z));pts.Add(new Vector3(s.w*.92f,s.low,s.z));
+                    pts.Add(new Vector3(s.w,s.low+r,s.z));pts.Add(new Vector3(s.w,s.high-r,s.z));
+                    pts.Add(new Vector3(s.w*.9f,s.high,s.z));pts.Add(new Vector3(-s.w*.9f,s.high,s.z));
+                    pts.Add(new Vector3(-s.w,s.high-r,s.z));pts.Add(new Vector3(-s.w,s.low+r,s.z));
+                    if(n>0)for(int i=0;i<8;i++){int a=n+i,b=n+(i+1)%8;Tri(a-8,b-8,a);Tri(b-8,b,a);}
+                }
+                int last=pts.Count-8;
+                for(int i=1;i<7;i++){Tri(0,i+1,i);Tri(last,last+i,last+i+1);}
+                var mesh=new Mesh();mesh.SetVertices(pts);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();rig.meshes.Add(mesh);
+                t.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=Enamel(color);return t;
+            }
+            float bed=suv?.18f:0,roof=suv?1.68f:1.39f,rear=suv?-1.97f:-1.51f,back=suv?-1.73f:-.89f;
+            shell.localPosition=Vector3.up*bed;
+            Loft(shell,paint,(-2.06f,.78f,.34f,.79f),(-1.84f,.87f,.27f,.88f),(-.8f,.89f,.24f,.87f),(.82f,.89f,.24f,.83f),(1.74f,.86f,.29f,.76f),(2.05f,.76f,.32f,.65f));
+            rig.glass=Loft(shell,burn?tire:glass,(rear,.8f,.81f,.89f),(back,.707f,.8f,roof-.04f),(.42f,.69f,.8f,roof-.045f),(1.17f,.78f,.77f,.84f));
+            Loft(shell,paint,(back-.07f,.68f,roof-.073f,roof-.041f),(back+.16f,.71f,roof-.073f,roof+.019f),(.24f,.7f,roof-.073f,roof+.013f),(.46f,.675f,roof-.073f,roof-.038f));
+            rig.bonnet=Part(shell,paint,0,.8f,1.52f,1.43f,.043f,.92f,8);
+            rig.boot=Part(shell,paint,0,.85f,-1.77f,1.46f,.055f,.48f,-7);
+            Part(shell,trim,0,.51f,2.054f,.94f,.25f,.05f);
+            for(int j=0;j<4;j++)Part(shell,burn?tire:steel,0,.415f+j*.057f,2.083f,.88f,.012f,.016f);
+            for(int i=0;i<2;i++)
+            {
+                float sign=i*2-1;
+                Part(shell,trim,0,.331f,2.04f*sign,1.65f,.16f,.105f);
+                Part(shell,steel,0,.37f,2.1f*sign,1.46f,.028f,.012f);
+                Part(shell,burn?tire:0xd2bf91,0,.31f,2.105f*sign,.39f,.103f,.017f);
+                rig.front[i]=Part(shell,0xb7ada0,sign*.613f,.548f,2.048f,.355f,.146f,.036f).GetComponent<Renderer>();
+                rig.tail[i]=Part(shell,0x772321,sign*.596f,.639f,-2.062f,.36f,.17f,.033f).GetComponent<Renderer>();
+                rig.reverse[i]=Part(shell,steel,sign*.447f,.64f,-2.085f,.072f,.084f,.026f).GetComponent<Renderer>();
+                Part(shell,trim,sign*.87f,.34f,0,.045f,.09f,2.51f);
+                Part(shell,trim,sign*.733f,roof*.5f+.39f,-.28f,.095f,roof-.81f,.084f);
+                void Post(float a,float b)
+                {
+                    float h=roof-.88f;
+                    Part(shell,paint,sign*.715f,.835f+h*.5f,(a+b)/2,.082f,Mathf.Sqrt(h*h+(b-a)*(b-a)),.095f,Mathf.Atan2(b-a,h)*Mathf.Rad2Deg);
+                }
+                Post(rear,back);Post(1.12f,.4f);
+                var hinge=rig.door[i]=Node("Driver door",shell,.885f*sign,0,.82f);
+                Part(hinge,paint,0,.565f,-.53f,.04f,.47f,1.051f);
+                Part(hinge,trim,0,.803f,-.53f,.044f,.04f,1.06f);
+                Part(hinge,steel,.032f*sign,.733f,-.914f,.04f,.038f,.162f);
+                Part(hinge,paint,.081f*sign,.87f,-.08f,.18f,.10f,.12f);
+                if(suv)Part(shell,trim,.56f*sign,roof+.052f,-.66f,.068f,.068f,1.94f);
+            }
+            if(apparatus)
+            {
+                Part(shell,paint,0,1.21f,-1.25f,1.75f,.92f,1.52f);
+                Part(shell,0xc3ae83,0,.99f,-1.28f,1.79f,.13f,1.43f);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Part(shell,steel,side*.887f,1.32f,-1.23f,.035f,.58f,1.22f);
+                    Part(shell,0x792c27,side*.41f,roof+.1f,.17f,.44f,.16f,.27f);
+                    Part(shell,steel,side*.69f,1.72f,-1.26f,.046f,.074f,1.79f);
+                }
+                for(int i=0;i<5;i++)Part(shell,steel,0,1.72f,-1.95f+i*.32f,1.39f,.045f,.044f);
+            }
+            for(int i=0;i<4;i++)
+            {
+                float sign=i%2*2-1,r=suv?.39f:.323f;
+                var wheel=rig.wheel[i]=Node("Axle",root,.839f*sign,r,i<2?1.28f:-1.28f);
+                if(burn && i==1)continue;
+                Part(wheel,tire,0,0,0,2*r,.119f,2*r,0,true);
+                Part(wheel,burn?trim:steel,.127f*sign,0,0,r*1.28f,.012f,r*1.28f,0,true);
+                Part(wheel,trim,.143f*sign,0,0,r*.95f,.01f,r*.95f,0,true);
+                for(int j=0;j<3;j++)Part(wheel,burn?tire:steel,.156f*sign,0,0,.015f,.04f,r*1.13f,j*60);
+            }
+            if(!crush)
+            {
+                var lamp=Node("Low beam",shell,0,.61f,2.12f);
+                rig.beams=lamp.gameObject.AddComponent<Light>();rig.beams.type=LightType.Spot;
+                rig.beams.color=Tint(0xffe8b8);rig.beams.range=19;rig.beams.spotAngle=62;rig.beams.innerSpotAngle=34;
+                rig.beams.intensity=88;lamp.localRotation=Quaternion.Euler(8,0,0);rig.beams.enabled=false;
+            }
+            if(burn || car.wreck==Wreck.Crushed)
+            {
+                rig.glass.localScale=new Vector3(.98f,.7f,.91f);
+                for(int i=0;i<9;i++)Part(shell,i%2==0?tire:trim,(i%3-1)*.43f,.89f,.9f+i*.119f,.33f,.12f,.18f,i*19);
+                if(burn)rig.boot.localRotation=Quaternion.Euler(33,0,0);
+            }
+            root.localScale=new Vector3(car.Spec.width/1.8f,1,car.Spec.length/4.2f);
+            return rig;
+        }
+        float roadZoom;
+        void RoadScene(float dt)
+        {
+            retire.Clear();
+            foreach(var pair in rigs)if(pair.Value.ruined!=pair.Key.Ruined || game.level!=0 || !game.fleet.Contains(pair.Key) || game.Range(pair.Key.x,pair.Key.z)>31)retire.Add(pair.Key);
+            foreach(var car in retire){var old=rigs[car];Destroy(old.root.gameObject);foreach(var mesh in old.meshes)Destroy(mesh);rigs.Remove(car);}
+            if(game.level!=0)return;
+            foreach(var v in game.fleet)
+            {
+                if(game.Range(v.x,v.z)>28)continue;
+                if(!rigs.TryGetValue(v,out var r))rigs[v]=r=Coachwork(v);
+                bool flip=v.wreck==Wreck.Overturned;
+                r.root.SetPositionAndRotation(Footing(v.x,v.z)+Vector3.up*(flip?1.41f:0),Quaternion.Euler(0,v.yaw*Mathf.Rad2Deg,flip?180:0));
+                float dent=1-v.parts[6]*.01f;
+                float jolt=v.bump*Mathf.Sin(v.bump*47);
+                r.shell.localRotation=Quaternion.Euler(v.pitch+v.bodyPitch+jolt*5,0,v.roll+v.bodyRoll);
+                r.bonnet.localRotation=Quaternion.Euler(8-dent*29,0,dent*8);
+                r.bonnet.localPosition=new Vector3(.03f*dent,.8f+.09f*dent,1.52f-.11f*dent);
+                r.glass.GetComponent<Renderer>().sharedMaterial=Enamel(v.parts[7]<=0?0x111416:0x20343b);
+                if(r.beams){r.beams.enabled=v.lights && v.parts[1]>0 && v.parts[9]>0;r.beams.intensity=22+.66f*v.parts[9];}
+                if(v==game.Car && !prefs.quietCamera)view.transform.position+=view.transform.right*jolt*.29f;
+                for(int i=0;i<2;i++)
+                {
+                    bool high=v.lights && v.parts[9]>i*29;
+                    r.front[i].sharedMaterial=Enamel(high?0xffe5ae:v.parts[9]<30?0x1c1814:0xb7ada0,high);
+                    r.tail[i].sharedMaterial=Enamel(v.braking?0xff170a:0x772321,v.braking || v.lights);
+                    r.reverse[i].sharedMaterial=Enamel(v.speed<-.1f?0xffeddf:0x93948b,v.speed<-.1f);
+                }
+                r.shell.localPosition=Vector3.up*((v.type==1?.18f:0)+v.heave);
+                for(int i=0;i<4;i++)
+                {
+                    var p=r.wheel[i].localPosition;
+                    p.y=(v.type==1?.39f:.323f)+(v.rise==null?0:v.rise[i]);r.wheel[i].localPosition=p;
+                }
+                for(int i=0;i<4;i++)r.wheel[i].localRotation=Quaternion.Euler(0,i<2?v.steering*24:0,0)*Quaternion.Euler(v.spin,0,0);
+                for(int i=0;i<2;i++)
+                {
+                    float angle=game.doorCar==v && game.boarding!=0 && (i==0)==(game.doorSide<0)?68*Mathf.Sin(Mathf.PI*Mathf.Abs(game.boarding)/.65f):0;
+                    if(v.wreck==Wreck.Burnt && i==0)angle=46;
+                    r.door[i].localRotation=Quaternion.Euler(0,i==0?angle:-angle,0);
+                }
+            }
+        }
+    }
+}

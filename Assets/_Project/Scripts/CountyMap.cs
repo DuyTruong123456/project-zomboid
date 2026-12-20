@@ -1,0 +1,259 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+namespace Greywood
+{
+    public sealed partial class GameBootstrapper
+    {
+        float chartScale=9;
+        Vector2 pan;
+        string note="Rally";
+        bool placePin,editingNote;
+        int marker=-1;
+        void Minimap()
+        {
+            float size=148, left=w-size-20, top=164;
+            Panel(new Rect(left,top,size,size),ink);
+            if(game.inside is Parcel site && site.Split)
+            {
+                float s=55/Mathf.Max(site.w,site.d),cx=left+74,cz=top+65;
+                int current=site.Room(game.X,game.Z);
+                void Tile(int id,float l,float r,float b,float t)
+                {
+                    if(id!=current && !game.rooms.Contains(site.id*4+id))return;
+                    Panel(new Rect(cx+l*s,cz-t*s,(r-l)*s-2,(t-b)*s-2),Tint(id==current?0x6d9386:0x354349));
+                }
+                float split=site.Divider-site.z;
+                Tile(0,-site.w,site.w,-site.d,split);
+                if(site.Suite || site.w>5){Tile(1,-site.w,0,split,site.d);Tile(2,0,site.w,split,site.d);}
+                else Tile(1,-site.w,site.w,split,site.d);
+                if(game.CurrentAlarm is Fitting alarm && alarm.state.on && !alarm.state.spent)
+                    Panel(new Rect(cx+(alarm.X-site.x)*s-3,cz-(alarm.Z-site.z)*s-3,7,7),Tint(0xef5150));
+                Panel(new Rect(cx+(game.X-site.x)*s-3,cz-(game.Z-site.z)*s-3,7,7),Tint(Gold));
+                Text(left+9,top+119,130,game.level==0?"Ground floor":Elevation<0?"Underground":"Upper floor",14,Gold);
+                return;
+            }
+            float scale=2;
+            Vector2 Point(float a,float b)=>new Vector2(left+size/2+(a-game.X)*scale, top+size/2-(b-game.Z)*scale);
+            void Dot(float a,float b,int color,float s=5)
+            {
+                var p=Point(a,b);
+                if(p.x<left+3||p.y<top+3||p.x>left+size-3||p.y>top+size-3)return;
+                Panel(new Rect(p.x-s/2,p.y-s/2,s,s),Tint(color));
+            }
+            foreach(int lane in County.RoadsX)if(Mathf.Abs(lane-game.X)<36)Panel(new Rect(Point(lane,0).x-2,top,4,121),Tint(0x54594c));
+            if(game.visited.Contains(Reedwater.PondVisit))Dot(Reedwater.X,Reedwater.Z,0x65a798,11);
+            if(game.visited.Contains(Reedwater.ForestVisit))Dot(-135,80,0x829a60,6);
+            if(game.RainbreakSupplies)Dot(Rainbreak.X,Rainbreak.Z,0xe3af58,8);
+            if(game.traderKnown)Dot(OrchardTrade.X,OrchardTrade.Z,game.traderDead?0x69655f:0xd7b4e5,8);
+            if(game.visited.Contains(OrchardTrade.House))for(int i=0;i<OrchardFruit.Count;i++)Dot(OrchardFruit.TreeX,OrchardFruit.TreeZ(i),game.AppleAvailable(i)?0xb88e48:0x6c6657,5);
+            if(game.DuskWatchSupplies)Dot(DuskWatch.X,DuskWatch.Z,0xe3af58,8);
+            if(game.camp.claimed)for(int i=0;i<Expedition.caches.Length;i++)
+                if(game.CacheAvailable(i)){var c=Expedition.caches[i];Dot(c.x,c.z,0xbd985c,6);}
+            foreach(var crew in game.camp.people)
+                if(crew.hp<=0 && crew.salvageLoad>0 && crew.level==0)Dot(crew.x,crew.z,0xe17543,8);
+            Dot(0,0,Green,12);if(game.Destination(out float x,out float z))Dot(x,z,Gold,8);
+            foreach(var h in game.parcels) if(game.visited.Contains(h.id)) Dot(h.x,h.z,h.Safe?Green:Ivory,4);
+            if(game.FieldLeadDestination(out float fx,out float fz))Dot(fx,fz,0x8fe2d6,8);
+            Dot(game.X,game.Z,Red,7);
+            Text(left+8,top+size-22,size-16,game.Locality,12,Gold);
+        }
+        void ZoomChart(float next)
+        {
+            next=Mathf.Clamp(next,1.24f,18);
+            pan*=next/chartScale;chartScale=next;
+        }
+        void Map()
+        {
+            float left=w/2-529;
+            Panel(new Rect(left,24,1058,748),ink);
+            Text(left+32,48,700,"GREYWOOD   /   COUNTY SURVEY",24,Gold);
+            Text(left+741,49,300,Message(game.Objective)+Bearing(),17,Green);
+            var bounds=new Rect(left+24,106,682,637);
+            GUI.BeginGroup(bounds);
+            Panel(new Rect(0,0,682,637),Tint(0x111f23));
+            var ev=Event.current;
+            bool over=new Rect(0,0,682,637).Contains(ev.mousePosition);
+            Vector2 center=new Vector2(341,318)+pan;
+            Vector2 Point(float a,float b)=>center+new Vector2(a,-b)*chartScale;
+            if(over && ev.type==EventType.MouseDrag && !placePin){pan+=ev.delta;ev.Use();}
+            if(over && ev.type==EventType.ScrollWheel){ZoomChart(chartScale-ev.delta.y*.28f);ev.Use();}
+            if(over && placePin && ev.type==EventType.MouseDown)
+            {
+                var p=(ev.mousePosition-center)/chartScale;
+                if(Mathf.Abs(p.x)<=County.Edge && Mathf.Abs(p.y)<=County.Edge && game.marks.Count<64)
+                {
+                    game.marks.Add(new Mark{x=p.x,z=-p.y,text=note});marker=game.marks.Count-1;
+                }
+                placePin=false;ev.Use();
+            }
+            void Dot(float a,float b,string title,int color)
+            {
+                var p=Point(a,b);
+                Panel(new Rect(p.x-4,p.y-4,9,9),Tint(color));
+                Text(p.x-69,p.y+(title=="YOU"?-26:3),138,title,13,color,22,TextAnchor.MiddleCenter);
+            }
+            const int pencil=0x433a29,moss=0x315438,rust=0x983824;
+            for(int n=0;n<9;n++)
+            {
+                int col=n%3,row=n/3;
+                float l=col==0?-County.Edge:col==1?-30:30,r=col==2?County.Edge:col==1?30:-30;
+                float b=row==0?-County.Edge:row==1?-30:30,t=row==2?County.Edge:row==1?30:-30;
+                var p=Point(l,t);
+                float width=(r-l)*chartScale,height=(t-b)*chartScale;
+                bool seen=game.explored.Contains(n);
+                int paper=game.districtNoise[n]>=45?0xc99475:game.districtNoise[n]>=18?0xd2b28b:n==2?0xc7a480:0xe7d6af;
+                Panel(new Rect(p.x,p.y,width-1,height-1),Tint(!seen?0x464639:paper));
+                if(!seen)continue;
+                foreach(int lane in County.RoadsX)if(lane>=l && lane<=r)Panel(new Rect(Point(lane,0).x-1,p.y,3,height),Tint(0x9c896c));
+                foreach(int lane in County.RoadsZ)if(lane>=b && lane<=t)Panel(new Rect(p.x,Point(0,lane).y-1,width,3),Tint(0x9c896c));
+
+            }
+            if(game.visited.Contains(Reedwater.ForestVisit))
+            {
+                Dot(-137,82,"Alderbreak Forest",moss);
+                if(chartScale>=3)for(int i=0;i<ForestGoods.All.Length;i++)
+                {
+                    var f=ForestGoods.All[i];
+                    Dot(f.x,f.z,chartScale>8?(f.Herb?"Herbs":"Trail boards"):"",game.ForestNodeReady(i)?0x4e7641:0x8a755d);
+                }
+                if(chartScale>=3 && game.visited.Contains(Reedwater.PondVisit))
+                {
+                    Dot(ForestGoods.WaterX,ForestGoods.WaterZ,chartScale>8?"Raw water":"",0x255777);
+                    Dot(ForestGoods.FishX,ForestGoods.FishZ,chartScale>10?"Fishing":"",0x2e696c);
+                }
+            }
+            if(game.visited.Contains(Reedwater.PondVisit))
+            {
+                for(int i=-5;i<=5;i++)
+                {
+                    float normalized=i/5.7f,scale=game.PondWaterline/.993f;
+                    float dz=normalized*Reedwater.RZ*scale;
+                    float half=Reedwater.RX*Mathf.Sqrt(1-normalized*normalized)*.94f*scale;
+                    var q=Point(Reedwater.X-half,Reedwater.Z+dz);
+                    Panel(new Rect(q.x,q.y,2*half*chartScale,Reedwater.RZ/5.7f*chartScale*scale+1),Tint(0x71978b));
+                }
+                Dot(Reedwater.X,Reedwater.Z,chartScale>5?"Reedwater • "+game.PondLevelLabel:"Reedwater Pond",0x2e6054);
+            }
+            foreach(var h in game.parcels) if(game.explored.Contains(h.zone))
+            {
+                var p=Point(h.x-h.w,h.z+h.d);
+                if(p.x>700 || p.y>654 || p.x+2*h.w*chartScale< -14 || p.y+2*h.d*chartScale< -14)continue;
+                Panel(new Rect(p.x,p.y,2*h.w*chartScale,2*h.d*chartScale),Tint(h.Safe?0x8e9f74:0xbfad88));
+                if(game.visited.Contains(h.id) || h.id==88 && game.visited.Contains(-1) || h.id>=81 && h.id<88 && game.visited.Contains(79-h.id))
+                    Dot(h.x,h.z,chartScale>7?h.name:"",h.Safe?moss:pencil);
+            }
+            // Readable sector labels after footprint rendering, clipped to the
+            // visible portion of each district rather than hidden under lots.
+            for(int n=0;n<9;n++)
+            {
+                if(!game.explored.Contains(n))continue;
+                int col=n%3,row=n/3;
+                float l=col==0?-County.Edge:col==1?-30:30,r=col==2?County.Edge:col==1?30:-30;
+                float b=row==0?-County.Edge:row==1?-30:30,t=row==2?County.Edge:row==1?30:-30;
+                Vector2 from=Point(l,t),to=Point(r,b);
+                float x0=Mathf.Max(0,from.x),y0=Mathf.Max(0,from.y);
+                float width=Mathf.Min(682,to.x)-x0,height=Mathf.Min(637,to.y)-y0;
+                if(width<67 || height<25)continue;
+                bool alert=game.districtNoise[n]>=7 && height>45;
+                float label=Mathf.Min(width-8,192),size=alert?38:21;
+                Panel(new Rect(x0+3,y0+3,label,size),Tint(alert?0xddc293:0xe6d5b1));
+                Text(x0+7,y0+5,label-8,County.Names[n].ToUpper(),width<108?11:13,pencil);
+                if(alert)Text(x0+7,y0+22,label-8,width<110?Tr(game.DistrictNoiseLabel(n)):Tr("Noise:")+" "+Tr(game.DistrictNoiseLabel(n)),12,rust);
+            }
+            Infected recentDeer=null;
+            if(chartScale>6)foreach(var deer in game.enemies)
+                if(deer.wildDeer&&deer.wildSeen&&deer.hp>0&&game.WildlifeNow-deer.wildTrackTime<180&&(recentDeer==null||deer.wildTrackTime>recentDeer.wildTrackTime))recentDeer=deer;
+            if(recentDeer!=null)Dot(recentDeer.wildTrackX,recentDeer.wildTrackZ,"Deer tracks",0x775b43);
+            foreach(var courier in game.camp.people)if(courier.courier.Active&&(game.transmitted||game.Range(courier.x,courier.z)<15))
+            {
+                var run=courier.courier;Vector2 previous=Point(courier.x,courier.z);int dots=0;
+                for(int k=run.index;k>=0&&k<run.route.Length/2&&dots<160;k+=run.returning?-1:1)
+                {
+                    Vector2 next=Point(run.route[k*2],run.route[k*2+1]);int count=Mathf.Min(60,Mathf.CeilToInt(Vector2.Distance(previous,next)/9));
+                    for(int j=1;j<=count&&dots<160;j++)
+                    {
+                        Vector2 at=Vector2.Lerp(previous,next,j/(float)Mathf.Max(1,count));
+                        if(at.x>=0&&at.y>=0&&at.x<=682&&at.y<=637)Panel(new Rect(at.x-1.5f,at.y-1.5f,3,3),Tint(0x315d79));
+                        dots++;
+                    }
+                    previous=next;
+                }
+                Dot(courier.x,courier.z,chartScale>5?courier.Name+" • courier":"",0x315d79);
+            }
+            if(game.HikerUrgent)Dot(Foxglove.X,Foxglove.Z,chartScale>3.4f?"Distress • hiker":"!",rust);
+            if(game.WaterGridSource is Settlement pumpSite && game.WaterGridReady)Dot(pumpSite.GateX,pumpSite.GateZ,chartScale>5?"Water network":"",0x315d79);
+            if(game.MercyClinicStation is Installation clinic)Dot(clinic.X,clinic.Z,chartScale>5?(game.MercyClinicBlocker.Length==0?"Clinic":"Clinic offline"):"",game.MercyClinicBlocker.Length==0?0x315d79:rust);
+            if(game.RainbreakSupplies)Dot(Rainbreak.X,Rainbreak.Z,chartScale>4?"Rainbreak turnout":"",0x88602e);
+            if(game.DuskWatchSupplies)Dot(DuskWatch.X,DuskWatch.Z,chartScale>4?"Last Light":"",0x88602e);
+            if(game.visited.Contains(OrchardTrade.House) && chartScale>=3)for(int i=0;i<OrchardFruit.Count;i++)Dot(OrchardFruit.TreeX,OrchardFruit.TreeZ(i),i==1&&chartScale>8?"Apples":"",game.AppleAvailable(i)?0x8c5134:0x8a755d);
+            if(game.traderKnown)Dot(OrchardTrade.X,OrchardTrade.Z,chartScale>5?game.traderDead?"Abandoned swap":"Orchard swap":"",game.traderDead?0x70675d:0x714c85);
+            var home=Point(-4,4);
+            Panel(new Rect(home.x,home.y,8*chartScale,8*chartScale),Tint(0x8e9f74));
+            Dot(0,-4,game.WatchRecent(game.camp)&&game.camp.watchCount>0?"Home • watch "+game.camp.watchCount:"Home",game.WatchRecent(game.camp)&&game.camp.watchCount>0?rust:moss);
+            
+            if(game.Destination(out float tx,out float tz)){
+                var p=Point(tx,tz);if(!game.HasPin && !game.HasGuide && game.Stage==0 && !game.visited.Contains(-1))Text(p.x-39,p.y+12,80,"Clinic",15,rust,26,TextAnchor.MiddleCenter);Circle(new Rect(p.x-10,p.y-10,20,20),Tint(rust));Circle(new Rect(p.x-6,p.y-6,12,12),Tint(Gold));}
+            if(game.FieldLeadDestination(out float sx,out float sz))
+            {
+                var p=Point(sx,sz);
+                Circle(new Rect(p.x-8,p.y-8,16,16),Tint(0x173e46));
+                Circle(new Rect(p.x-4,p.y-4,8,8),Tint(0x8fe2d6));
+                Text(p.x-104,p.y-32,208,game.FieldLeadReady?"FIELD REPORT / SHELTER":"FIELD LEAD",13,0x215359,22,TextAnchor.MiddleCenter);
+            }
+            for(int i=0;i<game.marks.Count;i++)
+            {
+                var m=game.marks[i];var p=Point(m.x,m.z);Dot(m.x,m.z,m.text,game.explored.Contains(County.Zone(m.x,m.z))?rust:Gold);
+                if(GUI.Button(new Rect(p.x-14,p.y-14,28,28),GUIContent.none,GUIStyle.none)){marker=i;note=m.text;}
+            }
+            foreach(var b in game.outposts)
+            {
+                Dot(b.GateX,b.GateZ,game.WatchRecent(b)&&b.watchCount>0?b.Name+" • watch "+b.watchCount:"Camp • "+b.Name,game.WatchRecent(b)&&b.watchCount>0?rust:Gold);
+                foreach(var s in b.sites){var q=Point(s.X,s.Z);Panel(new Rect(q.x-3,q.y-3,6,6),Tint(s.Ready?moss:rust));}
+            }
+            if(game.camp.claimed)foreach(var s in game.camp.sites){
+                var q=Point(s.X,s.Z);Panel(new Rect(q.x-3,q.y-3,6,6),Tint(s.Ready?moss:rust));}
+            if(chartScale>6)
+            {
+                foreach(var v in game.camp.people)if(v.seen && v.hp>0 && v.level==0&&!v.courier.Active)Dot(v.x,v.z,v.Name,moss);
+                if(game.camp.inspected)Dot(0,-6,"Pump",0x255777);
+                if(game.camp.claimed)for(int i=0;i<Expedition.caches.Length;i++)
+                    if(game.CacheAvailable(i))
+                    {
+                        var cache=Expedition.caches[i];Dot(cache.x,cache.z,chartScale>9?cache.label:"",0x795428);
+                    }
+                foreach(var v in game.camp.people)
+                    if((v.salvageLoad>0||v.courier.HasCargo) && v.hp<=0 && v.level==0)Dot(v.x,v.z,"Lost cargo",0x9a4731);
+            }
+            foreach(var v in game.fleet)if(v.owned || game.Range(v.x,v.z)<14)
+                Dot(v.x,v.z,v.Ruined?"Wreck":v.type==1?"SUV":"Sedan",v.owned?Gold:pencil);
+            var you=Point(game.X,game.Z);
+            Circle(new Rect(you.x-9,you.y-9,18,18),Tint(Ivory));
+            Dot(game.X,game.Z,"YOU",rust);
+            for(int i=8;i<22;i+=2)Panel(new Rect(you.x+i*game.FaceX-2,you.y-i*game.FaceZ-2,4,4),Tint(rust));
+            GUI.EndGroup();
+            float a=left+732;
+            Text(a,115,300,Tr("SECTORS")+"    "+game.explored.Count+" / 9",20,Green);
+            Text(a,153,298,game.Locality,19);
+            Text(a,187,300,$"{Tr("East")} {game.X:0}    {Tr("North")} {game.Z:0}",16);
+            if(Button(a,238,70,"−"))ZoomChart(chartScale-2);
+            if(Button(a+80,238,70,"+"))ZoomChart(chartScale+2);
+            if(Button(a+160,238,138,"Center"))pan=new Vector2(-game.X,game.Z)*chartScale;
+            Text(a,302,302,"Drag to pan. North is up.",16);
+            Text(a,326,302,Tr("District noise:")+" "+Tr(game.DistrictNoiseLabel(County.Zone(game.X,game.Z))),15,game.districtNoise[County.Zone(game.X,game.Z)]>=18?Gold:Green);
+            Text(a,349,300,"Recovery: "+game.RecoveryLabel(County.Zone(game.X,game.Z)),15,Green);
+            Text(a,373,300,"FIELD NOTE",15,Gold);
+            GUI.SetNextControlName("pinNote");
+            note=GUI.TextField(new Rect(a,392,298,42),note,26,entry);
+            editingNote=GUI.GetNameOfFocusedControl()=="pinNote";
+            if(Button(a,446,298,placePin?"Tap map to pin • cancel":"Pin note on map",placePin))placePin=!placePin;
+            if(marker>=0 && marker<game.marks.Count)
+            {
+                if(Button(a,504,137,"Update"))game.marks[marker].text=note;
+                if(Button(a+152,504,146,"Remove")){if(game.pin==marker)game.pin=-1;else if(game.pin>marker)game.pin--;game.marks.RemoveAt(marker);marker=-1;}
+            }
+            if(marker>=0 && marker<game.marks.Count && Button(a,565,298,game.pin==marker?"Stop tracking":"Track pin",game.pin==marker))game.pin=game.pin==marker?-1:marker;
+            if(game.Destination(out float gx,out float gz) && Button(a,624,298,"Find target")){chartScale=Mathf.Max(chartScale,8);pan=new Vector2(-gx,gz)*chartScale;}
+            Text(a,688,304,"Red ring / target     Green / shelter",15,Green);
+        }
+    }
+}

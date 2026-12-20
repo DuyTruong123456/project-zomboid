@@ -1,0 +1,91 @@
+# Changelog
+
+Prior verified milestones and backups: [GreywoodRoadmap](GreywoodRoadmap.md).
+
+## 2026-12-20 — Physical stair milestone (verified and promoted)
+
+- Player can move onto a staircase directly without pressing E, stop or reverse midflight, and change floors at the landing.
+- Stairs use shared visual geometry, a stairwell opening and supported rail; preserve context-assisted fallback and existing rescue safeguards.
+- Save/load retains physical-flight progress. Added regression across 36 additional levels in both directions.
+- Full-county map image generated from the game's actual 218 ground footprints and 36 additional levels, with all nine sectors and 23 locations. Saved under Builds/Reports/CountyOverview.
+- Verification: 89 Unity tests, core regression and 36 Mac standalone scenarios. The distraction keyboard smoke failed its first run and passed on isolated retry; first log preserved. Promoted the candidate to Builds/After the Fall.app with the prior standard release backed up. No player saves changed.
+
+## 2026-12-20 — Physical NPC stairs and horror launcher icon (verified and promoted)
+
+- Nearby pursuing infected and recruited companions approach the same flight, climb at appropriate speeds and leave only at an unoccupied landing; closed doors and furniture block approach without teleporting. Reversal and save/resume tested. Strong nearby same-building sound can attract an infected from the other floor, and pausing with infected close on the flight can cause a bite.
+- Fixed classroom corner path failure using exact swept collision checks; throttled failed route searches (8 queued actors / 300 core steps: 726.21 ms → 60.30 ms).
+- Actual Mac gameplay captures: companion and infected on the flight and arrivals at the upper ward. Original 1024px horror launcher image integrated into generic, Mac, Android and iOS build configuration; Mac bundle icon visually verified. Mobile packages not built in this batch.
+- Verification: 93 Unity tests (86 EditMode + 7 PlayMode), full core tests (216/216 outer doorsteps and 5602/5602 interactable approaches), all 37 Mac gameplay scenarios completed. Promoted to Builds/After the Fall.app; prior physical stairs app backed up. No player saves changed.
+
+## 2026-12-20 — Persistent district migration (verified and promoted)
+
+- Noise pressure accumulates from gunfire/strong sounds and decays with simulated time. Living outdoor infected physically migrate along verified county road graph waypoints toward noisy adjacent sectors; quiet nighttime density imbalances also permit drift. No duplicates or death replacement, and no visible teleporting.
+- Persistent actor identity, route, waypoint, district pressure and partial clock progress. Existing local pursuit resumes within the active radius; strong local noise can interrupt a route. Actual parked wrecks/closed-off pathways block coarse travel.
+- Bounded historical pulses and movement during a time skip; tested an isolated eight-hour model with 8 existing infected, 6 arrivals into noisy Greywood, 8 actors total.
+- County Survey now shows readable district labels and noise pressure tint/status. A witnessed migrant adds a journal/notice cue. Actual Mac gunfire, road movement and map smoke passed.
+- 97 Unity tests (90 EditMode + 7 PlayMode), full core regression, 38 standalone Mac gameplay scenarios completed. Existing scrap input test failed on both the earlier stable player and candidate; isolated virtual test mouse and simulation-impact wait fixed that unrelated test fragility, then high-risk and remaining scenarios passed. Promoted with rollback backup; no user saves changed. Next: meaningful independent survivor rescue and consequences.
+
+## 2026-12-20 — Wilderness distress rescue (verified and promoted)
+
+- Nora, tenth resident, is an injured scavenger sheltering at Foxglove. The distress cue starts an actual eighteen-hour wound deadline, visible on the roster and county map; failure is permanent. Finite bandage or medical kit treatment, exposed civilian attacks, physical escort and actual registration at a secured settlement.
+- Tested full no-teleport forest route from Foxglove to Reedwater ranger cabin, actual E dialogue, inventory consumption and natural Scavenger skill 3. Old resident saves append Nora while retaining original IDs. Status and text added to roster/map.
+- 101 Unity tests, full core regression, 39 standalone Mac scenarios. Full Mac icon, district migration and previous feature regressions passed. Promoted with rollback preserved; user saves unchanged.
+
+## 2026-12-20 — Regional municipal water network (verified and promoted)
+
+- Restore original radio/pump, claim and secure the actual pump house, power its generator and assign a healthy water worker who reaches the pump controls. Connect local claimed settlements with working tanks by paying 2 scrap + 1 wood.
+- Existing tanks share finite hourly raw-water output, affected by operator skill, fuel, needs, door security, hostile proximity and receiver capacity. Saveable links, cursor and partial powered-hour work; no free clean water or duplication. Production adds real district noise, which can attract migration.
+- Pantry shows network connection, output and precise outage cause. Actual Mac camp menu, installed link, finite raw delivery, fuel/noise and source security outage verified. Six simulated powered hours delivered 18 liters, generator ran dry, noise 23.2.
+- 104 Unity tests, full core regression and all 40 Mac standalone scenarios passed. Promoted with earlier release preserved and no user saves changed. Next: deepen NPC trust and mutual-aid relationships with actual finite inventory and durable consequences.
+
+## 2026-12-21 — NPC trust and mutual aid (verified and promoted)
+
+- Rowan earns bounded trust from real barter and medical help; voluntary relief delivery costs two clean water and a bandage, yields a fuel can and a durable reduced food barter cost. Daily finite stock, safe daylight availability, injury and inventory checks remain. Saveable trust, one-time reward and atomic full-pack rejection.
+- Nora now has a distinctive teal outdoor jacket instead of sharing Rowan's purple model variant. Untreated injured pose and treated leg dressing are tied to actual rescue state.
+- Core checks, 107 Unity tests and 41 Mac gameplay scenarios passed. Merchant and hiker screenshots verified; candidate promoted with previous water-grid release retained. No real saves changed. Next: finite real companion vehicle passengers, physical approach/boarding, driving together and safe exit rather than leaving followers behind.
+
+## 2026-12-21 — Physical companion passengers (verified and promoted)
+
+- Followers and rescue escorts approach distinct vehicle doors, physically board, occupy finite seats, ride with the vehicle, and exit only at safe unoccupied landings. Blocked passengers hold departure; players can explicitly leave them behind. Passenger state persists across save/load; crashes and exposed seats can cause injury.
+- Actual E/R/W/brake/E keyboard gameplay verified; separate doors, real driving and safe exits. Added five focused tests, including insufficient capacity and distant followers, save/resume, waiting commands and broken-window attacks.
+- Core regression, 112 Unity tests and 42 standalone Mac scenarios passed. Standard Mac release promoted; prior merchant-trust build retained under Builds/Verified/After the Fall - Before Companion Passengers.app. No real saves changed. Next: survivor trauma and staffed medical triage, with finite supplies and visible dressings.
+
+## 2026-12-21 — Survivor trauma and real infirmary triage (verified and promoted)
+
+- Infected and vehicle damage can leave survivors bleeding, with independent persistent wound condition, recovery and fatal neglect. Field bandages, salves and med kits consume actual supplies; status and visible dressing reflect treatment.
+- Injured residents walk to an assigned staffed aid station; a medic treats urgent arrived patients using one bandage and clean water for traumatic wounds. No simulated treatment if supplies are missing; offscreen care follows the settlement clock. Survivors return to their normal duty after stabilization.
+- Four focused tests plus core checks, 116 Unity tests and 43 Mac standalone gameplay scenarios passed. Promoted standard app; earlier passenger release retained in Builds/Verified/After the Fall - Before Resident Trauma.app. No user saves changed. Next: recover Mercy Hospital as a powered medical supply hub.
+
+## 2026-12-21 — Mercy Hospital medical supply hub (verified and promoted)
+
+- Clear and secure both floors, recover the staff pass, unlock the pharmacy, isolate its alarm, claim the ground floor, build an aid station and fueled generator, and install the workbench with actual materials. Assigned medic physically reaches it; patient triage takes precedence.
+- Finite medical batch: 2 cloth + 1 herb + 1 L clean water, 60 powered minutes, yields 2 bandages and 1 salve to the real hospital stores. Breaker/fuel/security outages pause progress; insufficient storage holds output without duplication. Workbench, status and map marker reflect actual state.
+- Four new EditMode scenarios, 120 Unity tests, complete core checks and all 44 Mac scenarios verified (one intermittent J input first failure passed isolated retry, preserved). Promoted standard Mac app; previous trauma build retained. No real saves changed. Next: weather-reactive pond and forest traversal.
+
+## 2026-12-21 — Weather-reactive Reedwater Pond (verified and promoted)
+
+- Sustained rain raises the waterline; dry periods recede. Persistent level, genuine shallow wading/mud, player/NPC movement and footstep impacts, vehicle traction, fishing timing and mire infected behavior. The stable deep pool and boardwalk remain traversable as designed.
+- Visible changing shoreline meshes, water-level sign and HUD/survey state. Three focused tests, 123 Unity tests, full core and all 45 standalone Mac scenarios completed, including the stabilized virtual keyboard test harness. Standard Mac release promoted; previous Mercy hub retained. No real saves changed.
+- Next: infected physically damage normal doors and windows, separate wood barricade integrity, and group breaches.
+
+## 2026-12-21 — Infected physical door and window sieges (verified and promoted)
+
+- Ordinary infected now pound reachable doors and windows when sustained pursuit or heard noise is physically blocked. Separate barricade and underlying structure integrity, group damage, brute/window variation, finite attention, actual breaches and movement through the resulting opening. Player can reinforce with a real plank and repair with real scrap. Integrity persists, damage is visible/audible; quest gates protected.
+- Six new focused tests, 129 Unity tests, full core and all 46 Mac scenarios passed, including a real hospital horde breach and repair. Standard Mac build promoted, previous pond release retained. No actual saves changed. Next: finite living woodland wildlife and actual regional supply couriers.
+
+## 2026-12-21 — Living forest wildlife and physical settlement couriers (verified and promoted)
+
+- Three finite real deer wander and flee player noise, other deer and nearby infected. Tracks reflect last sighting; explicit hunting, usable blade, timed finite harvest and carcass freshness, with a new locally generated venison prefab/icon and actual kitchen/stove/campfire cooking. No new zombie kill score for hunting.
+- Player can dispatch an actual healthy resident from one claimed settlement to another with one or two supplies from its real locker. Swept road and fine-grid routes, local walking, bounded offscreen progress, real danger, full-locker wait, recall, return and recoverable dead courier cargo.
+- Nine focused tests added, 138 Unity tests and all 48 Mac scenarios passed (isolated first-key retry and corrected wildlife sightline fixture recorded). Promoted standard app; prior structural siege release retained, no user saves changed. Next: deer rig and courier map/parcel polish, route rejoining and guard reconnaissance.
+
+## 2026-12-21 — Wildlife rig and courier navigation/presentation polish (verified and promoted)
+
+- Articulated deer head/neck, antlers, legs and knees, matte coats, grazing and different flee gait. Actual supply parcel attached to courier's backpack, carrying slowdown and dotted remaining route on radio survey. Fixed a real loaded route edge case: offscreen couriers safely walk back onto the planned swept segment when local steering leaves them a little off-route.
+- 138 Unity tests, complete core and every one of 48 Mac standalone scenarios verified. Staircase initial input passed isolated retry with first failure retained. Standard Mac release promoted; prior wildlife/courier app kept for rollback; no actual saves changed. Next: staffed actual guard reconnaissance and finite materialized raids.
+
+## 2026-12-21 — Actual guard reconnaissance and physical finite raids (verified and promoted)
+
+- Guard workers report actual sighted infected with direction, time and weather/obstruction-limited visibility. Remote report needs repaired transmitter plus a working outpost beacon; live sightings clear without phantom spawns.
+- Default dynamic raids choose real already materialized infected, physically walk them to the settlement, and use the existing actual combat and structural barriers. Remote guards deal damage to the same attackers and can be wounded; guards fight through minor trauma. Fence and gate condition and supplies can be lost only as actual attackers arrive/breach. Cleared neighborhoods do not generate new synthetic wave populations. Legacy active countdowns and non-scare deterministic defense preserved.
+- Six targeted tests, complete core, 144 Unity tests and all 50 Mac standalone scenarios passed. Standard release promoted; prior wildlife/courier polish kept as rollback; no user saves changed. Next: finite unvisited population reserves and real district recovery progression.

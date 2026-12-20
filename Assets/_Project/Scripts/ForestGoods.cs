@@ -1,0 +1,155 @@
+using System;
+
+namespace Greywood
+{
+    public static class ForestGoods
+    {
+        public readonly struct Node
+        {
+            public readonly float x,z;
+            public readonly Item item;
+            public readonly int count,regrowth;
+            public Node(float x,float z,Item item,int count,int regrowth)
+            {this.x=x;this.z=z;this.item=item;this.count=count;this.regrowth=regrowth;}
+            public bool Herb=>item==Item.Herbs;
+        }
+        public static readonly Node[] All={
+            new(-119.9f,68.0f,Item.Herbs,2,2),
+            new(-124.1f,71.15f,Item.Herbs,2,2),
+            new(-134.1f,73.8f,Item.Herbs,2,2),
+            new(-141.8f,78.4f,Item.Wood,2,0),
+            new(-128.4f,73.65f,Item.Wood,2,0)
+        };
+        public const float WaterX=Reedwater.PierStart+4.3f,WaterZ=Reedwater.Z+.28f;
+        public const float FishX=Reedwater.PierStart+.72f,FishZ=Reedwater.Z-.35f;
+        public static int WaterTask=>All.Length+1;
+        public static int FishTask=>All.Length+2;
+        public static int RestTask=>All.Length+3;
+    }
+
+    public sealed partial class Expedition
+    {
+        public int[] forestReady=new int[ForestGoods.All.Length];
+        [NonSerialized] int forestTask;
+        [NonSerialized] float forestLeft,forestTotal;
+        public bool ForestBusy=>forestTask>0 && forestLeft>0;
+        public float ForestProgress=>ForestBusy?1-forestLeft/forestTotal:0;
+        public bool ForestWaterWork=>forestTask==ForestGoods.WaterTask;
+        public bool ForestNodeReady(int i)=>i>=0&&i<ForestGoods.All.Length&&forestReady!=null&&i<forestReady.Length&&day>=forestReady[i];
+        public (float x,float z) ForestTarget()
+        {
+            if(WildlifeHarvesting)return WildHarvestTarget();
+            if(OrchardGathering)return (OrchardFruit.TreeX,OrchardFruit.TreeZ(forestTask-OrchardFruit.Task));
+            if(ForestRestWork)return forestTask==ForestGoods.RestTask?(Foxglove.TentX,Foxglove.TentZ):(Foxglove.Tent2X,Foxglove.Tent2Z);
+            if(ForestFishingWork)return (ForestGoods.FishX,ForestGoods.FishZ);
+            if(ForestWaterWork)return (ForestGoods.WaterX,ForestGoods.WaterZ);
+            if(forestTask>0&&forestTask<=ForestGoods.All.Length){var f=ForestGoods.All[forestTask-1];return (f.x,f.z);}
+            return (X,Z);
+        }
+        internal void RestoreForestGoods()
+        {
+            if(forestReady==null)forestReady=new int[ForestGoods.All.Length];
+            if(forestReady.Length!=ForestGoods.All.Length)Array.Resize(ref forestReady,ForestGoods.All.Length);
+            for(int i=0;i<forestReady.Length;i++)if(forestReady[i]<0)forestReady[i]=0;
+            forestTask=0;forestLeft=forestTotal=0;RestoreFishing();RestoreOrchardFruit();
+        }
+        bool ForestArea=>level==0 && driver==0 && inside==null && Reedwater.InForest(X,Z);
+        int ForestNear()
+        {
+            int orchard=OrchardNear();if(orchard>=0)return OrchardFruit.Task+orchard;
+            if(!ForestArea)return 0;
+            if(WildCarcassNear()!=null)return WildHarvestTask;
+            int rest=TentRestNear();if(rest!=0)return rest;
+            if(Reedwater.Pier(X,Z)&&Range(ForestGoods.FishX,ForestGoods.FishZ)<1.42f)return ForestGoods.FishTask;
+            if(Reedwater.Pier(X,Z)&&Range(ForestGoods.WaterX,ForestGoods.WaterZ)<1.6f)
+                return ForestGoods.WaterTask;
+            int best=0;float gap=1.65f;
+            for(int i=0;i<ForestGoods.All.Length;i++)
+            {
+                var f=ForestGoods.All[i];float d=Range(f.x,f.z);
+                if(d<gap && Clear(X,Z,f.x,f.z)){gap=d;best=i+1;}
+            }
+            return best;
+        }
+        public string ForestPrompt
+        {
+            get
+            {
+                if(ForestBusy)return WildlifeHarvesting?"E   Cancel harvesting":ForestRestWork?"E   Cancel rest":ForestFishingWork?"E   Cancel fishing":ForestWaterWork?"E   Cancel filling":"E   Cancel gathering";
+                int i=ForestNear();if(i==0)return "";
+                if(i==WildHarvestTask)return WildHarvestPrompt;
+                if(AppleTask(i))return AppleAvailable(i-OrchardFruit.Task)?"E   Gather ripe apples":"Picked clean • check later";
+                if(i==ForestGoods.RestTask||i==ForestGoods.RestTask+1)return TentRestPrompt;
+                if(i==ForestGoods.FishTask)return !fishingRig?"Fishing rig needed":FishRemaining<=0?"Fish scarce • try tomorrow":pondLevel>=75?"E   Cast line • high water":"E   Cast line";
+                if(i==ForestGoods.WaterTask)return camp.jug<4?"E   Fill jug (raw water)":"Jug full";
+                var f=ForestGoods.All[i-1];
+                if(!ForestNodeReady(i-1))return f.regrowth>0?"Picked clean • check later":"Boards recovered";
+                return f.Herb?"E   Gather forest herbs":"E   Recover trail boards";
+            }
+        }
+        void StartForestUse(int i)
+        {
+            if(Combat || grab>0 || searching!=null){Tell("Lose pursuers first");return;}
+            if(i==WildHarvestTask){StartWildHarvest();return;}
+            if(AppleTask(i))
+            {
+                if(!AppleAvailable(i-OrchardFruit.Task)){Tell("Picked clean • try another day");return;}
+                forestTotal=forestLeft=2.8f*GatherMultiplier;forestTask=i;Plant();Noise(X,Z,4,"rustle");return;
+            }
+            if(i>=ForestGoods.RestTask)
+            {
+                if(!TentRestSafe || !RestSupplies || fatigue<20){Tell(TentRestPrompt);return;}
+                forestTotal=forestLeft=8.2f;forestTask=i;Plant();return;
+            }
+            if(i==ForestGoods.FishTask)
+            {
+                if(!fishingRig){Tell("Craft a fishing rig at the shelter");return;}
+                if(FishRemaining<=0){Tell("Fish scarce • try tomorrow");return;}
+                forestTotal=(Dusk?4.8f:Raining?5.5f:6.2f)*PondFishingMultiplier;
+            }
+            else if(i==ForestGoods.WaterTask)
+            {
+                if(camp.jug>=4){Tell("Jug full");return;}
+                forestTotal=2.8f;
+            }
+            else
+            {
+                if(!ForestNodeReady(i-1)){Tell("Nothing to gather here");return;}
+                forestTotal=3.1f;
+            }
+            forestTotal*=GatherMultiplier;forestTask=i;forestLeft=forestTotal;Plant();Noise(X,Z,5,"rustle");
+        }
+        bool TryForestUse()
+        {
+            if(ForestBusy){CancelForestWork();return true;}
+            int i=ForestNear();if(i==0)return false;
+            StartForestUse(i);return true;
+        }
+        public void CancelForestWork()
+        {
+            if(!ForestBusy)return;
+            bool fishing=ForestFishingWork,rest=ForestRestWork;forestTask=0;forestLeft=forestTotal=0;Tell(rest?"Rest cancelled":fishing?"Fishing cancelled":"Gathering cancelled");
+        }
+        void ForestTick(float dt,float magnitude)
+        {
+            if(!ForestBusy)return;
+            if(magnitude>.28f || Combat || damageFlash>.12f || grab>0 || ForestNear()!=forestTask || ForestRestWork && (!TentRestSafe||!RestSupplies))
+            {CancelForestWork();return;}
+            forestLeft-=dt;
+            if(forestLeft>0)return;
+            int i=forestTask;forestTask=0;forestLeft=forestTotal=0;
+            if(i==WildHarvestTask){CompleteWildHarvest();return;}
+            if(AppleTask(i)){LandApples(i-OrchardFruit.Task);return;}
+            if(i>=ForestGoods.RestTask){CompleteTentRest();return;}
+            if(i==ForestGoods.FishTask){LandFish();return;}
+            if(i==ForestGoods.WaterTask)
+            {
+                camp.jug=4;Noise(X,Z,5,"splash");Tell("Pond water collected • untreated");return;
+            }
+            var f=ForestGoods.All[i-1];
+            if(!ForestNodeReady(i-1) || !bag.Add(f.item,f.count)){Tell("Pack full • nothing taken");return;}
+            forestReady[i-1]=f.regrowth>0?day+f.regrowth:int.MaxValue;
+            GainSkill(PlayerSkill.Trailcraft,1);Noise(X,Z,7,"rustle");Tell(f.Herb?"Gathered 2 herbs":"Recovered 2 trail boards");
+        }
+    }
+}

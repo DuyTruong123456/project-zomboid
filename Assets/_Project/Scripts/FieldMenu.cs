@@ -1,0 +1,177 @@
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using System.IO;
+
+namespace Greywood
+{
+    public sealed partial class GameBootstrapper
+    {
+        int latest,levelIndex,settingsPage;
+        string nameField="Morgan";
+        bool scareMode=true;
+        float custom=1;
+        readonly string[] files=new string[4];
+        readonly bool[] living=new bool[4];
+        static readonly string[] difficulties={"Normal","Hard","Nightmare","Custom"};
+        static readonly string[] categories={"Graphics","Audio","Gameplay","Controls","Touch layout","Accessibility"};
+        float Pressure=>levelIndex==3?custom:1+.25f*levelIndex;
+        void RefreshFiles()
+        {
+            latest=0;var last=System.DateTime.MinValue;
+            for(int i=1;i<=3;i++)
+            {
+                string path=SaveSlots.PathFor(i);
+                var g=SaveSlots.Read(path);living[i]=g!=null;
+                var stamp=File.GetLastWriteTime(path);
+                if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
+                if(stamp>last){last=stamp;latest=i;}
+                files[i]=$"{g.callsign}    /    {TimeStamp(g)}    /    {g.inside?.name??g.District}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp:dd MMM yyyy  HH:mm}";
+            }
+        }
+        void Menu()
+        {
+            float x=w/2-457;
+            if(mode is ScreenMode.Menu or ScreenMode.Pause or ScreenMode.Death)
+            {
+                GUI.DrawTexture(new Rect(-inset/scale,-topInset/scale,818+inset/scale,Screen.height/scale),shade);
+                x=72;
+                Text(x,57,430,"G R E Y W O O D     /     C O U N T Y",16,Gold);
+                Panel(new Rect(x,104,67,4),Tint(Gold));
+                Text(x,132,451,"AFTER THE",62,Ivory,76);
+                Text(x-4,193,410,"FALL",106,Ivory,122);
+                if(mode==ScreenMode.Menu)
+                {
+                    if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
+                    if(latest==0)Text(x,350,357,"No living survivors",17,Green);
+                    if(Button(x,402,361,"New game",latest==0)){slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
+                    if(Button(x,459,361,"Load game"))Show(ScreenMode.Load);
+                    if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
+                    if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
+                    if(Button(x,630,361,"Credits"))Show(ScreenMode.Credits);
+                    if(!Mobile && Button(x,687,361,"Exit game"))Application.Quit();
+                }
+                else if(mode==ScreenMode.Death)
+                {
+                    Text(x,350,385,"YOU DIED    /    "+TimeStamp(game),25,Red);
+                    if(!game.hardcore && Button(x,434,360,"Load checkpoint",true))Continue();
+                    if(Button(x,490,360,"Main menu"))Show(ScreenMode.Menu);
+                }
+                else
+                {
+                    if(Button(x,351,379,"Resume",true))Show(ScreenMode.Play);
+                    if(Button(x,410,379,Tr("Save")+"   /   0"+slot))Save();
+                    if(Button(x,469,379,"Settings"))Show(ScreenMode.Settings);
+                    if(Button(x,528,379,"Controls"))Show(ScreenMode.Controls);
+                    if(Button(x,587,379,"Save and return")){Save();if(status!="Save failed")Show(ScreenMode.Menu);}
+                }
+                Text(x,746,480,Message(status),16,Gold);return;
+            }
+            Panel(new Rect(x-38,42,990,715),ink);
+            string title=mode switch {ScreenMode.New=>"New game",ScreenMode.Load=>"Load game",ScreenMode.Delete=>"Delete save",ScreenMode.Replace=>"Replace save",_=>mode.ToString()};
+            Text(x,76,679,title,34,Ivory,52);
+            if(Button(x+766,76,148,"Back")){Back();return;}
+            Panel(new Rect(x,149,914,2),Tint(Gold));
+            if(mode==ScreenMode.Load)
+            {
+                for(int i=1;i<=3;i++){
+                    float y=177+(i-1)*160;
+                    Text(x,y,584,"0"+i,19,Gold);
+                    Text(x,y+32,585,files[i],18,Ivory,79);
+                    if(living[i] && Button(x+602,y+31,139,"Load",true,59)){slot=i;Continue();return;}
+                    if(File.Exists(SaveSlots.PathFor(i)) && Button(x+751,y+31,163,"Delete",false,59)){slot=i;Show(ScreenMode.Delete);return;}
+                    Panel(new Rect(x,y+133,914,1),Tint(0x494d42));
+                }
+            }
+            else if(mode==ScreenMode.New)
+            {
+                Text(x,179,265,"Survivor",18,Gold);
+                nameField=GUI.TextField(new Rect(x,218,438,51),nameField,22,entry);
+                Text(x+491,179,366,"Save slot",18,Gold);
+                for(int i=1;i<=3;i++)if(Button(x+491+(i-1)*144,218,135,"0"+i,slot==i,51))slot=i;
+                Text(x,294,896,files[slot],17,Green,55);
+                for(int i=0;i<4;i++)if(Button(x+i*232,366,218,difficulties[i],levelIndex==i,56))levelIndex=i;
+                Text(x,439,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
+                if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,451,339,33),custom,.6f,1.8f);
+                if(Button(x,507,442,hard?"One life":"Checkpoints",hard))hard=!hard;
+                if(Button(x+469,507,445,scareMode?"Scares on":"Scares off",scareMode))scareMode=!scareMode;
+                if(Button(x,628,914,"Start game",true,66,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}
+            }
+            else if(mode is ScreenMode.Delete or ScreenMode.Replace)
+            {
+                Text(x,209,876,Tr("Save slot")+"   0"+slot,23,Gold);
+                Text(x,266,856,files[slot],22,Ivory,99);
+                Text(x,409,820,"This cannot be undone.",21,Red);
+                if(Button(x,519,439,"Cancel",true))Back();
+                if(Button(x+470,519,444,title))
+                {
+                    if(mode==ScreenMode.Replace)Begin();
+                    else try{File.Delete(SaveFile);RefreshFiles();Show(ScreenMode.Load);}catch(System.Exception ex){status=ex.Message;}
+                }
+            }
+            else if(mode==ScreenMode.Settings)SettingsPanel(x);
+            else
+            {
+                string[] lines=mode==ScreenMode.Credits?new[]{"AFTER THE FALL    /    Greywood","Character meshes    /    MakeHuman","Scenery, surfaces and supplies    /    Poly Haven","Sound design    /    Greywood procedural audio","Rendering    /    Unity Universal Render Pipeline"}:
+                    Mobile?new[]{"Drag the stick to move. Tap Sprint or Crouch.","Strike or fire with the large button. Push breaks a grab.","Hold Aim and drag to face a target. Fire with another finger.","Tap Swap for the previous weapon. Hold and slide to choose.","Use opens nearby actions. Move to cancel a search.","Tap a stack for details. Drag it or select an empty slot.","Adjust hand position and sizes under Touch layout.","Sneak behind calm infected. Noise and light expose you."}:
+                    new[]{"WASD    Move        Shift    Run        C    Sneak        V    Push","E    Use        Q    Cycle        B    Board        F    Light        F5    Save","1    Primary       2    Pistol       3    Bat       Scroll    Cycle",shortcuts[prefs.shortcut]+Tr("    Tap to swap, hold and point to select, release to draw"),"Space    Auto strike       Left click    Attack       Right hold    Aim       R    Reload","5 – 8    Food, water, bandage, med kit        Alt + scroll    Zoom","Tab    Pack        M    Map        J    Journal        H    Survivor        Esc    Back","Sneak behind calm infected. Noise and light expose you."};
+                for(int i=0;i<lines.Length;i++)Text(x,201+i*66,900,lines[i],20,i==0?Gold:Ivory,56);
+            }
+            Text(x,709,910,Message(status),15,Gold);
+        }
+        void ApplyPreferences()
+        {
+            zoom=prefs.fieldZoom;economy=prefs.quality==0;Quality();
+            sounds.Volume=prefs.master;sounds.Effects=prefs.effects;sounds.Ambient=prefs.ambient;sounds.Spatial=prefs.spatial;
+            if(grading.TryGet<ColorAdjustments>(out var grade))grade.postExposure.Override(prefs.brightness);
+            view.GetUniversalAdditionalCameraData().antialiasing=prefs.smooth?AntialiasingMode.SubpixelMorphologicalAntiAliasing:AntialiasingMode.None;
+            PlayerPrefs.SetString("field-ui",JsonUtility.ToJson(prefs));PlayerPrefs.Save();
+        }
+        void SettingsPanel(float x)
+        {
+            for(int i=0;i<categories.Length;i++)if(Button(x,182+i*71,228,categories[i],settingsPage==i,61))settingsPage=i;
+            x+=274;
+            float y=184;
+            void Slider(string name,ref float v,float min,float max)
+            {
+                Text(x,y,236,name,17);
+                v=GUI.HorizontalSlider(new Rect(x+250,y+9,301,32),v,min,max);
+                Text(x+564,y,75,v.ToString(max>5?"0":"0.00"),16,Gold);y+=56;
+            }
+            bool Row(string name,bool on=false)
+            {
+                bool hit=Button(x,y,640,name,on,49);y+=59;return hit;
+            }
+            switch(settingsPage)
+            {
+                case 0:
+                    if(Row(prefs.quality==0?"Battery saver • 30 fps":"Full shadows • 60 fps"))prefs.quality=1-prefs.quality;
+                    if(Row("Anti-aliasing",prefs.smooth))prefs.smooth=!prefs.smooth;
+                    if(!Mobile && Row("VSync",prefs.vsync))prefs.vsync=!prefs.vsync;
+                    if(!Mobile && Row("Fullscreen",Screen.fullScreen))Screen.fullScreen=!Screen.fullScreen;
+                    Slider("Brightness",ref prefs.brightness,-.55f,.9f);break;
+                case 1:
+                    Slider("Master",ref prefs.master,0,1);Slider("Ambient",ref prefs.ambient,0,1);Slider("Effects",ref prefs.effects,0,1);
+                    if(Row("Spatial audio",prefs.spatial))prefs.spatial=!prefs.spatial;break;
+                case 2:
+                    if(Row("Compact HUD",prefs.compact))prefs.compact=!prefs.compact;
+                    if(Row("Show hints",prefs.help))prefs.help=!prefs.help;
+                    if(inRun && Row("Scares",game.scares))game.scares=!game.scares;
+                    Slider("Camera zoom",ref prefs.fieldZoom,2.35f,11);break;
+                case 3:
+                    if(Row(Tr("Swap")+"    /    "+shortcuts[prefs.shortcut]))prefs.shortcut=(prefs.shortcut+1)%shortcuts.Length;
+                    Slider("Aim sensitivity",ref prefs.aimGain,.5f,2);Slider("Dead zone",ref prefs.dead,.02f,.4f);Slider("Stick sensitivity",ref prefs.gain,.6f,1.6f);break;
+                case 4:
+                    if(Row("Left handed",prefs.leftHand))prefs.leftHand=!prefs.leftHand;
+                    Slider("Stick radius",ref prefs.stick,65,110);Slider("Stick X",ref prefs.stickX,118,232);Slider("Stick Y",ref prefs.stickY,605,670);
+                    Slider("Button size",ref prefs.buttons,.8f,1.12f);Slider("Inset",ref prefs.offsetX,0,66);Slider("Raise buttons",ref prefs.offsetY,0,36);Slider("Opacity",ref prefs.alpha,.35f,1);
+                    if(Row("Reset layout")){prefs.leftHand=false;prefs.stick=90;prefs.stickX=138;prefs.stickY=638;prefs.buttons=1;prefs.offsetX=prefs.offsetY=0;prefs.alpha=.9f;}
+                    break;
+                case 5:
+                    if(Row(prefs.vi?"Tiếng Việt":"English")){prefs.vi=!prefs.vi;RefreshFiles();}
+                    if(Row("High contrast",prefs.contrast))prefs.contrast=!prefs.contrast;
+                    if(Row("Reduce motion",prefs.quietCamera))prefs.quietCamera=!prefs.quietCamera;
+                    Slider("Text size",ref prefs.type,.9f,1.18f);Slider("Interface scale",ref prefs.ui,.85f,1);Slider("Flash intensity",ref prefs.flash,0,1);break;
+            }
+        }
+    }
+}

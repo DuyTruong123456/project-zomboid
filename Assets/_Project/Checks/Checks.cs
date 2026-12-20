@@ -1,0 +1,65 @@
+using System;
+namespace Greywood
+{
+    public static class Checks
+    {
+        static void Require(bool ok,string name)
+        {
+            if(!ok) throw new Exception("Failed: "+name);
+        }
+        public static void Run()
+        {
+            FirstNight.Play();
+            var tension=new Expedition{X=8};
+            tension.enemies.Clear();
+            tension.Suspense(4);
+            Require(tension.events==1 && tension.shock>0,"road cue");
+            tension.X=12; tension.Suspense(1);
+            Require(tension.events==1 && tension.shock==0,"cooldown and completion");
+            tension.Suspense(8);
+            Require(tension.events==3 && tension.enemies.Count==1,"clinic encounter");
+            Require(tension.Range(tension.enemies[0].x,tension.enemies[0].z)>21,"clinic response off screen");
+            tension.enemies[0].x=17;tension.enemies[0].z=2;
+            tension.enemies[0].intent=Intent.Hunt;
+            tension.Suspense(.05f);
+            Require(tension.shock==0,"cancel during combat");
+            tension.X=0; tension.Kit=true; tension.Suspense(9);
+            Require(tension.events==7,"home event");
+            var inv=new Pack();
+            Require(inv.Add(Item.Wood,4),"stack");
+            inv.Move(0,7,true);
+            Require(inv.counts[0]==2 && inv.counts[7]==2,"split");
+            inv.Move(7,0,false);
+            Require(inv.counts[0]==4 && !inv.Add(Item.Wood,10) && inv.Load==8,"merge and weight");
+            Require(inv.Take(Item.Wood,3) && inv.Count(Item.Wood)==1 && inv.Valid(),"remove");
+            var g=new Expedition();
+            g.enemies.Clear();
+            var walker=new Infected(1,5,0);
+            g.enemies.Add(walker);
+            g.Think(.02f,false);
+            Require(walker.intent==Intent.Idle,"door blocks vision");
+            g.Noise(0,0,12,"gun");
+            Require(walker.intent==Intent.Investigate,"hearing");
+            walker.x=2;
+            g.Think(.02f,false);
+            Require(walker.intent==Intent.Hunt,"vision");
+            walker.x=5;
+            g.Think(.02f,false);
+            Require(walker.intent==Intent.Search,"last known position");
+            for(int i=0;i<270;i++) g.Think(.02f,false);
+            Require(walker.intent==Intent.Idle,"lost target");
+            walker.x=.7f; walker.z=0;
+            g.Think(.02f,false);Require(g.health==100 && walker.wind>0,"bite anticipation");
+            for(int i=0;i<22;i++)g.Think(.02f,false);
+            Require(g.health==88 && g.bleeding>0,"bite cooldown");
+            g.Advance(10);
+            Require(g.health<88 && g.thirst>37 && g.fatigue>22 && g.hunger>32,"needs and bleeding");
+            g.Consume(Item.Bandage); g.Consume(Item.Water); g.Consume(Item.Food);
+            Require(g.bleeding==0 && g.hunger==0 && g.thirst==0,"treatment");
+            g.Attack(false);
+            for(int i=0;i<30;i++) g.Think(.02f,false);
+            g.Attack(false);
+            Require(walker.intent==Intent.Dead && g.kills==1,"melee death");
+        }
+    }
+}

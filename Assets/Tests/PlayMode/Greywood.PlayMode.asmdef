@@ -1,0 +1,5 @@
+{
+  "name": "Greywood.PlayMode",
+  "references": ["Greywood.Runtime", "Unity.InputSystem"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

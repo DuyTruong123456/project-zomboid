@@ -1,0 +1,6 @@
+{
+  "name": "Greywood.EditMode",
+  "references": ["Greywood.Runtime"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"]
+}

@@ -1,0 +1,4 @@
+{
+  "name": "Greywood.Runtime",
+  "references": ["Unity.InputSystem","Unity.RenderPipelines.Universal.Runtime","Unity.RenderPipelines.Core.Runtime"]
+}

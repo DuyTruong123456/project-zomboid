@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+
+namespace Greywood
+{
+    public sealed partial class Expedition
+    {
+        public string callsign="Morgan";
+        public float elapsed,pressure=1;
+        public int difficulty,tracking,pin=-1;
+        public List<string> entries=new();
+        public int Stage=>!Kit?0:!Done?1:!rested?2:!transmitted?3:!pump?4:5;
+        public bool HasPin=>pin>=0 && pin<marks.Count;
+        public string Objective=>HasPin?marks[pin].text:HasGuide?TrailGuide.Name(guideTracking):StoryObjective;
+        string StoryObjective=>tracking switch {
+            1=>"Scout the county   "+explored.Count+" / 9",2=>"Clear walkers   "+Math.Min(kills,5)+" / 5",
+            _=>Stage==2 && boards==0 && bag.Count(Item.Wood)==0?"Find planks at the timber yard":Stage==3 && bag.Count(Item.Radio)==0?"Find a radio at West relay":Stage==3 && bag.Count(Item.Parts)<2?"Collect scrap for the radio":Goal.Split('·')[0].Trim()};
+        public bool Destination(out float x,out float z)
+        {
+            x=z=0;
+            if(HasPin){x=marks[pin].x;z=marks[pin].z;return true;}
+            if(HasGuide)return GuideSpot(guideTracking,out x,out z);
+            if(tracking!=0)return false;
+            switch(Stage)
+            {
+                case 0:x=14;break;
+                case 1:x=4;break;
+                case 2:if(boards>0){x=-2.9f;z=1.8f;}else if(bag.Count(Item.Wood)==0)z=14;else x=4;break;
+                case 3:if(bag.Count(Item.Radio)==0)x=-16;else if(bag.Count(Item.Parts)<2){x=16;z=-14;}break;
+                case 4:x=-16;z=14;break;
+                default:return false;
+            }
+            return true;
+        }
+        public void LogEntry(string value)
+        {
+            if(string.IsNullOrEmpty(value))return;
+            string line=$"{day:00}   {(int)minutes/60:00}:{(int)minutes%60:00}    {value}";
+            if(entries.Count>0 && entries[0]==line)return;
+            if(entries.Count>=80)entries.RemoveAt(entries.Count-1);
+            entries.Insert(0,line);
+        }
+        [NonSerialized] int lastStage=-1,lastKills,lastAreas;
+        [NonSerialized] public float eventTime;
+        [NonSerialized] public string eventText;
+        void Milestone(string value){LogEntry(value);eventText=value;eventTime=3;}
+        public void Progress()
+        {
+            if(lastStage>=0)
+            {
+                if(lastKills<5 && kills>=5){Milestone("Five walkers down");if(tracking==2)tracking=0;}
+                if(lastAreas<9 && explored.Count==9){Milestone("All sectors surveyed");if(tracking==1)tracking=0;}
+                if(Stage!=lastStage)Milestone(Stage==5?"Water restored":StoryObjective);
+            }
+            CheckFieldLeadPosition();
+            lastStage=Stage;lastKills=kills;lastAreas=explored.Count;
+        }
+    }
+}

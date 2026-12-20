@@ -1,0 +1,18 @@
+# Upgrade audit and first delivery
+
+The master brief is a backlog, not a mandate to replace working systems. This pass keeps the existing isometric camera, Greywood scene, input stack, authored fixtures, save format, and ten-minute day. See the [architecture record](Architecture.md), [world expansion](WorldExpansion.md), [settlement guide](Settlement.md), [field interface](FieldInterface.md), and [campus report](Campus.md) for the wider implementation and earlier verification.
+
+## What this pass verified
+
+* Campus exploration uses normal movement, fixtures, doors and stairs. Full scripted walks verify Willow Academy, Blackridge Prison and Galleria Mall from their front entrances to the claimed safehouse. They cover required items and room access, stairs, recruitment, accompanying followers and arrival. The quiet route runs isolate pathing. A second set activates authored infected with ordinary combat behavior and scripted aiming. All three survivors reached the safehouse. These deterministic tests do not establish combat balance or human usability.
+* **P0, fixed:** A player could descend while an upstairs recruit was more than 3.5 m away. Because the simulation skips residents on other floors, the recruit stopped following and was silently stranded. Normal descent now waits for the named survivor and checks the path to the player. The secondary **Leave behind** action allows an immediate escape without erasing the survivor or their progress. Recovery remains possible by returning and asking them to follow. The save format did not change.
+* **P1, fixed:** Campus spawn points could fall inside furniture, and the school could place its only upstairs encounter in the wing opposite the rescue. The town-center room rule also excluded the mall from interior encounters. School and mall rescue wings now get a concealed encounter with local fallback placement; the prison retains its Cell B threat. The mall encounter is checked for hidden placement and no duplicate after reload. There is no save schema change.
+* The standalone smoke test verifies rendering/streaming of all three buildings, rig settling and detachable sections. It is not a continuous player-input replay for the rescues.
+* The core regression suite also checks the original survival loop, procedural county approaches, vehicles, dismantling, persistence and settlement work. See the Unity reports for Edit and Play Mode coverage. Existing perf samples compare controlled simulation steps, not sustained Mac frame rate.
+
+## Next in priority order
+
+1. **P1, infected perception:** The core tests now cover loss and reacquisition of sight at a door, escort targeting, and floor isolation for attacks. Next quantify sound transfer at stairs and run a full rescue by hand with ambient events enabled before tuning difficulty.
+2. **P1, interactions:** Walk the same routes with controller and touch, and test the choices at crowded windows and stairs. Check from the actual input layer that the fast action and secondary-action menu are discoverable.
+3. **P2, atmosphere and community:** Profile spatial audio, occlusion and corpse pooling during a night rescue. Use the current scene and report the hardware, frame times and audio observations before adding more sustained effects. Then add one differentiated rescue scenario through the existing resident and journal rules.
+4. **P3, new content:** Elevators, CCTV, roof routes, additional events and voiced announcements need separate slices and verification. The current smoke test does not cover them. Do not bind new fixture IDs by reordering saved fixtures.

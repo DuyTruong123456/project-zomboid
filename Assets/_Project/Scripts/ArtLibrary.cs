@@ -1,0 +1,175 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Greywood
+{
+    // Share one material per finish across furniture, architecture and outfits.
+    sealed class ArtLibrary
+    {
+        readonly Material paint;
+        public Material BaseFinish=>paint;
+        readonly Dictionary<string,GameObject> originals=new();
+        readonly Dictionary<(string,int),Material> finishes=new();
+        readonly Dictionary<string,Texture2D> maps=new();
+        readonly Dictionary<int,Material> templates=new();
+        public ArtLibrary(Material surface) { paint=surface; }
+
+        static Color ColorOf(int hex)=>new Color32((byte)(hex>>16),(byte)(hex>>8),(byte)hex,255);
+        Material Surface(string key,int variant)
+        {
+            if(finishes.TryGetValue((key,variant),out var result)) return result;
+            string map=key;
+            int color=0xffffff;
+            float gloss=.19f,metal=0;
+            bool cut=false;
+            Color glow=Color.black;
+            switch(key)
+            {
+                case "Plaster":
+                    map=variant==0?"blue_plaster_weathered":variant==1?"painted_brick":
+                        variant%2==0?"rough_plaster_brick":"peeling_painted_wall";
+                    color=variant==0?0xabc2b7:variant==1?0xc7d0c1:0xd3bfa0; break;
+                case "Floor":
+                    map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
+                        variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
+                    color=0xcdbda8;break;
+                case "Panel": map="wood_plank_wall"; color=variant==0?0x617871:0x747366;break;
+                case "Enamel": map="plastered_wall_02"; color=0xe6deca;break;
+                case "Door": map="wood_plank_wall"; color=0xe49257;break;
+                case "Trim": map="wood_planks_dirt"; color=0x584438;break;
+                case "Grip": map="brown_leather"; color=0x604438;break;
+                case "Pack": map="denim_fabric"; color=0x997c56;break;
+                case "Pipe":map="rusty_painted_metal";color=0x53838c;break;
+                case "Steel":map=null;color=0x91a1aa;gloss=.48f;metal=.48f;break;
+                case "Rubber":map=null;color=0x283039;break;
+                case "Sage":map="denim_fabric";color=0x708753;break;
+                case "Lake":map=null;color=0x37779b;break;
+                case "Brass":map=null;gloss=.56f;metal=.47f;color=0xb58c53;break;
+                case "Glass":map=null;gloss=.8f;color=0x344b52;glow=new Color(.045f,.068f,.082f);break;
+                case "Shade":map=null;color=0x8e8876;break;
+                case "Rug":map="dirty_carpet";color=0xb3674c;break;
+                case "Braid":map="dirty_carpet";color=0xddb877;break;
+                case "Stripe":map="plastered_wall_02";color=0xc49443;break;
+                case "Chalk":map="plastered_wall_02";color=0xbdbca8;break;
+                case "AppleSkin":map=null;color=0xbb3020;gloss=.35f;break;
+                case "AppleStem":map=null;color=0x634226;gloss=.14f;break;
+                case "AppleLeaf":map=null;color=0x4f7836;gloss=.20f;break;
+                case "VenisonMeat":map=null;color=0x833b36;gloss=.31f;break;
+                case "VenisonFat":map=null;color=0xd9bda0;gloss=.21f;break;
+                case "FishBack":map=null;color=0x537a72;gloss=.38f;break;
+                case "FishBelly":map=null;color=0xc7d1bd;gloss=.28f;break;
+                case "FishFin":map=null;color=0x708d86;gloss=.16f;break;
+                case "FishEye":map=null;color=0x212b28;gloss=.42f;break;
+                case "Rescue":map=null;color=0xcc291e;glow=new Color(.36f,.02f,.005f);break;
+                case "leafy_grass":color=0x9a9c76;break;
+                case "worn_asphalt":color=0x939797;gloss=.28f;break;
+                case "concrete_pavement_02":color=0xb9b1a8;break;
+                case "Skin":map="skin";color=variant==0?0xedc4a6:0x9ba69e;break;
+                case "Hair_short04":map="hair_short04";color=0x615a4e;cut=true;break;
+                case "Hair_bob01":map="hair_bob01";color=0x342621;cut=true;break;
+                case "Teeth":map="teeth";color=0xc2b38f;break;
+                case "Cloth_tshirt":map="cloth_tshirt";color=variant==3?0x9e753c:0x62859b;break;
+                case "Eyebrow":map="eyebrow";cut=true;break;
+                case "Eye":case "Cornea":case "Iris": map="eye";gloss=.42f;break;
+                case "Hair_short02":map="hair_short02";color=variant==0?0x523521:0x63594b;cut=true;break;
+                case "Cloth_jeans":map="cloth_jeans";color=variant==0?0x879ca6:0x918580;break;
+                case "Cloth_boots":map="cloth_boots";color=0x7e6651;break;
+                case "Cloth_jacket":map="cloth_jacket";color=variant==0?0xffa04c:0x6c715c;break;
+                case "Cloth_hoodie":map="cloth_hoodie";color=variant==2?0xbe4837:0x728479;break;
+                case "Cloth_shirt":map="cloth_shirt";color=variant==3?0x5c564e:0xc4c1a6;break;
+                case "PH_street_lamp_01_1":case "PH_street_lamp_01_2":glow=Color.white;break;
+                case "PH_vintage_oil_lamp_2":glow=new Color(5,2,.6f);break;
+                case "PH_vintage_oil_lamp_0":glow=new Color(.44f,.16f,.02f);break;
+                case "PH_medical_box_0":color=0xf35c45;break;
+                case "PH_grass_medium_01_0":case "PH_fern_02_0":case "PH_weed_plant_02_0":
+                    cut=true;color=0xafaa85;break;
+                case "PH_pine_sapling_small_1":color=0x889b84;break;
+            }
+            if(variant<0){
+                if(key=="Skin")color=variant==-2?0xbb8366:variant==-11?0xc5a588:0xeac1a2;
+                if(variant==-11 && key=="Cloth_jeans")color=0x77765a;
+                if(key=="Cloth_jacket")color=variant switch {-1=>0x7ba966,-2=>0x547b99,-3=>0xc75040,-10=>0x754cb2,-11=>0x397e82,_=>0xbc9d5a};
+            }
+            if(variant>=10 && variant<=14)
+            {
+                if(key=="Skin") color=variant==10?0x889984:variant==11?0x91a5a3:variant==13?0xb7bcb0:variant==14?0x989990:0xa19a85;
+                else if(key=="Cloth_jeans" || key=="Cloth_boots")
+                    color=variant==10?0x6e5b42:variant==11?0x385c66:variant==13?0x8eaaa8:variant==14?0x403e4b:0x555254;
+                else if(key.StartsWith("Cloth_"))
+                    color=variant==10?0x617b49:variant==11?0x578e99:variant==13?0xb6d1c8:variant==14?0x5b6078:0xc58a40;
+            }
+            if(variant==16)
+            {
+                if(key=="Skin")color=0x839b90;
+                else if(key=="Cloth_jeans"||key=="Cloth_boots")color=0x4a5140;
+                else if(key.StartsWith("Cloth_"))color=0x456862;
+            }
+            if(variant==15)
+            {
+                if(key=="Skin")color=0xadb9bf;
+                else if(key=="Cloth_jeans"||key=="Cloth_boots")color=0x353942;
+                else if(key.StartsWith("Cloth_"))color=0x514451;
+            }
+            Texture2D Load(string id)
+            {
+                if(id==null) return null;
+                if(!maps.TryGetValue(id,out Texture2D tex)) maps[id]=tex=Resources.Load<Texture2D>("Art/Maps/"+id);
+                return tex;
+            }
+            var baseMap=Load(map);
+            var normal=map==null?null:Load(map+"_N");
+            if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
+            int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
+            if(!templates.TryGetValue(flags,out var template))
+                templates[flags]=template=flags==0?paint:Resources.Load<Material>("Art/Surface"+flags);
+            var mat=new Material(template){name=key,enableInstancing=true};
+            if(variant>0 && (key=="Skin" || key.StartsWith("Cloth_")))
+                mat.shader=Resources.Load<Shader>("Art/Decay");
+            mat.SetColor("_BaseColor",ColorOf(color));
+            mat.SetFloat("_Smoothness",gloss);
+            mat.SetFloat("_Metallic",metal);
+            if(baseMap) mat.SetTexture("_BaseMap",baseMap);
+            if(normal)
+            {
+                mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
+                mat.SetFloat("_BumpScale",.8f);
+            }
+            if(cut)
+            {
+                mat.SetFloat("_AlphaClip",1);mat.EnableKeyword("_ALPHATEST_ON");
+                mat.SetFloat("_Cutoff",.43f);mat.renderQueue=2450;
+            }
+            if(cut || key=="FishFin" || key.StartsWith("Cloth_") || key.StartsWith("PH_pine"))
+                mat.SetFloat("_Cull",(int)CullMode.Off);
+            if(glow!=Color.black) { mat.SetColor("_EmissionColor",glow);mat.EnableKeyword("_EMISSION"); }
+            finishes[(key,variant)]=mat;
+            return mat;
+        }
+        public Transform Place(string id,Vector3 pos,float yaw=0,float scale=1,int variant=0)
+        {
+            if(!originals.TryGetValue(id,out GameObject asset))
+                originals[id]=asset=Resources.Load<GameObject>("Art/Models/"+id);
+            var root=Object.Instantiate(asset,pos,Quaternion.Euler(0,yaw,0)).transform;
+            root.name=id;
+            root.localScale*=scale;
+            foreach(var r in root.GetComponentsInChildren<Renderer>(true))
+            {
+                var mats=r.sharedMaterials;
+                for(int j=0;j<mats.Length;j++) mats[j]=Surface(mats[j].name,variant);
+                r.sharedMaterials=mats;
+            }
+            return root;
+        }
+        public void LightLamps(float strength)
+        {
+            var amber=new Color(3.8f,2.28f,.9f)*strength;
+            finishes[("PH_street_lamp_01_1",0)].SetColor("_EmissionColor",amber);
+            finishes[("PH_street_lamp_01_2",0)].SetColor("_EmissionColor",amber);
+        }
+        public void Release()
+        {
+            foreach(var m in finishes.Values) Object.Destroy(m);
+        }
+    }
+}

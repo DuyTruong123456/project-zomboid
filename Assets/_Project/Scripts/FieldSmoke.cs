@@ -1,0 +1,2023 @@
+#if UNITY_STANDALONE_OSX && !UNITY_EDITOR
+using System.Collections;
+using System.IO;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+namespace Greywood
+{
+    public sealed partial class GameBootstrapper
+    {
+        IEnumerator Start()
+        {
+            bool regionalRecoverySmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-regionalRecoverySmoke");
+            bool districtReserveSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-districtReserveSmoke");
+            bool physicalRaidSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-physicalRaidSmoke");
+            bool guardReconSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-guardReconSmoke");
+            bool settlementCourierSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-settlementCourierSmoke");
+            bool forestWildlifeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-forestWildlifeSmoke");
+            bool passageSiegeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-passageSiegeSmoke");
+            bool pondHydrologySmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-pondHydrologySmoke");
+            bool mercyClinicSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyClinicSmoke");
+            bool residentTraumaSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentTraumaSmoke");
+            bool passengersSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-passengersSmoke");
+            bool merchantTrustSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-merchantTrustSmoke");
+            bool waterGridSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-waterGridSmoke");
+            bool hikerSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-hikerSmoke");
+            bool regionalSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-regionalSmoke");
+            bool stairAgentsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-stairAgentsSmoke");
+            bool stairSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-stairSmoke");
+            bool companionNeedsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-companionNeedsSmoke");
+            bool mireSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mireSmoke");
+            bool shadeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-shadeSmoke");
+            bool mistSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mistSmoke");
+            bool orchardFruitSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-orchardFruitSmoke");
+            bool nightWatchSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-nightWatchSmoke");
+            bool processionSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-processionSmoke");
+            bool guideSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-guideSmoke");
+            bool gazeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-gazeSmoke");
+            bool merchantBehaviorSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-merchantBehaviorSmoke");
+            bool fieldCampSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fieldCampSmoke");
+            bool barterSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-barterSmoke");
+            bool fishingSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fishingSmoke");
+            bool railYard=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-railYardSmoke");
+            bool residentGrowth=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-residentGrowthSmoke");
+            bool skills=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-skillsSmoke");
+            bool foxglove=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-foxgloveSmoke");
+            bool urbanInfected=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-urbanInfectedSmoke");
+            bool forestGoods=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-forestGoodsSmoke");
+            bool alarms=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-alarmsSmoke");
+            bool wounds=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-woundsSmoke");
+            bool crows=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-crowsSmoke");
+            bool crewSalvage=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-crewSalvageSmoke");
+            bool weather=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-weatherSmoke");
+            bool companion=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-companionSmoke");
+            bool roadside=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-roadsideSmoke");
+            bool distraction=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-distractionSmoke");
+            bool fieldBehavior=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldBehaviorSmoke");
+            bool reedwater=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-reedwaterSmoke");
+            bool expansion=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-expansionSmoke");
+            bool campus=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-campusSmoke");
+            bool police=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-policeSmoke");
+            bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
+            bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
+            bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
+            if(!regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            Application.runInBackground=true;
+            smoke=true;
+            string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");
+            Directory.CreateDirectory(output);
+            Debug.Log("Field captures "+output);
+            var kb=InputSystem.AddDevice<Keyboard>();smokeKeyboard=kb;
+            InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;yield return null;
+            IEnumerator KeyTap(Key key)
+            {
+                // Give a newly entered scene one neutral frame and explicitly
+                // select the disposable virtual keyboard before a press.
+                kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(key));yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+            }
+            IEnumerator Capture(string name,float delay=.36f)
+            {
+                yield return new WaitForSecondsRealtime(delay);
+                yield return new WaitForEndOfFrame();
+                var frame=ScreenCapture.CaptureScreenshotAsTexture();
+                File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
+                Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(regionalRecoverySmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Regional recovery smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740,X=0,Z=0,CameraX=0,CameraZ=0};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.camp.nextRaid=99;g.boards=2;g.Open=false;g.transmitted=true;
+                var watcher=g.camp.people[0];watcher.joined=watcher.seen=true;watcher.job=Duty.Guard;watcher.x=5;watcher.z=0;watcher.hunger=watcher.thirst=5;
+                Require(g.RecoveryLabel(4)=="Sheltered","secured staffed shelter is real early progress");
+                Enter(g);yield return KeyTap(Key.J);Require(mode==ScreenMode.Journal,"actual journal key");recoveryOpen=true;guideOpen=fieldLeadsOpen=false;recoveryDistrict=4;
+                yield return Capture("RegionalRecoveryEarly",.12f);
+                g.camp.water=2;g.camp.diesel=180;g.locker.Add(Item.Food,2);g.locker.Add(Item.Bandage,2);
+                int bayIndex=0;
+                foreach(var kind in new[]{Facility.Hearth,Facility.Garden,Facility.Generator,Facility.Infirmary,Facility.Beacon})
+                {var site=new Installation{kind=kind,bay=bayIndex,placed=true,worldX=-6-bayIndex%2*2,worldZ=-7+bayIndex/2*2};if(kind==Facility.Garden){site.crop=0;site.wet=60;}g.camp.sites.Add(site);bayIndex++;}
+                var medic=g.camp.people[2];medic.joined=medic.seen=true;medic.hp=100;medic.level=0;medic.job=Duty.Medic;medic.x=-5;medic.z=-5;medic.hunger=medic.thirst=5;
+                Require(g.RecoveryLabel(4)=="Stabilized"&&g.RecoveryDistrict(4).serviceCount>=4,"actual services and defense establish stability");
+                g.Advance(20);yield return Capture("RegionalRecoveryStabilized",.12f);
+                Show(ScreenMode.Map);yield return Capture("RegionalRecoverySurvey",.12f);
+                g.Open=true;Require(g.RecoveryLabel(4)=="Claimed","opening a vulnerable gate removes stability");
+                Show(ScreenMode.Journal);recoveryOpen=true;recoveryDistrict=4;yield return Capture("RegionalRecoverySecurityLost",.12f);
+                Debug.Log("Regional recovery smoke PASS: actual journal, secure staffed shelter, finite restored services, map state and lost security");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(districtReserveSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("District reserve smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=true,silence=999,minutes=740};g.enemies.Clear();g.Refresh(true);Enter(g);zoom=6.2f;
+                int roundsBefore=g.rounds;g.Attack(true,1,0);g.Think(.5f,false);g.Attack(true,1,0);
+                Require(g.rounds==roundsBefore-2&&g.districtNoise[4]>=22,"real gunfire increases district pressure");
+                g.Advance(20);int source=-1;
+                for(int n=0;n<9;n++)if(n!=4&&g.DistrictMaterialized(n)&&!g.explored.Contains(n)){source=n;break;}
+                Require(source>=0&&g.explored.Count==1,"adjacent finite reserve mobilizes before exploration");
+                int count=g.enemies.FindAll(e=>e.id>=1000+source*20&&e.id<1020+source*20).Count;
+                Require(count==County.Density[source],"materialized fixed population, no arbitrary spawn");
+                var migrant=g.enemies.Find(e=>e.regional.Active&&e.regional.destination==4);Require(migrant!=null,"actual incoming regional route");
+                Show(ScreenMode.Map);chartScale=2.8f;pan=Vector2.zero;yield return Capture("LatentDistrictNoiseSurvey",.14f);
+                float oldX=migrant.x,oldZ=migrant.z;g.Advance(100);
+                Require(Expedition.Distance(oldX,oldZ,migrant.x,migrant.z)>3,"actual reserve migrates along physical roads");
+                Show(ScreenMode.Play);g.X=g.CameraX=(source%3-1)*60;g.Z=g.CameraZ=(source/3-1)*60;g.Refresh(true);g.Travel(0);g.Plant();
+                Require(g.explored.Contains(source)&&g.enemies.FindAll(e=>e.id>=1000+source*20&&e.id<1020+source*20).Count==count,"actual exploration does not duplicate reserve");
+                yield return Capture("DistrictReserveDiscovered",.12f);
+                Show(ScreenMode.Map);chartScale=3.5f;pan=new Vector2(-g.X,g.Z)*chartScale;yield return Capture("DistrictReserveSurvey",.1f);
+                Debug.Log("District reserve smoke PASS: actual noise, finite offscreen population, physical migration, no duplicate on discovery");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(physicalRaidSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Physical raid smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=true,silence=999,day=2,minutes=750,X=0,Z=0,CameraX=0,CameraZ=0};
+                g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.camp.heat=35;g.camp.nextRaid=2;g.locker.Add(Item.Food,4);
+                var north=new Infected(1001,5,15);var south=new Infected(1002,6,-15);g.enemies.Add(north);g.enemies.Add(south);
+                g.Refresh(true);g.Advance(5);
+                Require(g.camp.physicalRaid&&g.camp.warning>0&&g.enemies.Count==2,"real wave recruited from fixed population");
+                Enter(g);zoom=6.1f;
+                yield return Capture("PhysicalRaidWarning",.1f);
+                float z=north.z;
+                for(int i=0;i<230&&north.z>3.2f;i++){g.Step(0,0,false,false,false,.05f);yield return null;}
+                Require(north.z<z-3&&g.enemies.Count==2,"existing infected actually walk toward the gate");
+                yield return Capture("PhysicalRaidApproachesGate",.1f);
+                // A disposable remote-defense view: time passage advances the
+                // same existing actors, not a separately generated attack.
+                g.X=g.CameraX=80;g.Z=g.CameraZ=80;g.Refresh(true);g.Advance(140);
+                Require(g.Open&&g.locker.Count(Item.Food)<4&&g.enemies.Count==2&&!g.camp.physicalRaid,"actual gate pressure and finite supplies loss");
+                g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);
+                yield return Capture("PhysicalRaidAftermath",.1f);
+                yield return KeyTap(Key.H);yield return Capture("PhysicalRaidRecord",.1f);
+                Debug.Log("Physical raid smoke PASS: finite existing infected, regional movement, real breach and stock loss, no phantom population");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(guardReconSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Guard reconnaissance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=750,X=5.2f,Z=-1,CameraX=5.2f,CameraZ=-1};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.camp.nextRaid=99;g.transmitted=true;
+                g.camp.sites.Add(new Installation{kind=Facility.Beacon,bay=0});
+                var watcher=g.camp.people[1];watcher.joined=watcher.seen=true;watcher.job=Duty.Guard;watcher.x=5.5f;watcher.z=-1;watcher.hunger=watcher.thirst=5;
+                g.enemies.Add(new Infected(9910,11,-1));g.enemies.Add(new Infected(9911,12,1));g.Refresh(true);g.Advance(5);
+                Require(g.camp.watchCount==2&&g.enemies.Count==2&&g.GuardWatchLabel(g.camp).Contains("infected E"),"actual two visible infected east; no spawn");
+                Enter(g);zoom=6.6f;yield return Capture("GuardActualSightings",.1f);
+                yield return KeyTap(Key.M);Require(mode==ScreenMode.Map,"actual map opens");
+                chartScale=10;pan=new Vector2(-g.X,g.Z)*chartScale;yield return Capture("GuardWatchSurvey",.1f);
+                Show(ScreenMode.Play);g.X=g.CameraX=80;g.Z=g.CameraZ=80;g.Refresh(true);
+                g.Advance(5);Require(g.WatchAccessible(g.camp)&&g.WatchRecent(g.camp)&&g.camp.watchCount>=1,"distant radio report from actual guard");
+                yield return KeyTap(Key.N);Require(mode==ScreenMode.Camp,"actual camp dashboard key");section=0;yield return Capture("GuardRemoteRadioReport",.12f);
+                g.enemies.Clear();g.Advance(5);Require(g.camp.watchCount==0,"actual threats gone clears report");
+                yield return Capture("GuardAllClear",.1f);
+                Debug.Log("Guard reconnaissance smoke PASS: actual sentry, verified local sightings, directional HUD/map, remote radio and clearing threats");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(settlementCourierSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Settlement courier smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.camp.nextRaid=99;
+                var pumpHouse=g.ByKey(Expedition.PumpGridSource);g.X=g.CameraX=pumpHouse.x;g.Z=g.CameraZ=pumpHouse.z;g.Refresh(true);g.Establish();var receiver=g.Current;receiver.nextRaid=99;
+                Require(receiver.id==Expedition.PumpGridSource,"actual claimed receiving property");
+                g.selectedCamp=0;g.X=g.CameraX=6;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);
+                var p=g.camp.people[0];p.joined=p.seen=true;p.x=5.65f;p.z=0;p.homeId=0;p.hunger=p.thirst=5;
+                g.locker.Add(Item.Water,2);g.transmitted=true;Enter(g);zoom=6.5f;
+                yield return KeyTap(Key.N);Require(mode==ScreenMode.Camp,"actual camp menu");
+                section=6;courierMember=0;courierReceiver=receiver.id;courierMaterial=0;courierAmount=2;
+                yield return Capture("CourierDispatchOffer",.12f);
+                response=g.DispatchCourier(p,receiver.id,Item.Water,2);
+                Require(p.courier.Active&&g.locker.Count(Item.Water)==0&&receiver.stores.Count(Item.Water)==0,"actual finite dispatch");
+                Show(ScreenMode.Play);float startX=p.x,startZ=p.z;
+                for(int i=0;i<75;i++){g.Step(0,0,false,false,false,.05f);yield return null;}
+                Require(p.Gap(startX,startZ)>3&&p.courier.HasCargo,"courier physically leaves gate carrying cargo");
+                Require(GameObject.Find("Courier parcel")!=null,"real visible courier cargo");
+                yield return Capture("CourierWalkingRoad",.08f);
+                Show(ScreenMode.Map);chartScale=8;pan=new Vector2(6,-4)*chartScale;yield return Capture("CourierRadioMap",.12f);
+                Show(ScreenMode.Play);g.Advance(55);
+                Require(receiver.stores.Count(Item.Water)==2&&!p.courier.HasCargo,"actual remote arrival, no stock duplication");
+                g.Advance(80);Require(!p.courier.Active&&p.Gap(g.camp.GateX,g.camp.GateZ)<2,"physical return to origin");
+                g.selectedCamp=receiver.id;g.X=g.CameraX=receiver.X;g.Z=g.CameraZ=receiver.Z;g.Refresh(true);g.Travel(0);
+                Show(ScreenMode.Camp);section=0;yield return Capture("CourierSuppliesDelivered",.12f);
+                Debug.Log("Settlement courier smoke PASS: real camp dispatch, finite stock, physical path, radio map, delivery and return");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(forestWildlifeSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Forest wildlife smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=true,silence=999,minutes=740,X=-124,Z=73,CameraX=-124,CameraZ=73};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.Refresh(true);g.Travel(0);
+                g.enemies.RemoveAll(e=>!e.wildDeer);Require(g.enemies.Count==3&&g.surveyed.Contains(Expedition.WildlifeEncounter),"three finite forest deer");
+                var deer=g.enemies[0];float deerStartX=deer.x,deerStartZ=deer.z;
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();}
+                bool Vantage(float distance)
+                {
+                    // Use an actual visible outdoor vantage; the first fixed
+                    // angle can put the disposable player inside ranger cabin.
+                    for(int i=0;i<24;i++)
+                    {
+                        float angle=i*Mathf.PI*2/24;
+                        Stand(deer.x+distance*Mathf.Cos(angle),deer.z+distance*Mathf.Sin(angle));
+                        if(g.inside==null&&g.VisibleAt(deer.x,deer.z)&&g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.25f)&&g.Clear(g.X,g.Z,deer.x,deer.z))return true;
+                    }
+                    return false;
+                }
+                Require(Vantage(6.5f),"outdoor sightline to actual deer");
+                Enter(g);zoom=8.2f;
+                yield return Capture("AlderbreakWildDeer",.1f);
+                Require(GameObject.Find("Woodland deer")!=null&&GameObject.Find("Wild deer articulated neck")!=null,"actual articulated animal rigs");
+                int roundsBefore=g.rounds;g.Attack(true,g.X-deer.x,g.Z-deer.z);Require(g.rounds==roundsBefore-1,"actual deliberately missed gunshot");
+                for(int i=0;i<28;i++){g.Think(.05f,false);yield return null;}
+                Require(deer.wildFear>0&&Expedition.Distance(deerStartX,deerStartZ,deer.x,deer.z)>1.5f,"deer physically flees noise");
+                yield return Capture("AlderbreakHerdFlees",.1f);
+                Require(Vantage(.8f),"close sightline to deer");g.weaponDelay=0;int undeadKills=g.kills;g.Attack(true,deer.x-g.X,deer.z-g.Z);
+                Require(deer.hp<=0&&g.kills==undeadKills,"explicit hunt does not count as zombie kill");
+                Require(Vantage(.8f),"safe carcass approach");Require(g.ForestPrompt.Contains("Knife"),"tool requirement");
+                g.bag.Insert(Item.Knife,0);zoom=5.6f;
+                yield return KeyTap(Key.E);Require(g.WildlifeHarvesting,"actual E starts timed harvest");
+                yield return Capture("AlderbreakHarvesting",.1f);
+                float until=Time.realtimeSinceStartup+9;
+                while(Time.realtimeSinceStartup<until&&g.ForestBusy)yield return null;
+                Require(deer.wildHarvested&&g.bag.Count(Item.Venison)==2,"finite real venison");
+                yield return KeyTap(Key.Tab);Require(mode==ScreenMode.Pack,"actual pack key");
+                selected=System.Array.FindIndex(g.bag.ids,item=>item==(int)Item.Venison);
+                Require(selected>=0&&catalog.icons[(int)Item.Venison]!=null,"actual venison icon");
+                yield return Capture("AlderbreakVenisonPack",.1f);
+                Show(ScreenMode.Play);Stand(Foxglove.RingX,Foxglove.RingZ);g.bag.Add(Item.Wood);
+                yield return KeyTap(Key.E);Require(mode==ScreenMode.FieldFire,"actual E campfire");
+                fireResponse=g.TendFieldFire("Add fuel");Require(g.FieldFireLit,"real fuel");
+                int meals=g.bag.Count(Item.Ration);fireResponse=g.TendFieldFire("Cook game");
+                Require(g.bag.Count(Item.Venison)==1&&g.bag.Count(Item.Ration)==meals+1,"actual finite cooking");
+                yield return Capture("AlderbreakVenisonMeal",.1f);
+                Debug.Log("Forest wildlife smoke PASS: real deer herd/rigs, gunshot flight, explicit hunt, E harvest, new inventory art and field cooking");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(passageSiegeSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Passage siege smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=1050};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                var hospital=g.ByKey(Parcel.Mercy);var entrance=hospital.Find(Fixture.Door);
+                g.X=g.CameraX=entrance.X;g.Z=g.CameraZ=entrance.Z+1.1f;g.Refresh(true);g.Travel(0);g.bag.Add(Item.Wood,2);
+                g.Act(entrance,"Board");Require(entrance.state.boarded,"actual wood-paid hospital barricade");
+                Enter(g);zoom=4.8f;
+                var brute=new Infected(9911,entrance.X,entrance.Z-1.1f){brute=true};
+                g.enemies.Add(brute);g.enemies.Add(new Infected(9912,entrance.X-.48f,entrance.Z-1.1f));g.enemies.Add(new Infected(9913,entrance.X+.48f,entrance.Z-1.1f));
+                int roundsBefore=g.rounds;g.noticeTime=0;g.Attack(true,0,-1);
+                Require(g.rounds==roundsBefore-1,"actual shot draws the horde without shooting through solid barrier");
+                g.Think(.1f,false);
+                Require(entrance.state.barricadeIntegrity<100&&entrance.state.condition==100&&entrance.Solid,"three attackers damage real board layer");
+                yield return Capture("HospitalBarricadeUnderAttack",.05f);
+                Present();int doorChoice=choices.FindIndex(o=>o==entrance);
+                if(doorChoice>=0){choice=doorChoice;context=true;yield return Capture("HospitalBarricadeIntegrity",.05f);context=false;}
+                for(int i=0;i<240&&entrance.state.boarded;i++){g.Think(.1f,false);yield return null;}
+                Require(!entrance.state.boarded&&entrance.Solid&&entrance.state.condition>0,"boards fail first; real door remains an obstacle");
+                yield return Capture("HospitalDoorExposed",.08f);
+                for(int i=0;i<240&&!entrance.state.broken;i++){g.Think(.1f,false);yield return null;}
+                Require(entrance.state.broken&&!entrance.Solid&&g.Clear(entrance.X,entrance.Z-1.1f,entrance.X,entrance.Z+1.1f,movement:true),"door actually breaks and opens traversable passage");
+                g.X=g.CameraX=entrance.X;g.Z=g.CameraZ=entrance.Z+3.6f;g.Refresh(true);g.Travel(0);
+                for(int i=0;i<100&&brute.z<entrance.Z+.4f;i++){g.Think(.05f,false);yield return null;}
+                Require(brute.z>entrance.Z+.1f,"infected actually walks through destroyed door");
+                yield return Capture("HospitalHordeBreaches",.1f);
+                g.enemies.Clear();g.X=g.CameraX=entrance.X;g.Z=g.CameraZ=entrance.Z+1.1f;g.Refresh(true);g.bag.Add(Item.Parts);
+                int scrap=g.bag.Count(Item.Parts);g.Act(entrance,"Repair");
+                Require(!entrance.state.broken&&entrance.state.condition==100&&g.bag.Count(Item.Parts)==scrap-1,"actual repair consumes scrap");
+                g.Act(entrance,"Close");Require(entrance.Solid,"repaired door secures room");
+                yield return Capture("HospitalRepairedDoor",.1f);
+                Debug.Log("Passage siege smoke PASS: real shot, three attackers, separate board and door integrity, physical breach, finite repair");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(pondHydrologySmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pond hydrology smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=455,pondLevel=20};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                void Stand(float a,float b){g.X=g.CameraX=a;g.Z=g.CameraZ=b;g.Refresh(true);g.Travel(0);g.Plant();}
+                Stand(Reedwater.X+3.6f,Reedwater.Z);Enter(g);zoom=10.5f;
+                Require(g.PondLevelLabel=="Low water"&&Reedwater.Pier(g.X,g.Z)&&!g.ShoreWading,"low water and safe boardwalk");
+                yield return Capture("ReedwaterLowWater",.15f);
+                float oldScale=reedwaterWetFringe.localScale.x;
+                g.pondLevel=70;g.Advance(135);Require(g.pondLevel>=75&&g.PondLevelLabel=="High water","actual sustained rain raises the pond");
+                yield return Capture("ReedwaterHighWater",.15f);
+                Require(reedwaterWetFringe.localScale.x>oldScale+.09f&&reedwaterGauge.text=="HIGH WATER"&&!g.ShoreWading,"rendered shoreline and gauge change; pier remains dry");
+                double a=System.Math.PI/2;
+                float shoreZ=Reedwater.Z+Reedwater.RZ*Reedwater.ShoreShape(a)*1.025f;
+                Stand(Reedwater.X,shoreZ);g.wetness=0;zoom=5.9f;
+                Require(g.ShoreWading,"actual new flooded fringe");
+                for(int i=0;i<16;i++)g.Step(0,0,false,false,false,.05f);
+                Require(g.wetness>0,"real wetness from the expanded shore");
+                yield return Capture("ReedwaterFloodedFringe",.1f);
+                float mudZ=Reedwater.Z+Reedwater.RZ*Reedwater.ShoreShape(a)*(g.PondWaterline+.05f);
+                Stand(Reedwater.X,mudZ);Require(g.ShoreMud&&!g.ShoreWading,"real soft mud outside waterline");
+                yield return Capture("ReedwaterShoreMud",.1f);
+                Show(ScreenMode.Map);chartScale=8;pan=new Vector2(-Reedwater.X,Reedwater.Z)*chartScale;
+                yield return Capture("ReedwaterHighWaterSurvey",.12f);
+                float before=g.pondLevel;g.Advance(120);Require(g.pondLevel<before-3,"dry weather lowers water");
+                Debug.Log("Pond hydrology smoke PASS: visible rising shore, working gauge, new wetness and mud, dry boardwalk and weather time passage");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(mercyClinicSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mercy clinic smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.camp.claimed=true;
+                var hospital=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);
+                void At(Fitting o)
+                {
+                    float a=o.X,b=o.Z+(SecurityAlarms.Is(o)?.72f:-.65f);
+                    if(!o.house.Contains(a,b)){a=o.X+(o.X>o.house.x?-.65f:.65f);b=o.Z;}
+                    g.level=o.house.Level;g.X=g.CameraX=a;g.Z=g.CameraZ=b;g.Refresh(true);g.Travel(0);g.Plant();
+                }
+                void Use(Fitting o,string action){At(o);g.Act(o,action);}
+                Use(hospital.Find(Fixture.Note),"Inspect");Use(ward.Find(Fixture.Panel),"Switch on");Use(ward.Find(Fixture.Medicine),"Release");
+                Require(g.pharmacyOpened&&g.AlarmLive(g.AlarmAt(ward.id)),"actual staff pass, breaker and pharmacy unlock");
+                Use(g.AlarmAt(ward.id),"Isolate alarm");Require(g.AlarmIsolated(ward.id),"actual alarm isolation");
+                Enter(g);zoom=5.6f;yield return Capture("MercyPharmacySecured",.1f);
+                g.level=0;g.X=g.CameraX=hospital.x;g.Z=g.CameraZ=hospital.z;g.Refresh(true);g.Establish();var source=g.Current;
+                Require(source.id==Parcel.Mercy,"actual claimed hospital");
+                g.bag=new Pack{limit=90};g.bag.Add(Item.Parts,6);g.bag.Add(Item.Wood,6);g.bag.Add(Item.Cloth,2);g.bag.Add(Item.Herbs);
+                var mercyStation=new Installation{kind=Facility.Infirmary,bay=0,placed=true,worldX=34,worldZ=35};
+                Require(g.CheckSite(mercyStation)=="","legal infirmary location");source.sites.Add(mercyStation);
+                var generator=new Installation{kind=Facility.Generator,bay=1,placed=true,worldX=34,worldZ=49};
+                Require(g.CheckSite(generator)=="","legal generator location");source.sites.Add(generator);source.diesel=180;source.water=2;source.nextRaid=99;
+                var medic=g.camp.people[2];medic.joined=medic.seen=true;medic.x=35.5f;medic.z=38;medic.hp=100;medic.homeId=source.id;medic.hunger=medic.thirst=5;medic.job=Duty.Medic;
+                g.X=g.CameraX=38;g.Z=g.CameraZ=37;g.Refresh(true);
+                yield return KeyTap(Key.N);Require(mode==ScreenMode.Camp,"actual camp menu");section=2;bay=0;
+                yield return Capture("MercyClinicRestorationOffer",.1f);
+                response=g.InstallMercyClinic(mercyStation);Require(g.mercyClinicInstalled,"actual workbench installation");
+                Show(ScreenMode.Play);
+                for(int i=0;i<220&&g.MercyClinicBlocker.Length>0;i++){g.Step(0,0,false,false,false,.05f);yield return null;}
+                Require(g.MercyClinicBlocker.Length==0,"assigned medic actually reached station");
+                yield return Capture("MercyMedicAtWorkbench",.12f);
+                yield return KeyTap(Key.N);section=2;bay=0;response=g.QueueMercyClinic(mercyStation);
+                Require(g.mercyClinicPending&&source.water==1&&g.bag.Count(Item.Cloth)==0&&g.bag.Count(Item.Herbs)==0,"finite paid batch");
+                g.Advance(30);Require(g.mercyClinicWork>29&&source.stores.Count(Item.Bandage)==0,"partial powered work");
+                yield return Capture("MercyMedicalBatchRunning",.1f);
+                Show(ScreenMode.Play);Use(ward.Find(Fixture.Panel),"Switch off");g.Advance(20);
+                Require(g.mercyClinicWork>29&&g.mercyClinicWork<31,"real breaker outage pauses batch");
+                Use(ward.Find(Fixture.Panel),"Switch on");g.Advance(30);
+                Require(!g.mercyClinicPending&&g.mercyClinicBatches==1&&source.stores.Count(Item.Bandage)==2&&source.stores.Count(Item.Antiseptic)==1,"completed finite output");
+                g.level=0;g.X=g.CameraX=38;g.Z=g.CameraZ=37;g.Refresh(true);
+                Show(ScreenMode.Camp);section=2;bay=0;yield return Capture("MercyMedicalHubOnline",.15f);
+                Show(ScreenMode.Map);chartScale=8;pan=new Vector2(-hospital.x,hospital.z)*chartScale;yield return Capture("MercyMedicalHubMap",.12f);
+                Debug.Log("Mercy clinic smoke PASS: actual pharmacy and alarm, claim, live medic, paid ingredients, breaker outage and finite supplies");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(residentTraumaSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident trauma smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,minutes=750,silence=999,X=8,Z=20,CameraX=8,CameraZ=20};
+                g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.camp.nextRaid=99;g.Refresh(true);g.obstacles.Clear();
+                var p=g.camp.people[0];p.joined=p.seen=p.team=true;p.order=Order.Stay;p.x=8;p.z=24;p.hunger=p.thirst=5;
+                Enter(g);zoom=5.2f;
+                g.enemies.Add(new Infected(999,8,24.6f));g.Think(.05f,false);
+                Require(p.hp<100&&p.bleedRate>0&&p.woundSeverity>0,"real infected injury");
+                g.enemies.Clear();g.X=g.CameraX=p.x+.8f;g.Z=g.CameraZ=p.z;g.Refresh(true);
+                yield return Capture("CompanionBleeding",.12f);
+                yield return KeyTap(Key.N);Require(mode==ScreenMode.Camp,"actual roster key");section=4;SelectMember(0);
+                yield return Capture("CompanionWoundRoster",.12f);
+                int band=g.bag.Count(Item.Bandage);response=g.Supply(p,Item.Bandage);
+                Require(p.bleedRate==0&&g.bag.Count(Item.Bandage)==band-1&&p.woundDressing>0,"real bandage stops bleeding");
+                Show(ScreenMode.Play);yield return Capture("CompanionDressed",.14f);
+                g.X=g.CameraX=-6;g.Z=g.CameraZ=-4;g.Open=true;g.camp.water=1;g.locker=new Pack{limit=90};g.locker.Add(Item.Bandage);
+                var site=new Installation{kind=Facility.Infirmary,bay=0,placed=true,worldX=-6,worldZ=-7};g.camp.sites.Add(site);
+                p.team=false;p.x=-10;p.z=-4;p.hp=55;p.bleedRate=.5f;p.woundSeverity=70;p.job=Duty.Farmer;
+                var medic=g.camp.people[2];medic.joined=medic.seen=true;medic.x=-7.5f;medic.z=-7;medic.hp=100;medic.hunger=medic.thirst=5;medic.job=Duty.Medic;
+                g.Refresh(true);zoom=5.9f;
+                float distance=p.Gap(site.X,site.Z);
+                for(int i=0;i<10;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.Gap(site.X,site.Z)<distance&&g.locker.Count(Item.Bandage)==1,"patient approaches clinic without teleport or premature consumption");
+                yield return Capture("PatientWalksToAidStation",.05f);
+                for(int i=0;i<300&&g.locker.Count(Item.Bandage)>0;i++){g.Step(0,0,false,false,false,.05f);yield return null;}
+                Require(p.bleedRate==0&&p.hp>90&&p.woundSeverity<25&&g.camp.water==0&&g.locker.Count(Item.Bandage)==0,"real triage consumes safe water and bandage");
+                yield return Capture("ClinicTreatedPatient",.1f);
+                Show(ScreenMode.Camp);section=3;SelectMember(0);yield return Capture("ClinicRecoveryRoster",.1f);
+                Debug.Log("Resident trauma smoke PASS: infected wound, actual roster, finite bandage, visible treatment, physical patient and medic triage");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(passengersSmoke)
+            {
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Passenger smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                var g=new Expedition{scares=false,X=5.1f,Z=6,CameraX=5.1f,CameraZ=6,minutes=740,silence=999};
+                g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.Refresh(true);
+                var v=g.fleet[0];var p=g.camp.people[0];var q=g.camp.people[1];
+                p.joined=p.team=p.seen=true;p.order=Order.Follow;p.x=8.55f;p.z=5.4f;
+                q.joined=q.team=q.seen=true;q.order=Order.Follow;q.x=4.85f;q.z=8f;
+                Enter(g);zoom=4.8f;
+                yield return KeyTap(Key.E);Require(g.driver==v.id && g.WaitingPassengers>0,"E queues physical boarding");
+                yield return Capture("PassengerBoarding",.05f);
+                float until=Time.realtimeSinceStartup+12;
+                while(Time.realtimeSinceStartup<until && g.WaitingPassengers>0)yield return null;
+                Require(g.PassengerCount==2 && p.ride.seat!=q.ride.seat,"two distinct seats reached physically");
+                yield return KeyTap(Key.R);Require(v.running,"actual engine key");
+                float z=v.z;
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W));
+                until=Time.realtimeSinceStartup+6;
+                while(Time.realtimeSinceStartup<until && v.z<z+6)yield return null;
+                Require(v.z>z+4 && v.Contains(p.x,p.z,0) && v.Contains(q.x,q.z,0),"actual W carries both passengers");
+                yield return Capture("PassengersOnRoad",.02f);
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.Space));
+                until=Time.realtimeSinceStartup+7;
+                while(Time.realtimeSinceStartup<until && Mathf.Abs(v.speed)>.25f)yield return null;
+                Require(Mathf.Abs(v.speed)<=.35f,"actual brake");
+                yield return KeyTap(Key.E);Require(g.driver==0,"actual E exit");
+                until=Time.realtimeSinceStartup+8;
+                while(Time.realtimeSinceStartup<until && (p.ride.Active||q.ride.Active))yield return null;
+                Require(!p.ride.Active&&!q.ride.Active&&!v.Contains(p.x,p.z,0)&&!v.Contains(q.x,q.z,0),"two real safe exits");
+                yield return Capture("PassengersExited",.1f);
+                Debug.Log("Passenger smoke PASS: E boarding, two physical seats, R ignition, W transport, braking and safe exits");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(merchantTrustSmoke)
+            {
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Merchant trust smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                var g=new Expedition{scares=false,minutes=750,silence=999};
+                g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.X=g.CameraX=OrchardTrade.X;g.Z=g.CameraZ=OrchardTrade.Z-16;g.Refresh(true);g.Travel(0);
+                g.X=g.CameraX=OrchardTrade.X-1.5f;g.Z=g.CameraZ=OrchardTrade.Z;g.Refresh(true);g.Travel(0);Enter(g);zoom=5.2f;
+                g.bag.Add(Item.Parts,4);g.bag.Add(Item.Wood);g.bag.Add(Item.Water,2);
+                Require(g.CanTrade&&g.traderTrust==0,"initial contact");
+                yield return KeyTap(Key.E);Require(mode==ScreenMode.Trade,"actual E trade");
+                yield return Capture("RowanWaryTrade");
+                tradeResponse=g.Exchange(0);Require(g.traderTrust==1&&g.CanDeliverTraderRelief,"trust from finite trade");
+                yield return Capture("RowanReliefRequest",.15f);
+                int water=g.bag.Count(Item.Water),band=g.bag.Count(Item.Bandage),fuel=g.bag.Count(Item.Fuel);
+                tradeResponse=g.DeliverTraderRelief();
+                Require(g.traderReliefDone && g.traderTrust==3 && g.bag.Count(Item.Water)==water-2 && g.bag.Count(Item.Bandage)==band-1 && g.bag.Count(Item.Fuel)==fuel+1,"real aid and durable trade consequence");
+                Require(g.DeliverTraderRelief()=="Relief already delivered","no repeated reward");
+                yield return Capture("RowanAllied",.15f);
+                g.day++;g.minutes=750;
+                Require(g.TradeCost(0)==1 && g.TradeRemaining(0)==1,"next-day reduced finite price");
+                int scrap=g.bag.Count(Item.Parts);tradeResponse=g.Exchange(0);
+                Require(g.bag.Count(Item.Parts)==scrap-1 && g.TradeRemaining(0)==0,"discount pays actual inventory");
+                yield return Capture("RowanAllyDiscount",.15f);
+                Debug.Log("Merchant trust smoke PASS: real E barter, earned trust, atomic relief delivery, lasting discount, finite daily offer");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(waterGridSmoke)
+            {
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Municipal water smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                var g=new Expedition{scares=true,silence=999,minutes=740,transmitted=true,pump=true};
+                for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.enemies.Clear();g.camp.claimed=true;
+                var lot=g.ByKey(Expedition.PumpGridSource);
+                g.X=g.CameraX=lot.x;g.Z=g.CameraZ=lot.z;g.Refresh(true);g.Travel(0);g.Establish();
+                var source=g.Current;
+                source.sites.Add(new Installation{kind=Facility.Generator,bay=0,placed=true,worldX=source.X+5,worldZ=source.Z+4});source.diesel=180;
+                var worker=g.camp.people[3];worker.joined=true;worker.homeId=source.id;worker.level=0;
+                var sink=lot.Find(Fixture.Sink);worker.x=sink.X+1.25f;worker.z=sink.Z;
+                g.Assign(worker,Duty.Water);
+                Require(g.WaterGridReady,"secured, powered and staffed source");
+                Enter(g);zoom=5.25f;
+                yield return Capture("MunicipalPumpWorker",.16f);
+                // Disposable test player returns to the receiving settlement.
+                g.selectedCamp=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();
+                g.camp.sites.Add(new Installation{kind=Facility.Collector,bay=0,placed=true,worldX=-6,worldZ=-7});
+                g.bag.Add(Item.Parts,2);g.bag.Add(Item.Wood,1);
+                yield return KeyTap(Key.N);Require(mode==ScreenMode.Camp,"actual camp key");
+                section=2;yield return Capture("WaterGridConnectionOffer");
+                response=g.WaterGridConnect();Require(g.WaterGridConnected(g.camp),"actual link and cost consumed");
+                yield return Capture("MunicipalGridConnected",.15f);
+                int rate=g.WaterGridRate;g.Advance(60);
+                Require(source.raw+g.camp.raw==rate && g.camp.raw>0 && source.raw>0 && g.camp.water==0 && source.water==0,"finite raw liters distributed");
+                Require(g.districtNoise[4]>0 && source.diesel<180,"running consumes fuel and produces noise");
+                yield return Capture("MunicipalWaterDelivered",.15f);
+                int before=g.waterGridDelivered;lot.Find(Fixture.Door).state.open=true;g.Advance(60);
+                Require(!g.WaterGridReady && g.waterGridDelivered==before,"actual unsafe source stops supply");
+                yield return Capture("MunicipalGridOffline",.15f);
+                Debug.Log("Municipal water smoke PASS: staffed source, real camp menu, installed link, finite raw delivery, generator fuel, district noise and security outage");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(hikerSmoke)
+            {
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Hiker rescue smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                var g=new Expedition{minutes=740,scares=false,silence=999};
+                for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.enemies.Clear();g.camp.claimed=true;
+                g.X=g.CameraX=Reedwater.CabinX;g.Z=g.CameraZ=Reedwater.CabinZ;g.Refresh(true);g.Travel(0);
+                g.Establish();Require(g.Current.id==Reedwater.Cabin,"claimed local shelter");
+                var p=g.Hiker;
+                g.X=g.CameraX=p.x+.76f;g.Z=g.CameraZ=p.z;g.Refresh(true);g.Travel(0);Enter(g);zoom=4.65f;
+                Require(g.HikerUrgent,"distress deadline");
+                yield return Capture("WildernessHikerSignal",.15f);
+                yield return KeyTap(Key.E);
+                Require(mode==ScreenMode.Camp && p.talked && member==HikerRescue.Index,"actual E reaches new hiker roster");
+                yield return Capture("HikerDistressRoster");
+                int before=g.bag.Count(Item.Bandage);response=g.Recruit(p,"Help");
+                Require(p.aided && g.bag.Count(Item.Bandage)==before-1 && !g.HikerUrgent,"real aid consumed");
+                yield return Capture("HikerFirstAid",.20f);
+                response=g.Recruit(p,"Follow");Require(p.escort && p.homeId==Reedwater.Cabin,"recruited toward cabin");
+                Show(ScreenMode.Play);zoom=5.5f;
+                IEnumerator Walk(float x,float z)
+                {
+                    for(int frame=0;frame<500 && g.Range(x,z)>.24f;frame++)
+                    {
+                        float dx=x-g.X,dz=z-g.Z,l=Mathf.Sqrt(dx*dx+dz*dz);
+                        g.Step((dx+dz)*.707107f/l,(dz-dx)*.707107f/l,false,false,false,1f/30);
+                        yield return null;
+                    }
+                    g.Plant();
+                    for(int frame=0;frame<180 && p.escort && p.Gap(g.X,g.Z)>3.3f;frame++){g.Step(0,0,false,false,false,1f/30);yield return null;}
+                    Require(g.Range(x,z)<.4f && p.Gap(g.X,g.Z)<3.5f,"physical trail approach");
+                }
+                var door=g.ByKey(Foxglove.Hut).Find(Fixture.Door);
+                yield return Walk(-143,door.Z+.72f);g.Act(door,"Open");Require(door.state.open,"door");
+                yield return Walk(-143,81.2f);yield return Walk(-142.2f,77.9f);yield return Walk(-136,74.1f);
+                yield return Capture("HikerForestEscort",.12f);
+                yield return Walk(-132.6f,71.5f);yield return Walk(-129.2f,72.7f);yield return Walk(-124.8f,72.9f);
+                yield return Walk(g.Current.GateX,g.Current.GateZ);
+                for(int frame=0;frame<180 && !p.joined;frame++)yield return null;
+                Require(p.joined && !p.escort && p.homeId==Reedwater.Cabin && p.Skill(Duty.Scavenger)==3,"living community recruit and profession");
+                yield return Capture("HikerRangerArrival",.12f);
+                Debug.Log("Hiker rescue smoke PASS: real distress, E dialogue, finite aid, physical forest trail escort, local outpost registration and scavenger profession");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(regionalSmoke)
+            {
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Regional smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                var g=new Expedition{minutes=740,scares=true,silence=999,X=8,Z=0,CameraX=8,CameraZ=0};
+                for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.enemies.Clear();
+                var a=new Infected(1060,-60,-15);var b=new Infected(1061,-60,-18);
+                g.enemies.Add(a);g.enemies.Add(b);g.Refresh(true);g.Travel(0);g.Advance(1);Enter(g);
+                int before=g.rounds;
+                g.Attack(true,1,0);g.weaponDelay=0;g.Attack(true,1,0);
+                Require(g.rounds==before-2 && g.districtNoise[4]>20,"actual gunfire creates district pressure");
+                g.Advance(20);
+                Require(a.regional.Active || b.regional.Active,"noise starts a real migration");
+                var e=a.regional.Active?a:b;
+                float x=e.x,z=e.z;
+                for(int i=0;i<15;i++)g.Advance(4);
+                Require(e.regional.Active && Expedition.Distance(x,z,e.x,e.z)>10,"offscreen route progressed");
+                Require(g.enemies.FindAll(v=>v.id==1060||v.id==1061).Count==2,"preserved actor identity");
+                yield return KeyTap(Key.M);Require(mode==ScreenMode.Map,"map key");chartScale=2.32f;pan=Vector2.zero;
+                yield return Capture("DistrictNoisePressureMap");
+                yield return KeyTap(Key.M);Require(mode==ScreenMode.Play,"return to game");
+                // Move the disposable smoke survivor behind the approaching group.
+                g.X=g.CameraX=e.x-10;g.Z=g.CameraZ=e.z;g.Refresh(true);g.Travel(0);g.Plant();
+                zoom=9.1f;x=e.x;z=e.z;
+                yield return new WaitForSecondsRealtime(1.15f);
+                Require(Expedition.Distance(x,z,e.x,e.z)>.5f && e.regional.Active,"actual local movement resumes");
+                Require(e.regional.observed,"visible movement cue");
+                yield return Capture("RegionalRoadMigration",.1f);
+                Debug.Log("Regional migration smoke PASS: gunfire pressure, persistent real infected IDs, coarse road movement, active local travel and county map");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(stairAgentsSmoke)
+            {
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Stair agents smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                Expedition Setup(out Parcel site,out Fitting a,out Fitting b)
+                {
+                    var g=new Expedition{scares=false,silence=999,minutes=750};
+                    g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                    site=g.ByKey(Parcel.Mercy);a=site.Find(Fixture.Stairs);b=site.above.Find(Fixture.Stairs);
+                    g.X=g.CameraX=a.X;g.Z=g.CameraZ=a.Z;g.Refresh(true);g.Travel(0);
+                    return g;
+                }
+                IEnumerator Hold(Key a,Key b,int frames)
+                {
+                    InputSystem.QueueStateEvent(kb,new KeyboardState(a,b));
+                    for(int i=0;i<frames;i++)yield return null;
+                    InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;yield return null;
+                }
+                var g=Setup(out var hospital,out var origin,out var landing);
+                var p=g.camp.people[0];p.joined=p.team=p.seen=true;p.order=Order.Follow;p.level=0;p.x=origin.X-.85f;p.z=origin.Z;
+                Enter(g);zoom=4.85f;
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D));
+                for(int i=0;i<600 && !(g.WalkingStairs && p.stair.InFlight && p.stair.progress>.15f);i++)yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Require(g.WalkingStairs && p.stair.InFlight && p.level==0,"companion physically starts same flight");
+                Require(game.SeeStairAgent(p.stair) && game.AgentStairHeight(p.stair)>0,"companion stairs rendered at positive height");
+                yield return Capture("CompanionClimbing",.10f);
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D));
+                for(int i=0;i<900 && g.WalkingStairs;i++)yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Require(g.level==hospital.above.Level && p.level==0,"no instant companion transfer");
+                yield return Hold(Key.A,Key.W,32);
+                for(int i=0;i<900 && p.level==0;i++)yield return null;
+                Require(p.level==hospital.above.Level && !p.stair.Active,"companion completes route at clear landing");
+                yield return Capture("CompanionAtLanding",.10f);
+                g=Setup(out hospital,out origin,out landing);
+                var e=new Infected(9870,origin.X-.85f,origin.Z){level=0,intent=Intent.Hunt,memory=5};
+                g.enemies.Add(e);Enter(g);zoom=4.85f;
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D));
+                for(int i=0;i<650 && !(g.WalkingStairs && e.stair.InFlight && e.stair.progress>.16f);i++)yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Require(g.WalkingStairs && e.stair.InFlight && e.level==0 && game.SeeStairAgent(e.stair),"pursuer physically climbs");
+                yield return Capture("InfectedOnTheStairs",.10f);
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D));
+                for(int i=0;i<900 && g.WalkingStairs;i++)yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Require(g.level==hospital.above.Level && e.level==0,"pursuer remains in transit");
+                yield return Hold(Key.A,Key.W,32);
+                for(int i=0;i<900 && e.level==0;i++)yield return null;
+                Require(e.level==hospital.above.Level && !e.stair.Active,"infected reaches upper ward");
+                yield return Capture("InfectedUpperWard",.10f);
+                Debug.Log("Stair agents smoke PASS: companion and pursuer walk the actual flight, render at height and reach a cleared landing");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(stairSmoke)
+            {
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Stair smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                var g=new Expedition{scares=false,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                var hospital=g.ByKey(Parcel.Mercy);
+                var a=hospital.Find(Fixture.Stairs);var b=hospital.above.Find(Fixture.Stairs);
+                g.X=g.CameraX=a.X;g.Z=g.CameraZ=a.Z-.35f;g.Refresh(true);g.Travel(0);
+                Enter(g);zoom=4.6f;yield return null;kb.MakeCurrent();
+                // The isometric input vector W+D travels north; E is never pressed.
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D));
+                for(int i=0;i<120 && !g.WalkingStairs;i++)yield return null;
+                Require(g.WalkingStairs,"walk onto hospital stairs");
+                for(int i=0;i<600 && g.stairProgress<.45f;i++)yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;yield return null;
+                Require(g.level==0 && g.WalkingStairs && FloorHeight>1,"continuous midflight");
+                float height=FloorHeight;yield return Capture("HospitalMidStair",.25f);
+                Require(Mathf.Abs(FloorHeight-height)<.01f,"stop midway");
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D));
+                for(int i=0;i<900 && g.WalkingStairs;i++)yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Require(g.level==hospital.above.Level && !g.WalkingStairs,"physical upper landing");
+                yield return Capture("HospitalUpperLanding");
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.S,Key.A));
+                for(int i=0;i<180 && !g.WalkingStairs;i++)yield return null;
+                Require(g.WalkingStairs,"walk down");
+                for(int i=0;i<900 && g.WalkingStairs;i++)yield return null;
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Require(g.level==0 && !g.WalkingStairs,"ground arrival");
+                yield return Capture("HospitalReturnLanding");
+                Debug.Log("Stair smoke PASS: keyboard ascent, midflight pause, upper landing and descent without E");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(companionNeedsSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Companion needs smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(8,20);g.camp.claimed=true;g.camp.nextRaid=99;
+                var p=g.camp.people[0];p.seen=p.joined=p.team=p.armed=true;p.homeId=g.camp.id;p.level=0;p.x=8;p.z=22;p.order=Order.Follow;p.thirst=78;
+                Enter(g);zoom=5.3f;yield return Capture("CompanionWaterRequest",.20f);
+                Require(g.FieldNeedLabel(p)=="Needs water"&&g.notice.Contains("Needs water"),"actual visible request");
+                int water=g.bag.Count(Item.Water);g.Supply(p,Item.Water);Require(g.bag.Count(Item.Water)==water-1&&p.thirst<30,"actual manual water supply");
+                yield return Capture("CompanionWaterGiven",.14f);
+                Stand(Foxglove.TentX,Foxglove.TentZ);p.x=Foxglove.TentX+.4f;p.z=Foxglove.TentZ;p.fatigue=75;
+                g.Command(p,Order.Stay);Require(g.FieldRestSafe(p),"actual sheltered Stay order");zoom=6.0f;
+                yield return Capture("CompanionFieldRest",.2f);
+                g.Advance(60);Require(p.fatigue<70&&p.order==Order.Stay,"time based rest, stays in place");
+                yield return Capture("CompanionRestRecovered",.15f);
+                Debug.Log("Companion needs smoke PASS: real local need HUD, manual supplies and physical safe field rest");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(mireSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Mire crawler smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=true,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(-120,63);var mireEnemy=g.enemies.Find(e=>e.id==16036);
+                Require(mireEnemy!=null&&mireEnemy.variant==InfectedVariant.MireCrawler&&mireEnemy.MireInShallows&&mireEnemy.Hidden,"real reed-bed spawn");
+                g.enemies.RemoveAll(e=>e.id!=16036);Enter(g);zoom=5.4f;
+                bool clearSpot=false;
+                for(int n=0;n<16&&!clearSpot;n++)
+                {
+                    float a=n*.3926991f;Stand(mireEnemy.x+1.91f*Mathf.Cos(a),mireEnemy.z+1.91f*Mathf.Sin(a));
+                    clearSpot=g.inside==null&&!g.obstacles.Exists(b=>b.Overlaps(g.X,g.Z))&&g.Clear(g.X,g.Z,mireEnemy.x,mireEnemy.z);
+                }
+                Require(clearSpot,"actual accessible shore approach");
+                yield return Capture("MireReedBedWake",.18f);
+                Require(!mireEnemy.Hidden&&mireEnemy.crawler&&GameObject.Find("Mire silt cap")!=null,"actual awake distinct crawler");
+                float oldX=mireEnemy.x,oldZ=mireEnemy.z;
+                yield return new WaitForSecondsRealtime(.85f);
+                yield return Capture("MireShallowPursuit",.18f);
+                Require(Expedition.Distance(oldX,oldZ,mireEnemy.x,mireEnemy.z)>.12f||g.health<100,"actual physical crawling or attack");
+                Debug.Log("Mire crawler smoke PASS: real reed-bed encounter, distinct visible wetland crawler, physical pursuit");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(shadeSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Night Shade smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=true,silence=999,minutes=1230};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(-98,72);var shadeEnemy=g.enemies.Find(e=>e.id==16470);
+                Require(shadeEnemy!=null&&shadeEnemy.variant==InfectedVariant.Shade,"actual bounded woodland encounter");
+                Enter(g);zoom=5.6f;bool clearSpot=false;
+                for(int n=0;n<12&&!clearSpot;n++)
+                {
+                    float a=n*.523599f;Stand(shadeEnemy.x+4.6f*Mathf.Cos(a),shadeEnemy.z+4.6f*Mathf.Sin(a));
+                    clearSpot=g.inside==null&&!g.obstacles.Exists(b=>b.Overlaps(g.X,g.Z))&&g.Clear(g.X,g.Z,shadeEnemy.x,shadeEnemy.z)&&g.VisibleAt(shadeEnemy.x,shadeEnemy.z);
+                }
+                Require(clearSpot,"real line of sight");
+                Vector2 beam=new Vector2(shadeEnemy.x-g.X,shadeEnemy.z-g.Z).normalized;
+                g.FaceX=beam.x;g.FaceZ=beam.y;g.battery=100;
+                yield return KeyTap(Key.F);
+                Require(g.flashlight&&shadeEnemy.ShadeShield,"actual flashlight input repels Shade");
+                yield return Capture("ShadeFlashlightShield",.12f);
+                Require(GameObject.Find("Shade faded beanie")!=null&&shadeEnemy.shadeCooldown>0,"actual distinct skinned outfit and cooldown");
+                yield return KeyTap(Key.F);g.FaceX=-beam.x;g.FaceZ=-beam.y;
+                float shadeDeadline=Time.realtimeSinceStartup+3;
+                while(shadeEnemy.ShadeShield&&Time.realtimeSinceStartup<shadeDeadline)yield return null;
+                Require(!shadeEnemy.ShadeShield&&shadeEnemy.shadeCooldown>0,"retreat ends without stun lock");
+                if(shadeEnemy.intent!=Intent.Hunt)
+                {
+                    // A retreat can move the Shade beyond its current dark sight range.
+                    // Step back into a clear sight lane to demonstrate pursuit after the light goes out.
+                    for(int n=0;n<12;n++)
+                    {
+                        float a=n*.523599f;Stand(shadeEnemy.x+3.8f*Mathf.Cos(a),shadeEnemy.z+3.8f*Mathf.Sin(a));
+                        if(g.inside==null&&!g.obstacles.Exists(b=>b.Overlaps(g.X,g.Z))&&g.Clear(g.X,g.Z,shadeEnemy.x,shadeEnemy.z))
+                        {g.FaceX=Mathf.Cos(a);g.FaceZ=Mathf.Sin(a);break;}
+                    }
+                }
+                yield return null;yield return Capture("ShadeDarkPursuit",.20f);
+                Require(!shadeEnemy.ShadeShield&&(shadeEnemy.intent==Intent.Hunt||shadeEnemy.intent==Intent.Search||shadeEnemy.intent==Intent.Investigate)&&shadeEnemy.shadeCooldown>0,"dark hunt or local search resumes: "+shadeEnemy.intent);
+                Debug.Log("Night Shade smoke PASS: actual woodland spawn, F-key shield reaction, unique outfit, renewed dark threat");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(mistSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Morning mist smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=385};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(Reedwater.PierEnd-.5f,Reedwater.Z);Enter(g);zoom=8.1f;g.noticeTime=0;
+                yield return Capture("ReedwaterMorningMist",.24f);
+                Require(g.Mist>.8f&&GameObject.Find("Morning ground mist")!=null&&RenderSettings.fogDensity>.008f,"actual low mist in pond");
+                g.minutes=780;
+                yield return Capture("ReedwaterClearNoon",.24f);
+                Require(g.Mist==0&&GameObject.Find("Morning ground mist")==null&&RenderSettings.fogDensity<.006f,"no lingering midday fog");
+                g.minutes=385;Stand(OrchardFruit.TreeX+.89f,OrchardFruit.TreeZ(0));zoom=6.8f;
+                yield return Capture("OrchardMorningMist",.18f);
+                Require(g.Mist>.5f&&GameObject.Find("Morning ground mist")!=null,"actual farmland ground mist");
+                Debug.Log("Morning mist smoke PASS: real pond and orchard ground wisps, lighting, HUD, and clear noon");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(orchardFruitSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Orchard fruit smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(OrchardFruit.TreeX+.89f,OrchardFruit.TreeZ(0));Enter(g);zoom=5.6f;
+                yield return Capture("OrchardRipeFruit",.15f);
+                Require(GameObject.Find("Ripe orchard apple 0 A")!=null&&g.ForestPrompt.Contains("apples"),"real fruit and approach");
+                yield return KeyTap(Key.E);Require(g.OrchardGathering,"actual E timed picking");
+                yield return Capture("OrchardPicking",.28f);
+                float appleDeadline=Time.realtimeSinceStartup+6;
+                while(g.ForestBusy&&Time.realtimeSinceStartup<appleDeadline)yield return null;
+                Require(g.bag.Count(Item.Apple)==2&&!g.AppleAvailable(0),"actual two apples");
+                yield return Capture("OrchardPicked",.14f);Require(GameObject.Find("Ripe orchard apple 0 A")==null,"real fruit visual depletion");
+                Show(ScreenMode.Pack);selected=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Apple);
+                Require(selected>=0&&catalog.icons[(int)Item.Apple]!=null,"actual apple inventory icon");
+                yield return Capture("AppleInventory",.18f);
+                Show(ScreenMode.Play);int appleSlot=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Apple);g.Drop(appleSlot);
+                yield return Capture("AppleGroundModel",.17f);Require(GameObject.Find("Apple.0")!=null,"actual dropped apple model");
+                var droppedApple=g.drops.Find(o=>o.state.item==(int)Item.Apple);Require(droppedApple!=null,"apple on ground");g.Act(droppedApple,"Pick up");
+                Show(ScreenMode.Pack);g.hunger=60;g.thirst=50;appleSlot=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Apple);UseItem(appleSlot);
+                Require(g.bag.Count(Item.Apple)==1&&g.hunger==42&&g.thirst==43,"actual item use and hydration");
+                Show(ScreenMode.Play);g.day+=2;Stand(OrchardFruit.TreeX+.89f,OrchardFruit.TreeZ(0));yield return Capture("OrchardRegrowth",.15f);
+                Require(GameObject.Find("Ripe orchard apple 0 A")!=null&&g.AppleAvailable(0),"actual fruit regeneration");
+                Debug.Log("Orchard fruit smoke PASS: real E harvest, visible depletion and regrowth, distinct icon/model and eating");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(nightWatchSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Night watch smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=true,silence=999,minutes=1100,day=2,Done=true,Kit=true};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(0,0);Enter(g);yield return KeyTap(Key.J);fieldLeadsOpen=true;guideOpen=false;selectedLead=Expedition.ReconLead;
+                yield return Capture("NightWatchLead",.16f);
+                Require(g.StartFieldLead(Expedition.ReconLead),"sixth lead accepted");
+                Show(ScreenMode.Play);zoom=8.1f;Stand(60,51);Require(g.ProcessionAlive(0)==5,"actual route group");
+                var watchLeader=g.enemies.Find(e=>e.id==NightProcession.Routes[0].first);
+                float watchDirection=Mathf.Sign(watchLeader.processionZ-watchLeader.z);
+                bool spot=false;
+                for(int n=0;n<8&&!spot;n++)
+                {
+                    float side=n%2==0?1:-1;
+                    float wx=60+side*(5.8f+n/2*.35f),wz=watchLeader.z+watchDirection*3.1f;
+                    Stand(wx,wz);
+                    spot=g.inside==null&&!g.obstacles.Exists(b=>b.Overlaps(wx,wz))&&
+                        g.enemies.FindAll(e=>NightProcession.Group(e.id)==0&&g.Range(e.x,e.z)>=4.6f&&g.Range(e.x,e.z)<=13&&g.Clear(wx,wz,e.x,e.z)).Count>=3;
+                }
+                Require(spot,"safe real observation viewpoint");
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.LeftCtrl));yield return null;yield return null;
+                float watchDeadline=Time.realtimeSinceStartup+6;
+                while(g.WatchProgress<.18f&&!g.FieldLeadReady&&Time.realtimeSinceStartup<watchDeadline)yield return null;
+                Require(g.WatchProgress>0||g.FieldLeadReady,"real crouch starts observation");
+                yield return Capture("NightWatchObservation",.14f);
+                while(!g.FieldLeadReady&&Time.realtimeSinceStartup<watchDeadline)yield return null;
+                Require(g.FieldLeadReady&&!g.TurnInFieldLead(),"actual completed observation, shelter still required");
+                yield return Capture("NightWatchReportReady",.12f);
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                g.enemies.Clear();Stand(0,0);yield return KeyTap(Key.J);
+                int before=g.locker.Count(Item.Ammo);Require(g.TurnInFieldLead()&&g.locker.Count(Item.Ammo)==before+6,"real reward");
+                yield return Capture("NightWatchReportFiled",.18f);
+                Debug.Log("Night watch smoke PASS: actual journal, live roaming group, real crouch observation and shelter reward");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(processionSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Night procession smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=true,silence=999,minutes=1100,day=2};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(60,51);Require(g.ProcessionAlive(0)==5,"actual Mercy group");
+                Enter(g);zoom=6.8f;
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.LeftCtrl));yield return null;
+                var lead=g.enemies.Find(e=>e.id==NightProcession.Routes[0].first);
+                float heading=Mathf.Sign(lead.processionZ-lead.z);
+                Stand(lead.x+2.7f,lead.z+heading*5.7f);
+                yield return Capture("MercyNightProcession",.18f);
+                Require(g.enemies.FindAll(e=>NightProcession.Group(e.id)==0&&GameObject.Find("Infected "+e.id)!=null).Count>=2&&g.ProcessionAlive(0)==5,"rendered moving group");
+                g.Noise(g.X,g.Z,25,"alarm");yield return new WaitForSecondsRealtime(.35f);
+                Require(g.enemies.FindAll(e=>NightProcession.Group(e.id)==0&&(e.intent==Intent.Investigate||e.intent==Intent.Hunt)).Count>=3,"group actually notices noise");
+                yield return Capture("MercyProcessionAlert",.13f);
+                Stand(-15,-95);Require(g.ProcessionAlive(1)==5,"actual police south road group");
+                lead=g.enemies.Find(e=>e.id==NightProcession.Routes[1].first);
+                heading=Mathf.Sign(lead.processionX-lead.x);Stand(lead.x+heading*5.7f,lead.z+2.7f);
+                yield return Capture("PoliceNightProcession",.2f);
+                Require(g.enemies.FindAll(e=>NightProcession.Group(e.id)==1&&GameObject.Find("Infected "+e.id)!=null).Count>=2&&g.ProcessionAlive(1)==5,"visible independent second route");
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Debug.Log("Night procession smoke PASS: physical Mercy and police groups, local noise interruption, bounded population");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(guideSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Trail guide smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=760};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.Refresh(true);Enter(g);
+                yield return KeyTap(Key.J);Require(mode==ScreenMode.Journal,"actual J opens journal");
+                guideOpen=true;fieldLeadsOpen=false;guideSelected=2;
+                yield return Capture("TrailGuideJournal",.21f);
+                Require(g.TrackGuide(2)&&g.Objective=="Reedwater Pond","guide selects early outing");
+                Show(ScreenMode.Play);yield return Capture("TrailGuideBearing",.14f);
+                Require(g.Destination(out float gx,out float gz)&&Mathf.Abs(gx-ForestGoods.FishX)<.01f,"actual bearing tracks pond");
+                yield return KeyTap(Key.M);Require(mode==ScreenMode.Map,"actual map key");
+                pan=new Vector2(-gx,gz)*chartScale;yield return Capture("TrailGuideMap",.21f);
+                g.ClearGuide();Show(ScreenMode.Play);
+                Require(g.Objective=="Recover the clinic kit"&&!g.Done,"clearing guide returns to story untouched");
+                Debug.Log("Trail guide smoke PASS: actual journal and map keys, exploration page, HUD bearing, story restoration");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(gazeSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Gaze smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=-96,Z=60,CameraX=-96,CameraZ=60,scares=false,silence=999,minutes=760};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.Refresh(true);Enter(g);zoom=5.35f;
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.LeftCtrl));yield return null;yield return null;
+                Require(controls.Crouch,"actual crouch input");
+                Infected target=null;
+                for(int n=0;n<12;n++)
+                {
+                    float a=n*.523599f,dx=Mathf.Cos(a),dz=Mathf.Sin(a),x=g.X+dx*2.9f,z=g.Z+dz*2.9f;
+                    if(g.obstacles.Exists(b=>b.Overlaps(x,z))||!g.Clear(g.X,g.Z,x,z))continue;
+                    target=new Infected(9879,x,z){gazeX=dx,gazeZ=dz};break;
+                }
+                Require(target!=null,"clear actual rear lane");g.enemies.Add(target);
+                yield return Capture("GazeRearSneak",.26f);
+                Require(target.intent==Intent.Idle&&controls.Crouch,"rear approach stays unnoticed");
+                g.Noise(g.X,g.Z,18,"alarm");
+                yield return Capture("GazeNoiseTurnsWalker",.12f);
+                Require(target.intent==Intent.Hunt,"sound turned gaze and revealed silhouette");
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Debug.Log("Infected gaze smoke PASS: actual crouch key, visible rear-facing walker, noise turn and pursuit");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(merchantBehaviorSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Merchant behavior smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(OrchardTrade.X,OrchardTrade.Z-16);Stand(OrchardTrade.X-1.65f,OrchardTrade.Z);Enter(g);zoom=5.7f;
+                var p=g.OrchardMerchant;var e=new Infected(993,p.x+.76f,p.z+.3f);
+                g.enemies.Add(e);
+                for(int n=0;n<5;n++){e.cooldown=0;g.Think(.005f,true);}
+                Require(g.traderHp>0&&g.traderHp<50&&e.intent==Intent.Hunt,"infected actually target and wound merchant");
+                yield return Capture("MerchantInDanger",.15f);
+                g.enemies.Clear();Stand(p.x-1.2f,p.z);g.noticeTime=0;
+                yield return KeyTap(Key.E);
+                Require(mode==ScreenMode.Trade&&g.CanAidMerchant,"actual E offers medical aid");
+                yield return Capture("MerchantInjured",.15f);
+                int oldBandages=g.bag.Count(Item.Bandage);float hp=g.traderHp;tradeResponse=g.AidMerchant();
+                Require(tradeResponse=="Rowan treated"&&g.traderHp>hp&&g.bag.Count(Item.Bandage)==oldBandages-1,"actual bandage and health");
+                yield return Capture("MerchantTreated",.18f);
+                Debug.Log("Merchant behavior smoke PASS: infected target, visible injured NPC, real E aid and bandage consumption");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(fieldCampSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Field camp smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=1200,fatigue=65,wetness=70,chill=70};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.bag.Add(Item.Wood);g.bag.Add(Item.Fish);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(Foxglove.RingX,Foxglove.RingZ+1.2f);Enter(g);zoom=5.7f;g.noticeTime=0;
+                yield return KeyTap(Key.E);Require(mode==ScreenMode.FieldFire,"actual E opens campfire controls");
+                fireResponse=g.TendFieldFire("Add fuel");Require(g.FieldFireLit&&g.bag.Count(Item.Wood)==0,"real fuel");
+                yield return Capture("FieldFireMenu",.18f);
+                fireResponse=g.TendFieldFire("Cook fish");Require(g.bag.Count(Item.Ration)==1&&g.bag.Count(Item.Fish)==0,"cooking real catch");
+                fireResponse=g.TendFieldFire("Warm up");Require(g.wetness<50&&g.chill<50,"real warmth effect");
+                Show(ScreenMode.Play);yield return Capture("FieldFireLit",.32f);
+                Require(GameObject.Find("Burn site")!=null,"actual rendered flame");
+                Stand(Foxglove.TentX,Foxglove.TentZ);g.wetness=g.chill=0;
+                yield return KeyTap(Key.E);Require(g.ForestRestWork,"actual E rest");
+                yield return Capture("FieldTentRest",.24f);
+                float priorFatigue=g.fatigue,fieldCampDeadline=Time.realtimeSinceStartup+12;
+                while(g.ForestBusy&&Time.realtimeSinceStartup<fieldCampDeadline)yield return null;
+                Require(!g.ForestBusy&&g.fatigue<priorFatigue-20,"rest restores fatigue");
+                yield return Capture("FieldTentRecovered",.16f);
+                Debug.Log("Field camp smoke PASS: real E menus, wood, fish cooking, warmth, visible fire and tent rest");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(barterSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;Debug.LogError("Barter smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.bag.Add(Item.Parts,2);g.bag.Add(Item.Wood);g.bag.Add(Item.Fuel);g.bag.Add(Item.Fish,2);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(OrchardTrade.X,OrchardTrade.Z-16);Stand(OrchardTrade.X-1.65f,OrchardTrade.Z);
+                Enter(g);zoom=5.5f;g.noticeTime=0;yield return Capture("OrchardStall",.18f);
+                Require(g.CanTrade&&GameObject.Find("Rowan's orchard barter")!=null&&GameObject.Find("Neighbor 10")!=null,"visible NPC and stall");
+                yield return KeyTap(Key.E);
+                Require(mode==ScreenMode.Trade,"actual E opens barter");
+                yield return Capture("OrchardTradeMenu",.2f);
+                tradeResponse=g.Exchange(0);
+                Require(tradeResponse=="Trade complete"&&g.bag.Count(Item.Parts)==0&&g.TradeRemaining(0)==0,"trade stock and real pack");
+                yield return Capture("OrchardTradeSold",.16f);
+                Show(ScreenMode.Play);yield return Capture("OrchardSoldStock",.16f);
+                g.enemies.Add(new Infected(999,OrchardTrade.X+1.0f,OrchardTrade.Z+2.0f));
+                float old=g.OrchardMerchant.z;
+                float barterDeadline=Time.realtimeSinceStartup+5;
+                while(g.OrchardMerchant.z>old-1 && Time.realtimeSinceStartup<barterDeadline)yield return null;
+                Require(!g.CanTrade&&g.OrchardMerchant.z<old-1,"real NPC retreats: "+g.OrchardMerchant.z+" alert "+g.traderAlert);
+                yield return Capture("OrchardRetreat",.12f);
+                Debug.Log("Barter smoke PASS: physical orchard, E menu, real finite exchange, packs and NPC retreat");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(fishingSmoke)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Fishing smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)g.explored.Add(n);
+                g.bag.Add(Item.Wood);g.bag.Add(Item.Cloth);g.bag.Add(Item.Parts);g.Craft(3);
+                Require(g.fishingRig,"actual rig crafting");
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                Stand(ForestGoods.FishX,ForestGoods.FishZ);Enter(g);zoom=5.1f;g.noticeTime=0;
+                yield return Capture("FishingStation",.15f);
+                Require(GameObject.Find("Boardwalk fishing station")!=null&&g.ForestPrompt.Contains("Cast"),"real boardwalk station");
+                yield return KeyTap(Key.E);
+                Require(g.ForestFishingWork,"actual E cast");
+                yield return Capture("FishingCast",.55f);
+                Require(GameObject.Find("Improvised fishing rod")!=null&&GameObject.Find("Red fishing float")!=null,"visible rod and bobber");
+                float fishDeadline=Time.realtimeSinceStartup+9;
+                while(g.ForestBusy&&Time.realtimeSinceStartup<fishDeadline)yield return null;
+                Require(g.bag.Count(Item.Fish)==1&&g.FishRemaining==1,"caught one raw fish");
+                yield return Capture("FishingCaught",.10f);
+                Show(ScreenMode.Pack);
+                selected=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
+                Require(selected>=0&&catalog.icons[(int)Item.Fish]!=null,"real inventory fish icon");
+                yield return Capture("FishInventory",.25f);
+                Show(ScreenMode.Play);int slot=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
+                g.Drop(slot);yield return Capture("FishGroundModel",.18f);
+                Require(GameObject.Find("Fish.0")!=null,"rendered fish prefab");
+                var dropped=g.drops.Find(o=>o.state.item==(int)Item.Fish);
+                Require(dropped!=null,"actual dropped fish");g.Act(dropped,"Pick up");
+                var oven=g.shelter.Find(Fixture.Microwave);Stand(oven.X,oven.Z+.67f);g.Act(oven,"Cook fish");
+                Require(g.bag.Count(Item.Ration)==1&&g.bag.Count(Item.Fish)==0,"powered oven cooked actual catch");
+                yield return Capture("FishCooked",.18f);
+                Debug.Log("Fishing smoke PASS: actual E cast, rod and float, raw fish icon and prefab, cooking");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(railYard)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Rail yard smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750,Done=true};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                Require(g.StartFieldLead(Expedition.RailLead),"fifth lead available");
+                var h=g.ByKey(RailYard.Id);var railSignal=g.RailSignal;
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                void Use(Fitting o,string action)
+                {
+                    float x=o.X,z=o.Z-.65f;
+                    if(o.X>o.house.x+o.house.w-1.5f){x=o.X-.75f;z=o.Z;}
+                    if(o.X<o.house.x-o.house.w+1.5f){x=o.X+.75f;z=o.Z;}
+                    Stand(x,z);g.Act(o,action);
+                }
+                Stand(h.x+8.5f,h.z-3.5f);Enter(g);zoom=10.2f;g.noticeTime=0;
+                yield return Capture("RailYardExterior",.20f);
+                Require(GameObject.Find("Sawtooth freight yard")!=null&&GameObject.Find("Abandoned boxcar chassis")!=null&&GameObject.Find("Maintenance flat trolley")!=null,"actual rail yard and rolling stock");
+                Use(h.Find(Fixture.Note),"Inspect");Use(h.Find(Fixture.Panel),"Switch on");
+                Stand(RailYard.MastX-1.8f,RailYard.MastZ-1.6f);zoom=5.5f;
+                yield return Capture("RailSignalRed",.2f);
+                Require(!g.SignalLive&&GameObject.Find("Freight signal lens")!=null,"red signal visual before repair");
+                g.bag.Add(Item.Parts);Use(railSignal,"Test freight signal");Require(g.SignalLive&&g.bag.Count(Item.Parts)==0,"actual fuse repair");
+                Stand(RailYard.MastX-1.8f,RailYard.MastZ-1.6f);yield return Capture("RailSignalGreen",.20f);
+                var cache=h.items.Find(o=>o.id==RailYard.Cache);Use(cache,"Release");zoom=4.7f;
+                Require(!cache.state.locked&&cache.state.stock==2,"finite fuel reserve opened");
+                yield return Capture("RailFuelReserve",.20f);
+                Use(cache,"Inspect");Require(g.FieldLeadReady,"report ready");
+                Show(ScreenMode.Journal);fieldLeadsOpen=true;
+                yield return Capture("RailFieldLead",.18f);
+                Show(ScreenMode.Play);Stand(0,0);Require(g.TurnInFieldLead()&&g.locker.Count(Item.Fuel)==2,"return report paid once");
+                Debug.Log("Rail yard smoke PASS: rolling stock, red/green signal, finite reserve and fifth journal outing");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(residentGrowth)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Resident development smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=6,Z=0,CameraX=6,CameraZ=0,Open=true,scares=false,minutes=750,silence=999};
+                g.enemies.Clear();for(int n=0;n<9;n++)g.explored.Add(n);g.camp.claimed=true;g.camp.nextRaid=99;
+                var p=g.camp.people[1];p.x=5.5f;p.z=.35f;p.seen=p.joined=true;p.job=Duty.Builder;p.hunger=p.thirst=5;
+                var construct=new Installation{kind=Facility.Fence,bay=0,work=100};g.camp.sites.Add(construct);
+                g.Refresh(true);g.Travel(0);g.Advance(25);g.day++;g.Advance(10);
+                Require(p.Skill(Duty.Builder)==2&&p.Practice(Duty.Builder)==5&&p.Skill(Duty.Guard)==3,"earned resident practice");
+                Enter(g);Show(ScreenMode.Camp);section=3;SelectMember(1);
+                yield return Capture("ResidentLearning",.25f);
+                Show(ScreenMode.Play);p.x=11;p.z=-3;p.fatigue=90;g.Refresh(true);zoom=5.6f;
+                for(int i=0;i<30;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.resting&&p.job==Duty.Builder&&p.x<11,"actual return walk");
+                yield return Capture("ResidentRecoveryReturning",.12f);
+                g.Open=false;p.x=5.5f;p.z=1;g.Refresh(true);
+                for(int i=0;i<25;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.activity.Contains("open entrance")&&p.x>4,"waits outside");
+                yield return Capture("ResidentRecoveryDoor",.10f);
+                g.Open=true;g.Refresh(true);
+                for(int i=0;i<200;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.x<4&&p.resting,"walks indoors once open");
+                yield return Capture("ResidentRecoveryInside",.12f);
+                g.Advance(370);g.Step(0,0,false,false,false,.05f);
+                Require(!p.resting&&p.job==Duty.Builder&&p.fatigue<50,"recovery resumes prior role");
+                Show(ScreenMode.Camp);section=3;SelectMember(1);
+                yield return Capture("ResidentRecoveredRoster",.22f);
+                Debug.Log("Resident development smoke PASS: learned trade, physical rest return, closed-door wait and job resumption");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(skills)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Player skills smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750,Done=true};
+                g.enemies.Clear();
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.revision++;g.Plant();}
+                for(int n=0;n<6;n++)Stand((n%3-1)*60,(n/3-1)*60);
+                Require(g.SkillXP(PlayerSkill.Trailcraft)==5&&g.SkillRank(PlayerSkill.Trailcraft)==1,"real discovery progression");
+                for(int n=0;n<4;n++)
+                {
+                    g.health=70;g.bleeding=1;g.woundLoad=36;g.bag.Add(Item.Bandage);g.Consume(Item.Bandage);
+                }
+                Require(g.SkillRank(PlayerSkill.Care)==1,"meaningful medical treatment rank");
+                Stand(0,0);g.camp.claimed=true;g.camp.nextRaid=99;
+                var s=new Installation{kind=Facility.Hearth,bay=0,work=4};var other=new Installation{kind=Facility.Bunk,bay=1,work=4};
+                g.camp.sites.Add(s);g.camp.sites.Add(other);g.Construct(s,"Work");g.Construct(other,"Work");
+                Require(g.SkillRank(PlayerSkill.Workshop)==1,"manual construction rank");
+                Enter(g);Show(ScreenMode.Record);skillsOpen=true;
+                yield return Capture("PlayerSkills",.30f);
+                Require(g.GatherMultiplier<1&&g.CareBonus==1&&g.WorkshopMultiplier>1,"three practical benefits active");
+                skillsOpen=false;yield return Capture("PlayerSkillsEquipment",.15f);
+                Debug.Log("Player skills smoke PASS: real skill gains, practical benefits, and survivor Skills tab");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(foxglove)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Foxglove smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=0,Z=0,scares=false,silence=999,minutes=750,Done=true};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                bool started=g.StartFieldLead(Expedition.FoxgloveLead);Require(started,"fourth lead available");
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                void Use(Fitting o,string action)
+                {
+                    float x=o.X,z=o.Z-.68f;
+                    if(o.X>o.house.x+o.house.w-1.5f){x=o.X-.75f;z=o.Z;}
+                    if(o.X<o.house.x-o.house.w+1.5f){x=o.X+.70f;z=o.Z;}
+                    Stand(x,z);g.Act(o,action);
+                }
+                var h=g.ByKey(Foxglove.Hut);Stand(Foxglove.X+1.9f,Foxglove.Z-3.5f);Enter(g);zoom=9.1f;g.noticeTime=0;
+                yield return Capture("FoxgloveCampground",.24f);
+                Require(GameObject.Find("Foxglove campground")!=null&&GameObject.Find("Open A-frame camp tent")!=null&&GameObject.Find("FOXGLOVE CAMP")!=null,"actual campsite art");
+                g.minutes=450;Stand(Foxglove.TarpX,Foxglove.TarpZ);zoom=5.4f;
+                Require(g.RainCover&&!g.Indoors,"outdoor rainfly shelter");
+                yield return Capture("FoxgloveRainfly",.17f);
+                Require(foxFly!=null&&!foxFly.activeSelf,"rainfly cutaway keeps survivor visible");
+                var door=h.Find(Fixture.Door);Use(door,"Open");
+                var log=h.Find(Fixture.Note);Use(log,"Inspect");
+                Require(g.foxgloveBriefed&&g.fieldLeadStep==1,"log read");
+                var cache=h.items.Find(o=>o.id==Foxglove.Cache);Use(cache,"Release");
+                Require(!cache.state.locked&&cache.state.stock==2,"cache unlocked");
+                zoom=4.8f;yield return Capture("FoxgloveSupplyHut",.2f);
+                Use(g.ByKey(Reedwater.Cabin).Find(Fixture.Note),"Inspect");
+                Require(g.FieldLeadReady,"fourth report ready");
+                Show(ScreenMode.Journal);fieldLeadsOpen=true;
+                yield return Capture("FoxgloveJournal",.18f);
+                Show(ScreenMode.Play);Stand(0,0);Require(g.TurnInFieldLead()&&g.locker.Count(Item.Cell)==2,"reward on return");
+                Debug.Log("Foxglove smoke PASS: new campsite art, rain tarp, locked supplies and fourth journal excursion");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(urbanInfected)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Urban infected smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=true,silence=999,minutes=750};
+                for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);g.enemies.Clear();
+                void Stand(Parcel h,float x,float z)
+                {
+                    g.level=h.Level;g.X=g.CameraX=x;g.Z=g.CameraZ=z;
+                    g.Refresh(true);g.Travel(0);g.revision++;g.Plant();
+                }
+                var h=g.ByKey(Parcel.WardFloor);Stand(h,h.x,h.z-h.d+1.2f);
+                var patient=g.enemies.Find(e=>e.id==3000+h.id);
+                Require(patient!=null&&patient.variant==InfectedVariant.WardDrifter,"actual ward encounter");
+                patient.stagger=50;patient.cooldown=50;g.scares=false;
+                Stand(h,patient.x+.74f,patient.z-.36f);Enter(g);zoom=3.4f;g.noticeTime=0;
+                yield return Capture("WardDrifterOutlook",.18f);
+                Require(GameObject.Find("Ward patient pale gown")!=null&&GameObject.Find("Ward patient head dressing")!=null,"patient outfit present");
+                g.enemies.Clear();g.scares=true;
+                var stationUpper=g.ByKey(Parcel.PoliceFloor);Stand(stationUpper,stationUpper.x,stationUpper.z-2);
+                var listener=g.enemies.Find(e=>e.id==Parcel.PolicePrisoner);
+                Require(listener!=null&&listener.variant==InfectedVariant.Listener,"actual detention listener");
+                var officer=g.enemies.Find(e=>e.id==Parcel.PoliceOfficer);Require(officer!=null&&officer.armored,"existing armored officer");
+                listener.stagger=50;listener.cooldown=50;g.scares=false;
+                Stand(stationUpper,listener.x+.65f,listener.z-.27f);zoom=3.5f;g.noticeTime=0;
+                yield return Capture("ListenerOutlook",.18f);
+                Require(GameObject.Find("Listener dark hood")!=null&&GameObject.Find("Listener faded eye wrap")!=null,"listener outfit present");
+                Debug.Log("Urban infected smoke PASS: actual ward patient and detention listener silhouettes, existing armored officer");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(forestGoods)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Forest goods smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=750};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                void Node(int i)
+                {
+                    var f=ForestGoods.All[i];
+                    for(int n=0;n<12;n++)
+                    {
+                        float t=n*.523599f;Stand(f.x+.65f*Mathf.Cos(t),f.z+.65f*Mathf.Sin(t));
+                        if(!g.obstacles.Exists(b=>b.Overlaps(g.X,g.Z))&&g.Clear(g.X,g.Z,f.x,f.z)&&g.inside==null&&
+                            !g.ShoreWading && g.ForestPrompt.Length>0)return;
+                    }
+                    Require(false,"node accessible");
+                }
+                Node(0);Enter(g);zoom=4.7f;g.noticeTime=0;
+                yield return Capture("ForestHerbsReady",.15f);
+                Require(GameObject.Find("Forest herb patch 0")!=null&&g.ForestPrompt.Contains("herbs"),"visual herb patch and action");
+                yield return KeyTap(Key.E);
+                Require(g.ForestBusy,"actual E input begins timed gathering");
+                yield return Capture("ForestHerbsGathering",.24f);
+                yield return new WaitForSecondsRealtime(3.25f);
+                Require(g.bag.Count(Item.Herbs)==2&&!g.ForestNodeReady(0)&&!forestHarvest[0].activeSelf,"harvest removes visible growth");
+                yield return Capture("ForestHerbsPicked",.13f);
+                Node(4);g.noticeTime=0;
+                yield return Capture("ForestTrailBoards",.16f);
+                yield return KeyTap(Key.E);
+                for(int i=0;i<70 && g.ForestBusy;i++)g.Step(0,0,false,false,false,.05f);
+                Require(g.bag.Count(Item.Wood)==2&&!g.ForestNodeReady(4),"physical trail board recovery");
+                Stand(ForestGoods.WaterX,ForestGoods.WaterZ);g.noticeTime=0;
+                yield return Capture("PondWaterStation",.15f);
+                yield return KeyTap(Key.E);
+                Require(g.ForestBusy&&g.ForestWaterWork,"actual pond draw starts");
+                yield return Capture("PondWaterGathering",.24f);
+                yield return new WaitForSecondsRealtime(3.0f);
+                Require(g.camp.jug==4&&g.bag.Count(Item.Water)==1,"four litres raw, no clean inventory water created");
+                yield return Capture("PondWaterCollected",.10f);
+                Show(ScreenMode.Map);ZoomChart(9);pan=new Vector2(-Reedwater.X,Reedwater.Z)*chartScale;
+                yield return Capture("ForestResourcesMap",.14f);
+                Debug.Log("Forest goods smoke PASS: actual E gathering, changing plant props, boards, pond jug and map");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(alarms)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Alarm smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{scares=false,silence=999,minutes=740};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void At(Fitting o)
+                {
+                    float x=o.X,z=o.Z+(SecurityAlarms.Is(o)?.72f:-.65f);
+                    if(!o.house.Contains(x,z)){x=o.X+(o.X>o.house.x?-.65f:.65f);z=o.Z;}
+                    g.level=o.house.Level;g.X=g.CameraX=x;g.Z=g.CameraZ=z;
+                    g.Refresh(true);g.Travel(0);g.revision++;g.Plant();
+                }
+                void Use(Fitting o,string action){At(o);g.Act(o,action);}
+                var hospital=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);var hb=ward.Find(Fixture.Panel);
+                Use(hospital.Find(Fixture.Note),"Inspect");Use(hb,"Switch on");Use(ward.Find(Fixture.Medicine),"Release");
+                var h=g.AlarmAt(ward.id);At(h);Enter(g);zoom=4.8f;
+                Require(g.AlarmLive(h),"actual pharmacy release starts alarm");
+                yield return Capture("WardAlarmActive");
+                var lamp=GameObject.Find("Security alarm beacon");
+                Require(lamp!=null&&lamp.GetComponent<Light>().enabled&&GameObject.Find("Red alarm lens")!=null,"rendered alarm beacon");
+                Use(hb,"Switch off");At(h);yield return Capture("WardAlarmPowerCut");
+                Require(h.state.on&&!g.AlarmLive(h),"breaker quiets alarm");
+                Use(hb,"Switch on");Use(h,"Isolate alarm");yield return Capture("WardAlarmIsolated");
+                Require(h.state.spent&&!h.state.on,"isolator ends alarm");
+                var policeHome=g.ByKey(Parcel.Police);var floor=g.ByKey(Parcel.PoliceFloor);var pb=floor.Find(Fixture.Panel);
+                Use(policeHome.Find(Fixture.Note),"Inspect");Use(pb,"Switch on");Use(floor.Find(Fixture.Computer),"Inspect");
+                Use(floor.items.Find(f=>f.label==Parcel.HoldingGate),"Release");
+                var p=g.AlarmAt(floor.id);At(p);
+                yield return Capture("PoliceAlarmActive");
+                Require(g.AlarmLive(p)&&GameObject.Find("Security alarm beacon")!=null,"police alarm and its new beacon");
+                Use(p,"Isolate alarm");Use(floor.items.Find(f=>f.label==Parcel.EvidenceGate),"Release");
+                Require(!g.AlarmLive(p)&&p.state.spent,"second release cannot restart isolated alarm");
+                At(p);yield return Capture("PoliceAlarmIsolated");
+                Debug.Log("Security alarms smoke PASS: two local beacons, breaker choice and permanent isolation");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(wounds)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Wounds smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=46.5f,Z=32,CameraX=46.5f,CameraZ=32,day=1,minutes=750,
+                    health=60,bleeding=1,woundLoad=76,wetness=66,chill=45,scares=false,silence=999};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.Refresh(true);g.Travel(0);Enter(g);zoom=5.6f;
+                Require(g.WoundState=="Feverish"&&g.WoundRecovery<.84f,"persistent wound pressure");
+                yield return Capture("WoundsFieldHud",.18f);
+                Show(ScreenMode.Record);yield return Capture("WoundsMedicalRecord",.32f);
+                Show(ScreenMode.Play);g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.camp.claimed=true;g.camp.nextRaid=99;
+                g.camp.water=1;g.locker.Add(Item.Bandage);
+                var s=new Installation{kind=Facility.Infirmary,bay=0};g.camp.sites.Add(s);
+                g.Refresh(true);g.Travel(0);g.Plant();
+                Show(ScreenMode.Camp);section=2;bay=s.bay;yield return Capture("WoundsInfirmary",.15f);
+                Require(g.InfirmaryCare(s)=="Infirmary treatment complete"&&g.bleeding==0&&g.woundLoad<40&&g.camp.water==0&&g.locker.Count(Item.Bandage)==0,"procedure pays for, and improves, persistent wounds");
+                response="Infirmary treatment complete";
+                yield return Capture("WoundsAfterCare",.15f);
+                Show(ScreenMode.Record);yield return Capture("WoundsAfterRecord",.30f);
+                Debug.Log("Wounds smoke PASS: field HUD, survivor record, infirmary cost and recovery");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(crows)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Crow smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var a=CrowRoosts.All[0];
+                var g=new Expedition{X=a.x+3.4f,Z=a.z-3.5f,CameraX=a.x+3.4f,CameraZ=a.z-3.5f,day=1,minutes=750,scares=false,silence=999};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.Refresh(true);g.Travel(0);Enter(g);zoom=5.5f;
+                Require(g.CrowPerched(0),"forest flock ready in daylight");
+                yield return Capture("CrowPerched",.15f);
+                Require(GameObject.Find("Outdoor crow 0-0")!=null,"visible outdoor bird model");
+                bool added=false;
+                for(int n=0;n<8&&!added;n++)
+                {
+                    float px=a.x+1.8f*Mathf.Cos(n*.7854f),pz=a.z+1.8f*Mathf.Sin(n*.7854f);
+                    if(!g.Clear(px,pz,a.x,a.z))continue;
+                    g.enemies.Add(new Infected(944,px,pz){stagger=30,cooldown=30});added=true;
+                }
+                g.Think(.02f,false);
+                Require(added&&g.CrowFlight(0)>2.4f,"infected startles the flock");
+                yield return Capture("CrowFlight",.42f);
+                Require(crowRigs[0][0].root.position.y>.30f,"actual flock taking flight");
+                g.enemies.Clear();var b=CrowRoosts.All[2];
+                g.X=g.CameraX=b.x+3.35f;g.Z=g.CameraZ=b.z-2.6f;
+                g.Refresh(true);g.Travel(0);g.Plant();zoom=5.5f;
+                yield return Capture("HospitalCrowRoost",.15f);
+                Require(g.CrowPerched(2)&&GameObject.Find("Outdoor crow 2-1")!=null,"hospital grounds populated");
+                g.Noise(b.x,b.z-3,28,"gun");
+                Require(g.CrowFlight(2)>2.4f,"gun sound scatters hospital flock");
+                yield return Capture("HospitalCrowFlight",.38f);
+                Debug.Log("Crow smoke PASS: actual forest and hospital flocks, flight, and audio cues");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(crewSalvage)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Crew salvage smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=6,Z=1,CameraX=6,CameraZ=1,minutes=700,Open=true,scares=false,silence=999};
+                g.camp.claimed=true;g.camp.nextRaid=99;
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                var p=g.camp.people[6];p.x=5.4f;p.z=.3f;p.seen=p.joined=true;p.job=Duty.Scavenger;p.salvageRun=2;
+                g.Refresh(true);g.Travel(0);Enter(g);zoom=4.9f;
+                Show(ScreenMode.Map);ZoomChart(11);pan=Vector2.zero;
+                yield return Capture("CrewSalvageMap");
+                Show(ScreenMode.Play);yield return Capture("CrewScavengerGoing",.12f);
+                for(int i=0;i<250 && p.salvageLoad==0;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.salvageLoad==2&&!g.CacheAvailable(1)&&g.locker.Count(Item.Parts)==0,"pickup and visible cargo, but not delivered yet");
+                yield return Capture("CrewScavengerCarrying",.10f);
+                Show(ScreenMode.Camp);section=3;SelectMember(6);
+                yield return Capture("CrewScavengerCargoRoster");
+                Show(ScreenMode.Play);
+                for(int i=0;i<250 && p.salvageLoad>0;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.salvageLoad==0&&g.locker.Count(Item.Parts)==4&&g.locker.Count(Item.Wood)==1,"back at camp with finite loot");
+                yield return Capture("CrewScavengerDelivered",.12f);
+                Debug.Log("Crew salvage smoke PASS: supply map, physical pickup, cargo roster, return and delivery");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(weather)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Weather smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=450,scares=false,silence=999};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.Refresh(true);g.Travel(0);g.Advance(114);Enter(g);zoom=6.2f;
+                Require(g.WetState=="Soaked" && g.ChillState=="Cold","storm exposure");
+                yield return Capture("StormExposure");
+                var lodge=g.ByKey(Rainbreak.Lodge);
+                g.X=g.CameraX=lodge.x;g.Z=g.CameraZ=lodge.z-lodge.d-1.24f;
+                g.Refresh(true);g.Travel(0);g.Plant();
+                Require(g.RainCover,"actual turnout roof");
+                yield return Capture("StormShelter");
+                g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.camp.claimed=true;g.camp.nextRaid=10;
+                var s=new Installation{bay=1,kind=Facility.Hearth};g.camp.sites.Add(s);g.locker.Add(Item.Wood);
+                g.Refresh(true);g.Travel(0);g.Plant();Show(ScreenMode.Camp);section=2;bay=s.bay;
+                yield return Capture("StoveDrying");
+                Require(g.DryAtHearth(s)=="Dried and warmed up"&&g.wetness<18&&g.chill<20,"dry and warm by the camp stove");
+                yield return Capture("StoveAfterDrying");
+                Debug.Log("Weather smoke PASS: rain exposure, tarp cover, and camp stove drying");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(companion)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Companion smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=8,Z=20,CameraX=8,CameraZ=20,Open=true,minutes=746,scares=false,silence=999};
+                g.enemies.Clear();g.Refresh(true);g.obstacles.Clear();
+                var p=g.camp.people[1];p.x=8;p.z=18;p.level=0;p.joined=p.seen=p.armed=p.team=p.pistol=true;
+                p.order=Order.Hold;p.ammo=5;
+                var target=new Infected(9051,8,23.5f){stagger=45,cooldown=45};
+                g.enemies.Add(target);
+                g.Step(0,0,false,false,false,.03f);
+                Require(p.ammo==5 && p.activity.StartsWith("Holding fire"),"ally in lane");
+                Enter(g);zoom=4.4f;mode=ScreenMode.Play;
+                yield return Capture("CompanionHoldingFire",.17f);
+                Require(p.ammo==5,"hold fire persists through live frames");
+                g.X=9.64f;g.CameraX=9.64f;
+                yield return null;yield return null;
+                yield return Capture("CompanionLaneClear",.20f);
+                Require(p.ammo==4 && target.hp<100,"shoots once when the lane clears");
+                Debug.Log("Companion smoke PASS: hold and fire when the survivor clears the lane");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(roadside)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Roadside smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=450,scares=true,silence=999};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z)
+                {g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
+                g.Refresh(true);g.Travel(0);Enter(g);zoom=6.8f;
+                Require(g.RainbreakSupplies,"rain encounter active");
+                Stand(Rainbreak.X+5,Rainbreak.Z-3);
+                yield return Capture("RainbreakTurnout");
+                Require(GameObject.Find("Rain-slick tarp panel")!=null&&GameObject.Find("Trail-crew lamp")!=null,"rainbreak art and lamp");
+                g.enemies.Clear();g.day=2;g.minutes=1154;
+                Stand(-90,-83);Require(g.DuskWatchClattering&&g.DuskWatchSupplies,"dusk encounter and battery stash");
+                Stand(DuskWatch.X+4.6f,DuskWatch.Z-3.5f);zoom=6.4f;
+                yield return Capture("LastLight");
+                Require(GameObject.Find("Wind chime tubes")!=null&&GameObject.Find("Last Light porch lamp")!=null,"chime art and porch lamp");
+                var bells=g.DuskWatchChime;
+                Stand(bells.X-.55f,bells.Z+.71f);g.Act(bells,"Muffle chime");
+                Require(!g.DuskWatchClattering&&g.DuskWatchSupplies,"muffling leaves the battery stash intact");
+                yield return Capture("LastLightQuiet");
+                Debug.Log("Roadside smoke PASS: rainy turnout, dusk chime, lighting and muffling interaction");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(distraction)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Scrap distraction smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{X=-96,Z=60,CameraX=-96,CameraZ=60,minutes=760,scares=false,silence=999};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                g.bag.Add(Item.Parts,3);
+                g.Refresh(true);Enter(g);zoom=5.6f;
+                var decoy=new Infected(9934,-96,72){level=0};
+                g.enemies.Add(decoy);
+                var mouse=InputSystem.AddDevice<Mouse>();smokeMouse=mouse;
+                Present(); // Project against the exact camera and floor used by AimScrap.
+                var p=view.WorldToScreenPoint(new Vector3(-96,FloorHeight+.03f,67));
+                InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(p.x,p.y)});
+                yield return null;
+                yield return KeyTap(Key.Y);
+                Require(g.bag.Count(Item.Parts)==2 && g.scrapFlight>0,"throw input and single scrap");
+                Require(Mathf.Abs(g.scrapToX+96)<.31f && g.scrapToZ>65f,"aimed at authored landing: "+g.scrapToX+","+g.scrapToZ);
+                Require(decoy.intent==Intent.Idle,"no sound before landing");
+                yield return Capture("ScrapInFlight",.12f);
+                // Wait for the simulated flight rather than a wall-clock delay
+                // that changes with screenshot encoding and workstation frame rate.
+                for(int i=0;i<180 && g.scrapFlight>0;i++)yield return null;
+                Require(g.scrapFlight==0 && decoy.intent==Intent.Investigate && Mathf.Abs(decoy.tz-g.scrapToZ)<.024f,
+                    "infected heard the impact instead of the thrower: flight="+g.scrapFlight+" intent="+decoy.intent+" target="+decoy.tx+","+decoy.tz+" landing="+g.scrapToX+","+g.scrapToZ);
+                yield return Capture("ScrapDistraction",.05f);
+                Debug.Log("Distraction smoke PASS: Y throws one scrap; infected investigate the landing");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(fieldBehavior)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Field behavior smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{minutes=744,scares=false,silence=999,Done=true,Open=true};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z)
+                {
+                    g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Progress();g.revision++;g.Plant();
+                }
+                Stand(0,0);Enter(g);zoom=5.5f;Show(ScreenMode.Journal);fieldLeadsOpen=true;
+                Require(g.StartFieldLead(Expedition.RangerLead),"ranger lead accepted at shelter");
+                yield return Capture("FieldLeadJournal");
+                Show(ScreenMode.Map);ZoomChart(3.0f);pan=new Vector2(-Reedwater.X,Reedwater.Z)*chartScale;
+                yield return Capture("FieldLeadMap");
+                Show(ScreenMode.Play);Stand(Reedwater.PierStart+.55f,Reedwater.Z);
+                Require(g.fieldLeadStep==1,"boardwalk milestone");
+                var note=g.ByKey(Reedwater.Cabin).Find(Fixture.Note);
+                Stand(note.X+.64f,note.Z);g.Act(note,"Inspect");
+                Require(g.FieldLeadReady,"ranger report ready");
+                Stand(0,0);Require(g.TurnInFieldLead()&&g.locker.Count(Item.Wood)==2&&!g.TurnInFieldLead(),"return reward only once");
+                var search=new Expedition{X=30,Z=25,Open=true,scares=false,minutes=730};
+                search.enemies.Clear();search.obstacles.Clear();
+                var e=new Infected(9101,32,25);search.enemies.Add(e);
+                search.Think(.05f,false);Require(e.intent==Intent.Hunt,"first sighting");
+                search.Z=38;search.Think(.05f,false);
+                Require(e.sweeping&&e.sweepX==30&&e.sweepZ==25,"last sighting stays fixed");
+                bool sweep=false;
+                for(int n=0;n<110;n++){search.Think(.05f,false);sweep|=e.sweepProbe>0;}
+                Require(sweep&&e.intent==Intent.Idle,"sweep checked and disengaged");
+                Debug.Log("Field behavior smoke PASS: journal, map, return reward, infected sighting and local search");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(reedwater)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Reedwater smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{minutes=747,scares=false,silence=999,fate=772};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                void Stand(float x,float z)
+                {
+                    g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();
+                }
+                Stand(-122.5f,71.5f);Enter(g);zoom=7.2f;
+                Require(reedwaterRoot.gameObject.activeSelf&&g.visited.Contains(Reedwater.ForestVisit),"woodland loaded");
+                yield return Capture("AlderbreakForest");
+                Stand(Reedwater.X+3.55f,Reedwater.Z-.02f);zoom=9.65f;
+                Require(g.visited.Contains(Reedwater.PondVisit)&&Reedwater.Pier(g.X,g.Z)&&!g.ShoreWading,"pond reached by boardwalk");
+                Require(GameObject.Find("Reedwater Pond surface")!=null&&GameObject.Find("Boardwalk weathered slat")!=null,"water and dock meshes");
+                yield return Capture("ReedwaterPond");
+                Show(ScreenMode.Map);yield return Capture("ReedwaterMap");Show(ScreenMode.Play);
+                var cabin=g.ByKey(Reedwater.Cabin);var door=cabin.Find(Fixture.Door);
+                Stand(door.X,door.Z-.68f);g.Act(door,"Open");
+                Require(!door.Solid,"ranger door opened");
+                Stand(cabin.x,cabin.z-4.68f);zoom=5.4f;
+                Require(g.inside==cabin,"ranger interior");
+                yield return Capture("ReedwaterRangerCabin");
+                Stand(Reedwater.X+7.9f,Reedwater.Z);zoom=3.8f;
+                g.enemies.Clear();
+                var types=new[]{InfectedVariant.Bramble,InfectedVariant.Wader,InfectedVariant.Caller};
+                for(int n=0;n<3;n++)
+                {
+                    var target=Infected.Wild(16100+n,Reedwater.X+4.7f+n*1.10f,Reedwater.Z+.20f+n%2*.51f,types[n]);
+                    target.injury=Affliction.Normal;target.intent=Intent.Hunt;target.stagger=40;target.cooldown=40;
+                    g.enemies.Add(target);
+                }
+                yield return Capture("ReedwaterInfected");
+                Require(GameObject.Find("Bramble canvas pack")!=null&&GameObject.Find("Wader waterproof hood")!=null&&
+                    GameObject.Find("Caller orange hard hat")!=null,"three infected silhouettes");
+                Debug.Log("Reedwater smoke PASS: forest, pond, map, ranger cabin and three infected appearances");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(expansion)
+            {
+                void Require(bool valid,string check)
+                {
+                    if(valid)return;
+                    Debug.LogError("Expansion smoke failed: "+check);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(check);
+                }
+                var g=new Expedition{minutes=731,scares=false,silence=999,fate=823};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                Fitting Get(Parcel a,string label)=>a.items.Find(f=>f.label==label);
+                void Stand(Parcel h,float x,float z)
+                {
+                    g.level=h.Level;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;
+                    g.Refresh(true);g.Travel(0);g.revision++;g.Plant();
+                }
+                void Use(Fitting o,string action)
+                {
+                    Require(o!=null,"fixture for "+action);
+                    Stand(o.house,o.X,o.Z-.66f);g.Act(o,action);
+                }
+                void Spawn(Parcel h)
+                {
+                    g.scares=true;Stand(h,h.x,h.z-h.d+1.95f);g.scares=false;
+                }
+                var film=g.ByKey(Parcel.Cinema);var booth=film.above;
+                Stand(film,film.x,film.z-film.d-1.7f);Enter(g);zoom=4.75f;
+                yield return Capture("CinemaExterior");
+                Require(GameObject.Find("REGENT   /   CINEMA")!=null,"cinema marquee");
+                Use(Get(film,Parcel.CinemaLedger),"Inspect");
+                Use(booth.Find(Fixture.Panel),"Switch on");Use(Get(booth,Parcel.CinemaControl),"Inspect");
+                Spawn(film);Use(Get(film,Parcel.ScreenGate),"Release");
+                Require(g.cinemaProjection && !Get(film,Parcel.ScreenGate).Solid,"cinema release");
+                Stand(film,film.x,film.z+1.6f);yield return Capture("CinemaAuditorium");
+                Require(chunks.TryGetValue(film.id,out var screen) && screen.stageScreen!=null && screen.stageScreen.sharedMaterial.IsKeywordEnabled("_EMISSION"),"powered cinema screen");
+
+                var grave=g.ByKey(Parcel.Graveyard);var vault=grave.above;
+                Stand(grave,grave.x,grave.z-grave.d-1.4f);yield return Capture("CemeteryExterior");
+                Use(Get(grave,Parcel.GraveLedger),"Inspect");Use(grave.Find(Fixture.Stairs),"Descend");
+                Require(g.level==Parcel.Crypt && g.climb>0,"crypt stairs");
+                yield return new WaitForSecondsRealtime(1.55f);
+                Spawn(vault);Use(Get(vault,Parcel.CryptGate),"Release");Use(Get(vault,Parcel.CryptRecord),"Inspect");
+                Require(g.cryptDocument && FloorHeight<0 && !terrainRoot.gameObject.activeSelf,"below-ground crypt");
+                yield return Capture("CemeteryCrypt");
+                Use(vault.Find(Fixture.Stairs),"Climb");yield return new WaitForSecondsRealtime(1.55f);
+                Require(g.level==0 && terrainRoot.gameObject.activeSelf,"return to exterior");
+
+                var terminal=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
+                Stand(terminal,terminal.x,terminal.z-terminal.d-1.3f);yield return Capture("AirportTerminal");
+                Use(terminal.Find(Fixture.Panel),"Switch on");Use(Get(terminal,Parcel.AirportDispatch),Parcel.AirportBroadcast);
+                Spawn(cabin);Use(Get(cabin,Parcel.CockpitDoor),"Release");
+                Use(Get(cabin,Parcel.PilotLog),"Inspect");Use(Get(cabin,Parcel.CabinExit),"Release");
+                Require(g.airportBroadcast && g.airportRecorderRead && !Get(cabin,Parcel.CabinExit).Solid,"airport radio and cabin exit");
+                Stand(cabin,cabin.x,cabin.z+3.85f);zoom=4.15f;yield return Capture("AirportCabin");
+                Require(chunks.ContainsKey(cabin.id),"grounded aircraft scene");
+
+                var zoo=g.ByKey(Parcel.Zoo);Spawn(zoo);zoom=4.9f;
+                Use(Get(zoo,Parcel.ZooLog),"Inspect");Use(zoo.Find(Fixture.Panel),"Switch on");
+                Use(Get(zoo,Parcel.ZooControl),"Inspect");Use(Get(zoo,Parcel.ZooWolfGate),"Release");Use(Get(zoo,Parcel.ZooPoolGate),"Release");
+                var croc=g.enemies.Find(x=>x.zooAnimal==2);
+                Require(croc!=null && g.zooReleaseOnline,"zoo habitat release");
+                Stand(zoo,croc.x,croc.z-1.2f);yield return Capture("ZooWaterHabitat");
+                Require(GameObject.Find("Habitat crocodile")!=null,"quadruped water encounter");
+                var wolf=g.enemies.Find(x=>x.id==Parcel.ZooWolfOne);
+                Require(wolf!=null,"wolf pack");
+                Stand(zoo,wolf.x,wolf.z-1.6f);yield return Capture("ZooWolfHabitat");
+                Require(GameObject.Find("Quarantine wolf")!=null,"wolf rig");
+                var habitats=g.ByKey(Parcel.ZooAnnex);Spawn(habitats);
+                Use(Get(habitats,Parcel.AnnexLog),"Inspect");Use(habitats.Find(Fixture.Panel),"Switch on");
+                Use(Get(habitats,Parcel.AnnexControl),"Inspect");Use(Get(habitats,Parcel.AnnexPredators),"Release");
+                var lion=g.enemies.Find(x=>x.id==Parcel.ZooLion);
+                Require(lion!=null && g.enemies.Exists(x=>x.zooHealthy),"additional zoo species");
+                Stand(habitats,lion.x,lion.z-1.05f);yield return Capture("ZooPredatorHouse");
+                Require(GameObject.Find("Habitat lion")!=null,"lion rig");
+
+                var cordon=g.ByKey(Parcel.TestZone);var annex=cordon.above;
+                Stand(cordon,cordon.x+7.6f,cordon.z-.9f);
+                g.Advance(6);Require(g.CordonHot && g.cordonDose>3,"fictional cordon exposure");
+                yield return Capture("CordonBoundary");
+                Use(Get(cordon,Parcel.TestLog),"Inspect");Use(annex.Find(Fixture.Panel),"Switch on");Use(Get(annex,Parcel.TestControl),"Inspect");
+                Spawn(annex);Use(Get(annex,Parcel.TestGate),"Release");Use(Get(annex,Parcel.TestRecord),"Inspect");
+                Require(g.cordonVent && g.cordonArchive && !g.CordonHot,"annex archive and containment");
+                yield return Capture("CordonArchive");
+                var shelter=g.ByKey(Parcel.TestBunker);var bunker=shelter.above;
+                Use(shelter.Find(Fixture.Stairs),"Descend");yield return new WaitForSecondsRealtime(1.55f);
+                Require(g.level==Parcel.CinderBunker && FloorHeight<0,"underground shelter geography");
+                Spawn(bunker);Use(Get(bunker,Parcel.BunkerSeal),"Release");Use(Get(bunker,Parcel.BunkerRecord),"Inspect");
+                Require(g.bunkerReport,"underground shelter record");yield return Capture("CordonBunker");
+                Debug.Log("Expansion smoke PASS: cinema, cemetery crypt, airport, zoo and research zone");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(station)
+            {
+                void Require(bool valid,string check)
+                {
+                    if(valid)return;
+                    Debug.LogError("Fire station smoke failed: "+check);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(check);
+                }
+                var g=new Expedition{minutes=710,scares=false,silence=1000};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                var site=g.ByKey(Parcel.FireStation);
+                void Stand(float x,float z)
+                {
+                    g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.revision++;
+                }
+                void Use(Fitting o,string action)
+                {
+                    Stand(o.X,o.Z-.7f);g.Act(o,action);
+                }
+                Stand(site.x,site.z-site.d-1.85f);Enter(g);zoom=5.0f;
+                yield return Capture("FireExterior");
+                Require(GameObject.Find("GREYWOOD FIRE & RESCUE")!=null,"exterior sign");
+                Use(site.Find(Fixture.Door),"Open");Use(site.Find(Fixture.Note),"Inspect");
+                var fire=g.fires.Find(f=>f.building==Parcel.FireStation);
+                Require(fire!=null && fire.Active,"garage hazard");
+                Stand(16.15f,-14.3f);yield return Capture("FireGarage");
+                Use(site.Find(Fixture.Panel),"Switch on");
+                Use(site.items.Find(o=>o.label==Parcel.WaterManifold),"Charge water main");
+                Require(!fire.Active && g.fireWaterOnline,"suppression");
+                Use(site.Find(Fixture.Stairs),"Climb");
+                yield return new WaitForSecondsRealtime(1.55f);
+                Require(g.level==Parcel.FireTower,"training tower");
+                g.scares=true;Stand(site.x,site.z-2);
+                var e=g.enemies.Find(x=>x.id==Parcel.BurnedFirefighter);
+                Require(e!=null && e.firefighter,"firefighter encounter");
+                Use(site.above.Find(Fixture.InnerDoor),"Release");
+                Stand(e.x,e.z-.62f);
+                yield return Capture("FireTower");
+                Require(GameObject.Find("Firefighter helmet")!=null,"firefighter model");
+                g.level=0;g.climb=0;g.scares=false;
+                var engine=g.fleet.Find(v=>v.id==Expedition.FireEngineId);
+                Stand(engine.x+1.83f,engine.z+.22f);
+                g.bag.Add(Item.Hammer);g.bag.Add(Item.Parts,2);
+                Require(g.Service(engine,"Fix",0).Contains("serviced"),"vehicle repair");
+                yield return Capture("FireEngine");
+                Require(rigs.ContainsKey(engine),"engine model");
+                Require(g.Board(engine),"engine board");
+                inRun=false;Debug.Log("Fire station smoke PASS: suppression, tower, firefighter and engine");Application.Quit();yield break;
+            }
+            if(police)
+            {
+                void Require(bool ok,string what)
+                {
+                    if(ok)return;
+                    Debug.LogError("Police smoke failed: "+what);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(what);
+                }
+                var g=new Expedition{minutes=735,scares=false,silence=1000,fate=731};
+                g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                var site=g.ByKey(Parcel.Police);var floor=site.above;
+                void Stand(float x,float z)
+                {
+                    g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();
+                }
+                void Use(Fitting o,string action)
+                {
+                    Stand(o.X,o.Z-.75f);g.Act(o,action);
+                }
+                Stand(site.x,site.z-site.d-1.7f);Enter(g);zoom=4.95f;
+                yield return Capture("PoliceExterior");
+                Require(GameObject.Find("GREYWOOD POLICE")!=null,"station exterior");
+                Use(site.Find(Fixture.Door),"Open");
+                Use(site.Find(Fixture.Note),"Inspect");
+                Require(g.dispatchAccess,"dispatch log");
+                Use(site.Find(Fixture.Stairs),"Climb");
+                Require(g.level==Parcel.PoliceFloor,"stair transition");
+                yield return new WaitForSecondsRealtime(1.55f);
+                g.scares=true;
+                Stand(floor.x,floor.z-2);
+                var officer=g.enemies.Find(e=>e.id==Parcel.PoliceOfficer);
+                Require(officer!=null && officer.armored,"armored officer placement");
+                Use(floor.Find(Fixture.Panel),"Switch on");
+                Use(floor.Find(Fixture.Computer),"Inspect");
+                Use(floor.Find(Fixture.Radio),"Broadcast");
+                Require(g.detentionOverride && g.dispatchBroadcast && g.marks.Count==1,"dispatch broadcast");
+                yield return Capture("PoliceDispatch");
+                var cage=floor.items.Find(o=>o.label==Parcel.EvidenceGate);
+                Use(cage,"Release");
+                Require(!cage.Solid,"evidence access");
+                Stand(cage.X,cage.Z+.8f);zoom=3.05f;
+                yield return Capture("PoliceOfficer");
+                Require(GameObject.Find("Officer helmet")!=null,"officer model");
+                Require(chunks.TryGetValue(site.id,out var piece) && piece.parcel==floor,"detention floor streamed");
+                Debug.Log("Police smoke PASS: exterior, detention, broadcast and armored officer");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(campus)
+            {
+                void Require(bool valid,string check)
+                {
+                    if(valid)return;
+                    Debug.LogError("Campus smoke failed: "+check);inRun=false;Application.Quit(1);
+                    throw new System.InvalidOperationException(check);
+                }
+                var g=new Expedition{X=8,Z=10,CameraX=8,CameraZ=10,minutes=720,scares=false};
+                g.enemies.Clear();Enter(g);zoom=2.55f;
+                var target=new Infected(597,8.1f,11.8f){stagger=6};
+                g.enemies.Add(target);
+                yield return Capture("ImpactReady");
+                Time.captureFramerate=30;
+                var rt=RenderTexture.GetTemporary(1120,700,0,RenderTextureFormat.ARGB32);
+                var frame=new Texture2D(1120,700,TextureFormat.RGB24,false);
+                for(int k=0;k<110;k++)
+                {
+                    if(k==9)g.Attack(true,0,1,ZoneHit.Leg);
+                    if(k==41)g.Attack(true,0,1,ZoneHit.Arm);
+                    yield return new WaitForEndOfFrame();
+                    if(k==20)Require(target.hp>0 && target.crawler && target.missing==8 &&
+                        walkers[0]?.Bodies==1 && walkers[0]?.Sections>=3,"live leg loss and detached section");
+                    if(k==65)Require(target.hp<=0 && target.missing==10 &&
+                        walkers[0]?.Bodies>=8 && walkers[0]?.Sections>=6,"articulated fall after a second cut");
+                    if(k%15==0)Debug.Log($"Trauma frame {k} hp {target.hp} mask {target.missing} links {walkers[0]?.Bodies} pieces {walkers[0]?.Sections} head {walkers[0]?.Skull}");
+                    var shot=ScreenCapture.CaptureScreenshotAsTexture();
+                    var previous=RenderTexture.active;
+                    Graphics.Blit(shot,rt);RenderTexture.active=rt;
+                    frame.ReadPixels(new Rect(0,0,1120,700),0,0);frame.Apply();
+                    File.WriteAllBytes(Path.Combine(output,$"fall-{k:000}.jpg"),frame.EncodeToJPG(92));
+                    RenderTexture.active=previous;Destroy(shot);
+                }
+                RenderTexture.ReleaseTemporary(rt);Destroy(frame);Time.captureFramerate=0;
+                g.enemies.Clear();
+                for(int i=0;i<3;i++)g.enemies.Add(new Infected(600+i,7+i,11.3f+i*.7f){brute=i==2,runner=i==1,stagger=4});
+                yield return Capture("Standing");
+                foreach(var infected in g.enemies){infected.hp=-10;infected.impulseZ=1;}
+                yield return Capture("Collapse");yield return new WaitForSecondsRealtime(1.5f);
+                yield return Capture("Landed");
+                for(int i=0;i<3;i++)
+                {
+                    var a=walkers[i];
+                    Require(a!=null && a.Skull.y>=-.035f && a.Skull.y<.8f,"rig landing "+i);
+                }
+                // Stream away mid-solve, then return after the bounded simulation has finished.
+                g.X=g.CameraX=40;g.Z=g.CameraZ=40;g.Refresh(true);
+                yield return new WaitForSecondsRealtime(2.4f);
+                g.X=g.CameraX=8;g.Z=g.CameraZ=10;g.Refresh(true);
+                yield return new WaitForSecondsRealtime(.25f);
+                for(int i=0;i<3;i++)
+                {
+                    var a=walkers[i];
+                    Require(a!=null && a.Bodies==0 && a.Skull.y>=-.035f && a.Skull.y<.8f,"settled after culling "+i);
+                }
+                IEnumerator Visit(int id,float x,float z,string name)
+                {
+                    var parcel=g.ByKey(id);
+                    g.explored.Add(parcel.zone);g.level=parcel.Level;g.X=g.CameraX=parcel.x+x;g.Z=g.CameraZ=parcel.z+z;
+                    g.enemies.Clear();g.Refresh(true);g.Travel(0);g.revision++;zoom=4.65f;
+                    yield return new WaitForSecondsRealtime(.4f);
+                    Require(chunks.TryGetValue(parcel.Campus,out var chunk) && chunk.parcel==parcel && chunk.detailed,"streamed site "+name);
+                    yield return Capture(name);
+                }
+                yield return Visit(61,0,-2,"School");
+                yield return Visit(461,-3.7f,3,"Classroom");
+                yield return Visit(62,-3,4,"Control");
+                yield return Visit(462,0,-1.4f,"Prison");
+                yield return Visit(63,1,-2.1f,"Mall");
+                yield return Visit(463,3,4,"Retail");
+                yield return Visit(61,0,10,"Playground");
+                yield return Visit(62,0,10,"Yard");
+                yield return Visit(63,0,13,"Garage");
+                Debug.Log("Campus smoke PASS: three campuses, articulated falls, detached sections and culling");
+                inRun=false;Application.Quit();yield break;
+            }
+            if(roadTest)
+            {
+                var route=new Expedition{X=5.1f,Z=6,CameraX=6,CameraZ=6,scares=false,minutes=780};
+                route.enemies.Clear();Enter(route);zoom=3.65f;
+                if(reel)
+                {
+                    // Record the actual live simulation at a fixed playback rate, in a disposable run.
+                    var v=route.fleet[0];route.Board(v);route.boarding=0;
+                    route.Ignition();route.enemies.Clear();
+                    v.x=route.X=route.CameraX=8;v.z=route.Z=route.CameraZ=7;
+                    route.Refresh(true);
+                    route.enemies.Add(new Infected(701,8.72f,13.4f){cooldown=3,stagger=3});
+                    v.speed=5.6f;zoom=2.7f;
+                    Time.captureFramerate=30;
+                    var target=RenderTexture.GetTemporary(1280,800,0,RenderTextureFormat.ARGB32);
+                    var scaled=new Texture2D(1280,800,TextureFormat.RGB24,false);
+                    float height=0;int mask=0;
+                    for(int i=0;i<90;i++)
+                    {
+                        yield return new WaitForEndOfFrame();
+                        var source=ScreenCapture.CaptureScreenshotAsTexture();
+                        var old=RenderTexture.active;
+                        Graphics.Blit(source,target);RenderTexture.active=target;
+                        scaled.ReadPixels(new Rect(0,0,1280,800),0,0);scaled.Apply();
+                        File.WriteAllBytes(Path.Combine(output,$"wheel-{i:000}.jpg"),scaled.EncodeToJPG(94));
+                        RenderTexture.active=old;Destroy(source);
+                        height=Mathf.Max(height,v.heave);mask|=route.enemies[0].wheels;
+                    }
+                    RenderTexture.ReleaseTemporary(target);Destroy(scaled);Time.captureFramerate=0;
+                    Debug.Log($"Replay wheel mask {mask} height {height}");inRun=false;Application.Quit();yield break;
+                }
+                yield return Capture("Sedan");
+                InspectCar(route.fleet[0]);yield return Capture("Inspection");Show(ScreenMode.Play);
+                yield return KeyTap(Key.E);yield return new WaitForSecondsRealtime(.95f);
+                yield return KeyTap(Key.R);yield return KeyTap(Key.F);
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W));
+                yield return new WaitForSecondsRealtime(1.35f);yield return Capture("Drive");
+                var car=game.Car;
+                if(car!=null)
+                {
+                    var target=new Infected(9100,car.AtX(.63f,3.5f),car.AtZ(.63f,3.5f));
+                    game.enemies.Add(target);
+                    float until=Time.realtimeSinceStartup+2,peak=0,tilt=0;int wheels=0;
+                    while(Time.realtimeSinceStartup<until)
+                    {
+                        peak=Mathf.Max(peak,car.heave);tilt=Mathf.Max(tilt,Mathf.Abs(car.bodyPitch));wheels|=target.wheels;
+                        if(game.Z>target.z+3.8f)break;
+                        yield return null;
+                    }
+                    Debug.Log($"Wheel check mask {wheels} heave {peak} pitch {tilt} hp {target.hp}");
+                }
+                Debug.Log($"Road run driver {game.driver} speed {game.Car?.speed} fuel {game.Car?.fuel} z {game.Z}");
+                InputSystem.QueueStateEvent(kb,new KeyboardState(Key.Space));
+                yield return new WaitForSecondsRealtime(1.65f);
+                yield return KeyTap(Key.E);yield return new WaitForSecondsRealtime(.9f);
+                Debug.Log("Road exit "+game.driver);
+                void Visit(float a,float b,int floor=0)
+                {
+                    game.level=floor;game.X=game.CameraX=a;game.Z=game.CameraZ=b;game.revision++;game.Refresh(true);game.Travel(0);
+                }
+                game.enemies.Clear();
+                Visit(7.45f,-9);yield return Capture("FireRoad");
+                Visit(-1.4f,11.7f);yield return Capture("FireYard");
+                Visit(26.6f,43.51f);yield return Capture("Rescue");
+                yield return KeyTap(Key.E);yield return Capture("Contact");Show(ScreenMode.Play);
+                Visit(45,40);yield return Capture("Mercy");
+                var floor=game.ByKey(Parcel.WardFloor);floor.Find(Fixture.InnerDoor).state.open=true;
+                Visit(46,44,Parcel.WardFloor);yield return Capture("Ward");
+                Visit(46,-19);yield return Capture("Market");
+                Visit(7.55f,-17);game.bag.Add(Item.Fuel);var suv=game.fleet[1];
+                Debug.Log("Road SUV "+game.Service(suv,"Fill"));
+                yield return Capture("Summit");
+                game.minutes=1340;yield return KeyTap(Key.E);yield return new WaitForSecondsRealtime(.95f);
+                yield return KeyTap(Key.R);yield return KeyTap(Key.F);yield return Capture("LowBeam");
+                Debug.Log($"Road night {game.driver} {suv.running} {suv.lights}");
+                inRun=false;Application.Quit();yield break;
+            }
+            yield return Capture("Title");
+            Show(ScreenMode.New);yield return Capture("Setup");
+            var run=new Expedition{rounds=2,scares=false};
+            run.bag.Add(Item.Ammo,5);run.bag.Insert(Item.Axe,17);run.bag.Add(Item.Herbs);run.bag.Add(Item.Kit);
+            Enter(run);
+            yield return Capture("Hud");
+            yield return KeyTap(Key.X);yield return Capture("Sidearm");
+            yield return KeyTap(Key.R);yield return Capture("Reload");
+            yield return new WaitForSecondsRealtime(.62f);
+            InputSystem.QueueStateEvent(kb,new KeyboardState(Key.X));yield return Capture("Wheel");
+            InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+            yield return KeyTap(Key.Tab);selected=4;yield return Capture("Pack");
+            yield return KeyTap(Key.H);yield return Capture("Record");
+            yield return KeyTap(Key.M);chartScale=8;yield return Capture("Survey");
+            yield return KeyTap(Key.J);yield return Capture("Journal");
+            Show(ScreenMode.Settings);settingsPage=4;yield return Capture("Settings");
+            Show(ScreenMode.Play);
+            game.enemies.Clear();game.Claim();game.Claim();game.camp.seeds=5;
+            game.locker.Add(Item.Wood,8);game.locker.Add(Item.Parts,4);
+            Show(ScreenMode.Camp);yield return Capture("House");
+            section=1;bay=7;blueprint=0;yield return Capture("Blueprint");
+            var plot=Proposed;game.PlaceSite(plot);game.Construct(plot,"Work");game.Construct(plot,"Work");
+            game.camp.raw=5;game.Tend(plot,1,"Plant");game.Tend(plot,0,"Water");
+            game.minutes=430;game.Advance(240);section=2;yield return Capture("Crops");
+            Show(ScreenMode.Play);game.X=game.CameraX=-10;game.Z=game.CameraZ=-2.8f;game.Refresh(true);
+            var resident=game.camp.people[0];resident.seen=resident.joined=true;resident.x=-7.3f;resident.z=-1.4f;
+            game.Assign(resident,Duty.Farmer);game.camp.water=3;plot.wet=10;game.noticeTime=0;
+            game.locker.Add(Item.Wood,4);game.locker.Add(Item.Parts,3);
+            foreach(var instance in new[]{new Installation{kind=Facility.Collector,bay=10},new Installation{kind=Facility.Store,bay=9},new Installation{kind=Facility.Hearth,bay=11}})
+            {
+                game.PlaceSite(instance);
+                while(instance.work>0 && game.camp.sites.Contains(instance))game.Construct(instance,"Work");
+            }
+            plot.wet=10;plot.growth=.78f;resident.wait=0;zoom=3.65f;
+            yield return Capture("Yard");
+            yield return new WaitForSecondsRealtime(2.9f);
+            Debug.Log("Farm check wet "+plot.wet+" task "+resident.task);
+            Show(ScreenMode.Camp);section=3;SelectMember(0);yield return Capture("Residents");
+            section=4;game.Command(resident,Order.Follow);yield return Capture("Group");
+            section=1;bay=3;
+            for(int slotIndex=0;slotIndex<PlanCost.All.Length;slotIndex++){blueprint=slotIndex;yield return null;yield return null;}
+            Debug.Log("Surveyed all "+PlanCost.All.Length+" blueprints");
+            Show(ScreenMode.Play);
+            game.fires[1].charred=game.fires[2].charred=true;game.X=game.CameraX=0;game.Z=game.CameraZ=12;game.Refresh(true);
+            resident.x=.35f;resident.z=9;game.enemies.Clear();game.minutes=720;
+            yield return null;
+            Show(ScreenMode.Camp);section=5;
+            Debug.Log("Claim check "+game.Establish());
+            game.Stores.Add(Item.Wood,4);game.Stores.Add(Item.Parts,2);
+            game.Z=9;Debug.Log("Transfer check "+game.Relocate(resident));
+            yield return Capture("Settlements");
+            NewPlan();section=1;blueprint=0;turn=0;MovePlan(-6.37f,13.26f,true);
+            yield return null;yield return KeyTap(Key.R);
+            yield return Capture("FreeBuild");
+            var plot2=Proposed;
+            Debug.Log("Placement check "+game.PlaceSite(plot2)+" rotation "+plot2.turn);
+            game.Assign(resident,Duty.Builder);
+            Show(ScreenMode.Play);game.X=game.CameraX=-7;game.Z=game.CameraZ=11;game.Refresh(true);
+            float deadline=Time.realtimeSinceStartup+7;
+            while(resident.task<.35f && Time.realtimeSinceStartup<deadline)yield return null;
+            yield return Capture("Builder");
+            Debug.Log($"Outpost check {game.Current.Name} owner {resident.homeId} work {resident.task} sites {game.Current.sites.Count}");
+            game.Assign(resident,Duty.Water);
+            resident.x=.8f;resident.z=-6;resident.homeId=0;
+            game.selectedCamp=0;game.camp.raw=0;game.X=game.CameraX=-1.3f;game.Z=game.CameraZ=-6;game.Refresh(true);
+            yield return new WaitForSecondsRealtime(.52f);
+            yield return Capture("WaterDuty");
+            inRun=false;Application.Quit();
+        }
+    }
+}
+#endif

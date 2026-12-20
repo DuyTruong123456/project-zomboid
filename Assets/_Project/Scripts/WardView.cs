@@ -1,0 +1,97 @@
+using UnityEngine;
+namespace Greywood
+{
+    public sealed partial class GameBootstrapper
+    {
+        readonly Material[] tileFinish=new Material[5];
+        Material TiledFloor(int i)
+        {
+            bool hospital=i==0;
+            if(tileFinish[i])return tileFinish[i];
+            var m=tileFinish[i]=new Material(surface);
+            var texture=new Texture2D(256,256,TextureFormat.RGBA32,true);
+            Color baseColor=Tint(hospital?0xb6c6bd:0xbdac8f),stripe=Tint(hospital?0x417a7f:0x8e4434);
+            var pixels=new Color32[65536];var rng=new System.Random(44);
+            for(int k=0;k<pixels.Length;k++)
+            {
+                int x=k%256,y=k/256;
+                Color c=hospital?(x>114 && x<143 || y>24 && y<31?stripe:baseColor):((x/32+y/32)%2==0?baseColor:stripe);
+                if(i>=2)
+                {
+                    bool edge=x<14 || x>241 || y<14 || y>241;
+                    bool lane=x>113 && x<142;
+                    c=Tint(i==2?(edge?0x417063:0xcab78e):i==3?(lane?0xac8648:0x838d8d):
+                        (edge?0x25474a:lane?0xc39766:0xcebda9));
+                }
+                if(x%16==0 || y%16==0)c*=.71f;
+                float scuff=Mathf.PerlinNoise(x*.042f,y*.052f);
+                pixels[k]=c*(.54f+.52f*scuff+.12f*(float)rng.NextDouble());
+            }
+            texture.SetPixels32(pixels);texture.Apply(true,true);
+            m.mainTexture=texture;m.SetFloat("_Smoothness",.26f);return m;
+        }
+        void DressLandmark(Chunk c)
+        {
+            var h=c.parcel;bool hospital=h.id!=Parcel.Market;
+            float y=h.Level==0?.062f:2.862f;
+            var floor=VisualMesh("Quad");
+            floor.name=h.name+" tile";
+            c.tiles=floor.transform;c.tiles.SetPositionAndRotation(new Vector3(h.x,y,h.z),Quaternion.Euler(90,0,0));
+            c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
+            
+            floor.GetComponent<Renderer>().sharedMaterial=TiledFloor(hospital?0:1);
+            void Detail(string name,float a,float b,float lift,float angle,float width,float height,float depth)
+            {
+                var at=new Vector3(h.x+a,y+lift,h.z+b);
+                var t=Rent(name,at,angle);
+                var bounds=t.GetComponentInChildren<Renderer>().bounds;
+                foreach(var renderer in t.GetComponentsInChildren<Renderer>())bounds.Encapsulate(renderer.bounds);
+                float sx=width/Mathf.Max(.001f,bounds.size.x),sz=depth/Mathf.Max(.001f,bounds.size.z);
+                t.localScale=new Vector3(angle%180==0?sx:sz,height/Mathf.Max(.001f,bounds.size.y),angle%180==0?sz:sx);
+                bounds=t.GetComponentInChildren<Renderer>().bounds;
+                foreach(var renderer in t.GetComponentsInChildren<Renderer>())bounds.Encapsulate(renderer.bounds);
+                t.position+=at-new Vector3(bounds.center.x,bounds.min.y,bounds.center.z);
+                c.models.Add(t);c.indoor.Add(t);
+            }
+            if(hospital)
+            {
+                foreach(var o in h.items)
+                {
+                    if(o.kind==Fixture.Bed)
+                    {
+                        Detail("Monitor",o.X-h.x-1.18f,o.Z-h.z,1.08f,90,.21f,.4f,.58f);
+                        Detail("Cross",o.X-h.x-1.24f,o.Z-h.z,1.59f,90,.08f,.41f,.41f);
+                    }
+                    if(o.kind==Fixture.Medicine)
+                    {
+                        Detail("Cross",o.X-h.x-.38f,o.Z-h.z,1.34f,90,.09f,.48f,.48f);
+                        Detail("medical_box",o.X-h.x,o.Z-h.z,1.19f,90,.32f,.23f,.46f);
+                    }
+                }
+                Detail("Cross",0,5.03f,1.25f,180,.9f,.9f,.1f);
+                if(h.id==Parcel.Mercy)Detail("wheelchair_01",-4.16f,-.66f,.0f,90,.75f,1.06f,.88f);
+                else Detail("industrial_wall_lamp",2.2f,4.96f,1.9f,180,.78f,.26f,.16f);
+            }
+            else
+            {
+                foreach(int side in new[]{-1,1})
+                {
+                    float a=side*2.23f;
+                    for(int j=0;j<3;j++)
+                    {
+                        Detail("Plank",a,.77f,1.04f+j*.41f,0,1.16f,.067f,.64f);
+                        for(int k=0;k<4;k++)
+                        {
+                            if((j*3+k+side)%3==0)continue;
+                            bool can=(k+j)%2==0;
+                            Detail(can?"Beans":"Water",a-.43f+.27f*k,.71f,1.111f+j*.41f,k*90,.17f,can?.2f:.3f,.17f);
+                        }
+                    }
+                    for(int k=-1;k<=1;k+=2)Detail("Plank",a+.55f*k,.77f,.87f,0,.07f,1.18f,.65f);
+                }
+                Detail("Monitor",2.3f,-1.89f,.85f,180,.54f,.4f,.18f);
+                Detail("cardboard_box_01",1.72f,4.44f,.7f,90,.7f,.44f,.56f);
+            }
+        }
+    }
+}

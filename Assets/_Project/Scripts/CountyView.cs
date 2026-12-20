@@ -1,0 +1,542 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Greywood
+{
+    public sealed partial class GameBootstrapper
+    {
+        sealed class Chunk
+        {
+            public Parcel parcel;
+            public Transform roof;
+            public Renderer stageScreen;
+            public Light rainLamp,watchLamp,railLamp;
+            public Transform railLens;
+            public Transform[] tradeStock;
+            public Transform[][] appleFruits;
+            public Transform chime;
+            public readonly List<Transform> facade=new(),indoor=new(),steps=new(),trim=new();
+            public readonly List<(Transform mask,int room)> covers=new();
+            public List<Transform> models=new();
+            public List<Transform> walls=new();
+            public List<Prop> props=new();
+            public bool detailed;
+            public Transform tiles,details,grounds,deck,stairDetails;
+            public Mesh tileOpening;
+        }
+        sealed class Prop
+        {
+            public Fitting o;
+            public Transform model,moving,board,content,gate,alarmLens;
+            public float progress;
+            public Light bulb;
+            public int shown=-1;
+        }
+        readonly Dictionary<int,Chunk> chunks=new();
+        readonly Dictionary<string,Stack<Transform>> pool=new();
+        readonly Dictionary<int,Transform> pickups=new();
+        readonly List<int> unload=new();
+        readonly List<Fitting> choices=new();
+        Fitting focus;
+        int choice,placeSlot=-1;
+        bool context;
+        ItemCatalog catalog;
+        Light highlight;
+        int seenRevision=-1;
+        Vector3 streamingCenter=new(900,0,900);
+        Transform Rent(string name,Vector3 pos,float yaw=0,float size=1,int variant=0)
+        {
+            string key=name+"."+variant;
+            Transform t;
+            if(pool.TryGetValue(key,out var stack) && stack.Count>0)
+            {
+                t=stack.Pop();t.gameObject.SetActive(true);t.SetPositionAndRotation(pos,Quaternion.Euler(0,yaw,0));
+            }
+            else {t=art.Place(name,pos,yaw,1,variant);t.name=key;}
+            t.localScale=Vector3.one*size;
+            return t;
+        }
+        void Return(Transform t)
+        {
+            if(!t)return;
+            if(!pool.TryGetValue(t.name,out var stack)) pool[t.name]=stack=new();
+            if(stack.Count>24) Destroy(t.gameObject);
+            else {t.gameObject.SetActive(false);stack.Push(t);}
+        }
+        void ReleaseChunk(Chunk c)
+        {
+            foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
+            if(c.grounds)Destroy(c.grounds.gameObject);
+            if(c.stairDetails)Destroy(c.stairDetails.gameObject);
+            if(c.tileOpening)Destroy(c.tileOpening);
+            if(c.details)Destroy(c.details.gameObject);else if(c.tiles)Destroy(c.tiles.gameObject);
+            foreach(var t in c.models) Return(t);
+            foreach(var p in c.props)
+            {
+                if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
+                if(p.bulb) Destroy(p.bulb.gameObject);
+            }
+        }
+        void ClearCounty()
+        {
+            foreach(var c in chunks.Values) ReleaseChunk(c);
+            foreach(var t in pickups.Values) Return(t);
+            chunks.Clear();pickups.Clear();context=false;focus=null;choice=0;seenRevision=-1;
+        }
+        Chunk LoadChunk(Parcel h,bool detailed)
+        {
+            var c=new Chunk{parcel=h,detailed=detailed};
+            if(h==game.shelter || h.id==88)
+            {
+                foreach(var o in h.items)c.props.Add(MakeProp(o));
+                return c;
+            }
+            int v=h.zone+2+h.id%3;
+            float baseY=h.Elevation;
+            Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
+            {
+                var t=Rent(name,new Vector3(x,y+baseY,z),yaw,size,variant);c.models.Add(t);return t;
+            }
+            var other=h.above??h.below;
+            var hereStair=h.Find(Fixture.Stairs);
+            var thereStair=other?.Find(Fixture.Stairs);
+            void Slab(float left,float right,float back,float front)
+            {
+                if(right-left<.025f || front-back<.025f)return;
+                Add("Foundation",(left+right)/2,(back+front)/2,0,0,1,v).localScale=new Vector3((right-left)/8,1,(front-back)/8);
+            }
+            Rect? stairwell=null;
+            // The high floor needs an actual opening rather than a slab covering the flight.
+            if(detailed && hereStair!=null && thereStair!=null && h.Elevation>other.Elevation)
+            {
+                float left=h.x-h.w,right=h.x+h.w,back=h.z-h.d,front=h.z+h.d;
+                float a=Mathf.Clamp(Mathf.Min(hereStair.X,thereStair.X)-.70f,left,right);
+                float b=Mathf.Clamp(Mathf.Max(hereStair.X,thereStair.X)+.70f,left,right);
+                float c0=Mathf.Clamp(Mathf.Min(hereStair.Z,thereStair.Z)+.32f,back,front);
+                float d0=Mathf.Clamp(Mathf.Max(hereStair.Z,thereStair.Z)-.32f,back,front);
+                stairwell=Rect.MinMaxRect(a,c0,b,d0);
+                Slab(left,a,back,front);Slab(b,right,back,front);
+                Slab(a,b,back,c0);Slab(a,b,d0,front);
+            }
+            else Slab(h.x-h.w,h.x+h.w,h.z-h.d,h.z+h.d);
+            if(detailed && h.id is Parcel.WardFloor or Parcel.Mercy or Parcel.Market)DressLandmark(c);
+            if(h.Institution && detailed)CampusDesign(c);
+            if(h.PoliceStation && detailed)PoliceDesign(c);
+            if(h.id==Rainbreak.Lodge && detailed)RainbreakDesign(c);
+            if(h.id==DuskWatch.Cottage && detailed)DuskWatchDesign(c);
+            if(h.id==RailYard.Id)RailYardDesign(c);
+            if(h.id==OrchardTrade.House)OrchardDesign(c);
+            if((h.id==Parcel.FireStation || h.id==Parcel.FireTower) && detailed)FireDesign(c);
+            if(h.Institution && h.below==null)Exterior(c);
+            if(detailed && (h.LocalExpansion || h.id is Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
+            if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
+            bool parapet=h.plan is Plan.Flat or Plan.Ward or Plan.Office;
+            float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
+            c.roof=parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
+            if(parapet)
+            {
+                foreach(int sign in new[]{-1,1})
+                {
+                    var ledge=Add("Sill",h.x,h.z+sign*h.d,cornice,0,1,v);
+                    ledge.localScale=new Vector3(h.w/4,1,1);c.facade.Add(ledge);
+                    ledge=Add("Sill",h.x+sign*h.w,h.z,cornice,90,1,v);
+                    ledge.localScale=new Vector3(h.d/4,1,1);c.facade.Add(ledge);
+                }
+                c.facade.Add(Add("Shipping",h.x-h.w*.52f,h.z+1.4f,cornice+.05f,0,1.35f));
+                c.facade.Add(Add("Barrel_01",h.x-h.w*.52f+1.15f,h.z+1.4f,cornice+.05f));
+            }
+            if(h.below==null && h.plan is Plan.Diner or Plan.Shop or Plan.Ward)
+            {
+                var canopy=Add("Foundation",h.x,h.z-h.d-.68f,2.46f,0,1,1);
+                canopy.localScale=new Vector3(.73f,.63f,.19f);c.facade.Add(canopy);
+                var lip=Add("Sill",h.x,h.z-h.d-1.36f,2.18f);
+                lip.localScale=new Vector3(.74f,.73f,.84f);c.facade.Add(lip);
+            }
+            if(h.plan==Plan.Depot)
+            {
+                foreach(int side in new[]{-1,1})
+                    for(int i=0;i<3;i++)c.facade.Add(Add("Barrel_01",h.x+side*2.64f,h.z+.64f,3.65f+i*.79f));
+            }
+            if(h.above!=null && h.above.Elevation>0)
+            {
+                foreach(int sign in new[]{-1,1})
+                {
+                    var front=Add("Sash",h.x,h.z+sign*h.d,2.84f,0,1,v);
+                    front.localScale=new Vector3(h.w/4,1,1);c.facade.Add(front);
+                    var side=Add(h.plan==Plan.Flat?"Sash":"Wall",h.x+sign*h.w,h.z,2.84f,90,1,v);
+                    side.localScale=new Vector3(h.d/4,1,1);c.facade.Add(side);
+                }
+            }
+            if(h.Split && detailed)
+            {
+                void Cover(int room,float x,float z,float width,float depth)
+                {
+                    var tile=Add("Foundation",x,z,.086f);
+                    tile.localScale=new Vector3(width/8,.5f,depth/8);
+                    var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",new Color(.002f,.003f,.006f));
+                    foreach(var renderer in tile.GetComponentsInChildren<Renderer>())renderer.SetPropertyBlock(block);
+                    c.covers.Add((tile,room));
+                }
+                float rear=h.z+h.d-h.Divider;
+                Cover(0,h.x,h.Divider-(2*h.d-rear)/2,h.w*2,2*h.d-rear);
+                if(h.Suite || h.w>5)
+                    for(int i=1;i<=2;i++)Cover(i,h.x+(i==1?-.5f:.5f)*h.w,h.Divider+rear/2,h.w,rear);
+                else Cover(1,h.x,h.Divider+rear/2,h.w*2,rear);
+            }
+            if(hereStair!=null && thereStair!=null && detailed)
+            {
+                // Both cutaway floors render the very same flight in world space.
+                var low=h.Elevation<other.Elevation?hereStair:thereStair;
+                var high=low==hereStair?thereStair:hereStair;
+                float span=Vector2.Distance(new Vector2(low.X,low.Z),new Vector2(high.X,high.Z));
+                for(int i=0;i<14;i++)
+                {
+                    float t=i/13f;
+                    float y=Mathf.Lerp(low.house.Elevation,high.house.Elevation,t)-h.Elevation;
+                    var tread=Add("Foundation",Mathf.Lerp(low.X,high.X,t),Mathf.Lerp(low.Z,high.Z,t),y);
+                    tread.localScale=new Vector3(.175f,1.2f,span/104);
+                    c.steps.Add(tread);
+                }
+                // A single sloped handrail, supported by vertical posts.
+                c.stairDetails=new GameObject("Stair rail").transform;
+                Vector3 RailPoint(float t,float lift)
+                {
+                    float x=Mathf.Lerp(low.X,high.X,t);
+                    return new Vector3(Mathf.MoveTowards(x,h.x,.69f),Mathf.Lerp(low.house.Elevation,high.house.Elevation,t)+lift,Mathf.Lerp(low.Z,high.Z,t));
+                }
+                void Beam(Vector3 a,Vector3 b,float thickness)
+                {
+                    var beam=VisualMesh("Cube");
+                    beam.transform.SetParent(c.stairDetails,false);
+                    beam.transform.position=(a+b)*.5f;
+                    beam.transform.rotation=Quaternion.FromToRotation(Vector3.up,b-a);
+                    beam.transform.localScale=new Vector3(thickness,Vector3.Distance(a,b),thickness);
+                    beam.GetComponent<Renderer>().sharedMaterial=Enamel(0x4b514b);
+                    c.steps.Add(beam.transform);
+                }
+                Beam(RailPoint(.06f,.92f),RailPoint(.94f,.92f),.075f);
+                foreach(float t in new[]{.06f,.30f,.54f,.77f,.94f})Beam(RailPoint(t,.05f),RailPoint(t,.92f),.048f);
+            }
+            c.roof.localScale=new Vector3(h.w/4,1,h.d/4);
+            foreach(var b in h.walls)
+            {
+                var wall=Add(h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,v);
+                wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
+            }
+            if(h.below!=null)
+            {
+                foreach(var o in h.items)if(o.kind!=Fixture.Stairs)c.props.Add(MakeProp(o));
+                return c;
+            }
+            int firstTrim=c.models.Count;
+            Add("Jamb",h.x,h.z-h.d);
+            Add("Sill",h.x,h.z+h.d).localScale=new Vector3(.20f,3.1f,1);
+            Add("Sill",h.x,h.z+h.d,2.25f).localScale=new Vector3(.21f,1.65f,1);
+            if(h.plan==Plan.Ward)Add("Cross",h.x-2.36f,h.z-h.d-.15f,1.64f,0,1.78f);
+            for(int i=firstTrim;i<c.models.Count;i++)c.trim.Add(c.models[i]);
+            if(h.Suite || h.id>=150)
+            {
+                var path=Add("Foundation",h.x,h.z-h.d-1.46f,-.085f,0,1,1);
+                path.localScale=new Vector3(.26f,.59f,.35f);
+                if(h.Suite)for(int j=0;j<3;j++)Add("fern_02",h.x-1.51f-j*.62f,h.z-h.d-.54f,-.09f,j*52,1.64f);
+            }
+            if(h.plan==Plan.Depot || h.plan==Plan.Garage)
+            {
+                Add("Barrel_01",h.x-h.w-1,h.z-2);
+                Add("wooden_crate_01",h.x-h.w-1,h.z-1);
+            }
+            int fittingsStart=c.models.Count;
+            if(h.plan==Plan.Depot)
+            {
+                for(int j=0;j<3;j++)
+                {
+                    Add("Shipping",h.x+h.w-1.12f,h.z+1.2f*j,.06f,j*6);
+                    if(j!=1)Add("Shipping",h.x+h.w-1.12f,h.z+1.2f*j,.81f,j*9);
+                }
+            }
+            for(int j=fittingsStart;j<c.models.Count;j++)c.indoor.Add(c.models[j]);
+            if(h.plan==Plan.Cabin || h.zone==0)
+                for(int j=0;j<6;j++) Add("pine_sapling_small",h.x+h.w+2+j%2,h.z+j-2,-.12f,j*63,2+j%3);
+            if(h.plan<=Plan.Flat)
+            {
+                for(int j=0;j<3;j++)Add("Fence",h.x-h.w-1,h.z+3*j-3,0,90);
+                c.indoor.Add(Add("Carpet",h.x+1.82f,h.z-1.89f,.055f,0,.69f));
+                for(int j=0;j<5;j++)Add("fern_02",h.x-h.w-.52f,h.z+j-2,-.09f,j*47,1.6f);
+            }
+            if(h.Parking) Add("covered_car",h.x+h.w+1.68f,h.z-1,-.08f,h.id%2==0?4:176,.94f);
+            if(detailed)
+            {
+                // An overgrown strip at the rear, clear of the window and doorway.
+                for(int j=0;j<(economy?3:7);j++)
+                {
+                    float side=j%2==0?1:-1;
+                    Add(j%3==0?"fern_02":"weed_plant_02",h.x+side*(1.3f+.44f*j),h.z+h.d+.46f+.18f*(j%3),-.105f,j*83+h.id,1.4f+.35f*(j%3));
+                }
+            }
+            if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
+            if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
+            foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
+            return c;
+        }
+        // Tile overlays use the same opening as the foundation. Preserve their UVs
+        // so tiled landmarks don't visually cover the stairs with a floating floor.
+        void CutTileOpening(Chunk c,Rect hole)
+        {
+            Vector3 a=c.tiles.InverseTransformPoint(new Vector3(hole.xMin,c.tiles.position.y,hole.yMin));
+            Vector3 b=c.tiles.InverseTransformPoint(new Vector3(hole.xMax,c.tiles.position.y,hole.yMax));
+            float l=Mathf.Clamp(Mathf.Min(a.x,b.x),-.5f,.5f),r=Mathf.Clamp(Mathf.Max(a.x,b.x),-.5f,.5f);
+            float d=Mathf.Clamp(Mathf.Min(a.y,b.y),-.5f,.5f),u=Mathf.Clamp(Mathf.Max(a.y,b.y),-.5f,.5f);
+            var vertices=new List<Vector3>();var uv=new List<Vector2>();var indices=new List<int>();
+            void Panel(float x0,float x1,float y0,float y1)
+            {
+                if(x1-x0<.0001f || y1-y0<.0001f)return;
+                int n=vertices.Count;
+                foreach(var v in new[]{new Vector3(x0,y0,0),new Vector3(x0,y1,0),new Vector3(x1,y1,0),new Vector3(x1,y0,0)})
+                {vertices.Add(v);uv.Add(new Vector2(v.x+.5f,v.y+.5f));}
+                indices.AddRange(new[]{n,n+1,n+2,n,n+2,n+3});
+            }
+            Panel(-.5f,l,-.5f,.5f);Panel(r,.5f,-.5f,.5f);Panel(l,r,-.5f,d);Panel(l,r,u,.5f);
+            var mesh=new Mesh{name="Stairwell tile cutout"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
+            c.tiles.GetComponent<MeshFilter>().sharedMesh=mesh;c.tileOpening=mesh;
+        }
+        static string Model(Fixture f)=>f switch {
+            Fixture.Door or Fixture.InnerDoor=>"Entry",Fixture.Window=>"Pane",Fixture.Fridge or Fixture.Freezer=>"Chiller",
+            Fixture.Cupboard or Fixture.Medicine=>"Cupboard",Fixture.Oven=>"Range",Fixture.Microwave=>"Micro",
+            Fixture.Sink=>"Basin",Fixture.Table=>"wooden_table_02",Fixture.Chair=>"Chair",Fixture.Bin=>"metal_trash_can",
+            Fixture.Sofa=>"Couch",Fixture.Bed=>"vintage_day_bed",Fixture.TV or Fixture.Computer=>"Monitor",
+            Fixture.Bookcase=>"wooden_bookshelf_worn",Fixture.Curtain=>"Drape",Fixture.Lamp=>"Lamp",Fixture.Radio=>"vintage_radio_transceiver",
+            Fixture.Phone=>"Telephone",Fixture.Clock=>"Timepiece",Fixture.Wardrobe=>"Armoire",Fixture.Case=>"vintage_suitcase",Fixture.Mirror=>"Mirror",
+            Fixture.Bath=>"Bath",Fixture.Shower=>"Shower",Fixture.Toilet=>"Porcelain",Fixture.Laundry=>"wooden_crate_01",Fixture.Tools=>"metal_toolbox",
+            Fixture.Workbench=>"Bench",Fixture.Fuel=>"Fuel",Fixture.Generator=>"portable_generator",Fixture.Panel=>"Fusebox",Fixture.Washer=>"Washer",
+            Fixture.Note=>"Journal",Fixture.FoodTin=>"Beans",Fixture.Box=>"old_military_crate",_=>"Chest"};
+        Prop MakeProp(Fitting o)
+        {
+            string name=Model(o.kind);
+            var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
+            if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire") p.moving=Rent(name+"Door",Vector3.zero);
+            if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
+            if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
+            if(o.Passage)p.board=Rent("Boards",Vector3.zero);
+            if(o.kind is Fixture.Lamp or Fixture.TV or Fixture.Radio or Fixture.Generator or Fixture.Sink)
+                p.bulb=Bulb(o.Title,Vector3.zero,o.kind==Fixture.Lamp?Tint(0xffbc73):Tint(0x8ccfea),o.kind==Fixture.Lamp?6:2,2.3f);
+            if(SecurityAlarms.Is(o))
+            {
+                p.bulb=Bulb("Security alarm beacon",Vector3.zero,Tint(0xff3931),5.8f,0);
+                var beacon=GameObject.CreatePrimitive(PrimitiveType.Sphere);beacon.name="Red alarm lens";
+                var hit=beacon.GetComponent<Collider>();hit.enabled=false;Destroy(hit);
+                p.alarmLens=beacon.transform;p.alarmLens.SetParent(p.model,true);
+            }
+            p.progress=o.state.open?1:0;
+            return p;
+        }
+        void Animate(Prop p,float dt)
+        {
+            var o=p.o;var s=o.state;var f=o.kind;
+            var pos=new Vector3(o.X,.053f+o.height+o.house.Elevation,o.Z);
+            var q=Quaternion.Euler(0,o.yaw,0);
+            bool open=s.open || s.broken && o.Passage;
+            p.progress=Mathf.MoveTowards(p.progress,open?1:0,dt*4.3f);
+            float t=Mathf.SmoothStep(0,1,p.progress);
+            var hinge=Quaternion.Euler(0,-102*t,0);
+            var m=p.model;
+            m.gameObject.SetActive(!s.removed && !(s.broken && o.Passage));
+            if(f is Fixture.Door or Fixture.InnerDoor)
+            {
+                pos+=Vector3.left*.9f+hinge*Vector3.right*.9f;q=hinge;
+                if(o.house.Contains(game.X,game.Z) && game.Z>o.Z && game.Z<o.Z+2.8f)pos.y-=1.75f;
+            }
+            if(p.gate)
+            {
+                bool barrier=o.house.Campus==Parcel.School;
+                p.gate.gameObject.SetActive(!barrier || s.locked);
+                if(!barrier)m.gameObject.SetActive(false);
+                p.gate.position=new Vector3(o.X,pos.y+(barrier?0:t*2.18f),o.Z-.11f);
+                if(!barrier)p.gate.localScale=new Vector3(1,1-t,1);
+            }
+            if(f==Fixture.Window)pos.y+=.91f+t*1.22f;
+            float impact=game.struckPassage==o?game.passageImpact:0;
+            if(impact>0)
+            {
+                float shake=.095f*impact/.4f*Mathf.Sin(impact*67);
+                if(o.Bounds.w<o.Bounds.d)pos.x+=shake;else pos.z+=shake;
+            }
+            if(game.scare==o && game.scareTime>0 && (f==Fixture.Window || f==Fixture.InnerDoor))
+                pos.z+=.042f*game.scareTime*Mathf.Sin(game.scareTime*56);
+            if(f==Fixture.Curtain)
+            {
+                m.localScale=new Vector3(1.57f-1.34f*t,1,1);
+                pos.x+=.66f*t+(game.scare?.house==o.house && game.scareTime>0?.1f*Mathf.Sin(clock*31):0);
+            }
+            if(f==Fixture.Note){q*=Quaternion.Euler(-90,0,0);m.localScale=Vector3.one*1.85f;}
+            if(f==Fixture.Radio)pos.y+=.05f;
+            if(f==Fixture.Bin)m.localScale=Vector3.one*.55f;
+
+            if(f==Fixture.Computer)m.localScale=Vector3.one*.62f;
+            if(f==Fixture.Freezer)m.localScale=new Vector3(1,.6f,1);
+            if(f==Fixture.Clock)m.localScale=Vector3.one*.85f;
+
+            if(s.searched && o.Container && !p.moving) q*=Quaternion.Euler(0,12,0);
+            if(o.Container && !p.moving && f!=Fixture.Bookcase)pos.y+=t*.077f;
+            m.SetPositionAndRotation(pos,q);
+            if(p.moving)
+            {
+                bool drawer=p.moving.name.StartsWith("Drawer");
+                float width=f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
+                Vector3 offset=drawer?new Vector3(0,.42f,.16f+t*.39f):
+                    new Vector3(-width,0,.345f)+hinge*Vector3.right*width;
+                p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);
+                p.moving.localScale=m.localScale;
+                if(game.scare==o && game.scareTime>0)p.moving.Rotate(Vector3.up,Mathf.Sin(clock*43)*8);
+            }
+            if(p.board)
+            {
+                p.board.gameObject.SetActive(s.boarded);
+                p.board.position=new Vector3(o.X,pos.y+1.1f,o.Z+(f==Fixture.Door?-.18f:.18f));
+                if(impact>0)p.board.position+=Vector3.forward*(.08f*impact/.4f*Mathf.Sin(impact*67));
+            }
+            if(p.bulb && SecurityAlarms.Is(o))
+            {
+                bool live=game.AlarmLive(o);float pulse=.32f+.68f*Mathf.Pow(Mathf.Max(0,Mathf.Sin(clock*8)),2);
+                p.bulb.enabled=live;p.bulb.intensity=pulse*6.2f;
+                p.bulb.transform.position=pos+Vector3.up*.54f+q*Vector3.forward*.18f;
+                p.alarmLens.SetPositionAndRotation(pos+Vector3.up*.49f+q*Vector3.forward*.14f,q);
+                p.alarmLens.localScale=new Vector3(.20f,.18f,.15f);
+                p.alarmLens.GetComponent<Renderer>().sharedMaterial=Enamel(live?0xed382f:0x643a37,live);
+            }
+            else if(p.bulb)
+            {
+                p.bulb.enabled=s.on && (f is Fixture.Generator or Fixture.Sink || o.house.Power);
+                p.bulb.transform.position=pos+Vector3.up*(f==Fixture.Lamp?1.62f:.62f)+q*Vector3.forward*.31f;
+                p.bulb.intensity=f==Fixture.Lamp?(game.Night?7.2f:4):f==Fixture.Sink?.25f:.8f+.2f*Mathf.Sin(clock*17);
+                p.bulb.range=f==Fixture.Lamp?(game.Night?8.5f:6):p.bulb.range;
+            }
+            int show=!s.removed && s.stock>0 && (f==Fixture.Table || o.Container && s.searched && s.open)?
+                (f==Fixture.Table?s.item:(int)o.loot):-1;
+            if(p.shown!=show)
+            {
+                Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
+            }
+            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):new Vector3(0,.42f,.45f));
+        }
+        void StreamCounty(float dt)
+        {
+            var here=new Vector3(game.X,0,game.Z);
+            if((here-streamingCenter).sqrMagnitude>2.25f || seenRevision!=game.revision)
+            {
+                streamingCenter=here;seenRevision=game.revision;
+                if(game.Range(0,0)<20 && !chunks.ContainsKey(80))chunks[80]=LoadChunk(game.shelter,true);
+                if(game.Range(0,0)>24 && chunks.TryGetValue(80,out var town)){ReleaseChunk(town);chunks.Remove(80);}
+                foreach(var parcel in game.parcels)
+                {
+                    var h=game.Active(parcel);
+                    float dist=Elevation<0 && h.id!=game.level?9999:game.Range(h.x,h.z);
+                    bool detail=dist<(economy?14:19);
+                    if(chunks.TryGetValue(parcel.id,out var old))
+                    {
+                        if(dist<34 && old.detailed==detail && old.parcel==h)continue;
+                        ReleaseChunk(old);chunks.Remove(parcel.id);
+                    }
+                    if(dist<31)chunks[parcel.id]=LoadChunk(h,detail);
+                }
+                unload.Clear();
+                foreach(var kv in pickups) if(!game.drops.Exists(o=>o.id==kv.Key && o.state.level==game.level && game.Range(o.X,o.Z)<20))unload.Add(kv.Key);
+                foreach(int id in unload){Return(pickups[id]);pickups.Remove(id);}
+                foreach(var o in game.drops)
+                    if(o.state.level==game.level && game.Range(o.X,o.Z)<18 && !pickups.ContainsKey(o.id))
+                        pickups.Add(o.id,Rent(ItemCatalog.Models[o.state.item],Footing(o.X,o.Z)+Vector3.up*.028f,o.id*47));
+            }
+            foreach(var o in game.drops)if(pickups.TryGetValue(o.id,out var obj))
+                obj.gameObject.SetActive(game.VisibleAt(o.X,o.Z));
+            foreach(var c in chunks.Values)
+            {
+                var h=c.parcel;
+                bool inside=h.Contains(game.X,game.Z);
+                RainbreakLamp(c);DuskWatchScene(c);RailYardScene(c);OrchardScene(c);
+                bool obstructs=!inside && h.x+h.w>game.X && h.z-h.d<game.Z &&
+                    Mathf.Abs(h.x+h.z-game.X-game.Z)<h.w+h.d+.6f &&
+                    game.X<h.x+h.w+.15f && game.Z>h.z-h.d-.15f &&
+                    game.Range(h.x,h.z)<h.w+(h.above!=null?7:4);
+                // The camera looks northwest. Cut the foreground roof when it hides
+                // an exterior crewmate or their work, without revealing interior contents.
+                if(!inside && !obstructs && game.camp.claimed)
+                {
+                    bool Behind(float a,float b)=>!h.Contains(a,b) && a<h.x+h.w && b>h.z-h.d &&
+                        Mathf.Abs(h.x+h.z-a-b)<h.w+h.d+1 && Expedition.Distance(h.x,h.z,a,b)<h.w+5;
+                    foreach(var worker in game.camp.people)
+                    {
+                        if(!worker.Active || worker.level!=game.level || game.Range(worker.x,worker.z)>8)continue;
+                        if(Behind(worker.x,worker.z) || worker.task>0 && worker.target!=null && Behind(worker.target.X,worker.target.Z))
+                        {obstructs=true;break;}
+                    }
+                }
+                bool peek=false;
+                foreach(var o in h.items)if(o.kind is Fixture.Door or Fixture.Window && !o.Solid && game.Range(o.X,o.Z)<3)peek=true;
+                bool cut=inside || obstructs || peek;
+                bool occluded=obstructs && !peek;
+                if(c.roof)c.roof.gameObject.SetActive(!cut);
+                if(c.deck)c.deck.gameObject.SetActive(Mathf.Abs(game.X-h.x)>9 || game.Z<h.z+h.d-2 || game.Z>h.z+h.d+12);
+                foreach(var part in c.trim)part.gameObject.SetActive(!occluded);
+                foreach(var part in c.facade)part.gameObject.SetActive(!cut);
+                if(c.tiles)c.tiles.gameObject.SetActive(inside);
+                if(c.stageScreen)
+                    c.stageScreen.sharedMaterial=game.cinemaProjection && h.Power?Enamel(0xdebf99,true):Enamel(0x928473);
+                foreach(var part in c.indoor)part.gameObject.SetActive(inside && game.Revealed(h,part.position.x,part.position.z));
+                foreach(var part in c.steps)part.gameObject.SetActive(inside && h.Room(game.X,game.Z)==0);
+                int current=inside?h.Room(game.X,game.Z):-1;
+                foreach(var cover in c.covers)
+                {
+                    bool see=current==cover.room;
+                    if(!see && (inside || peek))see=game.Revealed(h,cover.mask.position.x,cover.mask.position.z);
+                    cover.mask.gameObject.SetActive(cut && !see);
+                }
+                for(int i=0;i<c.walls.Count;i++)
+                {
+                    var m=c.walls[i];var b=h.walls[i];
+                    bool low=occluded || cut && (b.w>b.d?b.z<game.Z:b.x>game.X);
+                    if(!inside && !((Mathf.Abs(b.x-h.x)>h.w-.1f)||(Mathf.Abs(b.z-h.z)>h.d-.1f)))
+                    {m.gameObject.SetActive(false);continue;}
+                    m.gameObject.SetActive(true);
+                    var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
+                }
+                foreach(var p in c.props)
+                {
+                    var o=p.o;
+                    bool show=o.kind is Fixture.Door or Fixture.Window || o.kind==Fixture.InnerDoor && inside ||
+                        (inside || peek) && game.Revealed(h,o.X,o.Z);
+                    if(show && !occluded){Animate(p,dt);if(p.moving)p.moving.gameObject.SetActive(!o.state.removed);if(p.content)p.content.gameObject.SetActive(true);}
+                    else
+                    {
+                        if(p.gate)p.gate.gameObject.SetActive(false);p.model.gameObject.SetActive(false);
+                        if(p.moving)p.moving.gameObject.SetActive(false);
+                        if(p.content)p.content.gameObject.SetActive(false);
+                        if(p.board)p.board.gameObject.SetActive(false);
+                        if(p.bulb)p.bulb.enabled=false;
+                    }
+                }
+            }
+            choices.Clear();
+            foreach(var o in game.local)
+            {
+                if(o.kind==Fixture.InnerDoor && !o.house.Contains(game.X,game.Z))continue;
+                if(o.state.removed || game.Range(o.X,o.Z)>1.95f)continue;
+                if(o.kind==Fixture.Drop && !game.VisibleAt(o.X,o.Z))continue;
+                if(!o.Passage && o.house!=null && (!o.house.Contains(game.X,game.Z) || !game.Revealed(o.house,o.X,o.Z)))continue;
+                bool blocked=false;
+                if(o.house!=null)foreach(var b in o.house.walls)
+                {
+                    if(o.Passage)break;
+                    for(int k=1;k<9;k++) if(Mathf.Abs(Mathf.Lerp(game.X,o.X,k*.1f)-b.x)<b.w/2 && Mathf.Abs(Mathf.Lerp(game.Z,o.Z,k*.1f)-b.z)<b.d/2)blocked=true;
+                }
+                if(!blocked) choices.Add(o);
+            }
+            choices.Sort(CompareDistance);
+            if(focus==null || !choices.Contains(focus)){context=false;choice=0;placeSlot=-1;}
+            if(!context)choice=0;
+            focus=choices.Count==0?null:choices[choice%choices.Count];
+            highlight.enabled=focus!=null;
+            if(focus!=null)highlight.transform.position=new Vector3(focus.X,FloorHeight+focus.height+1.25f,focus.Z);
+        }
+        int CompareDistance(Fitting a,Fitting b)=>game.Range(a.X,a.Z).CompareTo(game.Range(b.X,b.Z));
+    }
+}

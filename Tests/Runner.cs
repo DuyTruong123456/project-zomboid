@@ -1,0 +1,74 @@
+using Greywood;
+using System;
+using System.Collections.Generic;
+
+public static class Runner
+{
+    public static void Main()
+    {
+        Checks.Run();
+        MotorChecks.Run();WorldChecks.Run();ReedwaterChecks.Run();FieldBehaviorChecks.Run();FieldLeadChecks.Run();DistractionChecks.Run();RainbreakChecks.Run(); CompanionTacticsChecks.Run(); WeatherExposureChecks.Run(); CrewSalvageChecks.Run(); CrowChecks.Run(); WoundChecks.Run(); SecurityAlarmChecks.Run(); ForestGoodsChecks.Run(); UrbanInfectedChecks.Run(); FoxgloveChecks.Run(); PlayerSkillsChecks.Run(); ResidentGrowthChecks.Run(); RailYardChecks.Run(); FishingChecks.Run();OrchardTradeChecks.Run();FieldCampChecks.Run();MerchantBehaviorChecks.Run();InfectedGazeChecks.Run();TrailGuideChecks.Run();NightProcessionChecks.Run();NightWatchChecks.Run();OrchardFruitChecks.Run();MorningMistChecks.Run();NightShadeChecks.Run();MireCrawlerChecks.Run();CompanionNeedsChecks.Run();CampusChecks.Run();
+        SettlementChecks.Outposts();SettlementChecks.Workers();SettlementChecks.Run(); Console.WriteLine("Settlement loop passed");
+        OutpostCoverage.Run();CommunityBenchmark.Run();
+        var kit=new Expedition();
+        kit.bag.Add(Item.Ammo,4);kit.rounds=2;
+        if(!kit.Draw(-1))throw new Exception("Draw");
+        kit.Hands(.16f);if(kit.pistolDrawn)throw new Exception("Early draw");
+        kit.Hands(.19f);if(!kit.StartReload())throw new Exception("Reload");
+        kit.Hands(.43f);kit.Draw(0);kit.Hands(.35f);
+        if(kit.rounds!=2 || kit.Drawn!=0 || kit.QuickWeapon!=-1)throw new Exception("Cancelled reload");
+        kit.Draw(kit.QuickWeapon);kit.Hands(.36f);kit.StartReload();kit.Hands(.9f);
+        if(kit.rounds!=6)throw new Exception("Reload commit");
+        kit.Progress();kit.Kit=true;kit.Progress();
+        if(kit.entries.Count!=1 || !kit.Destination(out var door,out _) || door!=4)throw new Exception("Journal");
+        Console.WriteLine("Greywood simulation and active first night passed");
+        AccessibleSites();
+        CountyRoutes.Verify();
+        foreach(int rate in new[]{30,60,120}) Traverse(rate);
+    }
+
+    // Independent flood fill with the playable collision radius. Visit each counter
+    // without crossing a wall or walking through the mesh of a solid prop.
+    static void AccessibleSites()
+    {
+        var game=new Expedition{Open=true};
+        var seen=new HashSet<(int,int)>();
+        var work=new Queue<(int,int)>();
+        var visited=new HashSet<int>();
+        work.Enqueue((0,0)); seen.Add((0,0));
+        bool kit=false,bed=false;
+        while(work.Count!=0)
+        {
+            var (x,z)=work.Dequeue();
+            game.X=x*.5f; game.Z=z*.5f;
+            if(game.NearSite>=0) visited.Add(game.NearSite);
+            kit|=game.AtKit; bed|=game.AtBed;
+            void Try(int i,int j)
+            {
+                if(Math.Abs(i)>50 || Math.Abs(j)>46 || !seen.Add((i,j))) return;
+                foreach(var b in game.obstacles) if(b.Overlaps(i*.5f,j*.5f)) return;
+                work.Enqueue((i,j));
+            }
+            Try(x+1,z); Try(x-1,z); Try(x,z+1); Try(x,z-1);
+        }
+        if(!kit || !bed || visited.Count!=Site.All.Length) throw new Exception("Unreachable objective");
+        Console.WriteLine((visited.Count+2)+" locations reachable");
+    }
+    static void Traverse(int rate)
+    {
+        var g=new Expedition{scares=false};
+        g.enemies.Clear();
+        void Walk(int sign,float seconds)
+        {
+            for(int i=0;i<rate*seconds;i++) g.Step(sign,-sign,false,false,false,1f/rate);
+        }
+        void Use()=>g.Step(0,0,false,false,true,1f/rate);
+        Walk(1,2);
+        if(!g.AtDoor || g.X>=4) throw new Exception("Door collision");
+        Use(); Walk(1,4); Use();
+        if(!g.Kit) throw new Exception("Kit missing");
+        Walk(-1,3.2f); Use();
+        if(!g.Done) throw new Exception("Door interaction at "+rate+" fps, X="+g.X);
+        Console.WriteLine("Supply run at "+rate+" simulated frames per second passed");
+    }
+}
