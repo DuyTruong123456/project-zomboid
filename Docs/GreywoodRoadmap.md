@@ -170,4 +170,10 @@ Log each verified batch here with build, checks, costs or tradeoffs, and an acti
 - Healthy assigned sentries scan actual infected with range, geometry, darkness/rain and beacon constraints. Local/broadcast directional reports, clear status, time and map/roster cues come from the real actors.
 - Default dynamic waves select two to four existing baseline infected, physically route them to the gate, and resolve actual defender damage, finite fences/door layers, and real stores loss. Empty populations cannot create phantom attackers; local structural combat and bounded offscreen casualties integrated.
 - 137 EditMode + 7 PlayMode, full core and 50/50 unique Mac standalone scenarios passed. Current Mac app promoted, previous polish release retained. Actual wave approach and aftermath captures in Builds/Reports/GuardPhysicalRaids. No user saves changed.
-- Next: finite latent districts that migrate from adjacent unvisited sectors, and a new journal recovery progression goal derived from actual secure staffed communities and functioning services.
+- Next milestone verified below.
+
+## December 21 — Reserve population and regional recovery
+- Actual finite previously unvisited district populations mobilize when significant nearby noise warrants it; no duplicate identities on later discovery. Existing save compatibility retained.
+- Journal Recovery and radio map tiers derive from real security, staffing and services including recent logistics. Completing the original story plus stabilizing three districts provides a longer-term goal.
+- 143 EditMode + 7 PlayMode tests, full core and 52/52 unique standalone scenarios passed; three intermittent interaction fixtures passed isolated/comparative retries, failure logs kept. Standard app promoted, prior verified app preserved; no user saves touched.
+- Source and assets published to the owner-requested GitHub repository; generated builds and caches excluded.

@@ -22,4 +22,6 @@
 - Verified: actual healthy positioned guards observe existing visible infected with weather-limited range, persistent directional watch reports, real radio prerequisites and map/HUD alerts.
 - Verified: default-game dynamic raid waves recruit materialized finite actors, plan physical routes, actually arrive and threaten defenses, and resolve remote guard wounds, fence/gate damage and finite supplies loss without new wave spawns.
 - Partial: generalized multi-floor graph, broader migration, generalized relationships/factions, cross-district utilities, broader independent infrastructure and broad mobile hardware verification.
-- Planned, not delivered: independent multi-community factions, district recovery and branching endings. No completion claim before actual play verification.
+- Verified: finite unvisited-district population budgets can mobilize real baseline infected in response to strong neighboring noise; preserve identity through discovery and save/load.
+- Verified: recovery journal and map show district stability from real secured staffed settlements, restored services and recent logistics; losing security reverses stability. Three stabilized districts plus the original story form the recovery goal.
+- Planned, not delivered: independent multi-community factions and branching endings.

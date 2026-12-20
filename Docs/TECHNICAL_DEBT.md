@@ -28,3 +28,5 @@
 - Couriers use bounded physical local movement and coarse swept offscreen route movement, rather than full offscreen combat AI. Routes currently capped to 125 m endpoint distance; local route deviation/rejoining, rendered parcels and detailed map routes are being hardened in the subsequent polish candidate.
 
 - Physical dynamic raids currently draw from already materialized outdoor baseline actors, capped at four. Unvisited reserves are the next expansion. Offscreen attack resolution is intentionally bounded (actual actors, health, fence/gate damage, finite losses), not full animation. Non-scare historical scripted defense and legacy active countdowns remain compatible.
+
+- The first finite unvisited reserve and recovery goals are verified, but reserve placement is bounded to adjacent sectors and safe road placements. Recovery remains a service/security progression layer, not yet independent faction simulation or fully branching endings. Some standalone input fixtures intermittently miss the first key press; preserved logs show wildlife, regional map and merchant fixtures passing after isolated/comparative retry.
