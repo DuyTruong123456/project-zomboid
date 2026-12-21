@@ -20,7 +20,7 @@ namespace Greywood
             if(trader==null||traderDead)return;
             traderHp=Math.Max(0,traderHp-damage);trader.hp=traderHp;trader.hurt=.34f;traderAlert=8;
             if(traderHp>0)return;
-            traderDead=true;trader.team=false;LogEntry("Rowan was lost at Orchard house");Tell("Rowan has died");
+            traderDead=true;trader.team=false;CheckHenReport();LogEntry("Rowan was lost at Orchard house");Tell("Rowan has died");
         }
         float MerchantClearance(float a,float b)
         {

@@ -46,7 +46,7 @@ namespace Greywood
             if(henEggs>=2){henProgress=0;return;}
             henProgress+=productive;
             while(henProgress>=OrchardHen.LayMinutes-.001f&&henEggs<2)
-            {henProgress=Math.Max(0,henProgress-OrchardHen.LayMinutes);henEggs++;}
+            {henProgress=Math.Max(0,henProgress-OrchardHen.LayMinutes);henEggs++;ObserveHenReportEgg();}
             if(henEggs==2)henProgress=0;
             else henProgress=Math.Max(0,henProgress-(amount-productive)*.20f);
         }
@@ -106,17 +106,18 @@ namespace Greywood
             if(task==OrchardHen.FeedTask)
             {
                 if(henFeed>240||!bag.Take(Item.Apple)){Tell("Need one apple");return;}
-                henFeed=OrchardHen.DayCare;Tell("Fed hen • one day of feed");Sound?.Invoke("rustle",X,Z);return;
+                henFeed=OrchardHen.DayCare;ObserveHenReportCare();Tell("Fed hen • one day of feed");Sound?.Invoke("rustle",X,Z);return;
             }
             if(task==OrchardHen.WaterTask)
             {
                 if(henWater>240||!bag.Take(Item.Water)){Tell("Need one water bottle");return;}
-                henWater=OrchardHen.DayCare;Tell("Watered hen • one day of water");Sound?.Invoke("pour",X,Z);return;
+                henWater=OrchardHen.DayCare;ObserveHenReportCare();Tell("Watered hen • one day of water");Sound?.Invoke("pour",X,Z);return;
             }
             if(henEggs<=0){Tell("Nest empty");return;}
             var after=bag.Copy();
             if(!after.Take(Item.Wood)||!after.AddMeal(MealNow+720+10)){Tell("Need one plank and pack space");return;}
-            bag.Apply(after);henEggs--;Advance(10);Noise(X,Z,3,"rustle");Tell("Cooked orchard egg meal");
+            bool recordMeal=henReportStatus==HenReportEgg;
+            bag.Apply(after);henEggs--;Advance(10);if(recordMeal)ObserveHenReportMeal();Noise(X,Z,3,"rustle");Tell("Cooked orchard egg meal");
         }
     }
 }

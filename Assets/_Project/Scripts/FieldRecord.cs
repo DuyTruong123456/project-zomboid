@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -84,14 +84,15 @@ namespace Greywood
             bool irisAudit=game.IrisAuditActive,newIris=irisAudit&&!observedIrisAuditOpen;
             bool marcusWatch=game.MarcusWatchActive,newMarcus=marcusWatch&&!observedMarcusWatchOpen;
             bool fortMission=game.FortMissionActive,newFort=fortMission&&!observedFortOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison || newRegent || newLinh || newIris || newMarcus || newFort)
+            bool henReport=game.HenReportActive,newHenReport=henReport&&!observedHenReportOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison || newRegent || newLinh || newIris || newMarcus || newFort || newHenReport)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview||regentVigil||linhGarden||irisAudit||marcusWatch||fortMission;
-                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison||newRegent||newLinh||newIris||newMarcus||newFort)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.FortMissionTracking||newFort?20:game.tracking==Expedition.MarcusWatchTracking||newMarcus?19:game.tracking==Expedition.IrisAuditTracking||newIris?18:game.tracking==Expedition.LinhGardenTracking||newLinh?17:game.tracking==Expedition.RegentVigilTracking||newRegent?16:game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview||regentVigil||linhGarden||irisAudit||marcusWatch||fortMission||henReport;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison||newRegent||newLinh||newIris||newMarcus||newFort||newHenReport)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.HenReportTracking||newHenReport?21:game.tracking==Expedition.FortMissionTracking||newFort?20:game.tracking==Expedition.MarcusWatchTracking||newMarcus?19:game.tracking==Expedition.IrisAuditTracking||newIris?18:game.tracking==Expedition.LinhGardenTracking||newLinh?17:game.tracking==Expedition.RegentVigilTracking||newRegent?16:game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:newResponse?13:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;observedIrisAuditOpen=irisAudit;observedMarcusWatchOpen=marcusWatch;observedFortOpen=fortMission;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;observedIrisAuditOpen=irisAudit;observedMarcusWatchOpen=marcusWatch;observedFortOpen=fortMission;observedHenReportOpen=henReport;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -308,7 +309,9 @@ namespace Greywood
             rows.Add((game.IrisAuditActive&&game.tracking==Expedition.IrisAuditTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.IrisAuditLabel,"Iris's mall audit"));
             rows.Add((game.MarcusWatchActive&&game.tracking==Expedition.MarcusWatchTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.MarcusWatchLabel,"Marcus's watch report"));
             rows.Add((game.FortMissionActive&&game.tracking==Expedition.FortMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.FortMissionLabel,"Fort Ashfall evacuation records"));
+            if(game.henReportStatus!=0)rows.Add((game.HenReportActive&&game.tracking==Expedition.HenReportTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.HenReportLabel,"Rowan's orchard meal"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==21){HenReportNotebook(x);return;}
             if(chronicleChoice==20){FortMissionNotebook(x);return;}
             if(chronicleChoice==19){MarcusWatchNotebook(x);return;}
             if(chronicleChoice==18){IrisAuditNotebook(x);return;}
@@ -351,6 +354,25 @@ namespace Greywood
             }
             if(game.noticeTime>0 && (world&&game.rainMission==2||!world&&chapter==8))
                 Text(x,612,405,Message(game.notice),13,Green,34);
+        }
+
+        void HenReportNotebook(float x)
+        {
+            Text(x,402,410,"ROWAN'S ORCHARD MEAL",18,Gold,28);
+            Text(x,432,410,game.HenReportActive?game.HenReportObjective:game.HenReportLabel,17,Gold,35);
+            Text(x,470,405,game.HenReportInstruction,16,Ivory,116);
+            if(game.henReportMealAt>0)
+            {
+                int at=(int)game.henReportMealAt;
+                Text(x,587,405,Tr("Recorded meal")+"   "+Tr("Day")+" "+at/1440+"   "+(at%1440/60).ToString("00")+":"+(at%60).ToString("00"),15,Green,30,localize:false);
+            }
+            else if(game.HenReportActive)
+                Text(x,587,405,Tr("Eggs in nest")+"   "+game.henEggs+"/2",15,Green,30,localize:false);
+            if(game.HenReportActive)
+            {
+                if(game.HenReportReady&&Button(x,618,405,"File orchard meal report",true,33,15))game.Tell(game.FileHenReport());
+                if(Button(x,653,198,"Track",game.tracking==Expedition.HenReportTracking,48,16))game.TrackHenReport();
+            }
         }
 
         void FortMissionNotebook(float x)
