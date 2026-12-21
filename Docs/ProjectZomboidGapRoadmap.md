@@ -94,3 +94,6 @@ Original reproducible scavenging layouts, optional winter start, actual seasonal
 
 ## Implementation checkpoint: Roads and Roots
 Original environmental rain and mud geometry, physical fitness progression, season-limited fishing and infected movement, autonomous cold shelter behavior, meaningful paper-map clue, practical map organization, finite utility appearance, and same-model infected posing now verified. This is a concrete ongoing improvement in simulation, environmental detail and replay usability, not an assertion of complete multiplayer/modding/platform parity.
+
+## Implementation checkpoint: Before the Thaw
+Original interconnected skill practice, physical season starts and environmental surface detail, full third chapters for all six origin stories, real local medical and food community outcomes, inventory quality of life, transport planning, and character apparel detail are now verified in the released Mac player. These are independently implemented narrow sandbox and presentation improvements, not feature parity with the mature reference game. Broader construction, broader animal loops, configurable sandbox, co-op and mod platform remain separate tracks.

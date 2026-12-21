@@ -162,3 +162,9 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - Off-duty healthy neighbors can physically walk to existing shelter in cold winter hours. Working crew, active orders, triage and companions keep their existing priorities.
 - Sedans/SUVs have fitted rain-only windshield wipers when the player occupies a running viable car; quiet/economy or dry conditions park them. Actual damaged residential gutters show bounded rain runoff. The camp rain barrel now has a fitted catchment, spigot and gauge tied to real finite shared raw water.
 - Map pins can be plain, supplies, danger or rest notes with distinct original silhouettes, bilingual categories, unchanged literal names, tracking, and save behavior. Test-only launch settings and save slots are isolated from the player's originals.
+
+### Before the Thaw
+- All six original characters have a third local story chapter after their genuine earlier reports. Look for the existing dispatches, notes, named survivors and actual buildings; no new quest payout or invented event is required.
+- Gardening practice comes from nearby paid planting and harvesting; mechanics from paid vehicle repairs; first aid now includes genuinely useful nearby companion treatments. Daily and mastery caps stay in place. Full sleep records real wetness and cold, and the actual dressing appears on affected garment regions only while active.
+- Choose spring or autumn as an alternate starting season, preserving original story and survival days. Fallen autumn birch litter and winter frost prints are physical visuals; dirty boots carry wet soil.
+- Pack lets you transfer a selected stack up to actual storage capacity while retaining individual item condition and freshness; the objective inbox has category filters. Plan a road route from a stopped viable vehicle, respecting road clearance; it never automatically drives.

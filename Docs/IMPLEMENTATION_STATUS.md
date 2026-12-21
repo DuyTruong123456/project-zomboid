@@ -115,3 +115,6 @@ Eleven independently committed systems and art improvements. 501 EditMode + 61 P
 
 ### Roads and Roots
 Eleven independently committed original gameplay and visual improvements plus one QA protection. 513 EditMode + 67 PlayMode and 211 native gameplay scenarios verified against the exact signed Mac player, including roof-protected rain geometry, actual collectible paper quest, winter and rain NPC navigation, individual zombie stances, fitted wipers, and finite supply gauge.
+
+### Before the Thaw
+24 independent source improvements/fixture additions and the stronger actual geometric fit verification. All 542 EditMode + 74 PlayMode and all 232 native Mac scenarios verified, including all six third origin chapters, bilingual menu and story screens, finite materials and save/reload, real visual evidence, and full original regression. Detailed initial and final QA reports retained in Builds/Reports/Dec22-BeforeTheThaw. Earlier signed app retained.
