@@ -1951,6 +1951,7 @@ namespace Greywood
             if(challengeStartsSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Challenge starts smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                Require(smoke&&latest==0&&!living[1]&&!living[2]&&!living[3]&&SlotPath(1).Contains("FieldSmokeSlots")&&!File.Exists(SlotPath(1)),"QA menu uses its own empty slot namespace before reading any real save");
                 Show(ScreenMode.New);selectedStartChallenge=StartChallenge.LeanSupplies;selectedOrigin=SurvivorOrigin.FireResponder;
                 yield return Capture("NewGameLeanSuppliesOption",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("NewGameLeanSuppliesVI",.12f);prefs.vi=old;
                 Begin();Require(game.StartPreset==StartChallenge.LeanSupplies&&game.Origin==SurvivorOrigin.FireResponder&&game.bag.Count(Item.Food)==0&&game.bag.Count(Item.Bandage)==2&&game.bag.Count(Item.Water)==2&&game.rounds==1&&game.Stage==0,"real creation preserves origin bonus and mission with lean supplies");

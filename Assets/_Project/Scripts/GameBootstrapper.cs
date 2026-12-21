@@ -18,12 +18,24 @@ namespace Greywood
         bool hard,split,storage,touchSprint,touchCrouch,useNext;
         float autoSave;
         string status="";
-        string SaveFile=>SaveSlots.PathFor(slot);
+        string smokeSlotRoot;
+        string SlotPath(int index)
+        {
+            if(!smoke)return SaveSlots.PathFor(index);
+            // Do not even read the player's slot list during a disposable
+            // native QA process, and never point its UI at a real save.
+            smokeSlotRoot??=System.IO.Path.Combine(Application.temporaryCachePath,"FieldSmokeSlots",System.Guid.NewGuid().ToString("N"));
+            return System.IO.Path.Combine(smokeSlotRoot,"slot-"+index+".json");
+        }
+        string SaveFile=>SlotPath(slot);
         float zoom=5.65f;
         static Color32 Tint(int hex) => new Color32((byte)(hex>>16),(byte)(hex>>8),(byte)hex,255);
 
         void Awake()
         {
+            // Start is too late: Awake prepares graphics, settings and save
+            // summaries. Detect the existing disposable native flags first.
+            smoke=!Application.isEditor&&System.Array.Exists(System.Environment.GetCommandLineArgs(),arg=>arg.StartsWith("-")&&(arg.EndsWith("Smoke",System.StringComparison.Ordinal)||arg=="-wheelReplay"));
             Application.targetFrameRate=60;
             view=new GameObject("Isometric").AddComponent<Camera>();
             view.orthographic=true;

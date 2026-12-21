@@ -69,8 +69,8 @@ namespace Greywood
             grading.Add<Tonemapping>().mode.Override(TonemappingMode.ACES);
             Landscape(); Shelter(); Clinic(); Stores();
             survivor=new ResidentView(art,0,0);
-            economy=PlayerPrefs.GetInt("low",Application.isMobilePlatform?1:0)!=0;
-            sounds.Volume=PlayerPrefs.GetFloat("volume",.52f);
+            economy=smoke?false:PlayerPrefs.GetInt("low",Application.isMobilePlatform?1:0)!=0;
+            sounds.Volume=smoke?.52f:PlayerPrefs.GetFloat("volume",.52f);
             Quality();
         }
         void OnDestroy()
@@ -97,7 +97,7 @@ namespace Greywood
             sun.shadows=economy?LightShadows.None:LightShadows.Soft;
             Application.targetFrameRate=economy?30:60;
             QualitySettings.vSyncCount=prefs.vsync?1:0;
-            PlayerPrefs.SetInt("low",economy?1:0);
+            if(!smoke)PlayerPrefs.SetInt("low",economy?1:0);
         }
         Vector3 Footing(float x,float z)
         {

@@ -23,7 +23,7 @@ namespace Greywood
             latest=0;var last=System.DateTime.MinValue;
             for(int i=1;i<=3;i++)
             {
-                string path=SaveSlots.PathFor(i);
+                string path=SlotPath(i);
                 var g=SaveSlots.Read(path);living[i]=g!=null;
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
@@ -82,7 +82,7 @@ namespace Greywood
                     Text(x,y,584,"0"+i,19,Gold);
                     Text(x,y+32,585,files[i],18,Ivory,79,localize:false);
                     if(living[i] && Button(x+602,y+31,139,"Load",true,59)){slot=i;Continue();return;}
-                    if(File.Exists(SaveSlots.PathFor(i)) && Button(x+751,y+31,163,"Delete",false,59)){slot=i;Show(ScreenMode.Delete);return;}
+                    if(File.Exists(SlotPath(i)) && Button(x+751,y+31,163,"Delete",false,59)){slot=i;Show(ScreenMode.Delete);return;}
                     Panel(new Rect(x,y+133,914,1),Tint(0x494d42));
                 }
             }
@@ -160,7 +160,7 @@ namespace Greywood
             sounds.Volume=prefs.master;sounds.Effects=prefs.effects;sounds.Ambient=prefs.ambient;sounds.Spatial=prefs.spatial;sounds.InfectedCaptions=prefs.infectedCaptions;
             if(grading.TryGet<ColorAdjustments>(out var grade))grade.postExposure.Override(prefs.brightness);
             view.GetUniversalAdditionalCameraData().antialiasing=prefs.smooth?AntialiasingMode.SubpixelMorphologicalAntiAliasing:AntialiasingMode.None;
-            PlayerPrefs.SetString("field-ui",JsonUtility.ToJson(prefs));PlayerPrefs.Save();
+            if(!smoke){PlayerPrefs.SetString("field-ui",JsonUtility.ToJson(prefs));PlayerPrefs.Save();}
         }
         void SettingsPanel(float x)
         {

@@ -1,0 +1,3 @@
+# Native smoke session isolation
+
+Disposable standalone QA commands mark the controller as a smoke launch in Awake, before graphics/preferences and slot summaries initialize. Native QA starts with deterministic default settings, does not read or save the real preference payload, and its normal menus target a fresh temporary per-process slot namespace rather than the player's save directory. Existing smoke Save remains blocked, and explicit native persistence scenarios continue using their own named disposable files. A normal launch keeps exactly the existing user preference and save path behavior. The native challenge-start scenario verifies three isolated empty slots.
