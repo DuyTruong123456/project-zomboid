@@ -43,7 +43,7 @@ namespace Greywood
                 t.localScale=Vector3.one*Mathf.Lerp(.56f,1,fade);
                 // Frost retains its compressed grass tint. Actual carried mud
                 // is more legible on the dark indoor floor and rugs.
-                mudPrintColor.SetColor("_BaseColor",m.frost?Color.Lerp(Tint(0xb7bcaa),Tint(0x727b68),fade):m.exposed?Color.Lerp(Tint(0x7e705d),Tint(0x4d3c2e),fade):Color.Lerp(Tint(0x756546),Tint(0xb69a6e),fade));
+                mudPrintColor.SetColor("_BaseColor",m.frost?Color.Lerp(Tint(0xc2c8b7),Tint(0x53634f),Mathf.SmoothStep(0,1,fade)):m.exposed?Color.Lerp(Tint(0x7e705d),Tint(0x4d3c2e),fade):Color.Lerp(Tint(0x756546),Tint(0xb69a6e),fade));
                 t.GetComponent<MeshRenderer>().SetPropertyBlock(mudPrintColor);
             }
         }

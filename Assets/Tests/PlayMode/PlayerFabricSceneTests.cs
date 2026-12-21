@@ -24,7 +24,7 @@ public sealed class PlayerFabricSceneTests
         t.GetMethod("UpdatePlayerFabric").Invoke(player,new object[]{0f,6});
         var mud=new MaterialPropertyBlock();var upperAfter=new MaterialPropertyBlock();boots.GetPropertyBlock(mud,0);jacket.GetPropertyBlock(upperAfter,0);
         Assert.AreEqual(3,t.GetProperty("PlayerMudLook").GetValue(player));Assert.False(mud.isEmpty);
-        var baseline=dry.isEmpty?sharedColor:dry.GetColor("_BaseColor");Assert.AreEqual(Color.Lerp(baseline,new Color(.30f,.20f,.11f,baseline.a),.36f),mud.GetColor("_BaseColor"));
+        var baseline=dry.isEmpty?sharedColor:dry.GetColor("_BaseColor");Assert.AreEqual(Color.Lerp(baseline,new Color(.45f,.30f,.17f,baseline.a),.48f),mud.GetColor("_BaseColor"));
         Assert.AreEqual(upper.isEmpty,upperAfter.isEmpty);Assert.AreEqual(upper.GetColor("_BaseColor"),upperAfter.GetColor("_BaseColor"));
         Assert.AreSame(mat,boots.sharedMaterial);Assert.AreSame(texture,mat.GetTexture("_BaseMap"));Assert.AreEqual(sharedColor,mat.GetColor("_BaseColor"));
         t.GetMethod("UpdatePlayerFabric").Invoke(player,new object[]{0f,0});boots.GetPropertyBlock(mud,0);Assert.AreEqual(dry.isEmpty,mud.isEmpty);Assert.AreEqual(dry.GetColor("_BaseColor"),mud.GetColor("_BaseColor"));

@@ -70,7 +70,7 @@ namespace Greywood
                 var wet=new Color(c.r*shade,c.g*shade,c.b*shade,c.a);
                 // Existing actual carried mud loads only the original boot
                 // material. Retain source texture, normals and all body slots.
-                if(sole>0)wet=Color.Lerp(wet,new Color(.30f,.20f,.11f,c.a),PlayerFabricAppearance.MudBlend(sole));
+                if(sole>0)wet=Color.Lerp(wet,new Color(.45f,.30f,.17f,c.a),PlayerFabricAppearance.MudBlend(sole));
                 slot.effect.SetColor("_BaseColor",wet);
                 float gloss=PlayerFabricAppearance.Gloss(next,slot.gloss,slot.boots);
                 if(sole>0)gloss=Mathf.Max(0,gloss-.025f*sole);

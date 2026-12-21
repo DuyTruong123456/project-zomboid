@@ -46,9 +46,23 @@ namespace Greywood
             Need(OneStep(g)=="stepFrost"&&g.mudTracks.Count==1&&g.mudTracks[0].frost&&g.mudBootSteps==0&&g.mudTracks[0].exposed,"actual compressed frost mark without carried mud");
             return g;
         }
+        public static Expedition FrostTrail()
+        {
+            var g=FrostPrints();var first=g.mudTracks[0];
+            for(int i=0;i<40&&(g.mudTracks.Count<3||g.Range(first.x,first.z)<1.5f);i++)g.Step(1,1,false,false,false,.05f);
+            Need(g.mudTracks.Count>=3&&g.mudTracks.Contains(first)&&g.CurrentFootGround==FootGround.FrostGrass&&g.Range(first.x,first.z)>1.35f,"actual multiple visible trailing frost marks");
+            return g;
+        }
+        public static Expedition DaylightMud()
+        {
+            var g=At(-90,49,650);g.day=2;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            Need(g.Raining&&(g.CurrentFootGround is FootGround.Mud or FootGround.WetGrass),"actual daytime wet grass");
+            OneStep(g);Need(g.mudBootSteps==Expedition.MudCarryCap,"actual daylight carried dirt");
+            return g;
+        }
         public static void FrostPrintChecks()
         {
-            var g=FrostPrints();var mark=g.mudTracks[0];g.Advance(4);Need(Math.Abs(mark.life-4)<.01f,"actual finite frost print fading");
+            FrostTrail();var g=FrostPrints();var mark=g.mudTracks[0];g.Advance(4);Need(Math.Abs(mark.life-4)<.01f,"actual finite frost print fading");
             g.X=g.CameraX=1;g.Z=g.CameraZ=0;g.Open=false;g.Refresh(true);g.Travel(0);g.Plant();int n=g.mudTracks.Count;
             for(int i=0;i<8;i++)g.Step(0,0,false,false,false,.05f);
             string indoor=null;float sx=0,sz=0;g.Sound=(key,x,z)=>{if(key.StartsWith("step")){indoor=key;sx=x;sz=z;}};
@@ -74,7 +88,7 @@ namespace Greywood
         }
         public static void MudChecks()
         {
-            var g=MudTracks();var outside=g.mudTracks[0];var inside=g.mudTracks[g.mudTracks.Count-1];
+            DaylightMud();var g=MudTracks();var outside=g.mudTracks[0];var inside=g.mudTracks[g.mudTracks.Count-1];
             float outdoorLife=outside.life,indoorLife=inside.life;g.Advance(4);
             Need(outside.life<outdoorLife-4&&Math.Abs(inside.life-(indoorLife-4))<.01f,"real outside rain accelerates fading, indoors ordinary clock");
             g.Advance(12);Need(g.mudTracks.Count==0,"finite marks expire on world clock");

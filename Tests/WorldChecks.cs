@@ -186,6 +186,21 @@ public static class WorldChecks
         int econ=a.FindAll(q=>BirchLitterAppearance.Keeps(q,CountySeason.Autumn,true)).Count;
         int winter=a.FindAll(q=>BirchLitterAppearance.Keeps(q,CountySeason.Winter,false)).Count;
         Check(econ<a.Count*.5f&&winter<a.Count*.35f&&winter>20,"actual autumn economy and winter settled leaf density");
+        // Native photo fixture must genuinely be near an actual authored
+        // leaf cluster within the playable forest rather than moving camera
+        // coordinates while the player stays in the industrial district.
+        var photo=CountySeasonChecks.Outside(1,740);photo.X=photo.CameraX=-120;photo.Z=photo.CameraZ=68;photo.Refresh(true);photo.Travel(0);
+        var center=a[0];float nearest=float.PositiveInfinity;
+        foreach(var q in a){float distance=photo.Range(q.X,q.Z);if(distance<nearest){nearest=distance;center=q;}}
+        bool approached=false;
+        for(int n=0;n<16&&!approached;n++)
+        {
+            float angle=n*(float)Math.PI/8;photo.X=photo.CameraX=center.X+1.6f*(float)Math.Cos(angle);photo.Z=photo.CameraZ=center.Z+1.6f*(float)Math.Sin(angle);
+            photo.Refresh(true);photo.Travel(0);photo.Plant();photo.enemies.Clear();
+            approached=photo.WoodlandName=="Alderbreak Forest"&&!photo.RainCover&&!photo.obstacles.Exists(o=>o.Overlaps(photo.X,photo.Z));
+        }
+        Check(approached&&photo.Range(center.X,center.Z)<1.61f,"actual clear forest view near real leaf cluster");
+
         Console.WriteLine("Birch ground litter: "+a.Count+" actual tree-centered cards, "+econ+" economy, "+winter+" winter and verified world clearance");
     }
     public static void Run()

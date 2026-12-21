@@ -7,7 +7,7 @@ public sealed class PlayerFabricAppearanceTests
         var g=FootstepSurfaceChecks.MudTracks();Assert.AreEqual(3,PlayerFabricAppearance.MudLevel(g.mudBootSteps));
         g.Advance(35);Assert.Zero(PlayerFabricAppearance.MudLevel(g.mudBootSteps));
         Assert.AreEqual(0,PlayerFabricAppearance.MudLevel(-1));Assert.AreEqual(3,PlayerFabricAppearance.MudLevel(99));
-        Assert.Less(PlayerFabricAppearance.MudBlend(1),PlayerFabricAppearance.MudBlend(3));Assert.AreEqual(.36f,PlayerFabricAppearance.MudBlend(3));
+        Assert.Less(PlayerFabricAppearance.MudBlend(1),PlayerFabricAppearance.MudBlend(3));Assert.AreEqual(.48f,PlayerFabricAppearance.MudBlend(3));
     }
     [Test] public void ActualExposureAndShelterControlVisualState()
     {

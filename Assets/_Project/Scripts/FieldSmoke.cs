@@ -1057,7 +1057,7 @@ namespace Greywood
                     float px=maya.x,pz=maya.z;At(store.X+2.4f,store.Z+.8f);
                     for(int i=0;i<450&&g.morganLunchDinedAt<=0;i++)g.Step(0,0,false,false,false,.05f);
                     Require(g.morganLunchDiner==maya.id&&maya.Gap(px,pz)>1&&refuge.stores.Count(Item.Ration)==1&&maya.hunger<30,"real physical local worker ate exact single serving");
-                    yield return Capture("MorganWitnessedActualWillowMeal",.12f);
+                    g.noticeTime=g.eventTime=0;yield return Capture("MorganWitnessedActualWillowMeal",.12f);
                     Use(note,"Inspect");Require(g.MorganLunchCanFile,"safe local principal-file report");int points=g.MissionSkillPoints;
                     Show(ScreenMode.Journal);yield return null;Require(g.FileMorganLunch()=="Willow lunch recorded"&&g.MissionSkillPoints==points&&refuge.stores.Count(Item.Ration)==1,"historical filing no extra serving or bonus");
                     yield return Capture("MorganWillowLunchHistorical",.12f);Require(SaveSlots.Write(path,g),"actual historical save");copy=SaveSlots.Read(path);
@@ -1133,7 +1133,7 @@ namespace Greywood
                 int waterBefore=g.camp.water,bandageBefore=g.locker.Count(Item.Bandage);
                 for(int i=0;i<450&&g.maraFollowTreatedAt<=0;i++)g.Step(0,0,false,false,false,.05f);
                 Require(g.maraFollowTreatedAt>0&&g.maraFollowPatient==injured.id&&g.maraFollowMedic==medic.id&&injured.bleedRate==0&&g.camp.water==waterBefore-1&&g.locker.Count(Item.Bandage)==bandageBefore-1,"actual local paid treatment and stable resident");
-                yield return Capture("MaraActualLocalMedicTreatment",.12f);
+                g.noticeTime=g.eventTime=0;yield return Capture("MaraActualLocalMedicTreatment",.12f);
                 string path=Path.Combine(output,"mara-follow-round-smoke-save.json");
                 try
                 {
@@ -1258,7 +1258,7 @@ namespace Greywood
                 Require(g.TrackCalderMill()&&g.Destination(out float tx,out float tz)&&!mill.Contains(tx,tz),"actual safe exterior target while burning");
                 Require(System.Linq.Enumerable.Any(ObjectiveInbox.Build(g),r=>r.Kind==ObjectiveInboxKind.CalderMill&&r.Tracked),"actual tracked inbox");
                 Show(ScreenMode.Map);CenterMap(mill.x,mill.z);yield return Capture("CalderColdMillMap",.12f);Show(ScreenMode.Play);
-                At(mill.x,mill.z-mill.d-1.7f);Require(!g.CalderMillCold,"actual original flames");yield return Capture("CalderActualHotMill",.12f);
+                At(mill.x,mill.z-mill.d-1.7f);Require(!g.CalderMillCold,"actual original flames");g.noticeTime=g.eventTime=0;yield return Capture("CalderActualHotMill",.12f);
                 At(0,0);g.Advance(450);Require(g.CalderMillCold,"actual original burnout");
                 var note=mill.Find(Fixture.Note);var bay=mill.Find(Fixture.Box);Require(bay.state.condition==0&&bay.state.stock==0,"actual original storage stock burned by spread");
                 Use(note,"Inspect");Require(g.calderMillNoteAt>0,"real cold log");Near(bay,1.25f);
@@ -1314,7 +1314,7 @@ namespace Greywood
                 Use(h.Find(Fixture.Panel),"Switch on");Use(receiver,"Switch on");
                 for(int i=0;i<25&&WeatherCalendar.Outlook(g.day,g.minutes,g.CalendarOffset).Count<2;i++)g.Advance(30);
                 Use(receiver,Expedition.EliWeatherListen);Require(g.notice=="Weather change recorded"&&g.bag.Count(Item.Cell)==cells&&g.eliWeatherBoundary>g.MealNow,"actual powered local forecast and battery debit");
-                yield return Capture("EliActualObservationReceiver",.12f);
+                g.eventTime=0;yield return Capture("EliActualObservationReceiver",.12f);
                 float mx=0,mz=0;Require(g.TrackEliWeather()&&g.Destination(out mx,out mz)&&mx==g.EliWeatherSampleX&&mz==g.EliWeatherSampleZ,"actual exposed marker");
                 Require(System.Linq.Enumerable.Any(ObjectiveInbox.Build(g),r=>r.Kind==ObjectiveInboxKind.EliWeather&&r.Tracked),"actual tracked inbox");
                 Show(ScreenMode.Map);CenterMap(mx,mz);yield return Capture("EliObservationPostMap",.12f);Show(ScreenMode.Play);
@@ -1616,10 +1616,16 @@ namespace Greywood
             if(frostPrintSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Frost print smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                var g=FootstepSurfaceChecks.FrostPrints();Enter(g);zoom=2.5f;Present();yield return null;
-                Require(g.mudTracks.Count==1&&g.mudTracks[0].frost&&mudPrintViews[0]&&mudPrintViews[0].gameObject.activeSelf&&mudPrintViews[0].GetComponent<Collider>()==null,"actual physical frost mark visible with no collider");
+                var g=FootstepSurfaceChecks.FrostTrail();Enter(g);zoom=2.9f;
+                var first=g.mudTracks[0];
+                Require(g.mudTracks.Count>=3&&g.CurrentFootGround==FootGround.FrostGrass&&g.Range(first.x,first.z)>1.35f,"actual frost trail behind moving player");
+                g.CameraX=(g.X+first.x)*.5f;g.CameraZ=(g.Z+first.z)*.5f;Present();g.noticeTime=g.eventTime=0;yield return null;
+                Require(first.frost&&mudPrintViews[0]&&mudPrintViews[0].gameObject.activeSelf&&mudPrintViews[0].GetComponent<Collider>()==null&&mudPrintViews[1].gameObject.activeSelf,"actual multiple physical frost marks visible with no collider");
+                var onScreen=view.WorldToViewportPoint(mudPrintViews[0].position);
+                Require(onScreen.z>0&&onScreen.x>.13f&&onScreen.x<.87f&&onScreen.y>.13f&&onScreen.y<.87f,"actual trailing print inside camera");
                 yield return Capture("ActualFrostBootprint",.12f);
-                string path=Path.Combine(output,"frost-print-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.mudTracks.Count==1&&copy.mudTracks[0].frost&&copy.mudBootSteps==0,"actual saved cold mark without mud carry");}finally{if(File.Exists(path))File.Delete(path);}
+                int savedPrints=g.mudTracks.Count;
+                string path=Path.Combine(output,"frost-print-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.mudTracks.Count==savedPrints&&copy.mudTracks[0].frost&&copy.mudBootSteps==0,"actual saved cold marks without mud carry");}finally{if(File.Exists(path))File.Delete(path);}
                 g.minutes=329;g.Advance(2);Present();yield return null;Require(g.mudTracks.Count==0&&!mudPrintViews[0].gameObject.activeSelf,"actual warming clears real frost mark");yield return Capture("ActualFrostPrintMelted",.12f);
                 FootstepSurfaceChecks.FrostPrintChecks();Debug.Log("Frost print smoke PASS: actual heavy grass footstep, shared bounded physical mark, saved frost state, melt and no muddy carry");inRun=false;Application.Quit();yield break;
             }
@@ -1663,11 +1669,24 @@ namespace Greywood
             if(birchGroundLitterSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Birch litter smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,740);Enter(g);zoom=4.7f;Present();yield return null;
-                var plan=BirchLitterAppearance.Layout(g.parcels);Require(plan.Count>160&&birchLitter&&!birchLitter.gameObject.activeSelf,"summer ground original");
+                bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,740);
+                g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();
+                var plan=BirchLitterAppearance.Layout(g.parcels);Require(plan.Count>160,"actual authored leaf plan");
                 var center=plan[0];float nearest=float.PositiveInfinity;
                 foreach(var q in plan){float d=g.Range(q.X,q.Z);if(d<nearest){nearest=d;center=q;}}
-                g.CameraX=center.X;g.CameraZ=center.Z;
+                bool approached=false;
+                for(int n=0;n<16&&!approached;n++)
+                {
+                    float angle=n*Mathf.PI/8;g.X=g.CameraX=center.X+1.6f*Mathf.Cos(angle);g.Z=g.CameraZ=center.Z+1.6f*Mathf.Sin(angle);
+                    g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                    approached=g.WoodlandName=="Alderbreak Forest"&&!g.RainCover&&!g.obstacles.Exists(o=>o.Overlaps(g.X,g.Z));
+                }
+                Require(approached,"actual clear Alderbreak forest location near real birch litter");
+                Enter(g);zoom=4.7f;g.CameraX=center.X;g.CameraZ=center.Z;Present();g.noticeTime=g.eventTime=0;yield return null;
+                Require(birchLitter&&!birchLitter.gameObject.activeSelf,"summer ground original");
+                var screen=view.WorldToViewportPoint(new Vector3(center.X,.1f,center.Z));
+                Require(screen.z>0&&screen.x>.16f&&screen.x<.84f&&screen.y>.16f&&screen.y<.84f,"actual leaf cluster in camera");
+
                 int fall=1;while(CountySeasons.Date(fall).Season!=CountySeason.Autumn)fall++;
                 g.day=fall;Present();yield return null;
                 Require(g.CalendarDate.Season==CountySeason.Autumn&&birchLitter.gameObject.activeInHierarchy&&birchLitterFilter.sharedMesh.vertexCount==plan.Count*6,"actual autumn ground leaf mesh");
@@ -2152,22 +2171,23 @@ namespace Greywood
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Player dressing smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 void Approach(Expedition g)
                 {
-                    g.X=g.CameraX=8;g.Z=g.CameraZ=10;g.grab=g.pushTime=0;g.Refresh(true);g.Travel(0);g.Plant();Enter(g);
-                    zoom=1.95f;view.transform.rotation=Quaternion.Euler(24,-28,0);Present();
+                    g.X=g.CameraX=-180;g.Z=g.CameraZ=-110;g.grab=g.pushTime=0;g.damageFlash=0;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);
+                    Require(!g.RainCover&&!g.obstacles.Exists(q=>q.Overlaps(g.X,g.Z)),"actual unoccluded farmland dressing viewpoint");
+                    zoom=1.95f;view.transform.rotation=Quaternion.Euler(24,-28,0);Present();g.noticeTime=g.eventTime=0;
                 }
                 var upper=WoundRegionChecks.Hit(false,SurvivorOrigin.ClinicAide);Approach(upper);yield return null;
                 Require(survivor.PlayerDressingRegions==0,"actual untreated upper wound");
                 if(upper.bag.Count(Item.Bandage)==0)upper.bag.Add(Item.Bandage);
-                upper.Consume(Item.Bandage);Present();yield return null;
+                upper.Consume(Item.Bandage);Present();upper.noticeTime=upper.eventTime=0;yield return null;
                 Require(survivor.PlayerDressingRegions==1&&survivor.ActiveUpperGarment==OriginUpperGarment.Shirt,"real paid upper-body treatment on fitted shirt");
                 yield return Capture("RegionalDressingUpperShirt",.06f);
-                upper.bag.Add(Item.Coat);upper.Equip(System.Array.IndexOf(upper.bag.ids,(int)Item.Coat));Present();yield return null;
+                upper.bag.Add(Item.Coat);upper.Equip(System.Array.IndexOf(upper.bag.ids,(int)Item.Coat));Present();upper.noticeTime=upper.eventTime=0;yield return null;
                 Require(survivor.PlayerDressingRegions==1&&survivor.ActiveUpperGarment==OriginUpperGarment.Jacket,"same real dressing follows the equipped coat");
                 yield return Capture("RegionalDressingUpperCoat",.06f);
-                var lower=WoundRegionChecks.Hit(true);Approach(lower);lower.Consume(Item.Bandage);Present();yield return null;
+                var lower=WoundRegionChecks.Hit(true);Approach(lower);lower.Consume(Item.Bandage);Present();lower.noticeTime=lower.eventTime=0;yield return null;
                 Require(survivor.PlayerDressingRegions==2,"actual paid lower-only outfit cuffs");
                 for(int i=0;i<7;i++){lower.Step(1,1,false,true,false,.035f);Present();yield return null;}
-                yield return Capture("RegionalDressingLowerMoving",.06f);
+                lower.noticeTime=lower.eventTime=0;yield return Capture("RegionalDressingLowerMoving",.06f);
                 lower.Advance(125);Present();yield return null;
                 Require(lower.dressing==0&&survivor.PlayerDressingRegions==0,"real elapsed treatment disappears");
                 Approach(new Expedition{woundLoad=45,dressing=80,scares=false,silence=999});yield return null;
@@ -2858,12 +2878,30 @@ namespace Greywood
                     view.transform.rotation=Quaternion.Euler(20,car.yaw*Mathf.Rad2Deg-69,0);g.Refresh(true);g.Travel(0);g.Plant();Present();
                 }
                 var sedan=g.fleet[0];var suv=g.fleet[1];var burn=g.fleet[2];
-                Frame(sedan);yield return null;
+                // Actual vehicles, temporarily moved in the isolated QA
+                // expedition to an existing exposed county road segment so
+                // foreground houses/lamp posts cannot conceal the wheels.
+                sedan.x=-96;sedan.z=47;sedan.yaw=0;
+                suv.x=-96;suv.z=55;suv.yaw=0;
+                Frame(sedan);g.noticeTime=g.eventTime=0;yield return null;
                 var a=rigs[sedan];var full=a.fittedWheel[0].sharedMesh;
                 Require(a.fittedWheel.Length==4&&full==a.fittedWheel[3].sharedMesh&&full.subMeshCount==2,"actual shared sedan wheel");
+                int WheelCentres(CarRig rig)
+                {
+                    int count=0;
+                    foreach(var wheel in rig.fittedWheel)
+                    {
+                        var screen=view.WorldToViewportPoint(wheel.transform.position);
+                        if(screen.z>0&&screen.x>.10f&&screen.x<.90f&&screen.y>.13f&&screen.y<.87f)count++;
+                    }
+                    return count;
+                }
+                Require(WheelCentres(a)>=2,"actual sedan wheel centres in camera");
+
                 yield return Capture("SedanFittedWheel",.07f);
-                Frame(suv);yield return null;
+                Frame(suv);g.noticeTime=g.eventTime=0;yield return null;
                 var b=rigs[suv];Require(b.fittedWheel[0].sharedMesh!=full,"actual distinct SUV rim");
+                Require(WheelCentres(b)>=2,"actual SUV wheel centres in camera");
                 yield return Capture("SuvFittedWheel",.07f);
                 int suvFull=b.fittedWheel[0].sharedMesh.vertexCount;economy=true;Present();Require(b.fittedWheel[0].sharedMesh.vertexCount<suvFull*.65f&&
                     b.fittedWheel[0].sharedMesh.name.EndsWith("economy"),"actual live quality swap");
@@ -3645,10 +3683,16 @@ namespace Greywood
             if(muddyBootLookSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Muddy boot look smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                var g=FootstepSurfaceChecks.MudTracks();Enter(g);zoom=2.25f;Present();yield return null;
+                var g=FootstepSurfaceChecks.MudTracks();Enter(g);zoom=2.25f;Present();g.noticeTime=g.eventTime=0;yield return null;
                 Require(survivor.PlayerMudLook==3&&g.mudBootSteps>0,"actual walked wet ground leaves visible original boot material state");
                 yield return Capture("ActualMuddyBoots",.12f);
-                g.Advance(35);Present();yield return null;Require(g.mudBootSteps==0&&survivor.PlayerMudLook==0,"actual existing finite carry expires and restores boot material");
+                // A second real daylight rain footstep improves visibility of
+                // the same original dark boots without inventing dirt.
+                g=FootstepSurfaceChecks.DaylightMud();
+                Enter(g);zoom=2f;Present();g.noticeTime=g.eventTime=0;yield return null;
+                Require(survivor.PlayerMudLook==3&&g.mudBootSteps>0,"actual daylight footstep carry");
+                yield return Capture("ActualDaylightMuddyBoots",.12f);
+                g.Advance(35);Present();g.noticeTime=g.eventTime=0;yield return null;Require(g.mudBootSteps==0&&survivor.PlayerMudLook==0,"actual existing finite carry expires and restores boot material");
                 yield return Capture("ActualBootsAfterCarry",.12f);
                 Debug.Log("Muddy boot look smoke PASS: actual finite footstep carry, original boot material tint, real restoration and no extra gameplay state");inRun=false;Application.Quit();yield break;
             }
