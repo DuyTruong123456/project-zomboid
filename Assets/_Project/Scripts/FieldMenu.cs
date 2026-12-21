@@ -10,6 +10,7 @@ namespace Greywood
         string nameField="Morgan";
         bool scareMode=true;
         StartChallenge selectedStartChallenge=StartChallenge.Standard;
+        AmbientPopulation selectedPopulation=AmbientPopulation.Standard;
         float custom=1;
         readonly string[] files=new string[4];
         readonly bool[] living=new bool[4];
@@ -26,7 +27,7 @@ namespace Greywood
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
                 if(stamp>last){last=stamp;latest=i;}
-                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+"   ")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
+                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.PopulationPreset==AmbientPopulation.Standard?"":Tr(AmbientPopulationRules.Name(g.PopulationPreset))+"   ")}{(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+"   ")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
             }
         }
         void Menu()
@@ -45,7 +46,7 @@ namespace Greywood
                 {
                     if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
                     if(latest==0)Text(x,350,357,"No living survivors",17,Green);
-                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
+                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedPopulation=AmbientPopulation.Standard;slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
                     if(Button(x,459,361,"Load game"))Show(ScreenMode.Load);
                     if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
                     if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
@@ -92,20 +93,27 @@ namespace Greywood
                 nameField=GUI.TextField(new Rect(x,218,438,51),nameField,22,entry);
                 Text(x+491,179,366,"Save slot",18,Gold);
                 for(int i=1;i<=3;i++)if(Button(x+491+(i-1)*144,218,135,"0"+i,slot==i,51))slot=i;
-                Text(x,294,896,files[slot],17,Green,55,localize:false);
-                for(int i=0;i<4;i++)if(Button(x+i*232,354,218,difficulties[i],levelIndex==i,50))levelIndex=i;
-                Text(x,410,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
-                if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,410,339,33),custom,.6f,1.8f);
-                if(Button(x,456,442,hard?"One life":"Checkpoints",hard))hard=!hard;
-                if(Button(x+469,456,445,scareMode?"Scares on":"Scares off",scareMode))scareMode=!scareMode;
-                Text(x,507,914,"Challenge start",16,Gold,25);
+                Text(x,278,896,files[slot],15,Green,40,localize:false);
+                for(int i=0;i<4;i++)if(Button(x+i*232,321,218,difficulties[i],levelIndex==i,42))levelIndex=i;
+                Text(x,366,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
+                if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,366,339,33),custom,.6f,1.8f);
+                if(Button(x,405,442,hard?"One life":"Checkpoints",hard,40))hard=!hard;
+                if(Button(x+469,405,445,scareMode?"Scares on":"Scares off",scareMode,40))scareMode=!scareMode;
+                Text(x,448,914,"Ambient infected population",16,Gold,23);
+                for(int i=0;i<AmbientPopulationRules.Count;i++)
+                {
+                    var preset=(AmbientPopulation)i;
+                    if(Button(x+i*307,472,300,AmbientPopulationRules.Name(preset),selectedPopulation==preset,37,16))selectedPopulation=preset;
+                }
+                Text(x,511,914,AmbientPopulationRules.Description(selectedPopulation),15,Green,30);
+                Text(x,542,914,"Challenge start",16,Gold,23);
                 for(int i=0;i<ChallengeStarts.Count;i++)
                 {
                     var preset=(StartChallenge)i;
-                    if(Button(x+i*307,535,300,ChallengeStarts.Name(preset),selectedStartChallenge==preset,42,16))selectedStartChallenge=preset;
+                    if(Button(x+i*307,566,300,ChallengeStarts.Name(preset),selectedStartChallenge==preset,37,16))selectedStartChallenge=preset;
                 }
-                Text(x,579,914,ChallengeStarts.Description(selectedStartChallenge),16,Green,43);
-                if(Button(x,628,914,"Start game",true,66,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}
+                Text(x,604,914,ChallengeStarts.Description(selectedStartChallenge),15,Green,42);
+                if(Button(x,650,914,"Start game",true,53,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}
             }
             else if(mode is ScreenMode.Delete or ScreenMode.Replace)
             {

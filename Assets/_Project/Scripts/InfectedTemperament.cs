@@ -10,7 +10,7 @@ namespace Greywood
             if(id>=1&&id<=10&&id!=7)return true;
             if(id>=1000&&id<1180)
             {
-                int n=id-1000;return n/20<County.Density.Length&&n%20<County.Density[n/20];
+                int n=id-1000;return n/20<County.Density.Length&&n%20<AmbientPopulationRules.MaxSlots(n/20);
             }
             // Generic exterior house arrivals use 2000 + parcel ID
             // (only parcels >=150; current authored IDs remain outside).
