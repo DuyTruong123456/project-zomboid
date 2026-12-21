@@ -38,6 +38,20 @@ namespace Greywood
                 default:return 0;
             }
         }
+        // Fictional crop balance. All eight authored seeds remain viable in
+        // winter, but hardy roots and leafy crops outperform warm-season crops.
+        public static float GardenGrowthRate(int day,int seed)
+        {
+            float winterRate=seed switch { 0=>.78f,1=>.82f,2=>.52f,3=>.75f,4=>.50f,5=>.86f,6=>.67f,7=>.61f,_=>1f };
+            return 1-(1-winterRate)*ColdLoad(day);
+        }
+        public static float GardenMoistureRate(int day)=>1-.15f*ColdLoad(day);
+        public static string GardenCropProfile(int seed)=>seed switch
+        {
+            0 or 1 or 3 or 5=>"Cold-tolerant crop",
+            2 or 4=>"Warm-season crop",
+            _=>"Temperate crop"
+        };
         static uint Hash(int day)
         {
             unchecked{uint x=(uint)day+0x5c9f31bdu;x=(x^(x>>16))*0x7feb352du;x=(x^(x>>15))*0x846ca68bu;return x^(x>>16);}
@@ -68,5 +82,12 @@ namespace Greywood
     {
         public CountyDate CalendarDate=>CountySeasons.Date(day);
         public string CalendarSeason=>CalendarDate.Season.ToString();
+        public float GardenForecastHours(Installation site,int seed)
+        {
+            if(site==null||(uint)seed>=Seed.All.Length)return 0;
+            var def=Seed.All[seed];
+            float remaining=site.crop<0?1:Math.Max(0,1-site.growth);
+            return remaining*def.hours/(CountySeasons.GardenGrowthRate(day,seed)*(site.soil<def.soil?.45f:1));
+        }
     }
 }

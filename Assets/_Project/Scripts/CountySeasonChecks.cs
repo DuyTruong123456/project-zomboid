@@ -26,6 +26,64 @@ namespace Greywood
             for(int d=110;d<170;d++)if(CountySeasons.Date(d).Season==CountySeason.Winter&&!WeatherCalendar.Raining(d,10))return d;
             throw new Exception("County seasons: no dry winter night");
         }
+        static Expedition Garden(int day,int seed,float minute,out Installation site,bool plant=true)
+        {
+            var g=new Expedition{day=day,minutes=minute,scares=false,silence=999,hungerPerHour=0,thirstPerHour=0,fatiguePerHour=0};
+            g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=int.MaxValue;g.camp.seeds=5;
+            site=new Installation{kind=Facility.Garden,bay=0,soil=100};g.camp.sites.Add(site);
+            if(plant)Need(g.Tend(site,seed,"Plant").StartsWith("Planted")&&g.camp.seeds==4,"real planting uses seed");
+            return g;
+        }
+        public static void GardenChecks()
+        {
+            for(int d=1;d<=14;d++)
+            {
+                Need(CountySeasons.GardenMoistureRate(d)==1,"initial fortnight moisture unchanged");
+                for(int crop=0;crop<Seed.All.Length;crop++)Need(CountySeasons.GardenGrowthRate(d,crop)==1,"initial fortnight all crops unchanged");
+            }
+            for(int d=1;d<=730;d++)
+            {
+                float wet=CountySeasons.GardenMoistureRate(d);
+                Need(wet>=.849f&&wet<=1,"bounded seasonal moisture demand");
+                for(int crop=0;crop<Seed.All.Length;crop++)
+                {
+                    float r=CountySeasons.GardenGrowthRate(d,crop);
+                    Need(r>=.499f&&r<=1&&Math.Abs(r-CountySeasons.GardenGrowthRate(d+1,crop))<.013f,"all crops remain viable with smooth seasonal changes");
+                }
+            }
+            int winter=137;
+            var summer=Garden(1,4,740,out var summerCorn);var cold=Garden(winter,4,740,out var winterCorn);
+            var hardy=Garden(winter,5,740,out var winterCabbage);
+            summerCorn.wet=winterCorn.wet=winterCabbage.wet=100;
+            summer.Advance(60);cold.Advance(60);hardy.Advance(60);
+            Need(Math.Abs(summerCorn.growth-1f/Seed.All[4].hours)<.0001f,"actual unmodified warm-weather growth");
+            Need(Math.Abs(winterCorn.growth*Seed.All[4].hours-CountySeasons.GardenGrowthRate(winter,4))<.0001f,"actual winter corn slowed");
+            Need(Math.Abs(winterCabbage.growth*Seed.All[5].hours-CountySeasons.GardenGrowthRate(winter,5))<.0001f,"actual winter cabbage rate");
+            Need(winterCabbage.growth*Seed.All[5].hours>winterCorn.growth*Seed.All[4].hours*1.4f,"hardy crop has seasonal advantage");
+            Need(cold.GardenForecastHours(winterCorn,4)>(1-winterCorn.growth)*Seed.All[4].hours,"forecast reflects actual season");
+            winterCorn.soil=20;
+            Need(cold.GardenForecastHours(winterCorn,4)>(1-winterCorn.growth)*Seed.All[4].hours*2,"forecast reflects actual low soil too");
+            int dryMinute=0;for(int m=10;m<1300;m+=150)if(!WeatherCalendar.Raining(winter,m)){dryMinute=m;break;}
+            Need(dryMinute>0,"actual dry weather window");
+            var dry=Garden(winter,5,dryMinute,out var dryPlot);
+            dry.Advance(30);Need(dryPlot.growth==0&&dryPlot.wet==0,"winter moisture modifier never invents water");
+            dry.camp.raw=1;Need(dry.Tend(dryPlot,5,"Water")=="Watered • 1 L"&&dry.camp.raw==0,"actual paid winter irrigation");
+            dry.Advance(30);Need(dryPlot.growth>0&&dryPlot.wet<65,"actual finite moist growth");
+            var whole=Garden(105,5,1430,out var wholePlot);var small=Garden(105,5,1430,out var smallPlot);
+            wholePlot.wet=smallPlot.wet=40;whole.Advance(40);for(int i=0;i<40;i++)small.Advance(1);
+            Need(whole.day==106&&small.day==106&&Math.Abs(wholePlot.growth-smallPlot.growth)<.000001f&&Math.Abs(wholePlot.wet-smallPlot.wet)<.001f,"actual season boundary and skip vs minute simulation agreement");
+            var worker=Garden(winter,5,dryMinute,out var assigned,false);
+            worker.camp.raw=2;var farmer=worker.camp.people[0];farmer.joined=farmer.seen=true;farmer.x=assigned.X;farmer.z=assigned.Z;farmer.seed=5;farmer.job=Duty.Farmer;
+            worker.Advance(40);
+            Need(assigned.crop==5&&assigned.growth>0&&worker.camp.seeds==4&&worker.camp.raw<2,"actual winter farmer plants and irrigates with paid water/seed");
+            var harvest=Garden(winter,5,740,out var mature);harvest.camp.raw=3;
+            Need(harvest.Tend(mature,5,"Water")=="Watered • 1 L","winter garden initial paid water");
+            for(int i=0;i<7&&mature.Stage!=5;i++){if(mature.wet<40)Need(harvest.Tend(mature,5,"Water")=="Watered • 1 L","paid supplemental winter water");harvest.Advance(360);}
+            Need(mature.Stage==5&&harvest.camp.raw<3,"hardy winter crops reach real maturity");
+            int food=harvest.locker.Count(Item.Food),seeds=harvest.camp.seeds;
+            Need(harvest.Tend(mature,5,"Harvest").StartsWith("Stored")&&mature.crop<0&&harvest.locker.Count(Item.Food)==food+Seed.All[5].yield&&harvest.camp.seeds==seeds+2,"winter harvest preserves exact original yield and seed recovery");
+            Console.WriteLine("Seasonal gardens: original fortnight, eight viable crops, real winter growth advantage, finite watering/worker, season boundary clocks and exact harvest passed");
+        }
         public static void Run()
         {
             var date=CountySeasons.Date(1);Need(date.Numeric=="18/08"&&date.Year==1&&date.Season==CountySeason.Summer,"day one late summer calendar");
@@ -84,6 +142,7 @@ namespace Greywood
             for(int i=0;i<22;i++)little.Advance(1);
             Need(whole.day==little.day&&whole.CalendarDate.Numeric==little.CalendarDate.Numeric&&Math.Abs(whole.pondLevel-little.pondLevel)<.01f&&
                 Math.Abs(whole.wetness-little.wetness)<.05f&&Math.Abs(whole.chill-little.chill)<1.0f,"time skip and short clock steps agree across year boundary");
+            GardenChecks();
             Console.WriteLine("County seasons: persistent survival-day calendar, legacy fortnight, bounded seasonal wet windows, exact forecast, actual pond/street/wetness, protected winter chill and time-skip consistency passed");
         }
     }

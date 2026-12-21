@@ -329,10 +329,12 @@ namespace Greywood
             Text(x,209,474,s.Ready?s.Plan.use:s.work>0?"Finish construction in Build":"Repair in Build",17);
             if(!s.Ready)return;
             if(s.kind==Facility.Garden){
-                var def=Seed.All[s.crop<0?seedIndex:s.crop];
-                Text(x,261,461,def.name+"    /    "+stages[s.Stage],22,Green);
+                int crop=s.crop<0?seedIndex:s.crop;var def=Seed.All[crop];
+                Text(x,261,461,Tr(def.name)+"    /    "+Tr(stages[s.Stage]),22,Green,localize:false);
                 Meter(x,311,"Water",s.wet/100,0x98c8d9);Meter(x,349,"Soil",s.soil/100,Gold);Meter(x,387,"Growth",s.growth,Green);
-                Text(x,437,466,$"{(1-s.growth)*def.hours:0.#} h ideal   /   soil {def.soil}+   /   yield {def.yield+s.rank-1}   /   {game.camp.seeds} seeds",16);
+                float rate=CountySeasons.GardenGrowthRate(game.day,crop);
+                Text(x,422,466,Tr(game.CalendarSeason)+" • "+Tr(CountySeasons.GardenCropProfile(crop))+"   "+Tr("Growth rate")+" "+(rate*100).ToString("0")+"%",16,rate<.70f?Gold:Green,32,localize:false);
+                Text(x,450,466,Tr("Watered estimate")+" "+game.GardenForecastHours(s,crop).ToString("0.#")+" "+Tr("hours")+"   /   "+Tr("Soil")+" "+def.soil+"+   /   "+Tr("Yield")+" "+(def.yield+s.rank-1)+"   /   "+game.camp.seeds+" "+Tr("seeds"),15,Gold,32,localize:false);
                 if(s.crop<0 && Button(x,496,224,"Change seed"))seedIndex=(seedIndex+1)%Seed.All.Length;
                 if(s.crop<0 && Button(x+236,496,230,"Plant",true))response=game.Tend(s,seedIndex,"Plant");
                 if(s.Stage==5 && Button(x,496,466,"Harvest",true))response=game.Tend(s,0,"Harvest");
