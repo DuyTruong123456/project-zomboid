@@ -347,8 +347,10 @@ namespace Greywood
                 case Item.Ration:
                     int meal=selectedSlot>=0&&selectedSlot<12&&bag.ids[selectedSlot]==(int)Item.Ration&&bag.counts[selectedSlot]>0?selectedSlot:bag.OldestMealSlot();
                     hunger=Math.Max(0,hunger-(bag.MealFresh(meal,MealNow)?FreshMealHungerRelief:19));
-                    bool upset=AddMealUpset(bag.MealDeadline(meal));
-                    bag.RemoveAt(meal);Tell(upset?"Stale meal • stomach upset":"Used Meal");return;
+                    float eatenDeadline=bag.MealDeadline(meal);
+                    bool upset=AddMealUpset(eatenDeadline);
+                    if(bag.RemoveAt(meal))RecordColdChainMealUse(eatenDeadline);
+                    Tell(upset?"Stale meal • stomach upset":"Used Meal");return;
                 case Item.Food: hunger=Math.Max(0,hunger-44); break;
                 case Item.Water: thirst=Math.Max(0,thirst-55); break;
                 case Item.Kit: bleeding=0; health=Math.Min(100,health+56); break;

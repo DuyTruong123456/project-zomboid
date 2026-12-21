@@ -39,8 +39,10 @@ namespace Greywood
             var from=take?coldStorage:bag;
             if((uint)slot>=12||from.counts[slot]<=0||!Pack.Perishable((Item)from.ids[slot]))
             {Tell("Select perishable food");return;}
+            float meal=from.MealDeadline(slot);
             if(!from.TransferOne(take?bag:coldStorage,slot))
             {Tell(take?"Pack full":"Refrigerator full");return;}
+            if(meal>0)ObserveColdChainTransfer(take,meal);
             Tell(take?"Took chilled food":"Stored chilled food");
         }
         public bool fishingRig;

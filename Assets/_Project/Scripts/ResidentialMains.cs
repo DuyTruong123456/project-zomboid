@@ -84,14 +84,21 @@ namespace Greywood
         }
         void CoolShelterFood(double elapsed)
         {
-            if(coldStorage==null||!ColdStorageReady)return;
+            if(coldStorage==null)return;
             double start=UtilityNow,end=start+elapsed;
+            if(!ColdStorageReady){ResolveColdChain(end,false);return;}
             // Segment by exact mains transitions, not the caller's clock slice.
             // Spoiled units cannot be revived by cooling after a power failure.
             while(start<end)
             {
                 double next=Math.Min(end,ResidentialMains.NextChange(start));
-                if(ResidentialMains.Available(start))coldStorage.ChillPerishables((float)start,(float)(next-start));
+                if(ResidentialMains.Available(start))
+                {
+                    ResolveColdChain(start,true);
+                    coldStorage.ChillPerishables((float)start,(float)(next-start));
+                    if(!ResidentialMains.Available(next))StartColdChainAtCut(next);
+                }
+                else ResolveColdChain(next,ResidentialMains.Available(next));
                 if(next<=start)break;
                 start=next;
             }

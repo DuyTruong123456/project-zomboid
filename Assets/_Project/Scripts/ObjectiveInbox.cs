@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow, MorganLunch, GardenDrought }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow, MorganLunch, GardenDrought, ColdChain }
     public enum ObjectiveInboxFilter { All, Story, Calls, Reports }
     public readonly struct ObjectiveInboxEntry
     {
@@ -20,7 +20,7 @@ namespace Greywood
         public static ObjectiveInboxFilter Category(ObjectiveInboxKind kind)=>kind switch
         {
             ObjectiveInboxKind.Campaign or ObjectiveInboxKind.Personal or ObjectiveInboxKind.Epilogue or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge or ObjectiveInboxKind.NoaWaystation or ObjectiveInboxKind.CalderStation or ObjectiveInboxKind.InezRoute or ObjectiveInboxKind.NoaWinter or ObjectiveInboxKind.EliWeather=>ObjectiveInboxFilter.Story,
-            ObjectiveInboxKind.Medical or ObjectiveInboxKind.Courier or ObjectiveInboxKind.Storm or ObjectiveInboxKind.Community or ObjectiveInboxKind.Pump or ObjectiveInboxKind.Raid or ObjectiveInboxKind.Flight or ObjectiveInboxKind.GardenDrought=>ObjectiveInboxFilter.Calls,
+            ObjectiveInboxKind.Medical or ObjectiveInboxKind.Courier or ObjectiveInboxKind.Storm or ObjectiveInboxKind.Community or ObjectiveInboxKind.Pump or ObjectiveInboxKind.Raid or ObjectiveInboxKind.Flight or ObjectiveInboxKind.GardenDrought or ObjectiveInboxKind.ColdChain=>ObjectiveInboxFilter.Calls,
             _=>ObjectiveInboxFilter.Reports
         };
         public static int FilterCount(IReadOnlyList<ObjectiveInboxEntry> rows,ObjectiveInboxFilter filter)
@@ -85,6 +85,7 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FortMission,"Fort Ashfall evacuation records",g.FortMissionLabel,Tracked(Expedition.FortMissionTracking),selection:20));
             if(g.HenReportActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.HenReport,"Rowan's orchard meal",g.HenReportLabel,Tracked(Expedition.HenReportTracking),selection:21));
+            if(g.ColdChainActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.ColdChain,"Use it before dark",g.ColdChainLabel,Tracked(Expedition.ColdChainTracking),g.ColdChainUrgent,selection:g.ColdChainRow));
             if(g.GardenDroughtActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.GardenDrought,"Before the roots fail",g.GardenDroughtLabel,Tracked(Expedition.GardenDroughtTracking),g.GardenDroughtUrgent,selection:g.GardenDroughtRow));
             if(g.MorganLunchActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MorganLunch,"Lunch at Willow",g.MorganLunchLabel,Tracked(Expedition.MorganLunchTracking),selection:g.MorganLunchRow));
             if(g.MaraFollowActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MaraFollow,"The follow-up round",g.MaraFollowLabel,Tracked(Expedition.MaraFollowTracking),selection:g.MaraFollowRow));
