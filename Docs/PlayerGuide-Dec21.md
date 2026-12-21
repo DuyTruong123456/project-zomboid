@@ -130,3 +130,12 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - Some ordinary real baths contain finite untreated water. Approach the bath inside the actual room, recover up to two litres at a time into the existing raw jug, and treat with the existing powered recipe; no free drinkable water. The visible residue shrinks and cannot refill.
 - After Eli's original freight report, re-read the actual Sawtooth manifest. Repair/fuel the existing generator, switch off workshop mains, run the real 15-minute generator-only signal test. Choose the historical backup or grid-conservation report after the corresponding real switch state.
 - Morgan's original mesh and animated rig use revised material and portrait light; ordinary residential roofs have different weathered actual textures and real visible gutter/downpipe geometry, including worn damaged sections.
+
+### Winter County
+- Choose a one-hour Nap in the secured starter sleeping spot or actual reachable safe bed/sofa. It spends real time, food/water needs continue, and damp/cold naps restore less fatigue. The original dawn sleep and tutorial remain unchanged.
+- Actual completed fish, game or beans cooking earns bounded cooking practice; trained cooks spend somewhat less actual time while keeping exact finite ingredients, serving count and freshness. Other skills and paid talents are unchanged.
+- Morgan can reopen Willow Academy's principal file after his original story. Build or restore a real bunk at a claimed school using finite resources, and choose a prepared or actually occupied historical report.
+- Iris can reopen her actual mall audit then personally undertake a real finite relief or rebuilding courier delivery between two claimed homes. File after the actual transfer and return, not simply dispatching.
+- Healthy civilian workers can take water breaks at slightly different real thirst thresholds, using existing finite local stock. Emergency needs remain unchanged.
+- Dry winter dawn frost is visible on the original terrain and melts by warmer daylight. The HUD displays the actual weather and frost without truncating long Vietnamese place names.
+- Mara/Inez original shirts and Noa's actual hoodie have more fabric detail and natural material response. Ordinary infected sharing a rig can now wear stable original plain, stripe or check fabric variants; their animated and detached appearance stays consistent.

@@ -61,7 +61,7 @@ namespace Greywood
             foreach(var h in game.parcels) if(game.visited.Contains(h.id)) Dot(h.x,h.z,h.Safe?Green:Ivory,4);
             if(game.FieldLeadDestination(out float fx,out float fz))Dot(fx,fz,0x8fe2d6,8);
             Dot(game.X,game.Z,Red,7);
-            Text(left+8,top+size-22,size-16,game.Locality,12,Gold);
+            Text(left+8,top+size-29,size-16,game.Locality,11,Gold,29);
         }
         void ZoomChart(float next)
         {

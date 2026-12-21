@@ -82,3 +82,6 @@ Original season-specific agriculture, limited structural improvements, additiona
 
 ## Implementation checkpoint: Weathered County
 Further original gap closures: opt-in finite roaming population, partially scavenged household challenge, lower-body wound effects on real movement and stairs, finite recoverable household raw water and treatment, character surface improvements, genuine residential roof weathering and a second origin story. These are actual verified playable increments, not full parity with the reference game's broader simulation or network/mod platform.
+
+## Implementation checkpoint: Winter County
+Actual cooking-by-use progression, contextual short rest, seasonal terrain frosting, individualized finite resident provisioning, genuine infected and survivor garment variation, and further original multi-stage character/supply stories now verified. These address long-term replay and simulation detail without copying the reference game. Full platform/network/mod parity remains a separate major engineering track.

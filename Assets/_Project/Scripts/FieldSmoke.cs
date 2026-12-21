@@ -507,18 +507,22 @@ namespace Greywood
             if(winterFrostSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Winter frost smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                var g=CountySeasonChecks.Outside(1,325);Enter(g);zoom=6.5f;
+                var g=CountySeasonChecks.Outside(1,325);g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                Require(g.WoodlandName=="Alderbreak Forest","actual Alderbreak forest capture rather than industrial roadside");Enter(g);zoom=6.5f;
                 var mats=System.Linq.Enumerable.SelectMany(terrainRoot.GetComponentsInChildren<Renderer>(true),r=>r.sharedMaterials);
                 var grass=System.Linq.Enumerable.First(mats,m=>m&&m.name=="leafy_grass");
                 var dry=grass.GetTexture("_BaseMap");var normal=grass.GetTexture("_BumpMap");var tint=grass.GetColor("_BaseColor");
-                var meshes=terrainRoot.GetComponentsInChildren<MeshFilter>(true).Length;
+                Mesh[] LandMeshes()=>System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(System.Linq.Enumerable.Where(terrainRoot.GetComponentsInChildren<MeshRenderer>(true),r=>System.Array.Exists(r.sharedMaterials,m=>m==grass)),r=>r.GetComponent<MeshFilter>().sharedMesh));
+                var meshes=LandMeshes();Require(meshes.Length==49,"actual 49 original shared Land tiles");
                 Require(CountyFrostAppearance.Condition(g)==GroundFrost.None,"actual dry summer no frost");yield return Capture("SummerForestDawn",.12f);
                 g.day=CountySeasonChecks.FrostDay();g.minutes=325;Present();yield return null;
                 Require(grass.GetTexture("_BaseMap")==Resources.Load<Texture2D>("Art/Maps/leafy_grass_frost_heavy")&&grass.GetTexture("_BumpMap")==normal,"actual original ground with heavy frost map");
                 yield return Capture("WinterForestHeavyFrost",.12f);
                 g.minutes=390;Present();yield return null;Require(grass.GetTexture("_BaseMap")==Resources.Load<Texture2D>("Art/Maps/leafy_grass_frost_light"),"actual lighter dawn frost texture");
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("WinterForestLightFrostVI",.12f);prefs.vi=old;
-                g.minutes=740;Present();yield return null;Require(grass.GetTexture("_BaseMap")==dry&&grass.GetTexture("_BumpMap")==normal&&grass.GetColor("_BaseColor")==tint&&terrainRoot.GetComponentsInChildren<MeshFilter>(true).Length==meshes,"actual midday restores original texture, normal, color and mesh count");
+                g.minutes=740;Present();yield return null;
+                Require(grass.GetTexture("_BaseMap")==dry&&grass.GetTexture("_BumpMap")==normal&&grass.GetColor("_BaseColor")==tint,"actual midday restores original texture, normal and color");
+                Require(System.Linq.Enumerable.SequenceEqual(meshes,LandMeshes()),"all 49 exact actual land meshes unchanged while unrelated streamed scenery may vary");
                 yield return Capture("WinterForestMelted",.12f);
                 CountySeasonChecks.FrostChecks();Debug.Log("Winter frost smoke PASS: actual shared grass seasonal textures, dry winter frost/melt timing, original geometry and bilingual outdoor label");inRun=false;Application.Quit();yield break;
             }
