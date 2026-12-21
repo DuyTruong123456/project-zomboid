@@ -118,3 +118,6 @@ Eleven independently committed original gameplay and visual improvements plus on
 
 ### Before the Thaw
 24 independent source improvements/fixture additions and the stronger actual geometric fit verification. All 542 EditMode + 74 PlayMode and all 232 native Mac scenarios verified, including all six third origin chapters, bilingual menu and story screens, finite materials and save/reload, real visual evidence, and full original regression. Detailed initial and final QA reports retained in Builds/Reports/Dec22-BeforeTheThaw. Earlier signed app retained.
+
+### County Choices
+14 original feature changes and three verification/import/visual corrections, individually committed. All 554 EditMode + 78 PlayMode and 241 native Mac scenarios verified before installation. Original failed test and exact correction evidence retained in Builds/Reports/Dec22-CountyChoices; previous signed app preserved.

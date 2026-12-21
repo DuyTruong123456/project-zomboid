@@ -168,3 +168,10 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - Gardening practice comes from nearby paid planting and harvesting; mechanics from paid vehicle repairs; first aid now includes genuinely useful nearby companion treatments. Daily and mastery caps stay in place. Full sleep records real wetness and cold, and the actual dressing appears on affected garment regions only while active.
 - Choose spring or autumn as an alternate starting season, preserving original story and survival days. Fallen autumn birch litter and winter frost prints are physical visuals; dirty boots carry wet soil.
 - Pack lets you transfer a selected stack up to actual storage capacity while retaining individual item condition and freshness; the objective inbox has category filters. Plan a road route from a stopped viable vehicle, respecting road clearance; it never automatically drives.
+
+### County Choices
+- Combine supply hardship, season and finite roaming population settings at character selection. The story clock is unchanged.
+- At nearby gardens, compost two genuinely stale apples to restore soil or reclaim an empty plot or palisade where safe. Actual established crops may trigger a drought event; pay ordinary water and watch the real crop state.
+- Nearby bonded companions warn about your urgent needs but do not provide free care. Known long-expired meals can cause a temporary mild thirst/fatigue burden. Residents adjust their walking on heavy frost.
+- A real household refrigerator outage can start a cold-chain report about a real short-lived meal. Keep track of the actual carried item; restoring cooling is an alternate outcome, not a free resource.
+- Original roads, the Willow playground and Market Row station now show aging and physical detail.
