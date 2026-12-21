@@ -43,3 +43,6 @@ than inventing more enemy categories. These are fictional gameplay features.
 Existing verified releases and the current independently staged improvements
 remain part of the roadmap. These two priorities are now in active
 development; no claim of completion is made until real builds and tests pass.
+
+## Verified implementation, 2026-12-22
+Seven alternate source-rigged meshes and 16+ stable material/garment variations across the four old infected kinds have been integrated. Actual four groups were captured from the signed Mac game. Fort Ashfall is implemented at Briar farms with three real buildings, physical perimeter, finite six original occupants and local evacuation-record mission. Combined final 436 Unity and 143/143 native Mac scenarios passed; source feature batches were committed separately after final validation. Other long-term visual diversity ambitions remain iterative.

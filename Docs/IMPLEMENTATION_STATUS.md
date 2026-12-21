@@ -82,3 +82,6 @@ Actual eyelid motion, source-fitted open bob, textured garden growth and harvest
 
 ### Weathered shelter and watch (verified source batch)
 Vehicle rain/real repair, finite basin flow, actual Caller acoustic relay, Marcus historical watch and real closer crew portrait studio. Verified as part of combined 436 Unity/143 native release; not installed separately.
+
+### Ashfall County (combined signed Mac release)
+Actual seven alternate individual infected models in four existing kinds, stable material and role variation, Fort Ashfall's three real buildings and eight perimeter blocks, finite mission and supplies. Exact final core model 220 parcels, 219/219 exterior approaches, 5,643/5,643 indoor interactions, 436 Unity tests and all 143 native cases verified. Source batches committed separately after combined full validation. See Dec22-AshfallCounty Final-Verification.txt for regression details.

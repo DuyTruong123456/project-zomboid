@@ -93,3 +93,6 @@ Use the map's known-route planner to follow routes through genuinely surveyed pl
 
 ### Weathered shelter and watch
 A vehicle with broken windows no longer keeps you fully dry. Repair actual glazing when you can. A Caller can communicate a real detected threat to nearby infected, and Marcus can give you historical watch observations instead of an omniscient live map.
+
+### Fort Ashfall
+Southwest of the county in Briar farms, the new compound has an evacuation checkpoint, barracks, and aid store. Physically explore its records and return to the checkpoint terminal to file an honest report. Military-looking infected are not a promise of special loot; medical supplies are finite. Same-kind infected now vary visibly in body, hair and clothes.

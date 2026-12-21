@@ -8,9 +8,9 @@ namespace Greywood
         public int Level=>below==null?0:id;
         public bool Suite=>id>=130 && (plan==Plan.Family || plan==Plan.Cottage || plan==Plan.Flat);
         public float Divider=>id==AirportCabin?z+4.65f:id==Market?z+2.71f:Suite?z+.35f:z+(id%3-1)*.53f;
-        public bool Split=>LocalExpansion || id is AirportTerminal or AirportCabin or Zoo or ZooAnnex || id==FireTower || PoliceStation || Institution || id==Market || Suite || (zone!=4 && (plan<=Plan.Flat || plan is Plan.Cabin or Plan.Ward or Plan.Office));
+        public bool Split=>!MilitarySite&&(LocalExpansion || id is AirportTerminal or AirportCabin or Zoo or ZooAnnex || id==FireTower || PoliceStation || Institution || id==Market || Suite || (zone!=4 && (plan<=Plan.Flat || plan is Plan.Cabin or Plan.Ward or Plan.Office)));
         public int Room(float a,float b)=>!Split || b<Divider?0:(Suite || w>5) && a>x?2:1;
-        public string RoomName(int i)=>id==Cinema?(i==0?"Concessions":"Auditorium"):id==Crypt?(i==0?"Stone passage":"Memorial vault"):
+        public string RoomName(int i)=>MilitarySite?MilitaryRoomName:id==Cinema?(i==0?"Concessions":"Auditorium"):id==Crypt?(i==0?"Stone passage":"Memorial vault"):
             id==AirportCabin?(i==0?"Passenger cabin":"Cockpit"):id==Zoo?(i==0?"Keeper office":i==1?"Wolf quarantine":"Water habitat"):
             id==FireTower?(i==0?"Training landing":"Dormitory and equipment"):id==PoliceFloor?(i==0?"Detention control":i==1?"Holding":"Evidence and armory"):id==Police?(i==0?"Reception":i==1?"Detective records":"Dispatch records"):Institution?Wing(i):id==Mercy?(i==0?"Admissions":"Emergency ward"):id==WardFloor?(i==0?"Surgery":"ICU • Pharmacy"):id==Market?(i==0?"Market":"Cold store"):i==0?(below!=null?"Landing":Suite?"Front room":"Entry"):plan==Plan.Flat?(i==1?"Unit A":"Unit B"):i==1?"West room":"East room";
         public bool Sight(float a,float b,float u,float v)
@@ -294,6 +294,7 @@ namespace Greywood
         }
         void CheckHouse(Parcel h)
         {
+            if(h.MilitarySite)return; // finite compound actors are placed on approach
             if(h.LocalExpansion){LocalExpansionOccupants(h);return;}
             if(h.id==Parcel.AirportCabin){AirportOccupants(h);return;}
             if(h.id==Parcel.Zoo){ZooOccupants(h);return;}

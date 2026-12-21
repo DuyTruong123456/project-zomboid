@@ -10,7 +10,8 @@ class GreywoodImport : AssetPostprocessor
     {
         if(!assetPath.StartsWith(Root)) return;
         var model=(ModelImporter)assetImporter;
-        bool resident=Path.GetFileNameWithoutExtension(assetPath) is "Resident" or "Walker" or "Runner" or "Crawler" or "Brute";
+        bool resident=Path.GetFileNameWithoutExtension(assetPath) is "Resident" or "Walker" or "Runner" or "Crawler" or "Brute"
+            or "WalkerCivilianA" or "WalkerCivilianB" or "WalkerCivilianC" or "RunnerCivilianA" or "RunnerCivilianB" or "BruteCivilianA" or "CrawlerCivilianA";
         bool face=Path.GetFileNameWithoutExtension(assetPath) is "ResidentFaceVariants" or "ResidentPhysiqueVariants";
         bool healthyHair=Path.GetFileNameWithoutExtension(assetPath) is "ResidentHealthyHair" or "ResidentOpenFringeHair" or "ResidentOpenBobHair";
         if(resident||face||healthyHair)model.isReadable=Path.GetFileNameWithoutExtension(assetPath)!="Resident";

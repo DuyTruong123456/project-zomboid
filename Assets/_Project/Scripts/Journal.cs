@@ -16,7 +16,7 @@ namespace Greywood
         public string Objective=>HasPin?marks[pin].text:HasGuide?TrailGuide.Name(guideTracking):StoryObjective;
         string StoryObjective=>tracking switch {
             1=>"Scout the county   "+explored.Count+" / 9",2=>"Clear walkers   "+Math.Min(kills,5)+" / 5",
-            RainMissionTracking=>RainMissionObjective,CourierMissionTracking=>CourierMissionObjective,PersonalStoryTracking=>PersonalStoryObjective,BlackoutMissionTracking=>PumpBlackoutObjective,CommunityAidTracking=>CommunityAidObjective,RaidRecoveryTracking=>RaidRecoveryObjective,MedicalAppealTracking=>MedicalAppealObjective,FlightReliefTracking=>FlightReliefObjective,RecoveryEpilogueTracking=>RecoveryEpilogueObjective,ReadingCornerTracking=>ReadingCornerObjective,ResponseEngineTracking=>ResponseEngineObjective,PondSurveyTracking=>PondSurveyObjective,PrisonReviewTracking=>PrisonReviewObjective,RegentVigilTracking=>RegentVigilObjective,LinhGardenTracking=>LinhGardenObjective,IrisAuditTracking=>IrisAuditObjective,MarcusWatchTracking=>MarcusWatchObjective,
+            RainMissionTracking=>RainMissionObjective,CourierMissionTracking=>CourierMissionObjective,PersonalStoryTracking=>PersonalStoryObjective,BlackoutMissionTracking=>PumpBlackoutObjective,CommunityAidTracking=>CommunityAidObjective,RaidRecoveryTracking=>RaidRecoveryObjective,MedicalAppealTracking=>MedicalAppealObjective,FlightReliefTracking=>FlightReliefObjective,RecoveryEpilogueTracking=>RecoveryEpilogueObjective,ReadingCornerTracking=>ReadingCornerObjective,ResponseEngineTracking=>ResponseEngineObjective,PondSurveyTracking=>PondSurveyObjective,PrisonReviewTracking=>PrisonReviewObjective,RegentVigilTracking=>RegentVigilObjective,LinhGardenTracking=>LinhGardenObjective,IrisAuditTracking=>IrisAuditObjective,MarcusWatchTracking=>MarcusWatchObjective,FortMissionTracking=>FortMissionObjective,
             _=>Stage>=5?CampaignObjective:Stage==2 && boards==0 && bag.Count(Item.Wood)==0?"Find planks at the timber yard":Stage==3 && bag.Count(Item.Radio)==0?"Find a radio at West relay":Stage==3 && bag.Count(Item.Parts)<2?"Collect scrap for the radio":Goal.Split('·')[0].Trim()};
         public bool Destination(out float x,out float z)
         {
@@ -40,6 +40,7 @@ namespace Greywood
             if(tracking==LinhGardenTracking)return LinhGardenDestination(out x,out z);
             if(tracking==IrisAuditTracking)return IrisAuditDestination(out x,out z);
             if(tracking==MarcusWatchTracking)return MarcusWatchDestination(out x,out z);
+            if(tracking==FortMissionTracking)return FortMissionDestination(out x,out z);
             if(tracking!=0)return false;
             switch(Stage)
             {

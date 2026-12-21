@@ -14,7 +14,7 @@ namespace Greywood
         readonly Transform[,,] fingers=new Transform[2,4,3];
         readonly Animation motion;
         readonly AnimationState idle,walk,run,maul,recoil;
-        static readonly string[] Models={"Resident","Walker","Runner","Brute","Crawler"};
+        public string VisualModel {get;private set;}
         static readonly string[] Gaits={"walk","shamble","pursuit","trudge","drag"};
         static readonly float[] Strides={1.83f,1.44f,3.12f,1.53f,1.06f};
         readonly Transform[] toes=new Transform[2];
@@ -105,7 +105,9 @@ namespace Greywood
             size=variant==InfectedVariant.Bramble?.94f:variant==InfectedVariant.Wader?1.095f:variant==InfectedVariant.Shade?.98f:
                 type==3?1.21f:type==2?1.0f:type==0?1.075f:1.01f;
             root=new GameObject(type==0?(id==0?"Survivor":"Neighbor "+id):"Infected "+id).transform;
-            body=art.Place(Models[type],Vector3.zero,0,size,type==0?-id:variant==InfectedVariant.Classic?type:9+(int)variant);
+            VisualModel=InfectedModelAppearance.Desired(type,id,armored,firefighter,variant);
+            if(!art.HasModel(VisualModel))VisualModel=InfectedModelAppearance.BaseModel(type);
+            body=art.Place(VisualModel,Vector3.zero,0,size,type==0?-id:variant==InfectedVariant.Classic?type:9+(int)variant);
             body.SetParent(root,false);
             var bones=new Dictionary<string,Transform>();
             foreach(var t in body.GetComponentsInChildren<Transform>(true)) bones[t.name]=t;

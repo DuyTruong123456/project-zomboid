@@ -1,0 +1,31 @@
+# Real people within the same infected enemy type
+
+Five independent genuine source-fitted classic human appearances, not new enemy types, copied poses, tint-only silhouettes, or extra graphic injuries. Existing pinned CC0 body source, actual separate clothes and real hair source generate visibly different people while preserving original type-specific gait and actual 53-bone skeletal rig. Runtime stable per-ID selection, fallback and authored/specialized exclusions belong to the parent integration; this patch supplies assets, importer settings and tests only.
+
+| Asset | Actual source fit / attire | Type |
+|---|---|---|
+| WalkerCivilianA | Adult woman gender_female .78, age .18, narrower nose/jaw, real hoodie and asymmetric bob02 | original Walker/shamble |
+| WalkerCivilianB | Broad-jawed stockier bald adult male .90, age .35, weight_max .55, real long shirt | original Walker/shamble |
+| WalkerCivilianC | Lean younger adult male .82, age .08, weight_min .40, distinct chin/nose, actual short02 hair and shirt | original Walker/shamble |
+| RunnerCivilianA | Adult athletic male .82, age .08, muscle_max .42, real shirt and cropped short04 | original Runner/pursuit |
+| RunnerCivilianB | Older adult woman .72, age .45, actual bald head and hoodie | original Runner/pursuit |
+
+Source geometry actual measured Walker A/B/C head heights1.6024/1.7146/1.7148m; lower-face widths .12990/.15116/.12773m, so B jaw ~18% wider than C. Actual fitted long-shirt B at z1.05–1.15 width .338m, depth .261m versus lean C .325/.247m. Runner A/B heights1.7148/1.6007m; genuine different individual geometry, no actual type hitbox/stats/hp/behavior/pace/animation change. All source material names Skin, Eye, Iris, Cornea, Eyebrow, Teeth, Hair_*, Cloth_* preserved, for existing decay shader and root per-ID outfit tint. Mottled neutral dusty vertex shading and faded cuffs/collars, deliberately no new graphic injury/blood/dismemberment effects. The previous original Walker/Runner assets and four archetype gait exporter remain unchanged, except adding an import-safe main guard for reuse.
+
+Source [pinned CC0 CharacterCreator output](https://github.com/kblood/CharacterCreator/tree/e41b9b4368fe923ea2d83e4e635b898ce233d815/output) used by existing game; all final meshes from existing cached original source base_body_anim.glb, clothing_jeans, clothing_boots, clothing_shirt, clothing_hoodie, hair_bob02, hair_short02, hair_short04. No new texture or outside art added; existing hair_bob02 alpha source used by optional Inez already integrated into base. Original known clothing_tshirt source was fetched at same pin solely for fit experimentation, not used in final asset generation after source sleeve audit. No GPL code copied. Own Tools/Art/infected_individuals.py imports and reuses existing own infected.py bake(rig,kind). Verified official Blender4.5.16.
+
+Geometry and animation evidence, all five final assets:
+- Actual raw FBX compared exact original respective type's 53/53 bone local transform properties; 424/424 bind Transform/TransformLink clusters for haired assets and371/371 bald. Different fitted actual skin/cloth vertex geometry and respective source vertex skin weights, no skeleton/animation substitution.
+- Exact original Walker lurk/maul/recoil/shamble and Runner lurk/maul/pursuit/recoil stack names. Each actual 1,944 animation curves compared by clip + bone + property + axis/channel, all key time/value arrays EXACT old original type (not just similar names or approximate keyframe timing).
+- Each actual matched source upper/jeans/boots scored all273/273 torso coverage rays: real garment shielding or retained real source exposed skin polygons, not hidden holes. All three actual matched garments on all five had zero >2mm static penetration relative to source full skin.
+- Source hair crown: bob02 105/105, short02 and short04 each96/96; short bob rear collar correction source-specific, actual hoodie rear projected rays no lower collar intersection after measured modest hem lift/sweep. Crown/front fringe unchanged.
+- Original type animations sampled at two actual frames of each of four actions, signed nearest full source skin diagnostic. Covered inner body is intentionally cut; many full-body contact points are hidden, not visible. Checked actual retained closest polygon contacts: WalkerA 1 hand-to-own-torso in extreme recoil max9.7mm; B 3 contacts in two attack/recoil samples max20.6mm; C 2 recoil hand/torso contacts max15.8mm; RunnerA 6 hand/torso/jeans in pursuit/recoil max12.3mm; RunnerB 4 hand/torso/jeans max26.4mm in extreme recoil. These are explicitly measured residual self-contacts of the existing gait, not a claim that all native poses are proven clipping-free. Rejected candidate open jackets and T-shirt short sleeves had materially worse repeated genuine visible contacts; safer final long shirts/hoodies retained. No changing type animations to hide source-fit problems.
+
+FBX SHA256:
+- WalkerCivilianA c5c5ecbd07167ca2b4f99954fa1de382f4ce786a06b1ac8615302344e9713d5d
+- WalkerCivilianB 597192fb20ec3f6e68c3fdc698b5817eee7222df858d51648450731cd62cf101
+- WalkerCivilianC 393e7de95415599f7d4ede71cfb6f176a3d91b97febc094bc7f4138903a6e1bf
+- RunnerCivilianA 05deb402f73c47188d098be0cb5ee52ac64810acf776e476bcc1bfe47418000a
+- RunnerCivilianB f6e114b76dc6deaf00f935a766848c65af6930e0f500ce0d818dc08f42e490ca
+
+Native acceptance: InfectedIndividualAssetSceneTests actual Legacy clips, same length per original type, actual 53-bone meshes and vertex colors, differences in material/hair and real animated pose, same type height diversity. Parent runtime stable ID group capture show four different ordinary Walkers (original plus A/B/C) at same real shamble speed, and original plus two Runner appearances in real pursuit. Observe face/hood/hair/bald heads, sleeves, cuffs, neck, upper/lower skin and footwear, actual movement and same physics/HP/AI/type. Specifically inspect extreme actual maul/recoil contacts above and original type ragdoll with actual different fitted mesh bones. Specialized authored/armored/firefighter/variant enemies keep original art. If native clipping or type recognizability fails a specific alternate, exclude that model from stable selector while preserving others. No live Unity run or native claim in isolated draft.

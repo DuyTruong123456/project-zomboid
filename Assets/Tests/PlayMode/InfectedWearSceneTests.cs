@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Greywood;
@@ -25,6 +26,7 @@ public sealed class InfectedWearSceneTests
             (9000+Parcel.Mall*10,false,false,InfectedVariant.Classic,1),
             (Parcel.PoliceOfficer,true,false,InfectedVariant.Classic,3),
             (Parcel.BurnedFirefighter,false,true,InfectedVariant.Classic,1),
+            (16550,false,false,InfectedVariant.Classic,1),
             (16001,false,false,InfectedVariant.Bramble,1),
             (16002,false,false,InfectedVariant.Wader,1),
             (16003,false,false,InfectedVariant.WardDrifter,1),
@@ -63,6 +65,37 @@ public sealed class InfectedWearSceneTests
             type.GetMethod("Reset").Invoke(actor,null);Assert.AreEqual(trim.Length,(int)type.GetProperty("InfectedTrimCount").GetValue(actor));
             type.GetMethod("Release").Invoke(actor,null);yield return null;Assert.True(root==null);
         }
+        // Same-kind actual skinned models, visible material blocks and real
+        // render-only geometry, not just distinct model integers.
+        var signatures=new HashSet<string>();var shapes=new HashSet<string>();
+        foreach(int id in InfectedIndividualChecks.GroupIds())
+        {
+            var actor=Activator.CreateInstance(type,new object[]{art,1,id,false,false,InfectedVariant.Classic});
+            var root=(Transform)type.GetField("root",Private).GetValue(actor);
+            var trim=root.GetComponentsInChildren<Transform>(true).Single(t=>t.name.StartsWith("Infected wear / "));
+            shapes.Add(trim.name);
+            var trimBlock=new MaterialPropertyBlock();trim.GetComponent<MeshRenderer>().GetPropertyBlock(trimBlock);
+            int trimTint=InfectedAppearance.WearTint(id);
+            Assert.AreEqual((Color)new Color32((byte)(trimTint>>16),(byte)(trimTint>>8),(byte)trimTint,255),trimBlock.GetColor("_BaseColor"));
+            Assert.IsNull(trim.GetComponent<Collider>());
+            string signature=trim.name+"/"+trimBlock.GetColor("_BaseColor");
+            int activeSlots=0;
+            foreach(var renderer in root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Where(r=>r.gameObject.activeInHierarchy&&r.enabled))
+            for(int i=0;i<renderer.sharedMaterials.Length;i++)
+            {
+                string material=renderer.sharedMaterials[i].name;
+                int tint=InfectedAppearance.Tint(InfectedAttire.Civilian,id,material);
+                if(tint<0)continue;
+                var block=new MaterialPropertyBlock();renderer.GetPropertyBlock(block,i);
+                Assert.AreEqual((Color)new Color32((byte)(tint>>16),(byte)(tint>>8),(byte)tint,255),block.GetColor("_BaseColor"));
+                signature+="/"+material+":"+tint;activeSlots++;
+            }
+            Assert.Greater(activeSlots,2);
+            signatures.Add(signature);
+            type.GetMethod("Release").Invoke(actor,null);yield return null;
+        }
+        Assert.GreaterOrEqual(signatures.Count,12);
+        Assert.GreaterOrEqual(shapes.Count,5);
         LogAssert.NoUnexpectedReceived();
     }
 }

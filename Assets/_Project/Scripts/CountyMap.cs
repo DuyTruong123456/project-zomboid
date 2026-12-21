@@ -147,13 +147,27 @@ namespace Greywood
                 }
                 Dot(Reedwater.X,Reedwater.Z,chartScale>5?"Reedwater • "+game.PondLevelLabel:"Reedwater Pond",0x2e6054);
             }
+            if(game.visited.Contains(Parcel.MilitaryCheckpoint)||game.visited.Contains(Parcel.MilitaryBarracks)||game.visited.Contains(Parcel.MilitaryAidStore))
+            {
+                // Exact authored fence geometry, not an invented map route.
+                foreach(var b in FortAshfall.Fence)
+                {
+                    var at=Point(b.x-b.w*.5f,b.z+b.d*.5f);
+                    Panel(new Rect(at.x,at.y,Mathf.Max(1,b.w*chartScale),Mathf.Max(1,b.d*chartScale)),Tint(0x796d51));
+                }
+                if(chartScale>=3)
+                {
+                    var label=Point((FortAshfall.Left+FortAshfall.Right)*.5f,FortAshfall.North-3);
+                    Text(label.x-100,label.y-13,200,"Fort Ashfall",15,moss,26,TextAnchor.MiddleCenter);
+                }
+            }
             foreach(var h in game.parcels) if(game.explored.Contains(h.zone))
             {
                 var p=Point(h.x-h.w,h.z+h.d);
                 if(p.x>700 || p.y>654 || p.x+2*h.w*chartScale< -14 || p.y+2*h.d*chartScale< -14)continue;
                 Panel(new Rect(p.x,p.y,2*h.w*chartScale,2*h.d*chartScale),Tint(h.Safe?0x8e9f74:0xbfad88));
                 if(game.visited.Contains(h.id) || h.id==88 && game.visited.Contains(-1) || h.id>=81 && h.id<88 && game.visited.Contains(79-h.id))
-                    Dot(h.x,h.z,chartScale>7?h.name:"",h.Safe?moss:pencil);
+                    Dot(h.x,h.z,chartScale>7?(h.MilitarySite?h.id switch {Parcel.MilitaryCheckpoint=>"Checkpoint",Parcel.MilitaryBarracks=>"Barracks",Parcel.MilitaryAidStore=>"Aid store",_=>h.name}:h.name):"",h.Safe?moss:pencil);
             }
             if(mapRouteShown&&mapRoute!=null&&mapRoute.Ready)
             {

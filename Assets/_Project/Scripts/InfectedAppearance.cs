@@ -2,7 +2,8 @@ namespace Greywood
 {
     // The encounter ID and variant are persisted. Never derive attire from the
     // current position, current gait, HP, or random state (migrants retain clothes).
-    public enum InfectedAttire { Civilian, Academic, Detention, Retail, Officer, FireCrew, Wilderness, Rain, Worksite, Patient, Listener, Shade, Mire, Authored }
+    public enum InfectedAttire { Civilian, Academic, Detention, Retail, Officer, FireCrew, Wilderness, Rain, Worksite, Patient, Listener, Shade, Mire, Authored, Military }
+    public enum CivilianWear { MendedPatch, DiagonalStrap, BreastPocket, KnitCollar, TornHem, NameStrip, ShoulderRepair, ZipGuard }
     public static class InfectedAppearance
     {
         public static InfectedAttire Attire(int id,bool armored,bool firefighter,InfectedVariant variant)
@@ -20,6 +21,9 @@ namespace Greywood
                 case InfectedVariant.Shade:return InfectedAttire.Shade;
                 case InfectedVariant.MireCrawler:return InfectedAttire.Mire;
             }
+            // Fort Ashfall uses these four fixed ordinary authored encounter IDs.
+            // Listener and WardDrifter retain their existing specialized identity.
+            if(variant==InfectedVariant.Classic&&id is 16550 or 16552 or 16553 or 16555)return InfectedAttire.Military;
             // Rooms.cs creates institution occupants as 9000 + floor ID * 10 + index.
             int campus=(id-9000)/10;
             if(id>=9000)
@@ -35,34 +39,61 @@ namespace Greywood
             unchecked{uint x=(uint)id+0x9e3779b9u;x=(x^(x>>16))*0x7feb352du;x=(x^(x>>15))*0x846ca68bu;return x^(x>>16);}
         }
         public static int Pattern(int id)=>(int)(Hash(id)%4);
-        static readonly int[] Civilian={0x837667,0x75868b,0x78645d,0x727c66};
-        static readonly int[] Hair={0x4b4239,0x756b58,0x3e3833,0x8a8274};
-        static readonly int[] Denim={0x646a6a,0x555e66,0x776e5e,0x66675e};
-        // Return -1 for materials intentionally unchanged, including skin, eyes
-        // and scripted location-specific named subjects. No new materials.
+        // Independently salted material slots: a brown jacket does not
+        // imply brown trousers, pale skin, or the same hairstyle tint.
+        // Pattern remains a stable 0..3 legacy bucket for existing callers.
+        static int Swatch(int id,int salt,int count)
+        {
+            unchecked{return (int)(Hash(id^salt)%((uint)count));}
+        }
+        static int Pick(int[] colors,int id,int salt)=>colors[Swatch(id,salt,colors.Length)];
+        static readonly int[] Civilian={0x837667,0x75868b,0x78645d,0x727c66,0x555e70,0x9a8669,0x6b5360,0x4f6663,0x96928a,0x7f8d78};
+        static readonly int[] Hair={0x4b4239,0x756b58,0x3e3833,0x8a8274,0x5e4435,0xaaa397,0x514344,0x373c3a};
+        static readonly int[] Skin={0x9ba69e,0x83928b,0xa9b1a2,0x8d867d,0x6e7770,0xb7b1a2,0x7c7068,0x989a83};
+        static readonly int[] Denim={0x646a6a,0x555e66,0x776e5e,0x66675e,0x465263,0x40463f,0x8a8374,0x64606b};
+        static readonly int[] Shoes={0x494b46,0x71604e,0x45464e,0x686558,0x594843,0x858075};
+        static readonly int[] Inner={0x8a8175,0x596261,0x9c978a,0x77716b,0x525a6b,0x817963,0x6c5f60,0xaaa394};
+        static readonly int[] Repair={0x918a76,0x555b59,0x6b6759,0xa29a87,0x786252,0x727d79};
+        public static CivilianWear Wear(int id)=>(CivilianWear)Swatch(id,0x3157da29,8);
+        public static int WearTint(int id)=>Pick(Repair,id,0x467bb95d);
+        public static bool IndividualSkin(InfectedAttire attire)=>attire is InfectedAttire.Civilian or InfectedAttire.Academic or InfectedAttire.Detention or InfectedAttire.Retail or InfectedAttire.Officer or InfectedAttire.FireCrew or InfectedAttire.Military;
+        static int RoleTop(InfectedAttire attire,int p)=>attire switch {
+            InfectedAttire.Academic=>p switch {0=>0x566677,1=>0x827e6f,2=>0x655967,_=>0x69766e},
+            InfectedAttire.Detention=>p switch {0=>0x9a7858,1=>0x96826e,2=>0x896c50,_=>0xa58d6c},
+            InfectedAttire.Retail=>p switch {0=>0x685a62,1=>0x5c7776,2=>0x746b61,_=>0x57616d},
+            InfectedAttire.Officer=>p switch {0=>0x465766,1=>0x53636b,2=>0x3e4d5b,_=>0x4d5860},
+            InfectedAttire.Military=>p switch {0=>0x555f4e,1=>0x6b6d56,2=>0x67634d,_=>0x4e5d54},
+            InfectedAttire.FireCrew=>p switch {0=>0x8a7453,1=>0x7d684d,2=>0x94805d,_=>0x796d58},
+            InfectedAttire.Wilderness=>p%2==0?0x677652:0x807356,InfectedAttire.Rain=>p%2==0?0x577f87:0x658581,
+            InfectedAttire.Worksite=>p%2==0?0xa47d43:0x87714f,InfectedAttire.Patient=>p%2==0?0xb0c8c0:0xa7bbb5,
+            InfectedAttire.Listener=>p%2==0?0x5c6470:0x68606a,InfectedAttire.Shade=>p%2==0?0x594951:0x535361,
+            InfectedAttire.Mire=>p%2==0?0x536951:0x61745c,_=>-1};
+        // Named special subjects remain authored; preserve non-classic type
+        // identity and eyes. Individual classic adults have distinct decay
+        // skin tints while retaining the existing textured skin/decay shader.
         public static int Tint(InfectedAttire attire,int id,string material)
         {
             if(attire==InfectedAttire.Authored)return -1;
-            int p=Pattern(id);
-            if(material.StartsWith("Hair_"))return Hair[p];
-            if(material=="Cloth_boots")return attire==InfectedAttire.FireCrew?0x4b4941:attire==InfectedAttire.Rain||attire==InfectedAttire.Mire?0x454f44:Denim[p];
+            if(material=="Skin")return IndividualSkin(attire)?Pick(Skin,id,0x1387bacd):-1;
+            if(material.StartsWith("Hair_"))return Pick(Hair,id,0x219635f3);
+            if(material=="Cloth_boots")return attire==InfectedAttire.FireCrew?0x4b4941:attire==InfectedAttire.Rain||attire==InfectedAttire.Mire?0x454f44:Pick(Shoes,id,0x7611943d);
             if(material=="Cloth_jeans")return attire switch {
-                InfectedAttire.Officer=>0x424d58,InfectedAttire.FireCrew=>0x5d5141,InfectedAttire.Detention=>0x817568,
-                InfectedAttire.Patient=>0x9caeaa,InfectedAttire.Rain=>0x506b70,InfectedAttire.Mire=>0x4f5b45,_=>Denim[p]};
+                InfectedAttire.Officer=>0x424d58,InfectedAttire.Military=>Pick(Denim,id,0x592bd8f1),InfectedAttire.FireCrew=>0x5d5141,InfectedAttire.Detention=>0x817568,
+                InfectedAttire.Patient=>0x9caeaa,InfectedAttire.Rain=>0x506b70,InfectedAttire.Mire=>0x4f5b45,_=>Pick(Denim,id,0x592bd8f1)};
             if(!material.StartsWith("Cloth_"))return -1;
-            return attire switch {
-                InfectedAttire.Civilian=>Civilian[p],InfectedAttire.Academic=>p%2==0?0x566677:0x827e6f,
-                InfectedAttire.Detention=>p%2==0?0x9a7858:0x96826e,InfectedAttire.Retail=>p%2==0?0x685a62:0x5c7776,
-                InfectedAttire.Officer=>0x465766,InfectedAttire.FireCrew=>0x8a7453,
-                InfectedAttire.Wilderness=>p%2==0?0x677652:0x807356,InfectedAttire.Rain=>p%2==0?0x577f87:0x658581,
-                InfectedAttire.Worksite=>p%2==0?0xa47d43:0x87714f,InfectedAttire.Patient=>p%2==0?0xb0c8c0:0xa7bbb5,
-                InfectedAttire.Listener=>p%2==0?0x5c6470:0x68606a,InfectedAttire.Shade=>p%2==0?0x594951:0x535361,
-                InfectedAttire.Mire=>p%2==0?0x536951:0x61745c,_=>-1};
+            if(attire==InfectedAttire.Civilian)
+            {
+                // Distinct actual garment materials rather than one flat
+                // outfit color; new source silhouettes use these same names.
+                if(material=="Cloth_tshirt")return Pick(Inner,id,0x3a4987c5);
+                return Pick(Civilian,id,material=="Cloth_hoodie"?0x28d748f1:material=="Cloth_jacket"?0x4c02ac13:0x29578ad7);
+            }
+            return RoleTop(attire,Pattern(id));
         }
         // Existing seven specialized silhouettes stay intact. Only classic
         // humans get restrained clothing trim, at most two physical pieces.
         public static int TrimCount(InfectedAttire attire)=>attire switch {
             InfectedAttire.Civilian or InfectedAttire.Academic or InfectedAttire.Retail or InfectedAttire.Detention=>1,
-            InfectedAttire.Officer or InfectedAttire.FireCrew=>2,_=>0};
+            InfectedAttire.Officer or InfectedAttire.FireCrew or InfectedAttire.Military=>2,_=>0};
     }
 }

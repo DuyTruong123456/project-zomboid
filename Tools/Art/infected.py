@@ -118,4 +118,5 @@ def bake(rig,k):
     if n in ['Root','pelvis']:bone.keyframe_insert('location',frame=i)
  for a in original:b.data.actions.remove(a)
  rig.animation_data.action=actions[0];scene.frame_set(0)
-for k in range(4):make(k)
+if __name__=="__main__":
+ for k in range(4):make(k)

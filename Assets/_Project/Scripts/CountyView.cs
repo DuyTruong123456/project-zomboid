@@ -29,6 +29,8 @@ namespace Greywood
             public List<ResidentialFloorRig> residentialFloor;
             public FacadeSignRig facadeSign;
             public RecoveryMarkerRig recoveryMarker;
+            public Transform militarySign;
+            public List<Renderer> militaryPainted;
         }
         sealed class Prop
         {
@@ -76,7 +78,7 @@ namespace Greywood
         }
         void ReleaseChunk(Chunk c)
         {
-            ReleaseRecoveryMarker(c);ReleaseDecay(c);
+            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
@@ -92,7 +94,7 @@ namespace Greywood
         }
         void ClearCounty()
         {
-            FreeBlazeAftermath();FreeStreetTraces();lastRoadCenter=new Vector2(999,999);
+            FreeBlazeAftermath();FreeStreetTraces();ReleaseMilitaryPerimeter();lastRoadCenter=new Vector2(999,999);
             foreach(var c in chunks.Values) ReleaseChunk(c);
             foreach(var t in pickups.Values) Return(t);
             chunks.Clear();pickups.Clear();context=false;focus=null;choice=0;seenRevision=-1;
@@ -290,7 +292,7 @@ namespace Greywood
             if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
-            DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);return c;
+            DressMilitaryCompound(c);DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
         // so tiled landmarks don't visually cover the stairs with a floating floor.
@@ -452,6 +454,7 @@ namespace Greywood
         }
         void StreamCounty(float dt)
         {
+            UpdateMilitaryPerimeter();
             var here=new Vector3(game.X,0,game.Z);
             if((here-streamingCenter).sqrMagnitude>2.25f || seenRevision!=game.revision)
             {

@@ -260,3 +260,9 @@ Prior verified milestones and backups: [GreywoodRoadmap](GreywoodRoadmap.md).
 - Rain enters a vehicle through broken glazing; real paid repair stops ingress. Existing water supply visibly changes in actual basins.
 - Caller uses actual sensed resident information and acoustic relay, and Marcus records real historical guard-route observations. Crew profile rendering uses closer authentic character portrait framing and optional modest close-player fill.
 - All features checked with the exact final combined Ashfall candidate, 436 Unity and 143 native scenarios. Not promoted separately.
+
+## 2026-12-22 — Ashfall County (combined final signed release)
+
+- Seven genuine individually fitted alternate infected meshes: walkers (three), runners (two), brute and crawler. Stable identities, distinct body, garment, hair and color combinations within the same kind; preserve original movement, damage and special infected capabilities. Real source-rig and visual pose regression.
+- Fort Ashfall in southwest Briar farms: evacuation checkpoint, barracks, aid store, eight actual perimeter blocks, six initial authored infected, finite medical reserve, physically reachable records and a bilingual historical report. Short readable labels and actual military interior detailing.
+- Exact final signed candidate: core model 220 parcels, 219/219 outer approaches, 5,643/5,643 interior fixture approaches; 394 EditMode + 42 PlayMode = 436 Unity tests, 143/143 distinct native Mac gameplay cases. Actual screenshots of four same-kind infected groups, map and barracks reviewed. See Builds/Reports/Dec22-AshfallCounty/Final-Verification.txt for first-attempt/retry details. Prior Human Stories signed release preserved; no player saves changed.

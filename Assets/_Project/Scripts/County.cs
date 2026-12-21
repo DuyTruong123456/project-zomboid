@@ -35,7 +35,7 @@ namespace Greywood
         public readonly List<Fitting> items=new List<Fitting>();
         public bool Contains(float a,float b)=>Math.Abs(a-x)<w && Math.Abs(b-z)<d;
         public Fitting Find(Fixture f)=>items.Find(o=>o.kind==f);
-        public bool Parking=>!Institution && zone!=0 && zone!=4 && (plan==Plan.Garage || plan==Plan.Office || plan==Plan.Shop || plan==Plan.Ward && id%2==0);
+        public bool Parking=>!MilitarySite && !Institution && zone!=0 && zone!=4 && (plan==Plan.Garage || plan==Plan.Office || plan==Plan.Shop || plan==Plan.Ward && id%2==0);
         public bool Power=>Find(Fixture.Panel)?.state.on==true || (Find(Fixture.Generator)?.state.on==true && Find(Fixture.Generator).state.fuel>0);
         public bool Safe=>Find(Fixture.Door)?.state.boarded==true && (Find(Fixture.Window)?.state.boarded??true);
         public void Populate()
@@ -390,6 +390,7 @@ namespace Greywood
             all.Add(Parcel.CampusSite(Parcel.Mall,"Galleria Mall",31,3,9.6f,8));
             Parcel.AddLocalExpansion(all);Parcel.AddAirport(all);Parcel.AddZoo(all);Parcel.AddZooAnnex(all);
             Reedwater.AddCabin(all);Foxglove.Install(all);RailYard.Install(all);
+            Parcel.AddMilitaryZone(all);
             Rainbreak.Install(all);
             DuskWatch.Install(all);
             foreach(var h in all)h.FitLandmark();

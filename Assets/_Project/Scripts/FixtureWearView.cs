@@ -26,7 +26,7 @@ namespace Greywood
         static readonly int BaseColorId=Shader.PropertyToID("_BaseColor"),SmoothnessId=Shader.PropertyToID("_Smoothness");
         MaterialPropertyBlock fixtureWearBlock; // allocate only on main-thread chunk creation
 
-        WearTint[] CaptureWear(Transform target)
+        WearTint[] CaptureWear(Transform target,Color? tint=null)
         {
             if(!target)return null;
             var bindings=new List<WearTint>();
@@ -45,7 +45,7 @@ namespace Greywood
                     fixtureWearBlock.Clear();renderer.GetPropertyBlock(fixtureWearBlock,i);
                     if(!fixtureWearBlock.isEmpty)continue;
                     bool smooth=m.HasProperty(SmoothnessId);
-                    bindings.Add(new WearTint{renderer=renderer,index=i,original=m.GetColor(BaseColorId),smooth=smooth,
+                    bindings.Add(new WearTint{renderer=renderer,index=i,original=m.GetColor(BaseColorId)*(tint??Color.white),smooth=smooth,
                         smoothness=smooth?m.GetFloat(SmoothnessId):0});
                 }
             }
@@ -161,8 +161,9 @@ namespace Greywood
             foreach(var p in c.props)
             {
                 if(!FixtureWearPlanner.Supports(p.o))continue;
+                Color compoundTint=Tint(MilitaryCompoundAppearance.FixtureColor(p.o));
                 var rig=p.wear=new FixtureWearRig{profile=FixtureWearPlanner.Profile(p.o),
-                    body=CaptureWear(p.model),moving=CaptureWear(p.moving)};
+                    body=CaptureWear(p.model,compoundTint),moving=CaptureWear(p.moving,compoundTint)};
                 if(!chosen.Contains(p.o.id))continue;
                 bool top=!p.moving;
                 Transform target=top?p.model:p.moving;

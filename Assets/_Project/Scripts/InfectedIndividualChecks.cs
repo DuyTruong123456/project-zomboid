@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+namespace Greywood
+{
+    public static class InfectedIndividualChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Infected individuals: "+why);}
+        public static int[] GroupIds()=>new[]{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};
+        static string Signature(InfectedAttire attire,int id)
+        {
+            string result="";
+            foreach(string material in new[]{"Skin","Hair_short02","Cloth_jacket","Cloth_shirt","Cloth_tshirt","Cloth_hoodie","Cloth_jeans","Cloth_boots"})
+                result+=InfectedAppearance.Tint(attire,id,material)+"/";
+            return result+InfectedAppearance.Wear(id)+"/"+InfectedAppearance.WearTint(id);
+        }
+        public static void Run()
+        {
+            var signatures=new HashSet<string>();var trims=new HashSet<CivilianWear>();
+            var top=new HashSet<int>();var skin=new HashSet<int>();var hair=new HashSet<int>();var trousers=new HashSet<int>();var shoes=new HashSet<int>();
+            foreach(int id in GroupIds())
+            {
+                var a=InfectedAppearance.Attire(id,false,false,InfectedVariant.Classic);
+                Need(a==InfectedAttire.Civilian&&InfectedAppearance.TrimCount(a)==1,"same actual Classic civilian type");
+                Need(signatures.Add(Signature(a,id)),"distinct same-type material and trim combinations");
+                var e=new Infected(id,8,20);string prior=Signature(a,id);e.x=55;e.z=-60;e.hp=12;e.stagger=.8f;
+                Need(Signature(InfectedAppearance.Attire(e.id,e.armored,e.firefighter,e.variant),e.id)==prior,"same persistent ID retains outfit after movement and damage");
+            }
+            for(int id=1;id<=160;id++)
+            {
+                trims.Add(InfectedAppearance.Wear(id));top.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_shirt"));
+                skin.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Skin"));hair.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Hair_short02"));
+                trousers.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_jeans"));shoes.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_boots"));
+            }
+            Need(signatures.Count==16&&trims.Count==8&&top.Count==10&&skin.Count==8&&hair.Count==8&&trousers.Count==8&&shoes.Count==6,"actual independent swatch and physical wear diversity");
+            foreach(int id in new[]{16550,16552,16553,16555})
+                Need(InfectedAppearance.Attire(id,false,false,InfectedVariant.Classic)==InfectedAttire.Military,"actual authored former service role");
+            Need(InfectedAppearance.Attire(16551,false,false,InfectedVariant.Listener)==InfectedAttire.Listener&&
+                 InfectedAppearance.Attire(16554,false,false,InfectedVariant.WardDrifter)==InfectedAttire.Patient,"special Fort silhouettes preserved");
+            Need(InfectedAppearance.Attire(Parcel.CinderSoldier,true,false,InfectedVariant.Classic)==InfectedAttire.Authored&&
+                InfectedAppearance.Tint(InfectedAttire.Authored,Parcel.CinderSoldier,"Skin")==-1&&
+                InfectedAppearance.Tint(InfectedAttire.Authored,Parcel.CinderSoldier,"Cloth_jacket")==-1,"named special subject unchanged");
+            foreach(InfectedVariant variant in Enum.GetValues(typeof(InfectedVariant)))
+                if(variant!=InfectedVariant.Classic)
+                    Need(InfectedAppearance.Tint(InfectedAppearance.Attire(16100,false,false,variant),16100,"Skin")==-1,"distinct variant skin untouched");
+            Console.WriteLine("Infected individuals: 16 unique same-class combinations, 10 tops/8 skin/8 hair/8 jeans/6 boots/8 physical trim styles, stable IDs and authored roles passed");
+        }
+    }
+}

@@ -193,7 +193,8 @@ public sealed class VisualTests
         {
             var a=subjects[i];
             var rig=a.GetComponentInChildren<Animation>();
-            Assert.AreEqual(names[i],rig.name);
+            var subject=g.enemies.First(e=>e.id==ids[i]);
+            Assert.AreEqual(InfectedModelAppearance.Desired(i+1,subject.id,subject.armored,subject.firefighter,subject.variant),rig.name);
             var skin=a.GetComponentsInChildren<SkinnedMeshRenderer>().First(r=>r.name=="Body");
             Assert.IsTrue(meshes.Add(skin.sharedMesh));
             foreach(var clip in new[]{"lurk","maul","recoil",cycles[i]}) Assert.IsNotNull(rig.GetClip("Armature|"+clip));

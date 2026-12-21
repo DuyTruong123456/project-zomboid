@@ -82,7 +82,7 @@ namespace Greywood
             if(portraitCamera)Destroy(portraitCamera.gameObject);if(portrait)Destroy(portrait);
             foreach(var m in tileFinish)if(m){Destroy(m.mainTexture);Destroy(m);}
             foreach(var mat in finishes.Values)Destroy(mat);
-            FreeGeneratorServices();
+            FreeGeneratorServices();ReleaseMilitaryPerimeter();
             foreach(var fx in plumes)fx?.Release();
             if(embers)Destroy(embers);
             foreach(var rig in rigs.Values)foreach(var mesh in rig.meshes)Destroy(mesh);

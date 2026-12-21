@@ -26,6 +26,8 @@ namespace Greywood
             FollowerBreakChecks.Run();
             VehicleRainChecks.Run();
             CallerRelayChecks.Run();
+            InfectedModelAppearanceChecks.Run();
+            InfectedIndividualChecks.Run();
             var tension=new Expedition{X=8};
             tension.enemies.Clear();
             tension.Suspense(4);

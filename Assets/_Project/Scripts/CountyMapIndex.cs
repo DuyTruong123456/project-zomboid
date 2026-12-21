@@ -34,6 +34,7 @@ namespace Greywood
             Parcel.Mercy,Parcel.Police,Parcel.Market,Parcel.School,Parcel.Prison,Parcel.Mall,
             Parcel.Cinema,Parcel.Graveyard,Parcel.AirportTerminal,Parcel.AirportCabin,Parcel.Zoo,
             Parcel.ObservationPost,Parcel.TestZone,Parcel.ZooAnnex,Parcel.TestBunker,
+            Parcel.MilitaryCheckpoint,Parcel.MilitaryBarracks,Parcel.MilitaryAidStore,
             Reedwater.Cabin,Foxglove.Hut,RailYard.Id,OrchardTrade.House,Rainbreak.Lodge,DuskWatch.Cottage,
             81,82,83,84,85,86,87,88
         };

@@ -195,6 +195,11 @@ namespace Greywood
             finishes[(key,variant)]=mat;
             return mat;
         }
+        public bool HasModel(string id)
+        {
+            if(!originals.TryGetValue(id,out var asset))originals[id]=asset=Resources.Load<GameObject>("Art/Models/"+id);
+            return asset;
+        }
         public Transform Place(string id,Vector3 pos,float yaw=0,float scale=1,int variant=0)
         {
             if(!originals.TryGetValue(id,out GameObject asset))

@@ -10,6 +10,8 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool fortAshfallSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fortAshfallSmoke");
+            bool infectedModelDiversitySmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-infectedModelDiversitySmoke");
             bool marcusWatchSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-marcusWatchSmoke");
             bool basinFlowSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-basinFlowSmoke");
             bool callerRelaySmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-callerRelaySmoke");
@@ -151,7 +153,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -187,6 +189,79 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(fortAshfallSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fort Ashfall smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=true,silence=999,minutes=740};g.enemies.Clear();g.camp.nextRaid=99;
+                void At(float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
+                void Walk(float x,float z)
+                {
+                    for(int i=0;i<1800;i++){float dx=x-g.X,dz=z-g.Z,d=g.Range(x,z);if(d<.10f){g.Plant();return;}g.Step((dx+dz)*.7071f/d,(dz-dx)*.7071f/d,false,false,false,1f/60);}
+                    Require(false,"actual compound walk stalled "+g.X+","+g.Z+" to "+x+","+z);
+                }
+                void Use(Fitting f,string action){Require(g.Range(f.X,f.Z)<2,"actual nearby fitting "+f.Title);g.Act(f,action);g.Progress();}
+                Fitting Note(Parcel site,string label)=>site.items.Find(o=>o.label==label);
+                At(-180,-120);Require(g.enemies.FindAll(e=>e.id>=FortAshfall.FirstInfected&&e.id<FortAshfall.FirstInfected+FortAshfall.InfectedCount).Count==6,"six actual authored fort occupants");
+                At(-180,-87);Enter(g);zoom=9;yield return Capture("FortAshfallDangerousApproach",.12f);
+                g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                var checkpoint=g.ByKey(Parcel.MilitaryCheckpoint);var barracks=g.ByKey(Parcel.MilitaryBarracks);var aid=g.ByKey(Parcel.MilitaryAidStore);
+                At(-180,-95);Enter(g);zoom=8;Walk(-180,-87);Use(checkpoint.Find(Fixture.Door),"Open");Walk(-180,-82);Walk(-182.9f,-84.15f);Use(Note(checkpoint,Parcel.MilitaryLedger),"Inspect");
+                Require(g.FortMissionActive&&g.fortMissionEvidence==1&&g.TrackFortMission(),"actual first checkpoint record");Present();yield return Capture("FortCheckpointRecords",.12f);
+                Walk(-180,-82);Walk(-180,-87);g.Travel(0);Require(g.PlanKnownRoute().Ready,"actual known route through compound");
+                Walk(-187,-87);Walk(-187,-70.5f);Walk(-191,-69.2f);Use(barracks.Find(Fixture.Door),"Open");Walk(-191,-66.7f);Walk(-196.55f,-66.7f);
+                Use(Note(barracks,Parcel.MilitaryRollCall),"Inspect");Require(g.fortMissionEvidence==3,"physical barracks note");Present();yield return Capture("FortBarracksInterior",.12f);
+                Walk(-191,-66.7f);Walk(-191,-70.5f);Walk(-169,-70.5f);Walk(-169,-69.2f);Use(aid.Find(Fixture.Door),"Open");Walk(-169,-66.65f);Walk(-174.1f,-66.65f);
+                Use(Note(aid,Parcel.MilitaryAidLog),"Inspect");Require(g.fortMissionEvidence==7,"physical aid record");var supplies=aid.items.Find(o=>o.label=="Aid reserve");int count=g.bag.Count(Item.Bandage);
+                Walk(-173.4f,-62.9f);Use(supplies,"Open");Use(supplies,"Search");g.Travel(4);Use(supplies,"Take");Require(supplies.state.stock==3&&g.bag.Count(Item.Bandage)==count+1,"finite actual aid reserve");Present();yield return Capture("FortAidWarehouse",.12f);
+                Walk(-174.1f,-66.65f);Walk(-169,-66.65f);Walk(-169,-71.5f);Walk(-173,-71.5f);Walk(-173,-87);Walk(-180,-87);Walk(-180,-82);Walk(-176.8f,-84.45f);Use(checkpoint.Find(Fixture.Panel),"Switch on");Walk(-180,-82);Walk(-181.85f,-79.45f);
+                int points=g.MissionSkillPoints;Require(g.FortMissionReady&&g.FortCanFile(true)&&g.FileFortMission(true)=="Compound report filed"&&g.fortMissionStatus==Expedition.FortMissionCleared&&g.MissionSkillPoints==points,"actual physical records and honest clear-at-time report");
+                Show(ScreenMode.Journal);yield return null;chroniclePage=true;personalPage=false;chronicleChoice=20;bool old=prefs.vi;prefs.vi=true;yield return Capture("FortEvacuationReportVI",.12f);prefs.vi=old;
+                Show(ScreenMode.Map);yield return null;CenterMap(-180,-70);yield return Capture("FortActualCountyMap",.12f);
+                Debug.Log("Fort Ashfall smoke PASS: six finite authored occupants, actual three-building walk, finite aid supplies, real terminal and map report");inRun=false;Application.Quit();yield break;
+            }
+            if(infectedModelDiversitySmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected model diversity smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{X=-180,Z=-110,CameraX=-180,CameraZ=-107.2f,minutes=820,scares=false,silence=999};g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                void PlaceGroup(int kind,string[] assets)
+                {
+                    g.enemies.Clear();
+                    foreach(string asset in assets)
+                    {
+                        Require(art.HasModel(asset),"actual same-kind fitted asset "+asset);
+                        for(int n=0;n<2;n++)
+                        {
+                            int id=InfectedModelAppearance.IdFor(kind,asset,n);bool placed=false;
+                            for(int i=0;i<48&&!placed;i++)
+                            {
+                                float x=g.X+(i%4-1.5f)*1.5f,z=g.Z+1.8f+(i/4)*1.5f;
+                                if(g.Range(x,z)<1.25f||g.obstacles.Exists(q=>q.Overlaps(x,z))||!g.Clear(g.X,g.Z,x,z)||g.enemies.Exists(q=>Expedition.Distance(x,z,q.x,q.z)<1.1f))continue;
+                                var e=new Infected(id,x,z,kind==2){brute=kind==3,crawler=kind==4,stagger=120,intent=Intent.Investigate,tx=g.X,tz=g.Z};
+                                g.enemies.Add(e);placed=true;
+                            }
+                            Require(placed,"actual free road spot "+asset);
+                        }
+                    }
+                }
+                void CheckGroup(int kind,string[] assets)
+                {
+                    var models=new System.Collections.Generic.HashSet<string>();
+                    foreach(var e in g.enemies)
+                    {
+                        var actor=walkers[g.enemies.IndexOf(e)];
+                        Require(actor!=null&&actor.Type==kind&&actor.Variant==InfectedVariant.Classic&&actor.VisualModel==InfectedModelAppearance.Desired(kind,e.id)&&e.variant==InfectedVariant.Classic&&e.hp==(kind==2?45:65),"actual distinct model with unchanged kind and hp");
+                        models.Add(actor.VisualModel);
+                    }
+                    Require(models.Count==assets.Length,"all actual same-kind source silhouettes present");
+                }
+                var walkerModels=new[]{"Walker","WalkerCivilianA","WalkerCivilianB","WalkerCivilianC"};
+                PlaceGroup(1,walkerModels);Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameKindWalkerIndividuals",.16f);CheckGroup(1,walkerModels);
+                var runnerModels=new[]{"Runner","RunnerCivilianA","RunnerCivilianB"};
+                PlaceGroup(2,runnerModels);Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameKindRunnerIndividuals",.16f);CheckGroup(2,runnerModels);
+                var bruteModels=new[]{"Brute","BruteCivilianA"};PlaceGroup(3,bruteModels);Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameKindBruteIndividuals",.16f);CheckGroup(3,bruteModels);
+                var crawlerModels=new[]{"Crawler","CrawlerCivilianA"};PlaceGroup(4,crawlerModels);Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameKindCrawlerIndividuals",.16f);CheckGroup(4,crawlerModels);
+                Debug.Log("Infected model diversity smoke PASS: real same-kind fitted individual geometry and unchanged enemy kind/health");inRun=false;Application.Quit();yield break;
             }
             if(marcusWatchSmoke)
             {
@@ -1331,8 +1406,8 @@ namespace Greywood
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected appearance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=8,Z=5,CameraX=8,CameraZ=5,minutes=820,scares=false,silence=999};g.Refresh(true);g.enemies.Clear();
-                var selected=new System.Collections.Generic.List<int>();for(int pat=0;pat<4;pat++)for(int i=1;i<80;i++)if(InfectedAppearance.Pattern(i)==pat){selected.Add(i);break;}
-                selected.Add(9000+Parcel.School*10);selected.Add(9000+Parcel.Prison*10);selected.Add(9000+Parcel.Mall*10);selected.Add(Parcel.PoliceOfficer);selected.Add(Parcel.BurnedFirefighter);
+                var selected=new System.Collections.Generic.List<int>(InfectedIndividualChecks.GroupIds());
+                selected.Add(9000+Parcel.School*10);selected.Add(9000+Parcel.Prison*10);selected.Add(9000+Parcel.Mall*10);selected.Add(Parcel.PoliceOfficer);selected.Add(Parcel.BurnedFirefighter);selected.Add(16550);
                 foreach(int id in selected)
                 {
                     bool placed=false;
@@ -1354,7 +1429,7 @@ namespace Greywood
                 g.enemies[0]=new Infected(replacement,original.x,original.z){stagger=120};Present();yield return null;
                 Require(walkers[0]!=oldView&&walkers[0].Identity==replacement,"new same-type actor never inherits prior pooled clothing");
                 yield return Capture("InfectedReplacementWear",.12f);
-                Debug.Log("Infected appearance smoke PASS: nine real renderer identities, four civilian palettes, institutional roles, bounded trim and pool replacement");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected appearance smoke PASS: real renderer identities, sixteen distinct civilian combinations, institutional/military roles, bounded trim and pool replacement");inRun=false;Application.Quit();yield break;
             }
             if(journalLayoutSmoke)
             {
