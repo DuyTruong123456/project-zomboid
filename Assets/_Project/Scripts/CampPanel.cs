@@ -211,8 +211,9 @@ namespace Greywood
                 if(Button(x,507,441,c.inspected?"Claim safehouse":"Inspect property",true,58))response=game.Claim();
                 Text(x,581,435,c.inspected?"West yard • two beds • one entrance. Close the door and clear threats to claim.":"Enter the starting house to inspect it.",17,Ivory,79);
             }else{
-                if(game.Depot && Button(x,500,209,"Locker",true,56)){Show(ScreenMode.Pack);storage=true;}
-                if(game.AtBed && Button(x+223,500,208,"Sleep",false,56)){game.Sleep();response=game.notice;}
+                if(game.Depot && Button(x,500,game.AtBed?137:209,"Locker",true,56)){Show(ScreenMode.Pack);storage=true;}
+                if(game.AtBed && Button(x+147,500,137,"Sleep",false,56)){game.Sleep();response=game.notice;}
+                if(game.AtBed && Button(x+294,500,137,"Nap • 1 hr",false,56,16))response=game.TakeNap();
                 if(Button(x,578,431,"Open county map")){Show(ScreenMode.Map);pan=new Vector2(-c.X,c.Z)*chartScale;}
             }
             x+=497;

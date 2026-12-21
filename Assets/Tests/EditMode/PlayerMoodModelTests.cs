@@ -9,6 +9,7 @@ public sealed class PlayerMoodModelTests
     static void Idle(Expedition g,int ticks){for(int i=0;i<ticks;i++)g.Step(0,0,false,false,false,.05f);}
     static void Use(Expedition g,Fitting o,string action)
     {At(g,o.house.Level,o.X,o.Z-.65f);g.Act(o,action);}
+    [Test] public void ActualSafeFurnitureNapAndMetabolism(){NapChecks.Run();}
     [Test] public void ActualIdleGraceAndRealWalkingAffectOnlyBoredomAndPassiveRecovery()
     {
         var g=Fresh();Assert.Zero(g.playerBoredom);Idle(g,450);Assert.Zero(g.playerBoredom);

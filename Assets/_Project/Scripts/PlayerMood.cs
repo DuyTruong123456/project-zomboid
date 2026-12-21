@@ -60,6 +60,30 @@ namespace Greywood
             playerBoredom=ValidPercent(playerBoredom-ReadRelief);boredomIdleMinutes=0;
             return "Reading eased your boredom";
         }
+        public const string NapAction="Take a one-hour nap";
+        bool NapPlace(Fitting f)
+        {
+            if(health<=0||driver!=0||boarding!=0||WalkingStairs||climb>0||grab>0||searching!=null||ForestBusy||Combat||bleeding>0)return false;
+            if(f==null)return AtBed&&!Open&&boards>0&&!enemies.Exists(e=>e.hp>0&&e.level==0&&!e.zooHealthy&&!e.wildDeer&&HomeDistance(e)<4);
+            var h=f.house;
+            if(h==null||ByKey(h.id)!=h||!h.items.Contains(f)||f.state.removed||f.kind is not (Fixture.Bed or Fixture.Sofa)||
+               level!=h.Level||inside!=h||Range(f.X,f.Z)>1.95f||!h.Sight(X,Z,f.X,f.Z)||!(h.below??h).Safe)return false;
+            return !enemies.Exists(e=>e.hp>0&&e.level==level&&!e.zooHealthy&&!e.wildDeer&&h.Contains(e.x,e.z));
+        }
+        static float HomeDistance(Infected e)=>Math.Max(Math.Abs(e.x),Math.Abs(e.z));
+        public string TakeNap(Fitting f=null)
+        {
+            if(!NapPlace(f))return "Secure a reachable bed and clear threats before napping";
+            if(fatigue<20)return "Not tired enough to nap";
+            if(hunger+pressure*hungerPerHour>=95||thirst+pressure*thirstPerHour>=95)return "Eat and drink before napping";
+            float relief=f?.kind==Fixture.Sofa?24:32;
+            if(wetness>=50||chill>=50)relief*=.65f;
+            AdvanceStressRest(60);
+            if(!NapPlace(f))return "Nap interrupted by danger";
+            fatigue=Math.Max(0,fatigue-relief);Energy=Math.Max(Energy,.75f);
+            // No dawn/tutorial flag, health bonus, new actor or free supplies.
+            return "One-hour nap complete";
+        }
         public void RestorePlayerMood()
         {
             playerBoredom=ValidPercent(playerBoredom);
