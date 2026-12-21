@@ -12,7 +12,7 @@ namespace Greywood
         ObjectiveInboxFilter objectiveInboxFilter;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather,observedCalderMill,observedIrisExit,observedMaraFollow;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather,observedCalderMill,observedIrisExit,observedMaraFollow,observedMorganLunch;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -65,7 +65,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=observedCalderMill=observedIrisExit=observedMaraFollow=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=observedCalderMill=observedIrisExit=observedMaraFollow=observedMorganLunch=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -117,6 +117,8 @@ namespace Greywood
             observedIrisExit=game.IrisExitDiscovered;
             if(game.MaraFollowDiscovered&&!observedMaraFollow){personalPage=false;chroniclePage=true;chronicleChoice=game.MaraFollowRow;}
             observedMaraFollow=game.MaraFollowDiscovered;
+            if(game.MorganLunchDiscovered&&!observedMorganLunch){personalPage=false;chroniclePage=true;chronicleChoice=game.MorganLunchRow;}
+            observedMorganLunch=game.MorganLunchDiscovered;
         }
         void Notebook()
         {
@@ -356,7 +358,9 @@ namespace Greywood
             if(game.CalderMillDiscovered)rows.Add((game.CalderMillActive&&game.tracking==Expedition.CalderMillTracking?"Tracked":game.CalderMillLabel,"The cold mill"));
             if(game.IrisExitDiscovered)rows.Add((game.IrisExitActive&&game.tracking==Expedition.IrisExitTracking?"Tracked":game.IrisExitLabel,"Back through the front doors"));
             if(game.MaraFollowDiscovered)rows.Add((game.MaraFollowActive&&game.tracking==Expedition.MaraFollowTracking?"Tracked":game.MaraFollowLabel,"The follow-up round"));
+            if(game.MorganLunchDiscovered)rows.Add((game.MorganLunchActive&&game.tracking==Expedition.MorganLunchTracking?"Tracked":game.MorganLunchLabel,"Lunch at Willow"));
             DrawChronicleRows(x,rows);
+            if(game.MorganLunchDiscovered&&chronicleChoice==game.MorganLunchRow){MorganLunchNotebook(x);return;}
             if(game.MaraFollowDiscovered&&chronicleChoice==game.MaraFollowRow){MaraFollowNotebook(x);return;}
             if(game.IrisExitDiscovered&&chronicleChoice==game.IrisExitRow){IrisExitNotebook(x);return;}
             if(game.CalderMillDiscovered&&chronicleChoice==game.CalderMillRow){CalderMillNotebook(x);return;}
@@ -408,6 +412,15 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void MorganLunchNotebook(float x)
+        {
+            Text(x,402,410,"Lunch at Willow",18,Gold,28);
+            Text(x,430,410,game.MorganLunchObjective,17,Gold,42);
+            Text(x,476,405,game.MorganLunchInstruction,16,Ivory,105);
+            if(game.morganLunchDinedAt>0)Text(x,573,405,Tr("Verified diner")+"   "+game.MorganLunchDinerName,15,Green,23,localize:false);
+            if(game.MorganLunchCanFile&&Button(x,598,405,"File Willow lunch record",true,40,15))game.Tell(game.FileMorganLunch());
+            if(game.MorganLunchActive&&Button(x,653,198,"Track",game.tracking==Expedition.MorganLunchTracking,48,16))game.TrackMorganLunch();
+        }
         void MaraFollowNotebook(float x)
         {
             Text(x,402,410,"The follow-up round",18,Gold,28);

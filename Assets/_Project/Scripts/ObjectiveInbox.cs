@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow, MorganLunch }
     public enum ObjectiveInboxFilter { All, Story, Calls, Reports }
     public readonly struct ObjectiveInboxEntry
     {
@@ -85,6 +85,7 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FortMission,"Fort Ashfall evacuation records",g.FortMissionLabel,Tracked(Expedition.FortMissionTracking),selection:20));
             if(g.HenReportActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.HenReport,"Rowan's orchard meal",g.HenReportLabel,Tracked(Expedition.HenReportTracking),selection:21));
+            if(g.MorganLunchActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MorganLunch,"Lunch at Willow",g.MorganLunchLabel,Tracked(Expedition.MorganLunchTracking),selection:g.MorganLunchRow));
             if(g.MaraFollowActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MaraFollow,"The follow-up round",g.MaraFollowLabel,Tracked(Expedition.MaraFollowTracking),selection:g.MaraFollowRow));
             if(g.IrisExitActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.IrisExit,"Back through the front doors",g.IrisExitLabel,Tracked(Expedition.IrisExitTracking),selection:g.IrisExitRow));
             if(g.CalderMillActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.CalderMill,"The cold mill",g.CalderMillLabel,Tracked(Expedition.CalderMillTracking),selection:g.CalderMillRow));

@@ -64,6 +64,12 @@ namespace Greywood
             }
             return true;
         }
+        public bool HasMealDeadline(float deadline)
+        {
+            for(int i=0;i<12;i++)if(ids[i]==(int)Item.Ration)
+                for(int j=0;j<counts[i];j++)if(Math.Abs(mealDeadlines[i*4+j]-deadline)<.01f)return true;
+            return false;
+        }
         public bool MealFresh(int slot,float now)=>MealDeadline(slot)>now;
         public int OldestMealSlot()
         {

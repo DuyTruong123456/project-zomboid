@@ -231,7 +231,7 @@ namespace Greywood
                 if(s.kind==Facility.Hearth && !Pay(Item.Wood,1))return "Need one plank";
                 Current.raw-=2;s.recipe=1;
             }
-            s.processing=15f/s.rank;return "Batch started";
+            s.processing=15f/s.rank;if(meal)ObserveMorganLunchQueue(Current,s);return "Batch started";
         }
         public string Tend(Installation s,int seed,string action,Resident worker=null,bool remote=false)
         {
@@ -268,6 +268,7 @@ namespace Greywood
                 if(s.processing>0 && (s.processing-=hours*60)<=.001f)
                 {
                     if(s.recipe==1 && Current.water+2>Current.Tank || s.recipe==2 && !Stores.AddMeal(MealNow+720,2)){s.processing=.01f;continue;}
+                    if(s.recipe==2)ObserveMorganLunchCooked(Current,s,MealNow+720);
                     if(s.recipe==1){Current.water+=2;Current.waterToday+=2;}
                     if(s.kind==Facility.Filter)s.hp=Math.Max(0,s.hp-8);
                     s.recipe=0;s.processing=0;

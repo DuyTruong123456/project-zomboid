@@ -342,7 +342,7 @@ namespace Greywood
                 case EliWeatherListen:Tell(TuneEliWeather(o));return;
                 case NoaWinterPrepareAction:Tell(PrepareNoaWinter(o));return;
                 case "Inspect":
-                    FieldLeadInspect(o);PersonalStoryInspect(o);ObserveNoaWinterNote(o);ObserveEliWeatherNote(o);ObserveCalderMillNote(o);ObserveMaraFollowNote(o);
+                    FieldLeadInspect(o);PersonalStoryInspect(o);ObserveNoaWinterNote(o);ObserveEliWeatherNote(o);ObserveCalderMillNote(o);ObserveMaraFollowNote(o);ObserveMorganLunchNote(o);
                     if(RainbreakClue(o) || InspectAlarm(o) || ReadFoxglove(o) || ReadRailManifest(o))return;
                     if(InspectFortMission(o) || InspectIrisAudit(o) || InspectRegentVigil(o) || InspectPrisonReview(o) || ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
                     if(o.kind==Fixture.Note && h.id==Parcel.Mercy)staffPass=true;

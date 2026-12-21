@@ -227,9 +227,12 @@ namespace Greywood
                 if(p.activity=="Route blocked")CancelWaterBreak(p);
                 return true;
             }
+            int servingSlot=meal?Stores.OldestMealSlot():-1;
+            float observedDeadline=servingSlot>=0?Stores.MealDeadline(servingSlot):0,priorHunger=p.hunger;
             if(meal?EatCommunityFood(p):DrinkCommunityWater(p))
             {
                 p.waterBreakState=2;p.waterBreakUntil=MealNow+(meal?MealEatMinutes:WaterDrinkMinutes);
+                if(meal)ObserveMorganLunchDiner(p,observedDeadline,priorHunger);
                 if(meal)MealBreakActivity(p);else p.activity="Drinking water";
                 return true;
             }
