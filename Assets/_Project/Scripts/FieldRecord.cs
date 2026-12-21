@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -63,7 +63,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=false;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -95,6 +95,8 @@ namespace Greywood
             observedEliShiftOpen=game.EliShiftActive;
             if(game.MorganRefugeActive&&!observedMorganRefugeOpen){personalPage=true;maraSecondPage=true;}
             observedMorganRefugeOpen=game.MorganRefugeActive;
+            if(game.IrisDispatchActive&&!observedIrisDispatchOpen){personalPage=false;chroniclePage=true;chronicleChoice=18;irisDispatchPage=true;}
+            observedIrisDispatchOpen=game.IrisDispatchActive;
         }
         void Notebook()
         {
@@ -248,6 +250,7 @@ namespace Greywood
             if(chroniclePage)
             {
                 chronicleChoice=row.Selection;
+                if(row.Kind is ObjectiveInboxKind.IrisAudit or ObjectiveInboxKind.IrisDispatch)irisDispatchPage=row.Kind==ObjectiveInboxKind.IrisDispatch;
                 // A prior closed courier may be selected. Reuse the existing
                 // explicit notebook reader navigation only when no courier is tracked.
                 if(row.Kind==ObjectiveInboxKind.Courier&&game.tracking!=Expedition.CourierMissionTracking)
@@ -316,7 +319,7 @@ namespace Greywood
             rows.Add((game.PrisonReviewActive&&game.tracking==Expedition.PrisonReviewTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.PrisonReviewLabel,"Owen's prison review"));
             rows.Add((game.RegentVigilActive&&game.tracking==Expedition.RegentVigilTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.RegentVigilLabel,"Regent's last audience"));
             rows.Add((game.LinhGardenActive&&game.tracking==Expedition.LinhGardenTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.LinhGardenLabel,"Linh's first harvest"));
-            rows.Add((game.IrisAuditActive&&game.tracking==Expedition.IrisAuditTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.IrisAuditLabel,"Iris's mall audit"));
+            rows.Add((game.IrisDispatchActive?game.tracking==Expedition.IrisDispatchTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.IrisDispatchLabel:game.IrisAuditActive&&game.tracking==Expedition.IrisAuditTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.IrisAuditLabel,"Iris's mall audit"));
             rows.Add((game.MarcusWatchActive&&game.tracking==Expedition.MarcusWatchTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.MarcusWatchLabel,"Marcus's watch report"));
             rows.Add((game.FortMissionActive&&game.tracking==Expedition.FortMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.FortMissionLabel,"Fort Ashfall evacuation records"));
             if(game.henReportStatus!=0)rows.Add((game.HenReportActive&&game.tracking==Expedition.HenReportTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.HenReportLabel,"Rowan's orchard meal"));
@@ -324,7 +327,7 @@ namespace Greywood
             if(chronicleChoice==21){HenReportNotebook(x);return;}
             if(chronicleChoice==20){FortMissionNotebook(x);return;}
             if(chronicleChoice==19){MarcusWatchNotebook(x);return;}
-            if(chronicleChoice==18){IrisAuditNotebook(x);return;}
+            if(chronicleChoice==18){if(irisDispatchPage&&game.IrisDispatchDiscovered)IrisDispatchNotebook(x);else IrisAuditNotebook(x);return;}
             if(chronicleChoice==17){LinhGardenNotebook(x);return;}
             if(chronicleChoice==16){RegentVigilNotebook(x);return;}
             if(chronicleChoice==15){PrisonReviewNotebook(x);return;}
@@ -415,6 +418,22 @@ namespace Greywood
                 if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
             }
         }
+        void IrisDispatchNotebook(float x)
+        {
+            Text(x,402,277,"IRIS'S DELIVERY LEDGER",18,Gold,28);
+            if(Button(x+280,398,125,"First report",false,30,14)){irisDispatchPage=false;return;}
+            Text(x,432,410,game.IrisDispatchActive?game.IrisDispatchObjective:game.IrisDispatchLabel,17,Gold,35);
+            Text(x,470,405,game.IrisDispatchInstruction,16,Ivory,126);
+            if(game.IrisDispatchHasReceipt)
+                Text(x,588,405,Tr(Pack.Labels[game.irisDeliveryItem])+" × "+game.irisDeliveryAmount+"   /   "+Tr(game.Base(game.irisDeliveryDestination).Name),15,Green,30,localize:false);
+            if(game.IrisDispatchActive)
+            {
+                if(game.IrisDispatchCanFile(true)&&Button(x,618,405,"File relief delivery",true,33,15))game.Tell(game.FileIrisDispatch(true));
+                else if(game.IrisDispatchCanFile(false)&&Button(x,618,405,"File rebuilding delivery",true,33,15))game.Tell(game.FileIrisDispatch(false));
+                if(Button(x,653,198,"Track",game.tracking==Expedition.IrisDispatchTracking,48,16))game.TrackIrisDispatch();
+                if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
+            }
+        }
         void IrisAuditNotebook(float x)
         {
             Text(x,402,410,"IRIS'S MALL AUDIT",18,Gold,28);
@@ -423,6 +442,7 @@ namespace Greywood
             if(game.IrisAuditCache is Fitting cache)
                 Text(x,588,405,Tr(Pack.Labels[(int)cache.loot])+" • "+Tr("Remaining stock")+" "+game.IrisAuditRemaining+
                     " • "+Tr("Personally recovered")+" "+game.irisAuditTaken,15,Green,30,localize:false);
+            if(game.IrisDispatchDiscovered&&Button(x,653,198,"Second chapter",true,48,16))irisDispatchPage=true;
             if(game.IrisAuditActive)
             {
                 if(game.IrisAuditCanFile(true)&&Button(x,618,405,"File reserve left",true,33,15))game.Tell(game.FileIrisAudit(true));

@@ -214,7 +214,7 @@ namespace Greywood
             string cargo=CourierCargo(p);
             if(r.HasCargo&&!CourierStore(b).Add((Item)r.item,r.amount))
             {p.activity="Receiver locker full • holding "+cargo;return;}
-            if(!r.returning&&r.HasCargo)CourierCommunityAidDelivered(b,(Item)r.item,r.amount);
+            if(!r.returning&&r.HasCargo){CourierCommunityAidDelivered(b,(Item)r.item,r.amount);ObserveIrisDelivery(p,b,(Item)r.item,r.amount);}
             r.amount=0;
             if(r.returning)
             {
