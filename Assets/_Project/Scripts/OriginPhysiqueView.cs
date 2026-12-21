@@ -15,6 +15,7 @@ namespace Greywood
             public bool body;
             public readonly int[] physique={-1,-1,-1};
             public readonly int[] face={-1,-1,-1,-1};
+            public int blink=-1;
         }
         PhysiqueMesh[] physiqueMeshes;
         public int OriginPhysiqueMeshCount=>physiqueMeshes?.Length??0;
@@ -47,6 +48,7 @@ namespace Greywood
                 for(int i=0;i<source.sharedMesh.blendShapeCount;i++)
                 {
                     string actual=source.sharedMesh.GetBlendShapeName(i);
+                    if(item.body&&Matches(actual,HealthyBlinkTiming.Shape))item.blink=i;
                     for(int j=0;j<OriginPhysiqueAppearance.ShapeCount;j++)if(Matches(actual,OriginPhysiqueAppearance.Shape(j)))item.physique[j]=i;
                     if(item.body)for(int j=0;j<OriginFaceGeometry.ShapeCount;j++)if(Matches(actual,OriginFaceGeometry.Shape(j)))item.face[j]=i;
                 }
@@ -86,9 +88,10 @@ namespace Greywood
                         // asset; existing brows/eyes remain on the face asset.
                         var face=OriginFaceGeometry.Profile(origin);
                         for(int i=0;i<OriginFaceGeometry.ShapeCount;i++)r.SetBlendShapeWeight(part.face[i],face.At(i)*100);
+                        if(part.blink>=0)r.SetBlendShapeWeight(part.blink,0);
                     }
                 }
-            ActivePhysique=profile;FitOriginWear(profile);
+            ActivePhysique=profile;FitOriginWear(profile);ResetHealthyBlink();
         }
     }
 }

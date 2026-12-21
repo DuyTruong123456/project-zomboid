@@ -41,6 +41,7 @@ profiles={
     "Face_Weathered":{"age_old":.32,"face_nose_length_incr":.45,"face_cheekbones_incr":.58,"face_eye_size_decr":.20,"face_jaw_width_decr":.20,"face_lips_decr":.24},
 }
 profiles[ADULT_SHAPE]=ADULT_SOURCE
+profiles["Face_Blink"]={"blink_left":1.,"blink_right":1.}
 physiques={"Physique_Lean":{"weight_min":.65},"Physique_Stocky":{"weight_max":.65},"Physique_FittedAdult":{"gender_male":.77,"gender_female":.18,"muscle_max":.28}}
 fit_records={}
 fit_skin={}

@@ -20,6 +20,29 @@ public sealed class OriginFaceSceneTests
         Assert.AreEqual(3,type.GetProperty("OriginFaceMeshCount").GetValue(player));
         var body=root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(r=>r.name=="Body");
         var original=body.sharedMesh;var material=body.sharedMaterial;
+        var faceParts=(Array)type.GetField("faceMeshes",Private).GetValue(player);
+        var first=faceParts.GetValue(0);var originalImport=(Mesh)first.GetType().GetField("original").GetValue(first);
+        Assert.AreNotSame(originalImport,original);
+        // Actual importer may split additional seam vertices for blendshapes;
+        // compare real baked neutral geometry, not an importer dedup count.
+        type.GetMethod("SetHealthyBlinkWeight",Private).Invoke(player,new object[]{0f});
+        var neutral=new Mesh();body.BakeMesh(neutral);
+        var mapped=body.bones;var newRoot=body.rootBone;var newBounds=body.localBounds;
+        body.sharedMesh=originalImport;
+        body.bones=(Transform[])first.GetType().GetField("oldBones").GetValue(first);
+        body.rootBone=(Transform)first.GetType().GetField("oldRoot").GetValue(first);
+        body.localBounds=(Bounds)first.GetType().GetField("oldBounds").GetValue(first);
+        var imported=new Mesh();body.BakeMesh(imported);
+        body.sharedMesh=original;body.bones=mapped;body.rootBone=newRoot;body.localBounds=newBounds;
+        Assert.Greater(neutral.vertexCount,0);Assert.Greater(imported.vertexCount,0);
+        var neutralV=neutral.vertices;var importedV=imported.vertices;
+        for(int k=0;k<neutralV.Length;k+=67)
+        {
+            float min=float.PositiveInfinity;
+            foreach(var v in importedV)min=Mathf.Min(min,(neutralV[k]-v).sqrMagnitude);
+            Assert.Less(min,.0005f*.0005f,"Morgan neutral pose exact source geometry, not changed appearance");
+        }
+        Object.Destroy(neutral);Object.Destroy(imported);
         var originalAnimation=root.GetComponentInChildren<Animation>();
         var set=type.GetMethod("ApplyOriginLook");
         foreach(SurvivorOrigin origin in Enum.GetValues(typeof(SurvivorOrigin)))
@@ -56,7 +79,7 @@ public sealed class OriginFaceSceneTests
         var npc=Activator.CreateInstance(type,new object[]{art,0,999,false,false,InfectedVariant.Classic});
         Assert.AreEqual(0,type.GetProperty("OriginFaceMeshCount").GetValue(npc));
         var npcRoot=(Transform)type.GetField("root",Private).GetValue(npc);
-        Assert.AreSame(original,npcRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(r=>r.name=="Body").sharedMesh);
+        Assert.AreSame(originalImport,npcRoot.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(r=>r.name=="Body").sharedMesh);
         type.GetMethod("Release").Invoke(npc,null);
         yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
     }

@@ -230,6 +230,15 @@ static class CampusRoute
                 }
                 Check(g.ReadingCornerActive,"Maya's request revealed only after the full physical school rescue and safe meeting");
             }
+            if(id==Parcel.Mall&&!activeInfected)
+            {
+                for(int attempt=0;attempt<5&&!g.IrisAuditActive;attempt++)
+                {
+                    To(p.x,p.z,(x,z)=>true,1.0f,"Iris's actual safehouse meeting");
+                    g.Progress();if(!g.IrisAuditActive)Idle(12);
+                }
+                Check(g.IrisAuditActive,"Iris's finite cache request opens only after full physical mall rescue and safe meeting");
+            }
             if(id==Parcel.Prison&&!activeInfected)
             {
                 if(!g.PrisonReviewActive)

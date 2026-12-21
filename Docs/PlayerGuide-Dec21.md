@@ -87,3 +87,6 @@ Earn Workshop rank three through actual repairs/construction practice to unlock 
 
 ### Human Stories
 Character close-ups use the new actual adult facial shapes and healthy eyes. Existing named residents now have individualized fitted clothes, hair and higher-resolution real crew portraits. Eligible civilian workers may briefly take actual accessible cover from a visible threat, then resume duty. After rescuing Linh, build a garden, grow and harvest real crops and meet her safely to report; optional replant consumes an actual seed. Generator service indicator/exhaust reflects real fuel and operational condition.
+
+### Surveyed lives
+Use the map's known-route planner to follow routes through genuinely surveyed places. Companion breaks reflect their needs. Iris's mall audit and maturing garden crops create further reasons to revisit a settlement.

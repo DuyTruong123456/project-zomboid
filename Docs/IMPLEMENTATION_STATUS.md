@@ -76,3 +76,6 @@ Verified/promoted Mac: role shirts and actual coat changes, true posed curved st
 - Living Memories: fitted collar straps, earned expert repair, revealed residential floor wear, Regent vigil and bounded Listener orientation; 394 Unity tests and 126 native scenarios first-pass on verified Mac player.
 
 - Human Stories: true adult face/healthy eye correction and named residents, actual civilian cover, Linh real harvest and generator service details verified on Mac. 404 Unity tests and 131 native scenarios first-pass. Natural source eyelid motion and a more open Inez bob are the next separate candidate.
+
+### Surveyed Lives (verified source batch, combined release)
+Actual eyelid motion, source-fitted open bob, textured garden growth and harvest detail, known routes, follower breaks, Iris mall audit. Intermediate 415 Unity and 14 focused native tests passed; actual combined final Ashfall County verification below. Not promoted separately.

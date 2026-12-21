@@ -13,6 +13,7 @@ namespace Greywood
             public Transform oldRoot,newRoot;
             public Bounds oldBounds,newBounds;
             public readonly int[] indices={-1,-1,-1,-1};
+            public int blink=-1;
         }
         FaceMesh[] faceMeshes;
         public int OriginFaceMeshCount=>faceMeshes?.Length??0;
@@ -46,6 +47,7 @@ namespace Greywood
                 for(int i=0;i<source.sharedMesh.blendShapeCount;i++)
                 {
                     string actual=source.sharedMesh.GetBlendShapeName(i);
+                    if(Matches(actual,HealthyBlinkTiming.Shape))mesh.blink=i;
                     for(int p=0;p<OriginFaceGeometry.ShapeCount;p++)
                     {
                         string shape=OriginFaceGeometry.Shape(p);
@@ -62,6 +64,9 @@ namespace Greywood
             // Fail closed if ANY matching component is missing. No partial head
             // deformation that could misalign eyes or eyebrows.
             faceMeshes=matches.ToArray();
+            // Neutral imported basis is exactly the original geometry, but
+            // keeping the blink-capable copy avoids repeated mesh swaps.
+            if(HasFaceBlinkAssets)ApplyOriginFace(SurvivorOrigin.Morgan);
         }
         void ApplyHealthyEyeFinish(ArtLibrary art)
         {
@@ -85,7 +90,7 @@ namespace Greywood
             foreach(var part in faceMeshes)
             {
                 var renderer=part.target;
-                if(profile.Original)
+                if(profile.Original&&!HasFaceBlinkAssets)
                 {
                     if(renderer.sharedMesh!=part.original)
                     {
@@ -101,8 +106,9 @@ namespace Greywood
                 }
                 for(int i=0;i<part.indices.Length;i++)if(part.indices[i]>=0)
                     renderer.SetBlendShapeWeight(part.indices[i],profile.At(i)*100f);
+                if(part.blink>=0)renderer.SetBlendShapeWeight(part.blink,0);
             }
-            ActiveFace=profile;
+            ActiveFace=profile;ResetHealthyBlink();
         }
     }
 }

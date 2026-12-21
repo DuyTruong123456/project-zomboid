@@ -31,6 +31,7 @@ profiles={
     "Face_Weathered":{"age_old":.32,"face_nose_length_incr":.45,"face_cheekbones_incr":.58,"face_eye_size_decr":.20,"face_jaw_width_decr":.20,"face_lips_decr":.24},
 }
 profiles[ADULT_SHAPE]=ADULT_SOURCE
+profiles["Face_Blink"]={"blink_left":1.,"blink_right":1.}
 for o in list(b.context.scene.objects):
     if o.type!="MESH":continue
     if not o.data.shape_keys:raise RuntimeError("missing source morphs "+o.name)

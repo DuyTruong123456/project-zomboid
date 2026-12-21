@@ -22,6 +22,8 @@ namespace Greywood
             ResidentHeatChecks.Run();
             ResidentRainRestChecks.Run();
             CivilianCoverChecks.Run();
+            MapRoadPlanChecks.Run();
+            FollowerBreakChecks.Run();
             var tension=new Expedition{X=8};
             tension.enemies.Clear();
             tension.Suspense(4);

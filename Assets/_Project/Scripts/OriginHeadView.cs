@@ -21,7 +21,7 @@ namespace Greywood
         }
         void BuildOriginHead(ArtLibrary art,Dictionary<string,Transform> bones,OriginHairStyle? only=null)
         {
-            originHair=new SkinnedMeshRenderer[4];
+            originHair=new SkinnedMeshRenderer[5];
             foreach(var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
                 if(r.name==OriginHeadAppearance.MeshName(OriginHairStyle.Original)){originHair[0]=r;break;}
             // Original healthy renderer is the authoritative local transform.
@@ -57,6 +57,8 @@ namespace Greywood
             Rebind(prefab,OriginHairStyle.ShortCropped);
             Rebind(prefab,OriginHairStyle.LayeredBob);
             Rebind(Resources.Load<GameObject>("Art/Models/ResidentOpenFringeHair"),OriginHairStyle.TiedBack);
+            if(!only.HasValue||only.Value==OriginHairStyle.OpenBob)
+                Rebind(Resources.Load<GameObject>("Art/Models/ResidentOpenBobHair"),OriginHairStyle.OpenBob);
             SwitchOriginHair(SurvivorOrigin.Morgan,false);
         }
         void SwitchOriginHair(SurvivorOrigin origin,bool helmeted)

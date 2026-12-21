@@ -78,6 +78,7 @@ namespace Greywood
             ["Infected around the corner"]="Có xác sống sau góc khuất",
             ["Needs water"]="Cần nước",
             ["Needs a rest"]="Cần nghỉ",
+            ["Finding a rest spot"]="Đang tìm chỗ nghỉ",
             ["Resting under cover"]="Nghỉ dưới mái che",
             ["Barter with Rowan"]="Đổi đồ với Rowan",
             ["Help wounded Rowan"]="Giúp Rowan bị thương",

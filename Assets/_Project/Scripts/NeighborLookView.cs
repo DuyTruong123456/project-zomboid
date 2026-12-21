@@ -28,7 +28,7 @@ namespace Greywood
                 {
                     string name=mats[i].name;
                     int color=name switch {"Skin"=>look.skin,"Cloth_jacket" or "Cloth_hoodie" or "Cloth_shirt"=>look.top,
-                        "Cloth_jeans"=>look.jeans,"Iris"=>OriginHeadAppearance.IrisTint(look.shape),"Hair_short02" or "Hair_short04" or "Hair_bob01" or "Hair_ponytail01"=>look.hairTint,_=>-1};
+                        "Cloth_jeans"=>look.jeans,"Iris"=>OriginHeadAppearance.IrisTint(look.shape),"Hair_short02" or "Hair_short04" or "Hair_bob01" or "Hair_ponytail01" or "Hair_bob02"=>look.hairTint,_=>-1};
                     if(color<0)continue;
                     var block=new MaterialPropertyBlock();
                     block.SetColor("_BaseColor",new Color32((byte)(color>>16),(byte)(color>>8),(byte)color,255));

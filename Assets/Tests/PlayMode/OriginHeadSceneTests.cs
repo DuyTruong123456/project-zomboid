@@ -18,7 +18,7 @@ public sealed class OriginHeadSceneTests
         var klass=typeof(GameBootstrapper);var player=klass.GetField("survivor",Private).GetValue(controller);
         var type=player.GetType();var root=(Transform)type.GetField("root",Private).GetValue(player);
         var hair=(SkinnedMeshRenderer[])type.GetField("originHair",Private).GetValue(player);
-        Assert.AreEqual(4,hair.Length);
+        Assert.AreEqual(5,hair.Length);
         foreach(var r in hair)
         {
             Assert.NotNull(r);Assert.NotNull(r.sharedMesh);
@@ -27,7 +27,7 @@ public sealed class OriginHeadSceneTests
         }
         Assert.AreNotSame(hair[0].sharedMesh,hair[1].sharedMesh);Assert.AreNotSame(hair[0].sharedMesh,hair[2].sharedMesh);
         Assert.AreNotSame(hair[1].sharedMesh,hair[2].sharedMesh);
-        Assert.True(hair.Select(r=>r.sharedMesh).Distinct().Count()==4);
+        Assert.True(hair.Select(r=>r.sharedMesh).Distinct().Count()==5);
         var ids=hair.Select(r=>r.GetInstanceID()).ToArray();
         var set=type.GetMethod("ApplyOriginLook");var helmet=type.GetMethod("UpdateOriginHairHelmet",Private);
         float originalTop=0;

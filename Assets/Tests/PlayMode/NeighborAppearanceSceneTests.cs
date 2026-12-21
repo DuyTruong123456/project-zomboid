@@ -32,6 +32,9 @@ public sealed class NeighborAppearanceSceneTests
             Assert.AreEqual(1,type.GetProperty("VisibleHairCount").GetValue(actor));
             Assert.AreEqual(3,type.GetProperty("OriginFaceMeshCount").GetValue(actor));
             Assert.AreEqual(6,type.GetProperty("OriginPhysiqueMeshCount").GetValue(actor));
+            Assert.True((bool)type.GetProperty("HealthyBlinkReady").GetValue(actor));
+            var blink=type.GetMethod("SetHealthyBlinkWeight",Private);blink.Invoke(actor,new object[]{1f});
+            Assert.AreEqual(1f,type.GetProperty("HealthyBlinkWeight").GetValue(actor));blink.Invoke(actor,new object[]{0f});
             Assert.AreEqual(0,type.GetProperty("OriginAccessoryCount").GetValue(actor));
             var eyes=root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(r=>r.name=="Eyes");
             var cornea=eyes.sharedMaterials.Single(m=>m.name=="Cornea");

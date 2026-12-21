@@ -41,7 +41,7 @@ namespace Greywood
                         "Cloth_jacket" or "Cloth_hoodie"=>SurvivorBackground.Accent(origin),
                         "Cloth_shirt"=>OriginOutfitAppearance.ShirtTint(origin),
                         "Cloth_jeans"=>OriginHeadAppearance.Jeans(origin),
-                        "Hair_short04" or "Hair_short02" or "Hair_bob01" or "Hair_ponytail01"=>OriginHeadAppearance.HairTint(origin),
+                        "Hair_short04" or "Hair_short02" or "Hair_bob01" or "Hair_ponytail01" or "Hair_bob02"=>OriginHeadAppearance.HairTint(origin),
                         _=>-1
                     };
                     bool fabric=PlayerFabricAppearance.Fabric(name);
@@ -375,7 +375,7 @@ namespace Greywood
         public void Release(){ClearTrauma();if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
         public void Cull(float dt){Hide();AdvanceTrauma(dt,false);}
-        public void Reset() { UpdatePlayerWetLook(0);ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
+        public void Reset() { ResetHealthyBlink();UpdatePlayerWetLook(0);ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
         public void Tick(Vector3 pos,float dt,bool crouch,bool dead,float hit,float swing,bool gun,bool chopping,
                          Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null,bool wardrobePreview=false)
         {
@@ -438,6 +438,7 @@ namespace Greywood
             motion.enabled=true;
             motion.Sample();
             motion.enabled=false;
+            TickHealthyBlink(dt,dead);
             UpdateOriginOutfit(world.gear[1]>0,wardrobePreview);
             // The clothing selector uses the actual animated survivor's relaxed
             // idle mesh, not the generic gameplay weapon-ready stance.

@@ -46,16 +46,7 @@ namespace Greywood
                 foreach(int side in new[]{1,-1}){
                     YardProp(root,"Plank",0,0,.53f*side,1.6f,.08f,.2f);
                     YardProp(root,"Plank",.77f*side,0,0,.08f,1,.2f);}
-                int stage=site.Stage;
-                for(int i=0;i<6;i++)
-                {
-                    float a=(i%3-1)*.47f,b=i<3?-.24f:.24f;
-                    YardProp(root,"dead_tree_trunk",a,.08f,b,.44f,.32f,.065f);
-                    if(stage==0)continue;
-                    float d=.084f*stage;
-                    YardProp(root,site.crop%2==0?"fern_02":"weed_plant_02",a,.13f,b,d*1.18f,d,.08f*stage*(site.crop==4?2:1),i*53);
-                    if(stage==5)YardProp(root,"Herbs",a,.18f,b+.086f,.22f,.16f,.18f);
-                }
+                GardenDetail(root,site);
             }
             else if(site.kind==Facility.Collector || site.kind==Facility.Filter)
             {
@@ -140,6 +131,7 @@ namespace Greywood
                 if(s==null){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
                 int key=(int)s.kind*10000+s.rank*1000+(s.Ready?100:0)+(s.kind==Facility.Collector?6*owner.raw/owner.Tank:s.Stage*10+s.crop);
                 key+=CampConstructionAppearance.VisualKey(s,economy);
+                if(s.kind==Facility.Garden)key=900000000+s.rank*10000+(s.Ready?5000:0)+GardenAppearance.Key(s,economy);
                 if(s==game.MercyClinicStation)key+=1000000+(game.mercyClinicPending?1000000:0)+(owner.stores.Count(Item.Bandage)>0?2000000:0)+(owner.stores.Count(Item.Antiseptic)>0?4000000:0);
                 if(nearby && (!yard[i] || yardShape[i]!=key))
                 {

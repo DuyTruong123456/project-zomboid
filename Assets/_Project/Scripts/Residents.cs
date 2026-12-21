@@ -275,9 +275,10 @@ namespace Greywood
                 var home=Base(p.homeId);
                 if(p.escort && level==0 && (p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
                 {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);if(p.id==HikerRescue.Index)HikerArrived();}
-                if(EscapeHeat(p,dt) || Fight(p,dt)){EndCivilianCover(p);continue;}
+                if(EscapeHeat(p,dt) || Fight(p,dt)){EndCivilianCover(p);EndFollowerBreak(p);continue;}
                 if(TryCivilianCover(p,home,dt))continue;
                 if(p.courier.Active){CourierLocal(p,dt);continue;}
+                if(TryFollowerBreak(p,dt))continue;
                 FieldNeedTick(p,dt,range);
                 if(p.team && p.order!=Order.Return)p.activity=FieldRestSafe(p)?"Resting under cover":p.order.ToString();
                 if(p.team && p.order==Order.Return)

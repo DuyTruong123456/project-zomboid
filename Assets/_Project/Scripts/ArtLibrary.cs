@@ -115,6 +115,7 @@ namespace Greywood
                 case "Skin":map="skin";color=variant==0?0xedc4a6:0x9ba69e;break;
                 case "Hair_short04":map="hair_short04";color=0x615a4e;cut=true;break;
                 case "Hair_bob01":map="hair_bob01";color=0x342621;cut=true;break;
+                case "Hair_bob02":map="hair_bob02";color=0x3b2a1e;cut=true;break;
                 case "Hair_ponytail01":map="hair_ponytail01";color=0x49352c;cut=true;break;
                 case "Teeth":map="teeth";color=0xc2b38f;break;
                 case "Cloth_tshirt":map="cloth_tshirt";color=variant==3?0x9e753c:0x62859b;break;

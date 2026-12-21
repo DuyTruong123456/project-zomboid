@@ -164,7 +164,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestorePrisonReview();RestoreRegentVigil();RestoreLinhGarden();RestoreSkillPoints();RestoreRadioLure();RestoreBloodTraces();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestorePrisonReview();RestoreRegentVigil();RestoreLinhGarden();RestoreIrisAudit();RestoreSkillPoints();RestoreRadioLure();RestoreBloodTraces();return true;
         }
         void ApplyLegacySites()
         {
@@ -290,7 +290,7 @@ namespace Greywood
             remaining-=dt;
             if(remaining>0) return;
             var obj=searching;searching=null;
-            obj.state.searched=true;Changed(obj);Tell(obj.state.stock>0?"Found "+Pack.Labels[(int)obj.loot]+" × "+obj.state.stock:"Empty");
+            obj.state.searched=true;Changed(obj);IrisAuditObserve(obj);Tell(obj.state.stock>0?"Found "+Pack.Labels[(int)obj.loot]+" × "+obj.state.stock:"Empty");
             if(scares && health>=32 && !Combat && silence<=0 && !obj.state.spent && (obj.kind==Fixture.Wardrobe || obj.id%13==0))
             {
                 obj.state.spent=true;scare=obj;scareTime=1.6f;silence=32;
@@ -329,7 +329,7 @@ namespace Greywood
                 case "Inspect":
                     FieldLeadInspect(o);PersonalStoryInspect(o);
                     if(RainbreakClue(o) || InspectAlarm(o) || ReadFoxglove(o) || ReadRailManifest(o))return;
-                    if(InspectRegentVigil(o) || InspectPrisonReview(o) || ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
+                    if(InspectIrisAudit(o) || InspectRegentVigil(o) || InspectPrisonReview(o) || ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
                     if(o.kind==Fixture.Note && h.id==Parcel.Mercy)staffPass=true;
                     Tell(o.kind switch {
                         Fixture.Curtain=>s.open?"Curtain open • no visual screen":"Curtain closed • blocks sight, not sound",
@@ -351,7 +351,7 @@ namespace Greywood
                     float deadline=s.mealDeadline==0&&o.kind!=Fixture.Table?MealNow+480:s.mealDeadline;
                     if(s.stock<=0 || !(loot==Item.Ration?bag.AddMeal(deadline):bag.Insert(loot,100-s.condition))){Tell("Pack full");return;}
                     if(loot==Item.Ration)s.mealDeadline=deadline==0?-1:deadline;
-                    s.stock--;RainMissionTake(o);PersonalStoryTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
+                    s.stock--;IrisAuditTake(o);RainMissionTake(o);PersonalStoryTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
                 case "Place":
                     if(slot<0 || bag.counts[slot]==0){Tell("Select an item to place");return;}
                     s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;s.mealDeadline=s.item==(int)Item.Ration?(bag.MealDeadline(slot)==0?-1:bag.MealDeadline(slot)):0;bag.RemoveAt(slot);break;

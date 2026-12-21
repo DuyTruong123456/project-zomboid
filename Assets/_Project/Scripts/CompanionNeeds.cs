@@ -24,17 +24,11 @@ namespace Greywood
         static string NeedLabel(int code)=>code switch {1=>"Needs bandage",2=>"Needs water",3=>"Needs food",4=>"Needs a rest",5=>"Bleeding • bandage",6=>"Wound • salve or kit",_=>""};
         public bool FieldRestSafe(Resident p)
         {
+            if(p.fieldPause==2&&p.Gap(p.fieldPauseX,p.fieldPauseZ)<=.34f&&FollowerBreakValid(p)&&FieldCoverAt(p.x,p.z))return true;
             if(!p.team||!p.joined||p.escort||p.order!=Order.Stay||p.level!=level||p.hp<30||p.bleedRate>0||p.woundSeverity>=65||p.thirst>=85||p.hunger>=85||
                p.swing>0||p.hurt>0||Range(p.x,p.z)>12||Combat)return false;
             foreach(var e in enemies)if(e.hp>0&&!e.zooHealthy&&e.level==p.level&&p.Gap(e.x,e.z)<7)return false;
-            if(level!=0)return inside!=null&&inside.Contains(p.x,p.z);
-            if(Foxglove.Cover(p.x,p.z)||Math.Abs(p.x)<3.7f&&Math.Abs(p.z)<3.7f)return true;
-            foreach(var h in nearby)if(h.Contains(p.x,p.z))return true;
-            if(Math.Abs(p.x-Rainbreak.X)<2.18f&&Math.Abs(p.z-Rainbreak.Z)<5&&ByKey(Rainbreak.Lodge) is Parcel lodge)
-            {
-                float dz=lodge.z-lodge.d-p.z;if(dz>.08f&&dz<2.51f)return true;
-            }
-            return false;
+            return FieldCoverAt(p.x,p.z);
         }
         public string FieldNeedLabel(Resident p)
         {

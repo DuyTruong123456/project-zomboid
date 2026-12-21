@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -80,14 +80,15 @@ namespace Greywood
             bool prisonReview=game.PrisonReviewActive,newPrison=prisonReview&&!observedPrisonReviewOpen;
             bool regentVigil=game.RegentVigilActive,newRegent=regentVigil&&!observedRegentVigilOpen;
             bool linhGarden=game.LinhGardenActive,newLinh=linhGarden&&!observedLinhGardenOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison || newRegent || newLinh)
+            bool irisAudit=game.IrisAuditActive,newIris=irisAudit&&!observedIrisAuditOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison || newRegent || newLinh || newIris)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview||regentVigil||linhGarden;
-                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison||newRegent||newLinh)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.LinhGardenTracking||newLinh?17:game.tracking==Expedition.RegentVigilTracking||newRegent?16:game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview||regentVigil||linhGarden||irisAudit;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison||newRegent||newLinh||newIris)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.IrisAuditTracking||newIris?18:game.tracking==Expedition.LinhGardenTracking||newLinh?17:game.tracking==Expedition.RegentVigilTracking||newRegent?16:game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:newResponse?13:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;observedIrisAuditOpen=irisAudit;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -299,7 +300,9 @@ namespace Greywood
             rows.Add((game.PrisonReviewActive&&game.tracking==Expedition.PrisonReviewTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.PrisonReviewLabel,"Owen's prison review"));
             rows.Add((game.RegentVigilActive&&game.tracking==Expedition.RegentVigilTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.RegentVigilLabel,"Regent's last audience"));
             rows.Add((game.LinhGardenActive&&game.tracking==Expedition.LinhGardenTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.LinhGardenLabel,"Linh's first harvest"));
+            rows.Add((game.IrisAuditActive&&game.tracking==Expedition.IrisAuditTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.IrisAuditLabel,"Iris's mall audit"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==18){IrisAuditNotebook(x);return;}
             if(chronicleChoice==17){LinhGardenNotebook(x);return;}
             if(chronicleChoice==16){RegentVigilNotebook(x);return;}
             if(chronicleChoice==15){PrisonReviewNotebook(x);return;}
@@ -341,6 +344,22 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void IrisAuditNotebook(float x)
+        {
+            Text(x,402,410,"IRIS'S MALL AUDIT",18,Gold,28);
+            Text(x,432,410,game.IrisAuditActive?game.IrisAuditObjective:game.IrisAuditLabel,17,Gold,35);
+            Text(x,470,405,game.IrisAuditInstruction,16,Ivory,126);
+            if(game.IrisAuditCache is Fitting cache)
+                Text(x,588,405,Tr(Pack.Labels[(int)cache.loot])+" • "+Tr("Remaining stock")+" "+game.IrisAuditRemaining+
+                    " • "+Tr("Personally recovered")+" "+game.irisAuditTaken,15,Green,30,localize:false);
+            if(game.IrisAuditActive)
+            {
+                if(game.IrisAuditCanFile(true)&&Button(x,618,405,"File reserve left",true,33,15))game.Tell(game.FileIrisAudit(true));
+                else if(game.IrisAuditCanFile(false)&&Button(x,618,405,"File empty cache",true,33,15))game.Tell(game.FileIrisAudit(false));
+                if(Button(x,653,198,"Track",game.tracking==Expedition.IrisAuditTracking,48,16))game.TrackIrisAudit();
+                if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
+            }
+        }
         void LinhGardenNotebook(float x)
         {
             Text(x,402,410,"LINH'S FIRST HARVEST",18,Gold,28);

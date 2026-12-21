@@ -10,6 +10,10 @@ namespace Greywood
         bool placePin,editingNote;
         int marker=-1,mapIndexPage;
         bool knownPlacesOpen;
+        bool mapRouteShown,mapRouteDirty=true;
+        MapRoadPlan mapRoute;
+        float routeTargetX,routeTargetZ;
+        bool routeHadTarget;
         Expedition mapIndexRun;
         void Minimap()
         {
@@ -66,7 +70,13 @@ namespace Greywood
         }
         void Map()
         {
-            if(mapIndexRun!=game){mapIndexRun=game;knownPlacesOpen=false;mapIndexPage=0;marker=-1;}
+            if(mapIndexRun!=game){mapIndexRun=game;knownPlacesOpen=false;mapIndexPage=0;marker=-1;mapRouteShown=false;mapRouteDirty=true;mapRoute=null;}
+            if(mapRouteShown)
+            {
+                bool target=game.Destination(out float routeX,out float routeZ);
+                if(mapRouteDirty||target!=routeHadTarget||routeTargetX!=routeX||routeTargetZ!=routeZ)
+                {mapRoute=game.PlanKnownRoute();mapRouteDirty=false;routeHadTarget=target;routeTargetX=routeX;routeTargetZ=routeZ;}
+            }
             float left=w/2-529;
             Panel(new Rect(left,24,1058,748),ink);
             Text(left+32,48,700,"GREYWOOD   /   COUNTY SURVEY",24,Gold);
@@ -144,6 +154,22 @@ namespace Greywood
                 Panel(new Rect(p.x,p.y,2*h.w*chartScale,2*h.d*chartScale),Tint(h.Safe?0x8e9f74:0xbfad88));
                 if(game.visited.Contains(h.id) || h.id==88 && game.visited.Contains(-1) || h.id>=81 && h.id<88 && game.visited.Contains(79-h.id))
                     Dot(h.x,h.z,chartScale>7?h.name:"",h.Safe?moss:pencil);
+            }
+            if(mapRouteShown&&mapRoute!=null&&mapRoute.Ready)
+            {
+                var points=mapRoute.Points;int dots=0;
+                for(int k=2;k<points.Length&&dots<360;k+=2)
+                {
+                    Vector2 from=Point(points[k-2],points[k-1]),to=Point(points[k],points[k+1]);
+                    int count=Mathf.Clamp(Mathf.CeilToInt(Vector2.Distance(from,to)/9),1,80);
+                    for(int j=0;j<=count&&dots<360;j++)
+                    {
+                        var at=Vector2.Lerp(from,to,j/(float)count);
+                        if(at.x>=0&&at.y>=0&&at.x<=682&&at.y<=637){Panel(new Rect(at.x-2,at.y-2,4,4),Tint(0x1d5261));dots++;}
+                    }
+                }
+                var end=Point(points[points.Length-2],points[points.Length-1]);
+                if(end.x>=0&&end.y>=0&&end.x<=682&&end.y<=637)Circle(new Rect(end.x-5,end.y-5,10,10),Tint(0x1d5261));
             }
             // Readable sector labels after footprint rendering, clipped to the
             // visible portion of each district rather than hidden under lots.
@@ -238,10 +264,17 @@ namespace Greywood
             Text(a,115,300,Tr("SECTORS")+"    "+game.explored.Count+" / 9",20,Green);
             Text(a,153,298,game.Locality,19);
             Text(a,187,300,$"{Tr("East")} {game.X:0}    {Tr("North")} {game.Z:0}",16);
-            if(Button(a,238,70,"−"))ZoomChart(chartScale-2);
-            if(Button(a+80,238,70,"+"))ZoomChart(chartScale+2);
-            if(Button(a+160,238,138,"Center"))pan=new Vector2(-game.X,game.Z)*chartScale;
-            Text(a,302,302,"Drag to pan. North is up.",16);
+            if(Button(a,222,70,"−",false,42))ZoomChart(chartScale-2);
+            if(Button(a+80,222,70,"+",false,42))ZoomChart(chartScale+2);
+            if(Button(a+160,222,138,"Center",false,42))pan=new Vector2(-game.X,game.Z)*chartScale;
+            if(Button(a,272,298,mapRouteShown?"Hide estimated route":"Plan known route",mapRouteShown,27,15))
+            {mapRouteShown=!mapRouteShown;mapRouteDirty=true;if(!mapRouteShown)mapRoute=null;}
+            if(mapRouteShown&&mapRoute!=null)
+            {
+                if(mapRoute.Ready)Text(a,302,302,Tr(mapRoute.Status)+" • "+Mathf.RoundToInt(mapRoute.Length)+" m",14,Green,22,localize:false);
+                else Text(a,302,302,mapRoute.Status,14,Gold,22);
+            }
+            else Text(a,302,302,"Drag to pan. North is up.",16);
             Text(a,326,302,Tr("District noise:")+" "+Tr(game.DistrictNoiseLabel(County.Zone(game.X,game.Z))),15,game.districtNoise[County.Zone(game.X,game.Z)]>=18?Gold:Green);
             Text(a,344,300,"Recovery: "+game.RecoveryLabel(County.Zone(game.X,game.Z)),15,Green,25);
             if(Button(a,371,145,"FIELD NOTE",!knownPlacesOpen,31,15))knownPlacesOpen=false;
@@ -264,7 +297,7 @@ namespace Greywood
                 if(marker>=0 && marker<game.marks.Count && Button(a,570,298,game.pin==marker?"Stop tracking":"Track pin",game.pin==marker))game.pin=game.pin==marker?-1:marker;
             }
             if(game.Destination(out float gx,out float gz) && Button(a,653,298,"Find target",false,42))CenterMap(gx,gz);
-            Text(a,knownPlacesOpen?717:699,304,"Red ring / target     Green / shelter",15,Green,24);
+            Text(a,knownPlacesOpen?717:699,304,mapRouteShown?"Route estimate, not a safety guarantee":"Red ring / target     Green / shelter",15,Green,24);
 
         }
         void CenterMap(float x,float z)
