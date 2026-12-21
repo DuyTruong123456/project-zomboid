@@ -467,6 +467,8 @@ namespace Greywood
             if(trade==(int)Duty.Farmer && Button(x+324,508,329,"Seed   /   "+Seed.All[seedIndex].name))seedIndex=(seedIndex+1)%Seed.All.Length;
             if(Button(x,583,312,"Confirm duty",true,59))response=game.Assign(p,(Duty)trade,area,seedIndex);
             if(Button(x+325,583,329,"Supplies & expedition",false,59))section=4;
+            Text(x,652,650,Tr("Water habit")+" • "+Tr(p.HydrationHabitLabel)+" ("+Tr("Thirst")+" "+p.HydrationHabit+"/100)"+
+                (p.RoutineHydration?"":" • "+Tr("Regular timing outside routine work")),14,Green,40,localize:false);
         }
     }
 }

@@ -15,6 +15,15 @@ namespace Greywood
             new(){id=4,x=-30.8f,z=-53.2f,level=461},new(){id=5,x=26.8f,z=-68.2f,level=462,hp=61},
             new(){id=6,x=36,z=7},new(){id=7,x=-16.05f,z=-74.35f,level=Parcel.PoliceFloor,hp=57},new(){id=8,x=14.25f,z=-11.72f,level=Parcel.FireTower,hp=61},
             new(){id=HikerRescue.Index,x=HikerRescue.X,z=HikerRescue.Z,hp=45,thirst=72,hunger=47,fatigue=68,morale=48,armed=false}};
+        // Individual workday habits are stable authored identity, not random
+        // needs, stat buffs or a save field. Emergency/off-duty behavior keeps
+        // the established threshold. The remote and local clock use this same value.
+        public int HydrationHabit=>id switch{2=>48,3=>55,4=>52,5=>54,6=>56,7=>50,8=>49,9=>52,_=>50};
+        public bool RoutineHydration=>joined&&!team&&!escort&&!courier.Active&&!courier.HasCargo&&salvageLoad==0&&
+            !ride.Active&&!stair.Active&&!resting&&hp>=85&&bleedRate<=0&&woundSeverity<25&&fatigue<85&&morale>=15&&
+            job is (Duty.Farmer or Duty.Builder or Duty.Mechanic or Duty.Water or Duty.Cook);
+        public int HydrationThreshold=>RoutineHydration?HydrationHabit:50;
+        public string HydrationHabitLabel=>HydrationHabit<50?"Early water breaks":HydrationHabit>50?"Later water breaks":"Regular water breaks";
         public string Name=>Names[id];
         public float x,z,hp=100,hunger=18,thirst=24,fatigue=10,morale=70,aimX,aimZ;
         public bool seen,talked,aided,escort,joined,team,patrol,armed=true;

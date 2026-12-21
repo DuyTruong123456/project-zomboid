@@ -41,7 +41,7 @@ namespace Greywood
         }
         bool ProvisionBreakEligible(Resident p,bool meal)
         {
-            if(meal?(p.hunger<50||p.hunger>=83||p.thirst>=50||Raining||Night):(p.thirst<50||p.thirst>=83||p.hunger>=83))return false;
+            if(meal?(p.hunger<50||p.hunger>=83||p.thirst>=p.HydrationThreshold||Raining||Night):(p.thirst<p.HydrationThreshold||p.thirst>=83||p.hunger>=83))return false;
             if(!Current.claimed||Current.warning>0||Current.physicalRaid||level!=0||p.level!=0||
                p.homeId!=Current.id||p.Gap(Current.X,Current.Z)>=17||Range(p.x,p.z)>33||
                !p.joined||p.team||p.escort||p.courier.Active||p.courier.HasCargo||p.salvageLoad>0||p.stair.Active||p.ride.Active||
@@ -69,9 +69,9 @@ namespace Greywood
             foreach(var p in camp.people)if(p.waterBreakState!=0&&
                 (p.hp<85||p.bleedRate>0||p.woundSeverity>=25||p.team||p.escort||p.courier.Active||
                  p.ride.Active||p.stair.Active||p.homeId!=p.waterBreakHome||p.job!=p.waterBreakJob||p.bay!=p.waterBreakDutyBay||
-                 p.waterBreakUntil<=MealNow||p.level!=level||p.waterBreakMeal&&(p.thirst>=50||Raining||Night||FireNear(p.x,p.z,ResidentHeatRadius)||ProvisionThreat(p))))
+                 p.waterBreakUntil<=MealNow||p.level!=level||p.waterBreakMeal&&(p.thirst>=p.HydrationThreshold||Raining||Night||FireNear(p.x,p.z,ResidentHeatRadius)||ProvisionThreat(p))))
             {
-                bool waterFirst=p.waterBreakMeal&&p.thirst>=50;
+                bool waterFirst=p.waterBreakMeal&&p.thirst>=p.HydrationThreshold;
                 CancelWaterBreak(p);if(waterFirst)p.waterBreakRetry=0;
             }
         }
@@ -181,7 +181,7 @@ namespace Greywood
             // still meet the other need while no meal trip is scheduled.
             if(p.waterBreakState!=0&&!p.waterBreakMeal)return false;
             bool eating=p.waterBreakMeal&&p.waterBreakState==2&&p.waterBreakUntil>MealNow;
-            if(p.waterBreakMeal&&p.thirst>=50){CancelWaterBreak(p);p.waterBreakRetry=0;return eating;}
+            if(p.waterBreakMeal&&p.thirst>=p.HydrationThreshold){CancelWaterBreak(p);p.waterBreakRetry=0;return eating;}
             if(remote||Raining||Night)
             {if(p.waterBreakMeal)CancelWaterBreak(p);return eating;}
             // A very hungry worker may still be above the threshold after
@@ -216,7 +216,7 @@ namespace Greywood
             if(remote||p.waterBreakHome!=Current.id||p.job!=p.waterBreakJob||p.bay!=p.waterBreakDutyBay||p.waterBreakUntil<=MealNow)
             {CancelWaterBreak(p);return false;}
             bool meal=p.waterBreakMeal;
-            if(meal&&(Raining||Night||p.thirst>=50||Current.warning>0||Current.physicalRaid)){CancelWaterBreak(p);return false;}
+            if(meal&&(Raining||Night||p.thirst>=p.HydrationThreshold||Current.warning>0||Current.physicalRaid)){CancelWaterBreak(p);return false;}
             if(p.waterBreakState==2)
             {if(meal)MealBreakActivity(p);else p.activity="Drinking water";return true;}
             if(!ProvisionBreakEligible(p,meal)||!(meal?MealStockHere:WaterStockHere)||!WaterBreakSourceValid(p))

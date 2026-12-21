@@ -95,7 +95,7 @@ namespace Greywood
             if(p.homeId==Current.id && p.joined && !p.team && p.Gap(Current.X,Current.Z)<17)
             {
                 if(p.hunger>=50&&!DeferLocalMeal(p,remote))EatCommunityFood(p);
-                if(p.thirst>=50&&!DeferLocalWater(p,remote))DrinkCommunityWater(p);
+                if(p.thirst>=p.HydrationThreshold&&!DeferLocalWater(p,remote))DrinkCommunityWater(p);
             }
             bool hungry=p.hunger>=82 || p.thirst>=82;
             p.morale=Math.Max(0,Math.Min(100,p.morale+hours*(hungry?-5:p.hp<40?-2:(Current.Levels(Facility.Fence)>0?2:1)+RelationshipComfort(p,fieldRest))));
