@@ -10,6 +10,7 @@ namespace Greywood
         {
             public Parcel parcel;
             public Transform roof;
+            public List<RoofMaterialBinding> roofFinish;
             public Transform storefrontLip;
             public Renderer stageScreen;
             public Light rainLamp,watchLamp,railLamp;
@@ -32,6 +33,40 @@ namespace Greywood
             public RecoveryMarkerRig recoveryMarker;
             public Transform militarySign;
             public List<Renderer> militaryPainted;
+        }
+        sealed class RoofMaterialBinding
+        {
+            public Renderer renderer;
+            public Material[] original;
+        }
+        // Reuse the actual imported pitched roof and its two authored
+        // surface slots. Only the material pointers change; not a single
+        // added mesh, fixture, collider, reveal or walkable surface.
+        void DressResidentialRoof(Chunk c)
+        {
+            int key=ResidentialRoofAppearance.Key(c.parcel);
+            if(key<0||!c.roof)return;
+            foreach(var renderer in c.roof.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                var original=renderer.sharedMaterials;
+                Material[] chosen=null;
+                for(int i=0;i<original.Length;i++)
+                {
+                    var m=original[i];if(!m||m.name is not ("Trim" or "rusty_painted_metal"))continue;
+                    chosen??=(Material[])original.Clone();
+                    chosen[i]=art.ResidentialRoofFinish(key,m.name=="rusty_painted_metal");
+                }
+                if(chosen==null)continue;
+                c.roofFinish??=new List<RoofMaterialBinding>();
+                c.roofFinish.Add(new RoofMaterialBinding{renderer=renderer,original=original});
+                renderer.sharedMaterials=chosen;
+            }
+        }
+        static void ReleaseResidentialRoof(Chunk c)
+        {
+            if(c.roofFinish==null)return;
+            foreach(var binding in c.roofFinish)if(binding.renderer)binding.renderer.sharedMaterials=binding.original;
+            c.roofFinish=null;
         }
         sealed class Prop
         {
@@ -80,7 +115,7 @@ namespace Greywood
         }
         void ReleaseChunk(Chunk c)
         {
-            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);
+            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialRoof(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
@@ -236,6 +271,7 @@ namespace Greywood
                 foreach(float t in new[]{.06f,.30f,.54f,.77f,.94f})Beam(RailPoint(t,.05f),RailPoint(t,.92f),.048f);
             }
             c.roof.localScale=new Vector3(h.w/4,1,h.d/4);
+            DressResidentialRoof(c);
             foreach(var b in h.walls)
             {
                 var wall=Add(h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,v);

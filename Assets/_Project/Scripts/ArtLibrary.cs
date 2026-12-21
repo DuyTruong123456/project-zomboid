@@ -85,6 +85,11 @@ namespace Greywood
                 case "Enamel": map="plastered_wall_02"; color=0xe6deca;break;
                 case "Door": map="wood_plank_wall"; color=0xe49257;break;
                 case "Trim": map="wood_planks_dirt"; color=0x584438;break;
+                case "ResidenceRoofPanel":case "ResidenceRoofRib":
+                    bool rib=key=="ResidenceRoofRib";
+                    map=ResidentialRoofAppearance.Map(variant,rib);color=ResidentialRoofAppearance.Color(variant,rib);
+                    gloss=ResidentialRoofAppearance.Gloss(variant,rib,StreetSurfaceCondition.Dry,false);
+                    break;
                 case "Grip": map="brown_leather"; color=0x604438;break;
                 case "Pack": map="denim_fabric"; color=0x997c56;break;
                 case "Pipe":map="rusty_painted_metal";color=0x53838c;break;
@@ -184,6 +189,15 @@ namespace Greywood
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
                 mat.SetFloat("_BumpScale",.8f);
             }
+            if(key is "ResidenceRoofPanel" or "ResidenceRoofRib")
+            {
+                bool roofRib=key=="ResidenceRoofRib";
+                // Vary the actual existing stain pattern across bounded roof
+                // palettes without separate textures or another mesh layer.
+                var offset=new Vector2(ResidentialRoofAppearance.OffsetU(variant,roofRib),ResidentialRoofAppearance.OffsetV(variant,roofRib));
+                mat.SetTextureOffset("_BaseMap",offset);
+                if(normal)mat.SetTextureOffset("_BumpMap",offset);
+            }
             if(cut)
             {
                 mat.SetFloat("_AlphaClip",1);mat.EnableKeyword("_ALPHATEST_ON");
@@ -215,10 +229,37 @@ namespace Greywood
             }
             return root;
         }
+        StreetSurfaceCondition roofCondition=StreetSurfaceCondition.Dry;
+        bool roofSubdued;
+        void ApplyRoofWeather(Material mat,int key,bool rib)
+        {
+            Color c=ColorOf(ResidentialRoofAppearance.Color(key,rib));float shade=ResidentialRoofAppearance.Shade(roofCondition);
+            mat.SetColor("_BaseColor",new Color(c.r*shade,c.g*shade,c.b*shade,c.a));
+            mat.SetFloat("_Smoothness",ResidentialRoofAppearance.Gloss(key,rib,roofCondition,roofSubdued));
+            mat.SetFloat("_BumpScale",StreetWeatherAppearance.Bump(roofCondition));
+        }
+        public Material ResidentialRoofFinish(int key,bool rib)
+        {
+            var m=Surface(rib?"ResidenceRoofRib":"ResidenceRoofPanel",key);
+            ApplyRoofWeather(m,key,rib);return m;
+        }
+        // Mutates only bounded dedicated shared roof materials, never the
+        // original global trim / rust finishes used by walls and fixtures.
+        void ResidentialRoofWeather(StreetSurfaceCondition condition,bool subdued)
+        {
+            if(roofCondition==condition&&roofSubdued==subdued)return;
+            roofCondition=condition;roofSubdued=subdued;
+            for(int i=0;i<ResidentialRoofAppearance.PaletteCount;i++)
+            {
+                if(finishes.TryGetValue(("ResidenceRoofPanel",i),out var panel))ApplyRoofWeather(panel,i,false);
+                if(finishes.TryGetValue(("ResidenceRoofRib",i),out var rib))ApplyRoofWeather(rib,i,true);
+            }
+        }
         StreetSurfaceCondition streetCondition=(StreetSurfaceCondition)(-1);
         bool streetSubdued;
         public void StreetWeather(StreetSurfaceCondition condition,bool subdued)
         {
+            ResidentialRoofWeather(condition,subdued);
             if(streetCondition==condition&&streetSubdued==subdued)return;
             streetCondition=condition;streetSubdued=subdued;
             // Two shared texture/normal finishes already used by every actual

@@ -3,6 +3,39 @@ using System;
 public static class WorldChecks
 {
     static void Check(bool value,string label){if(!value)throw new Exception(label);}
+    static void RoofPalettes()
+    {
+        var g=new Expedition{scares=false};var counts=new int[ResidentialRoofAppearance.PaletteCount];
+        int supported=0,upper=0;
+        foreach(var h in g.parcels)
+        {
+            int key=ResidentialRoofAppearance.Key(h);
+            if(key<0)continue;
+            supported++;counts[key]++;
+            Check(ResidentialRoofAppearance.Supports(h)&&key==ResidentialRoofAppearance.Key(h),"stable roof palette");
+            Check(h.plan is Plan.Cottage or Plan.Duplex or Plan.Family or Plan.Cabin,"actual pitched residential only");
+            Check(!h.Institution&&!h.MilitarySite&&h.Elevation>=0,"special parcel not decorated");
+            if(h.above!=null&&ResidentialRoofAppearance.Supports(h.above))
+            {upper++;Check(ResidentialRoofAppearance.Key(h.above)==key,"same building retains palette on upper floor");}
+        }
+        Check(supported>30,"meaningful county-wide residential coverage");
+        for(int i=0;i<counts.Length;i++)Check(counts[i]>0,"all bounded roof finishes used "+i);
+        Check(ResidentialRoofAppearance.Key(g.shelter)<0&&ResidentialRoofAppearance.Key(g.ByKey(88))<0&&ResidentialRoofAppearance.Key(g.ByKey(Parcel.Mercy))<0&&ResidentialRoofAppearance.Key(g.ByKey(Reedwater.Cabin))<0&&ResidentialRoofAppearance.Key(g.ByKey(84))<0&&ResidentialRoofAppearance.Key(g.ByKey(95))<0,"authored shelter, clinic, hospital and ranger roofs unchanged");
+        for(int i=0;i<counts.Length;i++)
+        {
+            foreach(bool rib in new[]{true,false})
+            {
+                Check(ResidentialRoofAppearance.Map(i,rib) is "wood_planks_dirt" or "rusty_painted_metal" or "cracked_concrete_02","existing source texture only");
+                Check(ResidentialRoofAppearance.OffsetU(i,rib)>=0&&ResidentialRoofAppearance.OffsetU(i,rib)<1&&ResidentialRoofAppearance.OffsetV(i,rib)>=0&&ResidentialRoofAppearance.OffsetV(i,rib)<1,"bounded existing stain UV placement");
+                float dry=ResidentialRoofAppearance.Gloss(i,rib,StreetSurfaceCondition.Dry,false);
+                float wet=ResidentialRoofAppearance.Gloss(i,rib,StreetSurfaceCondition.RainWet,false);
+                float economy=ResidentialRoofAppearance.Gloss(i,rib,StreetSurfaceCondition.RainWet,true);
+                Check(wet>economy&&economy>dry&&wet<=.401f,"bounded wet sheen and accessibility");
+                if(i%2==1)Check(ResidentialRoofAppearance.Color(i,rib)<ResidentialRoofAppearance.Color(i-1,rib),"older palette darker than same medium");
+            }
+        }
+        Console.WriteLine("Residential roofs: "+supported+" actual residential roofs, "+upper+" matching upper floors, palette counts "+string.Join(",",counts)+", exact supported types, shared weather ranges passed");
+    }
     public static void Run()
     {
         foreach(bool single in new[]{true,false})
@@ -80,6 +113,7 @@ public static class WorldChecks
         var sound=new Expedition{X=29,Z=38,scares=true,silence=0};
         sound.enemies.Clear();sound.Refresh(true);sound.Travel(0);sound.Suspense(.05f);
         Check((sound.events&32)!=0 && sound.silence>0,"Cottage rescue cue");
+        RoofPalettes();
         Console.WriteLine("World checks passed");
     }
 }

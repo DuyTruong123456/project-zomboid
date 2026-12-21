@@ -31,4 +31,71 @@ namespace Greywood
         public static float Bump(StreetSurfaceCondition condition)=>condition switch {
             StreetSurfaceCondition.RainWet=>.62f,StreetSurfaceCondition.Damp=>.73f,_=>.8f};
     }
+
+    // Only the genuine existing pitched roof mesh/material slots are changed.
+    // Ten bounded shared palettes: five finishes with two levels of age.
+    public static class ResidentialRoofAppearance
+    {
+        public const int ProfileCount=5,PaletteCount=10;
+        static Parcel Ground(Parcel h)=>h!=null&&h.Elevation>0&&h.below!=null?h.below:h;
+        public static bool Supports(Parcel h)
+        {
+            if(h==null||h.Elevation<0||h.plan is not (Plan.Cottage or Plan.Duplex or Plan.Family or Plan.Cabin))return false;
+            h=Ground(h);
+            return h!=null&&h.id is not (80 or 88 or Reedwater.Cabin or Foxglove.Hut or RailYard.Id or OrchardTrade.House or Rainbreak.Lodge or DuskWatch.Cottage)&&
+                !h.Institution&&!h.PoliceStation&&!h.LocalExpansion&&!h.MilitarySite&&
+                // Generic map generator sometimes reuses a residential
+                // shell for named public/industrial landmarks; leave them alone.
+                h.id is not (3 or 6 or 84 or 91 or 92 or 93 or 94 or 95 or 96 or 97 or 104 or 105 or 116 or 117 or 232 or 233 or 234 or 260 or 303)&&
+                (h.plan is Plan.Cottage or Plan.Duplex or Plan.Family or Plan.Cabin);
+        }
+        public static int Key(Parcel h)
+        {
+            if(!Supports(h))return -1;
+            h=Ground(h);
+            unchecked
+            {
+                uint x=(uint)h.id*0x9e3779b9u+(uint)h.zone*0x85ebca6bu+0x2e921d40u;
+                x^=x>>16;x*=0x7feb352du;x^=x>>15;x*=0x846ca68bu;x^=x>>16;
+                int profile=(int)(x%ProfileCount);
+                int wear=(int)((x>>8)%10)<(h.zone==3?7:4)?1:0;
+                return profile*2+wear;
+            }
+        }
+        public static string Map(int key,bool rib)=>rib?"rusty_painted_metal":(key/2) switch
+        {
+            1 or 2=>"rusty_painted_metal",3=>"cracked_concrete_02",_=>"wood_planks_dirt"
+        };
+        public static float OffsetU(int key,bool rib)=>(key*.173f+(rib?.113f:0))%1;
+        public static float OffsetV(int key,bool rib)=>(key*.237f+(rib?.271f:.087f))%1;
+        public static int Color(int key,bool rib)
+        {
+            // Cool complementary tints neutralize the existing weathered
+            // red-brown source texture for the zinc / felt-style profiles.
+            int c=(key/2) switch
+            {
+                0=>rib?0x867465:0x907b66, // old exposed timber & oxidized seams
+                1=>rib?0x9c8171:0xd0a88a, // warm rust sheets
+                2=>rib?0x648bb0:0x82c0fb, // muted zinc-gray sheets
+                3=>rib?0x6a8795:0x777d7b, // dark weathered granulated felt
+                _=>rib?0x718a72:0x8aa58a // lichen-toned timber
+            };
+            if(key%2==0)return c;
+            int r=(int)(((c>>16)&255)*.80f),g=(int)(((c>>8)&255)*.80f),b=(int)((c&255)*.80f);
+            return (r<<16)|(g<<8)|b;
+        }
+        public static float Shade(StreetSurfaceCondition condition)=>condition switch
+        {
+            StreetSurfaceCondition.RainWet=>.83f,StreetSurfaceCondition.Damp=>.92f,_=>1f
+        };
+        public static float Gloss(int key,bool rib,StreetSurfaceCondition condition,bool subdued)
+        {
+            float dry=(rib?.19f:(key/2 is 1 or 2)?.24f:key/2==3?.12f:.15f)*(key%2==1?.82f:1);
+            return condition switch
+            {
+                StreetSurfaceCondition.RainWet=>dry+(subdued?.07f:.16f),
+                StreetSurfaceCondition.Damp=>dry+.045f,_=>dry
+            };
+        }
+    }
 }
