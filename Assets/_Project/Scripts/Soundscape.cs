@@ -17,7 +17,7 @@ namespace Greywood
         public IReadOnlyList<InfectedVoice> LastInfectedStarts=>infectedStarts;
         public AudioClip InfectedClip(InfectedVocal cue,int take)=>infectedClips[(int)cue,Mathf.Clamp(take,1,3)-1];
 
-        readonly AudioSource wind,rain,breath,engine,tires,fire,roof,nightLife,hum;
+        readonly AudioSource wind,rain,breath,engine,tires,fire,roof,nightLife,hum,dayLife;
         public AmbientMix Ambience{get;private set;}
         public float fireLevel;
         readonly Transform ear;
@@ -71,7 +71,7 @@ namespace Greywood
             Make("engine",2,48,.22f,0);Make("rolling",2,90,.91f,0);Make("blaze",3,56,.91f,0);
             engine=Loop("engine");tires=Loop("rolling");fire=Loop("blaze");
             wind=Loop("wind"); rain=Loop("rain"); breath=Loop("breath");
-            MakeEnvironment(); roof=Loop("roofRain");nightLife=Loop("nightLife");hum=Loop("poweredHum");
+            MakeEnvironment(); roof=Loop("roofRain");nightLife=Loop("nightLife");hum=Loop("poweredHum");dayLife=Loop("woodlandDay");
         }
         void MakeInfectedClips()
         {
@@ -201,6 +201,7 @@ namespace Greywood
         {
             const int rate=22050, seconds=8;int size=rate*seconds;
             var rainDrops=new float[size];var insects=new float[size];var current=new float[size];
+            var woodland=new float[size];
             var rng=new System.Random(1107);float low=0,drop=0;
             for(int i=0;i<size;i++)
             {
@@ -214,6 +215,25 @@ namespace Greywood
                 insects[i]=.32f*pulse*Mathf.Sin(t*2*Mathf.PI*2120)*(.6f+.4f*Mathf.Sin(t*2*Mathf.PI*16))+.18f*answer*Mathf.Sin(t*2*Mathf.PI*2830);
                 current[i]=.36f*Mathf.Sin(t*2*Mathf.PI*60)+.14f*Mathf.Sin(t*2*Mathf.PI*120)+.025f*low;
             }
+            // Original gentle bird-like distant whistles. Separate calls
+            // have varied pitch bends, durations and harmonic weight, with
+            // gaps rather than an incessant repeating insect-like tone.
+            float[] calls={.72f,2.08f,4.42f,6.28f,6.72f};
+            float[] lengths={.24f,.38f,.29f,.19f,.23f};
+            float[] pitches={2080,2580,1840,2360,2140};
+            for(int n=0;n<calls.Length;n++)
+            {
+                int start=Mathf.RoundToInt(calls[n]*rate),count=Mathf.RoundToInt(lengths[n]*rate);
+                float phase=0;
+                for(int j=0;j<count&&start+j<size;j++)
+                {
+                    float q=j/(float)count;
+                    float pitch=pitches[n]*(1+.17f*Mathf.Sin(q*Mathf.PI)-.10f*q);
+                    phase+=2*Mathf.PI*pitch/rate;
+                    float envelope=Mathf.Pow(Mathf.Sin(q*Mathf.PI),1.5f);
+                    woodland[start+j]+=envelope*(.29f*Mathf.Sin(phase)+.047f*Mathf.Sin(2.01f*phase))*(n%2==0?1f:.78f);
+                }
+            }
             // Fade loop edges only enough to eliminate a seam/click.
             for(int i=0;i<512;i++)
             {
@@ -221,7 +241,7 @@ namespace Greywood
                 rainDrops[i]*=a;rainDrops[j]*=a;insects[i]*=a;insects[j]*=a;current[i]*=a;current[j]*=a;
             }
             void Clip(string name,float[] samples){var c=AudioClip.Create(name,size,1,rate,false);c.SetData(samples,0);clips[name]=c;}
-            Clip("roofRain",rainDrops);Clip("nightLife",insects);Clip("poweredHum",current);
+            Clip("roofRain",rainDrops);Clip("nightLife",insects);Clip("poweredHum",current);Clip("woodlandDay",woodland);
         }
         static void Fade(AudioSource source,float volume,bool paused)
         {
@@ -283,7 +303,7 @@ namespace Greywood
             else engine.volume=tires.volume=0;
             Ambience=AmbientMix.At(run,paused);
             Fade(wind,v*Ambience.Wind,paused);Fade(rain,v*Ambience.Rain,paused);
-            Fade(roof,v*Ambience.Roof,paused);Fade(nightLife,v*Ambience.NightLife,paused);
+            Fade(roof,v*Ambience.Roof,paused);Fade(nightLife,v*Ambience.NightLife,paused);Fade(dayLife,v*Ambience.DayLife,paused);
             Fade(hum,v*Ambience.Hum,paused);Fade(breath,v*Ambience.Breath,paused);
         }
     }

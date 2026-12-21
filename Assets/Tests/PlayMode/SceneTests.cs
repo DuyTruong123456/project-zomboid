@@ -16,7 +16,7 @@ public sealed class SceneTests
         for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
             Assert.AreEqual(1,System.Array.FindAll(oneShots,v=>v.gameObject.name=="Infected individual voice "+i).Length);
         var loops=System.Array.FindAll(voices,v=>v.loop);
-        CollectionAssert.AreEquivalent(new[]{"wind","rain","breath","engine","rolling","blaze","roofRain","nightLife","poweredHum"},System.Array.ConvertAll(loops,v=>v.clip.name));
+        CollectionAssert.AreEquivalent(new[]{"wind","rain","breath","engine","rolling","blaze","roofRain","nightLife","poweredHum","woodlandDay"},System.Array.ConvertAll(loops,v=>v.clip.name));
     }
     [UnityTest]
     public IEnumerator ReloadSceneAndReuseVoices()

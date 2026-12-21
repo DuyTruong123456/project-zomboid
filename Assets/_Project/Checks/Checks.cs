@@ -12,6 +12,7 @@ namespace Greywood
             FirstNight.Play();
             BathWaterChecks.Run();
             CookingPracticeChecks.Run();
+            WoodlandAmbienceChecks.Run();
             InventorySortChecks.Run();
             ResidentHydrationHabitChecks.Run();
             FieldArsenalChecks.Run();
