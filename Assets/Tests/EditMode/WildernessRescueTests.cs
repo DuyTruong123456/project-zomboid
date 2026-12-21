@@ -26,7 +26,7 @@ public class WildernessRescueTests
         Assert.True(g.HikerUrgent);Assert.AreEqual("Nora",p.Name);
         Assert.AreEqual(p,g.TalkNear());g.Recruit(p,"Talk");
         int bandages=g.bag.Count(Item.Bandage);g.Recruit(p,"Help");
-        Assert.True(p.aided);Assert.False(g.HikerUrgent);
+        Assert.True(p.aided);Assert.False(g.HikerUrgent);Assert.True(p.relationshipRescuePending);Assert.AreEqual(0,p.RelationshipLevel);
         Assert.AreEqual(bandages-1,g.bag.Count(Item.Bandage));
         Assert.AreEqual(90,p.hp,.01f);Assert.False(p.armed);
         g.Recruit(p,"Follow");Assert.True(p.escort);Assert.AreEqual(Reedwater.Cabin,p.homeId);
@@ -49,7 +49,7 @@ public class WildernessRescueTests
             Walk(t.x,t.z);
         Walk(-124.8f,g.Current.GateZ);
         for(int i=0;i<180 && !p.joined;i++)g.Step(0,0,false,false,false,1f/30);
-        Assert.True(p.joined);Assert.False(p.escort);Assert.AreEqual(Reedwater.Cabin,p.homeId);
+        Assert.True(p.joined);Assert.False(p.escort);Assert.AreEqual(Reedwater.Cabin,p.homeId);Assert.AreEqual(Resident.BondRescue,p.relationshipEvidence);Assert.False(p.relationshipRescuePending);
         Assert.Greater(p.Gap(startX,startZ),15);Assert.AreEqual(3,p.Skill(Duty.Scavenger));
     }
     [Test] public void DistressDeadlinePersistsAndUntreatedSurvivorCanBeLost()

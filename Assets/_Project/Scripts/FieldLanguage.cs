@@ -48,6 +48,8 @@ namespace Greywood
             ["A ripe orchard apple. Eat for nutrients and a little hydration."]="Táo vườn chín. Ăn để giảm đói và khát một chút.",
             ["Mist"]="Sương mù",
             ["Needs bandage"]="Cần băng bó",
+            ["Sheltering from rain"]="Đang trú mưa",
+            ["Seeking shelter from rain"]="Đang tìm nơi trú mưa",
             ["Curtain open • no visual screen"]="Rèm mở • không che tầm nhìn",
             ["Curtain closed • blocks sight, not sound"]="Rèm đóng • che tầm nhìn, không chặn âm thanh",
             ["Curtain open"]="Rèm mở",

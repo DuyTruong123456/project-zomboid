@@ -9,6 +9,7 @@ namespace Greywood
     {
         readonly Material paint;
         public Material BaseFinish=>paint;
+        public Material HealthyHair(string name)=>Surface(name,0);
         readonly Dictionary<string,GameObject> originals=new();
         readonly Dictionary<(string,int),Material> finishes=new();
         readonly Dictionary<string,Texture2D> maps=new();

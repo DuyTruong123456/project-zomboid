@@ -66,3 +66,6 @@ Check actual worn garment condition in the survivor record (H). Safe shelter tab
 
 ### Recovery Charter
 After genuinely stabilizing three districts and finishing the earlier main story, return to the safe home radio. The Chronicle lets you record a mutual-aid or local-refuge charter. This records your current real progress, not a game-over; continue caring for your world afterward. New game survivor selection includes a preview of each real outfit and starting kit before choosing.
+
+### Individual Survivors
+In character selection, use **Preview appearance** followed by **Face detail** to inspect the actual survivor mesh, or **Full outfit** to see their complete wardrobe. Preview does not select the character or create a save. Real personal bonds grow from meaningful rescue or supplies shared once per evidence type, not repeated resource farming. In the Journal's Radio log, a working transmitter or nearby switched-on powered receiver enables the six-hour weather outlook. Off-duty residents now physically shelter from rain when real shelter is accessible.

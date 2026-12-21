@@ -78,6 +78,7 @@ namespace Greywood
             foreach(var actor in walkers)actor?.Release();
             foreach(var rig in zooRigs.Values)if(rig.root)Destroy(rig.root.gameObject);
             foreach(var f in faces)if(f)Destroy(f);
+            ReleasePortraitStudio();
             if(portraitCamera)Destroy(portraitCamera.gameObject);if(portrait)Destroy(portrait);
             foreach(var m in tileFinish)if(m){Destroy(m.mainTexture);Destroy(m);}
             foreach(var mat in finishes.Values)Destroy(mat);
@@ -213,7 +214,7 @@ namespace Greywood
                 game.damageFlash,Swing,game.FirearmDrawn || gunTime>0,game.Primary==Item.Axe,
                 game.searching!=null?new Vector3(game.searching.X-game.X,0,game.searching.Z-game.Z):
                 game.ForestBusy?new Vector3(game.ForestTarget().x-game.X,0,game.ForestTarget().z-game.Z):
-                attackTime>0||gunTime>0?attackDirection:aiming?AimDirection:Vector3.zero,0,game,reloadTime/.82f);
+                attackTime>0||gunTime>0?attackDirection:aiming?AimDirection:Vector3.zero,0,game,reloadTime/.82f,wardrobePreview:characterPreviewOpen&&!inRun);
             DrawFishingVisual();DrawMerchant(dt);flash.transform.position=survivor.Muzzle;
             while(walkers.Count<game.enemies.Count)walkers.Add(null);
             for(int i=0;i<walkers.Count;i++)

@@ -11,13 +11,15 @@ class GreywoodImport : AssetPostprocessor
         if(!assetPath.StartsWith(Root)) return;
         var model=(ModelImporter)assetImporter;
         bool resident=Path.GetFileNameWithoutExtension(assetPath) is "Resident" or "Walker" or "Runner" or "Crawler" or "Brute";
-        if(resident)model.isReadable=Path.GetFileNameWithoutExtension(assetPath)!="Resident";
+        bool face=Path.GetFileNameWithoutExtension(assetPath)=="ResidentFaceVariants";
+        bool healthyHair=Path.GetFileNameWithoutExtension(assetPath)=="ResidentHealthyHair";
+        if(resident||face||healthyHair)model.isReadable=Path.GetFileNameWithoutExtension(assetPath)!="Resident";
         model.importAnimation=resident;
-        model.animationType=resident?ModelImporterAnimationType.Legacy:ModelImporterAnimationType.None;
+        model.animationType=resident||face||healthyHair?ModelImporterAnimationType.Legacy:ModelImporterAnimationType.None;
         model.materialImportMode=ModelImporterMaterialImportMode.ImportStandard;
         model.materialName=ModelImporterMaterialName.BasedOnMaterialName;
         model.importCameras=false; model.importLights=false;
-        model.importBlendShapes=false; model.importVisibility=false;
+        model.importBlendShapes=face; model.importVisibility=false;
         model.optimizeMeshPolygons=true;
     }
     void OnPreprocessTexture()

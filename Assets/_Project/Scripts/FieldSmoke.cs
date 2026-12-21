@@ -10,6 +10,11 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool characterHairSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-characterHairSmoke");
+            bool personalBondsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-personalBondsSmoke");
+            bool residentRainRestSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentRainRestSmoke");
+            bool interiorLampSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-interiorLampSmoke");
+            bool weatherOutlookSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-weatherOutlookSmoke");
             bool recoveryEpilogueSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-recoveryEpilogueSmoke");
             bool characterPreviewSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-characterPreviewSmoke");
             bool campConstructionSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-campConstructionSmoke");
@@ -107,7 +112,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -144,10 +149,82 @@ namespace Greywood
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
             }
+            if(characterHairSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character hair smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                foreach(var id in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
+                {
+                    var g=new Expedition{scares=false,silence=999,minutes=740,callsign=SurvivorBackground.Name(id)};g.ChooseOrigin(id);g.enemies.Clear();Enter(g);zoom=3.2f;
+                    Require(survivor.ActiveHair==OriginHeadAppearance.Hair(id)&&survivor.VisibleHairCount==1&&survivor.OriginFaceMeshCount==3&&survivor.ActiveFace.Equals(OriginFaceGeometry.Profile(id))&&survivor.OriginAccessoriesMatch(id),"real selected origin hair and clothing "+id);
+                    yield return Capture("CharacterHead_"+id,.12f);
+                    Show(ScreenMode.Record);for(int i=0;i<60&&(portraitCamera==null||portraitCamera.enabled||portrait==null);i++)yield return null;
+                    Require(portrait!=null&&portrait.width==PortraitTargetWidth&&!portraitCamera.enabled,"actual studio detail rendered");yield return Capture("CharacterRecord_"+id,.12f);
+                    Show(ScreenMode.Play);g.gear[0]=(int)Item.Helmet+1;Present();yield return null;Require(survivor.VisibleHairCount==0,"actual helmet suppresses hair clipping");
+                    if(id==SurvivorOrigin.ClinicAide)yield return Capture("CharacterHelmet",.12f);
+                    g.gear[0]=0;Present();yield return null;Require(survivor.VisibleHairCount==1&&survivor.ActiveHair==OriginHeadAppearance.Hair(id),"actual helmet removal restores correct hairstyle");
+                    g.Step(.2f,0,false,false,false,.05f);Present();yield return null;Require(survivor.VisibleHairCount==1,"actual locomotion preserves hairstyle");
+                }
+                Debug.Log("Character hair smoke PASS: six actual rigs with distinct face geometry, three skinned hairstyles, portrait detail, helmet and locomotion");inRun=false;Application.Quit();yield break;
+            }
+            if(personalBondsSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Personal bonds smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);}
+                var p=g.camp.people[0];p.x=2;p.z=-8;p.level=0;At(2,-7);g.Recruit(p,"Talk");while(g.bag.Take(Item.Water)){}
+                g.bag.Add(Item.Water);Require(g.Recruit(p,"Help")=="Ready to travel"&&p.relationshipRescuePending&&p.RelationshipLevel==0,"actual paid aid waits for physical arrival");
+                g.Recruit(p,"Follow");At(5,0);for(int i=0;i<180&&!p.joined;i++)g.Step(0,0,false,false,false,1f/30);
+                Require(p.joined&&p.RelationshipLevel==1,"actual successful escort");int points=g.MissionSkillPoints;At(p.x+.5f,p.z);
+                p.hunger=80;g.bag.Add(Item.Food);g.Supply(p,Item.Food);Require(p.RelationshipLevel==2&&p.hunger==30,"actual meaningful paid food");
+                p.thirst=80;g.bag.Add(Item.Water);g.Supply(p,Item.Water);Require(p.RelationshipLevel==2&&p.thirst==25,"shared cooldown");
+                g.Advance(720);At(p.x+.5f,p.z);p.thirst=80;g.bag.Add(Item.Water);g.Supply(p,Item.Water);
+                Require(p.RelationshipLevel==3&&g.MissionSkillPoints==points,"later genuine aid without bonus mission currency");Enter(g);
+                Show(ScreenMode.Camp);section=3;member=0;yield return Capture("ResidentBondEvidence",.16f);bool old=prefs.vi;prefs.vi=true;yield return Capture("ResidentBondEvidenceVI",.16f);prefs.vi=old;
+                Debug.Log("Personal bonds smoke PASS: real rescue arrival, meaningful supplies, cooldown and individual evidence");inRun=false;Application.Quit();yield break;
+            }
+            if(residentRainRestSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident rain rest smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=ResidentRainRestChecks.ExposedBunk();var p=g.camp.people[0];Enter(g);yield return Capture("RainRestOutdoorStart",.12f);
+                void Walk(){for(int i=0;i<450;i++){float x=p.x,z=p.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"actual physical route");}}
+                Walk();Require(g.Raining&&g.shelter.Contains(p.x,p.z)&&p.activity=="Sheltering from rain","real resident under cover");Present();yield return Capture("RainRestShelterArrival",.12f);
+                g.minutes=600;Walk();Require(!g.Raining&&!g.shelter.Contains(p.x,p.z)&&p.Gap(g.camp.sites[0].X,g.camp.sites[0].Z)<1.51f,"actual dry return");
+                Present();yield return Capture("RainRestDryBunk",.12f);
+                Debug.Log("Resident rain rest smoke PASS: actual exposed bunk, physical sheltered rest and dry return");inRun=false;Application.Quit();yield break;
+            }
+            if(interiorLampSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Interior lamp smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();var h=g.ByKey(19);var lamp=h.Find(Fixture.Lamp);var panel=h.Find(Fixture.Panel);
+                void Use(Fitting f,string action){g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z-.5f;g.Refresh(true);g.Travel(0);g.Act(f,action);}
+                Use(panel,"Switch on");Use(lamp,"Switch on");Enter(g);Present();yield return null;
+                var prop=chunks[19].props.Find(o=>o.o==lamp);Require(prop!=null&&prop.interiorLamp!=null&&prop.bulb.enabled&&Mathf.Abs(prop.bulb.intensity-4)<.02f,"actual healthy lamp and real switch");
+                yield return Capture("RoomLampOn",.12f);Use(lamp,"Switch off");Present();yield return null;Require(!prop.bulb.enabled,"real lamp switch off");yield return Capture("RoomLampOff",.12f);
+                Use(lamp,"Switch on");lamp.state.condition=55;Present();yield return null;Require(prop.bulb.enabled&&prop.bulb.intensity>=2.71f&&prop.bulb.intensity<=3.37f,"condition dim range");yield return Capture("RoomLampWorn",.12f);
+                lamp.state.condition=100;lamp.state.broken=true;Present();yield return null;Require(!prop.bulb.enabled,"real broken state");
+                g.bag.Add(Item.Parts);Use(lamp,"Repair");Present();yield return null;Require(!lamp.state.broken&&prop.bulb.enabled,"ordinary paid repair restores actual healthy light");
+                yield return Capture("RoomLampRepaired",.12f);Use(panel,"Switch off");Present();yield return null;Require(!prop.bulb.enabled,"actual breaker disables light");
+                Debug.Log("Interior lamp smoke PASS: real house lamp fixture, switch, condition, broken and paid repair, breaker");inRun=false;Application.Quit();yield break;
+            }
+            if(weatherOutlookSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Weather outlook smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=1345};g.enemies.Clear();Enter(g);Show(ScreenMode.Journal);chroniclePage=false;personalPage=false;yield return null;weatherOutlookOpen=true;yield return Capture("WeatherOutlookUnavailable",.12f);
+                Require(!g.TryWeatherOutlook(out _),"no radio unavailable");Show(ScreenMode.Play);var site=g.ByKey(Parcel.ObservationPost);var receiver=site.items.Find(o=>o.label=="Weather receiver");
+                void At(Fitting f){g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z-.5f;g.level=f.house.Level;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();}
+                var panel=site.Find(Fixture.Panel);At(panel);g.Act(panel,"Switch on");At(receiver);g.Act(receiver,"Switch on");
+                Require(g.WeatherRadio==WeatherRadioSource.LocalReceiver&&g.TryWeatherOutlook(out var rows)&&rows[0].Rain==g.Raining,"actual powered receiver");g.TryWeatherOutlook(out var period);Require(period[period.Count-1].End-period[0].Start==360&&period[period.Count-1].EndDay>g.day,"six actual hours crossing midnight");
+                int points=g.SkillPointsEarned,track=g.tracking;float minutes=g.minutes,water=g.pondLevel;g.TryWeatherOutlook(out _);
+                Require(g.SkillPointsEarned==points&&g.tracking==track&&g.minutes==minutes&&g.pondLevel==water,"outlook read only");
+                Present();Show(ScreenMode.Journal);chroniclePage=false;personalPage=false;weatherOutlookOpen=true;bool old=prefs.vi;prefs.vi=true;yield return Capture("WeatherOutlookPoweredVI",.15f);prefs.vi=old;
+                Show(ScreenMode.Play);At(receiver);g.Act(receiver,"Switch off");Require(!g.TryWeatherOutlook(out _),"real switched off receiver unavailable");
+                Debug.Log("Weather outlook smoke PASS: genuine powered receiver, six-hour calendar across midnight and actual read-only state");inRun=false;Application.Quit();yield break;
+            }
             if(recoveryEpilogueSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Recovery epilogue smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual chosen identity");
+                var g=new Expedition{scares=false,silence=999,minutes=740,callsign="Mara"};g.enemies.Clear();Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual chosen identity");
                 g.camp.claimed=true;g.boards=2;g.Open=false;g.Kit=g.Done=g.rested=g.transmitted=g.pump=true;
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void SetupServices(Settlement b,int guardId,int medicId)
@@ -183,9 +260,12 @@ namespace Greywood
                 foreach(var id in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
                 {
                     characterPage=(int)id/3;OpenCharacterPreview(id);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
-                    Require(characterPreviewReady&&survivor.OriginAccessoriesMatch(id)&&portrait&&portrait.width==256&&portraitCamera&&!portraitCamera.enabled&&game==original&&selectedOrigin==selectedBefore&&nameField==originalName,"actual preview rig without selection or save mutation "+id);
+                    Require(characterPreviewReady&&survivor.OriginAccessoriesMatch(id)&&survivor.ActiveHair==OriginHeadAppearance.Hair(id)&&survivor.VisibleHairCount==1&&survivor.OriginFaceMeshCount==3&&survivor.ActiveFace.Equals(OriginFaceGeometry.Profile(id))&&survivor.WardrobeHandsFree&&portrait&&portrait.width==PortraitTargetWidth&&portrait.height==PortraitTargetWidth*11/8&&portraitStudioLights!=null&&System.Array.TrueForAll(portraitStudioLights,l=>l&&!l.enabled&&l.cullingMask==PortraitLightMask)&&portraitCamera&&!portraitCamera.enabled&&game==original&&selectedOrigin==selectedBefore&&nameField==originalName,"actual preview rig without selection or save mutation "+id);
                     if(id==SurvivorOrigin.Projectionist||id==SurvivorOrigin.FireResponder){bool old=prefs.vi;prefs.vi=true;yield return Capture("PreviewVI_"+id,.14f);prefs.vi=old;}
                     else yield return Capture("Preview_"+id,.12f);
+                    ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
+                    Require(characterPreviewReady&&characterPreviewClose&&Mathf.Abs(portraitCamera.orthographicSize-.30f)<.001f&&survivor.ActiveFace.Equals(OriginFaceGeometry.Profile(id))&&game==original&&selectedOrigin==selectedBefore,"actual close face without selection mutation");
+                    bool priorVI=prefs.vi;prefs.vi=id==SurvivorOrigin.Projectionist||id==SurvivorOrigin.FireResponder;yield return Capture("FaceDetail_"+id,.12f);prefs.vi=priorVI;
                     CloseCharacterPreview();Require(!characterPreviewOpen&&survivor.OriginAccessoriesMatch(SurvivorOrigin.Morgan)&&characterPage==(int)id/3,"close restores original menu rig and list page");
                 }
                 OpenCharacterPreview(SurvivorOrigin.ClinicAide);CloseCharacterPreview();OpenCharacterPreview(SurvivorOrigin.FireResponder);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;

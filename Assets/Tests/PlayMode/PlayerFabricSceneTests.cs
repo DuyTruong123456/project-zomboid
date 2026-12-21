@@ -42,7 +42,7 @@ public sealed class PlayerFabricSceneTests
                 {
                     float shade=PlayerFabricAppearance.Shade(expected,false);
                     Assert.AreEqual(new Color(baseline.r*shade,baseline.g*shade,baseline.b*shade,baseline.a),block.GetColor("_BaseColor"));
-                    Assert.AreEqual(PlayerFabricAppearance.Gloss(expected,mat.GetFloat("_Smoothness"),false),block.GetFloat("_Smoothness"),.001f);
+                    Assert.AreEqual(PlayerFabricAppearance.Gloss(expected,origin==SurvivorOrigin.Morgan?mat.GetFloat("_Smoothness"):OriginHeadAppearance.FabricGloss(mat.name,mat.GetFloat("_Smoothness")),false),block.GetFloat("_Smoothness"),.001f);
                 }
                 Assert.AreEqual(shared,mat.GetColor("_BaseColor"));
                 Assert.AreEqual(priorAttachments,type.GetProperty("OriginAccessoryCount").GetValue(player));

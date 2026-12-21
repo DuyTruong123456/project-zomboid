@@ -27,7 +27,7 @@ namespace Greywood
             if((uint)origin>=SurvivorBackground.Count)origin=SurvivorOrigin.Morgan;
             if(appliedOrigin==(int)origin)return;
             UpdatePlayerWetLook(0);
-            appliedOrigin=(int)origin;SwitchOriginWear(origin);
+            appliedOrigin=(int)origin;SwitchOriginWear(origin);SwitchOriginHair(origin,false);ApplyOriginFace(origin);
             bool forest=OriginAppearance.Hooded(origin);
             foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
@@ -39,19 +39,27 @@ namespace Greywood
                     if(origin==SurvivorOrigin.Morgan){renderer.SetPropertyBlock(null,i);continue;}
                     string name=mats[i].name;int color=name switch
                     {
-                        "Skin"=>origin==SurvivorOrigin.ClinicAide?0xd6aa88:origin==SurvivorOrigin.RailTechnician?0xb7825e:0xe0b88c,
+                        "Skin"=>OriginHeadAppearance.Skin(origin),
                         "Cloth_jacket" or "Cloth_hoodie"=>SurvivorBackground.Accent(origin),
-                        "Cloth_jeans"=>origin==SurvivorOrigin.ClinicAide?0x525e68:origin==SurvivorOrigin.RailTechnician?0x675f4d:0x465549,
-                        "Hair_short04" or "Hair_short02" or "Hair_bob01"=>origin==SurvivorOrigin.ClinicAide?0x49352c:origin==SurvivorOrigin.RailTechnician?0x3e362d:0x73603f,
+                        "Cloth_jeans"=>OriginHeadAppearance.Jeans(origin),
+                        "Hair_short04" or "Hair_short02" or "Hair_bob01"=>OriginHeadAppearance.HairTint(origin),
                         _=>-1
                     };
-                    if(color<0){renderer.SetPropertyBlock(null,i);continue;}
-                    var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",new Color32((byte)(color>>16),(byte)(color>>8),(byte)color,255));renderer.SetPropertyBlock(block,i);
+                    bool fabric=PlayerFabricAppearance.Fabric(name);
+                    if(color<0&&!fabric){renderer.SetPropertyBlock(null,i);continue;}
+                    var block=new MaterialPropertyBlock();
+                    Color palette=color<0?mats[i].GetColor("_BaseColor"):(Color)new Color32((byte)(color>>16),(byte)(color>>8),(byte)color,255);
+                    block.SetColor("_BaseColor",palette);
+                    if(fabric)block.SetFloat("_Smoothness",OriginHeadAppearance.FabricGloss(name,mats[i].GetFloat("_Smoothness")));
+                    if(mats[i].IsKeywordEnabled("_NORMALMAP"))block.SetFloat("_BumpScale",OriginHeadAppearance.NormalStrength(name));
+                    if(name=="Skin")block.SetFloat("_Smoothness",.23f);
+                    else if(name.StartsWith("Hair_"))block.SetFloat("_Smoothness",.24f);
+                    renderer.SetPropertyBlock(block,i);
                 }
             }
             CachePlayerFabric();
         }
-        public Dictionary<GameObject,int> FramePortrait(Camera lens,int layer=28,bool fullBody=false,bool captureLayers=false)
+        public Dictionary<GameObject,int> FramePortrait(Camera lens,int layer=28,bool fullBody=false,bool captureLayers=false,bool faceDetail=false)
         {
             var layers=captureLayers?new Dictionary<GameObject,int>():null;
             foreach(var child in root.GetComponentsInChildren<Renderer>(true))
@@ -61,11 +69,12 @@ namespace Greywood
                 obj.layer=layer;
             }
             lens.cullingMask=1<<layer;
-            var center=head.position-Vector3.up*(fullBody?.72f:.21f);
-            lens.transform.position=center+root.forward*2.2f+root.right*.58f+Vector3.up*(fullBody?.10f:.22f);
+            var center=head.position-Vector3.up*(faceDetail?-.015f:fullBody?.72f:.21f);
+            lens.transform.position=center+root.forward*2.2f+root.right*(faceDetail?.38f:.58f)+Vector3.up*(faceDetail?.08f:fullBody?.10f:.22f);
             lens.transform.LookAt(center);
             return layers;
         }
+        public bool WardrobeHandsFree=>!weapon.gameObject.activeSelf&&!axe.gameObject.activeSelf&&!pistol.gameObject.activeSelf&&(!rifle||!rifle.gameObject.activeSelf)&&!knife.gameObject.activeSelf&&!spear.gameObject.activeSelf&&!hammer.gameObject.activeSelf;
         public Vector3 WorkGrip=>hands[1].position;
         public Vector3 Muzzle=>rifle && rifle.gameObject.activeSelf?rifle.position+rifle.up*.1f-rifle.right*.47f:pistol.position+pistol.up*.107f-pistol.right*.108f;
         readonly int kind;
@@ -109,7 +118,7 @@ namespace Greywood
                 arms[i]=bones["upperarm"+side]; elbows[i]=bones["lowerarm"+side]; hands[i]=bones["hand"+side];
                 thighs[i]=bones["thigh"+side]; knees[i]=bones["calf"+side]; feet[i]=bones["foot"+side];toes[i]=bones["ball"+side];
             }
-            if(type==0 && id==0)BuildOriginWear(art);
+            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);}
             if(type==0 && id>0)
             {
                 var wrap=GameObject.CreatePrimitive(PrimitiveType.Cylinder);wrap.name="Survivor field dressing";
@@ -359,7 +368,7 @@ namespace Greywood
         public void Cull(float dt){Hide();AdvanceTrauma(dt,false);}
         public void Reset() { UpdatePlayerWetLook(0);ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
         public void Tick(Vector3 pos,float dt,bool crouch,bool dead,float hit,float swing,bool gun,bool chopping,
-                         Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null)
+                         Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null,bool wardrobePreview=false)
         {
             if(!root.gameObject.activeSelf){root.gameObject.SetActive(true);foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(true);}
             if(hikerDressing)hikerDressing.gameObject.SetActive(npc!=null&&npc.id==HikerRescue.Index&&npc.aided);
@@ -420,6 +429,15 @@ namespace Greywood
             motion.enabled=true;
             motion.Sample();
             motion.enabled=false;
+            // The clothing selector uses the actual animated survivor's relaxed
+            // idle mesh, not the generic gameplay weapon-ready stance.
+            if(wardrobePreview&&originWear!=null)
+            {
+                body.localRotation=Quaternion.identity;body.localPosition=Vector3.zero;
+                foreach(var gearView in new[]{weapon,axe,pistol,rifle,knife,spear,hammer,helmet,pack})
+                    if(gearView)gearView.gameObject.SetActive(false);
+                UpdateOriginHairHelmet(false);return;
+            }
             float collapse=Mathf.SmoothStep(0,1,fall);
             bool crawl=kind==4 || infected!=null && infected.crawler;
             descent=kind==4?1:crawl?Mathf.MoveTowards(descent,1,dt*2.95f):0;
@@ -568,6 +586,7 @@ namespace Greywood
             var tool=(npc==null?world.Primary:working?Item.Hammer:Item.Wood) switch {Item.Knife=>knife,Item.Spear=>spear,Item.Hammer=>hammer,Item.Axe=>axe,_=>weapon};
             bool thrust=tool==knife || tool==spear;
             helmet.gameObject.SetActive(npc==null?world.gear[0]>0:npc.id==1);
+            UpdateOriginHairHelmet(helmet.gameObject.activeSelf);
 
             pack.localScale=Vector3.one*(npc!=null&&npc.salvageLoad>0?1.26f:npc!=null&&npc.courier.HasCargo?1.09f:npc!=null || world.gear[4]==0?.91f:1.22f);
             if(courierParcel)courierParcel.gameObject.SetActive(npc!=null&&npc.courier.HasCargo);

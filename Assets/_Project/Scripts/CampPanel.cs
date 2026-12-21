@@ -406,11 +406,13 @@ namespace Greywood
             }
             if(faces[member])GUI.DrawTexture(new Rect(x,124,101,139),faces[member]);
             Text(x+122,128,545,p.Name+"    /    "+Resident.Traits[p.id]+"    /    "+Resident.Trades[p.id],22,Gold);
-            Text(x+122,171,556,$"HP {p.hp:0}    Hunger {p.hunger:0}    Thirst {p.thirst:0}    Fatigue {p.fatigue:0}    Morale {p.morale:0}",16);
-            Text(x+122,213,543,$"E {p.x:0}   N {p.z:0}   •   "+(p.team?p.order.ToString():p.activity??p.job.ToString()),17,Green);
+            Text(x+122,171,556,$"HP {p.hp:0}    Hunger {p.hunger:0}    Thirst {p.thirst:0}    Fatigue {p.fatigue:0}    Morale {p.morale:0}",16,Ivory,22);
+            Text(x+122,194,552,Tr("Personal bond")+" "+p.RelationshipLevel+"/5   •   "+Tr(p.RelationshipLabel)+(p.RelationshipLevel>=2?"   •   "+Tr("Rest comfort"):""),14,Gold,20,localize:false);
+            Text(x+122,213,543,$"E {p.x:0}   N {p.z:0}   •   "+(p.team?p.order.ToString():p.activity??p.job.ToString()),17,Green,25);
             if(p.hp<=0){Text(x,333,620,"Lost in Greywood",21,Red);if(p.salvageLoad>0||p.courier.HasCargo)Text(x,389,620,"Recover cargo at this location • "+game.CrewCargo(p),17,Gold);return;}
             if(p.woundSeverity>0||p.bleedRate>0||p.woundDressing>0)Text(x+122,239,552,p.TraumaLabel+$"  •  wound {p.woundSeverity:0}%"+(p.bleedRate>0?"  •  needs bandage":""),15,p.bleedRate>0?Red:Gold,24);
             else if(p.salvageLoad>0||p.courier.HasCargo)Text(x+122,243,552,"Cargo: "+game.CrewCargo(p),15,Gold,25);
+            else if(p.RelationshipLevel>0)Text(x+122,239,552,p.RelationshipEvidenceText,13,Gold,26);
             if(!p.joined){
                 Text(x,286,646,p.escort?"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs":p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
                 if(p.id==HikerRescue.Index && game.HikerUrgent)Text(x,376,645,game.HikerTimeLabel,17,Red);

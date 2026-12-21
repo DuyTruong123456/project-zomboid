@@ -7,7 +7,7 @@ namespace Greywood
         SurvivorOrigin selectedOrigin=SurvivorOrigin.Morgan;
         bool personalPage;
         int characterPage;
-        bool characterPreviewOpen,characterPreviewReady;
+        bool characterPreviewOpen,characterPreviewReady,characterPreviewClose;
         SurvivorOrigin previewOrigin;
         int characterPreviewGeneration;
         void CharacterSelect(float x)
@@ -44,21 +44,31 @@ namespace Greywood
         void OpenCharacterPreview(SurvivorOrigin id)
         {
             if(inRun||!CharacterSelectionRules.Valid(id))return;
-            characterPreviewOpen=true;characterPreviewReady=false;previewOrigin=id;
+            characterPreviewOpen=true;characterPreviewReady=characterPreviewClose=false;previewOrigin=id;
             survivor.ApplyOriginLook(id);
             StartCoroutine(CaptureCharacterPreview(++characterPreviewGeneration));
         }
         System.Collections.IEnumerator CaptureCharacterPreview(int generation)
         {
             if(!characterPreviewOpen||generation!=characterPreviewGeneration||mode!=ScreenMode.Character)yield break;
-            yield return Portrait(true,generation);
+            // Let the ordinary world renderer sample the dedicated relaxed idle
+            // pose before capturing the same actual rig.
+            yield return null;
+            if(!characterPreviewOpen||generation!=characterPreviewGeneration||mode!=ScreenMode.Character)yield break;
+            yield return Portrait(!characterPreviewClose,generation);
             if(characterPreviewOpen&&generation==characterPreviewGeneration&&mode==ScreenMode.Character)
                 characterPreviewReady=true;
+        }
+        void ToggleCharacterPreviewDetail()
+        {
+            if(!characterPreviewOpen)return;
+            characterPreviewClose=!characterPreviewClose;characterPreviewReady=false;
+            StartCoroutine(CaptureCharacterPreview(++characterPreviewGeneration));
         }
         void CloseCharacterPreview()
         {
             if(!characterPreviewOpen)return;
-            characterPreviewOpen=characterPreviewReady=false;characterPreviewGeneration++;
+            characterPreviewOpen=characterPreviewReady=characterPreviewClose=false;characterPreviewGeneration++;
             StopPortraitCapture();
             survivor.ApplyOriginLook(inRun?game.Origin:SurvivorOrigin.Morgan);
         }
@@ -66,7 +76,8 @@ namespace Greywood
         {
             var id=previewOrigin;int accent=SurvivorBackground.Accent(id);
             Panel(new Rect(x,166,326,471),Tint(0x303a32));
-            Text(x+13,173,300,"Actual survivor clothing",17,accent,36,TextAnchor.MiddleCenter);
+            Text(x+13,173,148,characterPreviewClose?"Face detail":"Actual survivor",16,accent,36,TextAnchor.MiddleCenter);
+            if(Button(x+169,173,145,characterPreviewClose?"Full outfit":"Face detail",false,35,15))ToggleCharacterPreviewDetail();
             if(characterPreviewReady&&portrait)GUI.DrawTexture(new Rect(x+9,216,308,409),portrait,ScaleMode.ScaleToFit);
             else Text(x+16,356,294,"Preparing preview…",17,Green,48,TextAnchor.MiddleCenter);
             float a=x+350;
@@ -77,7 +88,7 @@ namespace Greywood
             Text(a,417,564,"Starting kit",19,Gold,32);
             Text(a,452,564,SurvivorBackground.StartKit(id),18,Ivory,80);
             Text(a,538,564,OriginAppearance.Caption(id),18,accent,45);
-            Text(a,589,564,"Clothing preview only. Starting equipment is listed separately.",16,Green,43);
+            Text(a,589,564,"Appearance preview only. Starting equipment is listed separately.",16,Green,43);
             if(Button(x,655,326,"Back to survivors",false,54,18)){CloseCharacterPreview();return;}
             if(Button(a,655,564,id==selectedOrigin?"Selected":"Choose",true,54,19)){ChooseCharacter(id);return;}
         }

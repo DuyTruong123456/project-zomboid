@@ -27,6 +27,7 @@ namespace Greywood
         {
             p.activity=reason;
             if(remote)return;
+            if(TryRainRest(p,dt,reason))return;
             bool shelter=Current==camp;
             bool indoors=shelter?Math.Abs(p.x)<3.75f&&Math.Abs(p.z)<3.75f:Current.house.Contains(p.x,p.z);
             bool access=shelter?Open:Current.house.Find(Fixture.Door).state.open;

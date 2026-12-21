@@ -89,7 +89,8 @@ namespace Greywood
             if(p.fatigue>=85)p.resting=true;
             else if(p.fatigue<=45)p.resting=false;
             bool off=!p.team && !p.escort && (p.job==Duty.Rest || CareReason(p)!=null) && (remote?p.Gap(Current.X,Current.Z)<18:NearbyRest(p));
-            p.hunger+=hours*3;p.thirst+=hours*4;p.fatigue=Math.Max(0,p.fatigue+hours*(FieldRestSafe(p)?-6:off?(remote||ShelteredRest(p)?-8:-4):3));
+            p.hunger+=hours*3;p.thirst+=hours*4;
+            bool fieldRest=FieldRestSafe(p);p.fatigue=Math.Max(0,p.fatigue+hours*(fieldRest?-6:off?(remote||ShelteredRest(p)?-8:-4):3));
             if(p.homeId==Current.id && p.joined && !p.team && p.Gap(Current.X,Current.Z)<17)
             {
                 if(p.hunger>=50)
@@ -106,7 +107,7 @@ namespace Greywood
                 }
             }
             bool hungry=p.hunger>=82 || p.thirst>=82;
-            p.morale=Math.Max(0,Math.Min(100,p.morale+hours*(hungry?-5:p.hp<40?-2:Current.Levels(Facility.Fence)>0?2:1)));
+            p.morale=Math.Max(0,Math.Min(100,p.morale+hours*(hungry?-5:p.hp<40?-2:(Current.Levels(Facility.Fence)>0?2:1)+RelationshipComfort(p,fieldRest))));
             if(p.hunger>=100 || p.thirst>=100)Injure(p,hours*6);
             p.hunger=Math.Min(100,p.hunger);p.thirst=Math.Min(100,p.thirst);
         }

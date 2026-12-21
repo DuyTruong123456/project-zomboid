@@ -7,7 +7,7 @@ namespace Greywood
         Vector2 radioScroll;
         Expedition radioRun;
         GUIStyle radioBody;
-        bool objectiveInboxOpen;
+        bool objectiveInboxOpen,weatherOutlookOpen;
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
@@ -24,6 +24,7 @@ namespace Greywood
         {
             portraitCaptureGeneration++;
             if(portraitCamera)portraitCamera.enabled=false;
+            SetPortraitStudio(false);
             if(portraitLayers!=null)
             {
                 foreach(var layer in portraitLayers)if(layer.Key)layer.Key.layer=layer.Value;
@@ -32,19 +33,20 @@ namespace Greywood
         }
         System.Collections.IEnumerator Portrait(bool fullBody=false,int previewGeneration=-1)
         {
-            if(fullBody&&(!characterPreviewOpen||previewGeneration!=characterPreviewGeneration||mode!=ScreenMode.Character))yield break;
+            if(previewGeneration>=0&&(!characterPreviewOpen||previewGeneration!=characterPreviewGeneration||mode!=ScreenMode.Character))yield break;
             StopPortraitCapture();
             int generation=portraitCaptureGeneration;
             if(!portraitCamera)
             {
                 portraitCamera=new GameObject("Record portrait").AddComponent<Camera>();
                 portraitCamera.enabled=false;portraitCamera.orthographic=true;
-                portraitCamera.clearFlags=CameraClearFlags.SolidColor;portraitCamera.backgroundColor=Tint(0x4a5043);
-                portrait=new RenderTexture(256,352,24);
-                portraitCamera.targetTexture=portrait;
+                PreparePortraitStudio();
             }
-            portraitCamera.orthographicSize=fullBody?1.04f:.54f;
-            portraitLayers=survivor.FramePortrait(portraitCamera,fullBody:fullBody,captureLayers:true);
+            EnsurePortraitTarget();
+            bool closeFace=previewGeneration>=0&&characterPreviewClose;
+            portraitCamera.orthographicSize=closeFace?.30f:fullBody?1.04f:.54f;
+            portraitLayers=survivor.FramePortrait(portraitCamera,fullBody:fullBody,captureLayers:true,faceDetail:closeFace);
+            SetPortraitStudio(true);
             portraitCamera.enabled=true;
             yield return new WaitForEndOfFrame();
             if(generation==portraitCaptureGeneration)StopPortraitCapture();
@@ -104,17 +106,18 @@ namespace Greywood
             }
             }
             if(Button(x+211,653,207,"Map"))Show(ScreenMode.Map);
-            if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=false;objectiveInboxPage=0;}
+            if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=weatherOutlookOpen=false;objectiveInboxPage=0;}
             float a=x+458;
             Panel(new Rect(a,125,531,592),Tint(0xe2d3b1));
-            if(Button(a+25,137,114,"Radio log",!fieldLeadsOpen&&!guideOpen&&!recoveryOpen&&!objectiveInboxOpen,39,15)){fieldLeadsOpen=guideOpen=recoveryOpen=objectiveInboxOpen=false;}
-            if(Button(a+146,137,119,"Field leads",fieldLeadsOpen&&!guideOpen&&!recoveryOpen,39,15)){fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=false;}
-            if(Button(a+272,137,117,"Trail guide",guideOpen&&!recoveryOpen,39,15)){guideOpen=true;fieldLeadsOpen=recoveryOpen=objectiveInboxOpen=false;}
-            if(Button(a+396,137,109,"Recovery",recoveryOpen,39,15)){recoveryOpen=true;guideOpen=fieldLeadsOpen=objectiveInboxOpen=false;recoveryDistrict=County.Zone(game.X,game.Z);}
+            if(Button(a+25,137,114,"Radio log",!fieldLeadsOpen&&!guideOpen&&!recoveryOpen&&!objectiveInboxOpen&&!weatherOutlookOpen,39,15)){fieldLeadsOpen=guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;}
+            if(Button(a+146,137,119,"Field leads",fieldLeadsOpen&&!guideOpen&&!recoveryOpen,39,15)){fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;}
+            if(Button(a+272,137,117,"Trail guide",guideOpen&&!recoveryOpen,39,15)){guideOpen=true;fieldLeadsOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;}
+            if(Button(a+396,137,109,"Recovery",recoveryOpen,39,15)){recoveryOpen=true;guideOpen=fieldLeadsOpen=objectiveInboxOpen=weatherOutlookOpen=false;recoveryDistrict=County.Zone(game.X,game.Z);}
             if(recoveryOpen){RecoveryPanel(a);return;}
             if(guideOpen){TrailGuidePanel(a);return;}
             if(fieldLeadsOpen){FieldLeadsPanel(a);return;}
             if(objectiveInboxOpen){ObjectiveInboxPanel(a);return;}
+            if(weatherOutlookOpen){WeatherOutlookPanel(a);return;}
             RadioNotebook(a);
 
         }
@@ -153,10 +156,41 @@ namespace Greywood
             Text(a+225,623,92,(leaf+1)+" / "+pages,17,Coal);
             if(leaf+1<pages && Button(a+345,620,153,"Older",false,38)){leaf++;radioScroll=Vector2.zero;}
             int open=ObjectiveInbox.Build(game).Count;
-            if(Button(a+28,668,470,Tr("Open objectives")+"   "+open,true,38,16))
-            {objectiveInboxOpen=true;objectiveInboxPage=0;}
+            if(Button(a+28,668,230,Tr("Open objectives")+"   "+open,true,38,16))
+            {objectiveInboxOpen=true;weatherOutlookOpen=false;objectiveInboxPage=0;}
+            if(Button(a+270,668,228,"Weather outlook",false,38,16))
+            {weatherOutlookOpen=true;objectiveInboxOpen=false;}
 
         }
+        string WeatherTime(int day,int minute)=>Tr("Day")+" "+day.ToString("00")+"  "+(minute/60).ToString("00")+":"+(minute%60).ToString("00");
+        void WeatherOutlookPanel(float a)
+        {
+            Text(a+28,184,475,"Weather outlook",23,Coal,39);
+            if(game.TryWeatherOutlook(out var periods))
+            {
+                Text(a+28,226,475,game.WeatherRadio==WeatherRadioSource.RepairedTransmitter?"Receiving via repaired transmitter":"Receiving via nearby powered radio",16,0x4c5840,34);
+                Text(a+28,266,475,Tr("Current weather")+"   •   "+Tr(game.Raining?"Rain":"Dry")+
+                    (game.Mist>.18f?"   •   "+Tr("Mist"):""),20,Coal,36,localize:false);
+                if(game.WeatherPondKnown)
+                    Text(a+28,305,475,Tr("Reedwater Pond")+"   •   "+Tr(game.PondLevelLabel),17,0x285c54,30,localize:false);
+                Text(a+28,344,475,"Next six in-game hours",19,Coal,34);
+                for(int i=0;i<periods.Count;i++)
+                {
+                    var period=periods[i];float y=381+i*48;
+                    Panel(new Rect(a+28,y,475,45),Tint(period.Rain?0xb9cbcb:0xd8c899));
+                    Text(a+40,y+1,451,WeatherTime(period.StartDay,period.StartMinute)+"   →   "+WeatherTime(period.EndDay,period.EndMinute),14,Coal,21,localize:false);
+                    Text(a+40,y+22,451,period.Rain?"Rain expected":"Dry weather expected",16,period.Rain?0x245374:0x5c4f30,22);
+                }
+                Text(a+28,615,475,"Forecast shows rainfall only. Local mist and water levels may differ.",15,Coal,47);
+            }
+            else
+            {
+                Text(a+28,251,475,"No working weather receiver",21,Coal,53);
+                Text(a+28,311,475,"Repair the shelter transmitter, or stand beside a switched-on powered radio. Battery lures cannot receive forecasts.",18,Coal,151);
+            }
+            if(Button(a+28,668,470,"Radio log",false,38,16))weatherOutlookOpen=false;
+        }
+
         void ObjectiveInboxPanel(float a)
         {
             var rows=ObjectiveInbox.Build(game);
@@ -184,7 +218,7 @@ namespace Greywood
         {
             // Reading a page never changes the active tracked objective or its pin.
             if(row.Kind==ObjectiveInboxKind.FieldLead)
-            {fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=false;return;}
+            {fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;return;}
             if(row.Kind==ObjectiveInboxKind.Personal)
             {personalPage=true;return;}
             personalPage=false;chroniclePage=ObjectiveInbox.IsChronicle(row,game.CampaignChapter);
@@ -297,7 +331,7 @@ namespace Greywood
             var summary=game.RecoveryEpilogueFiled?game.RecoveryEpilogueRecorded:game.RecoveryEpilogueLive();
             string when=game.RecoveryEpilogueFiled?Tr("At filing")+"   "+Tr("Day")+" "+game.recoveryEpilogueDay:Tr("Current recovery");
             Text(x,572,405,when+"   •   "+Tr("Stabilized districts")+" "+summary.stable+"/9",14,Green,23,localize:false);
-            Text(x,594,405,Tr("Claims")+" "+summary.claims+"   •   "+Tr("Residents")+" "+summary.residents+"   •   "+Tr("Trusted partners")+" "+summary.trusted+"   •   "+Tr("Services")+" "+summary.ServiceCount+"/7",13,Green,23,localize:false);
+            Text(x,594,405,Tr("Claims")+" "+summary.claims+"   •   "+Tr("Residents")+" "+summary.residents+"   •   "+Tr("Trusted partners")+" "+summary.trusted+"   •   "+Tr("Services")+" "+summary.ServiceCount+"/7",12,Green,23,localize:false);
             if(game.RecoveryEpilogueActive)
             {
                 if(Button(x,617,198,"Mutual-aid charter",true,34,14))game.Tell(game.FileRecoveryEpilogue(Expedition.RecoveryCountyCharter));

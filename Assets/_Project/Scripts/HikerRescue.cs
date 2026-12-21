@@ -45,7 +45,7 @@ namespace Greywood
                 if(!bag.Take(Item.Kit))return "Need a bandage or first-aid kit";
                 kit=true;
             }
-            p.aided=true;p.hp=kit?100:Math.Min(100,p.hp+45);TreatResidentTrauma(p,kit?Item.Kit:Item.Bandage);p.morale=Math.Max(p.morale,85);
+            p.aided=true;p.hp=kit?100:Math.Min(100,p.hp+45);TreatResidentTrauma(p,kit?Item.Kit:Item.Bandage);p.morale=Math.Max(p.morale,85);RelationshipInitialHelp(p);
             GainSkill(PlayerSkill.Care,2);
             LogEntry("Nora's wound was treated. Escort her to a claimed shelter with a spare bed.");
             return "Bleeding stopped • choose a safe shelter and escort Nora";

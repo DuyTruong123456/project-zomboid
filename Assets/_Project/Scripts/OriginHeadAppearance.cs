@@ -1,0 +1,36 @@
+namespace Greywood
+{
+    public enum OriginHairStyle { Original, ShortCropped, LayeredBob }
+    public static class OriginHeadAppearance
+    {
+        // Natural individual palettes over the actual healthy textured rig.
+        // These are independent of stats, background gear or current wetness.
+        public static OriginHairStyle Hair(SurvivorOrigin origin)=>origin switch {
+            SurvivorOrigin.ClinicAide or SurvivorOrigin.Projectionist=>OriginHairStyle.LayeredBob,
+            SurvivorOrigin.RailTechnician or SurvivorOrigin.FireResponder=>OriginHairStyle.ShortCropped,
+            _=>OriginHairStyle.Original};
+        public static int Skin(SurvivorOrigin origin)=>origin switch {
+            SurvivorOrigin.ClinicAide=>0xd6aa88,
+            SurvivorOrigin.RailTechnician=>0xb7825e,
+            SurvivorOrigin.ForestSurveyor=>0xe0b88c,
+            SurvivorOrigin.Projectionist=>0xc9977b,
+            SurvivorOrigin.FireResponder=>0xbda18a,_=>-1};
+        public static int HairTint(SurvivorOrigin origin)=>origin switch {
+            SurvivorOrigin.ClinicAide=>0x49352c,
+            SurvivorOrigin.RailTechnician=>0x352e28,
+            SurvivorOrigin.ForestSurveyor=>0x73603f,
+            SurvivorOrigin.Projectionist=>0x6b4534,
+            SurvivorOrigin.FireResponder=>0x80766b,_=>-1};
+        public static int Jeans(SurvivorOrigin origin)=>origin switch {
+            SurvivorOrigin.ClinicAide=>0x525e68,SurvivorOrigin.RailTechnician=>0x675f4d,
+            SurvivorOrigin.ForestSurveyor=>0x465549,SurvivorOrigin.Projectionist=>0x515464,
+            SurvivorOrigin.FireResponder=>0x716455,_=>-1};
+        public static float FabricGloss(string material,float baseline)=>material switch {
+            "Cloth_jacket" or "Cloth_hoodie"=>.13f,"Cloth_jeans" or "Cloth_shirt" or "Cloth_tshirt"=>.10f,
+            "Cloth_boots"=>.24f,_=>baseline};
+        public static float NormalStrength(string material)=>material switch {
+            "Skin"=>.93f,"Cloth_jacket" or "Cloth_jeans" or "Cloth_boots"=>1.04f,_=>.80f};
+        public static string MeshName(OriginHairStyle style)=>style switch {
+            OriginHairStyle.ShortCropped=>"Hair_short04",OriginHairStyle.LayeredBob=>"Hair_bob01",_=>"Hair_short02"};
+    }
+}

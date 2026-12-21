@@ -46,6 +46,7 @@ namespace Greywood
                 // authored override; all other native clothing has no block.
                 slot.tint=slot.dry.isEmpty?slot.material.GetColor("_BaseColor"):slot.dry.GetColor("_BaseColor");
                 slot.gloss=slot.material.GetFloat("_Smoothness");
+                if(appliedOrigin>0)slot.gloss=OriginHeadAppearance.FabricGloss(slot.material.name,slot.gloss);
             }
             PlayerWetLook=FabricWetLook.Dry;
         }

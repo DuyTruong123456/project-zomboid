@@ -152,6 +152,7 @@ namespace Greywood
         {
             if(p.courierIncident is not (CourierNeedsAid or CourierStabilized))return;
             p.courierIncident=p.courierIncidentAided?CourierReturned:CourierReturnedAlone;
+            RelationshipCourierReturned(p);
             if(p.courierIncidentKnown)Milestone((p.courierIncidentAided?"Courier returned with help • ":"Courier returned without aid • ")+p.Name);
             ClearCourierTracking(p);
         }

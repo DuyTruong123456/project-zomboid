@@ -58,3 +58,6 @@ Verified/promoted Mac: actual garment protection/condition and paid mending, ori
 
 ### Recovery Charter & Survivor Preview — 2026-12-21
 Verified/promoted Mac: actual regional recovery charter and continuing-world reflection, six real wardrobe/starting-kit previews without preselection or save, progressive real camp construction and resident heat detours. 303 Unity tests and 97 distinct native scenarios passed on final signed candidate after smoke-only corrections; prior original attempts retained. Weathered Survivors rollback retained.
+
+### Individual Survivors & Living Bonds — 2026-12-21
+Verified/promoted Mac: real source-derived facial geometry and healthy fitted hair across six actual origin rigs, individual materials and actual high-res wardrobe/face viewer. Real personal bond evidence, rain shelter for off-duty residents, actual damaged indoor lamp appearance and read-only six-hour radio weather outlook. Full core, 323 Unity tests and 102 distinct native cases all passed on final corrected candidate; earlier test-harness and visual issues preserved and corrected. Actual hospital/rainy woodland median 16.67ms on this Mac. Recovery Charter retained for rollback.

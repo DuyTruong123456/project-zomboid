@@ -19,7 +19,7 @@ namespace Greywood
                 if(day<=1)return StreetSurfaceCondition.Dry;
                 day--;preceding=9;
             }
-            bool previousRain=(day*7+preceding)%4==2;
+            bool previousRain=WeatherCalendar.RainBlock(day,preceding);
             return previousRain?StreetSurfaceCondition.Damp:StreetSurfaceCondition.Dry;
         }
         public static float Shade(StreetSurfaceCondition condition,bool asphalt)=>condition switch {

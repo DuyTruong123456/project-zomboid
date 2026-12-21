@@ -21,7 +21,7 @@ namespace Greywood
                 float step=(float)Math.Min(5,end-t);
                 int d=1+(int)Math.Floor(Math.Max(0,t)/1440d);
                 float m=(float)(Math.Max(0,t)%1440);
-                bool rain=(d*7+(int)(m/150))%4==2;
+                bool rain=WeatherCalendar.Raining(d,m);
                 fieldFireFuel=Math.Max(0,fieldFireFuel-step*(rain?3:1));t+=step;
             }
         }

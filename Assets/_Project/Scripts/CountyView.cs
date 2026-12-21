@@ -38,6 +38,7 @@ namespace Greywood
             public int shown=-1;
             public FixtureWearRig wear;
             public PassageConditionRig passageCondition;
+            public InteriorLampRig interiorLamp;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -81,7 +82,7 @@ namespace Greywood
             foreach(var t in c.models) Return(t);
             foreach(var p in c.props)
             {
-                ReleasePassageCondition(p);ReleaseFixtureWear(p);
+                ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);
                 if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -336,6 +337,7 @@ namespace Greywood
                 var hit=beacon.GetComponent<Collider>();hit.enabled=false;Destroy(hit);
                 p.alarmLens=beacon.transform;p.alarmLens.SetParent(p.model,true);
             }
+            CacheInteriorLamp(p);
             p.progress=o.state.open?1:0;
             return p;
         }
@@ -413,6 +415,7 @@ namespace Greywood
                 p.alarmLens.localScale=new Vector3(.20f,.18f,.15f);
                 p.alarmLens.GetComponent<Renderer>().sharedMaterial=Enamel(live?0xed382f:0x643a37,live);
             }
+            else if(p.interiorLamp!=null)UpdateInteriorLamp(p,pos,q);
             else if(p.bulb)
             {
                 p.bulb.enabled=game.RadioLureActive(o)||s.on && (f is Fixture.Generator or Fixture.Sink || o.house.Power);
@@ -526,7 +529,7 @@ namespace Greywood
                     if(show && !occluded){Animate(p,dt);if(p.moving)p.moving.gameObject.SetActive(!o.state.removed);if(p.content)p.content.gameObject.SetActive(true);}
                     else
                     {
-                        HidePassageCondition(p);
+                        HideInteriorLamp(p);HidePassageCondition(p);
                         if(p.gate)p.gate.gameObject.SetActive(false);p.model.gameObject.SetActive(false);
                         if(p.moving)p.moving.gameObject.SetActive(false);
                         if(p.content)p.content.gameObject.SetActive(false);

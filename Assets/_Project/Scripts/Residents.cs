@@ -53,7 +53,7 @@ namespace Greywood
                 if(p.id==HikerRescue.Index)return AidHiker(p);
                 if(p.id==3){if(enemies.Exists(e=>e.hp>0 && e.level==0 && p.Gap(e.x,e.z)<6))return "Clear the area first";}
                 else if(!bag.Take(Resident.Gifts[p.id]))return "Need "+Pack.Labels[(int)Resident.Gifts[p.id]]+" in pack";
-                p.aided=true;p.hp=100;p.morale=85;TreatResidentTrauma(p,Item.Kit);return "Ready to travel";
+                p.aided=true;p.hp=100;p.morale=85;TreatResidentTrauma(p,Item.Kit);RelationshipInitialHelp(p);return "Ready to travel";
             }
             if(!p.aided)return "Help them first";
             if(!Current.claimed || BedsUsed(Current,true)>=Current.Capacity)return "Claim the house or add a bunk";
@@ -99,6 +99,7 @@ namespace Greywood
                 if(!CourierAidNear(p))return "Approach the wounded courier";
                 if(!CourierAidSafe(p))return "Clear the threats before treating the courier";
             }
+            float oldHunger=p.hunger,oldThirst=p.thirst,oldHealth=p.hp,oldWound=p.woundSeverity,oldBleed=p.bleedRate;
             bool wasBleeding=p.bleedRate>0;
             if(!(AtCamp?Pay(item,1):bag.Take(item)))return "Need "+Pack.Labels[(int)item];
             switch(item){
@@ -111,6 +112,7 @@ namespace Greywood
                 case Item.Food:p.hunger=Math.Max(0,p.hunger-50);break;}
             CourierIncidentTreatment(p,wasBleeding&&p.bleedRate==0);
             if(item is Item.Bandage or Item.Kit or Item.Antiseptic)MedicalPaidTreatment(p);
+            RelationshipPaidSupply(p,item,oldHunger,oldThirst,oldHealth,oldWound,oldBleed);
             return p.Name+" • "+Pack.Labels[(int)item];
         }
         void Walk(Resident p,float a,float b,float dt,float stop,bool formation=false)
@@ -270,7 +272,7 @@ namespace Greywood
                 p.faceX=p.faceZ=0;
                 var home=Base(p.homeId);
                 if(p.escort && level==0 && (p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
-                {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;Milestone(p.Name+" joined "+home.Name);if(p.id==HikerRescue.Index)HikerArrived();}
+                {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);if(p.id==HikerRescue.Index)HikerArrived();}
                 if(EscapeHeat(p,dt) || Fight(p,dt))continue;
                 if(p.courier.Active){CourierLocal(p,dt);continue;}
                 FieldNeedTick(p,dt,range);

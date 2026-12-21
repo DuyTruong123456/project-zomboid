@@ -37,7 +37,7 @@ namespace Greywood
                 double step=Math.Min(end-t,Math.Max(.000001,boundary-t));
                 // Integrate each actual calendar weather interval analytically,
                 // so one time skip and many real-time frames agree.
-                bool rain=(d*7+block)%4==2;
+                bool rain=WeatherCalendar.RainBlock(d,block);
                 double next=rain?140+(pondLevel-140)*Math.Exp(-.001*step):
                     -50+(pondLevel+50)*Math.Exp(-.00035*step);
                 pondLevel=ValidPercent((float)next);t+=step;
