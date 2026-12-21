@@ -68,6 +68,18 @@ namespace Greywood
             }
             else Part("Open rear crossbrace",0,h*.48f,.32f,1.1f,.08f,.07f,dark,17);
         }
+        void AddFenceBraces(Transform root,Installation site)
+        {
+            // Two fixed wood diagonals stay inside the same reserved bay and
+            // align to the existing real fence panel (depth .22 m).
+            for(int i=-1;i<=1;i+=2)
+            {
+                var beam=YardProp(root,"Plank",0,.64f,-.16f,1.30f,.10f,.11f);
+                beam.localRotation=Quaternion.Euler(0,0,i*36);
+                WeatherFence(beam,CampConstructionAppearance.Look(site));
+                beam.name="Installed palisade cross-brace";
+            }
+        }
         void WeatherFence(Transform model,CampBuildLook look)
         {
             if(look!=CampBuildLook.Worn&&look!=CampBuildLook.Battered)return;

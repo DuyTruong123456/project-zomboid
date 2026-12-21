@@ -296,7 +296,18 @@ namespace Greywood
             }else{
                 if(s.hp<s.MaxHealth && Button(x,503,221,"Repair • 1 scrap"))response=game.Construct(s,"Repair");
                 if(s.rank<3 && Button(x+230,503,245,$"Upgrade • {s.rank} wood + 1 scrap"))response=game.Construct(s,"Upgrade");
-                if(Button(x,586,475,"Manage production",true,54))section=2;
+                if(s.kind==Facility.Fence)
+                {
+                    if(s.braced)Text(x,560,475,"Cross-bracing installed • +40 structural HP",16,Green,32);
+                    else
+                    {
+                        string block=game.CheckBrace(s);
+                        Text(x,555,475,block==""?"Cross-bracing • +40 structural HP":block,16,block==""?Green:Gold,31);
+                        if(Button(x,596,475,"Brace • 2 planks + 1 scrap • 20 min",block=="",48,16))response=game.Construct(s,Expedition.BraceAction);
+                    }
+                    if(Button(x,650,475,"Manage production",true,38,16))section=2;
+                }
+                else if(Button(x,586,475,"Manage production",true,54))section=2;
             }
         }
         void Pantry(float x)

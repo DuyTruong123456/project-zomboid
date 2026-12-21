@@ -60,7 +60,11 @@ namespace Greywood
                     Facility.Fence=>"Fence",Facility.Workshop=>"Bench",Facility.Infirmary=>"wooden_table_02",Facility.Well=>"Basin",
                     Facility.Generator=>"portable_generator",Facility.Pump=>"Pump",_=>"painted_wooden_nightstand"};
                 var built=YardProp(root,model,0,0,0,1.54f,site.kind==Facility.Fence?.22f:1,site.kind==Facility.Fence?1.36f:.85f);
-                if(!preview&&site.kind==Facility.Fence)WeatherFence(built,CampConstructionAppearance.Look(site));
+                if(!preview&&site.kind==Facility.Fence)
+                {
+                    WeatherFence(built,CampConstructionAppearance.Look(site));
+                    if(site.braced)AddFenceBraces(root,site);
+                }
                 if(site.kind==Facility.Infirmary)
                 {
                     YardProp(root,"medical_box",0,.86f,0,.52f,.35f,.28f);

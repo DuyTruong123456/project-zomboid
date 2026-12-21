@@ -23,7 +23,7 @@ namespace Greywood
         public static int VisualKey(Installation site,bool economy)
         {
             if(!Supported(site.kind))return 0;
-            return (int)Look(site)*10000000+(economy?100000000:0);
+            return (int)Look(site)*10000000+(economy?100000000:0)+(site.kind==Facility.Fence&&site.braced?1000000:0);
         }
         public static float FenceShade(CampBuildLook look)=>look==CampBuildLook.Battered?.68f:look==CampBuildLook.Worn?.84f:1;
     }

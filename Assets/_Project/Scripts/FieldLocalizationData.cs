@@ -5,6 +5,16 @@ namespace Greywood
     {
         static readonly Dictionary<string,string> supplement=new()
         {
+            ["Choose a completed palisade"]="Chọn hàng rào gỗ đã hoàn thành",
+            ["Already cross-braced"]="Hàng rào đã được gia cố chéo",
+            ["Cross-bracing installed"]="Đã lắp thanh giằng chéo",
+            ["Repair the palisade fully first"]="Hãy sửa hàng rào gỗ hoàn toàn trước",
+            ["Stand beside the actual palisade"]="Đứng cạnh hàng rào gỗ cần gia cố",
+            ["Clear the approach to the palisade"]="Dọn lối tiếp cận hàng rào gỗ",
+            ["Need 2 planks and 1 scrap"]="Cần 2 ván gỗ và 1 phế liệu",
+            ["Cross-bracing installed • +40 structural HP"]="Đã lắp thanh giằng • +40 độ bền kết cấu",
+            ["Cross-bracing • +40 structural HP"]="Thanh giằng chéo • +40 độ bền kết cấu",
+            ["Brace • 2 planks + 1 scrap • 20 min"]="Gia cố • 2 ván + 1 phế liệu • 20 phút",
             ["Mixed ages"]="Lẫn tươi/cũ",
             ["Clear search"]="Xóa",
             ["Craft location"]="Nơi chế tạo",

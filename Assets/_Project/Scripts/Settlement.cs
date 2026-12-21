@@ -38,12 +38,12 @@ namespace Greywood
         public Facility kind;
         public float hp=100,work,wet,soil=55,growth,dry,processing;
         public PlanCost Plan=>PlanCost.All[(int)kind];
-        public bool placed,raidRecoveryPending,raidRecoveryPaid;
+        public bool placed,raidRecoveryPending,raidRecoveryPaid,braced;
         public float worldX,worldZ;
         public float X=>placed?worldX:-6-bay%3*2.5f;
         public float Z=>placed?worldZ:-7+bay/3*2.8f;
         public bool Ready=>work<=0 && hp>0;
-        public float MaxHealth=>100+50*(rank-1);
+        public float MaxHealth=>100+50*(rank-1)+(braced&&kind==Facility.Fence?Expedition.BraceIntegrity:0);
         public int Stage=>crop<0?0:growth>=1?5:1+(int)(growth*4);
         public Block Bounds=>new Block(X,Z,turn%2==0?1.62f:1.14f,turn%2==0?1.14f:1.62f);
     }
@@ -84,6 +84,7 @@ namespace Greywood
             foreach(var s in sites)
             {
                 if(s==null || s.turn<0 || s.turn>3 || !(Math.Abs(s.X-X)<=12 && Math.Abs(s.Z-Z)<=12) || s.bay<0 || s.bay>=18 || (seen&(1<<s.bay))!=0 || s.rank<1 || s.rank>3 || (uint)s.kind>=PlanCost.All.Length || s.crop< -1 || s.crop>=Seed.All.Length)return false;
+                if(s.braced&&(s.kind!=Facility.Fence||s.work>0||!(s.hp>=0&&s.hp<=s.MaxHealth)))return false;
                 seen|=1<<s.bay;
             }
             for(int i=0;i<people.Count;i++)if(people[i]==null || people[i].id!=i || (uint)people[i].job>8 || (uint)people[i].order>7 || (uint)people[i].seed>=Seed.All.Length || people[i].level<0 || !(Math.Abs(people[i].x)<=County.Edge && Math.Abs(people[i].z)<=County.Edge))return false;
@@ -141,7 +142,7 @@ namespace Greywood
         public string CheckSite(Installation s)
         {
             if(!Current.claimed || !AtCamp || Combat)return "Return to a safe camp";
-            if(s.bay<0 || s.bay>=18 || Current.At(s.bay)!=null || s.turn<0 || s.turn>3 || (uint)s.kind>=PlanCost.All.Length)return "Choose a new building";
+            if(s.bay<0 || s.bay>=18 || Current.At(s.bay)!=null || s.braced || s.turn<0 || s.turn>3 || (uint)s.kind>=PlanCost.All.Length)return "Choose a new building";
             string reason=CheckGround(s);if(reason!="")return reason;
             var b=s.Bounds;
             foreach(var o in obstacles)if(Math.Abs(o.x-b.x)<(o.w+b.w)/2+.14f && Math.Abs(o.z-b.z)<(o.d+b.d)/2+.14f)return "Obstructed";
@@ -166,6 +167,7 @@ namespace Greywood
         }
         public string Construct(Installation s,string action)
         {
+            if(action==BraceAction)return BracePalisade(s);
             if(!AtCamp || !Current.sites.Contains(s) || Combat)return "Return to a safe camp";
             if(action=="Work" && s.work>0)
             {
