@@ -42,6 +42,7 @@ namespace Greywood
         public bool ForestNodeReady(int i)=>i>=0&&i<ForestGoods.All.Length&&forestReady!=null&&i<forestReady.Length&&day>=forestReady[i];
         public (float x,float z) ForestTarget()
         {
+            if(AlderCacheWorking)return (AlderbreakPaperMap.CacheX,AlderbreakPaperMap.CacheZ);
             if(ShorelineStationWork)return (ShorelineStation.X,ShorelineStation.Z);
             if(HenActionBusy)return OrchardHen.Station(forestTask);
             if(WildlifeHarvesting)return WildHarvestTarget();
@@ -65,6 +66,7 @@ namespace Greywood
             int hen=HenNear();if(hen!=0)return hen;
             int orchard=OrchardNear();if(orchard>=0)return OrchardFruit.Task+orchard;
             if(!ForestArea)return 0;
+            if(AlderCacheNear())return AlderbreakPaperMap.Task;
             if(WildCarcassNear()!=null)return WildHarvestTask;
             if(ShorelineStationNear())return ShorelineStation.Task;
             int rest=TentRestNear();if(rest!=0)return rest;
@@ -85,6 +87,7 @@ namespace Greywood
             {
                 if(ForestBusy)return ShorelineStationWork?"E   Cancel station work":HenActionBusy?"E   Cancel hen care":WildlifeHarvesting?"E   Cancel harvesting":ForestRestWork?"E   Cancel rest":ForestFishingWork?"E   Cancel fishing":ForestWaterWork?"E   Cancel filling":"E   Cancel gathering";
                 int i=ForestNear();if(i==0)return "";
+                if(i==AlderbreakPaperMap.Task)return AlderCachePrompt;
                 if(i==ShorelineStation.Task)return ShorelineStationPrompt;
                 if(OrchardHen.Task(i))return HenPrompt(i);
                 if(i==WildHarvestTask)return WildHarvestPrompt;
@@ -100,6 +103,7 @@ namespace Greywood
         void StartForestUse(int i)
         {
             if(Combat || grab>0 || searching!=null){Tell("Lose pursuers first");return;}
+            if(i==AlderbreakPaperMap.Task){StartAlderCache();return;}
             if(i==ShorelineStation.Task){StartShorelineStation();return;}
             if(OrchardHen.Task(i)){StartHenAction(i);return;}
             if(i==WildHarvestTask){StartWildHarvest();return;}
@@ -145,11 +149,12 @@ namespace Greywood
         void ForestTick(float dt,float magnitude)
         {
             if(!ForestBusy)return;
-            if(magnitude>.28f || Combat || damageFlash>.12f || grab>0 || ForestNear()!=forestTask || ForestRestWork && (!TentRestSafe||!RestSupplies) || HenActionBusy&&!HenSafe || ShorelineStationWork&&!ShorelineStationSafe)
+            if(magnitude>.28f || Combat || damageFlash>.12f || grab>0 || ForestNear()!=forestTask || ForestRestWork && (!TentRestSafe||!RestSupplies) || HenActionBusy&&!HenSafe || ShorelineStationWork&&!ShorelineStationSafe || AlderCacheWorking&&!AlderCacheSafe)
             {CancelForestWork();return;}
             forestLeft-=dt;
             if(forestLeft>0)return;
             int i=forestTask;forestTask=0;forestLeft=forestTotal=0;
+            if(i==AlderbreakPaperMap.Task){CompleteAlderCache();return;}
             if(i==ShorelineStation.Task){CompleteShorelineStation();return;}
             if(OrchardHen.Task(i)){CompleteHenAction(i);return;}
             if(i==WildHarvestTask){CompleteWildHarvest();return;}

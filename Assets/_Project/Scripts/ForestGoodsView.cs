@@ -8,7 +8,7 @@ namespace Greywood
         GameObject[,] forestLeafPlants,forestHerbSprigs;
         CountySeason lastHerbSeason;
         bool herbSeasonInitialized;
-        GameObject shorelineBuiltView;
+        GameObject shorelineBuiltView,alderMapTin;
         Renderer shorelineFlag;
         Material[] shorelineFlagColors;
         Mesh HerbFlowerCluster()
@@ -82,6 +82,12 @@ namespace Greywood
                             new Vector3(.81f+.12f*(j%2),.07f,.19f),j%2==0?bark:old,j*11-12);
                 }
             }
+            var cache=new GameObject("Alderbreak trail medicine tin").transform;
+            cache.SetParent(reedwaterRoot,false);cache.localPosition=new Vector3(AlderbreakPaperMap.CacheX,-.05f,AlderbreakPaperMap.CacheZ);
+            YardProp(cache,"Plank",-.10f,0,.12f,.63f,.23f,.08f,23).name="Weathered trail marker board";
+            alderMapTin=YardProp(cache,"medical_box",.09f,.02f,-.13f,.43f,.31f,.18f,18).gameObject;
+            alderMapTin.name="Finite trail first aid tin";
+            foreach(var collider in cache.GetComponentsInChildren<Collider>(true)){collider.enabled=false;Destroy(collider);}
             var dock=new GameObject("Pond collection station").transform;dock.SetParent(reedwaterRoot,false);
             dock.localPosition=new Vector3(ForestGoods.WaterX,.055f,ForestGoods.WaterZ+.54f);
             Piece(dock,"Dipper metal body",PrimitiveType.Cylinder,new Vector3(0,.13f,0),new Vector3(.30f,.14f,.30f),metal);
@@ -118,6 +124,7 @@ namespace Greywood
         void UpdateForestGoods()
         {
             if(forestHarvest==null)return;
+            if(alderMapTin&&alderMapTin.activeSelf==game.AlderMapCollected)alderMapTin.SetActive(!game.AlderMapCollected);
             if(shorelineBuiltView)
             {
                 shorelineBuiltView.SetActive(game.shorelineStationBuilt);

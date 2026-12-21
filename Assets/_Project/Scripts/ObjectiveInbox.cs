@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap }
     public readonly struct ObjectiveInboxEntry
     {
         public readonly ObjectiveInboxKind Kind;
@@ -70,6 +70,7 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FortMission,"Fort Ashfall evacuation records",g.FortMissionLabel,Tracked(Expedition.FortMissionTracking),selection:20));
             if(g.HenReportActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.HenReport,"Rowan's orchard meal",g.HenReportLabel,Tracked(Expedition.HenReportTracking),selection:21));
+            if(g.AlderMapActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.AlderMap,"Alderbreak pencil map",g.AlderMapLabel,Tracked(Expedition.AlderMapTracking),selection:g.AlderMapChronicleIndex));
             if(g.ActiveFieldLead!=0)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FieldLead,Expedition.FieldLeadName(g.ActiveFieldLead),g.FieldLeadReady?"RETURN":"Active"));
             if(g.InezRouteActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.InezRoute,"The way out in darkness",g.InezRouteLabel,Tracked(Expedition.InezRouteTracking)));

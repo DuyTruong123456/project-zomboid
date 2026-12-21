@@ -52,6 +52,7 @@ namespace Greywood
             h.clue="The boardwalk crosses the deep stretch. From the cabin, take the south fork. If you hear a call from the woods, don't answer.";
             var supplies=h.items.Find(v=>v.kind==Fixture.Cupboard && v.state.stock>0);
             if(supplies!=null){supplies.label="Ranger emergency cache";supplies.loot=Item.Bandage;supplies.state.stock=4;}
+            AlderbreakPaperMap.InstallPaper(h);
             parcels.Add(h);
         }
         static Tree[] BuildTrees()

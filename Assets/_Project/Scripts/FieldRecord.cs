@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -64,7 +64,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -104,6 +104,8 @@ namespace Greywood
             observedInezRouteOpen=game.InezRouteActive;
             if(game.IrisDispatchActive&&!observedIrisDispatchOpen){personalPage=false;chroniclePage=true;chronicleChoice=18;irisDispatchPage=true;}
             observedIrisDispatchOpen=game.IrisDispatchActive;
+            if(game.AlderMapDiscovered&&!observedAlderMap){personalPage=false;chroniclePage=true;chronicleChoice=game.AlderMapChronicleIndex;}
+            observedAlderMap=game.AlderMapDiscovered;
         }
         void Notebook()
         {
@@ -330,7 +332,9 @@ namespace Greywood
             rows.Add((game.MarcusWatchActive&&game.tracking==Expedition.MarcusWatchTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.MarcusWatchLabel,"Marcus's watch report"));
             rows.Add((game.FortMissionActive&&game.tracking==Expedition.FortMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.FortMissionLabel,"Fort Ashfall evacuation records"));
             if(game.henReportStatus!=0)rows.Add((game.HenReportActive&&game.tracking==Expedition.HenReportTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.HenReportLabel,"Rowan's orchard meal"));
+            if(game.AlderMapDiscovered)rows.Add((game.AlderMapActive&&game.tracking==Expedition.AlderMapTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.AlderMapLabel,"Alderbreak pencil map"));
             DrawChronicleRows(x,rows);
+            if(game.AlderMapDiscovered&&chronicleChoice==game.AlderMapChronicleIndex){AlderMapNotebook(x);return;}
             if(chronicleChoice==21){HenReportNotebook(x);return;}
             if(chronicleChoice==20){FortMissionNotebook(x);return;}
             if(chronicleChoice==19){MarcusWatchNotebook(x);return;}

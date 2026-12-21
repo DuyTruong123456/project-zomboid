@@ -82,7 +82,7 @@ namespace Greywood
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
             public Transform bathWater;
-            public Transform fortDressing;
+            public Transform fortDressing,alderPaper;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -127,7 +127,7 @@ namespace Greywood
             foreach(var p in c.props)
             {
                 ReleaseFortInterior(p);ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
-                if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
+                if(p.alderPaper)Destroy(p.alderPaper.gameObject);if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
         }
@@ -370,6 +370,7 @@ namespace Greywood
         {
             string name=Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
+            if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire") p.moving=Rent(name+"Door",Vector3.zero);
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
             if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
@@ -398,6 +399,7 @@ namespace Greywood
             var hinge=Quaternion.Euler(0,-102*t,0);
             var m=p.model;
             m.gameObject.SetActive(!s.removed && !(s.broken && o.Passage));
+            if(p.alderPaper){m.gameObject.SetActive(false);p.alderPaper.gameObject.SetActive(!s.removed);p.alderPaper.SetPositionAndRotation(pos+Vector3.back*.075f,Quaternion.identity);}
             if(f is Fixture.Door or Fixture.InnerDoor)
             {
                 pos+=Vector3.left*.9f+hinge*Vector3.right*.9f;q=hinge;
@@ -585,7 +587,7 @@ namespace Greywood
                     else
                     {
                         HideInteriorLamp(p);HidePassageCondition(p);
-                        if(p.gate)p.gate.gameObject.SetActive(false);p.model.gameObject.SetActive(false);
+                        if(p.alderPaper)p.alderPaper.gameObject.SetActive(false);if(p.gate)p.gate.gameObject.SetActive(false);p.model.gameObject.SetActive(false);
                         if(p.moving)p.moving.gameObject.SetActive(false);
                         if(p.content)p.content.gameObject.SetActive(false);
                         if(p.board)p.board.gameObject.SetActive(false);
