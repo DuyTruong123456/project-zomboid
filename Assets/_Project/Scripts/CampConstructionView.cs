@@ -31,6 +31,18 @@ namespace Greywood
                 if(site.kind==Facility.Fence)Part("Fallen fence lap",.09f,.13f,-.32f,1.30f,.12f,.22f,board,3);
                 return;
             }
+            if(site.kind==Facility.Collector)
+            {
+                Part("Collector support boards",0,.08f,0,.95f,.12f,.83f,board);
+                if(look==CampBuildLook.MaterialsSet)
+                    Part("Unfitted catchment sheet",0,.17f,0,.70f,.09f,.69f,metal,7);
+                else
+                {
+                    YardProp(root,"Barrel_01",0,.05f,0,.82f,.82f,1);
+                    if(look==CampBuildLook.FinalFit)CollectorFunnel(root,0,1.05f,0,8);
+                }
+                return;
+            }
             bool fence=site.kind==Facility.Fence,mechanical=site.kind==Facility.Generator;
             if(fence)
             {

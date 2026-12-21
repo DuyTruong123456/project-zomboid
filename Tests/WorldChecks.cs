@@ -146,8 +146,23 @@ public static class WorldChecks
         Check(GutterRunoffAppearance.FullCap==3&&GutterRunoffAppearance.EconomyCap==1,"bounded shared stream slots");
         Console.WriteLine("Gutter runoff: actual Hazel worn span and Bell intact shoe, real rain/visibility and pool caps");
     }
+    static void CollectorDetail()
+    {
+        var g=new Expedition{day=1,minutes=450,scares=false};g.Claim();g.Claim();g.camp.nextRaid=99;
+        var s=new Installation{kind=Facility.Collector,bay=7,work=25};
+        Check(CampConstructionAppearance.Look(s)==CampBuildLook.MaterialsSet&&!CollectorAppearance.Gauge(s),"unbuilt true collector has no finite gauge");
+        s.work=12;Check(CampConstructionAppearance.Look(s)==CampBuildLook.Framework,"actual intermediate committed collector");
+        s.work=5;Check(CampConstructionAppearance.Look(s)==CampBuildLook.FinalFit,"actual final collector fit");
+        s.work=0;g.camp.sites.Add(s);g.camp.raw=0;
+        Check(CollectorAppearance.Gauge(s)&&CollectorAppearance.Fill(g.camp)==0&&g.camp.Tank==14,"actual ready empty finite raw tank");
+        g.Advance(35);Check(g.camp.raw>0&&CollectorAppearance.Fill(g.camp)==g.camp.raw/14f,"actual real rain production shown");
+        g.camp.raw=g.camp.Tank;Check(CollectorAppearance.Fill(g.camp)==1,"actual full reserved tank");
+        s.hp=0;Check(!CollectorAppearance.Gauge(s)&&CampConstructionAppearance.Look(s)==CampBuildLook.Wreck,"actual failed collector shows no operational gauge");
+        Console.WriteLine("Collector detail: actual phased installation, finite real rain production, fill and destroyed states");
+    }
     public static void Run()
     {
+        CollectorDetail();
         GutterRunoff();
         SeasonalBirches();
         PoliceInteriors();

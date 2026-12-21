@@ -9,6 +9,7 @@ namespace Greywood
     {
         readonly Material paint;
         public Material BaseFinish=>paint;
+        public Material CollectorHardware=>Surface("Pipe",0);
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);

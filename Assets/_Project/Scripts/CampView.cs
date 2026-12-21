@@ -25,7 +25,10 @@ namespace Greywood
             return holder;
         }
         Transform FacilityModel(Installation site,bool preview,Settlement owner)
+            =>FacilityModelWithCollector(site,preview,owner,out _);
+        Transform FacilityModelWithCollector(Installation site,bool preview,Settlement owner,out CollectorRig collector)
         {
+            collector=null;
             var root=new GameObject("Bay "+(site.bay+1)+" "+site.Plan.name).transform;
             root.position=new Vector3(site.X,-.095f,site.Z);
             root.rotation=Quaternion.Euler(0,site.turn*90,0);
@@ -48,11 +51,15 @@ namespace Greywood
                     YardProp(root,"Plank",.77f*side,0,0,.08f,1,.2f);}
                 GardenDetail(root,site);
             }
-            else if(site.kind==Facility.Collector || site.kind==Facility.Filter)
+            else if(site.kind==Facility.Collector)
+            {
+                collector=BuildCollector(root,site,!preview);
+                UpdateCollector(collector,owner,true);
+            }
+            else if(site.kind==Facility.Filter)
             {
                 YardProp(root,"Barrel_01",0,0,0,.82f,.82f,1);
-                if(site.kind==Facility.Filter)YardProp(root,"Basin",0,1,0,.74f,.63f,.21f);
-                else for(int i=0;i<6;i++)YardProp(root,i<6*owner.raw/owner.Tank?"Water":"Scrap",.43f,.14f+i*.13f,0,.07f,.18f,.085f);
+                YardProp(root,"Basin",0,1,0,.74f,.63f,.21f);
             }
             else
             {
@@ -91,7 +98,7 @@ namespace Greywood
             {
                 drawnCamp=c;previewKey=-1;
                 foreach(var actor in neighbors)actor?.Reset();
-                for(int i=0;i<yard.Length;i++){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;if(yard[i])Destroy(yard[i].gameObject);yard[i]=null;}
+                for(int i=0;i<yard.Length;i++){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;yardCollectors[i]=null;if(yard[i])Destroy(yard[i].gameObject);yard[i]=null;}
             }
             bool local=game.level==0 && game.Range(0,0)<31 && (inRun || smoke);
             if(local && !standpipe)
@@ -116,21 +123,22 @@ namespace Greywood
               for(int i=offset;i<offset+18;i++)
               {
                 var s=owner.At(i-offset);
-                if(s==null){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
-                int key=(int)s.kind*10000+s.rank*1000+(s.Ready?100:0)+(s.kind==Facility.Collector?6*owner.raw/owner.Tank:s.Stage*10+s.crop);
+                if(s==null){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;yardCollectors[i]=null;if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
+                int key=(int)s.kind*10000+s.rank*1000+(s.Ready?100:0)+(s.kind==Facility.Collector?0:s.Stage*10+s.crop);
                 key+=CampConstructionAppearance.VisualKey(s,economy);
                 if(s.kind==Facility.Garden)key=900000000+s.rank*10000+(s.Ready?5000:0)+GardenAppearance.Key(s,economy);
                 if(s==game.MercyClinicStation)key+=1000000+(game.mercyClinicPending?1000000:0)+(owner.stores.Count(Item.Bandage)>0?2000000:0)+(owner.stores.Count(Item.Antiseptic)>0?4000000:0);
                 if(nearby && (!yard[i] || yardShape[i]!=key))
                 {
-                    ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;
+                    ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;yardCollectors[i]=null;
                     if(yard[i]){yard[i].gameObject.SetActive(false);Destroy(yard[i].gameObject);}
-                    yard[i]=FacilityModel(s,false,owner);yardShape[i]=key;
+                    yard[i]=FacilityModelWithCollector(s,false,owner,out yardCollectors[i]);yardShape[i]=key;
                     if(s.kind==Facility.Generator&&s.Ready)
                         yardGeneratorDetails[i]=BuildGeneratorService(yard[i],yard[i].Find("portable_generator group"),owner.id*31+s.bay);
                 }
                 if(yard[i])yard[i].gameObject.SetActive(nearby);
                 UpdateGeneratorService(yardGeneratorDetails[i],GeneratorServiceAppearance.CampLook(s,owner),nearby);
+                UpdateCollector(yardCollectors[i],owner,nearby);
               }
             }
             for(int i=0;i<c.people.Count;i++)
