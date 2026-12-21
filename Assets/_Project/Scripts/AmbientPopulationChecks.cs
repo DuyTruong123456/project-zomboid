@@ -12,15 +12,48 @@ namespace Greywood
             g.Refresh(true);g.Travel(0);g.Plant();
         }
         public static int DistrictCount(Expedition g,int d)=>g.enemies.FindAll(e=>e.id>=1000+d*20&&e.id<1020+d*20).Count;
-        public static Expedition Distant(AmbientPopulation population,out int source)
+        public static Expedition Distant(AmbientPopulation population,out int source,int code=0)
         {
-            var g=new Expedition{ambientPopulation=population,scares=true,silence=999,minutes=740};g.enemies.Clear();
+            var g=new Expedition{ambientPopulation=population,roamingLayoutCode=code,scares=true,silence=999,minutes=740};g.enemies.Clear();
             g.Refresh(true);g.Travel(0);
             // Actual existing loud fictional game sound, no new spawner.
             g.Noise(0,0,40,"clatter");g.Noise(0,0,40,"clatter");g.Advance(20);
             source=-1;for(int d=0;d<9;d++)if(d!=4&&g.DistrictMaterialized(d)&&!g.explored.Contains(d)){source=d;break;}
             Need(source>=0,"actual adjacent offscreen reserve mobilized");
             return g;
+        }
+        public static void RoamingCodes()
+        {
+            int changed=0,total=0;
+            var a=Start(AmbientPopulation.Crowded);a.roamingLayoutCode=123456;
+            var b=Start(AmbientPopulation.Crowded);b.roamingLayoutCode=123456;
+            var c=Start(AmbientPopulation.Crowded);c.roamingLayoutCode=654321;
+            var legacy=Start(AmbientPopulation.Crowded);
+            for(int d=0;d<9;d++)
+            {
+                Discover(a,d);Discover(b,d);Discover(c,d);Discover(legacy,d);
+                Need(DistrictCount(a,d)==DistrictCount(b,d)&&DistrictCount(a,d)==DistrictCount(c,d)&&DistrictCount(a,d)==a.ConfiguredReserveCount(d),"actual finite population count unchanged by code");
+                for(int i=0;i<AmbientPopulationRules.MaxSlots(d);i++)
+                {
+                    int id=1000+d*20+i;var x=a.enemies.Find(e=>e.id==id);var y=b.enemies.Find(e=>e.id==id);var z=c.enemies.Find(e=>e.id==id);var old=legacy.enemies.Find(e=>e.id==id);
+                    if(x==null)continue;
+                    total++;Need(y!=null&&z!=null&&old!=null&&x.x==y.x&&x.z==y.z&&x.hp==old.hp,"same exact code and approach deterministic, original actor identity and stats");
+                    if(AmbientPopulationRules.OrdinarySlot(d,i))
+                    {
+                        if(x.x!=z.x||x.z!=z.z)changed++;
+                        Need(County.Zone(x.x,x.z)==d&&a.Range(x.x,x.z)>=12&&!a.obstacles.Exists(q=>q.Overlaps(x.x,x.z)),"real safe seeded placement inside actual district "+d+"/"+id+" position "+x.x+","+x.z+" actual zone "+County.Zone(x.x,x.z)+" range "+a.Range(x.x,x.z)+" obstructed "+a.obstacles.Exists(q=>q.Overlaps(x.x,x.z))+" original "+old.x+","+old.z);
+                    }
+                    else Need(x.x==old.x&&x.z==old.z&&z.x==old.x&&z.z==old.z,"special original coordinates unchanged");
+                }
+            }
+            Need(total==57&&changed>=12,"actual same county has distinct ordinary approach layout");
+            var seen=new HashSet<int>();for(int i=0;i<54;i++)Need(seen.Add(AmbientPopulationRules.RoadCandidate(123456,0,0,i)),"seed reorders all 54 safe search slots exactly once");
+            var distant=Distant(AmbientPopulation.Crowded,out int source,123456);
+            int count=DistrictCount(distant,source);
+            Need(count==distant.ConfiguredReserveCount(source)&&distant.RegionalMoving(4)>0,"actual seeded offscreen reserve still uses real migration");
+            Discover(distant,source);Need(DistrictCount(distant,source)==count,"seeded distant identities never duplicate");
+            a.roamingLayoutCode=-4;Need(a.RoamingLayoutCode==0,"invalid code normalizes original");
+            Console.WriteLine("Roaming layout codes: same-code actual identity positions, different-code ordinary variation, finite original budget, safe road geometry and special slots retained");
         }
         public static void Run()
         {
@@ -67,6 +100,7 @@ namespace Greywood
             }
             var legacy=Start((AmbientPopulation)99);
             Need(legacy.PopulationPreset==AmbientPopulation.Standard&&legacy.ConfiguredReserveCount(2)==County.Density[2],"legacy/invalid preset falls back to standard");
+            RoamingCodes();
             Console.WriteLine("Ambient population: actual Standard 43 / Sparse 33 / Crowded 57 outlying reserves, initial/special actors unchanged, safe extra positions, no replacement, real offscreen migration and legacy default passed");
         }
     }

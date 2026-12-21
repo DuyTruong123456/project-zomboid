@@ -4,6 +4,20 @@ using UnityEngine;
 public sealed class AmbientPopulationTests
 {
     [Test] public void ActualDistrictBudgetsAndMigration()=>AmbientPopulationChecks.Run();
+    [Test] public void ActualRoamingCodeAndDiscoveredActorsPersist()
+    {
+        var g=AmbientPopulationChecks.Start(AmbientPopulation.Crowded);g.roamingLayoutCode=123456;
+        AmbientPopulationChecks.Discover(g,2);int n=AmbientPopulationChecks.DistrictCount(g,2);
+        string path=System.IO.Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.AreEqual(123456,copy.RoamingLayoutCode);Assert.AreEqual(n,AmbientPopulationChecks.DistrictCount(copy,2));
+            AmbientPopulationChecks.Discover(copy,4);AmbientPopulationChecks.Discover(copy,2);
+            Assert.AreEqual(n,AmbientPopulationChecks.DistrictCount(copy,2));Assert.AreEqual(0,copy.DistrictReserveRemaining(2));
+        }
+        finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
+    }
     [Test] public void NewGameSettingAndMaterializedIdentityPersist()
     {
         foreach(AmbientPopulation mode in new[]{AmbientPopulation.Sparse,AmbientPopulation.Crowded})

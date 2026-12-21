@@ -6,6 +6,21 @@ namespace Greywood
         public const int Count=3;
         public static AmbientPopulation Normalize(AmbientPopulation value)=>(uint)value<Count?value:AmbientPopulation.Standard;
         static bool Ordinary(int index)=>index%4!=1&&index!=3&&index!=5;
+        public static bool OrdinarySlot(int district,int index)=>district>=0&&district<County.Density.Length&&index>=0&&
+            (index>=County.Density[district]||Ordinary(index));
+        // Permute all 54 existing safe road search candidates, not enemy
+        // identities, budgets or special encounters. Code zero is exact old order.
+        public static int RoadCandidate(int code,int district,int actor,int step)
+        {
+            if(code<=0||!OrdinarySlot(district,actor))return step;
+            unchecked
+            {
+                uint x=(uint)code*0x9e3779b9u^(uint)district*0x85ebca6bu^(uint)actor*0xc2b2ae35u;
+                x=(x^(x>>16))*0x7feb352du;x=(x^(x>>15))*0x846ca68bu;x^=x>>16;
+                return ((int)(x%54)+step*5)%54;
+            }
+        }
+
         public static int MaxSlots(int district)
         {
             if(district<0||district>=County.Density.Length)return 0;
@@ -39,6 +54,8 @@ namespace Greywood
     {
         // Set only during New Game; default zero matches every old save.
         public AmbientPopulation ambientPopulation;
+        public int roamingLayoutCode;
+        public int RoamingLayoutCode=>ChallengeStarts.LayoutCode(roamingLayoutCode);
         public AmbientPopulation PopulationPreset=>AmbientPopulationRules.Normalize(ambientPopulation);
         public int ConfiguredReserveCount(int district)=>AmbientPopulationRules.Budget(district,PopulationPreset);
         bool ReserveIncludes(int district,int index)=>AmbientPopulationRules.Includes(district,index,PopulationPreset);

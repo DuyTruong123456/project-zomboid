@@ -470,6 +470,9 @@ namespace Greywood
             ["Last sleep"]="Giấc ngủ gần nhất",["Restful sleep"]="Ngủ ngon",["Restless sleep"]="Ngủ không sâu",["Uncomfortable sleep"]="Ngủ không thoải mái",
             ["Rested, but sleep was uncomfortable"]="Đã nghỉ, nhưng giấc ngủ không thoải mái",
             ["Challenge start"]="Thử thách khởi đầu",
+            ["Roaming code"]="Mã xác sống lang thang",
+            ["Roaming code (0 = classic)"]="Mã đi lang thang (0 = gốc)",
+
             ["Compost only an empty garden bed"]="Chỉ ủ phân ở luống chưa trồng",
             ["Soil is already full"]="Đất đã đủ dinh dưỡng",
             ["Stand beside a safe garden bed"]="Đứng cạnh luống đất an toàn",

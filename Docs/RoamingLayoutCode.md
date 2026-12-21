@@ -1,0 +1,3 @@
+# Optional deterministic ordinary roaming layout code
+
+The new-game roaming code independently reorders the existing 54 checked road candidate positions for ordinary ambient walkers. Code zero reproduces original placement. The same chosen code and approach reproduce the same available real positions; different codes vary normal walkers. The world map, finite regional population budget, mission special actors, ambient density option, combat stats, and original identity/one-time migration invariant remain unchanged. Actual county collision clearance and distance from the observing player are checked; if no valid alternative exists, an existing baseline slot uses its original behavior. The code is saved and shown in the bilingual setup/load summary.

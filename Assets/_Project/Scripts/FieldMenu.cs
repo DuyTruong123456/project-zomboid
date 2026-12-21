@@ -7,7 +7,8 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         int latest,levelIndex,settingsPage;
-        string nameField="Morgan", scavengedCodeField="0";
+        string nameField="Morgan", scavengedCodeField="0",roamingCodeField="0";
+        int SelectedRoamingCode=>int.TryParse(roamingCodeField,out int code)?ChallengeStarts.LayoutCode(code):0;
         int SelectedScavengedCode=>int.TryParse(scavengedCodeField,out int code)?ChallengeStarts.LayoutCode(code):0;
         bool scareMode=true;
         StartChallenge selectedStartChallenge=StartChallenge.Standard;
@@ -30,7 +31,7 @@ namespace Greywood
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
                 if(stamp>last){last=stamp;latest=i;}
-                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.PopulationPreset==AmbientPopulation.Standard?"":Tr(AmbientPopulationRules.Name(g.PopulationPreset))+"   ")}{(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+(g.StartPreset==StartChallenge.ScavengedHomes&&g.scavengedLayoutCode>0?" #"+g.scavengedLayoutCode:"")+"   ")}{(g.ExplicitClimate!=ArrivalClimate.Original?Tr(ArrivalClimates.Name(g.ExplicitClimate))+"   ":"")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
+                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.PopulationPreset==AmbientPopulation.Standard?"":Tr(AmbientPopulationRules.Name(g.PopulationPreset))+"   ")}{(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+(g.StartPreset==StartChallenge.ScavengedHomes&&g.scavengedLayoutCode>0?" #"+g.scavengedLayoutCode:"")+"   ")}{(g.ExplicitClimate!=ArrivalClimate.Original?Tr(ArrivalClimates.Name(g.ExplicitClimate))+"   ":"")}{(g.RoamingLayoutCode>0?Tr("Roaming code")+" #"+g.RoamingLayoutCode+"   ":"")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
             }
         }
         void Menu()
@@ -49,7 +50,7 @@ namespace Greywood
                 {
                     if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
                     if(latest==0)Text(x,350,357,"No living survivors",17,Green);
-                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedClimate=ArrivalClimate.Original;selectedPopulation=AmbientPopulation.Standard;scavengedCodeField="0";slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
+                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedClimate=ArrivalClimate.Original;selectedPopulation=AmbientPopulation.Standard;scavengedCodeField="0";roamingCodeField="0";slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
                     if(Button(x,459,361,"Load game"))Show(ScreenMode.Load);
                     if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
                     if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
@@ -128,7 +129,12 @@ namespace Greywood
                 }
                 Text(x,604,450,ChallengeStarts.Description(supply),14,Green,44);
                 Text(x+472,604,442,ArrivalClimates.Description(MenuClimate),15,Green,27);
-                Text(x+472,633,442,"Season changes climate, not story or survival days.",13,Green,30);
+                Text(x+472,629,442,"Season changes climate, not story or survival days.",12,Green,18);
+                Text(x+472,650,238,"Roaming code (0 = classic)",14,Gold,22);
+                string roaming=GUI.TextField(new Rect(x+713,647,95,28),roamingCodeField,6,entry);
+                var roamDigits=new System.Text.StringBuilder(6);foreach(char c in roaming)if(c>='0'&&c<='9')roamDigits.Append(c);
+                roamingCodeField=roamDigits.ToString();
+                if(Button(x+814,647,100,"Shuffle",false,27,13))roamingCodeField=UnityEngine.Random.Range(1,ChallengeStarts.LayoutCodeMax+1).ToString();
                 if(supply==StartChallenge.ScavengedHomes)
                 {
                     Text(x,650,260,"Layout code (0 = classic)",14,Gold,22);

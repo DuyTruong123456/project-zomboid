@@ -23,13 +23,18 @@ namespace Greywood
             if(DistrictMaterialized(district))return;
             // Keep the original authored first-visit positions for ordinary
             // discovery. Already mobilized reserve IDs are never duplicated.
+            if(RoamingLayoutCode>0)MigrationObstacles();
+            var staged=new List<Infected>();
             for(int i=0;i<County.Density[district]&&enemies.Count<512;i++)
             {
                 if(!ReserveIncludes(district,i))continue;
                 int id=1000+district*20+i;if(enemies.Exists(e=>e.id==id))continue;
                 float x=(district%3-1)*60+3,z=(district/3-1)*60-21+4.4f*i;
                 if(Range(x,z)<9)z+=(z<Z?-11:11);
-                z=Math.Max(-88,Math.Min(88,z));enemies.Add(BaselineInfected(district,i,x,z));
+                z=Math.Max(-88,Math.Min(88,z));
+                if(RoamingLayoutCode>0&&AmbientPopulationRules.OrdinarySlot(district,i)&&
+                    TryReservePoint(district,i,12,staged,out float sx,out float sz,localClear:true)){x=sx;z=sz;}
+                var actor=BaselineInfected(district,i,x,z);enemies.Add(actor);staged.Add(actor);
             }
             if(PopulationPreset==AmbientPopulation.Crowded)
             {
@@ -42,13 +47,13 @@ namespace Greywood
                 for(int i=County.Density[district];i<AmbientPopulationRules.MaxSlots(district)&&enemies.Count+extras.Count<512;i++)
                 {
                     if(!ReserveIncludes(district,i)||enemies.Exists(e=>e.id==1000+district*20+i))continue;
-                    if(TryReservePoint(district,i,12,extras,out float x,out float z))extras.Add(BaselineInfected(district,i,x,z));
+                    if(TryReservePoint(district,i,12,extras,out float x,out float z,localClear:RoamingLayoutCode>0))extras.Add(BaselineInfected(district,i,x,z));
                 }
                 enemies.AddRange(extras);
             }
             districtReserveMask|=1<<district;
         }
-        bool TryReservePoint(int district,int i,float minRange,List<Infected> staged,out float px,out float pz)
+        bool TryReservePoint(int district,int i,float minRange,List<Infected> staged,out float px,out float pz,bool localClear=false)
         {
             float centerX=(district%3-1)*60,centerZ=(district/3-1)*60,lane=centerX,best=float.MaxValue;
             foreach(int road in County.RoadsX)
@@ -57,14 +62,15 @@ namespace Greywood
                 float distance=Math.Abs(road-centerX);
                 if(distance<best){lane=road;best=distance;}
             }
-            for(int j=0;j<54;j++)
+            for(int attempt=0;attempt<54;attempt++)
             {
+                int j=AmbientPopulationRules.RoadCandidate(RoamingLayoutCode,district,i,attempt);
                 int row=j/3,lateral=j%3-1;float offset=row%2==0?-(row/2)*1.45f:(row+1)/2*1.45f;
                 // Keep extra slots within existing district bounds before
                 // searching local offsets; all baseline positions unchanged.
                 float rowZ=i<County.Density[district]?centerZ-21+4.4f*i:centerZ+18-(i-County.Density[district])*5.5f;
                 float x=lane+lateral*1.1f+(i%2==0?.46f:-.46f),z=rowZ+offset;
-                if(County.Zone(x,z)!=district||Range(x,z)<minRange||!MigrationClear(x,z,x,z)||
+                if(County.Zone(x,z)!=district||Range(x,z)<minRange||!MigrationClear(x,z,x,z)||localClear&&!Free(x,z)||
                     enemies.Exists(e=>e.hp>0&&e.level==0&&Distance(x,z,e.x,e.z)<1.05f)||
                     staged.Exists(e=>Distance(x,z,e.x,e.z)<1.05f))continue;
                 px=x;pz=z;return true;
