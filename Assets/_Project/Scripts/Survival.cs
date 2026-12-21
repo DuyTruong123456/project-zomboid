@@ -3,7 +3,7 @@ namespace Greywood
 {
     public enum Item { Food,Water,Bandage,Wood,Ammo,Kit,Cloth,Parts,Herbs,Radio,Axe,Antiseptic,Knife,Spear,Hammer,Journal,Fuel,Coat,Rucksack,Helmet,Jeans,Boots,Belt,Torch,Ration,Cell,Fish,Apple,Venison,Rifle,RifleAmmo,SignalCharge }
     [Serializable]
-    public sealed class Pack
+    public sealed partial class Pack
     {
         public int[] ids=new int[12],counts=new int[12];
         public int limit=24;

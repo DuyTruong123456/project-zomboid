@@ -11,6 +11,11 @@ namespace Greywood
         {
             cargo=false;repairPart=0;inspecting=v;motorNote="";Show(ScreenMode.Vehicle);
         }
+        void SortVisibleVehicleInventory(bool trunk,PackSortMode order)
+        {
+            motorNote=game.SortVehicleInventory(inspecting,trunk,order);
+            selected=drag=dropConfirm=-1;split=false;
+        }
         void RoadPanel()
         {
             var v=inspecting;float x=w/2-471;
@@ -32,7 +37,11 @@ namespace Greywood
                         {motorNote=game.Cargo(v,column==1,k);return;}
                     }
                 }
-                if(Button(x,555,228,"Inspection")){cargo=false;motorNote="";}
+                if(Button(x,555,155,"Inspection")){cargo=false;motorNote="";}
+                if(Button(x+164,555,173,"Pack category",false,48,14)){SortVisibleVehicleInventory(false,PackSortMode.Category);return;}
+                if(Button(x+346,555,173,"Pack oldest food",false,48,14)){SortVisibleVehicleInventory(false,PackSortMode.OldestFood);return;}
+                if(Button(x+528,555,173,"Cargo category",false,48,14)){SortVisibleVehicleInventory(true,PackSortMode.Category);return;}
+                if(Button(x+710,555,173,"Cargo oldest food",false,48,14)){SortVisibleVehicleInventory(true,PackSortMode.OldestFood);return;}
                 Text(x,636,850,motorNote==""?"Select a stack to move one item":motorNote,17,Green);return;
             }
             for(int i=0;i<10;i++)

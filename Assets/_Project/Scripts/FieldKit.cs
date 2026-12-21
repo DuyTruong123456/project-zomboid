@@ -93,6 +93,13 @@ namespace Greywood
         {
             GUI.DrawTexture(new Rect(x,y,size,size),catalog.icons[id],ScaleMode.ScaleToFit,true);
         }
+        void SortVisibleInventory(PackSortMode order)
+        {
+            string result=game.SortInventory(storage,order);
+            // A sorting operation invalidates displayed slot selection. Never
+            // let a prior drop confirmation, split or drag act on a new item.
+            selected=drag=dropConfirm=-1;split=false;game.Tell(result);
+        }
         void Inventory()
         {
             float x=w/2-490;
@@ -101,7 +108,9 @@ namespace Greywood
             bool depot=game.Depot;
             if(!depot)storage=false;
             var pack=storage?game.Stores:game.bag;
-            Text(x,72,560,(storage?Tr("Locker").ToUpper():Tr("Field pack").ToUpper())+"   /   "+pack.Load+" / "+pack.limit+" kg",25,Gold);
+            Text(x,72,348,(storage?Tr("Locker").ToUpper():Tr("Field pack").ToUpper())+"   /   "+pack.Load+" / "+pack.limit+" kg",25,Gold);
+            if(Button(x+354,70,124,"Sort category",false,38,14)){SortVisibleInventory(PackSortMode.Category);return;}
+            if(Button(x+486,70,126,"Oldest food first",false,38,14)){SortVisibleInventory(PackSortMode.OldestFood);return;}
             Text(x+862,70,116,pack.Load*100/pack.limit+"%",20,pack.Load>=pack.limit?Red:Green);
             Panel(new Rect(x,113,570f*pack.Load/pack.limit,4),Tint(Gold));
             if(Button(x+620,64,225,work?"Equipment":"Crafting ledger"))
