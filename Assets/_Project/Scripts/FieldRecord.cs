@@ -45,6 +45,7 @@ namespace Greywood
             EnsurePortraitTarget();
             bool closeFace=previewGeneration>=0&&characterPreviewClose;
             SetPortraitCloseFill(closeFace);
+            if(closeFace&&previewOrigin==SurvivorOrigin.Morgan)SetMorganNeckFill();
             portraitCamera.orthographicSize=closeFace?.30f:fullBody?1.04f:.54f;
             portraitLayers=survivor.FramePortrait(portraitCamera,fullBody:fullBody,captureLayers:true,faceDetail:closeFace,faceAngle:characterPreviewAngle);
             SetPortraitStudio(true);

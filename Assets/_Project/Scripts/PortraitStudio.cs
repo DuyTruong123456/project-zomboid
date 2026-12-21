@@ -74,6 +74,14 @@ namespace Greywood
                 grade.postExposure.Override(fillMode?PortraitLightBalance.CloseExposure:PortraitLightBalance.FullExposure);
             }
         }
+        void SetMorganNeckFill()
+        {
+            if(portraitStudioLights==null||portraitStudioLights.Length<3)return;
+            var fill=portraitStudioLights[1];
+            var at=new Vector3(PortraitLightBalance.MorganFillX,PortraitLightBalance.MorganFillY,PortraitLightBalance.MorganFillZ);
+            fill.transform.localPosition=at;
+            fill.transform.localRotation=Quaternion.LookRotation(new Vector3(0,PortraitLightBalance.MorganFillAimY,PortraitLightBalance.MorganFillAimZ)-at,Vector3.up);
+        }
         void EnsurePortraitTarget()
         {
             int width=PortraitTargetWidth;

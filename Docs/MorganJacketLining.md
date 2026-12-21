@@ -1,0 +1,16 @@
+# Morgan's original travel jacket
+The actual close portrait at Dec22-WeatheredCounty showed severe dark neck/chest and black crushed jacket trim. Original fitted shirt/tee geometry is not a validated under-jacket layer: front-ray source fit probes identify protrusions and skin intersections, and a full stack introduces sleeve/collar conflicts. No extra garment is enabled. The original jacket, body/skin, face/blink, skeleton, gait, wardrobe count, equipment and game balance remain.
+
+Instead, the genuine source jacket diffuse includes almost-black neck/cuff regions and a separate authored lining mask. Our CC0-source conversion recovers a restrained matte dyed textile value only within the actual UV-supported dark and lining areas. Exact original diffuse and normal bytes are verified against pinned source. 27,096 of 1,015,808 atlas pixels changed, maximum 56 channel levels; all unsupported pixels remain byte-equivalent after decoding. The original existing fabric normal and original skin material remain. Morgan's indexed renderer property block points to one cached corrected albedo; shared material, other origins and NPCs are unchanged, and actual wet/dry cache retains this exact texture.
+
+For the actual close portrait only, re-aim the existing neutral fill lower and nearer the optical axis to illuminate his open-neck garment and skin, with original intensity and color, same three scoped lights, no emission, new light, global scene changes or portrait overlays. Other roles and full/field-record portraits retain existing lighting. No claims of new geometry.
+
+Source: already credited [pinned CharacterCreator generated CC0 assets](https://github.com/kblood/CharacterCreator/tree/e41b9b4368fe923ea2d83e4e635b898ce233d815/output). Reproduce using own `Tools/Art/morgan_jacket_lining.py` and local original GLB directory. No download or new artist code.
+
+```
+jacket source 22c489abb90fa3af3381948a91016ae2fa5dc5ab1c1152721527ac74c70e9dbd albedo 1ccee8560cd55be906022423f27a779604a3c41a94f71618c76f976786d80afd normal e05b373b6240023e6cd8e12a17f6723c8922326eaef98cf393ae9d9a699591b5 authored lining 3116234920a23d8b63682d9d243c43bf2ae51af558515362dfd33df00e0a6e2a
+UV-supported changed pixels 27096 / 1015808 hard-dark pixels 7488 max delta 56.0 output 983865b33395ef0ce525670699fd3715fbae015844c36c9fc808ce8625daf22f
+```
+
+## Verification
+Full direct model regression and modern standalone runtime/focused test compile pass in the isolated draft. Actual Unity test validates original skinned mesh/normal/shared material, actual new indexed texture, dry/soaked transition, switching and restoring Morgan, NPC isolation, and the three actual scoped portrait lights reset. Native standalone `-morganLiningSmoke` captures five real views (MorganLiningFullOutfit, MorganLiningCloseFront, MorganLiningCloseLeft, MorganLiningCloseRight, MorganLiningActualRecord). Compare the close front with Dec22-WeatheredCounty's MorganRefinedCloseFront: visible collar lining and more naturally illuminated neck, no blown highlights or fake glow. Side angles should retain face shape and no new clipping. Native visual acceptance pending integration; if close fill worsens the actual image, retain material and revert the independent studio adjustment.
