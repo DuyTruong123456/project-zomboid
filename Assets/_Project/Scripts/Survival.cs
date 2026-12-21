@@ -192,7 +192,7 @@ namespace Greywood
                     c.fuel=Math.Max(0,c.fuel-used);
                     c.on=c.fuel>0;c.expires=c.on?c.expires+used*180:0;
                 }
-            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);
+            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);CheckResponseEngine(false);
             hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
             thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);
@@ -213,7 +213,7 @@ namespace Greywood
             {
                 case Item.Ration:
                     int meal=selectedSlot>=0&&selectedSlot<12&&bag.ids[selectedSlot]==(int)Item.Ration&&bag.counts[selectedSlot]>0?selectedSlot:bag.OldestMealSlot();
-                    hunger=Math.Max(0,hunger-(bag.MealFresh(meal,MealNow)?68:19));
+                    hunger=Math.Max(0,hunger-(bag.MealFresh(meal,MealNow)?FreshMealHungerRelief:19));
                     bag.RemoveAt(meal);Tell("Used Meal");return;
                 case Item.Food: hunger=Math.Max(0,hunger-44); break;
                 case Item.Water: thirst=Math.Max(0,thirst-55); break;

@@ -10,6 +10,10 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool responseEngineSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-responseEngineSmoke");
+            bool residentWaterBreakSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentWaterBreakSmoke");
+            bool nutritionTalentSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-nutritionTalentSmoke");
+            bool craftedAccessoriesSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-craftedAccessoriesSmoke");
             bool characterPhysiqueSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-characterPhysiqueSmoke");
             bool readingCornerSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-readingCornerSmoke");
             bool residentSocialSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentSocialSmoke");
@@ -117,7 +121,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -153,6 +157,68 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(responseEngineSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Response engine smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                void At(int l,float x,float z){g.level=l;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Progress();}
+                void Use(Fitting o,string a){At(o.house.Level,o.X,o.Z-.65f);g.Act(o,a);}
+                var fireSite=g.ByKey(Parcel.FireStation);var tower=fireSite.above;Use(fireSite.Find(Fixture.Note),"Inspect");Use(fireSite.Find(Fixture.Panel),"Switch on");Use(fireSite.items.Find(o=>o.label==Parcel.WaterManifold),"Charge water main");Use(tower.items.Find(o=>o.label==Parcel.Dormitory),"Release");
+                Require(g.fireCrewCall&&g.fireWaterOnline&&!tower.items.Find(o=>o.label==Parcel.Dormitory).Solid,"actual track and rescue release");At(0,fireSite.x,fireSite.z);g.Establish();var home=g.Current;home.nextRaid=99;
+                var p=g.ResponseMateo;At(p.level,p.x,p.z-.35f);g.Recruit(p,"Talk");Require(g.Recruit(p,"Help")=="Ready to travel","actual paid rescue");g.Recruit(p,"Follow");p.level=0;p.x=home.GateX;p.z=home.GateZ;At(0,home.GateX,home.GateZ);
+                for(int i=0;i<90&&!p.joined;i++)g.Step(0,0,false,false,false,1f/30);
+                At(0,p.x+.7f,p.z);Require(p.joined&&g.ResponseEngineActive&&g.TrackResponseEngine(),"actual local response request");Enter(g);Show(ScreenMode.Journal);yield return null;chroniclePage=true;personalPage=false;chronicleChoice=13;yield return Capture("MateoEngineRequest",.13f);Show(ScreenMode.Play);
+                var truck=g.ResponseEngine;var tool=tower.items.Find(o=>o.label=="Rescue tools");Use(tool,"Open");Use(tool,"Search");g.Travel(4);Use(tool,"Take");At(0,truck.x+1.83f,truck.z+.22f);
+                Require(g.Service(truck,"Fix",0)=="Need 2 scrap"&&truck.parts[0]==16,"no free engine repair");int slot=System.Array.IndexOf(truck.trunk.ids,(int)Item.Parts);
+                Require(g.Cargo(truck,true,slot)=="Took Scrap"&&g.Cargo(truck,true,slot)=="Took Scrap"&&truck.trunk.Count(Item.Parts)==0,"real finite trunk cargo");
+                Require(g.Service(truck,"Fix",0).Contains("serviced")&&truck.parts[0]==56&&g.bag.Count(Item.Parts)==0&&g.ResponseEngineStep==2,"actual paid repair");
+                Present();yield return Capture("MateoRepairedEngine",.12f);Require(g.Board(truck),"actual engine board");for(int i=0;i<25;i++)g.Drive(0,0,false,.0333f);
+                g.Ignition();for(int i=0;i<20;i++)g.Drive(0,0,false,.05f);Require(truck.running&&g.responseEngineDriven==0,"stationary actual test no drive progress");
+                for(int i=0;i<300&&g.responseEngineDriven<Expedition.ResponseTestMeters;i++)g.Drive(-1,0,false,.05f);
+                Require(g.responseEngineDriven>=Expedition.ResponseTestMeters,"real accepted drive progress");
+                for(int i=0;i<120&&Mathf.Abs(truck.speed)>.2f;i++)g.Drive(0,0,true,.05f);
+                Require(g.Disembark(),"actual parked disembark");for(int i=0;i<30&&g.boarding!=0;i++)g.Step(0,0,false,false,false,.0333f);
+                Require(g.ResponseEngineReady,"actual parked at claimed responder gate");Present();yield return Capture("MateoRoadTestParked",.12f);
+                At(0,p.x+.7f,p.z);float morale=p.morale;int points=g.SkillPointsEarned,bond=p.RelationshipLevel;Require(g.FileResponseEngine()=="Engine report filed"&&g.responseEngineStatus==Expedition.ResponseFiled&&truck.owned&&p.morale==Mathf.Min(100,morale+3)&&g.SkillPointsEarned==points&&p.RelationshipLevel==bond,"real report no extra loot/skills");Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=13;bool old=prefs.vi;prefs.vi=true;yield return Capture("MateoEngineReportVI",.13f);prefs.vi=old;
+                Debug.Log("Response engine smoke PASS: real Mateo request, finite repair, actual physical driving and safe report");inRun=false;Application.Quit();yield break;
+            }
+            if(residentWaterBreakSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident water break smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=ResidentWaterBreakChecks.Worksite();var p=g.camp.people[0];var chest=g.camp.sites[0];Enter(g);g.Step(0,0,false,false,false,.05f);
+                Require(p.waterBreakState==1&&g.camp.water==2,"clock queues real movement, no early consumption");
+                for(int i=0;i<260&&p.waterBreakState!=2;i++){float x=p.x,z=p.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"physical path");}
+                Require(p.waterBreakState==2&&p.activity=="Drinking water"&&g.camp.water==1&&p.thirst<10&&p.Gap(chest.X,chest.Z)<1.8f,"actual chest arrival and exact one litre");Present();yield return Capture("WorkerAtWaterChest",.12f);
+                Show(ScreenMode.Camp);section=3;member=0;bool old=prefs.vi;prefs.vi=true;yield return Capture("WorkerDrinkingVI",.12f);prefs.vi=old;Show(ScreenMode.Play);
+                for(int i=0;i<180;i++)g.Step(0,0,false,false,false,.05f);Require(p.waterBreakState==0&&p.job==Duty.Farmer&&p.bay==3&&g.camp.water==1,"returns original job without double spend");Present();yield return Capture("WorkerResumesGarden",.12f);
+                Debug.Log("Resident water break smoke PASS: actual path to chest, one finite litre, original job resumed");inRun=false;Application.Quit();yield break;
+            }
+            if(nutritionTalentSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Nutrition talent smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};
+                void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.Progress();}
+                for(int i=0;i<6;i++)At((i%3-1)*60,(i/3-1)*60);int avail=g.SkillPointsAvailable;Require(avail>=3&&g.TrainTalent(TalentPath.Nutrition)&&g.SkillPointsAvailable==avail-3&&g.FreshMealHungerRelief==71,"actual earned finite rank purchase");
+                At(0,0);g.bag.Add(Item.Fish);var oven=g.shelter.Find(Fixture.Microwave);At(oven.X,oven.Z+.67f);g.Act(oven,"Cook fish");
+                Require(g.bag.Count(Item.Fish)==0&&g.bag.Count(Item.Ration)==1&&g.bag.MealFresh(g.bag.OldestMealSlot(),g.MealNow),"actual finite fresh meal");g.hunger=95;g.Consume(Item.Ration);Require(g.hunger==24&&g.bag.Count(Item.Ration)==0,"genuine purchased fresh meal benefit");
+                g.bag.AddMeal(g.MealNow+1);g.Advance(2);g.hunger=95;g.Consume(Item.Ration);Require(g.hunger==76,"stale unchanged");g.hunger=24;
+                Enter(g);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record key");skillsOpen=true;yield return null;specializationsOpen=true;pointLedgerOpen=false;bool old=prefs.vi;prefs.vi=true;yield return Capture("NutritionSpecializationVI",.12f);pointLedgerOpen=true;ledgerSpentOpen=true;yield return Capture("NutritionSpentLedgerVI",.12f);prefs.vi=old;
+                Require(g.SpentSkillLedger().Count==Expedition.TalentPathCount,"all six exact paths");
+                Debug.Log("Nutrition talent smoke PASS: actual finite earned points, purchased rank, real fresh/stale meal consumption and bilingual ledger");inRun=false;Application.Quit();yield break;
+            }
+            if(craftedAccessoriesSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Crafted accessories smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                Show(ScreenMode.Character);var original=game;var initial=selectedOrigin;
+                foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist})
+                {
+                    OpenCharacterPreview(id);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
+                    Require(characterPreviewReady&&survivor.OriginAccessoriesMatch(id)&&survivor.OriginAccessoryCount==OriginAppearance.Count(id)&&survivor.WardrobeHandsFree&&game==original&&selectedOrigin==initial,"actual crafted role attachments with no selection mutation");yield return Capture("AccessoryOutfit_"+id,.12f);
+                    ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;Require(characterPreviewReady&&survivor.OriginAccessoriesMatch(id),"actual close render intact");yield return Capture("AccessoryClose_"+id,.12f);CloseCharacterPreview();
+                }
+                var g=new Expedition{scares=false,silence=999};g.ChooseOrigin(SurvivorOrigin.ForestSurveyor);g.enemies.Clear();Enter(g);zoom=3.0f;touchCrouch=true;for(int i=0;i<8;i++){g.Step(.2f,0,false,true,false,.05f);Present();yield return null;}Require(survivor.OriginAccessoriesMatch(g.Origin),"actual animated attachment fit");yield return Capture("AccessoryFieldCrouch",.12f);
+                Debug.Log("Crafted accessories smoke PASS: actual four role outfit renders, close inspection and physical crouch");inRun=false;Application.Quit();yield break;
             }
             if(characterPhysiqueSmoke)
             {
@@ -437,11 +503,11 @@ namespace Greywood
                 yield return KeyUntil(Key.E,()=>g.Kit);Require(g.Kit&&g.SkillPointsAvailable==4,"actual clinic and exploration award four points");
                 Require(g.TrainTalent(TalentPath.Endurance)&&g.SkillPointsAvailable==1,"actual three point spend");
                 int earned=g.SkillPointsEarned,spent=g.SkillPointsSpent;var claims=g.EarnedSkillLedger();var ranks=g.SpentSkillLedger();
-                Require(System.Linq.Enumerable.Sum(claims,q=>q.Points)==earned&&System.Linq.Enumerable.Sum(ranks,q=>q.Points)==spent&&ranks.Count==5,"exact authoritative earned and spent totals");
+                Require(System.Linq.Enumerable.Sum(claims,q=>q.Points)==earned&&System.Linq.Enumerable.Sum(ranks,q=>q.Points)==spent&&ranks.Count==Expedition.TalentPathCount,"exact authoritative earned and spent totals");
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record short cut");skillsOpen=true;yield return null;pointLedgerOpen=true;ledgerSpentOpen=false;skillLedgerPage=0;
                 yield return Capture("PointLedgerEarned",.15f);bool old=prefs.vi;prefs.vi=true;yield return Capture("PointLedgerEarnedVI",.15f);
                 ledgerSpentOpen=true;yield return Capture("PointLedgerSpentVI",.15f);prefs.vi=old;Require(g.SkillPointsEarned==earned&&g.SkillPointsSpent==spent&&g.SkillPointsAvailable==1,"ledger reading never changes earned balance");
-                Debug.Log("Point ledger smoke PASS: real earned discovery/mission points, five actual spent rank paths, native bilingual ledger and unchanged balance");inRun=false;Application.Quit();yield break;
+                Debug.Log("Point ledger smoke PASS: real earned discovery/mission points, all actual spent rank paths, native bilingual ledger and unchanged balance");inRun=false;Application.Quit();yield break;
             }
             if(flightReliefSmoke)
             {

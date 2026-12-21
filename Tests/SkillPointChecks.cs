@@ -22,7 +22,7 @@ public static class SkillPointChecks
     public static void Specializations()
     {
         Need(Enum.GetValues(typeof(PlayerSkill)).Length==3,"only original XP categories");
-        Need(Enum.GetValues(typeof(TalentPath)).Length==5,"five paid talent paths");
+        Need(Enum.GetValues(typeof(TalentPath)).Length==6,"six paid talent paths");
         Expedition Discover()
         {
             var run=Start();
@@ -35,7 +35,7 @@ public static class SkillPointChecks
         }
         var runner=Discover();var stock=runner.SkillPointsAvailable;
         int[] oldXP=(int[])runner.skillExperience.Clone(),oldToday=(int[])runner.skillToday.Clone();
-        Need(stock>=18&&!runner.TrainTalent((TalentPath)(-1))&&!runner.TrainTalent((TalentPath)5)&&runner.SkillPointCost((TalentPath)5)==0,"invalid specializations cannot spend");
+        Need(stock>=18&&!runner.TrainTalent((TalentPath)(-1))&&!runner.TrainTalent((TalentPath)6)&&runner.SkillPointCost((TalentPath)6)==0,"invalid specializations cannot spend");
         Need(runner.TrainTalent(TalentPath.Scavenging),"shared currency first search talent");
         foreach(int cost in new[]{3,5,7})
         {
@@ -91,10 +91,45 @@ public static class SkillPointChecks
         int earned=runner.SkillPointsEarned,spent=runner.SkillPointsSpent;
         Need(runner.RestoreCounty()&&runner.SkillPointsEarned==earned&&runner.SkillPointsSpent==spent&&runner.TalentRank(TalentPath.Endurance)==3&&runner.TalentRank(TalentPath.Scavenging)==1,"new specialization state restores without extra reward");
         var old=Start();FirstClinic(old);old.skillPointTalents=new[]{1,0,0};
-        Need(old.RestoreCounty()&&old.skillPointTalents.Length==5&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0&&old.SkillPointsAvailable==1,"old 3-slot purchased talent preserved");
+        Need(old.RestoreCounty()&&old.skillPointTalents.Length==6&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0&&old.SkillPointsAvailable==1,"old 3-slot purchased talent preserved");
         old.skillPointTalents=new[]{1,0,0,99,99};
         Need(old.RestoreCounty()&&old.SkillPointsSpent==3&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0,"reject malformed overspend in new paths before old valid rank");
-        Console.WriteLine("Specializations: actual sprint stamina, finite timed search, cancellation, shared currency, rank caps and legacy migration passed.");
+        var nutrition=Discover();stock=nutrition.SkillPointsAvailable;
+        int[] nutritionXP=(int[])nutrition.skillExperience.Clone();
+        float EatActualFreshMeal(Expedition run)
+        {
+            At(run,0,0);Need(run.bag.Add(Item.Fish),"fish to actually cook");
+            var oven=run.shelter.Find(Fixture.Microwave);At(run,oven.X,oven.Z+.67f);
+            int servings=run.bag.Count(Item.Ration);run.Act(oven,"Cook fish");
+            Need(run.bag.Count(Item.Ration)==servings+1&&run.bag.Count(Item.Fish)==0,"one real fish became one cooked meal");
+            int slot=run.bag.OldestMealSlot();Need(run.bag.MealFresh(slot,run.MealNow),"fresh cooked serving");
+            run.hunger=95;run.Consume(Item.Ration,slot);
+            Need(run.bag.Count(Item.Ration)==servings,"exact serving consumed");
+            return 95-run.hunger;
+        }
+        Need(EatActualFreshMeal(Start())==68,"legacy untrained fresh meal relief unchanged");
+        foreach(int cost in new[]{3,5,7})
+        {
+            int availableBefore=nutrition.SkillPointsAvailable;int[] beforeXP=(int[])nutrition.skillExperience.Clone();
+            Need(nutrition.SkillPointCost(TalentPath.Nutrition)==cost&&nutrition.TrainTalent(TalentPath.Nutrition),"buy nutrition with actual map-earned points");
+            Need(nutrition.SkillPointsAvailable==availableBefore-cost&&System.Linq.Enumerable.SequenceEqual(beforeXP,nutrition.skillExperience),"exact shared spend without practice XP");
+            int rank=nutrition.TalentRank(TalentPath.Nutrition);
+            Need(EatActualFreshMeal(nutrition)==68+rank*3,"actual cooked meal provides purchased nutrition benefit");
+        }
+        Need(nutrition.SkillPointsSpent==15&&nutrition.SkillPointsAvailable>=stock-15&&nutrition.SkillPointCost(TalentPath.Nutrition)==0&&!nutrition.TrainTalent(TalentPath.Nutrition),"nutrition caps and same currency");
+        Need(nutrition.bag.AddMeal(nutrition.MealNow+1),"stored serving");nutrition.Advance(2);nutrition.hunger=95;
+        nutrition.Consume(Item.Ration);Need(nutrition.hunger==76,"stale meal nutrition unchanged");
+        nutrition.hunger=95;nutrition.Consume(Item.Food);Need(nutrition.hunger==51,"normal food unchanged");
+        Need(nutrition.skillExperience[1]==nutritionXP[1]&&nutrition.skillExperience[2]==nutritionXP[2],"nutrition does not create XP category, care or workshop XP");
+        earned=nutrition.SkillPointsEarned;spent=nutrition.SkillPointsSpent;
+        Need(nutrition.RestoreCounty()&&nutrition.FreshMealHungerRelief==77&&nutrition.SkillPointsEarned==earned&&nutrition.SkillPointsSpent==spent,"nutrition restores purchased rank without new reward");
+        var priorFive=Discover();priorFive.skillPointTalents=new[]{1,1,1,1,1};int before=priorFive.SkillPointsAvailable;
+        Need(priorFive.RestoreCounty()&&priorFive.skillPointTalents.Length==6&&priorFive.SkillPointsAvailable==before&&priorFive.SkillPointsSpent==15&&priorFive.TalentRank(TalentPath.Nutrition)==0,"all five previous purchased paths preserved");
+        for(int i=0;i<5;i++)Need(priorFive.TalentRank((TalentPath)i)==1,"legacy previous rank preserved");
+        priorFive.skillPointTalents[5]=99;int paid=priorFive.SkillPointsEarned;
+        Need(priorFive.RestoreCounty()&&priorFive.SkillPointsSpent<=paid&&priorFive.TalentRank(TalentPath.Nutrition)<=3,"malformed added rank cannot retain overspend");
+        for(int i=0;i<5;i++)Need(priorFive.TalentRank((TalentPath)i)==1,"overspend trims new path before valid old ranks");
+        Console.WriteLine("Specializations: actual sprint stamina, finite timed search, cooked meal nutrition, shared currency, caps and old three/five-slot migration passed.");
     }
     public static void Run()
     {

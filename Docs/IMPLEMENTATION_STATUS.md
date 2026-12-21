@@ -64,3 +64,6 @@ Verified/promoted Mac: real source-derived facial geometry and healthy fitted ha
 
 ### Fitted Lives & Reading Corner — 2026-12-21
 Verified/promoted Mac: actual source-derived physique/garment profiles, original 2K desktop skin fidelity and hair mip coverage, real face-angle selector, actual Maya library follow-up, off-duty resident social behavior, authentic fire soot, bilingual skill practice guide. Core and 340 Unity/107 distinct native first-attempt final candidate pass, prior import/VI test corrections documented. Individual Survivors rollback retained.
+
+### Crafted County & County Response — 2026-12-22
+Verified/promoted Mac: rounded textured role accessories, genuine original fire engine repair/test drive and response report, physical worker hydration, sixth finite Nutrition talent. 352 Unity and 111 distinct native scenarios passed first attempt. Previous signed Fitted Lives retained, actual user saves unchanged.

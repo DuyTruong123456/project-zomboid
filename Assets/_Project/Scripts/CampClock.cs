@@ -20,8 +20,9 @@ namespace Greywood
         {
             if(p.courier.Active)return;
             if(p.salvageLoad>0){CrewScavenge(p,dt,remote);return;}
-            if(RecoverResident(p,dt,remote))return;
-            if(MaintainGrid(p,dt,remote)||MaintainMercyClinic(p,dt,remote))return;
+            if(RecoverResident(p,dt,remote)){CancelWaterBreak(p);return;}
+            if(MaintainGrid(p,dt,remote)||MaintainMercyClinic(p,dt,remote)){CancelWaterBreak(p);return;}
+            if(TryWaterBreak(p,dt,remote))return;
             if(p.job==Duty.Scavenger){CrewScavenge(p,dt,remote);return;}
             if(p.job==Duty.Guard)
             {
@@ -100,11 +101,7 @@ namespace Greywood
                     else if(Stores.Take(Item.Food))p.hunger-=40;
                     else if(Stores.Take(Item.Apple)){p.hunger-=18;p.thirst=Math.Max(0,p.thirst-7);}
                 }
-                if(p.thirst>=50)
-                {
-                    if(Current.water>0){Current.water--;p.thirst-=48;}
-                    else if(Stores.Take(Item.Water))p.thirst-=48;
-                }
+                if(p.thirst>=50&&!DeferLocalWater(p,remote))DrinkCommunityWater(p);
             }
             bool hungry=p.hunger>=82 || p.thirst>=82;
             p.morale=Math.Max(0,Math.Min(100,p.morale+hours*(hungry?-5:p.hp<40?-2:(Current.Levels(Facility.Fence)>0?2:1)+RelationshipComfort(p,fieldRest))));

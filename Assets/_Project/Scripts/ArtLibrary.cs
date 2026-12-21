@@ -10,6 +10,17 @@ namespace Greywood
         readonly Material paint;
         public Material BaseFinish=>paint;
         public Material HealthyHair(string name)=>Surface(name,0);
+        readonly Dictionary<OriginAccessoryStyle,Mesh> originAccessoryMeshes=new();
+        public Mesh OriginWearMesh(OriginAccessoryStyle style)
+        {
+            if(!originAccessoryMeshes.TryGetValue(style,out var mesh))
+                originAccessoryMeshes[style]=mesh=OriginAccessoryMesh.Build(style);
+            return mesh;
+        }
+        public Material OriginWearMaterial(OriginAccessoryStyle style)=>style switch {
+            OriginAccessoryStyle.Hardware=>Surface("Steel",0),
+            OriginAccessoryStyle.WeatheredBadge=>paint,
+            _=>Surface("Pack",0)};
         readonly Dictionary<string,GameObject> originals=new();
         readonly Dictionary<(string,int),Material> finishes=new();
         readonly Dictionary<string,Texture2D> maps=new();
@@ -190,6 +201,7 @@ namespace Greywood
         public void Release()
         {
             foreach(var m in finishes.Values) Object.Destroy(m);
+            foreach(var mesh in originAccessoryMeshes.Values)if(mesh)Object.Destroy(mesh);
         }
     }
 }

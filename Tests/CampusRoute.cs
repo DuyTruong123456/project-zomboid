@@ -230,6 +230,15 @@ static class CampusRoute
                 }
                 Check(g.ReadingCornerActive,"Maya's request revealed only after the full physical school rescue and safe meeting");
             }
+            if(id==Parcel.FireStation&&!activeInfected)
+            {
+                if(!g.ResponseEngineActive)
+                {
+                    To(p.x,p.z,(x,z)=>true,1.4f,"Mateo's actual safehouse meeting");
+                    Idle(25);g.Progress();
+                }
+                Check(g.ResponseEngineActive,"Mateo's fire-engine request revealed only after the full physical station rescue and safe meeting");
+            }
             if(morgan)
             {
                 To(0,0,(x,z)=>true,.3f,"Morgan returns inside the shelter");

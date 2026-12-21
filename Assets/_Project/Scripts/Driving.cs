@@ -97,6 +97,7 @@ namespace Greywood
             if(boarding!=0)boarding=Towards(boarding,0,dt);
             else if(v!=null)
             {
+                float responseOldX=v.x,responseOldZ=v.z;
                 int steps=Math.Max(1,(int)Math.Ceiling(dt*90));
                 bool waiting=WaitingPassengers>0;
                 if(waiting){v.speed=0;v.braking=true;}
@@ -105,6 +106,7 @@ namespace Greywood
                     v.bump=Math.Max(0,v.bump-dt/steps);
                     Axles(v,pedal,wheel,hand,dt/steps);Suspension(v,dt/steps);
                 }
+                ResponseEngineDrive(v,responseOldX,responseOldZ);
                 SyncPassengers(v);FaceX=v.Sin;FaceZ=v.Cos;
                 if(v.running && (v.noise-=dt)<=0){Noise(X,Z,16+Math.Abs(v.speed)+Math.Abs(pedal)*6,"motor");v.noise=1.1f;}
             }

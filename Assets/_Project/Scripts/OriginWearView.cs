@@ -42,12 +42,21 @@ namespace Greywood
                     t.localScale=new Vector3(spec.w,spec.h,spec.d);
                     t.SetParent(bone,true);
                     var mesh=piece.AddComponent<MeshFilter>();
-                    mesh.sharedMesh=Resources.GetBuiltinResource<Mesh>(spec.shape switch
-                        {OriginShape.Sphere=>"Sphere.fbx",OriginShape.Cylinder=>"Cylinder.fbx",_=>"Cube.fbx"});
-                    var renderer=piece.AddComponent<MeshRenderer>();renderer.sharedMaterial=art.BaseFinish;
-                    renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=true;
-                    var color=new MaterialPropertyBlock();color.SetColor("_BaseColor",new Color32((byte)(spec.tint>>16),(byte)(spec.tint>>8),(byte)spec.tint,255));
-                    color.SetFloat("_Metallic",0);color.SetFloat("_Smoothness",.10f);renderer.SetPropertyBlock(color);
+                    var style=OriginAccessoryAppearance.Style(spec);
+                    mesh.sharedMesh=art.OriginWearMesh(style);
+                    var renderer=piece.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterials=new[]{art.OriginWearMaterial(style),art.BaseFinish};
+                    renderer.shadowCastingMode=OriginAccessoryAppearance.CastsShadow(style)?ShadowCastingMode.On:ShadowCastingMode.Off;
+                    renderer.receiveShadows=true;
+                    Color tint=new Color32((byte)(spec.tint>>16),(byte)(spec.tint>>8),(byte)spec.tint,255);
+                    var color=new MaterialPropertyBlock();color.SetColor("_BaseColor",tint);
+                    color.SetFloat("_Metallic",0);color.SetFloat("_Smoothness",.09f);renderer.SetPropertyBlock(color);
+                    // Muted stitches/sewn edges use second shared matte finish;
+                    // preserve the exact role colour on the textured primary.
+                    var seam=new MaterialPropertyBlock();
+                    var thread=Color.Lerp(tint,new Color(.57f,.52f,.43f),.37f);
+                    seam.SetColor("_BaseColor",thread);seam.SetFloat("_Metallic",0);
+                    seam.SetFloat("_Smoothness",.12f);renderer.SetPropertyBlock(seam,1);
                     // No primitive factory/collider, no real slot or usable item.
                     originWear[i][k]=t;originWearRest[i][k]=t.localPosition;
                     originWearForward[i][k]=bone.InverseTransformVector(Vector3.forward*size);piece.SetActive(false);

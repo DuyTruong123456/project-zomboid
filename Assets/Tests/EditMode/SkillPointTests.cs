@@ -54,7 +54,7 @@ public sealed class SkillPointTests
         try
         {
             Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
-            Assert.AreEqual(5,loaded.skillPointTalents.Length);Assert.AreEqual(1,loaded.TalentRank(PlayerSkill.Trailcraft));
+            Assert.AreEqual(Expedition.TalentPathCount,loaded.skillPointTalents.Length);Assert.AreEqual(1,loaded.TalentRank(PlayerSkill.Trailcraft));
             Assert.AreEqual(1,loaded.SkillPointsAvailable);
             Assert.AreEqual(0,loaded.TalentRank(TalentPath.Endurance));Assert.AreEqual(0,loaded.TalentRank(TalentPath.Scavenging));
             // More genuine map discoveries fund both new paths on one ledger.
@@ -73,10 +73,43 @@ public sealed class SkillPointTests
         }
         finally{File.Delete(file);}
     }
+    [Test] public void FiveSlotSavePreservesEveryPriorRankThenNutritionRoundTrips()
+    {
+        var g=Clinic();
+        for(int district=0;district<9;district++)
+        {
+            g.X=g.CameraX=(district%3-1)*60;g.Z=g.CameraZ=(district/3-1)*60;
+            g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Progress();
+        }
+        foreach(int id in new[]{Parcel.Mercy,Parcel.Police,Parcel.School,Parcel.Prison,Parcel.Cinema,Parcel.Zoo})
+        {
+            var site=g.ByKey(id);g.X=g.CameraX=site.x;g.Z=g.CameraZ=site.z-site.d-1.2f;
+            g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Progress();
+        }
+        Assert.GreaterOrEqual(g.SkillPointsEarned,18);
+        g.skillPointTalents=new[]{1,1,1,1,1};
+        string file=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            int earned=g.SkillPointsEarned,available=g.SkillPointsAvailable;
+            Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(6,loaded.skillPointTalents.Length);Assert.AreEqual(15,loaded.SkillPointsSpent);
+            Assert.AreEqual(available,loaded.SkillPointsAvailable);Assert.AreEqual(0,loaded.TalentRank(TalentPath.Nutrition));
+            for(int i=0;i<5;i++)Assert.AreEqual(1,loaded.TalentRank((TalentPath)i));
+            Assert.True(loaded.TrainTalent(TalentPath.Nutrition));
+            Assert.True(SaveSlots.Write(file,loaded));loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(earned,loaded.SkillPointsEarned);Assert.AreEqual(18,loaded.SkillPointsSpent);
+            Assert.AreEqual(1,loaded.TalentRank(TalentPath.Nutrition));Assert.AreEqual(71,loaded.FreshMealHungerRelief);
+            Assert.AreEqual(available-3,loaded.SkillPointsAvailable);
+            for(int i=0;i<5;i++)Assert.AreEqual(1,loaded.TalentRank((TalentPath)i));
+        }
+        finally{File.Delete(file);}
+    }
     [Test] public void SpecializationLabelsAndDevelopNoticeAreVietnamese()
     {
         Assert.AreEqual("Sức bền",FieldLocalization.Translate(Expedition.TalentName(TalentPath.Endurance),true));
         Assert.AreEqual("Lục soát",FieldLocalization.Translate(Expedition.TalentName(TalentPath.Scavenging),true));
+        Assert.AreEqual("Dinh dưỡng",FieldLocalization.Translate(Expedition.TalentName(TalentPath.Nutrition),true));
         Assert.AreEqual("Đã phát triển năng khiếu • Sức bền",FieldLocalization.Translate("Talent developed • Endurance",true));
         Assert.AreEqual("Talent developed • Endurance",FieldLocalization.Translate("Talent developed • Endurance",false));
         Assert.AreEqual("Chuyên môn",FieldLocalization.Translate("Specializations",true));

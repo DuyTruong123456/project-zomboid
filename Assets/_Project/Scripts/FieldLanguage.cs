@@ -48,6 +48,8 @@ namespace Greywood
             ["A ripe orchard apple. Eat for nutrients and a little hydration."]="Táo vườn chín. Ăn để giảm đói và khát một chút.",
             ["Mist"]="Sương mù",
             ["Needs bandage"]="Cần băng bó",
+            ["Going for water"]="Đang đi lấy nước",
+            ["Drinking water"]="Đang uống nước",
             ["Chatting"]="Đang trò chuyện",
             ["Waiting to chat"]="Đang đợi trò chuyện",
             ["Going to chat"]="Đang đi trò chuyện",

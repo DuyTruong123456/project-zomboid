@@ -24,7 +24,7 @@ public sealed class SkillPointLedgerTests
         Assert.True(earned.Any(r=>r.Title=="Clinic"&&r.Points==1));
         var prison=g.ByKey(Parcel.Prison);Assert.False(earned.Any(r=>r.Title==prison.name));
         Assert.True(g.TrainTalent(TalentPath.Endurance));
-        var spent=g.SpentSkillLedger();Assert.AreEqual(5,spent.Count);
+        var spent=g.SpentSkillLedger();Assert.AreEqual(Expedition.TalentPathCount,spent.Count);
         Assert.AreEqual(3,spent.Sum(r=>r.Points));Assert.AreEqual(1,spent.Single(r=>r.Title=="Endurance").Rank);
         int points=g.SkillPointsEarned,available=g.SkillPointsAvailable,claims=g.skillPointLandmarks;
         int xp=g.SkillXP(PlayerSkill.Trailcraft),known=g.visited.Count,logs=g.entries.Count;
@@ -49,11 +49,11 @@ public sealed class SkillPointLedgerTests
         Assert.AreEqual(g.SkillPointsEarned,earned.Sum(r=>r.Points));Assert.AreEqual(77,g.SkillPointsEarned);
         for(int rank=0;rank<=3;rank++)
         {
-            g.skillPointTalents=new[]{rank,rank,rank,rank,rank};
+            g.skillPointTalents=new[]{rank,rank,rank,rank,rank,rank};
             int expected=rank==0?0:rank==1?3:rank==2?8:15;
             var spent=g.SpentSkillLedger();
             Assert.True(spent.All(r=>r.Rank==rank&&r.Points==expected));
-            Assert.AreEqual(expected*5,g.SkillPointsSpent);
+            Assert.AreEqual(expected*Expedition.TalentPathCount,g.SkillPointsSpent);
             Assert.AreEqual(g.SkillPointsSpent,spent.Sum(r=>r.Points));
         }
         g.skillPointDistricts|=int.MinValue;g.skillPointLandmarks|=int.MinValue;
@@ -78,7 +78,7 @@ public sealed class SkillPointLedgerTests
     {
         var g=Clinic();g.skillPointTalents=new[]{1,0,0};
         Assert.True(g.RestoreCounty());
-        Assert.AreEqual(5,g.SpentSkillLedger().Count);
+        Assert.AreEqual(Expedition.TalentPathCount,g.SpentSkillLedger().Count);
         Assert.AreEqual(3,g.SpentSkillLedger().Sum(r=>r.Points));
         Assert.AreEqual(1,g.SkillPointsAvailable);
         Assert.AreEqual(g.SkillPointsEarned,g.EarnedSkillLedger().Sum(r=>r.Points));

@@ -72,3 +72,6 @@ In character selection, use **Preview appearance** followed by **Face detail** t
 
 ### Fitted Lives
 The six origin models now have their own fitted physiques and outfit shapes. In **Face detail**, use **Turn face** to inspect the actual animated model from alternate angles, then **Full outfit** to return. After rescuing Maya from Willow Academy and safely meeting her at home, she may ask for a recovered real library book. The survivor Skills screen includes **Practice guide**, listing actual XP sources, next rank requirements, and the current daily allowance.
+
+### Crafted County
+Mateo's optional response-engine request appears after the real fire station rescue and safe local introduction. Repair the existing engine using actual tools and parts, drive it at least eight meters and park at the settlement to report. Eligible local workers now take a finite water break at actual accessible storage. Nutrition ranks in **Specializations** improve fresh prepared meals, not stale or canned food. The point ledger lists all six talent paths.

@@ -260,6 +260,7 @@ namespace Greywood
         void People(float dt)
         {
             UpdateResidentSocial();
+            UpdateWaterBreaks();
             BeginCompanionAlert();
             UpdateFormation(dt);
             foreach(var p in camp.people)
