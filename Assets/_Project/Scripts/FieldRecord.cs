@@ -12,7 +12,7 @@ namespace Greywood
         ObjectiveInboxFilter objectiveInboxFilter;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather,observedCalderMill;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -65,7 +65,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=observedCalderMill=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -111,6 +111,8 @@ namespace Greywood
             observedNoaWinter=game.NoaWinterDiscovered;
             if(game.EliWeatherDiscovered&&!observedEliWeather){personalPage=false;chroniclePage=true;chronicleChoice=game.EliWeatherRow;}
             observedEliWeather=game.EliWeatherDiscovered;
+            if(game.CalderMillDiscovered&&!observedCalderMill){personalPage=false;chroniclePage=true;chronicleChoice=game.CalderMillRow;}
+            observedCalderMill=game.CalderMillDiscovered;
         }
         void Notebook()
         {
@@ -347,7 +349,9 @@ namespace Greywood
             if(game.AlderMapDiscovered)rows.Add((game.AlderMapActive&&game.tracking==Expedition.AlderMapTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.AlderMapLabel,"Alderbreak pencil map"));
             if(game.NoaWinterDiscovered)rows.Add((game.NoaWinterActive&&game.tracking==Expedition.NoaWinterTracking?"Tracked":game.NoaWinterLabel,"Before the thaw"));
             if(game.EliWeatherDiscovered)rows.Add((game.EliWeatherActive&&game.tracking==Expedition.EliWeatherTracking?"Tracked":game.EliWeatherLabel,"The weather handover"));
+            if(game.CalderMillDiscovered)rows.Add((game.CalderMillActive&&game.tracking==Expedition.CalderMillTracking?"Tracked":game.CalderMillLabel,"The cold mill"));
             DrawChronicleRows(x,rows);
+            if(game.CalderMillDiscovered&&chronicleChoice==game.CalderMillRow){CalderMillNotebook(x);return;}
             if(game.EliWeatherDiscovered&&chronicleChoice==game.EliWeatherRow){EliWeatherNotebook(x);return;}
             if(game.NoaWinterDiscovered&&chronicleChoice==game.NoaWinterRow){NoaWinterNotebook(x);return;}
             if(game.AlderMapDiscovered&&chronicleChoice==game.AlderMapChronicleIndex){AlderMapNotebook(x);return;}
@@ -396,6 +400,15 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void CalderMillNotebook(float x)
+        {
+            Text(x,402,410,"The cold mill",18,Gold,28);
+            Text(x,429,410,game.CalderMillObjective,17,Gold,40);
+            Text(x,470,405,game.CalderMillInstruction,16,Ivory,105);
+            if(game.CalderMillCanSurvey&&Button(x,592,405,"Inspect storage bay",true,42,15))game.Tell(game.InspectCalderMillBay());
+            if(game.CalderMillCanFile&&Button(x,592,405,"File cold mill report",true,42,15))game.Tell(game.FileCalderMill());
+            if(game.CalderMillActive&&Button(x,653,198,"Track",game.tracking==Expedition.CalderMillTracking,48,16))game.TrackCalderMill();
+        }
         void EliWeatherNotebook(float x)
         {
             Text(x,402,410,"The weather handover",18,Gold,28);

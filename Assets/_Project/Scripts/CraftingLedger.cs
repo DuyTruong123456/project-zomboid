@@ -182,6 +182,7 @@ namespace Greywood
             // Inputs, output and capacity validated on the same snapshot.
             // Nothing mutates if a recipe cannot complete.
             bool noaWater=id==CraftRecipeId.TravelWater&&NoaWaystationWaterSource(result.Minutes);
+            bool calderDressing=id==CraftRecipeId.Dressing&&CalderMillCraftSite;
             float plannedPreservationExpiry=result.Recipe.Preservation?MealNow+result.Minutes+Pack.PreservedMealLifetime:0;
             bag.Apply(after);camp.jug-=result.Recipe.RawWater;
             string message;
@@ -198,7 +199,7 @@ namespace Greywood
             if(result.Recipe.ShelterRecipe)crafts++;
             Advance(result.Minutes);
             if(result.Recipe.Preservation)bag.AnchorPreservedServing(plannedPreservationExpiry,MealNow+Pack.PreservedMealLifetime);
-            if(noaWater)ObserveNoaWaystationWater();Noise(X,Z,result.Recipe.ShelterRecipe?9:id==CraftRecipeId.Dressing?3:5,result.Recipe.ShelterRecipe?"knock":"rustle");
+            if(noaWater)ObserveNoaWaystationWater();if(calderDressing)ObserveCalderMillDressing();Noise(X,Z,result.Recipe.ShelterRecipe?9:id==CraftRecipeId.Dressing?3:5,result.Recipe.ShelterRecipe?"knock":"rustle");
             return message;
         }
     }

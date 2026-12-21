@@ -26,9 +26,9 @@ public static class CalderStationChecks
     public static Fitting Ledger(Expedition g)=>g.ByKey(Parcel.FireTower).items.Find(o=>o.label=="Training ledger");
     public static Fitting Bay(Expedition g)=>g.ByKey(Parcel.FireStation).items.Find(o=>o.label=="Apparatus bay shutter");
     public static Fitting Window(Expedition g)=>g.ByKey(Parcel.FireStation).Find(Fixture.Window);
-    public static Expedition First()
+    public static Expedition First(Action<Expedition> before=null)
     {
-        var g=new Expedition{scares=false,silence=999,minutes=700};Need(g.ChooseOrigin(SurvivorOrigin.FireResponder),"choose Calder");g.enemies.Clear();
+        var g=new Expedition{scares=false,silence=999,minutes=700};Need(g.ChooseOrigin(SurvivorOrigin.FireResponder),"choose Calder");g.enemies.Clear();before?.Invoke(g);
         var h=g.ByKey(Parcel.FireStation);Use(g,Log(g),"Inspect");Need(g.fireCrewCall&&g.PersonalStoryStage==1,"actual dispatch");
         Use(g,h.Find(Fixture.Panel),"Switch on");Use(g,h.items.Find(o=>o.label=="Station water manifold"),"Charge water main");
         Need(g.fireWaterOnline&&g.PersonalStoryStage==2,"actual water main");
@@ -42,10 +42,10 @@ public static class CalderStationChecks
         Take(g,g.ByKey(81).items.Find(o=>o.kind==Fixture.Cupboard&&o.loot==Item.Wood&&o.state.stock>0));Need(g.bag.Count(Item.Wood)>0,"real timber yard boards");
         return g;
     }
-    public static Expedition Prepare()
+    public static Expedition Prepare(Action<Expedition> before=null)
     {
-        var g=First();int before=g.bag.Count(Item.Wood);Use(g,Window(g),"Board");
-        Need(g.CalderBoardEvidence&&g.bag.Count(Item.Wood)==before-1,"actual paid window board");
+        var g=First(before);int woodBefore=g.bag.Count(Item.Wood);Use(g,Window(g),"Board");
+        Need(g.CalderBoardEvidence&&g.bag.Count(Item.Wood)==woodBefore-1,"actual paid window board");
         var b=Bay(g);Use(g,b,"Open");Need(b.state.open&&!g.CalderBayEvidence,"actual open shutter only");
         Use(g,b,"Close");Need(!b.state.open&&g.CalderBayEvidence&&g.CalderStationReady,"actual close shutter");
         return g;
