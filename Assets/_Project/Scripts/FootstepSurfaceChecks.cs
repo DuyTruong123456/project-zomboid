@@ -40,9 +40,36 @@ namespace Greywood
             g.minutes=390;if(g.CurrentFootGround!=FootGround.Grass)throw new Exception("Frost footsteps: melted/light frost restores old grass");
             Console.WriteLine("Frost footsteps: confirmed actual cold ground, distinct positional crunch, bounded hearing and dry restoration passed");
         }
+        public static Expedition MudTracks()
+        {
+            var g=At(-90,49,450);
+            Need(g.CurrentFootGround==FootGround.WetGrass&&OneStep(g)=="stepMud"&&g.mudBootSteps==Expedition.MudCarryCap&&g.mudTracks.Count==1,"actual wet ground load and one real mark");
+            var outside=g.mudTracks[0];Need(outside.exposed,"outdoor mark is exposed");
+            // Test fixtures relocate the player without creating a footprint.
+            // Only actual movement at the new physical floor emits the next mark.
+            g.X=g.CameraX=1;g.Z=g.CameraZ=0;g.Open=false;g.Refresh(true);g.Travel(0);g.Plant();
+            int before=g.mudTracks.Count;for(int i=0;i<8;i++)g.Step(0,0,false,false,false,.05f);
+            Need(g.mudTracks.Count==before,"relocation and standing do not make prints");
+            for(int i=0;i<30&&g.mudTracks.Count==before;i++)g.Step(1,1,false,false,false,.05f);
+            Need(g.mudTracks.Count==before+1&&g.CurrentFootGround==FootGround.Interior&&g.mudBootSteps==Expedition.MudCarryCap-1,"actual muddy footstep carried indoors");
+            Need(!g.mudTracks[g.mudTracks.Count-1].exposed,"actual sheltered print");
+            return g;
+        }
+        public static void MudChecks()
+        {
+            var g=MudTracks();var outside=g.mudTracks[0];var inside=g.mudTracks[g.mudTracks.Count-1];
+            float outdoorLife=outside.life,indoorLife=inside.life;g.Advance(4);
+            Need(outside.life<outdoorLife-4&&Math.Abs(inside.life-(indoorLife-4))<.01f,"real outside rain accelerates fading, indoors ordinary clock");
+            g.Advance(12);Need(g.mudTracks.Count==0,"finite marks expire on world clock");
+            g.Advance(35);Need(g.mudBootSteps==0,"carried wet sole expires");
+            g=At(-90,49,450);for(int i=0;i<450;i++)g.Step((i/80)%2==0?1:-1,(i/80)%2==0?1:-1,false,false,false,.05f);
+            Need(g.mudTracks.Count<=Expedition.MudTrackCap,"bounded physical pool");
+            var dry=At(8,10);OneStep(dry);Need(dry.mudTracks.Count==0,"dry boots never generate marks");
+            Console.WriteLine("Mud tracks: actual wet-ground footstep, no teleport/idle marks, real indoor carry and weather fading, bounded pool and dry exclusion passed");
+        }
         public static void Run()
         {
-            FrostChecks();
+            FrostChecks();MudChecks();
             var g=At(8,10);Need(g.CurrentFootGround==FootGround.Pavement&&OneStep(g)=="step","actual dry road keeps base cue");
             g=At(-90,49);Need(g.CurrentFootGround==FootGround.Grass&&OneStep(g)=="stepGrass","actual soft outdoor ground");
             g=At(8,10,450);Need(g.CurrentFootGround==FootGround.WetPavement&&OneStep(g)=="stepWet","actual rain on roadway");

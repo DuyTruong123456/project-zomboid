@@ -272,7 +272,7 @@ namespace Greywood
             minutes=Math.Min(1439.99988f,(float)exact);
             clockResidual=exact-minutes;
             float amount=(float)delta;
-            ExpireRadioLure();AgeBloodTraces(amount);
+            ExpireRadioLure();AgeBloodTraces(amount);AgeMudTracks(amount);
             foreach(var c in changes)
                 if(c.expires>0 && c.on && day*1440+minutes>=c.expires)
                 {

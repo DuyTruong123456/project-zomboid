@@ -1,0 +1,71 @@
+using System;
+using System.Collections.Generic;
+namespace Greywood
+{
+    [Serializable] public sealed class MudTrack
+    {
+        public int floor;
+        public float x,z,yaw,life,strength;
+        public bool exposed;
+    }
+    public sealed partial class Expedition
+    {
+        public const int MudTrackCap=18,MudCarryCap=6;
+        public const float MudTrackLifetime=12,MudCarryLifetime=35;
+        public List<MudTrack> mudTracks=new();
+        public int mudBootSteps;
+        public float mudBootUntil;
+        public bool mudLeft;
+        // Called only by the existing post-displacement footstep cadence.
+        // Purely visual, never an extra Noise, tracking cue, or movement buff.
+        void LeaveMudTrack(FootGround ground,float oldX,float oldZ)
+        {
+            if(ground==FootGround.Water){mudBootSteps=0;mudBootUntil=0;return;}
+            if(ground==FootGround.Stairs||health<=0||driver!=0||boarding!=0||WalkingStairs)return;
+            bool loaded=ground is FootGround.Mud or FootGround.WetGrass;
+            if(loaded){mudBootSteps=MudCarryCap;mudBootUntil=MealNow+MudCarryLifetime;}
+            else if(mudBootSteps<=0||MealNow>=mudBootUntil)return;
+            float dx=X-oldX,dz=Z-oldZ,d=Distance(oldX,oldZ,X,Z);
+            if(d<.001f)return;
+            float strength=mudBootSteps/(float)MudCarryCap,side=mudLeft?-.075f:.075f;
+            mudLeft=!mudLeft;
+            float x=X+dz/d*side,z=Z-dx/d*side;
+            if(!Free(x,z)){x=X;z=Z;}
+            if(mudTracks.Count>=MudTrackCap)mudTracks.RemoveAt(0);
+            mudTracks.Add(new MudTrack{floor=level,x=x,z=z,yaw=(float)(Math.Atan2(dx,dz)*180/Math.PI),life=MudTrackLifetime,strength=strength,exposed=!SoundRoofed(X,Z,level)});
+            if(!loaded&&--mudBootSteps<=0)mudBootUntil=0;
+        }
+        void AgeMudTracks(float amount)
+        {
+            if(MealNow>=mudBootUntil){mudBootSteps=0;mudBootUntil=0;}
+            if(amount<=0||mudTracks.Count==0)return;
+            if(amount>=MudTrackLifetime){mudTracks.Clear();return;}
+            double end=(day-1)*1440d+minutes+clockResidual;float rain=0;
+            for(double t=end-amount;t<end-1e-6;)
+            {
+                double now=Math.Max(0,t),dayStart=Math.Floor(now/1440d)*1440d;
+                int d=1+(int)(dayStart/1440d),block=(int)((now-dayStart)/150);
+                double boundary=Math.Min(end,dayStart+Math.Min(1440,(block+1)*150));
+                if(boundary<=t)break;
+                if(WeatherCalendar.RainBlock(d,block,CalendarOffset))rain+=(float)(boundary-t);
+                t=boundary;
+            }
+            for(int i=mudTracks.Count-1;i>=0;i--)
+            {
+                var m=mudTracks[i];m.life-=amount+(m.exposed?rain*1.4f:0);
+                if(m.life<=0)mudTracks.RemoveAt(i);
+            }
+        }
+        void RestoreMudTracks()
+        {
+            mudTracks??=new List<MudTrack>();
+            if(mudTracks.Count>MudTrackCap)mudTracks.Clear();
+            mudTracks.RemoveAll(m=>m==null||!(m.life>0&&m.life<=MudTrackLifetime&&m.strength>0&&m.strength<=1&&
+                Math.Abs(m.x)<=County.Edge&&Math.Abs(m.z)<=County.Edge&&Math.Abs(m.yaw)<=180)||
+                m.floor!=0&&(ByKey(m.floor)?.below==null||!ByKey(m.floor).Contains(m.x,m.z)));
+            if(mudBootSteps<0||mudBootSteps>MudCarryCap||!(mudBootUntil>MealNow&&mudBootUntil<=MealNow+MudCarryLifetime+.001f))
+            {mudBootSteps=0;mudBootUntil=0;}
+            if(mudBootSteps==0)mudBootUntil=0;
+        }
+    }
+}

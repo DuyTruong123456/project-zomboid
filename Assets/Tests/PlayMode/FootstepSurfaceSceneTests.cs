@@ -9,6 +9,25 @@ using UnityEngine.TestTools;
 using Object=UnityEngine.Object;
 public sealed class FootstepSurfaceSceneTests
 {
+    [UnityTest] public IEnumerator RealWetFootstepsRenderSharedColliderFreeSolesAndFade()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(controller);
+        const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        var type=typeof(GameBootstrapper);var field=type.GetField("game",Private);var original=(Expedition)field.GetValue(controller);
+        var g=FootstepSurfaceChecks.MudTracks();field.SetValue(controller,g);
+        try
+        {
+            var draw=type.GetMethod("DrawMudTracks",Private);draw.Invoke(controller,null);
+            var views=(Transform[])type.GetField("mudPrintViews",Private).GetValue(controller);
+            Assert.AreEqual(Expedition.MudTrackCap,views.Length);Assert.NotNull(views[1]);Assert.True(views[1].gameObject.activeSelf);
+            Assert.IsNull(views[1].GetComponent<Collider>());var mesh=(Mesh)type.GetField("mudSole",Private).GetValue(controller);
+            Assert.AreSame(mesh,views[1].GetComponent<MeshFilter>().sharedMesh);Assert.AreEqual(16u,mesh.GetIndexCount(0)/3);
+            g.Advance(13);draw.Invoke(controller,null);Assert.False(views[1].gameObject.activeSelf);Assert.Zero(g.mudTracks.Count);
+        }
+        finally{field.SetValue(controller,original);}
+        yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualSurfaceSoundsUseExistingSpatialAudio()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

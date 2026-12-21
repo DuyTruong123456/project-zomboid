@@ -56,6 +56,7 @@ namespace Greywood
             // a long stationary gap never accumulates a backlog.
             footTimer=Math.Max(-dt,footTimer)+(fast?.28f:crouch?.78f:.46f);
             FootGround ground=CurrentFootGround;
+            LeaveMudTrack(ground,oldX,oldZ);
             Noise(X,Z,FootstepSurfaces.Radius(ground,fast,crouch,QuietFootMultiplier),FootstepSurfaces.Sound(ground));
         }
     }

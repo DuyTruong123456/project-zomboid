@@ -1,0 +1,2 @@
+# Muddy bootprints
+Real steps on wet grass or shoreline mud load up to six dirty steps. Subsequent actual on-foot steps on ordinary surfaces carry finite footprints; wading clears the carried dirt, standing still and moving through a wall never create marks. Only visible same-floor marks draw with one shared, collider-free bootsole mesh, max18. They fade after 12 game minutes, faster on exposed rain; carried dirt expires after 35 minutes. Progress and surviving footprints persist across valid saves. Purely visual, no additional infected detection/noise or movement effect.

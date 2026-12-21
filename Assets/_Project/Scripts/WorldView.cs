@@ -88,7 +88,7 @@ namespace Greywood
             foreach(var rig in rigs.Values)foreach(var mesh in rig.meshes)Destroy(mesh);
             Destroy(fabric);Destroy(disc);Destroy(shade);art?.Release();
             weather?.Release();groundMist?.Release();FreeReedwater();
-            FreeBlazeAftermath();FreeApocalypse();FreeBloodTraces();sounds?.Release();
+            FreeBlazeAftermath();FreeApocalypse();FreeBloodTraces();FreeMudTracks();sounds?.Release();
             if(grading) Destroy(grading);
         }
         void Quality()
@@ -120,7 +120,7 @@ namespace Greywood
         {
             float dt=Mathf.Min(.05f,Time.deltaTime);
             if(terrainRoot)terrainRoot.gameObject.SetActive(FloorHeight>=0);
-            StreamCounty(dt);DrawCommunity(dt);RoadScene(dt);FireScene();DrawZooAnimals(dt);DrawThrownScrap();DrawSignalCharge();DrawBloodTraces();DrawCrows();
+            StreamCounty(dt);DrawCommunity(dt);RoadScene(dt);FireScene();DrawZooAnimals(dt);DrawThrownScrap();DrawSignalCharge();DrawBloodTraces();DrawMudTracks();DrawCrows();
             bool roadCenterMoved=(lastRoadCenter-new Vector2(game.X,game.Z)).sqrMagnitude>16;
             if(roadCenterMoved)
             {
