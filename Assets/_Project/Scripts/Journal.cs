@@ -16,7 +16,7 @@ namespace Greywood
         public string Objective=>HasPin?marks[pin].text:HasGuide?TrailGuide.Name(guideTracking):StoryObjective;
         string StoryObjective=>tracking switch {
             1=>"Scout the county   "+explored.Count+" / 9",2=>"Clear walkers   "+Math.Min(kills,5)+" / 5",
-            RainMissionTracking=>RainMissionObjective,CourierMissionTracking=>CourierMissionObjective,PersonalStoryTracking=>PersonalStoryObjective,BlackoutMissionTracking=>PumpBlackoutObjective,CommunityAidTracking=>CommunityAidObjective,RaidRecoveryTracking=>RaidRecoveryObjective,MedicalAppealTracking=>MedicalAppealObjective,FlightReliefTracking=>FlightReliefObjective,RecoveryEpilogueTracking=>RecoveryEpilogueObjective,ReadingCornerTracking=>ReadingCornerObjective,ResponseEngineTracking=>ResponseEngineObjective,PondSurveyTracking=>PondSurveyObjective,PrisonReviewTracking=>PrisonReviewObjective,RegentVigilTracking=>RegentVigilObjective,LinhGardenTracking=>LinhGardenObjective,IrisAuditTracking=>IrisAuditObjective,MarcusWatchTracking=>MarcusWatchObjective,FortMissionTracking=>FortMissionObjective,HenReportTracking=>HenReportObjective,MaraWardTracking=>MaraWardObjective,EliShiftTracking=>EliShiftObjective,MorganRefugeTracking=>MorganRefugeObjective,IrisDispatchTracking=>IrisDispatchObjective,NoaWaystationTracking=>NoaWaystationObjective,CalderStationTracking=>CalderStationObjective,InezRouteTracking=>InezRouteObjective,AlderMapTracking=>AlderMapObjective,NoaWinterTracking=>NoaWinterObjective,EliWeatherTracking=>EliWeatherObjective,CalderMillTracking=>CalderMillObjective,
+            RainMissionTracking=>RainMissionObjective,CourierMissionTracking=>CourierMissionObjective,PersonalStoryTracking=>PersonalStoryObjective,BlackoutMissionTracking=>PumpBlackoutObjective,CommunityAidTracking=>CommunityAidObjective,RaidRecoveryTracking=>RaidRecoveryObjective,MedicalAppealTracking=>MedicalAppealObjective,FlightReliefTracking=>FlightReliefObjective,RecoveryEpilogueTracking=>RecoveryEpilogueObjective,ReadingCornerTracking=>ReadingCornerObjective,ResponseEngineTracking=>ResponseEngineObjective,PondSurveyTracking=>PondSurveyObjective,PrisonReviewTracking=>PrisonReviewObjective,RegentVigilTracking=>RegentVigilObjective,LinhGardenTracking=>LinhGardenObjective,IrisAuditTracking=>IrisAuditObjective,MarcusWatchTracking=>MarcusWatchObjective,FortMissionTracking=>FortMissionObjective,HenReportTracking=>HenReportObjective,MaraWardTracking=>MaraWardObjective,EliShiftTracking=>EliShiftObjective,MorganRefugeTracking=>MorganRefugeObjective,IrisDispatchTracking=>IrisDispatchObjective,NoaWaystationTracking=>NoaWaystationObjective,CalderStationTracking=>CalderStationObjective,InezRouteTracking=>InezRouteObjective,AlderMapTracking=>AlderMapObjective,NoaWinterTracking=>NoaWinterObjective,EliWeatherTracking=>EliWeatherObjective,CalderMillTracking=>CalderMillObjective,IrisExitTracking=>IrisExitObjective,
             _=>Stage>=5?CampaignObjective:Stage==2 && boards==0 && bag.Count(Item.Wood)==0?"Find planks at the timber yard":Stage==3 && bag.Count(Item.Radio)==0?"Find a radio at West relay":Stage==3 && bag.Count(Item.Parts)<2?"Collect scrap for the radio":Goal.Split('·')[0].Trim()};
         public bool Destination(out float x,out float z)
         {
@@ -53,6 +53,7 @@ namespace Greywood
             if(tracking==NoaWinterTracking)return NoaWinterDestination(out x,out z);
             if(tracking==EliWeatherTracking)return EliWeatherDestination(out x,out z);
             if(tracking==CalderMillTracking)return CalderMillDestination(out x,out z);
+            if(tracking==IrisExitTracking)return IrisExitDestination(out x,out z);
             if(tracking!=0)return false;
             switch(Stage)
             {
@@ -85,7 +86,7 @@ namespace Greywood
                 if(lastAreas<9 && explored.Count==9){Milestone("All sectors surveyed");if(tracking==1)tracking=0;}
                 if(Stage!=lastStage)Milestone(Stage==5?"Water restored":StoryObjective);
             }
-            CheckFieldLeadPosition();MissionProgress();PersonalStoryProgress();ObservePumpBlackout();CommunityRequestCheck();CheckRaidRecovery();CheckMedicalAppeal();CheckReadingCorner();CheckResponseEngine();CheckPrisonReview();CheckRegentVigil();CheckLinhGarden();CheckIrisAudit();CheckIrisDispatch();CheckMarcusWatch();CheckHenReport();ObserveMissionSkillPoints();
+            CheckFieldLeadPosition();MissionProgress();PersonalStoryProgress();ObservePumpBlackout();CommunityRequestCheck();CheckRaidRecovery();CheckMedicalAppeal();CheckReadingCorner();CheckResponseEngine();CheckPrisonReview();CheckRegentVigil();CheckLinhGarden();CheckIrisAudit();CheckIrisDispatch();CheckIrisExit();CheckMarcusWatch();CheckHenReport();ObserveMissionSkillPoints();
             lastStage=Stage;lastKills=kills;lastAreas=explored.Count;
         }
     }

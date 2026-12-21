@@ -58,11 +58,11 @@ namespace Greywood
         public void Plant(){vx=vz=0;}
         public void Step(float right,float up,bool sprint,bool crouch,bool interact,float dt)
         {
-            if(health<=0){ResetNoaWinterWalk();CancelInezWalk();ResetWatch();return;}
-            if(driver!=0 || boarding!=0){ResetNoaWinterWalk();CancelInezWalk();ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
+            if(health<=0){ResetIrisExitWalk();ResetNoaWinterWalk();CancelInezWalk();ResetWatch();return;}
+            if(driver!=0 || boarding!=0){ResetIrisExitWalk();ResetNoaWinterWalk();CancelInezWalk();ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
             float moodSeconds=dt;TickClock(dt);
             dt=Math.Min(.05f,Math.Max(0,dt));
-            if(WalkingStairs){ResetNoaWinterWalk();CancelInezWalk();ResetFormationNavigation();ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
+            if(WalkingStairs){ResetIrisExitWalk();ResetNoaWinterWalk();CancelInezWalk();ResetFormationNavigation();ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
             if(climb>0)
             {
                 CancelInezWalk();ResetFormationNavigation();ResetWatch();
@@ -107,7 +107,7 @@ namespace Greywood
             CameraX+=(X-CameraX)*follow;
             CameraZ+=(Z-CameraZ)*follow;
 
-            TickPassengerRides(dt);TickStairAgents(dt);People(dt);Think(dt,crouch);WatchTick(dt,crouch,magnitude);
+            TickPassengerRides(dt);TickStairAgents(dt);var irisExitX=AuditIris.x;var irisExitZ=AuditIris.z;People(dt);ObserveIrisExit(irisExitX,irisExitZ);Think(dt,crouch);WatchTick(dt,crouch,magnitude);
             Suspense(dt);
         }
     }
