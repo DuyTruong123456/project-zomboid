@@ -10,6 +10,7 @@ namespace Greywood
     public static partial class FieldLocalization
     {
         static readonly Dictionary<string,string> vi=new(){
+            ["Sneak in grass; boards and splashes carry. Noise and light expose you."]="Lén đi trên cỏ; tiếng ván gỗ và nước bắn vang xa. Tiếng động và ánh sáng làm lộ vị trí.",
             ["Sneak behind calm infected. Noise and light expose you."]="Lén đi sau lưng xác sống chưa phát hiện bạn. Tiếng động và ánh sáng sẽ làm lộ vị trí.",
             ["Trail guide"]="Cẩm nang khám phá",
             ["Track outing"]="Theo dõi chuyến đi",

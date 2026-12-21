@@ -53,7 +53,12 @@ namespace Greywood
             Make("thump",.21f,57,.29f,5);Make("starter",.74f,96,.46f,2);Make("horn",.9f,364,.04f,.8f);Make("crash",.62f,70,.93f,5);Make("stall",.5f,51,.72f,3);
             Make("draw",.31f,135,.94f,3); Make("click",.12f,705,.56f,6);
             Make("wind",4,58,.8f,0); Make("rain",4,0,1,0); Make("breath",2,90,.98f,0);
-            Make("step",.13f,95,.56f,7); Make("splash",.19f,147,.92f,5); Make("gun",.55f,118,.8f,9);
+            Make("step",.13f,95,.56f,7);
+            Make("stepGrass",.17f,82,.94f,8);
+            Make("stepMud",.21f,65,.83f,6);
+            Make("stepWet",.16f,132,.82f,7);
+            Make("stepIndoor",.15f,140,.46f,8);
+            Make("stepBoardwalk",.19f,79,.35f,5); Make("splash",.19f,147,.92f,5); Make("gun",.55f,118,.8f,9);
             Make("rifle",.68f,83,.87f,7);Make("pulse",.94f,360,.38f,3);
             Make("chime",.94f,687,.11f,3.2f);MakeCrowCall();
             Make("door",.46f,66,.38f,6); Make("swing",.23f,170,.85f,5); Make("clatter",.52f,410,.79f,6);
@@ -256,7 +261,7 @@ namespace Greywood
             var voice=pool[next++%pool.Length];
             voice.transform.position=new Vector3(x,1,z);
             voice.clip=clips[key];
-            voice.spatialBlend=Spatial?.93f:0;voice.volume=Volume*Effects*(run.Clear(x,z,run.X,run.Z)?1:.38f)*(key=="step"?.18f:key=="splash"?.31f:key=="crow"?.39f:.72f);
+            voice.spatialBlend=Spatial?.93f:0;voice.volume=Volume*Effects*(run.Clear(x,z,run.X,run.Z)?1:.38f)*(key.StartsWith("step")?.18f:key=="splash"?.31f:key=="crow"?.39f:.72f);
             voice.Play();
         }
         public void Tick(bool paused,bool active=true)

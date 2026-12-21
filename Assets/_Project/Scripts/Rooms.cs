@@ -227,10 +227,12 @@ namespace Greywood
             if(Math.Abs(direction)>.05f){FaceX=dx/length*Math.Sign(direction);FaceZ=dz/length*Math.Sign(direction);}
             if(progress>=1 && enemies.Exists(e=>e.hp>0 && e.level==b.house.Level && Distance(e.x,e.z,b.X,b.Z)<1.45f))
             {progress=.99f;Tell("The landing is blocked");}
+            float oldX=X,oldZ=Z;
             stairProgress=progress;X=a.X+dx*progress;Z=a.Z+dz*progress;
             float follow=1-(float)Math.Exp(-10*dt);
             CameraX+=(X-CameraX)*follow;CameraZ+=(Z-CameraZ)*follow;
             Metabolism(dt,Math.Abs(direction),false,crouch);
+            Footstep(oldX,oldZ,dt,Math.Abs(direction),false,crouch);
             if(progress>=1)
             {
                 stairSource=0;stairProgress=climb=0;

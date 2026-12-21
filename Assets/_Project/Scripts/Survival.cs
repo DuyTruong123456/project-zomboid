@@ -316,14 +316,7 @@ namespace Greywood
                 battery=Math.Max(0,battery-dt*(gear[8]>0?.22f:.34f));
                 if(battery<=0){flashlight=false;Tell("Flashlight battery empty");}
             }
-            noticeTime-=dt; footTimer-=dt;
-            
-            if(magnitude>.1f && footTimer<=0)
-            {
-                footTimer=fast?.28f:crouch?.78f:.46f;
-                bool wading=ShoreWading;
-                Noise(X,Z,(wading?(fast?16:crouch?3.25f:7):ShoreMud?(fast?14:crouch?2.2f:5.5f):fast?13:crouch?1.4f:4)*(crouch?QuietFootMultiplier:1),wading?"splash":"step");
-            }
+            noticeTime-=dt; footTimer=Math.Max(-dt,footTimer-dt);
         }
     }
 }

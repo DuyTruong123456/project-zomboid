@@ -1,0 +1,43 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Reflection;
+using Greywood;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Object=UnityEngine.Object;
+public sealed class FootstepSurfaceSceneTests
+{
+    [UnityTest] public IEnumerator ActualSurfaceSoundsUseExistingSpatialAudio()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(controller);
+        const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        var sound=(Soundscape)typeof(GameBootstrapper).GetField("sounds",Private).GetValue(controller);
+        var original=(Expedition)typeof(GameBootstrapper).GetField("game",Private).GetValue(controller);
+        var clips=(Dictionary<string,AudioClip>)typeof(Soundscape).GetField("clips",Private).GetValue(sound);
+        var voices=(AudioSource[])typeof(Soundscape).GetField("pool",Private).GetValue(sound);
+        float oldVolume=sound.Volume,oldEffects=sound.Effects;bool oldSpatial=sound.Spatial;
+        sound.Volume=sound.Effects=1;sound.Spatial=true;
+        foreach(var (x,z,minute,cue) in new[]{
+            (8f,10f,600f,"step"),(-90f,49f,600f,"stepGrass"),
+            (-90f,49f,450f,"stepMud"),(8f,10f,450f,"stepWet"),
+            (1f,0f,600f,"stepIndoor"),(Reedwater.PierStart+.55f,Reedwater.Z,600f,"stepBoardwalk"),
+            (Reedwater.X+8.7f,Reedwater.Z+1.64f,600f,"splash")})
+        {
+            var g=FootstepSurfaceChecks.At(x,z,minute);sound.Attach(g);
+            g.Step(1,1,false,false,false,.05f);
+            Assert.True(clips.ContainsKey(cue));var clip=clips[cue];Assert.NotNull(clip);
+            var data=new float[clip.samples];Assert.True(clip.GetData(data,0));
+            float peak=0;foreach(float sample in data)peak=Mathf.Max(peak,Mathf.Abs(sample));
+            Assert.Greater(peak,.02f);
+            var source=System.Array.Find(voices,v=>v.clip==clip&&Vector3.Distance(v.transform.position,new Vector3(g.X,1,g.Z))<.01f);
+            Assert.NotNull(source,cue);Assert.Greater(source.volume,0);Assert.Greater(source.spatialBlend,.9f);
+            // Surface variants are actual clip assets, not alternate text labels.
+            Assert.AreEqual(cue,clip.name);
+        }
+        sound.Volume=oldVolume;sound.Effects=oldEffects;sound.Spatial=oldSpatial;sound.Attach(original);
+        LogAssert.NoUnexpectedReceived();
+    }
+}
