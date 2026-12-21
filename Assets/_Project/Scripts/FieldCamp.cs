@@ -42,7 +42,7 @@ namespace Greywood
             {
                 if(fieldFireFuel>120)return "Fire already well fueled";
                 if(!bag.Take(Item.Wood))return "Need one plank";
-                fieldFireFuel=Math.Min(240,fieldFireFuel+120);
+                fieldFireFuel=Math.Min(240,fieldFireFuel+120);ObserveNoaWaystationFuel();
                 Noise(X,Z,6,"rustle");return "Campfire lit";
             }
             if(!FieldFireLit)return "Add fuel first";
@@ -83,10 +83,10 @@ namespace Greywood
         void CompleteTentRest()
         {
             if(!TentRestSafe || !RestSupplies)return;
-            AdvanceStressRest(55);
+            float before=fatigue;AdvanceStressRest(55);
             float gain=wetness>=50 || chill>=50?14:25;
             fatigue=Math.Max(0,fatigue-gain);Energy=1;
-            Tell("Rested at Foxglove");
+            ObserveNoaWaystationRest(before);Tell("Rested at Foxglove");
         }
     }
 }

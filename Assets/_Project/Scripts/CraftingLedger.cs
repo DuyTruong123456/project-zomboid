@@ -149,6 +149,7 @@ namespace Greywood
             if(!result.Ready)return result.Reason;
             // Inputs, output and capacity validated on the same snapshot.
             // Nothing mutates if a recipe cannot complete.
+            bool noaWater=id==CraftRecipeId.TravelWater&&NoaWaystationWaterSource(result.Minutes);
             bag.Apply(after);camp.jug-=result.Recipe.RawWater;
             string message;
             switch(id)
@@ -161,7 +162,7 @@ namespace Greywood
                 default:message="Travel water boiled";break;
             }
             if(result.Recipe.ShelterRecipe)crafts++;
-            Advance(result.Minutes);Noise(X,Z,result.Recipe.ShelterRecipe?9:id==CraftRecipeId.Dressing?3:5,result.Recipe.ShelterRecipe?"knock":"rustle");
+            Advance(result.Minutes);if(noaWater)ObserveNoaWaystationWater();Noise(X,Z,result.Recipe.ShelterRecipe?9:id==CraftRecipeId.Dressing?3:5,result.Recipe.ShelterRecipe?"knock":"rustle");
             return message;
         }
     }

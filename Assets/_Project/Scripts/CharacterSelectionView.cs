@@ -105,6 +105,7 @@ namespace Greywood
             if(maraSecondPage&&game.MaraWardDiscovered){MaraWardNotebook(x);return;}
             if(maraSecondPage&&game.EliShiftDiscovered){EliShiftNotebook(x);return;}
             if(maraSecondPage&&game.MorganRefugeDiscovered){MorganRefugeNotebook(x);return;}
+            if(maraSecondPage&&game.NoaWaystationDiscovered){NoaWaystationNotebook(x);return;}
             Text(x,125,417,game.PersonalStoryTitle,25,Gold,43);
             Text(x,168,417,SurvivorBackground.Context(game.Origin),17,Ivory,108);
             for(int i=0;i<Expedition.PersonalStoryEnd;i++)
@@ -118,8 +119,8 @@ namespace Greywood
             }
             if(game.PersonalStoryCompleted)
             {
-                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":game.Origin==SurvivorOrigin.RailTechnician&&!game.EliShiftDiscovered?"First report filed. Return to the freight manifest for a second chapter.":game.Origin==SurvivorOrigin.Morgan&&!game.MorganRefugeDiscovered?"First report filed. Return to the Willow principal file for a second chapter.":"Personal story completed",17,Green,51);
-                if((game.MaraWardDiscovered||game.EliShiftDiscovered||game.MorganRefugeDiscovered)&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
+                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":game.Origin==SurvivorOrigin.RailTechnician&&!game.EliShiftDiscovered?"First report filed. Return to the freight manifest for a second chapter.":game.Origin==SurvivorOrigin.Morgan&&!game.MorganRefugeDiscovered?"First report filed. Return to the Willow principal file for a second chapter.":game.Origin==SurvivorOrigin.ForestSurveyor&&!game.NoaWaystationDiscovered?"First report filed. Return to the ranger cabin notebook for a second chapter.":"Personal story completed",17,Green,51);
+                if((game.MaraWardDiscovered||game.EliShiftDiscovered||game.MorganRefugeDiscovered||game.NoaWaystationDiscovered)&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
             }
             else if(game.PersonalStoryStage==3)
             {
@@ -132,6 +133,19 @@ namespace Greywood
                 Text(x,586,417,"This is an optional journey alongside the main county story.",17,Green,51);
                 if(Button(x,653,198,game.tracking==Expedition.PersonalStoryTracking?"Tracked":"Track",true,48,17))game.TrackPersonalStory();
             }
+        }
+        void NoaWaystationNotebook(float x)
+        {
+            Text(x,125,265,"The trail waystation",25,Gold,43);
+            if(Button(x+281,130,136,"First chapter",false,35,14)){maraSecondPage=false;return;}
+            Text(x,168,417,game.NoaWaystationInstruction,17,Ivory,132);
+            Text(x,307,417,game.NoaWaystationLabel,16,Green,28);
+            Text(x,337,417,game.NoaWaystationObjective,20,Gold,50);
+            if(game.NoaWaterEvidence)Text(x,398,417,"Real travel water boiled",16,Green,35);
+            if(game.NoaRestEvidence)Text(x,439,417,Tr("Actual fatigue relief")+"   "+game.noaWaystationRestGain.ToString("0.0"),16,Green,35,localize:false);
+            if(game.NoaCanFileWater&&Button(x,521,405,"File water waystation report",true,47,15))game.Tell(game.FileNoaWaystation(true));
+            if(game.NoaCanFileRest&&Button(x,575,405,"File rest waystation report",true,47,15))game.Tell(game.FileNoaWaystation(false));
+            if(game.NoaWaystationActive&&Button(x,653,198,"Track",game.tracking==Expedition.NoaWaystationTracking,48,16))game.TrackNoaWaystation();
         }
         void MorganRefugeNotebook(float x)
         {
