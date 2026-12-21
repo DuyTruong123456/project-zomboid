@@ -191,7 +191,7 @@ namespace Greywood
         void Update()
         {
             Measure();var keys=smokeKeyboard??Keyboard.current;controls.Read(keys);
-            sounds.Tick(inRun && mode!=ScreenMode.Play);
+            sounds.Tick(inRun && mode!=ScreenMode.Play,inRun);
             if(!Running){clock+=Time.deltaTime;Present();}
             if(controls.Pause)
             {

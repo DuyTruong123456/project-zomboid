@@ -96,3 +96,6 @@ A vehicle with broken windows no longer keeps you fully dry. Repair actual glazi
 
 ### Fort Ashfall
 Southwest of the county in Briar farms, the new compound has an evacuation checkpoint, barracks, and aid store. Physically explore its records and return to the checkpoint terminal to file an honest report. Military-looking infected are not a promise of special loot; medical supplies are finite. Same-kind infected now vary visibly in body, hair and clothes.
+
+### Listen to the infected
+Individual nearby infected now sound different through their own pitch, breath cadence, movement, approach, attack, injury and collapse. Walls and floors affect audibility; crowds use a bounded priority pool so the closest threatening cues remain distinguishable. Effects volume and spatial sound settings still apply.

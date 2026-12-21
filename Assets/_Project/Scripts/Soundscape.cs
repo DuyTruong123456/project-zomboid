@@ -8,6 +8,15 @@ namespace Greywood
     {
         readonly Dictionary<string,AudioClip> clips=new();
         readonly AudioSource[] pool=new AudioSource[16];
+        readonly AudioSource[] infectedPool=new AudioSource[InfectedVocalDirector.MaxLiveVoices];
+        readonly int[] infectedPriority=new int[InfectedVocalDirector.MaxLiveVoices];
+        readonly InfectedVoice[] infectedPlaying=new InfectedVoice[InfectedVocalDirector.MaxLiveVoices];
+        readonly AudioClip[,] infectedClips=new AudioClip[9,3];
+        readonly InfectedVocalDirector infectedDirector=new();
+        readonly List<InfectedVoice> infectedStarts=new(InfectedVocalDirector.MaxStarts);
+        public IReadOnlyList<InfectedVoice> LastInfectedStarts=>infectedStarts;
+        public AudioClip InfectedClip(InfectedVocal cue,int take)=>infectedClips[(int)cue,Mathf.Clamp(take,1,3)-1];
+
         readonly AudioSource wind,rain,breath,engine,tires,fire,roof,nightLife,hum;
         public AmbientMix Ambience{get;private set;}
         public float fireLevel;
@@ -32,6 +41,14 @@ namespace Greywood
                 voice.rolloffMode=AudioRolloffMode.Linear; voice.dopplerLevel=0;
                 pool[i]=voice;
             }
+            for(int i=0;i<infectedPool.Length;i++)
+            {
+                var voice=new GameObject("Infected individual voice "+i).AddComponent<AudioSource>();
+                voice.spatialBlend=.93f;voice.minDistance=4;voice.maxDistance=16;
+                voice.rolloffMode=AudioRolloffMode.Linear;voice.dopplerLevel=0;
+                voice.playOnAwake=false;infectedPool[i]=voice;
+            }
+            MakeInfectedClips();
             Make("alarm",1.16f,620,.05f,1);Make("pour",.8f,284,.88f,1);Make("repair",.61f,140,.63f,4);
             Make("thump",.21f,57,.29f,5);Make("starter",.74f,96,.46f,2);Make("horn",.9f,364,.04f,.8f);Make("crash",.62f,70,.93f,5);Make("stall",.5f,51,.72f,3);
             Make("draw",.31f,135,.94f,3); Make("click",.12f,705,.56f,6);
@@ -50,6 +67,78 @@ namespace Greywood
             engine=Loop("engine");tires=Loop("rolling");fire=Loop("blaze");
             wind=Loop("wind"); rain=Loop("rain"); breath=Loop("breath");
             MakeEnvironment(); roof=Loop("roofRain");nightLife=Loop("nightLife");hum=Loop("poweredHum");
+        }
+        void MakeInfectedClips()
+        {
+            foreach(InfectedVocal cue in System.Enum.GetValues(typeof(InfectedVocal)))
+            for(int take=1;take<=3;take++)
+            {
+                string family=cue.ToString().ToLowerInvariant(),key=family+"_"+take.ToString("00");
+                var clip=Resources.Load<AudioClip>("Art/Audio/Infected/"+key);
+                if(!clip)
+                {
+                    // Fallback if a source pack is missing: distinct original
+                    // procedural breath/growl/scuff envelopes, not silent clips.
+                    string fallback="infected_"+key;
+                    float duration=cue switch {InfectedVocal.Caller=>1.28f,InfectedVocal.Pursuit=>.66f,
+                        InfectedVocal.Idle=>.85f,InfectedVocal.Noticed=>.94f,InfectedVocal.Collapse=>.74f,
+                        InfectedVocal.Attack=>.36f,InfectedVocal.Hurt=>.47f,InfectedVocal.Listen=>.42f,_=>.19f};
+                    float pitch=cue switch {InfectedVocal.Caller=>126,InfectedVocal.Attack=>108,InfectedVocal.Hurt=>94,
+                        InfectedVocal.Listen=>49,InfectedVocal.Shamble=>61,InfectedVocal.Collapse=>44,_=>68};
+                    Make(fallback,duration+take*.018f,pitch+take*7,cue==InfectedVocal.Shamble?.94f:.55f,3);
+                    clip=clips[fallback];
+                }
+                infectedClips[(int)cue,take-1]=clip;
+            }
+        }
+        void StopInfectedVoices()
+        {
+            infectedDirector.Reset();infectedStarts.Clear();
+            foreach(var voice in infectedPool)if(voice){voice.Stop();voice.clip=null;}
+            System.Array.Clear(infectedPriority,0,infectedPriority.Length);
+        }
+        // Only actual scheduled actor requests play on this independent pool;
+        // weapons, ambient loops and UI sounds keep their original channels.
+        public void TickInfected(float dt,bool active)
+        {
+            infectedStarts.Clear();
+            if(!active||run==null||Volume*Effects<=.001f){StopInfectedVoices();return;}
+            for(int i=0;i<infectedPool.Length;i++)
+            {
+                var voice=infectedPool[i];if(!voice.isPlaying)continue;
+                var playing=infectedPlaying[i];var actor=run.enemies.Find(e=>e.id==playing.Id);
+                float y=1,gain=actor==null?0:run.InfectedVoiceGain(actor,InfectedVocalDirector.HearingRadius(playing.Cue),out y);
+                if(gain<=.025f||actor.hp<=0&&playing.Cue!=InfectedVocal.Collapse){voice.Stop();continue;}
+                voice.transform.position=new Vector3(actor.x,y,actor.z);
+                voice.volume=Mathf.Clamp01(Volume*Effects*gain*InfectedVocalDirector.Strength(playing.Cue));
+                voice.spatialBlend=Spatial?.93f:0;
+            }
+            foreach(var cue in infectedDirector.Tick(run,dt,true))
+            {
+                int slot=-1;bool duplicate=false;
+                for(int i=0;i<infectedPool.Length;i++)
+                    if(infectedPool[i].isPlaying&&infectedPlaying[i].Id==cue.Id&&
+                       (infectedPlaying[i].Cue==InfectedVocal.Shamble)==(cue.Cue==InfectedVocal.Shamble))
+                    {
+                        if(cue.Priority>=7&&cue.Priority>=infectedPriority[i])slot=i;
+                        else duplicate=true;
+                        break;
+                    }
+                if(duplicate)continue;
+                if(slot<0)for(int i=0;i<infectedPool.Length;i++)if(!infectedPool[i].isPlaying){slot=i;break;}
+                if(slot<0&&cue.Priority>=7)
+                {
+                    int low=cue.Priority;
+                    for(int i=0;i<infectedPool.Length;i++)if(infectedPriority[i]<low){low=infectedPriority[i];slot=i;}
+                }
+                if(slot<0)continue;
+                var voice=infectedPool[slot];voice.Stop();infectedPriority[slot]=cue.Priority;infectedPlaying[slot]=cue;
+                voice.transform.position=new Vector3(cue.X,cue.Y,cue.Z);
+                voice.clip=InfectedClip(cue.Cue,cue.Take);voice.pitch=cue.Pitch;
+                voice.volume=Mathf.Clamp01(Volume*Effects*cue.Gain);
+                voice.spatialBlend=Spatial?.93f:0;
+                voice.Play();infectedStarts.Add(cue);
+            }
         }
         void Make(string name,float duration,float pitch,float noise,float decay)
         {
@@ -142,8 +231,10 @@ namespace Greywood
         public void Release()
         {
             if(run!=null)run.Sound=null;
+            StopInfectedVoices();
             run=null;
             foreach(var voice in pool)if(voice){voice.Stop();Object.Destroy(voice.gameObject);}
+            foreach(var voice in infectedPool)if(voice){voice.Stop();Object.Destroy(voice.gameObject);}
             if(ear)Object.Destroy(ear.gameObject);
             foreach(var clip in clips.Values)if(clip)Object.Destroy(clip);
             clips.Clear();
@@ -151,20 +242,27 @@ namespace Greywood
         public void Attach(Expedition game)
         {
             if(run!=null) run.Sound=null;
+            StopInfectedVoices();
             run=game; game.Sound=Play;
         }
         void Play(string key,float x,float z)
         {
             if(key=="motor")return;
+            // A nearby actual actor now supplies its own vocal start and
+            // cadence. Keep physical impact/bite, ambient growls and all
+            // original gameplay Sound events for other subscribers intact.
+            if((key=="growl"||key=="shade"||key=="caller")&&run.enemies.Exists(e=>e.zooAnimal==0&&e.level==run.level&&
+                !e.Hidden&&e.hp>0&&Expedition.Distance(e.x,e.z,x,z)<.11f))return;
             var voice=pool[next++%pool.Length];
             voice.transform.position=new Vector3(x,1,z);
             voice.clip=clips[key];
             voice.spatialBlend=Spatial?.93f:0;voice.volume=Volume*Effects*(run.Clear(x,z,run.X,run.Z)?1:.38f)*(key=="step"?.18f:key=="splash"?.31f:key=="crow"?.39f:.72f);
             voice.Play();
         }
-        public void Tick(bool paused)
+        public void Tick(bool paused,bool active=true)
         {
             ear.SetPositionAndRotation(new Vector3(run.X,1,run.Z),Quaternion.Euler(0,-45,0));
+            TickInfected(Time.unscaledDeltaTime,active&&!paused);
             var car=run.Car;
             float v=paused?0:Volume*Ambient;
             fire.volume=v*fireLevel*.71f;

@@ -1,0 +1,191 @@
+[
+  {
+    "file": "idle_01.wav",
+    "seconds": 0.992,
+    "peak_dbfs": -12.0,
+    "rms_dbfs": -21.6,
+    "sha256": "25c65f7286c5140a23d871a92350823214c88a031d8036833a6c00de5e378adc"
+  },
+  {
+    "file": "idle_02.wav",
+    "seconds": 1.252,
+    "peak_dbfs": -12.0,
+    "rms_dbfs": -21.52,
+    "sha256": "40f7c3490ca280d2c24ec60c2c3796ecc0854796dfab517d077164d1109214bb"
+  },
+  {
+    "file": "idle_03.wav",
+    "seconds": 1.558,
+    "peak_dbfs": -12.0,
+    "rms_dbfs": -21.4,
+    "sha256": "0b8c7bc67e85ab5904a4cef84e64aa3d2e7e6962fda9841b5fb7651ee0bb758b"
+  },
+  {
+    "file": "listen_01.wav",
+    "seconds": 0.45,
+    "peak_dbfs": -14.0,
+    "rms_dbfs": -24.37,
+    "sha256": "438f5b73ac844c1bec33e864fa05f4791c6ddc658628d6322ba56b4836f9ba45"
+  },
+  {
+    "file": "listen_02.wav",
+    "seconds": 0.609,
+    "peak_dbfs": -14.0,
+    "rms_dbfs": -24.86,
+    "sha256": "867063cfed8206ac269384d59df6bc3de2384f38349b456e05b84d6b6a4e69bd"
+  },
+  {
+    "file": "listen_03.wav",
+    "seconds": 0.756,
+    "peak_dbfs": -14.0,
+    "rms_dbfs": -24.59,
+    "sha256": "5190c62694af8b3dd3b9a773836200eebde499737448a9ea86b01566128576e5"
+  },
+  {
+    "file": "noticed_01.wav",
+    "seconds": 0.617,
+    "peak_dbfs": -7.8,
+    "rms_dbfs": -18.82,
+    "sha256": "1c74fc313edba46b6213302c98fcb857e5a17c2d5269fab28947411b3c6e54c9"
+  },
+  {
+    "file": "noticed_02.wav",
+    "seconds": 0.782,
+    "peak_dbfs": -7.8,
+    "rms_dbfs": -18.84,
+    "sha256": "586e5c3449266e9d5431fe3ad83efb5c1db91e8f408549e2b7348a66bf6597c8"
+  },
+  {
+    "file": "noticed_03.wav",
+    "seconds": 0.957,
+    "peak_dbfs": -7.8,
+    "rms_dbfs": -18.91,
+    "sha256": "52a77484b326e585ef39730abdf630d9e4a8281bef1dc6604dfec526bd71a89f"
+  },
+  {
+    "file": "pursuit_01.wav",
+    "seconds": 0.931,
+    "peak_dbfs": -8.0,
+    "rms_dbfs": -17.42,
+    "sha256": "75f97a1df9af23e54cc123c5e887fbda5ce5a65ea238aa587d3b4c8764aa3324"
+  },
+  {
+    "file": "pursuit_02.wav",
+    "seconds": 1.134,
+    "peak_dbfs": -8.0,
+    "rms_dbfs": -16.97,
+    "sha256": "0829b225799728d5f2765b08d4f9842f724d1ef3370db6f620077f5acf4cfa9b"
+  },
+  {
+    "file": "pursuit_03.wav",
+    "seconds": 1.321,
+    "peak_dbfs": -8.0,
+    "rms_dbfs": -17.22,
+    "sha256": "b1a1fe9c85989a14cf4eedde6e2b4daaf6752bb1c31f66211e6e4cb04b104c82"
+  },
+  {
+    "file": "attack_01.wav",
+    "seconds": 0.474,
+    "peak_dbfs": -4.1,
+    "rms_dbfs": -14.08,
+    "sha256": "459840691b2739ab1a0a4215ec0e5ab4bca0594b193159855be6f9807635a2ed"
+  },
+  {
+    "file": "attack_02.wav",
+    "seconds": 0.596,
+    "peak_dbfs": -4.1,
+    "rms_dbfs": -14.08,
+    "sha256": "9ad81abb85f26891a43a074bac01a8e0acf7d4483fd2df1c8b437eb3a2958a9b"
+  },
+  {
+    "file": "attack_03.wav",
+    "seconds": 0.748,
+    "peak_dbfs": -4.1,
+    "rms_dbfs": -14.11,
+    "sha256": "bfb89ffa0d86bcac10f6ffea3e66d15c82cbd3b6492d56aecd0379312a0304f6"
+  },
+  {
+    "file": "hurt_01.wav",
+    "seconds": 0.334,
+    "peak_dbfs": -6.0,
+    "rms_dbfs": -16.55,
+    "sha256": "f695db45729f71412ab8759872a419e4789b71f7fe76b1f6f3583cca22ed457b"
+  },
+  {
+    "file": "hurt_02.wav",
+    "seconds": 0.446,
+    "peak_dbfs": -6.0,
+    "rms_dbfs": -16.63,
+    "sha256": "67b839ca10a830a2ab72df659da8943667276ecb67600c77e8e560c01a785fa0"
+  },
+  {
+    "file": "hurt_03.wav",
+    "seconds": 0.572,
+    "peak_dbfs": -6.0,
+    "rms_dbfs": -17.1,
+    "sha256": "683753508161a576a6304d719e31afac1b40bacd32ac2432b481021354ab0035"
+  },
+  {
+    "file": "collapse_01.wav",
+    "seconds": 0.873,
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -18.51,
+    "sha256": "73a99aa9a1110e7647d40ee31e5d53410f41f40aa844bb6a93fba67ffe435934"
+  },
+  {
+    "file": "collapse_02.wav",
+    "seconds": 1.078,
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -18.88,
+    "sha256": "3907a273c9032fabad52094c50433f6dc6f974df37f80df65a8c69d1c209905a"
+  },
+  {
+    "file": "collapse_03.wav",
+    "seconds": 1.287,
+    "peak_dbfs": -9.0,
+    "rms_dbfs": -19.2,
+    "sha256": "19bb57dc151af721f6eb07e8e8a2a5ce5eefd2140e021493f896491910100e59"
+  },
+  {
+    "file": "caller_01.wav",
+    "seconds": 1.31,
+    "peak_dbfs": -4.6,
+    "rms_dbfs": -12.76,
+    "sha256": "82dac546bb736803fe878ade1aa9ba0fdd4adc8665fe3b7d1ded4dbfe0d727e1"
+  },
+  {
+    "file": "caller_02.wav",
+    "seconds": 1.574,
+    "peak_dbfs": -4.6,
+    "rms_dbfs": -12.74,
+    "sha256": "a9746fcae49894d929612a0e761f9c639ea540cc98d0d1fb0de4ffed98aff4e1"
+  },
+  {
+    "file": "caller_03.wav",
+    "seconds": 1.832,
+    "peak_dbfs": -4.6,
+    "rms_dbfs": -12.72,
+    "sha256": "a6ebf319a6029fe0bbe78b5bc9477643217db33b7a4270aac9073dc9a6d06728"
+  },
+  {
+    "file": "shamble_01.wav",
+    "seconds": 0.284,
+    "peak_dbfs": -16.0,
+    "rms_dbfs": -28.95,
+    "sha256": "9ec8cd74297fab0fe39be58d838948cb75efcd99f7a7d2d4077a7dab02006368"
+  },
+  {
+    "file": "shamble_02.wav",
+    "seconds": 0.355,
+    "peak_dbfs": -16.0,
+    "rms_dbfs": -29.95,
+    "sha256": "1700da985808ce14da56c9507028e50ae132e3dcb389f3b58add25b594f2f05f"
+  },
+  {
+    "file": "shamble_03.wav",
+    "seconds": 0.459,
+    "peak_dbfs": -16.0,
+    "rms_dbfs": -29.32,
+    "sha256": "1a71330260a584d006faf07abc32bdfa0201203c8e7ec889a14c215ab56ddd7d"
+  }
+]

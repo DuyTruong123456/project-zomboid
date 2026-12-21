@@ -15,6 +15,7 @@ namespace Greywood
             InfectedAcousticsChecks.Run();
             InfectedCrowdChecks.Run();
             InfectedFocusChecks.Run();
+            InfectedVoiceChecks.Run();
             CompanionAlertChecks.Run();
             StairTrafficChecks.Run();
             RadioLureChecks.Run();

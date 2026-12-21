@@ -10,7 +10,11 @@ public sealed class SceneTests
     static void VerifySources()
     {
         var voices=Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
-        Assert.AreEqual(16,System.Array.FindAll(voices,v=>!v.loop).Length);
+        var oneShots=System.Array.FindAll(voices,v=>!v.loop);
+        Assert.AreEqual(16+InfectedVocalDirector.MaxLiveVoices,oneShots.Length);
+        Assert.AreEqual(16,System.Array.FindAll(oneShots,v=>v.gameObject.name=="Spatial voice").Length);
+        for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
+            Assert.AreEqual(1,System.Array.FindAll(oneShots,v=>v.gameObject.name=="Infected individual voice "+i).Length);
         var loops=System.Array.FindAll(voices,v=>v.loop);
         CollectionAssert.AreEquivalent(new[]{"wind","rain","breath","engine","rolling","blaze","roofRain","nightLife","poweredHum"},System.Array.ConvertAll(loops,v=>v.clip.name));
     }
