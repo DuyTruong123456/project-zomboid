@@ -81,6 +81,23 @@ public static class WorldChecks
         Check(HospitalCubicleAppearance.Layout(g.ByKey(Parcel.Police),false).Count==0&&HospitalCubicleAppearance.Layout(g.shelter,false).Count==0,"no fake cubicles outside Mercy");
         Console.WriteLine("Mercy cubicles: "+count+" authored bed footprints, full room clearance, permanent anchor, economy cap, no new fittings");
     }
+    static void PoliceInteriors()
+    {
+        var g=new Expedition{scares=false};var ground=g.ByKey(Parcel.Police);var upper=ground.above;
+        Check(PoliceInteriorAppearance.Supports(ground)&&PoliceInteriorAppearance.Supports(upper)&&
+            PoliceInteriorAppearance.Finish(ground)=="PoliceReceptionFloor"&&PoliceInteriorAppearance.Finish(upper)=="PoliceDetentionFloor","actual distinct police floor materials");
+        Check(!PoliceInteriorAppearance.Supports(g.ByKey(Parcel.Mercy))&&PoliceInteriorAppearance.Finish(g.shelter)==null,"unrelated buildings retain source floor");
+        int n=upper.items.Count;var gates=upper.items.FindAll(f=>f.kind==Fixture.InnerDoor);var plans=PoliceInteriorAppearance.Layout(upper);
+        Check(plans.Count==2&&PoliceInteriorAppearance.Layout(ground).Count==0,"exact two real police upper rear-wall details");
+        foreach(var p in plans)
+        {
+            Check(PoliceInteriorAppearance.Clear(upper,p)&&upper.Room(p.X,p.Z-.23f)==p.Room,"actual real police room and wall");
+            Check(p.Kind==PoliceWallDetailKind.BookingScale?p.X<upper.x:p.X>upper.x,"holding/evidence actual west/east physical rooms");
+        }
+        Check(!upper.Sight(plans[0].X,plans[0].Z-.4f,plans[1].X,plans[1].Z-.4f),"actual vertical divider blocks opposite room sight");
+        Check(upper.items.Count==n&&gates.Count==2&&gates.TrueForAll(f=>f.state.locked&&!f.state.open),"no fake interactions or altered police lock");
+        Console.WriteLine("Police interior: distinct source floor finishes, both actual rear-wall room placements, untouched gate/fixture state");
+    }
     static void NaturalForest()
     {
         Check(WoodlandNaturalAppearance.PineFullCap>=7759&&WoodlandNaturalAppearance.PineMediumCap==2200&&WoodlandNaturalAppearance.PineEconomyCap==1100&&WoodlandNaturalAppearance.NearPineCap==12,"bounded source foliage detail budget");
@@ -101,6 +118,7 @@ public static class WorldChecks
     }
     public static void Run()
     {
+        PoliceInteriors();
         NaturalForest();
         HospitalCubicles();
         foreach(bool single in new[]{true,false})

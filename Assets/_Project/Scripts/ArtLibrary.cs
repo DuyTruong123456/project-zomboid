@@ -9,6 +9,7 @@ namespace Greywood
     {
         readonly Material paint;
         public Material BaseFinish=>paint;
+        public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
         public Material HealthyHair(string name)=>Surface(name,0);
@@ -105,6 +106,8 @@ namespace Greywood
                     map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
                         variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
                     color=0xcdbda8;break;
+                case "PoliceReceptionFloor":map="old_linoleum_flooring_01";color=0x9caba9;gloss=.15f;break;
+                case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;
                 case "WoodlandDeadBark":map="PH_dead_tree_trunk_0";color=0xb7b0a0;gloss=.06f;break;
@@ -221,6 +224,11 @@ namespace Greywood
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
                 mat.SetFloat("_BumpScale",key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+            }
+            if(key is "PoliceReceptionFloor" or "PoliceDetentionFloor")
+            {
+                var repeat=Vector2.one*PoliceInteriorAppearance.Repeat(key=="PoliceDetentionFloor");
+                mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }
             if(key is "ResidenceRoofPanel" or "ResidenceRoofRib")
             {

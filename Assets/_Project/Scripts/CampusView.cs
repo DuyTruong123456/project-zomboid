@@ -123,6 +123,7 @@ namespace Greywood
             var h=c.parcel;
             var root=c.details=new GameObject("Police station fittings").transform;
             root.position=new Vector3(h.x,h.below==null?.064f:2.864f,h.z);
+            DressPoliceFloor(c,root);
             void Sign(string text,float x,float y,float z,float width,bool outside=false)
             {
                 var trim=Structure(root,new Vector3(x,y,z),new Vector3(width,.47f,.12f),0x233847);

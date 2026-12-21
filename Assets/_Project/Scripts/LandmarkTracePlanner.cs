@@ -189,4 +189,53 @@ namespace Greywood
             return result;
         }
     }
+    public enum PoliceWallDetailKind { BookingScale, EvidenceCatalog }
+    public readonly struct PoliceWallDetail
+    {
+        public readonly int Wall,Room;
+        public readonly PoliceWallDetailKind Kind;
+        public readonly float X,Z,Width,Bottom,Height;
+        public PoliceWallDetail(int wall,int room,PoliceWallDetailKind kind,float x,float z,float width,float bottom,float height)
+        {Wall=wall;Room=room;Kind=kind;X=x;Z=z;Width=width;Bottom=bottom;Height=height;}
+    }
+    public static class PoliceInteriorAppearance
+    {
+        public static bool Supports(Parcel h)=>h!=null&&h.PoliceStation;
+        public static bool Upper(Parcel h)=>h!=null&&h.id==Parcel.PoliceFloor;
+        public static string Finish(Parcel h)=>!Supports(h)?null:Upper(h)?"PoliceDetentionFloor":"PoliceReceptionFloor";
+        public static float Repeat(bool upper)=>upper?4.5f:2.25f;
+        public static bool Clear(Parcel h,PoliceWallDetail plan)
+        {
+            if(!Upper(h)||plan.Wall<0||plan.Wall>=h.walls.Count)return false;
+            var b=h.walls[plan.Wall];
+            if(Math.Abs(b.z-(h.z+h.d))>.025f||b.w<b.d||Math.Abs(plan.Z-b.z)>.025f||
+                Math.Abs(plan.X-b.x)+plan.Width*.5f+.1f>b.w*.5f||plan.Bottom<.6f||plan.Bottom+plan.Height>2.5f)return false;
+            // The legacy room bucket can be shared on a narrow Police floor;
+            // the actual vertical dividing wall and west/east sides are
+            // still physical. Do not alter the existing Room() semantics.
+            if(plan.Kind==PoliceWallDetailKind.BookingScale?plan.X+plan.Width*.5f>=h.x:plan.X-plan.Width*.5f<=h.x)return false;
+            // Board is on the existing wall surface and its full width stays
+            // inside the actual holding/evidence room (not over gate or stair).
+            for(int s=-1;s<=1;s+=2)
+                if(h.Room(plan.X+s*plan.Width*.5f,plan.Z-.23f)!=plan.Room||!h.Contains(plan.X+s*plan.Width*.5f,plan.Z-.23f))return false;
+            foreach(var f in h.items)
+                if((f.Passage||f.kind==Fixture.Stairs)&&Expedition.Distance(f.x,f.z,plan.X,plan.Z)<1.5f)return false;
+            return true;
+        }
+        public static List<PoliceWallDetail> Layout(Parcel h)
+        {
+            var plans=new List<PoliceWallDetail>(2);if(!Upper(h))return plans;
+            int wall=-1;for(int i=0;i<h.walls.Count;i++)
+                if(h.walls[i].w>h.walls[i].d&&Math.Abs(h.walls[i].z-(h.z+h.d))<.025f){wall=i;break;}
+            if(wall<0)return plans;
+            foreach(int side in new[]{-1,1})
+            {
+                float x=h.x+side*h.w*.55f,z=h.z+h.d;
+                var plan=side<0?new PoliceWallDetail(wall,h.Room(x,z-.23f),PoliceWallDetailKind.BookingScale,x,z,.82f,.78f,1.45f):
+                    new PoliceWallDetail(wall,h.Room(x,z-.23f),PoliceWallDetailKind.EvidenceCatalog,x,z,1.32f,1.25f,.92f);
+                if(Clear(h,plan))plans.Add(plan);
+            }
+            return plans;
+        }
+    }
 }

@@ -353,7 +353,7 @@ namespace Greywood
                 indices.AddRange(new[]{n,n+1,n+2,n,n+2,n+3});
             }
             Panel(-.5f,l,-.5f,.5f);Panel(r,.5f,-.5f,.5f);Panel(l,r,-.5f,d);Panel(l,r,u,.5f);
-            var mesh=new Mesh{name="Stairwell tile cutout"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
+            var mesh=new Mesh{name="Stairwell tile cutout"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
             c.tiles.GetComponent<MeshFilter>().sharedMesh=mesh;c.tileOpening=mesh;
         }
         static string Model(Fixture f)=>f switch {
