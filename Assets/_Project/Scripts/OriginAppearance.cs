@@ -49,10 +49,27 @@ namespace Greywood
             new("Map pouch cloth tab",OriginAnchor.Waist,OriginShape.Cube,-.131f,.099f,.242f,.055f,.045f,.013f,0xc1ab78,-7),
             new("Survey pouch strap",OriginAnchor.Chest,OriginShape.Cube,.010f,-.055f,.155f,.039f,.329f,.022f,0x686349,-29)
         };
+        static readonly OriginWearPart[] Cinema={
+            new("Projectionist ticket pouch",OriginAnchor.Waist,OriginShape.Cube,.14f,.03f,.19f,.17f,.17f,.08f,0x46354f),
+            new("Ticket pouch crease",OriginAnchor.Waist,OriginShape.Cube,.14f,.086f,.235f,.15f,.03f,.016f,0xa18a9d),
+            new("Projectionist lanyard left",OriginAnchor.Chest,OriginShape.Cube,-.038f,.028f,.17f,.022f,.20f,.018f,0xd1bc85,-18),
+            new("Projectionist lanyard right",OriginAnchor.Chest,OriginShape.Cube,.038f,.028f,.17f,.022f,.20f,.018f,0xd1bc85,18),
+            new("Regent staff badge",OriginAnchor.Chest,OriginShape.Cube,0,-.087f,.19f,.093f,.102f,.025f,0x6f566f),
+            new("Regent badge stripe",OriginAnchor.Chest,OriginShape.Cube,0,-.067f,.207f,.076f,.012f,.012f,0xd1bc85)
+        };
+        static readonly OriginWearPart[] Fire={
+            new("Responder utility belt",OriginAnchor.Waist,OriginShape.Cube,0,.06f,.17f,.35f,.06f,.04f,0x534943),
+            new("Responder buckle",OriginAnchor.Waist,OriginShape.Cube,0,.06f,.20f,.08f,.046f,.022f,0xb89e79),
+            new("Responder radio case",OriginAnchor.Chest,OriginShape.Cube,-.13f,.06f,.18f,.096f,.17f,.06f,0x323b38),
+            new("Responder radio aerial",OriginAnchor.Chest,OriginShape.Cube,-.13f,.16f,.18f,.022f,.11f,.019f,0x323b38),
+            new("Responder chest safety stripe",OriginAnchor.Chest,OriginShape.Cube,.06f,-.09f,.17f,.22f,.045f,.022f,0xd5c05f),
+            new("Responder sleeve stripe",OriginAnchor.LeftUpperArm,OriginShape.Cylinder,0,0,0,.185f,.055f,.185f,0xd5c05f),
+            new("Responder glove pouch",OriginAnchor.Waist,OriginShape.Cube,.14f,-.02f,.19f,.14f,.15f,.10f,0x755d49)
+        };
         static OriginWearPart[] Parts(SurvivorOrigin id)=>id switch
         {
             SurvivorOrigin.ClinicAide=>Clinic,SurvivorOrigin.RailTechnician=>Rail,
-            SurvivorOrigin.ForestSurveyor=>Forest,_=>Morgan
+            SurvivorOrigin.ForestSurveyor=>Forest,SurvivorOrigin.Projectionist=>Cinema,SurvivorOrigin.FireResponder=>Fire,_=>Morgan
         };
         public static int Count(SurvivorOrigin id)=>Parts(id).Length;
         public static OriginWearPart Part(SurvivorOrigin id,int index)=>Parts(id)[index];
@@ -62,6 +79,8 @@ namespace Greywood
             SurvivorOrigin.ClinicAide=>"Canvas satchel and armband",
             SurvivorOrigin.RailTechnician=>"Work harness and pouch",
             SurvivorOrigin.ForestSurveyor=>"Hood, scarf and map pouch",
+            SurvivorOrigin.Projectionist=>"Regent badge and ticket pouch",
+            SurvivorOrigin.FireResponder=>"Responder radio and safety stripes",
             _=>"Original travel jacket"
         };
     }

@@ -26,9 +26,9 @@ namespace Greywood
             traderAidTrustDay=day;GainTraderTrust();
         }
         // Use the same atomic inventory staging as the daily barter offers.
-        Pack TradePack()=>new Pack{limit=bag.limit,ids=(int[])bag.ids.Clone(),counts=(int[])bag.counts.Clone(),wear=(int[])bag.wear.Clone()};
+        Pack TradePack()=>bag.Copy();
         void CommitTrade(Pack after)
-        {bag.ids=after.ids;bag.counts=after.counts;bag.wear=after.wear;}
+        {bag.Apply(after);}
         public string DeliverTraderRelief()
         {
             if(traderReliefDone)return "Relief already delivered";

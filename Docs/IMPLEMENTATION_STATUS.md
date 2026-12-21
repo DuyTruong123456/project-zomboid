@@ -40,3 +40,6 @@ Verified/promoted Mac: four personal stories (Morgan has a distinct Willow Acade
 
 ### Aftermath & Fallen Crowds — 2026-12-21
 Verified/promoted Mac: actual post-raid fence recovery and finite paid repairs, bounded physical infected crowd separation, stable civilian/institution/variant clothing, future-proof paginated Chronicle and measured radio text, more visible powered facade lettering and Vietnamese compass. 230 Unity tests and all 74 native scenarios passed on final candidate. Mutual Aid rollback retained; old saves untouched.
+
+### Six Paths & Survival Details — 2026-12-21
+Verified/promoted Mac: six selectable and fully tested personal origins with distinct starts/dress, no duplicate rewards. Meals preserve per-serving expiry, real car glazing and electrical wear reflect actual conditions, infected retain fair visible quarry. Real translated journal clues and all six actual story completions rendered. 239 Unity tests and 77 native scenarios passed, full core suite and signed Mac candidate. Previous Aftermath rollback retained; existing user saves untouched.

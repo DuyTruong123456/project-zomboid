@@ -7,7 +7,7 @@ using UnityEngine;
 public sealed class CharacterStoryTests
 {
     [Serializable] sealed class Envelope { public int version; public string data; public bool ended; }
-    [Test] public void FourStartsAndFourActualMissionChains()=>CharacterStoryChecks.Run();
+    [Test] public void SixStartsAndSixActualMissionChains()=>CharacterStoryChecks.Run();
     [Test] public void SelectedOriginAndProgressRoundTripWithoutRegrant()
     {
         var g=new Expedition{callsign="Mara Bell",scares=false};Assert.True(g.ChooseOrigin(SurvivorOrigin.ClinicAide));
@@ -25,7 +25,7 @@ public sealed class CharacterStoryTests
             // Load a save whose schema predates all character fields.
             var legacy=new Expedition();Assert.True(SaveSlots.Write(file,legacy));
             var env=JsonUtility.FromJson<Envelope>(File.ReadAllText(file));
-            env.data=Regex.Replace(env.data,",?\"(origin|originChosen|personalStoryStage)\":(?:true|false|[0-9]+)(?=,|})","").Replace("{,","{");
+            env.data=Regex.Replace(env.data,",?\"(origin|originChosen|personalStoryStage|personalSiteLootRecovered)\":(?:true|false|[0-9]+)(?=,|})","").Replace("{,","{");
             File.WriteAllText(file,JsonUtility.ToJson(env));
             copy=SaveSlots.Read(file);Assert.NotNull(copy);Assert.AreEqual(SurvivorOrigin.Morgan,copy.Origin);
             Assert.False(copy.HasPersonalStory);Assert.AreEqual(6,copy.rounds);
@@ -33,9 +33,34 @@ public sealed class CharacterStoryTests
         }
         finally{File.Delete(file);}
     }
+    [Test] public void NewOriginIdsAndCustomNameRoundTripWithoutRegainingSupplies()
+    {
+        Assert.AreEqual(0,(int)SurvivorOrigin.Morgan);
+        Assert.AreEqual(3,(int)SurvivorOrigin.ForestSurveyor);
+        Assert.AreEqual(4,(int)SurvivorOrigin.Projectionist);
+        Assert.AreEqual(5,(int)SurvivorOrigin.FireResponder);
+        foreach(var id in new[]{SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
+        {
+            var g=new Expedition{callsign="My custom name",scares=false};
+            Assert.True(g.ChooseOrigin(id));g.TrackPersonalStory();
+            var site=g.ByKey(id==SurvivorOrigin.Projectionist?Parcel.Cinema:Parcel.FireStation);
+            var note=site.Find(Fixture.Note);g.X=note.X;g.Z=note.Z-.7f;g.Refresh(true);g.enemies.Clear();
+            g.Act(note,"Inspect");g.Progress();Assert.AreEqual(1,g.PersonalStoryStage);
+            int load=g.bag.Load;
+            var file=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+            try
+            {
+                Assert.True(SaveSlots.Write(file,g));var copy=SaveSlots.Read(file);Assert.NotNull(copy);
+                Assert.AreEqual(id,copy.Origin);Assert.AreEqual("My custom name",copy.callsign);
+                Assert.AreEqual(1,copy.PersonalStoryStage);Assert.AreEqual(load,copy.bag.Load);
+                Assert.True(copy.Destination(out _,out _));Assert.False(copy.ChooseOrigin(id));
+            }
+            finally{File.Delete(file);}
+        }
+    }
     [Test] public void NewCharacterStoryVietnameseStringsAreTranslated()
     {
-        foreach(var id in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
+        foreach(var id in ((SurvivorOrigin[])Enum.GetValues(typeof(SurvivorOrigin))))
         {
             var g=new Expedition();g.ChooseOrigin(id);
             Assert.AreEqual(SurvivorBackground.Name(id),FieldLocalization.Translate(SurvivorBackground.Name(id),true));

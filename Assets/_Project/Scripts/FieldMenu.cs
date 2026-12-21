@@ -87,7 +87,7 @@ namespace Greywood
             else if(mode==ScreenMode.New)
             {
                 Text(x,179,205,"Survivor",18,Gold);
-                if(Button(x+210,171,228,Tr(SurvivorBackground.Role(selectedOrigin))+"   /   "+Tr("Change"),false,42,15)){Show(ScreenMode.Character);return;}
+                if(Button(x+210,171,228,Tr(SurvivorBackground.Role(selectedOrigin))+"   /   "+Tr("Change"),false,42,15)){characterPage=(int)selectedOrigin/3;Show(ScreenMode.Character);return;}
                 nameField=GUI.TextField(new Rect(x,218,438,51),nameField,22,entry);
                 Text(x+491,179,366,"Save slot",18,Gold);
                 for(int i=1;i<=3;i++)if(Button(x+491+(i-1)*144,218,135,"0"+i,slot==i,51))slot=i;

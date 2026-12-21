@@ -7,7 +7,7 @@ public sealed class OriginAppearanceTests
     [Test] public void BackgroundOutfitsAreDistinctBoundedAndLocalized()
     {
         var labels=new HashSet<string>();var captions=new HashSet<string>();
-        foreach(var origin in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
+        foreach(var origin in ((SurvivorOrigin[])Enum.GetValues(typeof(SurvivorOrigin))))
         {
             string caption=OriginAppearance.Caption(origin);
             Assert.True(captions.Add(caption));Assert.AreNotEqual(caption,FieldLocalization.Translate(caption,true));

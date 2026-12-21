@@ -24,7 +24,7 @@ namespace Greywood
         public Item Primary=>gear[5]>0?(Item)(gear[5]-1):Item.Wood;
         public Weapon Melee=>Weapon.For(Primary);
         public int Wear=>gear[5]==0?clubWear:damage[5];
-        public string Fresh=>mealExpiry>0 && day*1440+minutes>=mealExpiry?"Stale":"Fresh";
+        public string Fresh=>bag.OldestMealSlot()>=0&&bag.MealFresh(bag.OldestMealSlot(),MealNow)?"Fresh":"Stale";
         public void Equip(int slot)
         {
             if(slot<0 || bag.counts[slot]==0)return;

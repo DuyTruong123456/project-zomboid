@@ -57,7 +57,7 @@ namespace Greywood
             Use(m,desk,"Search");Wait(m);Require(desk.state.searched&&m.PersonalStoryStage==3,"actual timed desk search completes Morgan's next objective");
             Finish(m);
 
-            foreach(var origin in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
+            foreach(var origin in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
             {
                 var g=RunWith(origin);
                 Require(g.HasPersonalStory && g.bag.Valid() && !g.Done && !g.Kit && g.Stage==0 && g.TrackPersonalStory(),"balanced optional start "+origin);
@@ -102,7 +102,51 @@ namespace Greywood
             At(noa,noa.X,noa.Z);noa.Step(0,0,false,false,true,.016f);Wait(noa);
             Require(noa.PersonalStoryStage==3 && noa.bag.Count(Item.Herbs)==2 && !noa.ForestNodeReady(0),"Noa gathers real herbs");
             Finish(noa);
-            Console.WriteLine("Character stories: Morgan baseline and four actual location-action story chains passed");
+            var inez=RunWith(SurvivorOrigin.Projectionist);inez.TrackPersonalStory();
+            Require(inez.SkillRank(PlayerSkill.Workshop)==1&&inez.rounds==4&&inez.bag.Count(Item.Cell)==2&&inez.bag.Count(Item.Cloth)==1&&inez.fatigue>baseFatigue,"Inez actual kit and tradeoff");
+            var cinema=inez.ByKey(Parcel.Cinema);var booth=cinema.above;
+            var shutter=cinema.items.Find(o=>o.label==Parcel.ScreenGate);
+            var control=booth.items.Find(o=>o.label==Parcel.CinemaControl);
+            var stageCase=cinema.items.Find(o=>o.label=="Stage supplies");
+            Use(inez,control,"Inspect");Require(!inez.cinemaProjection&&inez.PersonalStoryStage==0,"unpowered projection cannot skip stage");
+            Use(inez,cinema.items.Find(o=>o.label==Parcel.CinemaLedger),"Inspect");
+            Require(inez.cinemaLedger&&inez.PersonalStoryStage==1,"authorized cinema ledger advances optional story");
+            Require(inez.Destination(out float cx,out float cz)&&Expedition.Distance(cx,cz,cinema.Find(Fixture.Stairs).X,cinema.Find(Fixture.Stairs).Z)<.01f,"cinema map routes to projection booth stairs");
+            Use(inez,shutter,"Release");Require(shutter.state.locked&&inez.PersonalStoryStage==1,"shutter remains locked until projector is live");
+            Use(inez,booth.Find(Fixture.Panel),"Switch on");Use(inez,control,"Inspect");
+            Require(inez.cinemaProjection&&inez.PersonalStoryStage==2,"actual powered projection");
+            Use(inez,shutter,"Release");Require(!shutter.state.locked&&inez.PersonalStoryStage==2,"release alone cannot count recovery");
+            SearchTake(inez,stageCase);Require(inez.PersonalStoryStage==3&&inez.bag.Count(Item.Torch)==1,"finite stage torch recovered");
+            Finish(inez);Require(inez.Stage==0,"cinema never replaces county tutorial");
+
+            var calder=RunWith(SurvivorOrigin.FireResponder);calder.TrackPersonalStory();
+            Require(calder.SkillRank(PlayerSkill.Care)==1&&calder.rounds==3&&calder.bag.Count(Item.Bandage)==3&&calder.bag.Count(Item.Water)==2&&calder.hunger>baseHunger,"Calder actual kit and tradeoff");
+            var station=calder.ByKey(Parcel.FireStation);var tower=station.above;
+            var manifold=station.items.Find(o=>o.label==Parcel.WaterManifold);
+            var dormitory=tower.items.Find(o=>o.label==Parcel.Dormitory);
+            var tools=tower.items.Find(o=>o.label=="Rescue tools");
+            Use(calder,manifold,"Charge water main");Require(!calder.fireWaterOnline&&calder.PersonalStoryStage==0,"unpowered manifold cannot skip stage");
+            Use(calder,station.Find(Fixture.Note),"Inspect");Require(calder.fireCrewCall&&calder.PersonalStoryStage==1,"actual dispatch read");
+            Use(calder,dormitory,"Release");Require(dormitory.state.locked&&calder.PersonalStoryStage==1,"tower stays locked before water");
+            Use(calder,station.Find(Fixture.Panel),"Switch on");Use(calder,manifold,"Charge water main");
+            Require(calder.fireWaterOnline&&calder.PersonalStoryStage==2,"actual charge water main");
+            Require(calder.Destination(out cx,out cz)&&Expedition.Distance(cx,cz,station.Find(Fixture.Stairs).X,station.Find(Fixture.Stairs).Z)<.01f,"fire map routes to tower");
+            Use(calder,dormitory,"Release");Require(!dormitory.state.locked&&calder.PersonalStoryStage==2,"dormitory release alone cannot count recovery");
+            SearchTake(calder,tools);Require(calder.PersonalStoryStage==3&&calder.bag.Count(Item.Hammer)==1,"finite rescue hammer recovered");
+            Finish(calder);Require(calder.Stage==0,"fire rescue never replaces county tutorial");
+            // A player may restore the station before reading its dispatch. The
+            // actual previous Take must remain valid; an empty fixture alone is not proof.
+            var early=RunWith(SurvivorOrigin.FireResponder);early.TrackPersonalStory();
+            station=early.ByKey(Parcel.FireStation);tower=station.above;
+            Use(early,station.Find(Fixture.Panel),"Switch on");
+            Use(early,station.items.Find(o=>o.label==Parcel.WaterManifold),"Charge water main");
+            Use(early,tower.items.Find(o=>o.label==Parcel.Dormitory),"Release");
+            SearchTake(early,tower.items.Find(o=>o.label=="Rescue tools"));
+            Require(early.PersonalStoryStage==0&&early.personalSiteLootRecovered,"early finite Take recorded but note still required");
+            Use(early,station.Find(Fixture.Note),"Inspect");early.Progress();early.Progress();
+            Require(early.PersonalStoryStage==3,"earlier real recovery remains valid without duplicate loot");
+            Finish(early);
+            Console.WriteLine("Character stories: six distinct starts and six real location-action chains passed");
         }
     }
 }

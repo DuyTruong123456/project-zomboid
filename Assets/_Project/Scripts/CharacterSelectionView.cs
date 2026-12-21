@@ -6,26 +6,34 @@ namespace Greywood
     {
         SurvivorOrigin selectedOrigin=SurvivorOrigin.Morgan;
         bool personalPage;
+        int characterPage;
         void CharacterSelect(float x)
         {
             Text(x,159,914,"Choose a survivor background. Each begins at the same shelter, with a different past, supplies and optional life story.",17,Green,50);
-            for(int i=0;i<SurvivorBackground.Count;i++)
+            const int perPage=3;
+            int pages=(SurvivorBackground.Count+perPage-1)/perPage;
+            characterPage=Mathf.Clamp(characterPage,0,pages-1);
+            int first=characterPage*perPage;
+            for(int i=first;i<Mathf.Min(first+perPage,SurvivorBackground.Count);i++)
             {
-                var id=(SurvivorOrigin)i;float y=215+i*117;
+                var id=(SurvivorOrigin)i;float y=211+(i-first)*153;
                 bool chosen=selectedOrigin==id;int accent=SurvivorBackground.Accent(id);
-                Panel(new Rect(x,y,914,107),Tint(chosen?0x4a5140:0x303a32));
-                Panel(new Rect(x,y,6,107),Tint(accent));
-                Text(x+18,y+7,240,SurvivorBackground.Name(id),24,Ivory,34);
-                Text(x+18,y+41,240,SurvivorBackground.Role(id),16,accent,27);
-                Text(x+18,y+72,240,OriginAppearance.Caption(id),14,Green,28);
-                Text(x+271,y+6,470,SurvivorBackground.Context(id),15,Ivory,56);
-                Text(x+271,y+64,470,SurvivorBackground.StartKit(id),15,Green,38);
-                if(Button(x+752,y+29,146,chosen?"Selected":"Choose",chosen,54,17))
+                Panel(new Rect(x,y,914,140),Tint(chosen?0x4a5140:0x303a32));
+                Panel(new Rect(x,y,6,140),Tint(accent));
+                Text(x+18,y+13,240,SurvivorBackground.Name(id),24,Ivory,34);
+                Text(x+18,y+49,240,SurvivorBackground.Role(id),16,accent,27);
+                Text(x+18,y+82,240,OriginAppearance.Caption(id),14,Green,28);
+                Text(x+271,y+6,470,SurvivorBackground.Context(id),16,Ivory,75);
+                Text(x+271,y+85,470,SurvivorBackground.StartKit(id),16,Green,46);
+                if(Button(x+752,y+42,146,chosen?"Selected":"Choose",chosen,54,17))
                 {
                     if(string.IsNullOrWhiteSpace(nameField)||nameField==SurvivorBackground.Name(selectedOrigin))nameField=SurvivorBackground.Name(id);
                     selectedOrigin=id;Show(ScreenMode.New);return;
                 }
             }
+            if(characterPage>0&&Button(x,674,210,"Previous page",false,44,16))characterPage--;
+            Text(x+290,674,334,(characterPage+1)+" / "+pages,18,Gold,44,TextAnchor.MiddleCenter);
+            if(characterPage+1<pages&&Button(x+704,674,210,"Next page",false,44,16))characterPage++;
         }
         void PersonalNotebook(float x)
         {

@@ -233,17 +233,21 @@ namespace Greywood
         }
         bool HuntResident(Infected e,float playerRange,bool seesPlayer)
         {
-            Resident chosen=null;float best=seesPlayer?Math.Min(7,playerRange):7;
+            Resident chosen=null;float best=7;
+            // Prefer an incumbent only if it is still eligible and visibly near.
+            // The radius remains seven units, even with the small focus preference.
+            float score=seesPlayer&&playerRange<7?e.QuarryScore(-1,playerRange):7;
             if(camp.claimed||HikerExposed)foreach(var p in camp.people)
             {
                 if(!(camp.claimed&&p.Active || p.id==HikerRescue.Index&&HikerExposed) || p.level!=e.level || p.stair.InFlight || p.ride.Seated)continue;
-                float d=p.Gap(e.x,e.z);if(d>=best || !Clear(e.x,e.z,p.x,p.z))continue;
-                best=d;chosen=p;
+                float d=p.Gap(e.x,e.z);if(d>=7 || e.QuarryScore(p.id+1,d)>=score || !Clear(e.x,e.z,p.x,p.z))continue;
+                best=d;score=e.QuarryScore(p.id+1,d);chosen=p;
             }
             bool merchant=false;
-            if(MerchantCanBeHunted && e.zooAnimal==0 && e.level==0 && trader.Gap(e.x,e.z)<best && Clear(e.x,e.z,trader.x,trader.z))
+            if(MerchantCanBeHunted && e.zooAnimal==0 && e.level==0 && trader.Gap(e.x,e.z)<7 && e.QuarryScore(-2,trader.Gap(e.x,e.z))<score && Clear(e.x,e.z,trader.x,trader.z))
             {chosen=trader;best=trader.Gap(e.x,e.z);merchant=true;}
             if(chosen==null)return false;
+            if(e.FieldSearch){e.quarry=merchant?-2:chosen.id+1;e.ResetSweep();}
             e.tx=chosen.x;e.tz=chosen.z;e.intent=Intent.Hunt;e.memory=3;e.FaceCue(chosen.x-e.x,chosen.z-e.z);
             if(best<=1.08f && e.cooldown<=0)
             {if(merchant)HurtMerchant(e.brute?21:12);else Injure(chosen,e.brute?21:12,true);e.cooldown=1.55f;Sound?.Invoke("bite",e.x,e.z);}

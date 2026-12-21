@@ -32,8 +32,8 @@ namespace Greywood
         void CookCaughtFish(Fitting o)
         {
             if(!o.house.Power){Tell("Need electricity");return;}
-            if(bag.Count(Item.Fish)<1 || !bag.Add(Item.Ration)){Tell("Need raw fish and a free slot");return;}
-            bag.Take(Item.Fish);mealExpiry=day*1440+minutes+720;Advance(10);
+            if(bag.Count(Item.Fish)<1 || !bag.AddMeal(MealNow+730)){Tell("Need raw fish and a free slot");return;}
+            bag.Take(Item.Fish);Advance(10);
             Noise(o.X,o.Z,5,"knock");Tell("Cooked fish meal");
         }
         public string ProcessFish(Installation s)

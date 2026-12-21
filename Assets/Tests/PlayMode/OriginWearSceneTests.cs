@@ -22,13 +22,13 @@ public sealed class OriginWearSceneTests
         var match=playerType.GetMethod("OriginAccessoriesMatch");
         var count=playerType.GetProperty("OriginAccessoryCount");
         var root=(Transform)playerType.GetField("root",Private).GetValue(player);
-        int total=OriginAppearance.Count(SurvivorOrigin.ClinicAide)+OriginAppearance.Count(SurvivorOrigin.RailTechnician)+OriginAppearance.Count(SurvivorOrigin.ForestSurveyor);
+        int total=Enumerable.Range(0,SurvivorBackground.Count).Sum(i=>OriginAppearance.Count((SurvivorOrigin)i));
         var originals=root.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Origin wear / ",StringComparison.Ordinal)).ToArray();
         Assert.AreEqual(total,originals.Length);
         var originalIds=originals.Select(t=>t.GetInstanceID()).ToArray();
         var material=root.GetComponentsInChildren<SkinnedMeshRenderer>(true).First(r=>r.sharedMaterial);
         Color sharedColor=material.sharedMaterial.GetColor("_BaseColor");
-        foreach(var origin in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.ClinicAide,SurvivorOrigin.Morgan})
+        foreach(var origin in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder,SurvivorOrigin.ClinicAide,SurvivorOrigin.Morgan})
         {
             var run=new Expedition{scares=false};Assert.True(run.ChooseOrigin(origin));run.enemies.Clear();run.silence=999;
             enter.Invoke(controller,new object[]{run});yield return null;

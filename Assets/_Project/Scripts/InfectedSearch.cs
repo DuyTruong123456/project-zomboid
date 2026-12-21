@@ -6,6 +6,11 @@ namespace Greywood
         // Save the alert/search state; navigation stalls and the visual attention vector can be rebuilt.
         public float heardWeight, sweepX, sweepZ, listenTime;
         public int sweepProbe;
+        // The current visible quarry: 0 none/legacy save, -1 player, -2 merchant,
+        // resident id + 1. Only used while Hunting; never supplies hidden coordinates.
+        public int quarry;
+        public float QuarryScore(int code,float distance)
+            => FieldSearch && intent==Intent.Hunt && quarry==code?distance-.75f:distance;
         public bool sweeping;
         [NonSerialized] public float attentionX,attentionZ,searchStall;
         public bool FieldSearch=>zooAnimal==0 && raidHome==0 && raidAssignment==0 && id<20000;
@@ -16,6 +21,7 @@ namespace Greywood
         public void CheckSearchSave()
         {
             EnsureGaze();
+            if(!FieldSearch || intent!=Intent.Hunt || quarry< -2 || quarry>Resident.Names.Length)quarry=0;
             if(!(heardWeight>=0 && heardWeight<=80))heardWeight=0;
             if(!FieldSearch || intent!=Intent.Search || (uint)sweepProbe>4 ||
                !(Math.Abs(sweepX)<=County.Edge && Math.Abs(sweepZ)<=County.Edge) ||

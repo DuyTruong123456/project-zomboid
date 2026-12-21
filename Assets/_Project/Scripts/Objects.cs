@@ -129,6 +129,9 @@ namespace Greywood
             if(fleet!=null && fleet.Count>0 && fleet.Count<100 && !fleet.Exists(v=>v?.id==FireEngineId))fleet.Add(StationEngine());
             if(fires==null || fires.Count!=5 || fires.Exists(f=>f==null || !(f.age>=0 && f.intensity>=0 && f.intensity<=1)))return false;
             if(!(Math.Abs(clockResidual)<.001 && hungerPerHour>=0 && thirstPerHour>=0 && fatiguePerHour>=0) || !ValidFleet() || !ValidBases() || !ValidCrewCargo())return false;
+            bag.RestoreMealDeadlines(MealNow);locker.RestoreMealDeadlines(MealNow);
+            foreach(var b in outposts)b.stores.RestoreMealDeadlines(MealNow);
+            foreach(var v in fleet)v.trunk.RestoreMealDeadlines(MealNow);
             if(gear==null || gear.Length!=9 || damage==null || damage.Length!=9 || nextDrop<100000 || changes==null || marks==null || visited==null || explored==null) return false;
             for(int i=0;i<9;i++) if(gear[i]!=0 && (gear[i]<1 || gear[i]>Pack.Labels.Length || Pack.Gear((Item)(gear[i]-1))!=i || damage[i]<0 || damage[i]>100)) return false;
             var ids=new HashSet<int>();
@@ -138,6 +141,7 @@ namespace Greywood
             {
                 if(c!=null&&c.boarded&&c.barricadeIntegrity==0)c.barricadeIntegrity=100;
                 if(c==null || c.barricadeIntegrity<0||c.barricadeIntegrity>100 || !ids.Add(c.id) || c.stock<0 || c.stock>12 || c.item<0 || c.item>=Pack.Labels.Length || c.condition<0 || c.condition>100 || !(Math.Abs(c.x)<=County.Edge && Math.Abs(c.z)<=County.Edge)) return false;
+                if(!(c.mealDeadline>=-1&&c.mealDeadline<=MealNow+720))c.mealDeadline=-1;
                 if(c.id>=100000)
                 {
                     if(c.id>=nextDrop) return false;
@@ -147,6 +151,9 @@ namespace Greywood
                 var p=ByKey(c.id/100);
                 var obj=p?.items.Find(o=>o.id==c.id);
                 if(obj==null) return false;
+                // A pre-metadata save with a partially looted old cache may not
+                // restart aging for the remainder after migration.
+                if(obj.loot==Item.Ration&&c.mealDeadline==0&&c.stock<obj.state.stock)c.mealDeadline=-1;
                 if(obj.Passage&&c.broken)c.condition=0;
                 obj.state=c;
             }
@@ -292,8 +299,8 @@ namespace Greywood
         public void Drop(int slot)
         {
             if(slot<0 || bag.counts[slot]==0) return;
-            var c=new Change{id=nextDrop++,level=level,x=X,z=Z,item=bag.ids[slot],condition=100-bag.wear[slot],stock=1};
-            bag.counts[slot]--;changes.Add(c);drops.Add(new Fitting{id=c.id,state=c,kind=Fixture.Drop});
+            var c=new Change{id=nextDrop++,level=level,x=X,z=Z,item=bag.ids[slot],condition=100-bag.wear[slot],stock=1,mealDeadline=bag.ids[slot]==(int)Item.Ration?(bag.MealDeadline(slot)==0?-1:bag.MealDeadline(slot)):0};
+            bag.RemoveAt(slot);changes.Add(c);drops.Add(new Fitting{id=c.id,state=c,kind=Fixture.Drop});
             revision++;Refresh(true);Tell("Dropped "+Pack.Labels[c.item]);
         }
         public void Act(Fitting o,string action,int slot=-1)
@@ -328,17 +335,21 @@ namespace Greywood
                         Fixture.Bath=>"A ring of mud. Someone washed boots here.",Fixture.Toilet=>"The tank is dry.",Fixture.Washer=>"A uniform is trapped behind the glass.",
                         _=>h.clue});LogEntry(notice);return;
                 case "Pick up":
-                    if(!bag.Insert((Item)s.item,100-s.condition)){Tell("Pack full");return;}
+                    if(!((Item)s.item==Item.Ration?bag.AddMeal(s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
                     changes.Remove(s);drops.Remove(o);s.removed=true;revision++;Refresh(true);return;
                 case "Search":
                     period=remaining=SearchTime(o.kind);searching=o;Noise(o.X,o.Z,o.kind is Fixture.Wardrobe or Fixture.Bookcase or Fixture.Box?9:6,"rustle");return;
                 case "Take":
-                    if(s.stock<=0 || !bag.Insert(o.kind==Fixture.Table?(Item)s.item:o.loot,100-s.condition)){Tell("Pack full");return;}
-                    if(o.loot==Item.Ration && mealExpiry==0)mealExpiry=day*1440+minutes+480;
+                    var loot=o.kind==Fixture.Table?(Item)s.item:o.loot;
+                    // Original sealed cache meals begin aging on first successful
+                    // opening; placed or dropped unknown-age meals stay stale.
+                    float deadline=s.mealDeadline==0&&o.kind!=Fixture.Table?MealNow+480:s.mealDeadline;
+                    if(s.stock<=0 || !(loot==Item.Ration?bag.AddMeal(deadline):bag.Insert(loot,100-s.condition))){Tell("Pack full");return;}
+                    if(loot==Item.Ration)s.mealDeadline=deadline==0?-1:deadline;
                     s.stock--;RainMissionTake(o);PersonalStoryTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
                 case "Place":
                     if(slot<0 || bag.counts[slot]==0){Tell("Select an item to place");return;}
-                    s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;bag.counts[slot]--;break;
+                    s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;s.mealDeadline=s.item==(int)Item.Ration?(bag.MealDeadline(slot)==0?-1:bag.MealDeadline(slot)):0;bag.RemoveAt(slot);break;
                 case "Lock":case "Unlock":s.locked=!s.locked;break;
                 case "Open":case "Close":
                     if(s.open && o.Passage && Busy(o.Bounds)){Tell("Clear the opening");return;}
@@ -372,8 +383,8 @@ namespace Greywood
                 case "Cook game":CookVenison(o);break;
                 case "Cook":
                     if(!h.Power){Need("electricity");return;}
-                    if(bag.Count(Item.Food)<1 || !bag.Add(Item.Ration)){Need("beans and a free slot");return;}
-                    bag.Take(Item.Food);mealExpiry=day*1440+minutes+720;Advance(10);Noise(o.X,o.Z,5,"knock");break;
+                    if(bag.Count(Item.Food)<1 || !bag.AddMeal(MealNow+730)){Need("beans and a free slot");return;}
+                    bag.Take(Item.Food);Advance(10);Noise(o.X,o.Z,5,"knock");break;
                 case "Wash":if(!pump){Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);break;
                 case "Rest":if(Combat)return;Advance(10);Energy=1;break;
                 case "Sleep":

@@ -112,9 +112,9 @@ namespace Greywood
         {
             // Stage in a snapshot so full storage never partially emits a batch.
             var stores=source.stores;
-            var staged=new Pack{limit=stores.limit,ids=(int[])stores.ids.Clone(),counts=(int[])stores.counts.Clone(),wear=(int[])stores.wear.Clone()};
+            var staged=stores.Copy();
             if(!staged.Add(Item.Bandage,2)||!staged.Add(Item.Antiseptic))return false;
-            stores.ids=staged.ids;stores.counts=staged.counts;stores.wear=staged.wear;return true;
+            stores.Apply(staged);return true;
         }
         void MercyClinicClock(float elapsed)
         {

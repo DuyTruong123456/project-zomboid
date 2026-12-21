@@ -262,8 +262,8 @@ namespace Greywood
                 }
                 if(s.processing>0 && (s.processing-=hours*60)<=.001f)
                 {
-                    if(s.recipe==1 && Current.water+2>Current.Tank || s.recipe==2 && !Stores.Add(Item.Ration,2)){s.processing=.01f;continue;}
-                    if(s.recipe==1){Current.water+=2;Current.waterToday+=2;}else mealExpiry=day*1440+minutes+720;
+                    if(s.recipe==1 && Current.water+2>Current.Tank || s.recipe==2 && !Stores.AddMeal(MealNow+720,2)){s.processing=.01f;continue;}
+                    if(s.recipe==1){Current.water+=2;Current.waterToday+=2;}
                     if(s.kind==Facility.Filter)s.hp=Math.Max(0,s.hp-8);
                     s.recipe=0;s.processing=0;
                 }

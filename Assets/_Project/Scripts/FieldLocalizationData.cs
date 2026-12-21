@@ -13,6 +13,8 @@ namespace Greywood
             ["A physical infected wave can severely damage an existing palisade. Hear the report by radio, or visit the settlement."]="Một đợt xác sống thực sự có thể làm hư hại nặng hàng rào. Nghe báo cáo qua radio hoặc tới khu định cư.",
             ["Palisade restored"]="Đã sửa hàng rào phòng thủ",
             ["Raid recovery needed"]="Cần phục hồi sau đột kích",
+            ["Mixed freshness"]="Độ tươi khác nhau",
+            ["Fresh servings"]="Suất còn tươi",
             ["Community aid"]="Cứu trợ cộng đồng",
             ["COMMUNITY AID"]="CỨU TRỢ CỘNG ĐỒNG",
             ["Unproven"]="Chưa có uy tín",

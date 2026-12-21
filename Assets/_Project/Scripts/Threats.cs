@@ -280,6 +280,7 @@ namespace Greywood
                         if(e.variant==InfectedVariant.WardDrifter && !e.crawler && e.rushDelay<=0 && range>1.4f)
                         {e.rushTime=1.18f;e.rushDelay=6.8f;}
                     }
+                    if(e.FieldSearch)e.quarry=-1;
                     e.intent=Intent.Hunt; e.tx=X; e.tz=Z; e.memory=5;e.ResetSweep();e.FaceCue(X-e.x,Z-e.z);
                     if(e.variant==InfectedVariant.Caller && e.zooAnimal==0 &&
                        !e.crawler && e.callDelay<=0 && range<9)
@@ -306,6 +307,7 @@ namespace Greywood
                 }
                 else if(e.intent!=Intent.Idle && e.intent!=Intent.Roam)
                 {
+                    if(e.FieldSearch)e.quarry=0;
                     e.memory-=dt;
                     if(e.memory<=0){e.intent=Intent.Idle;e.ResetSweep();}
                     else if(e.intent==Intent.Hunt || e.intent==Intent.Investigate &&

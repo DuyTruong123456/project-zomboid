@@ -9,8 +9,8 @@ namespace Greywood
             var from=unload?v.trunk:bag;var to=unload?bag:v.trunk;
             if(from.counts[slot]==0)return "Empty";
             var item=(Item)from.ids[slot];
-            if(!to.Insert(item,from.wear[slot]))return "No space";
-            from.counts[slot]--;return (unload?"Took ":"Stored ")+Pack.Labels[(int)item];
+            if(!from.TransferOne(to,slot))return "No space";
+            return (unload?"Took ":"Stored ")+Pack.Labels[(int)item];
         }
         public string Service(Vehicle v,string action,int part=0)
         {

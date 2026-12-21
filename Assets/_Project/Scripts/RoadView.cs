@@ -11,6 +11,7 @@ namespace Greywood
             public Renderer[] front=new Renderer[2],tail=new Renderer[2],reverse=new Renderer[2];
             public readonly List<Mesh> meshes=new();
             public Light beams;public bool ruined;
+            public Transform[] windowStages;public WindowLook windowLook;public bool windowLookInitialized;
         }
         readonly Dictionary<Vehicle,CarRig> rigs=new();
         readonly List<Vehicle> retire=new();
@@ -138,6 +139,7 @@ namespace Greywood
                 for(int i=0;i<9;i++)Part(shell,i%2==0?tire:trim,(i%3-1)*.43f,.89f,.9f+i*.119f,.33f,.12f,.18f,i*19);
                 if(burn)rig.boot.localRotation=Quaternion.Euler(33,0,0);
             }
+            BuildWindowCondition(rig,car,rear,back,roof);UpdateWindowCondition(rig,car);
             root.localScale=new Vector3(car.Spec.width/1.8f,1,car.Spec.length/4.2f);
             return rig;
         }
@@ -159,15 +161,16 @@ namespace Greywood
                 r.shell.localRotation=Quaternion.Euler(v.pitch+v.bodyPitch+jolt*5,0,v.roll+v.bodyRoll);
                 r.bonnet.localRotation=Quaternion.Euler(8-dent*29,0,dent*8);
                 r.bonnet.localPosition=new Vector3(.03f*dent,.8f+.09f*dent,1.52f-.11f*dent);
-                r.glass.GetComponent<Renderer>().sharedMaterial=Enamel(v.parts[7]<=0?0x111416:0x20343b);
-                if(r.beams){r.beams.enabled=v.lights && v.parts[1]>0 && v.parts[9]>0;r.beams.intensity=22+.66f*v.parts[9];}
+                UpdateWindowCondition(r,v);
+                if(r.beams){r.beams.enabled=VehicleConditionAppearance.Headlamp(v,0);r.beams.intensity=22+.66f*v.parts[9];}
                 if(v==game.Car && !prefs.quietCamera)view.transform.position+=view.transform.right*jolt*.29f;
                 for(int i=0;i<2;i++)
                 {
-                    bool high=v.lights && v.parts[9]>i*29;
+                    bool high=VehicleConditionAppearance.Headlamp(v,i);
                     r.front[i].sharedMaterial=Enamel(high?0xffe5ae:v.parts[9]<30?0x1c1814:0xb7ada0,high);
-                    r.tail[i].sharedMaterial=Enamel(v.braking?0xff170a:0x772321,v.braking || v.lights);
-                    r.reverse[i].sharedMaterial=Enamel(v.speed<-.1f?0xffeddf:0x93948b,v.speed<-.1f);
+                    bool tail=VehicleConditionAppearance.Tail(v),reverse=VehicleConditionAppearance.Reverse(v);
+                    r.tail[i].sharedMaterial=Enamel(tail&&v.braking?0xff170a:0x772321,tail);
+                    r.reverse[i].sharedMaterial=Enamel(reverse?0xffeddf:0x93948b,reverse);
                 }
                 r.shell.localPosition=Vector3.up*((v.type==1?.18f:0)+v.heave);
                 for(int i=0;i<4;i++)

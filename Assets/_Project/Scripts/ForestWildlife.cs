@@ -180,9 +180,9 @@ namespace Greywood
         void CookVenison(Fitting o)
         {
             if(!o.house.Power){Tell("Need electricity");return;}
-            var after=new Pack{limit=bag.limit,ids=(int[])bag.ids.Clone(),counts=(int[])bag.counts.Clone(),wear=(int[])bag.wear.Clone()};
-            if(!after.Take(Item.Venison)||!after.Add(Item.Ration)){Tell("Need raw venison and pack space");return;}
-            bag.ids=after.ids;bag.counts=after.counts;bag.wear=after.wear;mealExpiry=day*1440+minutes+720;Advance(15);
+            var after=bag.Copy();
+            if(!after.Take(Item.Venison)||!after.AddMeal(MealNow+720+15)){Tell("Need raw venison and pack space");return;}
+            bag.Apply(after);Advance(15);
             Noise(o.X,o.Z,5,"knock");Tell("Cooked venison meal");
         }
         public string ProcessVenison(Installation s)

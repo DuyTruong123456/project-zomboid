@@ -94,7 +94,8 @@ namespace Greywood
             {
                 if(p.hunger>=50)
                 {
-                    if(Stores.Take(Item.Ration))p.hunger=Math.Max(0,p.hunger-(Fresh=="Fresh"?60:20));
+                    int meal=Stores.OldestMealSlot();
+                    if(meal>=0){p.hunger=Math.Max(0,p.hunger-(Stores.MealFresh(meal,MealNow)?60:20));Stores.RemoveAt(meal);}
                     else if(Stores.Take(Item.Food))p.hunger-=40;
                     else if(Stores.Take(Item.Apple)){p.hunger-=18;p.thirst=Math.Max(0,p.thirst-7);}
                 }
