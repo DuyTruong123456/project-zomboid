@@ -49,7 +49,7 @@ namespace Greywood
             if(g.RadioLureActive(this)){yield return "Stop battery lure";yield return "Inspect";yield break;}
             if(id==RailYard.Signal)
             {
-                yield return "Test freight signal";yield return "Inspect";yield break;
+                yield return "Test freight signal";if(g.EliTrialAvailable(this))yield return Expedition.EliTrialAction;yield return "Inspect";yield break;
             }
             if(SecurityAlarms.Is(this))
             {
@@ -331,6 +331,7 @@ namespace Greywood
                 case "Release":ReleaseLock(o);return;
                 case "Isolate alarm":IsolateAlarm(o);return;
                 case "Test freight signal":TestRailSignal(o);return;
+                case EliTrialAction:Tell(RunEliBackupTrial(o));return;
                 case "Study training notes":StudyTrainingNote(o);return;
                 case "Inspect":
                     FieldLeadInspect(o);PersonalStoryInspect(o);
@@ -372,7 +373,7 @@ namespace Greywood
                 case "Reinforce":if(!bag.Take(Item.Wood)){Need("a plank");return;}s.barricadeIntegrity=Math.Min(100,s.barricadeIntegrity+50);Noise(o.X,o.Z,12,"knock");break;
                 case "Break":s.broken=true;s.locked=false;if(o.Passage)s.condition=0;Noise(o.X,o.Z,18,"glass");break;
                 case "Repair":if(o.Passage && Busy(o.Bounds))return;if(!bag.Take(Item.Parts)){Need("scrap");return;}s.broken=false;if(o.Passage)s.condition=100;break;
-                case "Refuel":if(!bag.Take(Item.Fuel)){Need("fuel");return;}s.fuel+=3;break;
+                case "Refuel":if(!bag.Take(Item.Fuel)){Need("fuel");return;}s.fuel+=3;ObserveEliShiftFuel(o);break;
                 case "Switch off":s.on=false;break;
                 case "Switch on":
                     if(o.kind==Fixture.Generator)

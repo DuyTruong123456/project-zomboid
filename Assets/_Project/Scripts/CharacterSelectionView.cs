@@ -103,6 +103,7 @@ namespace Greywood
         void PersonalNotebook(float x)
         {
             if(maraSecondPage&&game.MaraWardDiscovered){MaraWardNotebook(x);return;}
+            if(maraSecondPage&&game.EliShiftDiscovered){EliShiftNotebook(x);return;}
             Text(x,125,417,game.PersonalStoryTitle,25,Gold,43);
             Text(x,168,417,SurvivorBackground.Context(game.Origin),17,Ivory,108);
             for(int i=0;i<Expedition.PersonalStoryEnd;i++)
@@ -116,8 +117,8 @@ namespace Greywood
             }
             if(game.PersonalStoryCompleted)
             {
-                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":"Personal story completed",17,Green,51);
-                if(game.MaraWardDiscovered&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
+                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":game.Origin==SurvivorOrigin.RailTechnician&&!game.EliShiftDiscovered?"First report filed. Return to the freight manifest for a second chapter.":"Personal story completed",17,Green,51);
+                if((game.MaraWardDiscovered||game.EliShiftDiscovered)&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
             }
             else if(game.PersonalStoryStage==3)
             {
@@ -130,6 +131,19 @@ namespace Greywood
                 Text(x,586,417,"This is an optional journey alongside the main county story.",17,Green,51);
                 if(Button(x,653,198,game.tracking==Expedition.PersonalStoryTracking?"Tracked":"Track",true,48,17))game.TrackPersonalStory();
             }
+        }
+        void EliShiftNotebook(float x)
+        {
+            Text(x,125,265,"The backup shift",25,Gold,43);
+            if(Button(x+281,130,136,"First chapter",false,35,14)){maraSecondPage=false;return;}
+            Text(x,168,417,game.EliShiftInstruction,17,Ivory,132);
+            Text(x,307,417,game.EliShiftLabel,16,Green,28);
+            Text(x,337,417,game.EliShiftObjective,20,Gold,50);
+            if(game.eliShiftFuelAt>0)Text(x,398,417,"Actual backup fuel deposited",16,Green,35);
+            if(game.eliShiftTrialAt>0)Text(x,439,417,"15-minute powered backup trial recorded",16,Green,35);
+            if(game.EliCanFileBackup&&Button(x,521,405,"File working backup report",true,47,15))game.Tell(game.FileEliShift(true));
+            if(game.EliCanFileMains&&Button(x,575,405,"File fuel conservation report",true,47,15))game.Tell(game.FileEliShift(false));
+            if(game.EliShiftActive&&Button(x,653,198,"Track",game.tracking==Expedition.EliShiftTracking,48,16))game.TrackEliShift();
         }
         void MaraWardNotebook(float x)
         {

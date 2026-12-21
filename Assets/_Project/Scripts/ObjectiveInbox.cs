@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift }
     public readonly struct ObjectiveInboxEntry
     {
         public readonly ObjectiveInboxKind Kind;
@@ -70,6 +70,7 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.HenReport,"Rowan's orchard meal",g.HenReportLabel,Tracked(Expedition.HenReportTracking),selection:21));
             if(g.ActiveFieldLead!=0)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FieldLead,Expedition.FieldLeadName(g.ActiveFieldLead),g.FieldLeadReady?"RETURN":"Active"));
+            if(g.EliShiftActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.EliShift,"The backup shift",g.EliShiftLabel,Tracked(Expedition.EliShiftTracking)));
             if(g.MaraWardActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MaraWard,"The living ward",g.MaraWardLabel,Tracked(Expedition.MaraWardTracking)));
             if(g.PersonalStoryActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Personal,g.PersonalStoryTitle,g.PersonalStoryStage==3?"RETURN":"Active",Tracked(Expedition.PersonalStoryTracking)));
@@ -87,7 +88,7 @@ namespace Greywood
             return ordered;
         }
         public static bool IsChronicle(ObjectiveInboxEntry entry,int campaignChapter)=>
-            entry.Kind!=ObjectiveInboxKind.Personal&&entry.Kind!=ObjectiveInboxKind.MaraWard&&entry.Kind!=ObjectiveInboxKind.FieldLead&&
+            entry.Kind!=ObjectiveInboxKind.Personal&&entry.Kind!=ObjectiveInboxKind.MaraWard&&entry.Kind!=ObjectiveInboxKind.EliShift&&entry.Kind!=ObjectiveInboxKind.FieldLead&&
             (entry.Kind!=ObjectiveInboxKind.Campaign||campaignChapter>=5);
     }
 }
