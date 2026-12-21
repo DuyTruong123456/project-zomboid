@@ -27,3 +27,6 @@ The character/county goals above are now implemented and tested: six selectable 
 
 ### Character visual quality priority (owner, Dec 21 23:07)
 The first six origin wardrobe previews revealed excessive visual similarity and flat lighting. Prioritize the actual same in-game animated character geometry, varied hair/face proportions, clothing materials and dedicated higher-resolution studio rendering. Judge in actual native gameplay and selector renders, preserving animation, equipment fit, collision, authored starts, saves and native performance. This is not a concept-art replacement. Use original credited CC0 character data where possible and document generated mesh sources. Continue detail and gameplay batches after verified visual quality improvements.
+
+### Owner priority — 2026-12-22
+- [Infected individuality and abandoned military/evacuation compound](InfectedIndividualityAndMilitaryZone.md): actual same-kind visual variation first; distinct walkable military-themed fictional area and local story next. In development, not yet verified.
