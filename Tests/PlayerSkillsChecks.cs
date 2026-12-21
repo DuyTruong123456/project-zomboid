@@ -34,6 +34,24 @@ public static class PlayerSkillsChecks
             g.health=70;g.bleeding=1;g.woundLoad=40;g.bag.Add(Item.Bandage);g.Consume(Item.Bandage);
         }
         Need(g.SkillXP(PlayerSkill.Care)==5&&g.SkillRank(PlayerSkill.Care)==1&&g.woundLoad==32,"real treatment ranks up and improves wound care, capped daily");
+        g=Start();At(g,8,20);g.obstacles.Clear();
+        var patient=g.camp.people[0];patient.joined=patient.seen=patient.team=true;patient.order=Order.Stay;patient.level=0;patient.x=9;patient.z=20;
+        void Wound(){patient.hp=60;patient.bleedRate=1;patient.woundSeverity=42;}
+        Wound();g.bag.Add(Item.Bandage);int bandages=g.bag.Count(Item.Bandage);
+        Need(g.Supply(patient,Item.Bandage).Contains(patient.Name)&&patient.bleedRate==0&&g.bag.Count(Item.Bandage)==bandages-1&&g.SkillXP(PlayerSkill.Care)==1,"hands-on real companion care consumes one bandage and earns one XP");
+        patient.hp=99;patient.woundSeverity=patient.bleedRate=0;g.bag.Add(Item.Antiseptic);g.Supply(patient,Item.Antiseptic);
+        Need(g.SkillXP(PlayerSkill.Care)==1,"minor companion care no XP");
+        Wound();while(g.bag.Count(Item.Bandage)>0)g.bag.Take(Item.Bandage);
+        Need(g.Supply(patient,Item.Bandage)=="Need Bandage"&&patient.bleedRate==1&&g.SkillXP(PlayerSkill.Care)==1,"missing medical supply no XP");
+        g.bag.Add(Item.Bandage);g.obstacles.Add(new Block(8.5f,20,.2f,2));g.Supply(patient,Item.Bandage);
+        Need(g.SkillXP(PlayerSkill.Care)==1,"occluded roster delivery no practice");
+        At(g,0,0);g.camp.claimed=true;patient.team=false;patient.x=-10;patient.z=-9;patient.homeId=g.camp.id;Wound();g.locker.Add(Item.Bandage);g.Supply(patient,Item.Bandage);
+        Need(patient.bleedRate==0&&g.SkillXP(PlayerSkill.Care)==1,"remote camp bandage still works without awarding practice");
+        At(g,8,20);g.obstacles.Clear();patient.team=true;patient.x=9;patient.z=20;
+        for(int n=0;n<6;n++){Wound();g.bag.Add(Item.Bandage);g.Supply(patient,Item.Bandage);}
+        Need(g.SkillXP(PlayerSkill.Care)==5&&g.SkillDaily(PlayerSkill.Care)==5,"nearby companion care shares normal daily cap");
+        g.day++;Wound();g.bag.Add(Item.Bandage);g.Supply(patient,Item.Bandage);
+        Need(g.SkillXP(PlayerSkill.Care)==6&&g.SkillDaily(PlayerSkill.Care)==1,"daily reset after actual paid companion treatment");
         g=Start();for(int n=0;n<9;n++)g.explored.Add(n);
         g.camp.claimed=true;g.camp.nextRaid=99;
         var a=new Installation{kind=Facility.Hearth,bay=0,work=4};

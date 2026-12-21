@@ -36,7 +36,8 @@ namespace Greywood
             new PracticeAction("Use bandage, salve or kit for meaningful self-treatment",1),
             new PracticeAction("Complete meaningful treatment at a working infirmary",2),
             new PracticeAction("Bandage an injured trader",1),
-            new PracticeAction("Treat a stranded injured survivor",2)
+            new PracticeAction("Treat a stranded injured survivor",2),
+            new PracticeAction("Personally treat a nearby injured companion",1)
         };
         static readonly PracticeAction[] workshop={
             new PracticeAction("Craft a spear or fishing rig",1),
@@ -86,6 +87,6 @@ namespace Greywood
         public static string MasteryUnlock(PlayerSkill skill)=>skill==PlayerSkill.Workshop?
             "Expert mending at a safe table or workshop: one cloth, up to 50 condition, eight minutes.":"";
         public static string Requirement(PlayerSkill skill)=>skill==PlayerSkill.Mechanics?"Successful scrap repairs only. Battery replacement, fuel, failed or remote work give no XP.":skill==PlayerSkill.Gardening?"Nearby planting and harvest only. Crew work, water and failed actions give no XP.":skill==PlayerSkill.Fitness?"Real sprint movement only. Vehicles, blocked movement, stairs and time skips give no XP.":skill==PlayerSkill.Care?
-            "Meaningful care means bleeding, wound condition at least 12, or health 75 or less.":"Failed or interrupted actions give no XP. Repeatable actions must succeed again.";
+            "Care XP: bleeding, wound ≥12 or health ≤75. No remote or crew treatment XP.":"Failed or interrupted actions give no XP. Repeatable actions must succeed again.";
     }
 }

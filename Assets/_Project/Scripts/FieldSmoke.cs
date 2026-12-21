@@ -4516,6 +4516,7 @@ namespace Greywood
                 yield return Capture("CompanionWoundRoster",.12f);
                 int band=g.bag.Count(Item.Bandage);response=g.Supply(p,Item.Bandage);
                 Require(p.bleedRate==0&&g.bag.Count(Item.Bandage)==band-1&&p.woundDressing>0,"real bandage stops bleeding");
+                Require(g.SkillXP(PlayerSkill.Care)==1,"nearby real companion care awards one practice XP");
                 Show(ScreenMode.Play);yield return Capture("CompanionDressed",.14f);
                 g.X=g.CameraX=-6;g.Z=g.CameraZ=-4;g.Open=true;g.camp.water=1;g.locker=new Pack{limit=90};g.locker.Add(Item.Bandage);
                 var site=new Installation{kind=Facility.Infirmary,bay=0,placed=true,worldX=-6,worldZ=-7};g.camp.sites.Add(site);
@@ -4528,6 +4529,7 @@ namespace Greywood
                 yield return Capture("PatientWalksToAidStation",.05f);
                 for(int i=0;i<300&&g.locker.Count(Item.Bandage)>0;i++){g.Step(0,0,false,false,false,.05f);yield return null;}
                 Require(p.bleedRate==0&&p.hp>90&&p.woundSeverity<25&&g.camp.water==0&&g.locker.Count(Item.Bandage)==0,"real triage consumes safe water and bandage");
+                Require(g.SkillXP(PlayerSkill.Care)==1,"autonomous medic care grants no player practice");
                 yield return Capture("ClinicTreatedPatient",.1f);
                 Show(ScreenMode.Camp);section=3;SelectMember(0);yield return Capture("ClinicRecoveryRoster",.1f);
                 Debug.Log("Resident trauma smoke PASS: infected wound, actual roster, finite bandage, visible treatment, physical patient and medic triage");

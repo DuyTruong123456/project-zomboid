@@ -1,0 +1,3 @@
+# Hands-on companion care
+
+Actual paid, meaningful treatment of a living joined companion within 3 m, on the same floor and with unobstructed sight, awards one existing First Aid practice XP. A minor injury, missing medicine, distant roster delivery, an autonomous medic, a passenger or vehicle/stair state does not award XP. Existing treatment cost/effects and remote camp support are unchanged. It shares existing daily/mastery limits and save fields; no additional talent points. The bilingual practice guide documents the action. Model tests include blocked/distant care, daily cap/reset; the Unity save test and native resident-trauma scenario exercise the same real transaction.

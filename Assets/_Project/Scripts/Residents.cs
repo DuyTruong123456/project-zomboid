@@ -109,6 +109,12 @@ namespace Greywood
                 if(!CourierAidSafe(p))return "Clear the threats before treating the courier";
             }
             float oldHunger=p.hunger,oldThirst=p.thirst,oldHealth=p.hp,oldWound=p.woundSeverity,oldBleed=p.bleedRate;
+            // A roster delivery from across camp still works, but only hands-on,
+            // same-floor care of a genuinely injured neighbor earns player practice.
+            bool handsOnCare=item is Item.Bandage or Item.Antiseptic or Item.Kit &&
+                simulation==null&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0&&
+                !p.ride.Active&&p.level==level&&Range(p.x,p.z)<3&&Clear(X,Z,p.x,p.z)&&
+                (oldBleed>0||oldWound>=12||oldHealth<=75);
             bool wasBleeding=p.bleedRate>0;
             if(!(AtCamp?Pay(item,1):bag.Take(item)))return "Need "+Pack.Labels[(int)item];
             switch(item){
@@ -123,6 +129,8 @@ namespace Greywood
             if(item is Item.Bandage or Item.Kit or Item.Antiseptic)MedicalPaidTreatment(p);
             RelationshipPaidSupply(p,item,oldHunger,oldThirst,oldHealth,oldWound,oldBleed);
             ObserveMaraWardTreatment(p,item,oldHealth,oldWound,oldBleed);
+            if(handsOnCare&&(p.hp>oldHealth||p.woundSeverity<oldWound||p.bleedRate<oldBleed))
+                GainSkill(PlayerSkill.Care,1);
             return p.Name+" • "+Pack.Labels[(int)item];
         }
         void Walk(Resident p,float a,float b,float dt,float stop,bool formation=false)

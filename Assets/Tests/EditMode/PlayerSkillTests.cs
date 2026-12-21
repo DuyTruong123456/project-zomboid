@@ -35,6 +35,22 @@ public sealed class PlayerSkillTests
         try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(2,copy.SkillXP(PlayerSkill.Mechanics));Assert.AreEqual(3,copy.skillExperience.Length);Assert.AreEqual(0,copy.TalentRank(PlayerSkill.Mechanics));Assert.AreEqual(car.parts[(int)CarPart.Tires],copy.fleet[0].parts[(int)CarPart.Tires]);}
         finally{if(File.Exists(path))File.Delete(path);}
     }
+    [Test] public void NearbyCompanionFirstAidPracticePersistsAndRejectsRemoteCare()
+    {
+        var g=new Expedition{scares=false,minutes=750,silence=999,X=8,Z=20,CameraX=8,CameraZ=20};
+        g.Refresh(true);g.enemies.Clear();g.obstacles.Clear();
+        var p=g.camp.people[0];p.joined=p.seen=p.team=true;p.order=Order.Stay;p.x=9;p.z=20;p.level=0;
+        p.hp=60;p.bleedRate=1;p.woundSeverity=42;g.bag.Add(Item.Bandage);
+        int n=g.bag.Count(Item.Bandage);g.Supply(p,Item.Bandage);
+        Assert.AreEqual(1,g.SkillXP(PlayerSkill.Care));Assert.AreEqual(0,p.bleedRate);Assert.AreEqual(n-1,g.bag.Count(Item.Bandage));
+        g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.camp.claimed=true;
+        p.team=false;p.homeId=g.camp.id;p.x=-10;p.z=-9;p.hp=60;p.bleedRate=1;p.woundSeverity=42;
+        g.locker.Add(Item.Bandage);g.Supply(p,Item.Bandage);
+        Assert.AreEqual(0,p.bleedRate);Assert.AreEqual(1,g.SkillXP(PlayerSkill.Care));
+        string path=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(1,copy.SkillXP(PlayerSkill.Care));Assert.AreEqual(1,copy.SkillDaily(PlayerSkill.Care));}
+        finally{if(File.Exists(path))File.Delete(path);}
+    }
     [Test] public void SkillsAndDailyCapsPersistThroughReload()
     {
         var g=new Expedition{day=2};
