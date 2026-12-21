@@ -53,12 +53,12 @@ namespace Greywood
                 e.tx=x;e.tz=z;e.memory=5;e.intent=Intent.Investigate;e.pathDelay=0;return;
             }
             float weight=Math.Min(80,limit/(1+.43f*gap));
-            if((e.intent==Intent.Investigate || e.intent==Intent.Search) && weight<e.heardWeight*.82f)return;
+            if((e.intent==Intent.Investigate || e.intent==Intent.Search) && weight<e.heardWeight*e.AcceptedCueThreshold)return;
             ConsiderListenerCue(e,gap,layers,radius);
             e.heardWeight=weight;e.ResetSweep();e.FaceCue(x-e.x,z-e.z);
             if(layers==2 && radius<16 && e.level==level)MuffledCueTarget(e,x,z,nearWall,out e.tx,out e.tz);
             else {e.tx=x;e.tz=z;}
-            e.memory=Math.Max(3.8f,Math.Min(8.8f,3.7f+gap*.18f+radius*.09f));
+            e.memory=e.ObservedMemory(Math.Max(3.8f,Math.Min(8.8f,3.7f+gap*.18f+radius*.09f)));
             e.intent=Intent.Investigate;e.pathDelay=0;
         }
         void StartFieldSweep(Infected e)

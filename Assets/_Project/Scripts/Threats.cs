@@ -284,7 +284,7 @@ namespace Greywood
                         {e.rushTime=1.18f;e.rushDelay=6.8f;}
                     }
                     if(e.FieldSearch)e.quarry=-1;
-                    e.intent=Intent.Hunt; e.tx=X; e.tz=Z; e.memory=5;e.ResetSweep();e.FaceCue(X-e.x,Z-e.z);
+                    e.intent=Intent.Hunt; e.tx=X; e.tz=Z; e.memory=e.ObservedMemory(5);e.ResetSweep();e.FaceCue(X-e.x,Z-e.z);
                     CallerRelay(e,range);
                     if(e.zooAnimal==1)
                         foreach(var packMate in enemies)

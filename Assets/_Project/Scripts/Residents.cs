@@ -252,7 +252,7 @@ namespace Greywood
             {chosen=trader;best=trader.Gap(e.x,e.z);merchant=true;}
             if(chosen==null)return false;
             if(e.FieldSearch){e.quarry=merchant?-2:chosen.id+1;e.ResetSweep();}
-            e.tx=chosen.x;e.tz=chosen.z;e.intent=Intent.Hunt;e.memory=3;e.FaceCue(chosen.x-e.x,chosen.z-e.z);
+            e.tx=chosen.x;e.tz=chosen.z;e.intent=Intent.Hunt;e.memory=e.ObservedMemory(3);e.FaceCue(chosen.x-e.x,chosen.z-e.z);
             CallerRelay(e,best);
             if(!e.Calling && best<=1.08f && e.cooldown<=0)
             {if(merchant)HurtMerchant(e.brute?21:12);else Injure(chosen,e.brute?21:12,true);e.cooldown=1.55f;Sound?.Invoke("bite",e.x,e.z);}
