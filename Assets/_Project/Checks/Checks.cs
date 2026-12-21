@@ -10,6 +10,7 @@ namespace Greywood
         public static void Run()
         {
             FirstNight.Play();
+            FirstNight.Play(StartChallenge.WinterArrival);
             BathWaterChecks.Run();
             CookingPracticeChecks.Run();
             FoodPreservationChecks.Run();

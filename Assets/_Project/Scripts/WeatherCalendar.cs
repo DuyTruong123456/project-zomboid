@@ -18,10 +18,10 @@ namespace Greywood
         // Original wet windows are always retained, including the first
         // fourteen survival days in late summer and every later summer.
         internal static bool LegacyRainBlock(int day,int block)=>((long)day*7+block)%4==2;
-        public static bool RainBlock(int day,int block)=>LegacyRainBlock(day,block)||
-            block>=0&&block<10&&CountySeasons.ExtraRainBlock(day)==block;
-        public static bool Raining(int day,float minute)=>RainBlock(day,(int)(minute/BlockMinutes));
-        public static List<WeatherPeriod> Outlook(int day,float minute)
+        public static bool RainBlock(int day,int block,int calendarOffset=0)=>LegacyRainBlock(day,block)||
+            block>=0&&block<10&&CountySeasons.ExtraRainBlock(day,calendarOffset)==block;
+        public static bool Raining(int day,float minute,int calendarOffset=0)=>RainBlock(day,(int)(minute/BlockMinutes),calendarOffset);
+        public static List<WeatherPeriod> Outlook(int day,float minute,int calendarOffset=0)
         {
             long start=(Math.Max(1,(long)day)-1)*DayMinutes+Math.Max(0,Math.Min(DayMinutes-1,(int)minute));
             long end=start+OutlookMinutes,t=start;
@@ -31,7 +31,7 @@ namespace Greywood
                 long dayStart=t/DayMinutes*DayMinutes;
                 int d=1+(int)(dayStart/DayMinutes),block=(int)((t-dayStart)/BlockMinutes);
                 long boundary=Math.Min(end,dayStart+Math.Min(DayMinutes,(block+1)*BlockMinutes));
-                bool rain=RainBlock(d,block);
+                bool rain=RainBlock(d,block,calendarOffset);
                 // Merge adjacent identical parts of the calendar into readable
                 // periods instead of implying a weather change at every block.
                 if(periods.Count>0&&periods[periods.Count-1].Rain==rain)
@@ -68,7 +68,7 @@ namespace Greywood
         public bool TryWeatherOutlook(out List<WeatherPeriod> periods)
         {
             if(WeatherRadio==WeatherRadioSource.None){periods=new List<WeatherPeriod>();return false;}
-            periods=WeatherCalendar.Outlook(day,minutes);return true;
+            periods=WeatherCalendar.Outlook(day,minutes,CalendarOffset);return true;
         }
     }
 }

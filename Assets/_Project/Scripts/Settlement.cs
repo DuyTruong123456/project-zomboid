@@ -277,8 +277,8 @@ namespace Greywood
                 if(s.rank==3 && s.wet<20 && Current.raw>0)Tend(s,0,"Water");
                 if(s.wet>0)
                 {
-                    s.growth=Math.Min(1,s.growth+hours/seed.hours*(s.soil<seed.soil?.45f:1)*CountySeasons.GardenGrowthRate(day,s.crop));
-                    s.wet=Math.Max(0,s.wet-hours*seed.water*CountySeasons.GardenMoistureRate(day));s.dry=0;
+                    s.growth=Math.Min(1,s.growth+hours/seed.hours*(s.soil<seed.soil?.45f:1)*CountySeasons.GardenGrowthRate(CalendarDay(day),s.crop));
+                    s.wet=Math.Max(0,s.wet-hours*seed.water*CountySeasons.GardenMoistureRate(CalendarDay(day)));s.dry=0;
                 }
                 else if((s.dry+=hours)>24){s.crop=-1;s.growth=0;LogEntry("A dry crop died");}
             }

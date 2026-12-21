@@ -344,7 +344,7 @@ namespace Greywood
                 int crop=s.crop<0?seedIndex:s.crop;var def=Seed.All[crop];
                 Text(x,261,461,Tr(def.name)+"    /    "+Tr(stages[s.Stage]),22,Green,localize:false);
                 Meter(x,311,"Water",s.wet/100,0x98c8d9);Meter(x,349,"Soil",s.soil/100,Gold);Meter(x,387,"Growth",s.growth,Green);
-                float rate=CountySeasons.GardenGrowthRate(game.day,crop);
+                float rate=CountySeasons.GardenGrowthRate(game.CalendarDay(game.day),crop);
                 Text(x,422,466,Tr(game.CalendarSeason)+" • "+Tr(CountySeasons.GardenCropProfile(crop))+"   "+Tr("Growth rate")+" "+(rate*100).ToString("0")+"%",16,rate<.70f?Gold:Green,32,localize:false);
                 Text(x,450,466,Tr("Watered estimate")+" "+game.GardenForecastHours(s,crop).ToString("0.#")+" "+Tr("hours")+"   /   "+Tr("Soil")+" "+def.soil+"+   /   "+Tr("Yield")+" "+(def.yield+s.rank-1)+"   /   "+game.camp.seeds+" "+Tr("seeds"),15,Gold,32,localize:false);
                 if(s.crop<0 && Button(x,496,224,"Change seed"))seedIndex=(seedIndex+1)%Seed.All.Length;

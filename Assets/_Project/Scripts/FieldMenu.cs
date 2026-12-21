@@ -111,7 +111,8 @@ namespace Greywood
                 for(int i=0;i<ChallengeStarts.Count;i++)
                 {
                     var preset=(StartChallenge)i;
-                    if(Button(x+i*232,566,218,ChallengeStarts.Name(preset),selectedStartChallenge==preset,37,15))selectedStartChallenge=preset;
+                    float step=928f/ChallengeStarts.Count;
+                    if(Button(x+i*step,566,step-14,ChallengeStarts.Name(preset),selectedStartChallenge==preset,37,14))selectedStartChallenge=preset;
                 }
                 if(selectedStartChallenge==StartChallenge.ScavengedHomes)
                 {

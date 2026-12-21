@@ -3,10 +3,12 @@ namespace Greywood
 {
     public static class FirstNight
     {
-        public static void Play()
+        public static void Play(StartChallenge challenge=StartChallenge.Standard)
         {
             // The same movement and interaction calls as the player, with the starting population active.
             var g=new Expedition();
+            if(challenge!=StartChallenge.Standard&&(!g.ChooseOrigin(SurvivorOrigin.Morgan)||!g.ChooseStartChallenge(challenge)))
+                throw new Exception("Alternate first night setup failed");
             void Tick(float x,float z,bool use=false)
             {
                 if(g.enemies.Exists(e=>e.hp>0 && g.Range(e.x,e.z)<3 && g.Clear(g.X,g.Z,e.x,e.z)))

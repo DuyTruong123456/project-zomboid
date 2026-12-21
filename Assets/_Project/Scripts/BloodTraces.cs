@@ -65,7 +65,7 @@ namespace Greywood
                 int d=1+(int)(dayStart/1440d),block=(int)((now-dayStart)/150d);
                 double boundary=Math.Min(end,dayStart+Math.Min(1440,(block+1)*150));
                 if(boundary<=t)break;
-                if(WeatherCalendar.RainBlock(d,block))wet+=(float)(boundary-t);
+                if(WeatherCalendar.RainBlock(d,block,CalendarOffset))wet+=(float)(boundary-t);
                 t=boundary;
             }
             for(int i=bloodTraces.Count-1;i>=0;i--)

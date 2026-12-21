@@ -74,7 +74,7 @@ namespace Greywood
             get
             {
                 var h=ClimateRoom();
-                if(h==null||CountySeasons.ColdLoad(day)<.8f||HotHearth())return "";
+                if(h==null||CountySeasons.ColdLoad(CalendarDay(day))<.8f||HotHearth())return "";
                 return !ClimateSealed(h)?"Drafty room":!h.Power?"Unheated room":"";
             }
         }
@@ -104,7 +104,7 @@ namespace Greywood
                 if(switched&&climateFeeder!=ResidentialMains.Unrestricted)
                     boundary=Math.Min(boundary,ResidentialMains.NextChange(climateFeeder,now+1440)-1440);
                 float step=(float)Math.Min(5,Math.Min(end-t,Math.Max(.000001,boundary-t)));
-                bool rain=WeatherCalendar.RainBlock(d,block), night=m<300 || m>=1140;
+                bool rain=WeatherCalendar.RainBlock(d,block,CalendarOffset), night=m<300 || m>=1140;
                 float coat=GarmentProtection(1),boots=GarmentProtection(3);
                 float ingress=rain?cabin:0;
                 float wetRate=wading?1.28f-.42f*boots:rain&&!cover?.65f-.36f*coat:ingress>0?ingress*(.65f-.36f*coat)-.10f*(1-ingress):hot?-1.2f:cover?-.49f:night?-.095f:-.26f;
@@ -117,12 +117,12 @@ namespace Greywood
                 // Warm shelters, intact vehicle roofs and coats retain their
                 // existing protection. No freezing or new damage/route rule.
                 if(!hot&&!cover&&driver==0)
-                    chillRate+=CountySeasons.ColdLoad(d)*(night?.42f:.20f)*(1-.55f*coat);
-                if(!hot&&cover&&!wading&&climateFeeder!=ResidentialMains.Unrestricted&&CountySeasons.ColdLoad(d)>=.8f&&
+                    chillRate+=CountySeasons.ColdLoad(CalendarDay(d))*(night?.42f:.20f)*(1-.55f*coat);
+                if(!hot&&cover&&!wading&&climateFeeder!=ResidentialMains.Unrestricted&&CountySeasons.ColdLoad(CalendarDay(d))>=.8f&&
                     !(switched&&ResidentialMains.Available(climateFeeder,now+1440)))
-                    chillRate+=.28f*CountySeasons.ColdLoad(d)*(1-.4f*coat);
+                    chillRate+=.28f*CountySeasons.ColdLoad(CalendarDay(d))*(1-.4f*coat);
                 chill=ValidPercent(chill+step*chillRate);
-                if(CountySeasons.ColdLoad(d)>=.5f&&wetness>=55&&chill>=65&&!hot)
+                if(CountySeasons.ColdLoad(CalendarDay(d))>=.5f&&wetness>=55&&chill>=65&&!hot)
                     exposureStrain=ValidPercent(exposureStrain+step*.17f*(cover?.45f:1));
                 else if(hot||cover&&wetness<30&&chill<45)exposureStrain=ValidPercent(exposureStrain-step*.18f);
                 else exposureStrain=ValidPercent(exposureStrain-step*.035f);

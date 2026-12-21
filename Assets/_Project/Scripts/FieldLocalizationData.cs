@@ -278,6 +278,8 @@ namespace Greywood
             ["Lean supplies"]="Thiếu tiếp tế",
             ["Exhausted arrival"]="Kiệt sức khi đến nơi",
             ["Scavenged homes"]="Nhà đã bị lục soát",
+            ["Winter arrival"]="Đến vào mùa đông",
+            ["Begin on 01/01 with winter cold, frost and seasonal rain. Survival day, starter gear, story and power schedules are unchanged."]="Bắt đầu ngày 01/01 với rét, sương giá và mưa mùa đông. Ngày sinh tồn, trang bị, cốt truyện và lịch điện không đổi.",
             ["Layout code (0 = classic)"]="Mã bố trí (0 = gốc)",
             ["Shuffle"]="Đổi ngẫu nhiên",
             ["Infected sound captions"]="Phụ đề tiếng xác sống",

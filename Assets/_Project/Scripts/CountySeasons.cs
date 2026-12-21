@@ -17,6 +17,8 @@ namespace Greywood
         // fixed 365-day year avoids dependence on device clock/time zone.
         // Existing saves already persist the only source of truth: survival day.
         const int StartDayOfYear=229;
+        public const int WinterStartOffset=136;
+        public static int OffsetDay(int day,int offset)=> (int)Math.Min(int.MaxValue,(long)Math.Max(1,day)+Math.Max(0,Math.Min(364,offset)));
         static readonly int[] MonthDays={31,28,31,30,31,30,31,31,30,31,30,31};
         public static CountyDate Date(int day)
         {
@@ -56,9 +58,9 @@ namespace Greywood
         {
             unchecked{uint x=(uint)day+0x5c9f31bdu;x=(x^(x>>16))*0x7feb352du;x=(x^(x>>15))*0x846ca68bu;return x^(x>>16);}
         }
-        internal static int ExtraRainBlock(int day)
+        internal static int ExtraRainBlock(int day,int calendarOffset=0)
         {
-            var d=Date(day);
+            int calendarDay=OffsetDay(day,calendarOffset);var d=Date(calendarDay);
             if(d.Season==CountySeason.Summer)return -1;
             // Modest seasonal variety, ramping into autumn and out of
             // spring. Never remove the legacy rain windows needed by events,
@@ -67,7 +69,7 @@ namespace Greywood
                 CountySeason.Autumn=>.50f*(d.DayOfYear-243)/91f,
                 CountySeason.Winter=>.50f,
                 CountySeason.Spring=>.50f*(1-(d.DayOfYear-59)/92f),_=>0};
-            uint h=Hash(day);
+            uint h=Hash(calendarDay);
             if((h&65535)/65535f>=chance)return -1;
             int start=(int)((h>>16)%10);
             for(int i=0;i<10;i++)
@@ -96,14 +98,21 @@ namespace Greywood
     }
     public sealed partial class Expedition
     {
-        public CountyDate CalendarDate=>CountySeasons.Date(day);
+        // Challenge changes only calendar climate; all mission, resource,
+        // electricity and survival deadlines continue to use original day.
+        public int CalendarOffset=>StartPreset==StartChallenge.WinterArrival?CountySeasons.WinterStartOffset:0;
+        public int CalendarDay(int survivalDay)=>CountySeasons.OffsetDay(survivalDay,CalendarOffset);
+        public CountyDate CalendarDate
+        {
+            get{var d=CountySeasons.Date(CalendarDay(day));return CalendarOffset==0?d:new CountyDate(d.Year-1,d.Month,d.Day,d.DayOfYear);}
+        }
         public string CalendarSeason=>CalendarDate.Season.ToString();
         public float GardenForecastHours(Installation site,int seed)
         {
             if(site==null||(uint)seed>=Seed.All.Length)return 0;
             var def=Seed.All[seed];
             float remaining=site.crop<0?1:Math.Max(0,1-site.growth);
-            return remaining*def.hours/(CountySeasons.GardenGrowthRate(day,seed)*(site.soil<def.soil?.45f:1));
+            return remaining*def.hours/(CountySeasons.GardenGrowthRate(CalendarDay(day),seed)*(site.soil<def.soil?.45f:1));
         }
     }
 }

@@ -2,10 +2,10 @@ using System;
 namespace Greywood
 {
     // Append-only persisted IDs; absent legacy fields are standard starts.
-    public enum StartChallenge { Standard, LeanSupplies, ExhaustedArrival, ScavengedHomes }
+    public enum StartChallenge { Standard, LeanSupplies, ExhaustedArrival, ScavengedHomes, WinterArrival }
     public static class ChallengeStarts
     {
-        public const int Count=4, LayoutCodeMax=999999;
+        public const int Count=5, LayoutCodeMax=999999;
         public static int LayoutCode(int value)=>Math.Clamp(value,0,LayoutCodeMax);
         public static bool ScavengedStock(int code,int house,int fixture)
         {
@@ -23,6 +23,7 @@ namespace Greywood
             StartChallenge.LeanSupplies=>"Lean supplies",
             StartChallenge.ExhaustedArrival=>"Exhausted arrival",
             StartChallenge.ScavengedHomes=>"Scavenged homes",
+            StartChallenge.WinterArrival=>"Winter arrival",
             _=>"Standard start"
         };
         public static string Description(StartChallenge value)=>value switch
@@ -30,6 +31,7 @@ namespace Greywood
             StartChallenge.LeanSupplies=>"One less food and bandage, up to two fewer loaded rounds. Keep your water and origin extras.",
             StartChallenge.ExhaustedArrival=>"Start with +18 hunger, +18 thirst, +20 fatigue and 65% stamina. Health and gear are intact.",
             StartChallenge.ScavengedHomes=>"Some food and medical supplies in ten ordinary homes are already taken. Shelter, starting kit and story supplies are unchanged.",
+            StartChallenge.WinterArrival=>"Begin on 01/01 with winter cold, frost and seasonal rain. Survival day, starter gear, story and power schedules are unchanged.",
             _=>"Original shelter start. Keep all standard supplies and your survivor's background."
         };
     }

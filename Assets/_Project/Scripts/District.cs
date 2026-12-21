@@ -27,7 +27,7 @@ namespace Greywood
         public int boards,reinforcement,crafts;
         public bool rested,transmitted,pump;
         public int lastRefill;
-        public bool Raining=>WeatherCalendar.Raining(day,minutes);
+        public bool Raining=>WeatherCalendar.Raining(day,minutes,CalendarOffset);
         public bool Night=>minutes<300 || minutes>=1140;
         public bool Dusk=>minutes>=1080 && minutes<1140 || minutes>=300 && minutes<360;
         public string Phase=>Night?"NIGHT":Dusk?(minutes<720?"DAWN":"DUSK"):minutes<720?"MORNING":minutes<1080?"AFTERNOON":"EVENING";

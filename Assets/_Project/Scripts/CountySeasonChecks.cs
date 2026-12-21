@@ -12,6 +12,52 @@ namespace Greywood
             Need(!g.RainCover&&!g.ShoreWading,"real exposed free county location");
             return g;
         }
+        public static void WinterArrival()
+        {
+            for(int i=0;i<SurvivorBackground.Count;i++)
+            {
+                var standard=new Expedition();var winter=new Expedition();
+                Need(standard.ChooseOrigin((SurvivorOrigin)i)&&winter.ChooseOrigin((SurvivorOrigin)i),"actual matching origins");
+                Need(standard.ChooseStartChallenge(StartChallenge.Standard)&&winter.ChooseStartChallenge(StartChallenge.WinterArrival),"actual optional winter creation");
+                Need(winter.CalendarDate.Numeric=="01/01"&&winter.CalendarDate.Year==1&&winter.CalendarDate.Season==CountySeason.Winter&&winter.day==1&&winter.Stage==0&&winter.PersonalStoryStage==0&&winter.Home,"climate changes, not story clock or starting location");
+                Need(winter.bag.Load==standard.bag.Load&&winter.health==standard.health&&winter.rounds==standard.rounds&&winter.enemies.Count==standard.enemies.Count&&winter.ShelterMainsAvailable==standard.ShelterMainsAvailable,"no initial gear, health, population or utility changes");
+                foreach(Item item in Enum.GetValues(typeof(Item)))Need(winter.bag.Count(item)==standard.bag.Count(item),"all actual origin inventory unchanged");
+            }
+            int extra=0;
+            for(int d=1;d<=60;d++)
+            {
+                int count=0;
+                for(int b=0;b<10;b++)
+                {
+                    bool legacy=WeatherCalendar.LegacyRainBlock(d,b),rain=WeatherCalendar.RainBlock(d,b,CountySeasons.WinterStartOffset);
+                    Need(!legacy||rain,"original quest wet windows guaranteed");if(rain&&!legacy){count++;extra++;}
+                }
+                Need(count<=1,"at most one seasonal bonus block");
+                foreach(var period in WeatherCalendar.Outlook(d,1430,CountySeasons.WinterStartOffset))
+                    for(long t=period.Start;t<period.End;t++)Need(WeatherCalendar.Raining(1+(int)(t/1440),(int)(t%1440),CountySeasons.WinterStartOffset)==period.Rain,"accurate survival-day seasonal radio");
+            }
+            Need(extra>0,"actual early winter seasonal rainfall");
+            Expedition Start(bool winter)
+            {
+                var g=new Expedition{scares=false,silence=999};g.ChooseOrigin(SurvivorOrigin.Morgan);g.ChooseStartChallenge(winter?StartChallenge.WinterArrival:StartChallenge.Standard);
+                g.X=g.CameraX=-90;g.Z=g.CameraZ=49;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.camp.nextRaid=99;g.minutes=10;g.wetness=g.chill=0;
+                return g;
+            }
+            var cold=Start(true);var warm=Start(false);
+            Need(!cold.RainCover&&!cold.ShoreWading&&cold.CalendarDate.Season==CountySeason.Winter,"real exposed location on winter day one");
+            // Pick the same available dry weather block for both starts.
+            int dry=0;for(int m=10;m<1440;m+=150)if(!WeatherCalendar.Raining(1,m)&&!WeatherCalendar.Raining(1,m,CountySeasons.WinterStartOffset)){dry=m;break;}
+            Need(dry>0,"actual shared dry interval");cold.minutes=warm.minutes=dry;
+            cold.Advance(30);warm.Advance(30);
+            Need(cold.chill>=warm.chill&&cold.health==warm.health&&cold.day==1&&warm.day==1,"bounded actual early cold without direct damage or skipped story");
+            var plot=new Installation{kind=Facility.Garden,bay=0,soil=100,wet=90};var summerPlot=new Installation{kind=Facility.Garden,bay=0,soil=100,wet=90};
+            cold.camp.claimed=warm.camp.claimed=true;cold.camp.seeds=warm.camp.seeds=3;cold.camp.sites.Add(plot);warm.camp.sites.Add(summerPlot);
+            Need(cold.Tend(plot,4,"Plant").StartsWith("Planted")&&warm.Tend(summerPlot,4,"Plant").StartsWith("Planted"),"actual winter and summer planting");
+            cold.Advance(60);warm.Advance(60);
+            Need(cold.GardenForecastHours(plot,4)>warm.GardenForecastHours(summerPlot,4)&&plot.growth<summerPlot.growth,"actual early winter growth and forecasts agree");
+            cold.minutes=1439;cold.Advance(2);Need(cold.day==2&&cold.CalendarDate.Numeric=="02/01","actual calendar and original day advance independently");
+            Console.WriteLine("Winter arrival: all six original starts, alternate early winter, original mission/utility days, bounded real rainfall, exact outlook and physical crop consequences passed");
+        }
         public static int BonusDay(out int bonus)
         {
             for(int d=50;d<180;d++)
@@ -106,6 +152,7 @@ namespace Greywood
         }
         public static void Run()
         {
+            WinterArrival();
             FrostChecks();
             var date=CountySeasons.Date(1);Need(date.Numeric=="18/08"&&date.Year==1&&date.Season==CountySeason.Summer,"day one late summer calendar");
             date=CountySeasons.Date(15);Need(date.Numeric=="01/09"&&date.Season==CountySeason.Autumn,"actual next month boundary");

@@ -1,0 +1,2 @@
+# Winter arrival
+An optional, independent new-game challenge starts the calendar on January 1 of Year 1 while survival day stays 1. Existing six origin kits, population, story stages, real power outage deadlines, resources and first-night access are unchanged. The original rainfall windows (including mission needs) remain; bounded extra seasonal precipitation, actual pond/ground/fire/blood-trace weather handling, frost, exposure and crop growth use the shifted calendar. Legacy saves default to the original August start. The choice is persisted as the appended challenge ID.
