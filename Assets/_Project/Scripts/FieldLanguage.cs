@@ -339,6 +339,7 @@ namespace Greywood
             ["Picked clean • check later"]="Đã hái • quay lại sau",
             ["Boards recovered"]="Đã lấy hết ván gỗ",
             ["Gathered 2 herbs"]="Đã hái 2 thảo mộc",
+            ["Gathered 1 herb"]="Đã hái 1 thảo mộc",
             ["Recovered 2 trail boards"]="Đã thu hồi 2 ván gỗ",
             ["Pack full • nothing taken"]="Túi đầy • chưa lấy gì",
             ["Pond water collected • untreated"]="Đã lấy nước hồ • chưa xử lý",

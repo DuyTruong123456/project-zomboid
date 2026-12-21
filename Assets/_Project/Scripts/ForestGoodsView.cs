@@ -5,15 +5,33 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         GameObject[] forestHarvest;
+        GameObject[,] forestLeafPlants,forestHerbSprigs;
+        CountySeason lastHerbSeason;
+        bool herbSeasonInitialized;
         GameObject shorelineBuiltView;
         Renderer shorelineFlag;
         Material[] shorelineFlagColors;
+        Mesh HerbFlowerCluster()
+        {
+            var vertices=new System.Collections.Generic.List<Vector3>(35);
+            var indices=new System.Collections.Generic.List<int>(90);
+            for(int k=0;k<5;k++)
+            {
+                float a=k*Mathf.PI*2/5;var center=new Vector3(Mathf.Cos(a)*.038f,0,Mathf.Sin(a)*.038f);
+                int start=vertices.Count;vertices.Add(center+Vector3.up*.014f);
+                for(int j=0;j<6;j++)
+                {float t=j*Mathf.PI/3;vertices.Add(center+new Vector3(Mathf.Cos(t)*.028f,0,Mathf.Sin(t)*.028f));}
+                for(int j=0;j<6;j++){indices.Add(start);indices.Add(start+1+(j+1)%6);indices.Add(start+1+j);}
+            }
+            var mesh=new Mesh{name="Shared yarrow floret cluster"};mesh.SetVertices(vertices);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateBounds();reedwaterMeshes.Add(mesh);return mesh;
+        }
         void BuildForestGoods()
         {
             forestHarvest=new GameObject[ForestGoods.All.Length];
-            var leaf=WoodlandFinish("Forage broad leaf",0x456637,.12f);
+            forestLeafPlants=new GameObject[ForestGoods.All.Length,5];forestHerbSprigs=new GameObject[ForestGoods.All.Length,9];
+            herbSeasonInitialized=false;var leaf=art.WoodlandDetail("WoodlandBroadleaf");
             var pale=WoodlandFinish("Forage pale growth",0x86a356,.15f);
-            var flower=WoodlandFinish("Wild yarrow cream",0xe3d5a1,.10f);
+            var flower=WoodlandFinish("Wild yarrow cream",0xe3d5a1,.10f);var cluster=HerbFlowerCluster();
             var bark=WoodlandFinish("Salvage raw timber",0x8c6d42,.12f);
             var old=WoodlandFinish("Salvage weathered timber",0x5e594a,.16f);
             var metal=WoodlandFinish("Pond tin dipper",0x727c7b,.38f);
@@ -32,13 +50,28 @@ namespace Greywood
                 var ready=new GameObject("Gatherable growth");ready.transform.SetParent(parent,false);forestHarvest[i]=ready;
                 if(n.Herb)
                 {
+                    // Existing source broadleaf plant mesh fitted to the old
+                    // herb footprint; no new pickup, collider or route.
+                    for(int j=0;j<5;j++)
+                    {
+                        float a=j*2.399963f,r=.13f+.07f*j;
+                        var plant= YardProp(parent,"weed_plant_02",Mathf.Cos(a)*r,.02f,Mathf.Sin(a)*r,.35f,.30f,.24f,j*71);
+                        plant.name="Actual herb leaf rosette "+j;forestLeafPlants[i,j]=plant.gameObject;
+                        foreach(var renderer in plant.GetComponentsInChildren<MeshRenderer>(true))renderer.sharedMaterial=leaf;
+                        foreach(var collider in plant.GetComponentsInChildren<Collider>(true)){collider.enabled=false;Destroy(collider);}
+                    }
                     for(int j=0;j<9;j++)
                     {
                         float angle=j*2.399963f,r=.13f+.045f*j;
                         float x=Mathf.Cos(angle)*r,z=Mathf.Sin(angle)*r;
-                        Piece(parent,"Low foliage",PrimitiveType.Sphere,new Vector3(x,.075f,z),new Vector3(.22f,.12f,.37f),leaf,j*47);
-                        Piece(ready.transform,"Fresh stem",PrimitiveType.Cylinder,new Vector3(x,.165f,z),new Vector3(.023f,.16f,.023f),pale);
-                        Piece(ready.transform,"Bright yarrow head",PrimitiveType.Sphere,new Vector3(x,.34f,z),new Vector3(.12f,.055f,.12f),flower);
+                        var sprig=new GameObject("Seasonal herb sprig "+j).transform;sprig.SetParent(ready.transform,false);
+                        forestHerbSprigs[i,j]=sprig.gameObject;
+                        Piece(sprig,"Fresh stem",PrimitiveType.Cylinder,new Vector3(x,.165f,z),new Vector3(.023f,.16f,.023f),pale);
+                        // A shallow cluster of five small florets, not a single
+                        // visually coarse white bulb.
+                        var flowers=new GameObject("Yarrow floret cluster");flowers.transform.SetParent(sprig,false);
+                        flowers.transform.localPosition=new Vector3(x,.34f,z);flowers.transform.localRotation=Quaternion.Euler(0,j*47,0);
+                        flowers.AddComponent<MeshFilter>().sharedMesh=cluster;flowers.AddComponent<MeshRenderer>().sharedMaterial=flower;
                     }
                 }
                 else
@@ -89,6 +122,16 @@ namespace Greywood
             {
                 shorelineBuiltView.SetActive(game.shorelineStationBuilt);
                 if(shorelineFlag&&shorelineFlagColors!=null)shorelineFlag.sharedMaterial=shorelineFlagColors[Mathf.Clamp(game.shorelineStationState,0,3)];
+            }
+            var season=game.CalendarDate.Season;
+            if(!herbSeasonInitialized||lastHerbSeason!=season)
+            {
+                herbSeasonInitialized=true;lastHerbSeason=season;
+                for(int i=0;i<ForestGoods.All.Length;i++)if(ForestGoods.All[i].Herb)
+                {
+                    for(int j=0;j<5;j++)if(forestLeafPlants[i,j])forestLeafPlants[i,j].SetActive(j<ForestGoods.HerbLeaves(season));
+                    for(int j=0;j<9;j++)if(forestHerbSprigs[i,j])forestHerbSprigs[i,j].SetActive(j<ForestGoods.HerbSprigs(season));
+                }
             }
             for(int i=0;i<forestHarvest.Length;i++)
                 if(forestHarvest[i].activeSelf!=game.ForestNodeReady(i))forestHarvest[i].SetActive(game.ForestNodeReady(i));

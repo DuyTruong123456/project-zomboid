@@ -12,6 +12,39 @@ public sealed class NaturalForestSceneTests
 {
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
     static object Field(object o,string name)=>o.GetType().GetField(name,Private).GetValue(o);
+    [UnityTest] public IEnumerator ActualSourceHerbPlantsAndBoundedSeasonalSprigGeometry()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var c=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(c);
+        var g=c.Current;var t=typeof(GameBootstrapper);var scene=t.GetMethod("ReedwaterScene",Private);
+        var leaves=(GameObject[,])Field(c,"forestLeafPlants");var sprigs=(GameObject[,])Field(c,"forestHerbSprigs");var harvest=(GameObject[])Field(c,"forestHarvest");
+        g.X=-120;g.Z=68;g.day=1;g.level=0;scene.Invoke(c,new object[]{1f});yield return null;
+        Mesh cluster=null;
+        for(int i=0;i<ForestGoods.All.Length;i++)if(ForestGoods.All[i].Herb)
+        {
+            for(int j=0;j<5;j++)
+            {
+                Assert.True(leaves[i,j].activeSelf);Assert.Zero(leaves[i,j].GetComponentsInChildren<Collider>(true).Length);
+                var r=leaves[i,j].GetComponentInChildren<MeshRenderer>(true);Assert.NotNull(r);Assert.NotNull(r.GetComponent<MeshFilter>().sharedMesh);
+                Assert.AreSame(Resources.Load<Texture2D>("Art/Maps/woodland_broadleaf_rgba"),r.sharedMaterial.GetTexture("_BaseMap"));
+            }
+            for(int j=0;j<9;j++)
+            {
+                Assert.True(sprigs[i,j].activeSelf);var flower=sprigs[i,j].transform.Find("Yarrow floret cluster").GetComponent<MeshFilter>().sharedMesh;
+                Assert.AreEqual(30u,flower.GetIndexCount(0)/3);
+                if(cluster==null)cluster=flower;else Assert.AreSame(cluster,flower);
+            }
+        }
+        g.day=137;scene.Invoke(c,new object[]{1f});
+        for(int i=0;i<ForestGoods.All.Length;i++)if(ForestGoods.All[i].Herb)
+        {
+            for(int j=0;j<5;j++)Assert.AreEqual(j<2,leaves[i,j].activeSelf);
+            for(int j=0;j<9;j++)Assert.AreEqual(j<3,sprigs[i,j].activeSelf);
+        }
+        g.forestReady[0]=140;scene.Invoke(c,new object[]{1f});Assert.False(harvest[0].activeSelf);
+        g.day=140;scene.Invoke(c,new object[]{1f});Assert.True(harvest[0].activeSelf);
+        yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualSourceFoliageAndTrailWithOriginalTreeClearanceAndQualityCaps()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

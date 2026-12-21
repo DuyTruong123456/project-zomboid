@@ -20,6 +20,10 @@ namespace Greywood
             new(-141.8f,78.4f,Item.Wood,2,0),
             new(-128.4f,73.65f,Item.Wood,2,0)
         };
+        public static int Yield(Node node,CountySeason season)=>node.Herb&&season is (CountySeason.Autumn or CountySeason.Winter)?1:node.count;
+        public static int Regrowth(Node node,CountySeason season)=>node.Herb&&season==CountySeason.Winter?node.regrowth+1:node.regrowth;
+        public static int HerbSprigs(CountySeason season)=>season switch {CountySeason.Winter=>3,CountySeason.Autumn=>6,CountySeason.Spring=>7,_=>9};
+        public static int HerbLeaves(CountySeason season)=>season==CountySeason.Winter?2:season==CountySeason.Autumn?4:5;
         public const float WaterX=Reedwater.PierStart+4.3f,WaterZ=Reedwater.Z+.28f;
         public const float FishX=Reedwater.PierStart+.72f,FishZ=Reedwater.Z-.35f;
         public static int WaterTask=>All.Length+1;
@@ -90,7 +94,7 @@ namespace Greywood
                 if(i==ForestGoods.WaterTask)return camp.jug<4?"E   Fill jug (raw water)":"Jug full";
                 var f=ForestGoods.All[i-1];
                 if(!ForestNodeReady(i-1))return f.regrowth>0?"Picked clean • check later":"Boards recovered";
-                return f.Herb?"E   Gather forest herbs":"E   Recover trail boards";
+                return f.Herb?(ForestGoods.Yield(f,CalendarDate.Season)==1?"E   Gather sparse forest herbs":"E   Gather forest herbs"):"E   Recover trail boards";
             }
         }
         void StartForestUse(int i)
@@ -157,9 +161,10 @@ namespace Greywood
                 camp.jug=4;Noise(X,Z,5,"splash");Tell("Pond water collected • untreated");return;
             }
             var f=ForestGoods.All[i-1];
-            if(!ForestNodeReady(i-1) || !bag.Add(f.item,f.count)){Tell("Pack full • nothing taken");return;}
-            forestReady[i-1]=f.regrowth>0?day+f.regrowth:int.MaxValue;PersonalStoryGather(f.item);
-            GainSkill(PlayerSkill.Trailcraft,1);Noise(X,Z,7,"rustle");Tell(f.Herb?"Gathered 2 herbs":"Recovered 2 trail boards");
+            int count=ForestGoods.Yield(f,CalendarDate.Season),regrow=ForestGoods.Regrowth(f,CalendarDate.Season);
+            if(!ForestNodeReady(i-1) || !bag.Add(f.item,count)){Tell("Pack full • nothing taken");return;}
+            forestReady[i-1]=regrow>0?day+regrow:int.MaxValue;PersonalStoryGather(f.item);
+            GainSkill(PlayerSkill.Trailcraft,1);Noise(X,Z,7,"rustle");Tell(f.Herb?(count==1?"Gathered 1 herb":"Gathered 2 herbs"):"Recovered 2 trail boards");
         }
     }
 }
