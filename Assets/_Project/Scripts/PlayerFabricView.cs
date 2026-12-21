@@ -35,8 +35,8 @@ namespace Greywood
                 }
             }
             // Origin palette may replace indexed property blocks. Capture the
-            // exact new dry state, including empty blocks for Morgan or a slot
-            // with untouched shared fabric. Reuse both blocks thereafter.
+            // exact new dry state including Morgan’s textured fabric overrides
+            // and any untouched shared material. Reuse both blocks thereafter.
             foreach(var slot in wetFabric)
             {
                 slot.dry.Clear();slot.effect.Clear();
@@ -46,7 +46,7 @@ namespace Greywood
                 // authored override; all other native clothing has no block.
                 slot.tint=slot.dry.isEmpty?slot.material.GetColor("_BaseColor"):slot.dry.GetColor("_BaseColor");
                 slot.gloss=slot.material.GetFloat("_Smoothness");
-                if(appliedOrigin>0)slot.gloss=OriginHeadAppearance.FabricGloss(slot.material.name,slot.gloss);
+                if(appliedOrigin>=0&&!slot.dry.isEmpty)slot.gloss=slot.dry.GetFloat("_Smoothness");
             }
             PlayerWetLook=FabricWetLook.Dry;
         }

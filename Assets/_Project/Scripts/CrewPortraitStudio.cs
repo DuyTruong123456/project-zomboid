@@ -34,12 +34,12 @@ namespace Greywood
             crewPortraitGrade=ScriptableObject.CreateInstance<VolumeProfile>();
             volume.sharedProfile=crewPortraitGrade;
             var grade=crewPortraitGrade.Add<ColorAdjustments>();
-            grade.contrast.Override(3);grade.saturation.Override(-6);grade.postExposure.Override(-.08f);
+            grade.contrast.Override(PortraitLightBalance.CrewContrast);grade.saturation.Override(PortraitLightBalance.CrewSaturation);grade.postExposure.Override(PortraitLightBalance.CrewExposure);
             crewPortraitGrade.Add<Tonemapping>().mode.Override(TonemappingMode.ACES);
             crewPortraitLights=new[]{
-                CrewLight("Warm key",new Vector3(-.95f,.68f,.78f),0xffe7d1,1.85f),
-                CrewLight("Low neutral fill",new Vector3(.26f,-.43f,.72f),0xe0e7ed,1.55f),
-                CrewLight("Soft rim",new Vector3(.65f,.78f,3.05f),0xe3decb,.85f)
+                CrewLight("Warm key",new Vector3(-.95f,.68f,.78f),0xffe7d1,PortraitLightBalance.CrewKey),
+                CrewLight("Low neutral fill",new Vector3(PortraitLightBalance.CrewFillX,PortraitLightBalance.CrewFillY,PortraitLightBalance.CrewFillZ),0xe0e7ed,PortraitLightBalance.CrewFill),
+                CrewLight("Soft rim",new Vector3(.65f,.78f,3.05f),0xe3decb,PortraitLightBalance.CrewRim)
             };
         }
         Light CrewLight(string label,Vector3 position,int color,float intensity)

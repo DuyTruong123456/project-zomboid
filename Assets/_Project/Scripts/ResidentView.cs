@@ -33,7 +33,11 @@ namespace Greywood
                 var mats=renderer.sharedMaterials;
                 for(int i=0;i<mats.Length;i++)
                 {
-                    if(origin==SurvivorOrigin.Morgan){renderer.SetPropertyBlock(null,i);continue;}
+                    if(origin==SurvivorOrigin.Morgan)
+                    {
+                        if(!MorganMaterialAppearance.Apply(renderer,i,mats[i]))renderer.SetPropertyBlock(null,i);
+                        continue;
+                    }
                     string name=mats[i].name;int color=name switch
                     {
                         "Skin"=>OriginHeadAppearance.Skin(origin),

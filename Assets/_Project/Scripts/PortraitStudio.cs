@@ -30,12 +30,12 @@ namespace Greywood
             portraitStudioGrade=ScriptableObject.CreateInstance<VolumeProfile>();
             volume.sharedProfile=portraitStudioGrade;
             var grade=portraitStudioGrade.Add<ColorAdjustments>();
-            grade.contrast.Override(5);grade.saturation.Override(-8);grade.postExposure.Override(-.16f);
+            grade.contrast.Override(PortraitLightBalance.FullContrast);grade.saturation.Override(PortraitLightBalance.FullSaturation);grade.postExposure.Override(PortraitLightBalance.FullExposure);
             portraitStudioGrade.Add<Tonemapping>().mode.Override(TonemappingMode.ACES);
             portraitStudioLights=new[]{
-                PortraitLight("Warm key",new Vector3(-1.25f,1.1f,.75f),0xffe6ce,2.3f),
-                PortraitLight("Cool fill",new Vector3(1.20f,.36f,.80f),0xc6d6e8,1.24f),
-                PortraitLight("Rim",new Vector3(.72f,1.05f,3.15f),0xe1dbc9,1.65f)
+                PortraitLight("Warm key",new Vector3(-1.25f,1.1f,.75f),0xffe6ce,PortraitLightBalance.FullKey),
+                PortraitLight("Cool fill",new Vector3(1.20f,.36f,.80f),0xc6d6e8,PortraitLightBalance.FullFill),
+                PortraitLight("Rim",new Vector3(.72f,1.05f,3.15f),0xe1dbc9,PortraitLightBalance.FullRim)
             };
         }
         Light PortraitLight(string label,Vector3 at,int color,float intensity)
@@ -60,13 +60,19 @@ namespace Greywood
             if(portraitStudioLights==null||portraitStudioLights.Length<3)return;
             bool fillMode=ClosePortraitFillEnabled&&closeFace;
             var key=portraitStudioLights[0];var fill=portraitStudioLights[1];var rim=portraitStudioLights[2];
-            key.intensity=fillMode?2.12f:2.3f;
-            fill.intensity=fillMode?1.68f:1.24f;
-            fill.color=Tint(fillMode?0xe8e1d7:0xc6d6e8);
-            var at=fillMode?new Vector3(.28f,-.38f,.80f):new Vector3(1.20f,.36f,.80f);
+            key.intensity=fillMode?PortraitLightBalance.CloseKey:PortraitLightBalance.FullKey;
+            fill.intensity=fillMode?PortraitLightBalance.CloseFill:PortraitLightBalance.FullFill;
+            fill.color=Tint(fillMode?PortraitLightBalance.CloseFillColor:0xc6d6e8);
+            var at=fillMode?new Vector3(PortraitLightBalance.CloseFillX,PortraitLightBalance.CloseFillY,PortraitLightBalance.CloseFillZ):new Vector3(1.20f,.36f,.80f);
             fill.transform.localPosition=at;
             fill.transform.localRotation=Quaternion.LookRotation(new Vector3(0,.12f,2.3f)-at,Vector3.up);
-            rim.intensity=fillMode?1.20f:1.65f;
+            rim.intensity=fillMode?PortraitLightBalance.CloseRim:PortraitLightBalance.FullRim;
+            if(portraitStudioGrade&&portraitStudioGrade.TryGet<ColorAdjustments>(out var grade))
+            {
+                grade.contrast.Override(fillMode?PortraitLightBalance.CloseContrast:PortraitLightBalance.FullContrast);
+                grade.saturation.Override(fillMode?PortraitLightBalance.CloseSaturation:PortraitLightBalance.FullSaturation);
+                grade.postExposure.Override(fillMode?PortraitLightBalance.CloseExposure:PortraitLightBalance.FullExposure);
+            }
         }
         void EnsurePortraitTarget()
         {

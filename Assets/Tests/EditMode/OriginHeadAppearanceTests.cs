@@ -15,7 +15,7 @@ public sealed class OriginHeadAppearanceTests
             styles.Add(OriginHeadAppearance.Hair(origin));
         }
         Assert.AreEqual(6,skin.Count);Assert.AreEqual(4,styles.Count);
-        Assert.AreEqual(-1,OriginHeadAppearance.Skin(SurvivorOrigin.Morgan));
+        Assert.AreEqual(MorganMaterialAppearance.SkinTone,OriginHeadAppearance.Skin(SurvivorOrigin.Morgan));
         Assert.AreEqual(OriginHairStyle.Original,OriginHeadAppearance.Hair(SurvivorOrigin.Morgan));
         Assert.AreEqual("Hair_short04",OriginHeadAppearance.MeshName(OriginHairStyle.ShortCropped));
         Assert.AreEqual("Hair_bob01",OriginHeadAppearance.MeshName(OriginHairStyle.LayeredBob));
