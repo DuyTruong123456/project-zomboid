@@ -58,6 +58,21 @@ namespace Greywood
             _=>Surface("Pack",0)};
         readonly Dictionary<string,GameObject> originals=new();
         readonly Dictionary<(string,int),Material> finishes=new();
+        readonly Dictionary<string,Material> playerFabricDetails=new();
+        // Two bounded player-only materials. The real imported garment albedo,
+        // shader and native settings are retained; existing NPC/infected
+        // shirt/hoodie surface cache entries are never mutated.
+        public Material PlayerFabricDetail(string name)
+        {
+            if(!OriginFabricDetailAppearance.Supported(name))return null;
+            if(playerFabricDetails.TryGetValue(name,out var found))return found;
+            var original=Surface(name,0);
+            var normal=Resources.Load<Texture2D>("Art/Maps/"+OriginFabricDetailAppearance.NormalMap(name));
+            if(!normal)return original; // safe fallback if an asset is unavailable
+            var detail=new Material(original){name=name,enableInstancing=true};
+            detail.SetTexture("_BumpMap",normal);detail.EnableKeyword("_NORMALMAP");detail.SetFloat("_BumpScale",.8f);
+            return playerFabricDetails[name]=detail;
+        }
         readonly Dictionary<string,Texture2D> maps=new();
         readonly Dictionary<int,Material> templates=new();
         public ArtLibrary(Material surface) { paint=surface; }
@@ -284,6 +299,8 @@ namespace Greywood
         public void Release()
         {
             foreach(var m in finishes.Values) Object.Destroy(m);
+            foreach(var m in playerFabricDetails.Values)if(m)Object.Destroy(m);
+            playerFabricDetails.Clear();
             foreach(var mesh in originAccessoryMeshes.Values)if(mesh)Object.Destroy(mesh);
             foreach(var eye in healthyEyeFinishes.Values)if(eye)Object.Destroy(eye);
             healthyEyeFinishes.Clear();

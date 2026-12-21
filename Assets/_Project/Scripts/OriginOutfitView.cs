@@ -29,6 +29,24 @@ namespace Greywood
             if(!originGarments[0]){originGarments=null;return;}
             SwitchOriginOutfit(SurvivorOrigin.Morgan,false);
         }
+        void ApplyPlayerFabricDetail(ArtLibrary art)
+        {
+            if(originGarments==null)return;
+            // Only the actual player skinned garment renderers, once at
+            // construction before the dry/wet indexed blocks are cached.
+            foreach(var garment in originGarments)
+            {
+                if(!garment||!OriginFabricDetailAppearance.Supported(garment.name))continue;
+                var mats=garment.sharedMaterials;bool changed=false;
+                for(int i=0;i<mats.Length;i++)
+                {
+                    if(!mats[i]||!OriginFabricDetailAppearance.Supported(mats[i].name))continue;
+                    var detail=art.PlayerFabricDetail(mats[i].name);
+                    if(detail&&detail!=mats[i]){mats[i]=detail;changed=true;}
+                }
+                if(changed)garment.sharedMaterials=mats;
+            }
+        }
         void SwitchOriginOutfit(SurvivorOrigin origin,bool coatEquipped,bool wardrobePreview=false)
         {
             if(originGarments==null)return;

@@ -12,6 +12,7 @@ namespace Greywood
         {
             bool cookingPracticeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-cookingPracticeSmoke");
             bool morganRefugeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-morganRefugeSmoke");
+            bool originFabricDetailSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-originFabricDetailSmoke");
             bool napSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-napSmoke");
             bool eliBackupShiftSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-eliBackupShiftSmoke");
             bool residentialDrainageSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentialDrainageSmoke");
@@ -184,7 +185,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!napSmoke && !morganRefugeSmoke && !cookingPracticeSmoke && !scavengedHomesSmoke && !bathWaterSmoke && !residentialDrainageSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!napSmoke && !originFabricDetailSmoke && !morganRefugeSmoke && !cookingPracticeSmoke && !scavengedHomesSmoke && !bathWaterSmoke && !residentialDrainageSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -321,6 +322,65 @@ namespace Greywood
                     Require(copy!=null&&copy.callsign=="Morgan"&&copy.PersonalStoryCompleted&&copy.morganRefugeStatus==Expedition.MorganRefugeOccupied&&copy.morganRefugeResident==maya.id&&copy.FileMorganRefuge(true)=="Willow refuge report already filed","actual resident report survives, no repeat");
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Morgan refuge smoke PASS: actual original roll call, real claim/salvage and paid reachable bunk, EN/VI automatic Journal/map, real Maya escort, both historical reports and disposable saves");inRun=false;Application.Quit();yield break;
+            }
+            if(originFabricDetailSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Origin fabric detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                SkinnedMeshRenderer Part(string name)
+                {
+                    var actual=GameObject.Find("Survivor");
+                    if(actual)foreach(var r in actual.GetComponentsInChildren<SkinnedMeshRenderer>(true))if(r.name==name)return r;
+                    return null;
+                }
+                void Verify(SurvivorOrigin origin)
+                {
+                    var garment=Part(OriginOutfitAppearance.MeshName(OriginOutfitAppearance.Base(origin)));
+                    Require(garment&&garment.gameObject.activeSelf&&garment.sharedMesh&&survivor.ActiveUpperGarment==OriginOutfitAppearance.Base(origin),"actual fitted garment "+origin);
+                    var mat=garment.sharedMaterial;string name=mat.name;
+                    Require(OriginFabricDetailAppearance.Supported(name)&&mat.IsKeywordEnabled("_NORMALMAP")&&mat.GetTexture("_BaseMap")&&mat.GetTexture("_BumpMap")==Resources.Load<Texture2D>("Art/Maps/"+OriginFabricDetailAppearance.NormalMap(name)),"actual original albedo plus derived detail normal "+origin);
+                    var block=new MaterialPropertyBlock();garment.GetPropertyBlock(block,0);
+                    Require(Mathf.Abs(block.GetFloat("_BumpScale")-.93f)<.001f,"actual indexed detail strength "+origin);
+                    var body=Part("Body");Require(body&&survivor.ActiveFace.Equals(OriginFaceGeometry.Profile(origin))&&survivor.VisibleHairCount==1,"actual identity mesh and hair "+origin);
+                    int skin=System.Array.FindIndex(body.sharedMaterials,m=>m.name=="Skin");Require(skin>=0,"actual skin slot");
+                    body.GetPropertyBlock(block,skin);Require(Mathf.Abs(block.GetFloat("_Smoothness")-OriginFabricDetailAppearance.SkinGloss(origin))<.001f&&Mathf.Abs(block.GetFloat("_BumpScale")-OriginHeadAppearance.NormalStrength("Skin",origin))<.001f,"actual matte skin and preserved original source normal "+origin);
+                    var hair=Part(OriginHeadAppearance.MeshName(survivor.ActiveHair));Require(hair&&hair.gameObject.activeSelf,"actual healthy hairstyle "+origin);
+                    hair.GetPropertyBlock(block,0);Require(Mathf.Abs(block.GetFloat("_Smoothness")-OriginFabricDetailAppearance.HairGloss(origin))<.001f,"actual matte hair "+origin);
+                }
+                IEnumerator SaveActualPortrait(string name)
+                {
+                    // The existing true portrait camera, same skinned actor
+                    // and isolated stage lights, framed at chest/face.
+                    yield return Portrait(false);
+                    Require(portrait&&portrait.IsCreated()&&portraitCamera&&!portraitCamera.enabled&&System.Array.TrueForAll(portraitStudioLights,l=>l&&!l.enabled),"actual cleaned-up portrait render");
+                    var old=RenderTexture.active;RenderTexture.active=portrait;
+                    var frame=new Texture2D(portrait.width,portrait.height,TextureFormat.RGBA32,false);
+                    frame.ReadPixels(new Rect(0,0,portrait.width,portrait.height),0,0);frame.Apply();
+                    RenderTexture.active=old;File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
+                }
+                Show(ScreenMode.Character);
+                foreach(var origin in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.Projectionist,SurvivorOrigin.ForestSurveyor})
+                {
+                    OpenCharacterPreview(origin);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
+                    Require(characterPreviewReady,"actual wardrobe preview ready "+origin);Verify(origin);
+                    yield return Capture("RefinedOutfit_"+origin,.10f);
+                    yield return SaveActualPortrait("RefinedFabricChest_"+origin);
+                    ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
+                    Require(characterPreviewReady&&characterPreviewClose,"actual face preview ready "+origin);
+                    Verify(origin);yield return Capture("RefinedFace_"+origin,.10f);
+                    CloseCharacterPreview();
+                }
+                // Actual gameplay renderer, not only menu. Wetness preserves
+                // the existing material/normal and the exact dry role palette.
+                var noaRun=new Expedition{scares=false,silence=999,minutes=740};noaRun.enemies.Clear();
+                Require(noaRun.ChooseOrigin(SurvivorOrigin.ForestSurveyor),"actual Noa run");Enter(noaRun);zoom=4.5f;Present();
+                Verify(SurvivorOrigin.ForestSurveyor);
+                var hoodie=Part("Cloth_hoodie");var original=hoodie.sharedMaterial;var dry=new MaterialPropertyBlock();hoodie.GetPropertyBlock(dry,0);
+                noaRun.wetness=82;Present();var wet=new MaterialPropertyBlock();hoodie.GetPropertyBlock(wet,0);
+                Require(survivor.PlayerWetLook==FabricWetLook.Soaked&&hoodie.sharedMaterial==original&&Mathf.Abs(wet.GetFloat("_BumpScale")-dry.GetFloat("_BumpScale"))<.001f&&wet.GetColor("_BaseColor").r<dry.GetColor("_BaseColor").r,"actual rain state keeps normal and darkens the genuine hoodie");
+                Show(ScreenMode.Record);yield return Capture("RefinedNoaActualWetRecord",.12f);
+                noaRun.wetness=0;Present();hoodie.GetPropertyBlock(wet,0);Require(survivor.PlayerWetLook==FabricWetLook.Dry&&wet.GetColor("_BaseColor")==dry.GetColor("_BaseColor"),"actual drying restores exact detailed fabric");
+                Debug.Log("Origin fabric detail smoke PASS: actual Mara/Inez shirts and Noa hoodie derived source normals, independent full and chest renders, matte actual skin/hair, original geometry and actual wet/dry");
+                inRun=false;Application.Quit();yield break;
             }
             if(napSmoke)
             {

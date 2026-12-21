@@ -39,4 +39,28 @@ namespace Greywood
         public static string MeshName(OriginHairStyle style)=>style switch {
             OriginHairStyle.ShortCropped=>"Hair_short04",OriginHairStyle.LayeredBob=>"Hair_bob01",OriginHairStyle.TiedBack=>"Hair_ponytail01",OriginHairStyle.OpenBob=>"Hair_bob02",_=>"Hair_short02"};
     }
+
+    // Finish-only identity tuning over the real existing face/hair/outfit.
+    // The other three origins (including revised Morgan) keep their current finish.
+    public static class OriginFabricDetailAppearance
+    {
+        public static bool Refined(SurvivorOrigin origin)=>origin is SurvivorOrigin.ClinicAide or SurvivorOrigin.Projectionist or SurvivorOrigin.ForestSurveyor;
+        public static bool Supported(string material)=>material is "Cloth_shirt" or "Cloth_hoodie";
+        public static string NormalMap(string material)=>material switch
+        {
+            "Cloth_shirt"=>"cloth_shirt_playerDetail_N",
+            "Cloth_hoodie"=>"cloth_hoodie_playerDetail_N",_=>null
+        };
+        public static float NormalStrength(string material,SurvivorOrigin origin)=>Refined(origin)&&Supported(material)?.93f:OriginHeadAppearance.NormalStrength(material,origin);
+        // Preserve established natural skin tones and original source-normal
+        // strength (notably the soft adult fits), reduce the plastic glint.
+        public static float SkinGloss(SurvivorOrigin origin)=>origin switch
+        {
+            SurvivorOrigin.ClinicAide=>.17f,SurvivorOrigin.Projectionist=>.18f,SurvivorOrigin.ForestSurveyor=>.16f,_=>.23f
+        };
+        public static float HairGloss(SurvivorOrigin origin)=>origin switch
+        {
+            SurvivorOrigin.ClinicAide=>.19f,SurvivorOrigin.Projectionist=>.21f,SurvivorOrigin.ForestSurveyor=>.20f,_=>.24f
+        };
+    }
 }

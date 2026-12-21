@@ -54,9 +54,9 @@ namespace Greywood
                     Color palette=color<0?mats[i].GetColor("_BaseColor"):(Color)new Color32((byte)(color>>16),(byte)(color>>8),(byte)color,255);
                     block.SetColor("_BaseColor",palette);
                     if(fabric)block.SetFloat("_Smoothness",OriginHeadAppearance.FabricGloss(name,mats[i].GetFloat("_Smoothness")));
-                    if(mats[i].IsKeywordEnabled("_NORMALMAP"))block.SetFloat("_BumpScale",OriginHeadAppearance.NormalStrength(name,origin));
-                    if(name=="Skin")block.SetFloat("_Smoothness",.23f);
-                    else if(name.StartsWith("Hair_"))block.SetFloat("_Smoothness",.24f);
+                    if(mats[i].IsKeywordEnabled("_NORMALMAP"))block.SetFloat("_BumpScale",OriginFabricDetailAppearance.NormalStrength(name,origin));
+                    if(name=="Skin")block.SetFloat("_Smoothness",OriginFabricDetailAppearance.SkinGloss(origin));
+                    else if(name.StartsWith("Hair_"))block.SetFloat("_Smoothness",OriginFabricDetailAppearance.HairGloss(origin));
                     renderer.SetPropertyBlock(block,i);
                 }
             }
@@ -134,7 +134,7 @@ namespace Greywood
                 arms[i]=bones["upperarm"+side]; elbows[i]=bones["lowerarm"+side]; hands[i]=bones["hand"+side];
                 thighs[i]=bones["thigh"+side]; knees[i]=bones["calf"+side]; feet[i]=bones["foot"+side];toes[i]=bones["ball"+side];
             }
-            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);BuildOriginPhysique(bones);CacheOriginOutfit(bones);ApplyHealthyEyeFinish(art);}
+            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);BuildOriginPhysique(bones);CacheOriginOutfit(bones);ApplyPlayerFabricDetail(art);ApplyHealthyEyeFinish(art);}
             else if(type==0)BuildNeighborLook(art,bones,id);
             if(type==0 && id>0)
             {

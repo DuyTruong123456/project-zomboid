@@ -37,8 +37,32 @@ namespace Greywood
             int stock=o.state.stock;Use(g,o,"Take");
             Require(o.state.stock==stock-1,"actual finite stock taken");
         }
+        static void FabricProfiles()
+        {
+            var maps=new System.Collections.Generic.HashSet<string>();
+            int refined=0;
+            foreach(SurvivorOrigin origin in Enum.GetValues(typeof(SurvivorOrigin)))
+            {
+                string garment=OriginOutfitAppearance.MeshName(OriginOutfitAppearance.Base(origin));
+                bool target=OriginFabricDetailAppearance.Refined(origin);
+                if(target)
+                {
+                    refined++;
+                    Require(OriginFabricDetailAppearance.Supported(garment),"actual targeted shirt/hoodie identity");
+                    maps.Add(OriginFabricDetailAppearance.NormalMap(garment));
+                    Require(OriginFabricDetailAppearance.SkinGloss(origin)<.20f&&OriginFabricDetailAppearance.HairGloss(origin)<.23f,"natural subdued existing skin/hair finish");
+                    Require(OriginFabricDetailAppearance.NormalStrength("Skin",origin)==OriginHeadAppearance.NormalStrength("Skin",origin),"source face normal and adult soft fit preserved");
+                    Require(OriginFabricDetailAppearance.NormalStrength(garment,origin)==.93f,"bounded garment detail");
+                }
+                else Require(OriginFabricDetailAppearance.SkinGloss(origin)==.23f&&OriginFabricDetailAppearance.HairGloss(origin)==.24f,"non-target profiles unchanged (Morgan uses separate existing finish)");
+                Require(OriginOutfitAppearance.Resolve(origin,true)==OriginUpperGarment.Jacket,"real equipped coat stays authoritative");
+            }
+            Require(refined==3&&maps.Count==2&&!OriginFabricDetailAppearance.Supported("Cloth_jacket")&&!OriginFabricDetailAppearance.Supported("Skin"),"only two bounded existing target materials");
+            Console.WriteLine("Origin fabric details: three actual identities, two target garment maps, existing skin normal/coat unchanged and bounded matte finish passed");
+        }
         public static void Run()
         {
+            FabricProfiles();
             var m=RunWith(SurvivorOrigin.Morgan);
             Require(m.ShowClinicTargetLabel,"original clinic label before tracking a personal target");
             Require(m.HasPersonalStory && m.TrackPersonalStory() && m.Stage==0 && m.rounds==6 && m.bag.Count(Item.Bandage)==2 && m.SkillRank(PlayerSkill.Care)==0,"original tutorial default");
