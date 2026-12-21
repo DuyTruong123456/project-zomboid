@@ -254,6 +254,34 @@ namespace Greywood
     {
         public Pack bag=new Pack(),locker=new Pack{limit=90};
         public float hunger=32,thirst=37,fatigue=22,minutes=16*60,footTimer;
+        // Fictional, temporary stomach upset from known long-expired cooked
+        // food. It is not the wound/infection system or real medical advice.
+        public float mealUpset;
+        public const float MealUpsetCap=80,MealUpsetDecay=.15f,KnownStaleRiskMinutes=30;
+        public bool MealUpsetRisk(Pack pack,int slot)=>pack!=null&&slot>=0&&slot<12&&pack.ids[slot]==(int)Item.Ration&&
+            pack.counts[slot]>0&&pack.MealDeadline(slot)>0&&MealNow-pack.MealDeadline(slot)>=KnownStaleRiskMinutes;
+        bool AddMealUpset(float deadline)
+        {
+            float age=MealNow-deadline;
+            if(!(deadline>0)||age<KnownStaleRiskMinutes)return false;
+            mealUpset=Math.Min(MealUpsetCap,mealUpset+Math.Min(32,4+(age-KnownStaleRiskMinutes)*.05f));
+            return true;
+        }
+        void MealUpsetClock(float amount)
+        {
+            if(amount<=0||mealUpset<=0)return;
+            // Integrate a linear decline over the actual elapsed time. Same
+            // result from an ordinary step or sleep/clock advance; no direct
+            // damage, no randomness, no fictitious food from empty stacks.
+            float time=Math.Min(amount,mealUpset/MealUpsetDecay);
+            float next=Math.Max(0,mealUpset-time*MealUpsetDecay);
+            float area=(mealUpset+next)*.5f*time;
+            thirst=Math.Min(100,thirst+area*.003f);
+            fatigue=Math.Min(100,fatigue+area*.001f);
+            mealUpset=next;
+        }
+        internal void RestoreMealUpset()=>mealUpset=float.IsNaN(mealUpset)||mealUpset<0?0:Math.Min(MealUpsetCap,mealUpset);
+
         public int day=1;
         public const double DaySeconds=600;
         public double clockResidual;
@@ -296,6 +324,7 @@ namespace Greywood
                     c.on=c.fuel>0;c.expires=c.on?c.expires+used*180:0;
                 }
             Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();HenClock(amount);ShorelineStationClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);CheckResponseEngine(false);CheckPrisonReview(false);CheckLinhGarden(false);CheckIrisAudit(false);CheckIrisDispatch(false);CheckMarcusWatch();
+            MealUpsetClock(amount);
             hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
             thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);
@@ -318,7 +347,8 @@ namespace Greywood
                 case Item.Ration:
                     int meal=selectedSlot>=0&&selectedSlot<12&&bag.ids[selectedSlot]==(int)Item.Ration&&bag.counts[selectedSlot]>0?selectedSlot:bag.OldestMealSlot();
                     hunger=Math.Max(0,hunger-(bag.MealFresh(meal,MealNow)?FreshMealHungerRelief:19));
-                    bag.RemoveAt(meal);Tell("Used Meal");return;
+                    bool upset=AddMealUpset(bag.MealDeadline(meal));
+                    bag.RemoveAt(meal);Tell(upset?"Stale meal • stomach upset":"Used Meal");return;
                 case Item.Food: hunger=Math.Max(0,hunger-44); break;
                 case Item.Water: thirst=Math.Max(0,thirst-55); break;
                 case Item.Kit: bleeding=0; health=Math.Min(100,health+56); break;

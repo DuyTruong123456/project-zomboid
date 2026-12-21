@@ -4068,6 +4068,14 @@ namespace Greywood
                 Require(g.bag.MealDeadline(g.bag.OldestMealSlot())==original&&g.bag.Count(Item.Ration)==1,"actual pickup does not refresh");
                 g.hunger=95;g.Consume(Item.Ration);Require(g.hunger==76,"stale nutrition");Require(g.locker.TransferOne(g.bag,g.locker.OldestMealSlot()),"actual remaining fresh serving");
                 g.hunger=95;g.Consume(Item.Ration);Require(g.hunger==27&&g.bag.Count(Item.Ration)==0,"fresh nutrition and finite consumption");yield return Capture("MealConsumed",.12f);
+                Require(g.bag.AddMeal(g.MealNow-600),"actual known old meal serving");
+                mealSlot=g.bag.OldestMealSlot();Require(g.MealUpsetRisk(g.bag,mealSlot),"actual old serving risk");
+                Show(ScreenMode.Pack);selected=mealSlot;yield return Capture("KnownStaleMealRiskEN",.12f);prefs.vi=true;yield return Capture("KnownStaleMealRiskVI",.12f);prefs.vi=old;
+                g.hunger=90;g.Consume(Item.Ration,mealSlot);
+                Require(g.mealUpset==32&&g.hunger==71&&g.bag.Count(Item.Ration)==0,"finite long-expired serving adds actual limited upset");
+                Show(ScreenMode.Record);yield return Capture("TemporaryMealUpsetRecordEN",.12f);prefs.vi=true;yield return Capture("TemporaryMealUpsetRecordVI",.12f);prefs.vi=old;
+                g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.thirst=20;g.Advance(60);Require(Mathf.Abs(g.mealUpset-23)<.01f&&g.thirst>20,"actual elapsed need effects");
+                g.Advance(200);Require(g.mealUpset<.01f,"actual recovery");
                 Debug.Log("Meal freshness smoke PASS: actual cooking, mixed UI and Vietnamese, save, split, locker, drop, pickup, exact old/new nutrition");inRun=false;Application.Quit();yield break;
             }
             if(vehicleConditionSmoke)

@@ -448,6 +448,11 @@ namespace Greywood
             ["Last sleep"]="Giấc ngủ gần nhất",["Restful sleep"]="Ngủ ngon",["Restless sleep"]="Ngủ không sâu",["Uncomfortable sleep"]="Ngủ không thoải mái",
             ["Rested, but sleep was uncomfortable"]="Đã nghỉ, nhưng giấc ngủ không thoải mái",
             ["Challenge start"]="Thử thách khởi đầu",
+            ["Stale meal • stomach upset"]="Thức ăn để lâu • khó chịu dạ dày",
+            ["Stomach upset"]="Khó chịu dạ dày",
+            ["Stomach upset risk"]="Có nguy cơ khó chịu dạ dày",
+            ["Extra thirst and fatigue, temporary"]="Khát và mệt tăng tạm thời",
+
             ["Choose a built raised bed or palisade"]="Chọn luống hoặc hàng rào đã xây xong",
             ["Harvest or clear the crop first"]="Thu hoạch hoặc dọn cây trước",
             ["Finish the raid recovery first"]="Hoàn thành phục hồi sau cuộc đột kích trước",

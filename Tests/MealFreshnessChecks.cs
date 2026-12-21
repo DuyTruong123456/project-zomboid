@@ -11,6 +11,30 @@ public static class MealFreshnessChecks
     }
     static void At(Expedition g,float x,float z)
     {g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);}
+    static void Upset()
+    {
+        var a=Start();var b=Start();var baseline=Start();
+        foreach(var g in new[]{a,b,baseline})
+        {g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.thirst=g.fatigue=20;g.health=100;g.hunger=90;}
+        foreach(var g in new[]{a,b})
+        {
+            g.bag.AddMeal(g.MealNow-600);int slot=g.bag.OldestMealSlot();
+            Need(g.MealUpsetRisk(g.bag,slot),"known long-stale serving risk visible before consuming");
+            g.Consume(Item.Ration);
+            Need(g.mealUpset==32&&g.hunger==71&&g.bag.Count(Item.Ration)==0,"actual consumed finite stale meal, existing hunger relief and bounded upset");
+            g.bag.AddMeal(g.MealNow+240);g.Consume(Item.Ration);
+            Need(g.mealUpset==32&&g.hunger==3,"fresh serving has no upset, still costs real food");
+        }
+        a.Advance(60);for(int i=0;i<60;i++)b.Advance(1);baseline.Advance(60);
+        Need(Math.Abs(a.mealUpset-b.mealUpset)<.001f&&Math.Abs(a.thirst-b.thirst)<.001f&&Math.Abs(a.fatigue-b.fatigue)<.001f,"actual time skip and minute slices agree");
+        Need(a.mealUpset==23&&a.thirst>baseline.thirst&&a.fatigue>baseline.fatigue&&a.health==baseline.health,"temporary extra needs; no direct injury");
+        a.Advance(200);Need(a.mealUpset<.001f,"elapsed recovery");
+        var legacy=Start();legacy.bag.Add(Item.Ration);legacy.Consume(Item.Ration);Need(legacy.mealUpset==0,"unknown old expiry does not invent risk");
+        legacy.bag.AddMeal(legacy.MealNow-1);legacy.Consume(Item.Ration);Need(legacy.mealUpset==0,"just expired meal only retains original nutrition penalty");
+        for(int i=0;i<8;i++){legacy.bag.AddMeal(legacy.MealNow-800);legacy.Consume(Item.Ration);}
+        Need(legacy.mealUpset==Expedition.MealUpsetCap,"repeated stale serving capped");
+        Console.WriteLine("Known stale meals: actual finite serving, older-age warning, bounded need effects, no direct damage, deterministic clock, fresh and legacy exemptions");
+    }
     public static void Run()
     {
         var g=Start();g.bag.AddMeal(g.MealNow+5);g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);
@@ -55,6 +79,7 @@ public static class MealFreshnessChecks
         g.Advance(5);Need(resident.hunger<5&&g.locker.Count(Item.Ration)==1,"resident next fresh serving");
         g.bag.Add(Item.Ration);g.mealExpiry=g.MealNow+720;g.bag.mealDeadlines=null;
         Need(g.RestoreCounty()&&g.bag.MealDeadline(g.bag.OldestMealSlot())==0,"legacy global timer never makes unknown meal fresh");
+        Upset();
         Console.WriteLine("Meal freshness: cooking old/new, slot split/swap, locker, full pack, drop, pickup, player/resident nutrition and legacy migration passed");
     }
 }

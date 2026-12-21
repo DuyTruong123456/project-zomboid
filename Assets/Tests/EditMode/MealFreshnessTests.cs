@@ -50,6 +50,22 @@ public sealed class MealFreshnessTests
         }
         finally{File.Delete(path);}
     }
+    [Test] public void KnownExpiredServingUpsetPersistsAndActuallyRecovers()
+    {
+        var g=Start();g.bag.AddMeal(g.MealNow-600);
+        Assert.True(g.MealUpsetRisk(g.bag,g.bag.OldestMealSlot()));g.Consume(Item.Ration);
+        Assert.AreEqual(32,g.mealUpset);Assert.AreEqual(0,g.bag.Count(Item.Ration));
+        string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+        try
+        {
+            var copy=RoundTrip(path,g);Assert.AreEqual(32,copy.mealUpset);
+            copy.hungerPerHour=copy.thirstPerHour=copy.fatiguePerHour=0;copy.thirst=20;copy.Advance(60);
+            Assert.AreEqual(23,copy.mealUpset,.001f);Assert.Greater(copy.thirst,20);
+            copy.Advance(200);Assert.AreEqual(0,copy.mealUpset,.001f);
+        } finally {File.Delete(path);}
+        foreach(string key in new[]{"Stale meal • stomach upset","Stomach upset","Stomach upset risk","Extra thirst and fatigue, temporary"})
+            Assert.AreNotEqual(key,FieldLocalization.Translate(key,true));
+    }
     [Test] public void EnglishAndVietnameseMealStatus()
     {
         Assert.AreEqual("Mixed freshness",FieldLocalization.Translate("Mixed freshness",false));

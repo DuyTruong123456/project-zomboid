@@ -183,7 +183,8 @@ namespace Greywood
                 string detailState=Pack.Perishable(item)?Tr(game.MealStatus(pack,detail))+"   •   "+Tr(item==Item.Fish?"Fresh fish":item==Item.Venison?"Fresh venison":item==Item.Apple?"Fresh apples":"Fresh servings")+" "+pack.FreshPerishables(detail,game.MealNow)+"/"+pack.counts[detail]:Tr("Condition")+" "+(100-pack.wear[detail])+"%   •   "+Tr("Stack limit")+" "+Pack.Stack(item);
                 if(item==Item.Ration&&pack.LatestPerishableDeadline(detail)>game.MealNow)
                     detailState+="  •  "+Tr("Longest freshness left")+" "+Mathf.CeilToInt(pack.LatestPerishableDeadline(detail)-game.MealNow)+" "+Tr("min");
-                Text(x+97,599,482,detailState,15,Green,38,localize:false);
+                if(game.MealUpsetRisk(pack,detail))detailState+=" • "+Tr("Stomach upset risk");
+                Text(x+97,599,482,detailState,15,game.MealUpsetRisk(pack,detail)?Gold:Green,38,localize:false);
                 if(selected>=0 && !storage)
                 {
                     bool usable=item is Item.Food or Item.Water or Item.Kit or Item.Bandage or Item.Antiseptic or Item.Ammo or Item.RifleAmmo or Item.Rifle or Item.SignalCharge or Item.Ration or Item.Journal or Item.Cell or Item.Apple;

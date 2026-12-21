@@ -1,0 +1,3 @@
+# Temporary stomach upset from long-expired cooked food
+
+Fictional survival balance: a deliberately consumed known cooked serving at least 30 in-game minutes past its own expiry adds bounded temporary upset, with age increasing the initial load. It retains the existing stale nutrition benefit and consumes the actual serving. Existing unknown-legacy age and just-expired servings do not invent an illness. Actual elapsed time reduces upset; its integrated effect is extra thirst and fatigue only, not direct damage, permanent illness or random punishment. The inventory warns of the oldest selected at-risk serving; the character record shows the state and its temporary effects. The real fridge/transfer/food metadata and save fields remain authoritative.
