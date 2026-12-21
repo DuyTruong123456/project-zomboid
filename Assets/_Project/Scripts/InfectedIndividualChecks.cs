@@ -45,13 +45,28 @@ namespace Greywood
                 var e=new Infected(id,8,20);string prior=Signature(a,id);e.x=55;e.z=-60;e.hp=12;e.stagger=.8f;
                 Need(Signature(InfectedAppearance.Attire(e.id,e.armored,e.firefighter,e.variant),e.id)==prior,"same persistent ID retains outfit after movement and damage");
             }
-            for(int id=1;id<=160;id++)
+            for(int id=1;id<=512;id++)
             {
                 trims.Add(InfectedAppearance.Wear(id));top.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_shirt"));
                 skin.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Skin"));hair.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Hair_short02"));
                 trousers.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_jeans"));shoes.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_boots"));
             }
-            Need(signatures.Count==16&&trims.Count==8&&top.Count==10&&skin.Count==8&&hair.Count==8&&trousers.Count==8&&shoes.Count==6,"actual independent swatch and physical wear diversity");
+            Need(signatures.Count==16&&trims.Count==8&&top.Count==16&&skin.Count==8&&hair.Count==8&&trousers.Count==8&&shoes.Count==6,"actual independent swatch and physical wear diversity");
+            var contrasts=new HashSet<int>();int brighter=0;
+            for(int id=100;id<1100;id++)
+            {
+                int index=InfectedAppearance.ContrastIndex(id);
+                if(index<0)continue;
+                brighter++;contrasts.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_shirt"));
+                int shade=InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_shirt");
+                Need(shade==InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_hoodie"),"stable occasional recognisable color for visible outer garments");
+            }
+            Need(brighter>200&&brighter<300&&contrasts.Count==InfectedAppearance.CivilianContrastCount,"bounded 25 percent six washed colors, original muted majority");
+            for(int i=0;i<InfectedAppearance.CivilianContrastCount;i++)
+            {
+                int id=InfectedAppearance.ContrastIdFor(1,"Walker",i);
+                Need(id>0&&InfectedModelAppearance.Desired(1,id)=="Walker"&&InfectedAppearance.ContrastIndex(id)==i,"same exact Walker mesh all six accents");
+            }
             foreach(int id in new[]{16550,16552,16553,16555})
                 Need(InfectedAppearance.Attire(id,false,false,InfectedVariant.Classic)==InfectedAttire.Military,"actual authored former service role");
             Need(InfectedAppearance.Attire(16551,false,false,InfectedVariant.Listener)==InfectedAttire.Listener&&
@@ -82,7 +97,7 @@ namespace Greywood
                 Need(id>0&&InfectedAppearance.Wear(id)==style&&InfectedModelAppearance.Desired(1,id)=="Walker","all eight physical woven trims on exactly the same model");
             }
             Console.WriteLine("Civilian sewn wear: all eight original distinct stable silhouettes on actual same Walker model");
-            Console.WriteLine("Infected individuals: 16 unique same-class combinations, 10 tops/8 skin/8 hair/8 jeans/6 boots/8 physical trim styles, stable IDs and authored roles passed");
+            Console.WriteLine("Infected individuals: 16 unique same-class combinations, 16 tops/8 skin/8 hair/8 jeans/6 boots/8 physical trim styles, stable IDs and authored roles passed");
         }
     }
 }

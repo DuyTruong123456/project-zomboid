@@ -24,6 +24,21 @@ namespace Greywood
             }
             return false;
         }
+        public bool GarmentTintMatches(string material,int expected)
+        {
+            var block=new MaterialPropertyBlock();Color color=ColorOfWear(expected);
+            foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!renderer.gameObject.activeInHierarchy)continue;
+                var mats=renderer.sharedMaterials;
+                for(int i=0;i<mats.Length;i++)if(mats[i].name==material)
+                {
+                    renderer.GetPropertyBlock(block,i);Color actual=block.GetColor("_BaseColor");
+                    return Mathf.Abs(actual.r-color.r)<.004f&&Mathf.Abs(actual.g-color.g)<.004f&&Mathf.Abs(actual.b-color.b)<.004f;
+                }
+            }
+            return false;
+        }
         void DressInfected(ArtLibrary art,int id,bool armored,bool firefighter,InfectedVariant variant)
         {
             Attire=InfectedAppearance.Attire(id,armored,firefighter,variant);

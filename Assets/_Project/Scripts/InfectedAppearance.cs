@@ -92,6 +92,17 @@ namespace Greywood
         }
         static int Pick(int[] colors,int id,int salt)=>colors[Swatch(id,salt,colors.Length)];
         static readonly int[] Civilian={0x837667,0x75868b,0x78645d,0x727c66,0x555e70,0x9a8669,0x6b5360,0x4f6663,0x96928a,0x7f8d78};
+        // Occasional faded everyday colors remain readable at normal
+        // gameplay zoom, rather than dressing every former civilian in
+        // nearly identical charcoal or khaki. No special uniform changes.
+        static readonly int[] CivilianContrast={0xb36669,0xc2a05d,0x79aeb0,0xc0b7a0,0x9f8daf,0xb88466};
+        public const int CivilianContrastCount=6;
+        public static int ContrastIndex(int id)=>Swatch(id,0x56dd4a31,4)==0?Swatch(id,0x17a9fd83,CivilianContrast.Length):-1;
+        public static int ContrastIdFor(int kind,string model,int color)
+        {
+            for(int id=100;id<3000;id++)if(ContrastIndex(id)==color&&Attire(id,false,false,InfectedVariant.Classic)==InfectedAttire.Civilian&&InfectedModelAppearance.Desired(kind,id)==model)return id;
+            return -1;
+        }
         static readonly int[] Hair={0x4b4239,0x756b58,0x3e3833,0x8a8274,0x5e4435,0xaaa397,0x514344,0x373c3a};
         static readonly int[] Skin={0x9ba69e,0x83928b,0xa9b1a2,0x8d867d,0x6e7770,0xb7b1a2,0x7c7068,0x989a83};
         static readonly int[] Denim={0x646a6a,0x555e66,0x776e5e,0x66675e,0x465263,0x40463f,0x8a8374,0x64606b};
@@ -134,6 +145,9 @@ namespace Greywood
             {
                 // Distinct actual garment materials rather than one flat
                 // outfit color; new source silhouettes use these same names.
+                int contrast=ContrastIndex(id);
+                if(contrast>=0&&(material is "Cloth_shirt" or "Cloth_hoodie" or "Cloth_jacket"))
+                    return CivilianContrast[contrast];
                 if(material=="Cloth_tshirt")return Pick(Inner,id,0x3a4987c5);
                 return Pick(Civilian,id,material=="Cloth_hoodie"?0x28d748f1:material=="Cloth_jacket"?0x4c02ac13:0x29578ad7);
             }

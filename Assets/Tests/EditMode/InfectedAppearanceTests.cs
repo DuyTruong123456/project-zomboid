@@ -20,8 +20,8 @@ public sealed class InfectedAppearanceTests
         Assert.AreEqual(InfectedAttire.FireCrew,InfectedAppearance.Attire(Parcel.BurnedFirefighter,false,true,InfectedVariant.Classic));
         Assert.AreEqual(InfectedAttire.Authored,InfectedAppearance.Attire(Parcel.CinderSoldier,true,false,InfectedVariant.Classic));
         var colors=new HashSet<int>();
-        for(int id=1;id<=100;id++)colors.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_shirt"));
-        Assert.AreEqual(10,colors.Count);
+        for(int id=1;id<=512;id++)colors.Add(InfectedAppearance.Tint(InfectedAttire.Civilian,id,"Cloth_shirt"));
+        Assert.AreEqual(16,colors.Count);
         foreach(InfectedVariant variant in Enum.GetValues(typeof(InfectedVariant)))
         {
             var attire=InfectedAppearance.Attire(16100,false,false,variant);

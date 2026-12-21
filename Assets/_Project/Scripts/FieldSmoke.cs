@@ -3879,6 +3879,28 @@ namespace Greywood
                 g.enemies[0]=new Infected(replacement,original.x,original.z){stagger=120};Present();yield return null;
                 Require(walkers[0]!=oldView&&walkers[0].Identity==replacement,"new same-type actor never inherits prior pooled clothing");
                 yield return Capture("InfectedReplacementWear",.12f);
+                // Actual clear farmland used by the existing model-diversity
+                // checks gives the six same-mesh garments room to be seen.
+                g.X=g.CameraX=-180;g.Z=-110;g.CameraZ=g.Z+2.8f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                for(int i=0;i<InfectedAppearance.CivilianContrastCount;i++)
+                {
+                    int id=InfectedAppearance.ContrastIdFor(1,"Walker",i);bool placed=false;
+                    Require(id>0,"actual contrast ID "+i);
+                    for(int n=0;n<48&&!placed;n++)
+                    {
+                        float x=g.X+(n%4-1.5f)*1.5f,z=g.Z+1.8f+(n/4)*1.5f;
+                        if(g.Range(x,z)<1.25f||g.obstacles.Exists(q=>q.Overlaps(x,z))||!g.Clear(g.X,g.Z,x,z)||g.enemies.Exists(q=>Expedition.Distance(x,z,q.x,q.z)<1.1f))continue;
+                        g.enemies.Add(new Infected(id,x,z){stagger=120,intent=Intent.Investigate,tx=g.X,tz=g.Z});placed=true;
+                    }
+                    Require(placed,"clear actual spot for washed color "+i);
+                }
+                Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return null;
+                for(int i=0;i<g.enemies.Count;i++)
+                {
+                    var e=g.enemies[i];var actor=walkers[i];
+                    Require(actor!=null&&actor.Identity==e.id&&actor.VisualModel=="Walker"&&actor.GarmentTintMatches("Cloth_shirt",InfectedAppearance.Tint(InfectedAttire.Civilian,e.id,"Cloth_shirt")),"same actual Walker renderer accent "+i);
+                }
+                yield return Capture("SameWalkerFadedClothingColors",.15f);
                 Debug.Log("Infected appearance smoke PASS: real renderer identities, sixteen distinct civilian combinations, institutional/military roles, bounded trim and pool replacement");inRun=false;Application.Quit();yield break;
             }
             if(journalLayoutSmoke)
