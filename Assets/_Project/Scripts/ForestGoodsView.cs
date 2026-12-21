@@ -5,6 +5,9 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         GameObject[] forestHarvest;
+        GameObject shorelineBuiltView;
+        Renderer shorelineFlag;
+        Material[] shorelineFlagColors;
         void BuildForestGoods()
         {
             forestHarvest=new GameObject[ForestGoods.All.Length];
@@ -63,10 +66,30 @@ namespace Greywood
             var fishingTag=new GameObject("FISHING").AddComponent<TextMesh>();fishingTag.transform.SetParent(fish,false);
             fishingTag.transform.localPosition=new Vector3(0,.66f,-.052f);fishingTag.anchor=TextAnchor.MiddleCenter;fishingTag.alignment=TextAlignment.Center;
             fishingTag.fontSize=46;fishingTag.characterSize=.047f;fishingTag.text="FISHING";fishingTag.color=Tint(0xe8e4c7);
+            // Fictional shoreline service marker; no functional real-world
+            // catching equipment is modeled. The state marker is only art.
+            var station=new GameObject("Shoreline station marker").transform;station.SetParent(reedwaterRoot,false);
+            station.localPosition=new Vector3(ShorelineStation.X,.055f,ShorelineStation.Z);
+            Piece(station,"Station marker post",PrimitiveType.Cube,new Vector3(0,.28f,0),new Vector3(.09f,.56f,.09f),old);
+            Piece(station,"Weathered station marker",PrimitiveType.Cube,new Vector3(0,.55f,0),new Vector3(.53f,.20f,.075f),bark);
+            var stationTag=new GameObject("STATION").AddComponent<TextMesh>();stationTag.transform.SetParent(station,false);
+            stationTag.transform.localPosition=new Vector3(0,.55f,-.048f);stationTag.anchor=TextAnchor.MiddleCenter;stationTag.alignment=TextAlignment.Center;
+            stationTag.fontSize=40;stationTag.characterSize=.039f;stationTag.text="STATION";stationTag.color=Tint(0xe8e4c7);
+            shorelineBuiltView=new GameObject("Prepared shoreline station");shorelineBuiltView.transform.SetParent(station,false);
+            var built=shorelineBuiltView.transform;
+            Piece(built,"Closed fictional service box",PrimitiveType.Cube,new Vector3(.18f,.10f,-.05f),new Vector3(.35f,.20f,.26f),metal);
+            shorelineFlagColors=new[]{WoodlandFinish("Station idle",0x78827a,.15f),WoodlandFinish("Station waiting",0xba8d3a,.15f),WoodlandFinish("Station caught",0x83bd6f,.18f),WoodlandFinish("Station empty",0x754e43,.15f)};
+            shorelineFlag=Piece(built,"Shoreline service status",PrimitiveType.Cube,new Vector3(.18f,.24f,-.05f),new Vector3(.17f,.09f,.17f),shorelineFlagColors[0]).GetComponent<Renderer>();
+            shorelineBuiltView.SetActive(false);
         }
         void UpdateForestGoods()
         {
             if(forestHarvest==null)return;
+            if(shorelineBuiltView)
+            {
+                shorelineBuiltView.SetActive(game.shorelineStationBuilt);
+                if(shorelineFlag&&shorelineFlagColors!=null)shorelineFlag.sharedMaterial=shorelineFlagColors[Mathf.Clamp(game.shorelineStationState,0,3)];
+            }
             for(int i=0;i<forestHarvest.Length;i++)
                 if(forestHarvest[i].activeSelf!=game.ForestNodeReady(i))forestHarvest[i].SetActive(game.ForestNodeReady(i));
         }
