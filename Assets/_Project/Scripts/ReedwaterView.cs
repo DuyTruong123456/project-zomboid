@@ -22,16 +22,16 @@ namespace Greywood
             if(mat.HasProperty("_Smoothness"))mat.SetFloat("_Smoothness",smooth);
             reedwaterMaterials.Add(mat);return mat;
         }
-        Mesh WoodlandMesh(string name,List<Vector3> vertices,List<int> triangles,bool flat=false)
+        Mesh WoodlandMesh(string name,List<Vector3> vertices,List<int> triangles,bool flat=false,List<Vector2> uv=null)
         {
             if(flat)
             {
-                var points=new List<Vector3>(triangles.Count);
-                for(int i=0;i<triangles.Count;i++){points.Add(vertices[triangles[i]]);triangles[i]=i;}
-                vertices=points;
+                var points=new List<Vector3>(triangles.Count);var mapped=uv==null?null:new List<Vector2>(triangles.Count);
+                for(int i=0;i<triangles.Count;i++){int prior=triangles[i];points.Add(vertices[prior]);if(mapped!=null)mapped.Add(uv[prior]);triangles[i]=i;}
+                vertices=points;uv=mapped;
             }
             var mesh=new Mesh{name=name};mesh.SetVertices(vertices);mesh.SetTriangles(triangles,0);
-            mesh.RecalculateBounds();mesh.RecalculateNormals();reedwaterMeshes.Add(mesh);return mesh;
+            mesh.RecalculateBounds();mesh.RecalculateNormals();if(uv!=null){mesh.SetUVs(0,uv);mesh.RecalculateTangents();}reedwaterMeshes.Add(mesh);return mesh;
         }
         Transform WoodlandPiece(Transform parent,string name,Mesh mesh,Material mat,Vector3 position,Vector3 scale,
             Quaternion rotation=default,bool shadow=true)
@@ -44,18 +44,19 @@ namespace Greywood
         }
         Mesh WoodlandRevolve(string name,(float y,float r)[] profile,int sides,bool flat=true)
         {
-            var v=new List<Vector3>();var t=new List<int>();
-            for(int i=0;i<profile.Length;i++)for(int j=0;j<sides;j++)
+            var v=new List<Vector3>();var t=new List<int>();var uv=new List<Vector2>();
+            int stride=sides+1;
+            for(int i=0;i<profile.Length;i++)for(int j=0;j<=sides;j++)
             {
-                float a=j*Mathf.PI*2/sides;var (y,r)=profile[i];float k=1+.075f*Mathf.Sin(j*2.67f);
-                v.Add(new Vector3(Mathf.Cos(a)*r*k,y,Mathf.Sin(a)*r*k));
+                int ring=j%sides;float a=ring*Mathf.PI*2/sides;var (y,r)=profile[i];float k=1+.075f*Mathf.Sin(ring*2.67f);
+                v.Add(new Vector3(Mathf.Cos(a)*r*k,y,Mathf.Sin(a)*r*k));uv.Add(new Vector2((float)j/sides*2f,y*3f));
             }
             for(int i=1;i<profile.Length;i++)for(int j=0;j<sides;j++)
             {
-                int a=(i-1)*sides+j,b=(i-1)*sides+(j+1)%sides,c=i*sides+j,d=i*sides+(j+1)%sides;
+                int a=(i-1)*stride+j,b=a+1,c=i*stride+j,d=c+1;
                 t.Add(a);t.Add(c);t.Add(b);t.Add(b);t.Add(c);t.Add(d);
             }
-            return WoodlandMesh(name,v,t,flat);
+            return WoodlandMesh(name,v,t,flat,uv);
         }
         Mesh Bank(string name,float radius,float y)
         {
@@ -78,7 +79,8 @@ namespace Greywood
                 v.Add(new Vector3(Mathf.Cos(a)*r,0,Mathf.Sin(a)*r));
                 t.Add(0);t.Add((i+1)%count+1);t.Add(i+1);
             }
-            return WoodlandMesh(name,v,t);
+            var uv=new List<Vector2>(v.Count);foreach(var point in v)uv.Add(new Vector2(.5f+point.x*.5f,.5f+point.z*.5f));
+            return WoodlandMesh(name,v,t,false,uv);
         }
         Mesh Blades()
         {
@@ -111,12 +113,12 @@ namespace Greywood
         {
             var root=new GameObject("Alderbreak Forest and Reedwater Pond");reedwaterRoot=root.transform;
             reedwaterRoot.SetParent(terrainRoot,false);
-            var bark=WoodlandFinish("Alderbreak cedar bark",0x594639);
-            var birch=WoodlandFinish("Alderbreak silver birch",0xbab19a);
+            var bark=art.WoodlandDetail("WoodlandCedarBark");
+            var birch=art.WoodlandDetail("WoodlandBirchBark");
             var birchMark=WoodlandFinish("Birch dark cuts",0x4a4841);
             var cedar=new[]{WoodlandFinish("Cedar shade",0x233b30),WoodlandFinish("Cedar branches",0x36523c),WoodlandFinish("Pine tips",0x526044)};
             var broad=new[]{WoodlandFinish("Birch leaves shaded",0x485438),WoodlandFinish("Birch leaves",0x617348),WoodlandFinish("Birch leaves sunlit",0x80784b)};
-            var dead=WoodlandFinish("Snag grey bark",0x766654);
+            var dead=art.WoodlandDetail("WoodlandDeadBark");
             var rock=new[]{WoodlandFinish("Shale dark",0x4b544d),WoodlandFinish("Shale bright",0x6c7163),WoodlandFinish("Mossy boulder",0x59674b)};
             var reed=new[]{WoodlandFinish("Rushes olive",0x71814b),WoodlandFinish("Rushes straw",0x8e8959),WoodlandFinish("Rushes shaded",0x4f633b)};
             var wood=new[]{WoodlandFinish("Pier planks dark oak",0x544639),WoodlandFinish("Pier planks silvered oak",0x867261),WoodlandFinish("Pier planks weathered oak",0x6d5847)};
@@ -127,8 +129,8 @@ namespace Greywood
             var shelf=WoodlandFinish("Reedwater shallow water",0x335f57,.63f);
             reedwaterWater=WoodlandFinish("Reedwater open water",0x294c50,.84f);
             reedwaterRipple=WoodlandFinish("Reedwater moving ripples",0x567e77,.67f);
-            var trail=WoodlandFinish("Alderbreak packed trail",0x76674e);
-            var leaf=WoodlandFinish("Alderbreak leaf litter",0x6a6046);
+            var trail=art.WoodlandDetail("WoodlandTrail");
+            var leaf=art.WoodlandDetail("WoodlandDuff");
             var fern=WoodlandFinish("Fern beds",0x4b653d);
             var lily=WoodlandFinish("Lily leaves",0x4b683e,.33f);
             var dockCube=GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -136,6 +138,7 @@ namespace Greywood
             var trunk=WoodlandRevolve("Tapered trunk",new (float,float)[]{(0,1.13f),(.08f,1),(.72f,.57f),(1,.26f)},7);
             var skirt=WoodlandRevolve("Cedar layered canopy",new (float,float)[]{(0,.58f),(.18f,1.04f),(.46f,.81f),(.74f,.50f),(1,.03f)},8);
             var crown=WoodlandRevolve("Birch cluster",new (float,float)[]{(0,.1f),(.21f,.76f),(.5f,1),(.81f,.69f),(1,.1f)},7);
+            BuildNaturalWoodlandMeshes();
             var stone=WoodlandRevolve("Faceted shale",new (float,float)[]{(0,.72f),(.26f,1),(.76f,.64f),(1,.26f)},6);
             var round=WoodlandCircle("Woodland ground patch");
             var blades=Blades();var ring=Ring();
@@ -154,13 +157,30 @@ namespace Greywood
                 for(int j=1;j<path.Length;j++)
                 {
                     var a=path[j-1];var b=path[j];var delta=new Vector2(b.x-a.x,b.z-a.z);
-                    Vector2 cross=new(-delta.y,delta.x);cross=cross.normalized*.71f;
-                    var v=new List<Vector3>{new(a.x+cross.x,-.080f,a.z+cross.y),new(a.x-cross.x,-.080f,a.z-cross.y),
-                        new(b.x+cross.x,-.080f,b.z+cross.y),new(b.x-cross.x,-.080f,b.z-cross.y)};
-                    var triangles=new List<int>{0,2,1,1,2,3};
-                    var m=WoodlandMesh("Blazed path ribbon",v,triangles);
+                    Vector2 across=new(-delta.y,delta.x);across=across.normalized;
+                    int sections=Mathf.Clamp(Mathf.CeilToInt(delta.magnitude/.95f),2,32);
+                    var v=new List<Vector3>();var triangles=new List<int>();var uv=new List<Vector2>();
+                    for(int i=0;i<=sections;i++)
+                    {
+                        float q=i/(float)sections;
+                        var at=new Vector2(Mathf.Lerp(a.x,b.x,q),Mathf.Lerp(a.z,b.z,q));
+                        float left=WoodlandNaturalAppearance.TrailEdge(j+17,i,i==0||i==sections);
+                        float right=WoodlandNaturalAppearance.TrailEdge(j+39,i,i==0||i==sections);
+                        foreach(var p in new[]{at+across*left,at-across*right}){v.Add(new Vector3(p.x,-.080f,p.y));uv.Add(new Vector2(p.x*.48f,p.y*.48f));}
+                        if(i>0){int n=2*i;triangles.AddRange(new[]{n-2,n,n-1,n-1,n,n+1});}
+                    }
+                    var m=WoodlandMesh("Textured blazed path ribbon",v,triangles,false,uv);
                     WoodlandPiece(reedwaterRoot,"Blazed hiking path",m,trail,Vector3.zero,Vector3.one,shadow:false);
-                    Piece("Trail corner",round,trail,b.x,-.079f,b.z,.72f,1,.73f,0,false);
+                    // Preserve the original rounded corner footprint and use
+                    // the same world-space UV as adjoining trail segments.
+                    var corner=new List<Vector3>();var cornerUV=new List<Vector2>();
+                    foreach(var point in round.vertices)
+                    {
+                        var p=new Vector3(b.x+point.x*.72f,-.079f,b.z+point.z*.73f);
+                        corner.Add(p);cornerUV.Add(new Vector2(p.x*.48f,p.z*.48f));
+                    }
+                    var cornerMesh=WoodlandMesh("Textured trail corner",corner,new List<int>(round.GetTriangles(0)),false,cornerUV);
+                    WoodlandPiece(reedwaterRoot,"Trail corner",cornerMesh,trail,Vector3.zero,Vector3.one,shadow:false);
                 }
             }
 
@@ -175,7 +195,13 @@ namespace Greywood
                     t.radius,t.height*(t.type==2?.94f:.84f),t.radius,t.yaw);
                 if(t.type==0)
                 {
-                    for(int i=0;i<3;i++)
+                    if(pineMedium)
+                    {
+                        var branch=WoodlandPiece(crownRoot,"Natural cedar boughs",pineMedium,art.WoodlandDetail("WoodlandPineFoliage"),
+                            new Vector3(0,t.height*.315f,0),new Vector3(t.height*.47f,t.height*.665f,t.height*.47f));
+                        woodlandPineLods.Add((t,branch.GetComponent<MeshFilter>()));
+                    }
+                    else for(int i=0;i<3;i++)
                     {
                         float width=t.height*(.235f-.05f*i);
                         WoodlandPiece(crownRoot,"Cedar boughs",skirt,cedar[i],new Vector3(Next(-.19f,.19f),t.height*(.315f+i*.19f),Next(-.19f,.19f)),
@@ -184,7 +210,14 @@ namespace Greywood
                 }
                 else if(t.type==1)
                 {
-                    for(int i=0;i<3;i++)
+                    var leafMesh=birchCrownMeshes[WoodlandNaturalAppearance.BirchVariant(t.seed)];
+                    if(leafMesh)
+                    {
+                        var crownNode=WoodlandPiece(crownRoot,"Natural birch branch sprays",leafMesh,art.WoodlandDetail("WoodlandBirchBark"),
+                            Vector3.zero,Vector3.one*t.height);
+                        crownNode.GetComponent<MeshRenderer>().sharedMaterials=new[]{art.WoodlandDetail("WoodlandBirchBark"),art.WoodlandDetail("WoodlandBroadleaf")};
+                    }
+                    else for(int i=0;i<3;i++)
                     {
                         float a=i*2.09f,side=.43f+i*.097f,top=t.height*(.59f+i*.046f);
                         WoodlandPiece(crownRoot,"Birch leaf clusters",crown,broad[i],new Vector3(Mathf.Sin(a)*side,top,Mathf.Cos(a)*side),
@@ -289,9 +322,10 @@ namespace Greywood
             UpdateForestGoods();UpdateFoxglove();
             foreach(var (tree,crown) in reedwaterCanopies)
             {
-                bool visible=game.Range(tree.x,tree.z)>2.72f;
+                bool visible=game.Range(tree.x,tree.z)>WoodlandNaturalAppearance.HideDistance;
                 if(crown.activeSelf!=visible)crown.SetActive(visible);
             }
+            UpdateNaturalWoodlandLods();
             UpdateWoodlandWeather(true);
             if(economy||prefs.quietCamera)
             {

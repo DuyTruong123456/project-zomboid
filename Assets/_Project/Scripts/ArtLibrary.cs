@@ -9,6 +9,7 @@ namespace Greywood
     {
         readonly Material paint;
         public Material BaseFinish=>paint;
+        public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
         public Material HealthyHair(string name)=>Surface(name,0);
         readonly Dictionary<string,Material> healthyEyeFinishes=new();
@@ -104,6 +105,13 @@ namespace Greywood
                     map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
                         variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
                     color=0xcdbda8;break;
+                case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
+                case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;
+                case "WoodlandDeadBark":map="PH_dead_tree_trunk_0";color=0xb7b0a0;gloss=.06f;break;
+                case "WoodlandPineFoliage":map="PH_pine_sapling_small_1";color=0xa7b5a0;gloss=.08f;break;
+                case "WoodlandBroadleaf":map="PH_weed_plant_02_0";color=0xc9d0b9;cut=true;gloss=.12f;break;
+                case "WoodlandTrail":map="woodland_packed_trail";color=0xc6b49a;gloss=.06f;break;
+                case "WoodlandDuff":map="leafy_grass";color=0x8d8064;gloss=.04f;break;
                 case "Panel": map="wood_plank_wall"; color=variant==0?0x617871:0x747366;break;
                 case "Enamel": map="plastered_wall_02"; color=0xe6deca;break;
                 case "Door": map="wood_plank_wall"; color=0xe49257;break;
@@ -197,7 +205,7 @@ namespace Greywood
                 return tex;
             }
             var baseMap=Load(map);
-            var normal=map==null?null:Load(map+"_N");
+            var normal=map==null?null:Load(key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":map+"_N");
             if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
             int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
             if(!templates.TryGetValue(flags,out var template))
@@ -212,7 +220,7 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",.8f);
+                mat.SetFloat("_BumpScale",key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
             if(key is "ResidenceRoofPanel" or "ResidenceRoofRib")
             {
@@ -228,7 +236,7 @@ namespace Greywood
                 mat.SetFloat("_AlphaClip",1);mat.EnableKeyword("_ALPHATEST_ON");
                 mat.SetFloat("_Cutoff",.43f);mat.renderQueue=2450;
             }
-            if(cut || key=="FishFin" || key.StartsWith("Cloth_") || key.StartsWith("PH_pine"))
+            if(cut || key=="FishFin" || key.StartsWith("Cloth_") || key.StartsWith("PH_pine") || key=="WoodlandPineFoliage")
                 mat.SetFloat("_Cull",(int)CullMode.Off);
             if(glow!=Color.black) { mat.SetColor("_EmissionColor",glow);mat.EnableKeyword("_EMISSION"); }
             finishes[(key,variant)]=mat;

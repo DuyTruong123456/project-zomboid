@@ -26,4 +26,14 @@ namespace Greywood
             float dx=x-playerX,dz=z-playerZ;return dx*dx+dz*dz<MotionRadius*MotionRadius;
         }
     }
+    public static class WoodlandNaturalAppearance
+    {
+        public const int PineFullCap=8500,PineMediumCap=2200,PineEconomyCap=1100,NearPineCap=12;
+        public const float NearDistance=18f,HideDistance=2.72f,TrailHalfWidth=.71f;
+        public static bool NearPine(float distanceSquared,bool economy)
+            =>!economy&&distanceSquared>HideDistance*HideDistance&&distanceSquared<=NearDistance*NearDistance;
+        public static int BirchVariant(int seed)=>(seed&int.MaxValue)%3;
+        public static float TrailEdge(int seed,int step,bool endpoint)
+            =>endpoint?TrailHalfWidth:TrailHalfWidth-.11f*(float)Math.Abs(Math.Sin(seed*2.17+step*1.93));
+    }
 }

@@ -81,8 +81,27 @@ public static class WorldChecks
         Check(HospitalCubicleAppearance.Layout(g.ByKey(Parcel.Police),false).Count==0&&HospitalCubicleAppearance.Layout(g.shelter,false).Count==0,"no fake cubicles outside Mercy");
         Console.WriteLine("Mercy cubicles: "+count+" authored bed footprints, full room clearance, permanent anchor, economy cap, no new fittings");
     }
+    static void NaturalForest()
+    {
+        Check(WoodlandNaturalAppearance.PineFullCap>=7759&&WoodlandNaturalAppearance.PineMediumCap==2200&&WoodlandNaturalAppearance.PineEconomyCap==1100&&WoodlandNaturalAppearance.NearPineCap==12,"bounded source foliage detail budget");
+        Check(!WoodlandNaturalAppearance.NearPine(0,false)&&WoodlandNaturalAppearance.NearPine(16,false)&&!WoodlandNaturalAppearance.NearPine(400,false)&&!WoodlandNaturalAppearance.NearPine(16,true),"actual original close cutaway, distance and economy constraints");
+        int count=0;foreach(var t in Reedwater.Trees)
+        {
+            Check(t.radius>=.19f&&t.radius<=.34f&&Reedwater.TrailGap(t.x,t.z)>=1.88f-.001f,"actual original trunk bounds and trail clearance");
+            Check(WoodlandNaturalAppearance.BirchVariant(t.seed)>=0&&WoodlandNaturalAppearance.BirchVariant(t.seed)<3,"three deterministic shared canopy meshes");
+            count++;
+        }
+        for(int seed=1;seed<=24;seed++)for(int i=0;i<32;i++)
+        {
+            float edge=WoodlandNaturalAppearance.TrailEdge(seed,i,false);
+            Check(edge>=.599f&&edge<=.71f&&WoodlandNaturalAppearance.TrailEdge(seed,i,true)==.71f,"ragged visible edges inside old exact trail envelope");
+        }
+        Check(count>60,"actual woodland population unchanged");
+        Console.WriteLine("Natural forest: "+count+" original trees, fixed trunk/path clearance, source detail caps and exact near cutaway");
+    }
     public static void Run()
     {
+        NaturalForest();
         HospitalCubicles();
         foreach(bool single in new[]{true,false})
         foreach(int hz in new[]{10,30,60,120})

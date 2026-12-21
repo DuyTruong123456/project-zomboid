@@ -15,6 +15,7 @@ class GreywoodImport : AssetPostprocessor
         bool face=Path.GetFileNameWithoutExtension(assetPath) is "ResidentFaceVariants" or "ResidentPhysiqueVariants";
         bool healthyHair=Path.GetFileNameWithoutExtension(assetPath) is "ResidentHealthyHair" or "ResidentOpenFringeHair" or "ResidentOpenBobHair";
         if(resident||face||healthyHair)model.isReadable=Path.GetFileNameWithoutExtension(assetPath)!="Resident";
+        if(Path.GetFileNameWithoutExtension(assetPath)=="pine_sapling_small")model.isReadable=true; // original foliage submesh reused in bounded forest LODs
         model.importAnimation=resident;
         model.animationType=resident||face||healthyHair?ModelImporterAnimationType.Legacy:ModelImporterAnimationType.None;
         model.materialImportMode=ModelImporterMaterialImportMode.ImportStandard;
