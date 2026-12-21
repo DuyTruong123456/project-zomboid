@@ -1,0 +1,3 @@
+# Frosted grass bootprints
+
+Actual footsteps compress the existing heavy frost on exposed grass. The original bounded 18-slot bootprint render pool gains a distinct neutral green-gray tread tint, no collider, and a finite eight-minute frost lifetime that ends immediately once the real heavy frost warms, rains, or changes season. Frost never becomes muddy boot carry indoors; already muddy boots retain their original muddy deposit instead. Old saved muddy tracks are unchanged, and valid frost tracks save only while heavy frost actually remains. No movement, sound, detection, resource, or extra AI behavior is introduced.

@@ -2,6 +2,8 @@ using Greywood;
 using NUnit.Framework;
 public sealed class FootstepSurfaceTests
 {
+        [Test] public void FrostPrintsHaveFiniteActualGroundAndNoCarry(){FootstepSurfaceChecks.FrostPrintChecks();}
+
     [Test] public void ActualColdGroundFootstepCue(){FootstepSurfaceChecks.FrostChecks();}
     [Test] public void RealSurfaceAndMovementNoise()=>FootstepSurfaceChecks.Run();
     [Test] public void ActualCarriedMudTracksPersistAndFade()

@@ -6,12 +6,12 @@ namespace Greywood
     {
         public int floor;
         public float x,z,yaw,life,strength;
-        public bool exposed;
+        public bool exposed,frost;
     }
     public sealed partial class Expedition
     {
         public const int MudTrackCap=18,MudCarryCap=6;
-        public const float MudTrackLifetime=12,MudCarryLifetime=35;
+        public const float MudTrackLifetime=12,MudCarryLifetime=35,FrostTrackLifetime=8;
         public List<MudTrack> mudTracks=new();
         public int mudBootSteps;
         public float mudBootUntil;
@@ -23,17 +23,18 @@ namespace Greywood
             if(ground==FootGround.Water){mudBootSteps=0;mudBootUntil=0;return;}
             if(ground==FootGround.Stairs||health<=0||driver!=0||boarding!=0||WalkingStairs)return;
             bool loaded=ground is FootGround.Mud or FootGround.WetGrass;
+            bool frozen=ground==FootGround.FrostGrass&&(mudBootSteps<=0||MealNow>=mudBootUntil);
             if(loaded){mudBootSteps=MudCarryCap;mudBootUntil=MealNow+MudCarryLifetime;}
-            else if(mudBootSteps<=0||MealNow>=mudBootUntil)return;
+            else if(!frozen&&(mudBootSteps<=0||MealNow>=mudBootUntil))return;
             float dx=X-oldX,dz=Z-oldZ,d=Distance(oldX,oldZ,X,Z);
             if(d<.001f)return;
-            float strength=mudBootSteps/(float)MudCarryCap,side=mudLeft?-.075f:.075f;
+            float strength=frozen?1:mudBootSteps/(float)MudCarryCap,side=mudLeft?-.075f:.075f;
             mudLeft=!mudLeft;
             float x=X+dz/d*side,z=Z-dx/d*side;
             if(!Free(x,z)){x=X;z=Z;}
             if(mudTracks.Count>=MudTrackCap)mudTracks.RemoveAt(0);
-            mudTracks.Add(new MudTrack{floor=level,x=x,z=z,yaw=(float)(Math.Atan2(dx,dz)*180/Math.PI),life=MudTrackLifetime,strength=strength,exposed=!SoundRoofed(X,Z,level)});
-            if(!loaded&&--mudBootSteps<=0)mudBootUntil=0;
+            mudTracks.Add(new MudTrack{floor=level,x=x,z=z,yaw=(float)(Math.Atan2(dx,dz)*180/Math.PI),life=frozen?FrostTrackLifetime:MudTrackLifetime,strength=strength,exposed=!SoundRoofed(X,Z,level),frost=frozen});
+            if(!loaded&&!frozen&&--mudBootSteps<=0)mudBootUntil=0;
         }
         void AgeMudTracks(float amount)
         {
@@ -53,16 +54,16 @@ namespace Greywood
             for(int i=mudTracks.Count-1;i>=0;i--)
             {
                 var m=mudTracks[i];m.life-=amount+(m.exposed?rain*1.4f:0);
-                if(m.life<=0)mudTracks.RemoveAt(i);
+                if(m.life<=0||m.frost&&CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy)mudTracks.RemoveAt(i);
             }
         }
         void RestoreMudTracks()
         {
             mudTracks??=new List<MudTrack>();
             if(mudTracks.Count>MudTrackCap)mudTracks.Clear();
-            mudTracks.RemoveAll(m=>m==null||!(m.life>0&&m.life<=MudTrackLifetime&&m.strength>0&&m.strength<=1&&
+            mudTracks.RemoveAll(m=>m==null||!(m.life>0&&m.life<=(m.frost?FrostTrackLifetime:MudTrackLifetime)&&m.strength>0&&m.strength<=1&&
                 Math.Abs(m.x)<=County.Edge&&Math.Abs(m.z)<=County.Edge&&Math.Abs(m.yaw)<=180)||
-                m.floor!=0&&(ByKey(m.floor)?.below==null||!ByKey(m.floor).Contains(m.x,m.z)));
+                m.floor!=0&&(ByKey(m.floor)?.below==null||!ByKey(m.floor).Contains(m.x,m.z))||m.frost&&(m.floor!=0||!m.exposed||CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy));
             if(mudBootSteps<0||mudBootSteps>MudCarryCap||!(mudBootUntil>MealNow&&mudBootUntil<=MealNow+MudCarryLifetime+.001f))
             {mudBootSteps=0;mudBootUntil=0;}
             if(mudBootSteps==0)mudBootUntil=0;

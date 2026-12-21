@@ -29,7 +29,7 @@ namespace Greywood
             for(int i=0;i<mudPrintViews.Length;i++)
             {
                 var m=i<game.mudTracks.Count?game.mudTracks[i]:null;
-                bool show=m!=null&&m.floor==game.level&&m.life>0&&game.Range(m.x,m.z)<22&&game.VisibleAt(m.x,m.z);
+                bool show=m!=null&&m.floor==game.level&&m.life>0&&(!m.frost||CountyFrostAppearance.Condition(game)==GroundFrost.Heavy)&&game.Range(m.x,m.z)<22&&game.VisibleAt(m.x,m.z);
                 if(!show){if(mudPrintViews[i]&&mudPrintViews[i].gameObject.activeSelf)mudPrintViews[i].gameObject.SetActive(false);continue;}
                 if(!mudPrintViews[i])
                 {
@@ -39,11 +39,11 @@ namespace Greywood
                 }
                 var t=mudPrintViews[i];if(!t.gameObject.activeSelf)t.gameObject.SetActive(true);
                 t.position=Footing(m.x,m.z)+Vector3.up*.016f;t.rotation=Quaternion.Euler(0,m.yaw,0);
-                float fade=Mathf.Clamp01(m.life/Expedition.MudTrackLifetime)*m.strength;
+                float fade=Mathf.Clamp01(m.life/(m.frost?Expedition.FrostTrackLifetime:Expedition.MudTrackLifetime))*m.strength;
                 t.localScale=Vector3.one*Mathf.Lerp(.56f,1,fade);
-                // Wet earthy deposits remain legible against the existing dark
-                // indoor floor and rugs, without enlarging the physical marks.
-                mudPrintColor.SetColor("_BaseColor",m.exposed?Color.Lerp(Tint(0x7e705d),Tint(0x4d3c2e),fade):Color.Lerp(Tint(0x756546),Tint(0xb69a6e),fade));
+                // Frost retains its compressed grass tint. Actual carried mud
+                // is more legible on the dark indoor floor and rugs.
+                mudPrintColor.SetColor("_BaseColor",m.frost?Color.Lerp(Tint(0xb7bcaa),Tint(0x727b68),fade):m.exposed?Color.Lerp(Tint(0x7e705d),Tint(0x4d3c2e),fade):Color.Lerp(Tint(0x756546),Tint(0xb69a6e),fade));
                 t.GetComponent<MeshRenderer>().SetPropertyBlock(mudPrintColor);
             }
         }

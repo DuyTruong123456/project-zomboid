@@ -40,6 +40,23 @@ namespace Greywood
             g.minutes=390;if(g.CurrentFootGround!=FootGround.Grass)throw new Exception("Frost footsteps: melted/light frost restores old grass");
             Console.WriteLine("Frost footsteps: confirmed actual cold ground, distinct positional crunch, bounded hearing and dry restoration passed");
         }
+        public static Expedition FrostPrints()
+        {
+            var g=Frost();g.minutes=310;Need(g.CurrentFootGround==FootGround.FrostGrass,"actual heavy frost before warming");
+            Need(OneStep(g)=="stepFrost"&&g.mudTracks.Count==1&&g.mudTracks[0].frost&&g.mudBootSteps==0&&g.mudTracks[0].exposed,"actual compressed frost mark without carried mud");
+            return g;
+        }
+        public static void FrostPrintChecks()
+        {
+            var g=FrostPrints();var mark=g.mudTracks[0];g.Advance(4);Need(Math.Abs(mark.life-4)<.01f,"actual finite frost print fading");
+            g.X=g.CameraX=1;g.Z=g.CameraZ=0;g.Open=false;g.Refresh(true);g.Travel(0);g.Plant();int n=g.mudTracks.Count;
+            for(int i=0;i<8;i++)g.Step(0,0,false,false,false,.05f);
+            string indoor=null;float sx=0,sz=0;g.Sound=(key,x,z)=>{if(key.StartsWith("step")){indoor=key;sx=x;sz=z;}};
+            for(int i=0;i<30&&indoor==null;i++)g.Step(1,1,false,false,false,.05f);
+            Need(indoor=="stepIndoor"&&Math.Abs(sx-g.X)<.001f&&Math.Abs(sz-g.Z)<.001f&&g.mudTracks.Count==n&&g.mudBootSteps==0,"actual indoor footstep cannot carry frost");g.Advance(5);Need(g.mudTracks.Count==0,"actual dry frost track fades");
+            var warm=FrostPrints();warm.minutes=329;warm.Advance(2);Need(warm.mudTracks.Count==0,"actual warming melts frost marks before lifetime");
+            Console.WriteLine("Frost prints: actual footstep on heavy grass, finite fade, warming boundary and no indoor carry passed");
+        }
         public static Expedition MudTracks()
         {
             var g=At(-90,49,450);
@@ -69,7 +86,7 @@ namespace Greywood
         }
         public static void Run()
         {
-            FrostChecks();MudChecks();
+            FrostChecks();FrostPrintChecks();MudChecks();
             var g=At(8,10);Need(g.CurrentFootGround==FootGround.Pavement&&OneStep(g)=="step","actual dry road keeps base cue");
             g=At(-90,49);Need(g.CurrentFootGround==FootGround.Grass&&OneStep(g)=="stepGrass","actual soft outdoor ground");
             g=At(8,10,450);Need(g.CurrentFootGround==FootGround.WetPavement&&OneStep(g)=="stepWet","actual rain on roadway");
