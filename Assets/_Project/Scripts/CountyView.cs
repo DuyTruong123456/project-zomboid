@@ -183,6 +183,7 @@ namespace Greywood
             if(h.id==OrchardTrade.House)OrchardDesign(c);
             if((h.id==Parcel.FireStation || h.id==Parcel.FireTower) && detailed)FireDesign(c);
             if(h.Institution && h.below==null)Exterior(c);
+            if(h.id==GasStopAppearance.ParcelId)DressGasStation(c);
             if(detailed && (h.LocalExpansion || h.id is Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             bool parapet=h.plan is Plan.Flat or Plan.Ward or Plan.Office;

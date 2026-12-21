@@ -1,0 +1,9 @@
+# Market Row Gas station frontage
+
+The actual Gas station at parcel 32 remains the same garage with the same entrance, parking, fixtures and finite indoor fuel. The façade now looks like a defunct service station: source-weathered cantilever canopy overhead, worn fixed Market Row lettering, dead soffit fittings, shallow stripped dispenser cabinets with blank gauges, and remains of two old painted forecourt lanes. The actual municipal water-pump asset is not repurposed, and none of these props dispenses, powers on, or invites interaction.
+
+The cases fit the garage's real front-wall movement margins, behind the physical approach boundary. The overhead profiles are above the doorway and original pedestrian route, with no free-standing posts. Ground paint is sampled from existing terrain and stays outside the center of the approach. The exterior group uses the original building cutaway. Two small meshes and five materials reuse existing rust/plaster textures; no new artwork files, lights, collision, loot, fixtures or gameplay scans. Meshes are shared across chunk retirement and released on scene change.
+
+- Direct game checks verify the exact map parcel, walls, free original entrance and finite existing indoor fuel.
+- `GasStationFrontSceneTests` measures the actual combined mesh relative to those walls, verifies indoor sources, source textures, no collision/lights, exact outside/inside visibility and retirement/reuse.
+- Native `-gasStationFrontSmoke` starts on the real outdoor approach, physically walks it and records `MarketRowGasStationApproach` and `MarketRowGasStationDeadGauges`. Check that the canopy fits the original garage silhouette and the gauge openings read as abandoned rather than usable. The native case also checks unchanged fuel/fixtures and the true interior cutaway.

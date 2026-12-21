@@ -18,6 +18,7 @@ namespace Greywood
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
+        public Material GasStopFinish(int piece)=>Surface("GasStop",piece);
         public Material WillowYardFinish(int piece)=>Surface("WillowYard",piece);
         public Material HealthyHair(string name)=>Surface(name,0);
         readonly Dictionary<string,Material> healthyEyeFinishes=new();
@@ -113,6 +114,10 @@ namespace Greywood
                     map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
                         variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
                     color=0xcdbda8;break;
+                case "GasStop":
+                    map=variant==4?"plastered_wall_02":"rusty_painted_metal";
+                    color=variant switch {0=>0x8c8c7b,1=>0x94554b,2=>0xb29c75,3=>0x403e39,_=>0x9b8c6d};
+                    gloss=variant==4?.12f:.23f;metal=variant==4?0:.10f;break;
                 case "WillowYard":
                     map=variant switch {0=>"worn_asphalt",4=>"wood_planks_dirt",5=>"cracked_concrete_02",
                         6 or 7=>"plastered_wall_02",_=>"rusty_painted_metal"};

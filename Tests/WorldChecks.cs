@@ -3,6 +3,23 @@ using System;
 public static class WorldChecks
 {
     static void Check(bool value,string label){if(!value)throw new Exception(label);}
+    static void GasStationFront()
+    {
+        var g=new Expedition{scares=false};
+        var lot=g.ByKey(GasStopAppearance.ParcelId);
+        Check(lot.name=="Gas station"&&GasStopAppearance.TryFront(lot,out _,out _,out _),"actual roadside gas station identity");
+        GasStopAppearance.TryFront(lot,out var door,out var left,out var right);
+        Check(left.w>3&&right.w==left.w&&left.z==door.Z&&right.z==door.Z,"actual paired walls by the garage door");
+        Check(GasStopAppearance.CaseDepth<left.d*.5f+.29f&&GasStopAppearance.CaseDepth<right.d*.5f+.29f,
+            "all stripped wall cabinet depth inside original movement clearance");
+        Check(GasStopAppearance.TopClearance>2.2f&&lot.Find(Fixture.Fuel).state.stock==3&&
+            lot.items.Exists(o=>o.kind==Fixture.Cupboard&&o.loot==Item.Fuel&&o.state.stock==2),"true existing indoor fuel, not external props");
+        g.X=door.X;g.Z=door.Z-3.5f;g.Refresh(true);
+        for(int i=1;i<=7;i++)Check(!g.obstacles.Exists(o=>o.Overlaps(door.X,door.Z-i*.5f)),"forecourt center remains clear "+i);
+        Check(!GasStopAppearance.TryFront(g.ByKey(GasStopAppearance.ParcelId-1),out _,out _,out _)&&
+            !GasStopAppearance.TryFront(g.ByKey(GasStopAppearance.ParcelId+1),out _,out _,out _),"does not replace neighboring shops");
+        Console.WriteLine("Gas station: original garage walls, unchanged clear forecourt approach and actual indoor fuel passed");
+    }
     static void RoofDrainage()
     {
         var g=new Expedition{scares=false};int roofs=0,missing=0,partial=0,nearLeft=0,nearRight=0;
@@ -205,6 +222,7 @@ public static class WorldChecks
     }
     public static void Run()
     {
+        GasStationFront();
         BirchGroundLitter();
         BlackridgeService();
         CollectorDetail();

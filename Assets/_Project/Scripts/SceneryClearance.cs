@@ -2,6 +2,25 @@ using System;
 using System.Collections.Generic;
 namespace Greywood
 {
+    public static class GasStopAppearance
+    {
+        public const int ParcelId=32,MaxFasciaVertices=720,MaxApronVertices=32;
+        public const float CaseDepth=.30f,TopClearance=2.31f;
+        public static bool TryFront(Parcel lot,out Fitting door,out Block left,out Block right)
+        {
+            door=null;left=right=default;
+            if(lot==null||lot.id!=ParcelId||lot.plan!=Plan.Garage||lot.below!=null||lot.Elevation!=0)return false;
+            door=lot.Find(Fixture.Door);
+            if(door==null||Math.Abs(door.Z-(lot.z-lot.d))>.03f)return false;
+            foreach(var wall in lot.walls)
+            {
+                if(Math.Abs(wall.z-door.Z)>.025f||wall.w<2||wall.d<.18f||wall.d>.25f)continue;
+                if(wall.x<door.X-1.6f)left=wall;
+                else if(wall.x>door.X+1.6f)right=wall;
+            }
+            return left.w>0&&right.w>0;
+        }
+    }
     public static class SceneryClearance
     {
         // Decorative-only placement cannot intersect actual building footprints.
