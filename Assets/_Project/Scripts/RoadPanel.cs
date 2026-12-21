@@ -57,14 +57,18 @@ namespace Greywood
         void RoadHud()
         {
             var v=game.Car;if(v==null)return;
-            Panel(new Rect(23,22,385,150),ink);
+            string rainLabel=game.VehicleRainLabel;
+            bool cabinWeather=rainLabel!=null||game.wetness>=15||game.chill>=35;
+            Panel(new Rect(23,22,385,cabinWeather?188:150),ink);
             Text(43,34,348,$"{Mathf.Abs(v.speed)*3.6f:0} km/h     {(v.speed<-.1f?"R":v.speed>.1f?"D":"N")}     /     {v.fuel:0.0} L",24,Gold,42);
             Text(43,80,353,$"Engine {v.parts[0]}%    Body {v.parts[6]}%    Glass {v.parts[7]}%",16,v.parts[7]==0?Red:Ivory);
             Text(43,120,349,(v.running?"Running":"Engine off")+"    /    "+(v.lights?"Lights on":"Lights off"),17,v.running?Green:Gold);
+            if(cabinWeather)
+                Text(43,150,349,(rainLabel==null?"":Tr(rainLabel)+" • ")+Tr(game.WetState)+" / "+Tr(game.ChillState),15,rainLabel!=null?Gold:0x96cadd,34,localize:false);
             if(Button(w-133,26,108,"Pause"))Show(ScreenMode.Pause);
             if(game.PassengerCount>0 || game.WaitingPassengers>0)
             {
-                float passengerX=Mobile?w/2-192:23,passengerY=Mobile?80:173;
+                float passengerX=Mobile?w/2-192:23,passengerY=Mobile?80:cabinWeather?211:173;
                 Panel(new Rect(passengerX,passengerY,385,42),ink);
                 Text(passengerX+20,passengerY+7,350,$"Passengers {game.PassengerCount}/{game.PassengerCapacity}  •  waiting {game.WaitingPassengers}",16,game.WaitingPassengers>0?Gold:Green);
                 if(game.WaitingPassengers>0)

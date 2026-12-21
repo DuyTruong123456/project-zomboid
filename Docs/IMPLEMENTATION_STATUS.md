@@ -79,3 +79,6 @@ Verified/promoted Mac: role shirts and actual coat changes, true posed curved st
 
 ### Surveyed Lives (verified source batch, combined release)
 Actual eyelid motion, source-fitted open bob, textured garden growth and harvest detail, known routes, follower breaks, Iris mall audit. Intermediate 415 Unity and 14 focused native tests passed; actual combined final Ashfall County verification below. Not promoted separately.
+
+### Weathered shelter and watch (verified source batch)
+Vehicle rain/real repair, finite basin flow, actual Caller acoustic relay, Marcus historical watch and real closer crew portrait studio. Verified as part of combined 436 Unity/143 native release; not installed separately.

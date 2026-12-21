@@ -1,0 +1,4 @@
+# Actual basin flow
+A real sink now shows a small sequence of moving droplets and a splash glint underneath its authored tap. Turning it on only shows water with usable remaining cistern draws or restored municipal pump; empty, off, damaged or removed fixtures are dry. Existing weak blue status light follows the same predicate. This is only an appearance: the actual Fill action, water balance and all save data remain unchanged. The two/three droplets share builtin meshes and materials with one glint, and reduced camera motion fixes animation in place.
+Focused native PlayMode: `BasinFlowSceneTests.ActualBasinTapVisualFollowsFiniteCisternAndRestoredPump`.
+Screenshots: approach an actual cottage basin, switch on, capture the tiny falling water under the metal tap (zoom for detail), fill the existing stock until empty, capture the dry tap. Once the campaign pump is restored, try the same exhausted cistern and capture running water again; switch off to stop it.

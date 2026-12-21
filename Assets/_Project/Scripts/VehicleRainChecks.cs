@@ -1,0 +1,35 @@
+using System;
+namespace Greywood
+{
+    public static class VehicleRainChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Cabin rain: "+why);}
+        public static Expedition Cabin(int glass,bool coat=false,int day=1,float minute=450)
+        {
+            var g=new Expedition{X=5.1f,Z=6,CameraX=5.1f,CameraZ=6,day=day,minutes=minute,scares=false,silence=999};
+            g.enemies.Clear();g.Refresh(true);g.Travel(0);g.Plant();var v=g.fleet[0];
+            v.parts[(int)CarPart.Windows]=glass;Need(g.Board(v)&&g.Car==v,"real boarding");g.boarding=0;
+            if(coat)g.gear[1]=(int)Item.Coat+1;
+            return g;
+        }
+        public static void Run()
+        {
+            var intact=Cabin(100);var cracked=Cabin(20);var missing=Cabin(0);var coat=Cabin(0,true);
+            Need(intact.Raining&&intact.RainCover&&intact.VehicleRainIngress==0&&intact.VehicleRainLabel==null,"intact roof and windows cover");
+            Need(cracked.VehicleRainIngress>0&&cracked.VehicleRainIngress<missing.VehicleRainIngress&&missing.VehicleRainLabel=="Rain enters broken glazing","actual glass condition");
+            missing.Car.speed=12;Need(missing.VehicleRainIngress>.67f,"moving air ingress increases");missing.Car.speed=0;
+            var soundIntact=AmbientMix.At(intact,false);var soundMissing=AmbientMix.At(missing,false);
+            Need(soundMissing.Rain>soundIntact.Rain&&soundMissing.Wind>soundIntact.Wind,"actual cabin acoustics");
+            intact.Advance(85);cracked.Advance(85);missing.Advance(85);coat.Advance(85);
+            Need(intact.wetness==0&&cracked.wetness>1&&missing.wetness>cracked.wetness+20&&missing.wetness>25&&coat.wetness<missing.wetness*.65f,"partial rate and coat tradeoff "+intact.wetness+" "+cracked.wetness+" "+missing.wetness+" "+coat.wetness);
+            Need(missing.health==100&&coat.damage[1]>0&&coat.bootExposureCarry==0&&missing.RainCover,"real cloth wear, no fake direct damage or foot soaking");
+            var car=missing.Car;
+            Need(missing.Disembark(),"actual exit to repair");missing.boarding=0;missing.bag.Add(Item.Hammer);missing.bag.Add(Item.Parts);int parts=missing.bag.Count(Item.Parts);
+            Need(missing.Service(car,"Fix",(int)CarPart.Windows)=="Windows serviced"&&car.parts[7]==40&&missing.bag.Count(Item.Parts)==parts-1,"paid real repair closes ingress");
+            Need(missing.Board(car),"actual reboard");missing.boarding=0;float wet=missing.wetness;missing.Advance(20);
+            Need(missing.VehicleRainIngress==0&&missing.VehicleRainLabel==null&&missing.wetness<wet,"fixed cabin dries rather than continuing leak");
+            var dry=Cabin(0,false,2,760);Need(!dry.Raining&&dry.VehicleRainLabel==null,"dry weather no warning");dry.Advance(20);Need(dry.wetness==0,"dry broken glass does not invent water");
+            Console.WriteLine("Cabin rain: real boarding, actual glass state, partial rain ingress, coat, acoustic mix, finite paid repair and dry weather passed");
+        }
+    }
+}

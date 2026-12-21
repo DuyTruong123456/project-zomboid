@@ -77,7 +77,7 @@ namespace Greywood
         {
             foreach(var actor in walkers)actor?.Release();
             foreach(var rig in zooRigs.Values)if(rig.root)Destroy(rig.root.gameObject);
-            foreach(var f in faces)if(f)Destroy(f);
+            ReleaseCrewPortraitStudio();
             ReleasePortraitStudio();
             if(portraitCamera)Destroy(portraitCamera.gameObject);if(portrait)Destroy(portrait);
             foreach(var m in tileFinish)if(m){Destroy(m.mainTexture);Destroy(m);}

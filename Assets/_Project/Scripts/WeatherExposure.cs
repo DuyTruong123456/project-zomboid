@@ -49,6 +49,7 @@ namespace Greywood
         {
             if(amount<=0)return;
             bool cover=RainCover, wading=ShoreWading&&driver==0, hot=HotHearth();
+            float cabin=VehicleRainIngress;
 
             // The weather schedule changes in 150-minute blocks; sampling at the start of
             // each short interval also works when resting over a weather or midnight boundary.
@@ -60,15 +61,16 @@ namespace Greywood
                 float m=(float)(Math.Max(0,t)%1440);
                 bool rain=WeatherCalendar.Raining(d,m), night=m<300 || m>=1140;
                 float coat=GarmentProtection(1),boots=GarmentProtection(3);
-                float wetRate=wading?1.28f-.42f*boots:rain&&!cover?.65f-.36f*coat:hot?-1.2f:cover?-.49f:night?-.095f:-.26f;
+                float ingress=rain?cabin:0;
+                float wetRate=wading?1.28f-.42f*boots:rain&&!cover?.65f-.36f*coat:ingress>0?ingress*(.65f-.36f*coat)-.10f*(1-ingress):hot?-1.2f:cover?-.49f:night?-.095f:-.26f;
                 wetness=ValidPercent(wetness+step*wetRate);
                 float effect=.35f+wetness*.011f;
-                float chillRate=hot?-.95f:cover&&!wading?-.46f:
+                float chillRate=hot?-.95f:ingress>0?(wetness>=35?effect*(1-.46f*coat)*ingress:0)-.46f*(1-ingress):cover&&!wading?-.46f:
                     wetness>=35 && (night || rain || wading)?effect*(1-.46f*coat)-(night?0:.20f):
                     -.24f;
                 chill=ValidPercent(chill+step*chillRate);
                 if(chill>=70)fatigue=Math.Min(100,fatigue+step*(chill-65)*.0025f);
-                GarmentWeatherWear(step,rain&&!cover,wading);
+                GarmentWeatherWear(ingress>0?step*ingress:step,rain&&(!cover||ingress>0),wading);
                 t+=step;
             }
         }

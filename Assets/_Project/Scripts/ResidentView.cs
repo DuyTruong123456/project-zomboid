@@ -82,6 +82,8 @@ namespace Greywood
             lens.transform.LookAt(center);
             return layers;
         }
+        public bool PortraitVisible=>kind==0&&root&&root.gameObject.activeInHierarchy;
+        public bool PortraitHelmetVisible=>helmet&&helmet.gameObject.activeSelf;
         public bool WardrobeHandsFree=>!weapon.gameObject.activeSelf&&!axe.gameObject.activeSelf&&!pistol.gameObject.activeSelf&&(!rifle||!rifle.gameObject.activeSelf)&&!knife.gameObject.activeSelf&&!spear.gameObject.activeSelf&&!hammer.gameObject.activeSelf;
         public Vector3 WorkGrip=>hands[1].position;
         public Vector3 Muzzle=>rifle && rifle.gameObject.activeSelf?rifle.position+rifle.up*.1f-rifle.right*.47f:pistol.position+pistol.up*.107f-pistol.right*.108f;

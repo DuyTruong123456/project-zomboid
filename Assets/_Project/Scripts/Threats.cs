@@ -285,21 +285,7 @@ namespace Greywood
                     }
                     if(e.FieldSearch)e.quarry=-1;
                     e.intent=Intent.Hunt; e.tx=X; e.tz=Z; e.memory=5;e.ResetSweep();e.FaceCue(X-e.x,Z-e.z);
-                    if(e.variant==InfectedVariant.Caller && e.zooAnimal==0 &&
-                       !e.crawler && e.callDelay<=0 && range<9)
-                    {
-                        e.callDelay=12;
-                        Sound?.Invoke("caller",e.x,e.z);
-                        foreach(var ally in enemies)
-                        {
-                            if(ally==e || ally.hp<=0 || ally.level!=e.level || ally.zooAnimal!=0 ||
-                               ally.Hidden || ally.intent==Intent.Hunt)continue;
-                            float gap=Distance(e.x,e.z,ally.x,ally.z);
-                            if(gap>13 || gap>5.5f && !Clear(e.x,e.z,ally.x,ally.z))continue;
-                            ally.intent=Intent.Investigate;ally.memory=6;
-                            ally.tx=e.x;ally.tz=e.z;ally.pathDelay=0;ally.FaceCue(e.x-ally.x,e.z-ally.z);
-                        }
-                    }
+                    CallerRelay(e,range);
                     if(e.zooAnimal==1)
                         foreach(var packMate in enemies)
                         {

@@ -51,6 +51,23 @@ namespace Greywood
             light.shadows=LightShadows.None;light.renderMode=LightRenderMode.ForcePixel;
             return light;
         }
+        // Close face photography uses a modest lower neutral fill, while the
+        // existing full outfit and field-record studio remain exactly as before.
+        // Independent design switch, no gameplay light/material changes.
+        const bool ClosePortraitFillEnabled=true;
+        void SetPortraitCloseFill(bool closeFace)
+        {
+            if(portraitStudioLights==null||portraitStudioLights.Length<3)return;
+            bool fillMode=ClosePortraitFillEnabled&&closeFace;
+            var key=portraitStudioLights[0];var fill=portraitStudioLights[1];var rim=portraitStudioLights[2];
+            key.intensity=fillMode?2.12f:2.3f;
+            fill.intensity=fillMode?1.68f:1.24f;
+            fill.color=Tint(fillMode?0xe8e1d7:0xc6d6e8);
+            var at=fillMode?new Vector3(.28f,-.38f,.80f):new Vector3(1.20f,.36f,.80f);
+            fill.transform.localPosition=at;
+            fill.transform.localRotation=Quaternion.LookRotation(new Vector3(0,.12f,2.3f)-at,Vector3.up);
+            rim.intensity=fillMode?1.20f:1.65f;
+        }
         void EnsurePortraitTarget()
         {
             int width=PortraitTargetWidth;

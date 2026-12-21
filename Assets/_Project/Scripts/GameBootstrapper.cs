@@ -47,7 +47,7 @@ namespace Greywood
 
         void Enter(Expedition run)
         {
-            CloseCharacterPreview();
+            CloseCharacterPreview();ClearCrewPortraits();
             ClearCounty();marker=-1;pan=Vector2.zero;placePin=false;selected=drag=-1;
             inRun=true;ResetInput();game=run;game.Progress();if(game.entries.Count==0)game.LogEntry(game.District+"   /   "+game.Goal); sounds.Attach(run);
             survivor.Reset();survivor.ApplyOriginLook(game.Origin);merchantView?.Reset(); foreach(var walker in walkers) walker?.Reset();

@@ -34,11 +34,25 @@ public sealed class PortraitStudioTests
         foreach(var l in lights)Assert.False(l.enabled);
         for(int i=0;i<original.Length;i++)Assert.AreEqual(layers[i],original[i].gameObject.layer);
         Assert.False(cam.enabled);
+        // A close portrait only rebalances the same three scoped lights.
+        // No new materials, no global lighting, previous field/full-body
+        // values return automatically on the next normal capture.
+        var key=lights[0];var fill=lights[1];var rim=lights[2];
+        var defaultPos=fill.transform.localPosition;var defaultColor=fill.color;
+        float defaultKey=key.intensity,defaultFill=fill.intensity,defaultRim=rim.intensity;
+        var sun=(Light)t.GetField("sun",Private).GetValue(c);int sunMask=sun.cullingMask;float sunStrength=sun.intensity;
+        t.GetMethod("SetPortraitCloseFill",Private).Invoke(c,new object[]{true});
+        Assert.Less(fill.transform.localPosition.y,0);
+        Assert.Greater(fill.intensity,defaultFill);Assert.Less(key.intensity,defaultKey);Assert.Less(rim.intensity,defaultRim);
+        Assert.AreNotEqual(defaultColor,fill.color);Assert.AreEqual(sunMask,sun.cullingMask);Assert.AreEqual(sunStrength,sun.intensity);
+        foreach(var l in lights){Assert.False(l.enabled);Assert.AreEqual(1<<28,l.cullingMask);}
         economy.SetValue(c,true);
         var low=(IEnumerator)t.GetMethod("Portrait",Private).Invoke(c,new object[]{false,-1});
         Assert.True(low.MoveNext());Assert.IsInstanceOf<WaitForEndOfFrame>(low.Current);cam.Render();Assert.False(low.MoveNext());
         var small=(RenderTexture)t.GetField("portrait",Private).GetValue(c);Assert.AreEqual(256,small.width);Assert.False(cam.enabled);
         Assert.AreSame(lights,t.GetField("portraitStudioLights",Private).GetValue(c));
+        Assert.AreEqual(defaultPos,fill.transform.localPosition);Assert.AreEqual(defaultColor,fill.color);
+        Assert.AreEqual(defaultKey,key.intensity);Assert.AreEqual(defaultFill,fill.intensity);Assert.AreEqual(defaultRim,rim.intensity);
         economy.SetValue(c,old);
         yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
     }

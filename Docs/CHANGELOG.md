@@ -254,3 +254,9 @@ Prior verified milestones and backups: [GreywoodRoadmap](GreywoodRoadmap.md).
 - Natural healthy eyelid animation, genuine open-bob hair, visibly growing and ripe crops, actual surveyed road routes, companion breaks and Iris's mall audit.
 - Corrected the actual capture fixture to hold a controlled blink without changing normal play; textured crop leaves and exposed fruit verified in gameplay.
 - Intermediate corrected candidate passed 415 Unity tests and fourteen focused native cases; combined final release additionally passed 436 Unity tests and all 143 distinct native cases. Earlier partial native runs were superseded and retained. This source batch was not installed on its own.
+
+## 2026-12-22 — Weathered shelter and watch (source batch; verified with Ashfall County)
+
+- Rain enters a vehicle through broken glazing; real paid repair stops ingress. Existing water supply visibly changes in actual basins.
+- Caller uses actual sensed resident information and acoustic relay, and Marcus records real historical guard-route observations. Crew profile rendering uses closer authentic character portrait framing and optional modest close-player fill.
+- All features checked with the exact final combined Ashfall candidate, 436 Unity and 143 native scenarios. Not promoted separately.

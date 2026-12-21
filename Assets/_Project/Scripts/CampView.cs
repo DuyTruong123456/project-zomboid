@@ -80,22 +80,6 @@ namespace Greywood
             if(site.rank>1)YardProp(root,"Boards",0,.12f,-.55f,1.42f,.06f,.12f*site.rank);
             return root;
         }
-        System.Collections.IEnumerator FacePhoto(int index,ResidentView actor)
-        {
-            var lens=new GameObject("Crew portrait").AddComponent<Camera>();
-            lens.orthographic=true;lens.orthographicSize=.49f;
-            lens.clearFlags=CameraClearFlags.SolidColor;lens.backgroundColor=Tint(0x464f41);
-            int w=economy||Application.isMobilePlatform?128:256;
-            faces[index]=new RenderTexture(w,w*11/8,24){name="Actual resident portrait "+index,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};lens.targetTexture=faces[index];
-            yield return null;
-            var originalLayers=actor.FramePortrait(lens,22+index,captureLayers:true,faceDetail:true);
-            try{yield return new WaitForEndOfFrame();}
-            finally
-            {
-                foreach(var layer in originalLayers)if(layer.Key)layer.Key.layer=layer.Value;
-                if(lens){lens.enabled=false;lens.targetTexture=null;Destroy(lens.gameObject);}
-            }
-        }
         void DrawCommunity(float dt)
         {
             var c=game.camp;
@@ -157,7 +141,7 @@ namespace Greywood
                 var heading=p.stair.Active?game.StairAgentHeading(p.stair,p.x,p.z):(p.faceX,p.faceZ);
                 actor.Tick(feet,dt,p.ride.stage is RideStage.Entering or RideStage.Exiting || p.id==HikerRescue.Index&&!p.aided&&!p.joined&&p.hp>0||game.FieldRestSafe(p)&&p.fatigue>=20||work && (p.job==Duty.Farmer || p.job==Duty.Scavenger),p.hp<=0,p.hurt,work?1-Mathf.Repeat(p.task*.81f,1):p.swing/.42f,p.pistol && !work,work,
                     new Vector3(heading.Item1,0,heading.Item2),0,game,p.reload,ZoneHit.Torso,p);
-                if(!faces[i] && p.seen && p.hp>0)StartCoroutine(FacePhoto(i,actor));
+                if(!faces[i] && crewPhotoRequests[i]!=crewPhotoGeneration && p.seen && p.hp>0)StartCoroutine(FacePhoto(i,actor));
             }
         }
         void PlanCamera()

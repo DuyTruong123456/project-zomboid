@@ -90,3 +90,6 @@ Character close-ups use the new actual adult facial shapes and healthy eyes. Exi
 
 ### Surveyed lives
 Use the map's known-route planner to follow routes through genuinely surveyed places. Companion breaks reflect their needs. Iris's mall audit and maturing garden crops create further reasons to revisit a settlement.
+
+### Weathered shelter and watch
+A vehicle with broken windows no longer keeps you fully dry. Repair actual glazing when you can. A Caller can communicate a real detected threat to nearby infected, and Marcus can give you historical watch observations instead of an omniscient live map.

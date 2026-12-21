@@ -10,9 +10,10 @@ namespace Greywood
         {
             if(run==null || paused)return default;
             bool indoor=run.Indoors, vehicle=run.driver!=0, sheltered=run.RainCover;
-            float wind=vehicle?.018f:indoor?.035f:sheltered?.075f:run.Night?.145f:.115f;
-            float rain=run.Raining?(sheltered?.025f:.17f):0;
-            float roof=run.Raining&&sheltered?(vehicle?.11f:indoor?.068f:.09f):0;
+            float leak=run.VehicleRainIngress;
+            float wind=vehicle?.018f+.07f*leak:indoor?.035f:sheltered?.075f:run.Night?.145f:.115f;
+            float rain=run.Raining?(sheltered?.025f+.11f*leak:.17f):0;
+            float roof=run.Raining&&sheltered?(vehicle?.11f*(1-.20f*leak):indoor?.068f:.09f):0;
             float life=!run.Raining&&(run.Night||run.Dusk)&&!vehicle?(indoor?.012f:sheltered?.026f:.065f):0;
             float hum=!vehicle&&run.inside?.Power==true?.037f:0;
             float breath=System.Math.Max(0,System.Math.Min(1,1-run.Energy))*.32f;

@@ -41,6 +41,7 @@ namespace Greywood
             public PassageConditionRig passageCondition;
             public InteriorLampRig interiorLamp;
             public GeneratorServiceRig generatorService;
+            public BasinFlowRig basinFlow;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -84,7 +85,7 @@ namespace Greywood
             foreach(var t in c.models) Return(t);
             foreach(var p in c.props)
             {
-                ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;
+                ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);
                 if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -421,7 +422,7 @@ namespace Greywood
             else if(p.bulb)
             {
                 p.bulb.enabled=f==Fixture.Generator?GeneratorServiceAppearance.Running(GeneratorServiceAppearance.FixtureLook(o)):
-                    game.RadioLureActive(o)||s.on && (f==Fixture.Sink || o.house.Power);
+                    f==Fixture.Sink?BasinFlowAppearance.Flowing(o,game.pump):game.RadioLureActive(o)||s.on && o.house.Power;
                 p.bulb.transform.position=pos+Vector3.up*(f==Fixture.Lamp?1.62f:.62f)+q*Vector3.forward*.31f;
                 p.bulb.intensity=f==Fixture.Lamp?(game.Night?7.2f:4):f==Fixture.Sink?.25f:.8f+.2f*Mathf.Sin(clock*17);
                 p.bulb.range=f==Fixture.Lamp?(game.Night?8.5f:6):p.bulb.range;
@@ -442,6 +443,7 @@ namespace Greywood
             }
             if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):new Vector3(0,.42f,.45f));
             AnimateFixtureWear(p);AnimatePassageCondition(p);
+            if(f==Fixture.Sink)UpdateBasinFlow(p);
             if(f==Fixture.Generator)
             {
                 if(p.generatorService==null&&!s.removed)p.generatorService=BuildGeneratorService(m,m,o.id);

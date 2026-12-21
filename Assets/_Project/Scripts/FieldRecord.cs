@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -44,6 +44,7 @@ namespace Greywood
             }
             EnsurePortraitTarget();
             bool closeFace=previewGeneration>=0&&characterPreviewClose;
+            SetPortraitCloseFill(closeFace);
             portraitCamera.orthographicSize=closeFace?.30f:fullBody?1.04f:.54f;
             portraitLayers=survivor.FramePortrait(portraitCamera,fullBody:fullBody,captureLayers:true,faceDetail:closeFace,faceAngle:characterPreviewAngle);
             SetPortraitStudio(true);
@@ -81,14 +82,15 @@ namespace Greywood
             bool regentVigil=game.RegentVigilActive,newRegent=regentVigil&&!observedRegentVigilOpen;
             bool linhGarden=game.LinhGardenActive,newLinh=linhGarden&&!observedLinhGardenOpen;
             bool irisAudit=game.IrisAuditActive,newIris=irisAudit&&!observedIrisAuditOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison || newRegent || newLinh || newIris)
+            bool marcusWatch=game.MarcusWatchActive,newMarcus=marcusWatch&&!observedMarcusWatchOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison || newRegent || newLinh || newIris || newMarcus)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview||regentVigil||linhGarden||irisAudit;
-                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison||newRegent||newLinh||newIris)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.IrisAuditTracking||newIris?18:game.tracking==Expedition.LinhGardenTracking||newLinh?17:game.tracking==Expedition.RegentVigilTracking||newRegent?16:game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview||regentVigil||linhGarden||irisAudit||marcusWatch;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison||newRegent||newLinh||newIris||newMarcus)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.MarcusWatchTracking||newMarcus?19:game.tracking==Expedition.IrisAuditTracking||newIris?18:game.tracking==Expedition.LinhGardenTracking||newLinh?17:game.tracking==Expedition.RegentVigilTracking||newRegent?16:game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:newResponse?13:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;observedIrisAuditOpen=irisAudit;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;observedIrisAuditOpen=irisAudit;observedMarcusWatchOpen=marcusWatch;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -301,7 +303,9 @@ namespace Greywood
             rows.Add((game.RegentVigilActive&&game.tracking==Expedition.RegentVigilTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.RegentVigilLabel,"Regent's last audience"));
             rows.Add((game.LinhGardenActive&&game.tracking==Expedition.LinhGardenTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.LinhGardenLabel,"Linh's first harvest"));
             rows.Add((game.IrisAuditActive&&game.tracking==Expedition.IrisAuditTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.IrisAuditLabel,"Iris's mall audit"));
+            rows.Add((game.MarcusWatchActive&&game.tracking==Expedition.MarcusWatchTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.MarcusWatchLabel,"Marcus's watch report"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==19){MarcusWatchNotebook(x);return;}
             if(chronicleChoice==18){IrisAuditNotebook(x);return;}
             if(chronicleChoice==17){LinhGardenNotebook(x);return;}
             if(chronicleChoice==16){RegentVigilNotebook(x);return;}
@@ -344,6 +348,23 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void MarcusWatchNotebook(float x)
+        {
+            Text(x,402,410,"MARCUS'S WATCH REPORT",18,Gold,28);
+            Text(x,432,410,game.MarcusWatchActive?game.MarcusWatchObjective:game.MarcusWatchLabel,17,Gold,35);
+            Text(x,470,405,game.MarcusWatchInstruction,16,Ivory,126);
+            if(game.marcusWatchCount>0)
+                Text(x,588,405,Tr("Initial sightings")+" "+game.marcusWatchCount+
+                    (game.marcusWatchSurveyCount>=0?" • "+Tr("Last survey")+" "+game.marcusWatchSurveyCount:""),15,Green,30,localize:false);
+            if(game.MarcusWatchActive)
+            {
+                if(game.MarcusSurveyReady&&Button(x,618,198,"Survey the sighting",true,33,14))game.Tell(game.SurveyMarcusWatch());
+                if(game.MarcusWatchReady&&Button(x+211,618,198,game.marcusWatchSurveyCount>0?"File caution report":"File none seen report",true,33,14))game.Tell(game.FileMarcusWatch(game.marcusWatchSurveyCount>0));
+                if(Button(x,653,198,"Track",game.tracking==Expedition.MarcusWatchTracking,48,16))game.TrackMarcusWatch();
+                if(game.marcusWatchSurveyCount>=0&&Button(x+211,653,198,"Track sighting",false,48,15))game.TrackMarcusSighting();
+                if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
+            }
+        }
         void IrisAuditNotebook(float x)
         {
             Text(x,402,410,"IRIS'S MALL AUDIT",18,Gold,28);

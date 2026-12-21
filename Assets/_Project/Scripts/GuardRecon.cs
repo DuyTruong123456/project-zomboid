@@ -44,6 +44,7 @@ namespace Greywood
             int direction=count==0?-1:((int)Math.Round(Math.Atan2(sumX,sumZ)*4/Math.PI)+8)%8;
             int previous=WatchNow-b.watchAt>90?0:b.watchCount,oldDirection=b.watchDirection;
             b.watchAt=WatchNow;b.watchCount=count;b.watchDirection=direction;
+            MarcusWatchSignal(b,guards,visibility,remote);
             bool noteworthy=count>=2&&(previous<2||count>=previous+2||count>=3&&oldDirection!=direction&&WatchNow-b.watchAlertAt>=45);
             if(noteworthy&&WatchAccessible(b)&&(previous<2||WatchNow-b.watchAlertAt>=20))
             {
