@@ -56,22 +56,26 @@ namespace Greywood
             if(offset-Across<2.59f || offset+Across>3.70f)return false;
             foreach(int crossing in t.vertical?County.RoadsZ:County.RoadsX)
                 if(Math.Abs(along-crossing)<4.6f+Along)return false;
+            return ClearFeatures(t.x,t.z,rx,rz,parcels);
+        }
+        internal static bool ClearFeatures(float x,float z,float rx,float rz,IReadOnlyList<Parcel> parcels,bool growing=false)
+        {
             // Protect the entire scenic forest rectangle plus its trail edge,
             // not just the current shoreline (water changes with weather).
-            if(Hit(t.x,t.z,rx+.65f,rz+.65f,-131,64.5f,17,24.5f))return false;
+            if(Hit(x,z,rx+.65f,rz+.65f,-131,64.5f,17,24.5f))return false;
             // Shelter is maintained separately from the county's parcel list.
-            if(Hit(t.x,t.z,rx+.85f,rz+.85f,0,0,4,4))return false;
+            if(Hit(x,z,rx+.85f,rz+.85f,0,0,4,4))return false;
             for(int i=0;i<parcels.Count;i++)
             {
                 var h=parcels[i];
                 // Pedestrian approaches, parking, landmark grounds and service
                 // aprons stay visually clean so existing prompts remain readable.
                 bool important=h.Institution || h.PoliceStation || h.id==Parcel.Mercy || h.id==Parcel.Market ||
-                    h.LocalExpansion || h.id==Parcel.AirportTerminal || h.id==Parcel.Zoo || h.id==Parcel.FireStation;
+                    growing&&h.id==GasStopAppearance.ParcelId || h.LocalExpansion || h.id==Parcel.AirportTerminal || h.id==Parcel.Zoo || h.id==Parcel.FireStation;
                 float margin=important?3.5f:h.Parking?2.5f:.85f;
-                if(Hit(t.x,t.z,rx+margin,rz+margin,h.x,h.z,h.w,h.d))return false;
-                if(h.Institution && Hit(t.x,t.z,rx+.85f,rz+.85f,h.x,h.z+h.d+4,Math.Max(8,h.w),4.7f))return false;
-                foreach(var b in h.grounds)if(Hit(t.x,t.z,rx+.9f,rz+.9f,b.x,b.z,b.w*.5f,b.d*.5f))return false;
+                if(Hit(x,z,rx+margin,rz+margin,h.x,h.z,h.w,h.d))return false;
+                if(h.Institution && Hit(x,z,rx+.85f,rz+.85f,h.x,h.z+h.d+4,Math.Max(8,h.w),4.7f))return false;
+                foreach(var b in h.grounds)if(Hit(x,z,rx+.9f,rz+.9f,b.x,b.z,b.w*.5f,b.d*.5f))return false;
             }
             return true;
         }
@@ -113,4 +117,97 @@ namespace Greywood
             }
         }
     }
+
+    public readonly struct RoadVergeSpot
+    {
+        public readonly int Id,Lane,Tile,Side;
+        public readonly bool Vertical;
+        public readonly float X,Z;
+        public RoadVergeSpot(int id,int lane,int tile,int side,bool vertical,float x,float z)
+        {Id=id;Lane=lane;Tile=tile;Side=side;Vertical=vertical;X=x;Z=z;}
+        public float CurbTop=>Vertical?.030f:.043f; // measured authored Street mesh and horizontal tile lift
+    }
+    public static class VergeGrowthAppearance
+    {
+        public const float Offset=3.754f,Across=.14f,Along=.50f,Range=20f;
+        public const int FullCap=12,EconomyCap=6,MaxVertices=FullCap*4*2*4;
+        public static int Stage(int elapsedDay)=>elapsedDay<5?0:elapsedDay<14?1:elapsedDay<30?2:3;
+        public static int Tufts(int stage,CountySeason season)
+            =>stage<=0?0:season==CountySeason.Winter?Math.Max(1,stage-1):stage<3?stage:4;
+        public static float Height(int stage,CountySeason season)
+        {
+            float basis=stage==1?.11f:stage==2?.18f:stage==3?.265f:0;
+            return basis*(season switch {CountySeason.Winter=>.52f,CountySeason.Autumn=>.84f,CountySeason.Spring=>.96f,_=>1});
+        }
+        public static RoadVergeSpot At(bool vertical,int lane,int tile,int side)
+        {
+            int id=700000+StreetTracePlanner.Id(vertical,lane,tile,side);
+            float cross=(vertical?County.RoadsX[lane]:County.RoadsZ[lane])+side*Offset;
+            float along=tile*9+(StreetTracePlanner.Sample(id,13)-.5f)*6.35f;
+            return new RoadVergeSpot(id,lane,tile,side,vertical,vertical?cross:along,vertical?along:cross);
+        }
+        public static bool Safe(RoadVergeSpot spot,IReadOnlyList<Parcel> parcels)
+        {
+            float rx=spot.Vertical?Across:Along,rz=spot.Vertical?Along:Across;
+            if(Math.Abs(spot.X)+rx>County.Edge-1||Math.Abs(spot.Z)+rz>County.Edge-1||
+                (spot.Side!=1&&spot.Side!=-1)||spot.Tile<-27||spot.Tile>27)return false;
+            var lanes=spot.Vertical?County.RoadsX:County.RoadsZ;
+            if(spot.Lane<0||spot.Lane>=lanes.Length)return false;
+            float cross=spot.Vertical?spot.X:spot.Z,along=spot.Vertical?spot.Z:spot.X;
+            float offset=Math.Abs(cross-lanes[spot.Lane]);
+            if(offset-Across<3.53f||offset+Across>3.901f)return false;
+            foreach(int crossing in spot.Vertical?County.RoadsZ:County.RoadsX)
+                if(Math.Abs(along-crossing)<4.7f+Along)return false;
+            return StreetTracePlanner.ClearFeatures(spot.X,spot.Z,rx,rz,parcels,true);
+        }
+        public static bool CaptureSite(Expedition g,out RoadVergeSpot spot)
+        {
+            // Select a real near-town street corner consistently without
+            // overriding travel, weather, or any existing authored fixture.
+            var plan=new List<RoadVergeSpot>(FullCap);
+            for(int i=0;i<10;i++)
+            {
+                float z=i%2==0?i*3+6:-(i*3+6);
+                Fill(plan,g.parcels,8,z,false);
+                if(plan.Count<3)continue;
+                foreach(var p in plan)
+                {
+                    if(Gap(p,8,z)>58||!p.Vertical||Math.Abs(County.RoadsX[p.Lane]-8)>.01f)continue;
+                    spot=p;return true;
+                }
+            }
+            spot=default;return false;
+        }
+        static float Gap(RoadVergeSpot p,float x,float z){float a=p.X-x,b=p.Z-z;return a*a+b*b;}
+        public static void Fill(List<RoadVergeSpot> result,IReadOnlyList<Parcel> parcels,float x,float z,bool economy)
+        {
+            result.Clear();int limit=economy?EconomyCap:FullCap;
+            void Keep(RoadVergeSpot s)
+            {
+                float gap=Gap(s,x,z);
+                if(gap>=Range*Range||StreetTracePlanner.Sample(s.Id,66)>.72f||!Safe(s,parcels))return;
+                int at=0;
+                for(;at<result.Count;at++)
+                {
+                    float existing=Gap(result[at],x,z);
+                    if(gap<existing||gap==existing&&s.Id<result[at].Id)break;
+                }
+                if(at>=limit)return;
+                if(result.Count==limit)result.RemoveAt(limit-1);
+                result.Insert(at,s);
+            }
+            for(int axis=0;axis<2;axis++)
+            {
+                bool vertical=axis==0;var lanes=vertical?County.RoadsX:County.RoadsZ;
+                float a=vertical?x:z,b=vertical?z:x;
+                int start=Math.Max(-27,(int)Math.Floor((b-Range-4)/9));
+                int last=Math.Min(27,(int)Math.Ceiling((b+Range+4)/9));
+                for(int lane=0;lane<lanes.Length;lane++)
+                    if(Math.Abs(lanes[lane]-a)<Range+Offset)
+                        for(int tile=start;tile<=last;tile++)
+                            for(int side=-1;side<=1;side+=2)Keep(At(vertical,lane,tile,side));
+            }
+        }
+    }
+
 }

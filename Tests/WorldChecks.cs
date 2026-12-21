@@ -3,6 +3,32 @@ using System;
 public static class WorldChecks
 {
     static void Check(bool value,string label){if(!value)throw new Exception(label);}
+    static void RoadVergeGrowth()
+    {
+        var g=new Expedition{scares=false,hungerPerHour=0,thirstPerHour=0,fatiguePerHour=0};
+        Check(VergeGrowthAppearance.CaptureSite(g,out var sample),"actual near-town curb chosen from authored road tiles");
+        var before=new System.Collections.Generic.List<RoadVergeSpot>();
+        var after=new System.Collections.Generic.List<RoadVergeSpot>();
+        VergeGrowthAppearance.Fill(before,g.parcels,sample.X,sample.Z,false);
+        VergeGrowthAppearance.Fill(after,g.parcels,sample.X,sample.Z,true);
+        Check(before.Count>=3&&before.Count<=VergeGrowthAppearance.FullCap&&after.Count<=VergeGrowthAppearance.EconomyCap,"same actual plan quality caps");
+        for(int i=0;i<after.Count;i++)
+            Check(before[i].Id==after[i].Id&&VergeGrowthAppearance.Safe(after[i],g.parcels),"economy reuses stable safe curb locations");
+        Check(before.Exists(p=>p.Id==sample.Id)&&VergeGrowthAppearance.Stage(g.day)==0,"fresh run starts clear at real site");
+        g.enemies.Clear();g.Advance(4*1440);
+        Check(g.day==5&&VergeGrowthAppearance.Stage(g.day)==1,"actual elapsed fourth night sprouts");
+        g.Advance(9*1440);
+        Check(g.day==14&&VergeGrowthAppearance.Stage(g.day)==2,"actual second week adds curb growth");
+        g.Advance(16*1440);
+        Check(g.day==30&&VergeGrowthAppearance.Stage(g.day)==3,"actual month reaches the bounded mature stage");
+        VergeGrowthAppearance.Fill(after,g.parcels,sample.X,sample.Z,false);
+        for(int i=0;i<after.Count;i++)Check(before[i].Id==after[i].Id,"time does not move the base curb positions");
+        Check(VergeGrowthAppearance.Stage(3650)==3&&VergeGrowthAppearance.Tufts(3,CountySeason.Winter)<VergeGrowthAppearance.Tufts(3,CountySeason.Summer)&&
+            VergeGrowthAppearance.Height(3,CountySeason.Winter)<VergeGrowthAppearance.Height(3,CountySeason.Autumn),"mature bound and winter dormant visual");
+        Check(VergeGrowthAppearance.Tufts(VergeGrowthAppearance.Stage(1),CountySeason.Winter)==0,"calendar season cannot impersonate elapsed survival time");
+        VergeGrowthAppearance.Fill(after,g.parcels,-32,0,false);Check(after.Count==0,"retire the render mesh outside actual streets");
+        Console.WriteLine("Verge growth: stable clear curb spots and economy subset, actual survival-day 5/14/30 progression, seasonal dormancy and no off-road placement passed");
+    }
     static void GasStationFront()
     {
         var g=new Expedition{scares=false};
@@ -222,7 +248,7 @@ public static class WorldChecks
     }
     public static void Run()
     {
-        GasStationFront();
+        GasStationFront();RoadVergeGrowth();
         BirchGroundLitter();
         BlackridgeService();
         CollectorDetail();

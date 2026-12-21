@@ -18,6 +18,7 @@ namespace Greywood
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
+        public Material VergeGrowthFinish(CountySeason season)=>Surface("RoadVerges", (int)season);
         public Material GasStopFinish(int piece)=>Surface("GasStop",piece);
         public Material WillowYardFinish(int piece)=>Surface("WillowYard",piece);
         public Material HealthyHair(string name)=>Surface(name,0);
@@ -114,6 +115,9 @@ namespace Greywood
                     map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
                         variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
                     color=0xcdbda8;break;
+                case "RoadVerges":
+                    map="roadside_weed_rgba";cut=true;gloss=.08f;
+                    color=variant switch {1=>0xdfc099,2=>0xc3aa81,3=>0xe0eac2,_=>0xd9e6b6};break;
                 case "GasStop":
                     map=variant==4?"plastered_wall_02":"rusty_painted_metal";
                     color=variant switch {0=>0x8c8c7b,1=>0x94554b,2=>0xb29c75,3=>0x403e39,_=>0x9b8c6d};
@@ -229,7 +233,7 @@ namespace Greywood
                 return tex;
             }
             var baseMap=Load(map);
-            var normal=map==null?null:Load(key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
+            var normal=map==null||key=="RoadVerges"?null:Load(key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
             if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
             int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
             if(!templates.TryGetValue(flags,out var template))
