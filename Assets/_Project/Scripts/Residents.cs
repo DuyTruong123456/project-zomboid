@@ -334,6 +334,7 @@ namespace Greywood
                 }
             }
             FinishCompanionAlert(dt);
+            CompanionCareAdvice(dt);
         }
     }
 }

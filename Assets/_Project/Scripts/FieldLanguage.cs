@@ -78,6 +78,13 @@ namespace Greywood
             ["Battery lure stopped"]="Đã tắt radio đánh lạc hướng",
             ["Wait for the stair flight to clear • step back"]="Chờ cầu thang thông thoáng • lùi lại",
             ["We should fall back"]="Ta nên rút lui",
+            ["You need to stop that bleeding"]="Bạn cần cầm máu",
+            ["Let's get you somewhere safe"]="Ta nên tìm chỗ an toàn cho bạn",
+            ["You should drink some water"]="Bạn nên uống chút nước",
+            ["You need a rest"]="Bạn cần nghỉ ngơi",
+            ["We should find something to eat"]="Ta nên tìm chút gì để ăn",
+            ["Let's slow down for a while"]="Ta đi chậm lại một lúc nhé",
+
             ["Infected around the corner"]="Có xác sống sau góc khuất",
             ["Needs water"]="Cần nước",
             ["Needs a rest"]="Cần nghỉ",

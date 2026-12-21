@@ -4124,6 +4124,9 @@ namespace Greywood
                 Enter(g);zoom=5.4f;yield return Capture("CompanionSawCornerThreat",.15f);bool old=prefs.vi;prefs.vi=true;yield return Capture("CompanionThreatVietnamese",.15f);prefs.vi=old;
                 g=CompanionAlertChecks.CornerScene();p=g.camp.people[0];p.morale=20;g.Step(0,0,false,false,false,.05f);Require(g.notice=="Linh • We should fall back"&&p.order==Order.Follow,"real low-morale request respects order");
                 Enter(g);yield return Capture("CompanionRetreatRequest",.15f);
+                g=CompanionAlertChecks.CareScene();Enter(g);g.noticeTime=0;g.Step(0,0,false,false,false,.05f);
+                Require(g.notice=="Linh • You should drink some water"&&g.camp.people[0].order==Order.Follow,"actual bonded follower reacts to real nearby player thirst");
+                yield return Capture("CompanionActualCareAdviceEN",.12f);prefs.vi=true;yield return Capture("CompanionActualCareAdviceVI",.12f);prefs.vi=old;
                 Debug.Log("Companion alert smoke PASS: actual occluded-threat communication, bilingual alert, frightened request and preserved orders");inRun=false;Application.Quit();yield break;
             }
             if(mealFreshnessSmoke)
