@@ -1,0 +1,70 @@
+using System.Collections.Generic;
+namespace Greywood
+{
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight }
+    public readonly struct ObjectiveInboxEntry
+    {
+        public readonly ObjectiveInboxKind Kind;
+        public readonly string Title,Status;
+        public readonly bool Tracked,Urgent;
+        public readonly int Hours,Count,Selection;
+        public ObjectiveInboxEntry(ObjectiveInboxKind kind,string title,string status,bool tracked=false,bool urgent=false,int hours=-1,int count=1,int selection=0)
+        {Kind=kind;Title=title;Status=status;Tracked=tracked;Urgent=urgent;Hours=hours;Count=count;Selection=selection;}
+    }
+    // Read-only summary of real, already-open notebook objectives. The inbox
+    // never reveals a hidden incident or pays/advances/tracks anything.
+    public static class ObjectiveInbox
+    {
+        public static string InitialChapter(int index)=>index switch
+        {0=>"Clinic supplies",1=>"Safe return",2=>"Survive the night",3=>"Signal for help",_=>"Clean water"};
+        public static List<ObjectiveInboxEntry> Build(Expedition g)
+        {
+            var rows=new List<ObjectiveInboxEntry>();
+            bool Tracked(int subject)=>!g.HasPin&&!g.HasGuide&&g.tracking==subject;
+            if(g.MedicalAppealActive&&g.MedicalPatient!=null)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Medical,"Medical appeal",g.MedicalAppealLabel,Tracked(Expedition.MedicalAppealTracking),true,selection:9));
+            var courier=g.CourierIncidentSelected;
+            int calls=0;
+            foreach(var p in g.camp.people)
+                if(g.CourierIncidentOpen(p))calls++;
+            if(calls>0)
+            {
+                var open=g.CourierIncidentOpen(courier)?courier:g.camp.people.Find(g.CourierIncidentOpen);
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Courier,"Roadside distress",g.CourierIncidentLabel(open),
+                    Tracked(Expedition.CourierMissionTracking)&&g.CourierIncidentOpen(courier),open.courierIncident==Expedition.CourierNeedsAid,count:calls,selection:5));
+            }
+            if(g.RainMissionActive)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Storm,"The storm aid call",g.rainMission==2?"RETURN":"Active",
+                    Tracked(Expedition.RainMissionTracking),g.rainMission==1&&g.RainMissionHours<=2,g.rainMission==1?g.RainMissionHours:-1,selection:4));
+            if(g.CommunityAidActive&&g.CommunityAidBase!=null)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Community,"Community aid",g.CommunityAidLabel,
+                    Tracked(Expedition.CommunityAidTracking),g.CommunityAidHours<=2,g.CommunityAidHours,selection:7));
+            if(g.PumpBlackoutActive)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Pump,"Pump blackout relief",g.PumpBlackoutLabel,
+                    Tracked(Expedition.BlackoutMissionTracking),selection:6));
+            if(g.RaidRecoveryActive)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Raid,"Raid recovery","Active",Tracked(Expedition.RaidRecoveryTracking),selection:8));
+            if(g.FlightReliefActive)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Flight,"Grounded flight relief",g.FlightReliefReady?"RETURN":"Active",Tracked(Expedition.FlightReliefTracking),selection:10));
+            if(g.ActiveFieldLead!=0)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FieldLead,Expedition.FieldLeadName(g.ActiveFieldLead),g.FieldLeadReady?"RETURN":"Active"));
+            if(g.PersonalStoryActive)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Personal,g.PersonalStoryTitle,g.PersonalStoryStage==3?"RETURN":"Active",Tracked(Expedition.PersonalStoryTracking)));
+            int chapter=g.CampaignChapter;
+            if(chapter>=0&&chapter<9)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Campaign,chapter<5?InitialChapter(chapter):Expedition.CampaignTitle(chapter),
+                    chapter==8?"RETURN":"Active",Tracked(0),selection:chapter<5?chapter:chapter-5));
+            // Urgent rows first, then all time-limited calls, then return-ready
+            // reports, then the remaining original stable input order.
+            var ordered=new List<ObjectiveInboxEntry>(rows.Count);
+            foreach(var row in rows)if(row.Urgent)ordered.Add(row);
+            foreach(var row in rows)if(!row.Urgent&&row.Hours>=0)ordered.Add(row);
+            foreach(var row in rows)if(!row.Urgent&&row.Hours<0&&row.Status=="RETURN")ordered.Add(row);
+            foreach(var row in rows)if(!row.Urgent&&row.Hours<0&&row.Status!="RETURN")ordered.Add(row);
+            return ordered;
+        }
+        public static bool IsChronicle(ObjectiveInboxEntry entry,int campaignChapter)=>
+            entry.Kind!=ObjectiveInboxKind.Personal&&entry.Kind!=ObjectiveInboxKind.FieldLead&&
+            (entry.Kind!=ObjectiveInboxKind.Campaign||campaignChapter>=5);
+    }
+}

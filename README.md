@@ -2,7 +2,7 @@
 
 Open **Builds/After the Fall.app** in Finder and choose **New game**, then select a slot. The highlighted slot is the destination. Checkpoints mode allows you to load a checkpoint after death. One life ends that survivor’s run on death. An occupied slot prompts before replacement.
 
-[Field interface, controls and test evidence](Docs/FieldInterface.md)
+[Field interface, controls and test evidence](Docs/FieldInterface.md) · [Updated player guide: six backgrounds, skills, missions and survival](Docs/PlayerGuide-Dec21.md)
 
 ## Drive and explore
 

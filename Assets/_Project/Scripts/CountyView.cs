@@ -415,7 +415,7 @@ namespace Greywood
             }
             else if(p.bulb)
             {
-                p.bulb.enabled=s.on && (f is Fixture.Generator or Fixture.Sink || o.house.Power);
+                p.bulb.enabled=game.RadioLureActive(o)||s.on && (f is Fixture.Generator or Fixture.Sink || o.house.Power);
                 p.bulb.transform.position=pos+Vector3.up*(f==Fixture.Lamp?1.62f:.62f)+q*Vector3.forward*.31f;
                 p.bulb.intensity=f==Fixture.Lamp?(game.Night?7.2f:4):f==Fixture.Sink?.25f:.8f+.2f*Mathf.Sin(clock*17);
                 p.bulb.range=f==Fixture.Lamp?(game.Night?8.5f:6):p.bulb.range;

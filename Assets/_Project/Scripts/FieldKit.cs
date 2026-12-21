@@ -244,7 +244,8 @@ namespace Greywood
             { choice=(choice+1)%choices.Count;placeSlot=-1;return; }
             var s=o.state;
             string state=s.boarded?"Barricaded":s.broken?"Broken":s.locked?"Locked":s.open?"Open":s.on?"On":o.Container||o.Passage?"Closed":"Ready";
-            if(o.Passage)state=Tr(state)+"    •    "+(s.boarded?s.barricadeIntegrity:s.condition)+"% integrity";
+            if(game.RadioLureActive(o))state=Tr("Battery lure active");
+            else if(o.Passage)state=Tr(state)+"    •    "+(s.boarded?s.barricadeIntegrity:s.condition)+"% integrity";
             else if(o.house!=null)state=Tr(state)+"    •    "+Tr(o.house.Power?"Powered":"No mains");
             if(o.Container && s.open && s.searched || o.kind==Fixture.Table && s.stock>0)
             {

@@ -10,6 +10,10 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool flightReliefSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-flightReliefSmoke");
+            bool radioLureSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-radioLureSmoke");
+            bool streetWeatherSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-streetWeatherSmoke");
+            bool objectiveInboxSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-objectiveInboxSmoke");
             bool medicalAppealSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-medicalAppealSmoke");
             bool mapIndexSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mapIndexSmoke");
             bool stairTrafficSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-stairTrafficSmoke");
@@ -95,7 +99,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             smoke=true;
             string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");
@@ -128,6 +132,78 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(flightReliefSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Flight relief smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=720};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.camp.claimed=true;g.camp.nextRaid=99;
+                var term=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
+                var radio=term.items.Find(o=>o.label==Parcel.AirportDispatch);var manifest=cabin.items.Find(o=>o.label==Parcel.CabinManifest);var pouch=cabin.items.Find(o=>o.label=="Cabin first-aid pouch");var bulkhead=cabin.items.Find(o=>o.label==Parcel.CockpitDoor);var notes=cabin.items.Find(o=>o.label==Parcel.PilotLog);var kit=cabin.items.Find(o=>o.label=="Cockpit emergency kit");
+                void At(float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();Present();}
+                void Use(Fitting o,string action){Require(o!=null,"actual airport fixture");At(o.X,o.Z-.65f);g.Act(o,action);}
+                void Target(Fitting o){Require(g.Destination(out float x,out float z)&&x==o.X&&z==o.Z,"actual airport target "+o.label);}
+                void Search(Fitting o){Use(o,"Open");Use(o,"Search");g.Travel(4);Require(o.state.open&&o.state.searched,"actual finite search");}
+                Require(!g.TrackFlightRelief()&&!ObjectiveInbox.Build(g).Exists(q=>q.Kind==ObjectiveInboxKind.Flight),"no hidden flight quest");
+                Use(radio,Parcel.AirportBroadcast);Require(!g.airportBroadcast&&!g.FlightReliefActive,"actual unpowered refusal");
+                Use(bulkhead,"Release");Require(bulkhead.Solid,"original physical lock");
+                Use(term.Find(Fixture.Panel),"Switch on");int marks=g.marks.Count;Use(radio,Parcel.AirportBroadcast);Require(g.FlightReliefActive&&g.FlightReliefStep==1&&g.marks.Count==marks+1,"real powered call and original marker");
+                Enter(g);yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"native Journal key");
+                objectiveInboxOpen=true;var row=ObjectiveInbox.Build(g).Find(q=>q.Kind==ObjectiveInboxKind.Flight);int beforeTrack=g.tracking;OpenObjectiveInboxEntry(row);
+                Require(chronicleChoice==10&&g.tracking==beforeTrack,"inbox opens real flight details without auto-tracking");
+                yield return Capture("FlightReliefInbox",.15f);Require(g.TrackFlightRelief(),"explicit actual track");Show(ScreenMode.Play);
+                Target(manifest);Use(manifest,"Inspect");Require(g.FlightReliefStep==2,"real cabin manifest");Target(pouch);Search(pouch);int bandages=g.bag.Count(Item.Bandage);Use(pouch,"Take");Require(pouch.state.stock==1&&g.bag.Count(Item.Bandage)==bandages+1&&g.FlightReliefStep==3,"true finite cabin bandage");
+                Target(bulkhead);Use(bulkhead,"Release");Require(!bulkhead.Solid&&g.FlightReliefStep==4,"actual cockpit release");Target(notes);Use(notes,"Inspect");Require(g.FlightReliefStep==5,"real recorder");
+                Target(kit);Search(kit);Use(kit,"Take");Require(g.FlightReliefReady&&kit.state.stock==1,"actual finite cockpit medical kit");yield return Capture("FlightReliefCockpit",.12f);
+                Require(ObjectiveInbox.Build(g).Exists(q=>q.Kind==ObjectiveInboxKind.Flight&&q.Status=="RETURN")&&g.FileFlightRelief(true)=="Return to a safe claimed settlement depot","actual return instruction and remote refusal");
+                string path=Path.Combine(output,"flight-relief-smoke.json");try{Require(SaveSlots.Write(path,g),"synthetic return-ready save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.FlightReliefReady&&copy.FlightRecoveredBandages==1&&copy.FlightRecoveredKits==1,"actual source depletion persists");}finally{if(File.Exists(path))File.Delete(path);}
+                At(0,0);g.selectedCamp=0;int locker=g.locker.Count(Item.Bandage),pack=g.bag.Count(Item.Bandage),skill=g.MissionSkillPoints;
+                Require(g.FileFlightRelief(true)=="Flight report filed • Bandage donated"&&g.bag.Count(Item.Bandage)==pack-1&&g.locker.Count(Item.Bandage)==locker+1&&g.MissionSkillPoints==skill&&!g.FlightReliefActive&&g.FileFlightRelief(true)=="Flight report already filed","real donation choice, no duplicate reward");Require(!ObjectiveInbox.Build(g).Exists(q=>q.Kind==ObjectiveInboxKind.Flight),"closed flight removed from index");
+                Show(ScreenMode.Journal);chroniclePage=true;chronicleChoice=10;bool old=prefs.vi;prefs.vi=true;yield return Capture("FlightReliefDonatedVietnamese",.15f);prefs.vi=old;
+                Debug.Log("Flight relief smoke PASS: actual powered broadcast, original cockpit, finite cabin/cockpit evidence, explicit tracking, real depot donation, once-only closure");inRun=false;Application.Quit();yield break;
+            }
+            if(radioLureSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Radio lure smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=RadioLureChecks.MercyReceiver(out var radio);int battery=g.bag.Count(Item.Cell);int pulses=0;float px=0,pz=0;
+                g.Sound=(name,x,z)=>{if(name=="interference"){pulses++;px=x;pz=z;}};
+                var walker=new Infected(9941,radio.X+2.3f,radio.Z+.25f){level=g.level};g.enemies.Add(walker);int hp=walker.hp;
+                g.Act(radio,"Start battery lure");Require(g.RadioLureActive(radio)&&g.bag.Count(Item.Cell)==battery-1&&pulses==0,"actual single battery finite delayed lure");
+                for(int i=0;i<15;i++)g.TickClock(.05);
+                Require(pulses==1&&px==radio.X&&pz==radio.Z&&walker.intent==Intent.Investigate&&walker.tx==radio.X&&walker.tz==radio.Z&&walker.hp==hp,"actual radio cue redirects hearing without damage");
+                g=RadioLureChecks.MercyReceiver(out radio);battery=g.bag.Count(Item.Cell);Enter(g);zoom=4.8f;g.Act(radio,"Start battery lure");Present();
+                yield return Capture("MercyBatteryLure",.12f);Require(g.RadioLureActive(radio)&&g.bag.Count(Item.Cell)==battery-1,"actual active upper radio");Require(chunks.TryGetValue(radio.house.below.id,out var c),"actual upper radio streamed");
+                var prop=c.props.Find(q=>q.o==radio);Require(prop?.bulb!=null&&prop.bulb.enabled,"actual receiver light indicates active lure");bool old=prefs.vi;prefs.vi=true;yield return Capture("MercyBatteryLureVI",.15f);prefs.vi=old;
+                g.Act(radio,"Stop battery lure");Present();yield return null;Require(!g.RadioLureActive(radio)&&g.bag.Count(Item.Cell)==battery-1&&!prop.bulb.enabled,"stopped radio no refund and light off");
+                Debug.Log("Radio lure smoke PASS: one real cell, delayed actual radio sound and fair AI priority, existing ward renderer and finite stop");inRun=false;Application.Quit();yield break;
+            }
+            if(streetWeatherSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Street weather smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,day=1,minutes=450,X=8,Z=6,CameraX=8,CameraZ=6};g.enemies.Clear();g.Refresh(true);Enter(g);zoom=6.4f;
+                bool oldEco=economy,oldQuiet=prefs.quietCamera;economy=false;prefs.quietCamera=false;Present();
+                var mats=System.Linq.Enumerable.SelectMany(terrainRoot.GetComponentsInChildren<Renderer>(true),r=>r.sharedMaterials);
+                var asphalt=System.Linq.Enumerable.First(mats,m=>m&&m.name=="worn_asphalt");var pavement=System.Linq.Enumerable.First(mats,m=>m&&m.name=="concrete_pavement_02");var stripe=System.Linq.Enumerable.First(mats,m=>m&&m.name=="Stripe");
+                var color=stripe.GetColor("_BaseColor");var asphaltMap=asphalt.mainTexture;
+                Require(g.Raining&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.55f)<.001f&&Mathf.Abs(pavement.GetFloat("_Smoothness")-.38f)<.001f,"actual wet shared asphalt and pavement finishes");
+                yield return Capture("WetGreywoodStreet",.15f);
+                prefs.quietCamera=true;Present();Require(Mathf.Abs(asphalt.GetFloat("_Smoothness")-.43f)<.001f,"subdued wet gloss");prefs.quietCamera=false;
+                g.minutes=600;Present();Require(!g.Raining&&StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Damp&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.37f)<.001f,"actual residual damp");
+                yield return Capture("DampGreywoodStreet",.15f);
+                g.minutes=650;Present();Require(StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Dry&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.28f)<.001f&&stripe.GetColor("_BaseColor")==color&&asphalt.mainTexture==asphaltMap,"dry restored, marking and texture unchanged");
+                yield return Capture("DryGreywoodStreet",.15f);economy=oldEco;prefs.quietCamera=oldQuiet;
+                Debug.Log("Street weather smoke PASS: real Greywood shared asphalt/pavement rain, damp and dry visual materials, reduced motion and unchanged markings");inRun=false;Application.Quit();yield break;
+            }
+            if(objectiveInboxSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Objective inbox smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual survivor selection");g.enemies.Clear();g.Kit=true;g.Done=true;g.camp.claimed=true;g.camp.nextRaid=99;
+                Require(g.StartFieldLead(Expedition.RangerLead),"actual accepted field lead");g.tracking=0;
+                Enter(g);yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"native Journal keyboard");yield return Capture("ObjectiveInboxRadioLog",.12f);
+                var rows=ObjectiveInbox.Build(g);Require(rows.Exists(q=>q.Kind==ObjectiveInboxKind.Personal)&&rows.Exists(q=>q.Kind==ObjectiveInboxKind.FieldLead)&&!rows.Exists(q=>q.Kind==ObjectiveInboxKind.Flight||q.Kind==ObjectiveInboxKind.Medical),"known opened actual objectives only");
+                objectiveInboxOpen=true;int tracked=g.tracking,pin=g.pin,guide=g.guideTracking;var personal=rows.Find(q=>q.Kind==ObjectiveInboxKind.Personal);OpenObjectiveInboxEntry(personal);
+                Require(personalPage&&g.tracking==tracked&&g.pin==pin&&g.guideTracking==guide,"open actual personal notebook without changing target");
+                yield return Capture("ObjectiveInboxPersonal",.15f);Require(g.TrackPersonalStory(),"explicit actual track");bool old=prefs.vi;prefs.vi=true;yield return Capture("ObjectiveInboxTrackedVI",.15f);prefs.vi=old;
+                Debug.Log("Objective inbox smoke PASS: actual discovered/accepted personal and field objectives, hidden events absent, read-only navigation, explicit tracking, EN/VI");inRun=false;Application.Quit();yield break;
             }
             if(medicalAppealSmoke)
             {
@@ -1478,11 +1554,19 @@ namespace Greywood
                 Require(clearSpot,"real line of sight");
                 Vector2 beam=new Vector2(shadeEnemy.x-g.X,shadeEnemy.z-g.Z).normalized;
                 g.FaceX=beam.x;g.FaceZ=beam.y;g.battery=100;
-                yield return KeyTap(Key.F);
+                yield return KeyUntil(Key.F,()=>g.flashlight);
+                float firstShieldDeadline=Time.realtimeSinceStartup+.65f;
+                while(g.flashlight&&!shadeEnemy.ShadeShield&&Time.realtimeSinceStartup<firstShieldDeadline)
+                {
+                    // Keep the controlled aim on the actual moving actor while
+                    // waiting for a real simulation frame after the input.
+                    beam=new Vector2(shadeEnemy.x-g.X,shadeEnemy.z-g.Z).normalized;g.FaceX=beam.x;g.FaceZ=beam.y;
+                    yield return null;
+                }
                 Require(g.flashlight&&shadeEnemy.ShadeShield,"actual flashlight input repels Shade");
                 yield return Capture("ShadeFlashlightShield",.12f);
                 Require(GameObject.Find("Shade faded beanie")!=null&&shadeEnemy.shadeCooldown>0,"actual distinct skinned outfit and cooldown");
-                yield return KeyTap(Key.F);g.FaceX=-beam.x;g.FaceZ=-beam.y;
+                yield return KeyUntil(Key.F,()=>!g.flashlight);Require(!g.flashlight,"actual light switches off");g.FaceX=-beam.x;g.FaceZ=-beam.y;
                 float shadeDeadline=Time.realtimeSinceStartup+3;
                 while(shadeEnemy.ShadeShield&&Time.realtimeSinceStartup<shadeDeadline)yield return null;
                 Require(!shadeEnemy.ShadeShield&&shadeEnemy.shadeCooldown>0,"retreat ends without stun lock");

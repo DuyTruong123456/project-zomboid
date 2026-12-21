@@ -160,7 +160,7 @@ namespace Greywood
         public void TickClock(double seconds)
         {
             if(seconds<=0 || health<=0)return;
-            TickScrap(seconds);TickSkillPointNotice(seconds);AdvanceMinutes(seconds*(1440/DaySeconds));
+            TickScrap(seconds);TickSkillPointNotice(seconds);AdvanceMinutes(seconds*(1440/DaySeconds));TickRadioLure();
         }
         public bool hardcore,flashlight;
         public string notice="";
@@ -184,6 +184,7 @@ namespace Greywood
             minutes=Math.Min(1439.99988f,(float)exact);
             clockResidual=exact-minutes;
             float amount=(float)delta;
+            ExpireRadioLure();
             foreach(var c in changes)
                 if(c.expires>0 && c.on && day*1440+minutes>=c.expires)
                 {

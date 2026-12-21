@@ -46,6 +46,7 @@ namespace Greywood
             if(kind==Fixture.Drop) { yield return "Pick up";yield break; }
             if(kind==Fixture.Radio && label==Parcel.DispatchRadio){yield return "Broadcast";yield break;}
             if(kind==Fixture.Radio && label==Parcel.AirportDispatch){yield return Parcel.AirportBroadcast;yield break;}
+            if(g.RadioLureActive(this)){yield return "Stop battery lure";yield return "Inspect";yield break;}
             if(id==RailYard.Signal)
             {
                 yield return "Test freight signal";yield return "Inspect";yield break;
@@ -93,6 +94,7 @@ namespace Greywood
                 case Fixture.TV:case Fixture.Radio:case Fixture.Lamp:case Fixture.Panel:yield return s.on?"Switch off":"Switch on";break;
             }
             if(kind==Fixture.Radio && s.on) yield return "Tune";
+            if(g.BatteryRadio(this)&&!s.on)yield return "Start battery lure";
             if(kind is Fixture.Chair or Fixture.Sofa or Fixture.Table or Fixture.Box)
             {yield return "Move";yield return "Dismantle";}
             yield return "Inspect";
@@ -161,7 +163,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreSkillPoints();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreFlightRelief();RestoreSkillPoints();RestoreRadioLure();return true;
         }
         void ApplyLegacySites()
         {
@@ -370,6 +372,8 @@ namespace Greywood
                     s.on=true;
                     if(o.kind is Fixture.Radio or Fixture.TV){Noise(o.X,o.Z,15,"interference");Tell("Emergency broadcast • Avoid the southeast cordon");LogEntry(notice);}
                     break;
+                case "Start battery lure":StartRadioLure(o);return;
+                case "Stop battery lure":StopRadioLure(o);return;
                 case "Broadcast":PoliceRadio(o);return;
                 case "Charge water main":ChargeFireMain(o);return;
                 case "Tune":

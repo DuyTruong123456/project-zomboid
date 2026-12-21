@@ -161,6 +161,25 @@ namespace Greywood
             }
             return root;
         }
+        StreetSurfaceCondition streetCondition=(StreetSurfaceCondition)(-1);
+        bool streetSubdued;
+        public void StreetWeather(StreetSurfaceCondition condition,bool subdued)
+        {
+            if(streetCondition==condition&&streetSubdued==subdued)return;
+            streetCondition=condition;streetSubdued=subdued;
+            // Two shared texture/normal finishes already used by every actual
+            // Street model. No new meshes, renderer scans or surface instances.
+            void Apply(string key,int baseline,bool asphalt)
+            {
+                if(!finishes.TryGetValue((key,0),out var mat))return;
+                Color dry=ColorOf(baseline);float shade=StreetWeatherAppearance.Shade(condition,asphalt);
+                mat.SetColor("_BaseColor",new Color(dry.r*shade,dry.g*shade,dry.b*shade,dry.a));
+                mat.SetFloat("_Smoothness",StreetWeatherAppearance.Gloss(condition,asphalt,subdued));
+                mat.SetFloat("_BumpScale",StreetWeatherAppearance.Bump(condition));
+            }
+            Apply("worn_asphalt",0x939797,true);
+            Apply("concrete_pavement_02",0xb9b1a8,false);
+        }
         public void LightLamps(float strength)
         {
             var amber=new Color(3.8f,2.28f,.9f)*strength;

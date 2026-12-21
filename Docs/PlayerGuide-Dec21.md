@@ -1,0 +1,62 @@
+# After the Fall — player guide, December 21
+
+This is a spoiler-light guide to the verified Mac game. Open `Builds/After the Fall.app`. Keep an existing save slot if you want to continue it; a new background only applies when you start a new game. Choose English or Tiếng Việt in the main/pause language setting. The current Mac milestone and exact verification results are recorded in [CHANGELOG](CHANGELOG.md).
+
+## Choose a story and a playstyle
+
+There are six starting backgrounds. All begin at the Greywood shelter and can follow the shared county story; each also has an optional personal chain connected to existing places:
+
+- **Morgan**, the county survivor: a balanced start and the final roll call at Willow Academy.
+- **Mara Bell**, clinic aide: first-aid experience and more medical supplies, with a personal trail to Mercy Hospital.
+- **Eli Mercer**, rail technician: workshop experience, scrap and planks, with a story at Sawtooth freight.
+- **Noa Vale**, forest surveyor: trailcraft experience and a wilderness kit, with a route through Reedwater and the ranger's notebook.
+- **Inez Shaw**, projectionist: workshop experience and batteries, with a story in Regent Cinema.
+- **Calder Reed**, fire responder: care experience and medical/water supplies, with a story at the fire station.
+
+The personal stories reward three skill points once when you return safely and file the actual report. The map and Journal's Personal page help follow the next real step. You can still discover and complete the shared campaign with any survivor.
+
+## Skills and progression
+
+Open **H → Skills** (Nhân vật → Kỹ năng). Discover real districts and landmarks to earn skill points; actual completed missions and filed reports award more. Revisiting, reloading or merely selecting a mission does not give extra points.
+
+The original three skills (Trailcraft, First Aid, Workshop) still improve through meaningful use. Spend the same finite point balance on permanent talents, including Endurance and Scavenging in the Specializations tab. Endurance lowers sprint stamina expenditure; Scavenging reduces actual timed container search duration without changing loot. Each path has three capped ranks, costing 3, 5 and 7 points. Choose the builds that suit how you play.
+
+## Read the changing world
+
+Open **J** for the Journal, **M** for the county map. The Chronicle's pages contain both the shared story and triggered events. The map's Known places tab only shows places you actually know, applicable active targets, your camps and notes; selecting a place centers the map without changing your objective.
+
+- Medical and community calls arise from real resident problems. A starving community needs finite food; a thirsty one needs clean water. A severely injured resident must actually be treated. Supplying a settlement or running a real courier consumes actual stock.
+- Automatic relief is **off by default**. It can be enabled separately at a safe claimed settlement. The policy leaves local food/water reserves, requires safe gates and a healthy helper, and sends a real courier rather than transferring cargo magically.
+- Pump blackout calls require that the water network really ran out of fuel. Bringing fuel alone is not the end: real water service must resume.
+- Roadside distress uses actual injured or lost couriers. Post-raid recovery uses actual damage after an existing raid.
+- The grounded flight story starts at the genuinely powered airfield evacuation radio. Follow the original cabin and cockpit, recover finite evidence and supplies, and choose whether to file the report alone or deposit one real bandage at a safe claimed settlement. The open-objectives list in the Journal can open already-known active missions without changing which one you track.
+- A recovered hospital or pump displays its actual current condition; a powered but blocked service is not ready.
+- Rooftop/floor movement and NPC following use real continuous staircase movement. If opposing stair traffic blocks a narrow flight, wait or step back so the incoming actor can leave its landing. You do not need to teleport between floors.
+
+## Survival and exploration tips
+
+- **Tab** opens the pack; **E** uses the focused nearby object and **Q/More** opens its other actions. Search an actual container before taking its finite contents.
+- Prepared meals age individually. Old meals do not become fresh when you cook a new one. Inspect freshness before eating or shifting food into lockers and vehicles.
+- The companion formation keeps teammates physically nearby. If someone warns you about a real infected around a corner or asks to retreat, pay attention. Wounded followers may physically fall back; treat them with your actual supplies.
+- Rain and pond conditions change over time. Get indoors or dry off after exposure; a wet wooded shoreline and muddy paths can affect movement. Reduce motion / economy settings reduce purely decorative wind movement. Streets stay visually damp for a while after actual rain.
+- A reachable ordinary idle radio may be used as a temporary, non-damaging **battery lure** through its optional action menu. It spends a real battery and draws existing infected with game sound; normal emergency broadcasts remain separate.
+- Windows and doors can actually break, and boarded passages have separate condition. Real repairs require resources; broken vehicle windows and lights reflect actual condition too.
+- A settlement's infrastructure and residents must be maintained. Recovery is a continuing simulation, not a static map label.
+
+## Mac controls
+
+| Key | In-game use |
+|---|---|
+| WASD | Movement; walk normally into real stairs and reverse if needed |
+| Shift / C | Sprint / crouch (see live Controls for alternatives) |
+| E / Q | Interact / other available actions |
+| Tab / M / J / H / N | Pack / map / journal / survivor / camp |
+| F | Toggle carried light |
+| V / Y | Push / game-only scrap distraction |
+| X / 1 / 2 / 3 / 4 | Swap held item / quick game slots |
+| R | Reload or vehicle ignition, according to context |
+| Escape / F5 | Pause / save |
+
+Check the in-game Controls page for the definitive bindings and mobile controls. A new game writes to the selected slot; choose a different slot for testing a new origin if you want to retain an existing survivor.
+
+For full developer details see [implementation status](IMPLEMENTATION_STATUS.md), [feature roadmap](FEATURE_ROADMAP.md) and [the changelog](CHANGELOG.md). Each promoted build retains a previous verified Mac app for rollback. The automated synthetic native test sessions do not use or replace your personal saves.

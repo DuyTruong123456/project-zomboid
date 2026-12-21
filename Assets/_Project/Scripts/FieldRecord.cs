@@ -7,8 +7,11 @@ namespace Greywood
         Vector2 radioScroll;
         Expedition radioRun;
         GUIStyle radioBody;
+        bool objectiveInboxOpen;
+        int objectiveInboxPage;
+        Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -29,7 +32,7 @@ namespace Greywood
             yield return new WaitForEndOfFrame();
             portraitCamera.enabled=false;
         }
-        static readonly string[] chapters={"Clinic supplies","Safe return","Survive the night","Signal for help","Clean water","County survey","Clear five walkers"};
+        static readonly string[] chapters={ObjectiveInbox.InitialChapter(0),ObjectiveInbox.InitialChapter(1),ObjectiveInbox.InitialChapter(2),ObjectiveInbox.InitialChapter(3),ObjectiveInbox.InitialChapter(4),"County survey","Clear five walkers"};
         static readonly string[] steps={
             "Enter the clinic east of home. Collect the medical kit from the counter.",
             "Bring the kit inside your shelter and close the front door.",
@@ -50,14 +53,15 @@ namespace Greywood
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
             bool recovery=game.RaidRecoveryActive,newRecovery=recovery&&!observedRaidRecoveryOpen;
             bool medical=game.MedicalAppealActive,newMedical=medical&&!observedMedicalOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical)
+            bool flight=game.FlightReliefActive,newFlight=flight&&!observedFlightOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical;
-                if(newAid||newRecovery||newMedical)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight;
+                if(newAid||newRecovery||newMedical||newFlight)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -82,15 +86,17 @@ namespace Greywood
             }
             }
             if(Button(x+211,653,207,"Map"))Show(ScreenMode.Map);
+            if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=false;objectiveInboxPage=0;}
             float a=x+458;
             Panel(new Rect(a,125,531,592),Tint(0xe2d3b1));
-            if(Button(a+25,137,114,"Radio log",!fieldLeadsOpen&&!guideOpen&&!recoveryOpen,39,15)){fieldLeadsOpen=guideOpen=recoveryOpen=false;}
-            if(Button(a+146,137,119,"Field leads",fieldLeadsOpen&&!guideOpen&&!recoveryOpen,39,15)){fieldLeadsOpen=true;guideOpen=recoveryOpen=false;}
-            if(Button(a+272,137,117,"Trail guide",guideOpen&&!recoveryOpen,39,15)){guideOpen=true;fieldLeadsOpen=recoveryOpen=false;}
-            if(Button(a+396,137,109,"Recovery",recoveryOpen,39,15)){recoveryOpen=true;guideOpen=fieldLeadsOpen=false;recoveryDistrict=County.Zone(game.X,game.Z);}
+            if(Button(a+25,137,114,"Radio log",!fieldLeadsOpen&&!guideOpen&&!recoveryOpen&&!objectiveInboxOpen,39,15)){fieldLeadsOpen=guideOpen=recoveryOpen=objectiveInboxOpen=false;}
+            if(Button(a+146,137,119,"Field leads",fieldLeadsOpen&&!guideOpen&&!recoveryOpen,39,15)){fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=false;}
+            if(Button(a+272,137,117,"Trail guide",guideOpen&&!recoveryOpen,39,15)){guideOpen=true;fieldLeadsOpen=recoveryOpen=objectiveInboxOpen=false;}
+            if(Button(a+396,137,109,"Recovery",recoveryOpen,39,15)){recoveryOpen=true;guideOpen=fieldLeadsOpen=objectiveInboxOpen=false;recoveryDistrict=County.Zone(game.X,game.Z);}
             if(recoveryOpen){RecoveryPanel(a);return;}
             if(guideOpen){TrailGuidePanel(a);return;}
             if(fieldLeadsOpen){FieldLeadsPanel(a);return;}
+            if(objectiveInboxOpen){ObjectiveInboxPanel(a);return;}
             RadioNotebook(a);
 
         }
@@ -106,7 +112,7 @@ namespace Greywood
             radioBody??=new GUIStyle(label){alignment=TextAnchor.UpperLeft,wordWrap=true,fontStyle=FontStyle.Normal,clipping=TextClipping.Clip};
             radioBody.font=label.font;radioBody.fontSize=Mathf.RoundToInt(17*prefs.type);
             radioBody.normal.textColor=Tint(Coal);
-            const float viewportHeight=444, contentWidth=460, textWidth=444;
+            const float viewportHeight=425, contentWidth=460, textWidth=444;
             float contentHeight=0;
             for(int i=0;i<count;i++)
             {
@@ -125,10 +131,56 @@ namespace Greywood
                 y+=heights[i];
             }
             GUI.EndScrollView();
-            if(leaf>0 && Button(a+28,646,153,"Newer")){leaf--;radioScroll=Vector2.zero;}
-            Text(a+225,656,92,(leaf+1)+" / "+pages,17,Coal);
-            if(leaf+1<pages && Button(a+345,646,153,"Older")){leaf++;radioScroll=Vector2.zero;}
+            if(leaf>0 && Button(a+28,620,153,"Newer",false,38)){leaf--;radioScroll=Vector2.zero;}
+            Text(a+225,623,92,(leaf+1)+" / "+pages,17,Coal);
+            if(leaf+1<pages && Button(a+345,620,153,"Older",false,38)){leaf++;radioScroll=Vector2.zero;}
+            int open=ObjectiveInbox.Build(game).Count;
+            if(Button(a+28,668,470,Tr("Open objectives")+"   "+open,true,38,16))
+            {objectiveInboxOpen=true;objectiveInboxPage=0;}
+
         }
+        void ObjectiveInboxPanel(float a)
+        {
+            var rows=ObjectiveInbox.Build(game);
+            objectiveInboxPage=FieldJournalLayout.ClampPage(objectiveInboxPage,rows.Count);
+            Text(a+28,183,475,"Choose an objective to read its details. Tracking only changes when you choose Track.",15,Coal,48);
+            int first=FieldJournalLayout.First(objectiveInboxPage,rows.Count);
+            for(int i=first;i<FieldJournalLayout.End(objectiveInboxPage,rows.Count);i++)
+            {
+                var row=rows[i];float y=233+(i-first)*87;
+                if(Button(a+28,y,475,"",false,79))OpenObjectiveInboxEntry(row);
+                Text(a+42,y+3,447,row.Title,19,Ivory,38);
+                string status=Tr(row.Status)+(row.Tracked?"    •    "+Tr("Tracked"):"")+
+                    (row.Hours>=0?"    •    "+Tr("Hours remaining")+" "+row.Hours:"")+
+                    (row.Count>1?"    •    "+Tr("Open calls")+" "+row.Count:"");
+                Text(a+42,y+43,447,status,16,row.Urgent?0xff8874:Green,28,localize:false);
+            }
+            if(rows.Count==0)Text(a+28,243,475,"No open objectives right now.",18,Coal,65);
+            int pages=FieldJournalLayout.Pages(rows.Count);
+            if(objectiveInboxPage>0&&Button(a+28,620,153,"‹",false,38,22))objectiveInboxPage--;
+            Text(a+225,623,92,(objectiveInboxPage+1)+" / "+pages,17,Coal);
+            if(objectiveInboxPage+1<pages&&Button(a+345,620,153,"›",false,38,22))objectiveInboxPage++;
+            if(Button(a+28,668,470,"Radio log",false,38,16))objectiveInboxOpen=false;
+        }
+        void OpenObjectiveInboxEntry(ObjectiveInboxEntry row)
+        {
+            // Reading a page never changes the active tracked objective or its pin.
+            if(row.Kind==ObjectiveInboxKind.FieldLead)
+            {fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=false;return;}
+            if(row.Kind==ObjectiveInboxKind.Personal)
+            {personalPage=true;return;}
+            personalPage=false;chroniclePage=ObjectiveInbox.IsChronicle(row,game.CampaignChapter);
+            if(chroniclePage)
+            {
+                chronicleChoice=row.Selection;
+                // A prior closed courier may be selected. Reuse the existing
+                // explicit notebook reader navigation only when no courier is tracked.
+                if(row.Kind==ObjectiveInboxKind.Courier&&game.tracking!=Expedition.CourierMissionTracking)
+                    for(int i=0;i<game.CourierIncidentCount&&!game.CourierIncidentOpen(game.CourierIncidentSelected);i++)game.NextCourierIncident();
+            }
+            else taskIndex=row.Selection;
+        }
+
         void DrawChronicleRows(float x,System.Collections.Generic.List<(string state,string title)> rows)
         {
             chronicleChoice=FieldJournalLayout.ClampEntry(chronicleChoice,rows.Count);
@@ -175,7 +227,11 @@ namespace Greywood
             rows.Add((raidState,"Raid recovery"));
             string medicalState=game.MedicalAppealActive&&game.tracking==Expedition.MedicalAppealTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.MedicalAppealLabel;
             rows.Add((medicalState,"Medical appeal"));
+            string flightState=game.flightReliefResolution!=0?"Done":game.FlightReliefActive?
+                game.tracking==Expedition.FlightReliefTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":"Unheard";
+            rows.Add((flightState,"Grounded flight relief"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==10){FlightReliefNotebook(x);return;}
             if(chronicleChoice==9){MedicalAppealNotebook(x);return;}
             if(chronicleChoice==8){RaidRecoveryNotebook(x);return;}
             if(chronicleChoice==7){CommunityAidNotebook(x);return;}
@@ -209,6 +265,26 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void FlightReliefNotebook(float x)
+        {
+            Text(x,402,410,"GROUNDED FLIGHT RELIEF",18,Gold,28);
+            Text(x,432,410,game.FlightReliefObjective,17,Gold,34);
+            Text(x,470,405,game.FlightReliefInstruction,16,Ivory,94);
+            if(game.flightReliefResolution!=0&&game.Base(game.flightReliefReportBase) is Settlement baseFiled)
+                Text(x,570,405,baseFiled.Name,16,Green,28,localize:false);
+            if(game.FlightReliefActive)
+            {
+                Text(x,565,405,Tr("Bandage")+" "+game.FlightRecoveredBandages+"/2  •  "+Tr("Med kit")+" "+game.FlightRecoveredKits+"/2",15,Green,29);
+                if(game.FlightReliefReady)
+                {
+                    if(Button(x,598,198,"File without donation",true,42,15))game.Tell(game.FileFlightRelief(false));
+                    if(Button(x+211,598,207,"Donate one bandage",true,42,15))game.Tell(game.FileFlightRelief(true));
+                    if(Button(x,653,198,"Track",game.tracking==Expedition.FlightReliefTracking))game.TrackFlightRelief();
+                }
+                else if(Button(x,653,198,"Track",game.tracking==Expedition.FlightReliefTracking))game.TrackFlightRelief();
+                if(game.noticeTime>0)Text(x,641,405,Message(game.notice),13,Green,15);
+            }
+        }
         void MedicalAppealNotebook(float x)
         {
             Text(x,402,410,"MEDICAL APPEAL",18,Gold,28);

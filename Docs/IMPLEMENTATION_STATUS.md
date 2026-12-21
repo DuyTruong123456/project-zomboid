@@ -49,3 +49,6 @@ Verified/promoted Mac: five finite point-spend talents while preserving three sk
 
 ### Reclaimed County & Safe Passage — 2026-12-21
 Verified/promoted Mac: actual medical appeals, service readiness aesthetics for Mercy Hospital and pump, discovered-place map list, fair real opposing staircase traffic with 144 model checks. 263 Unity and 85 distinct native scenarios passed; 84 first attempt, one retried Shade check then three exact-build confirmations. Specialists rollback retained.
+
+### Grounded Flight & Quiet Streets — 2026-12-21
+Verified/promoted Mac: actual airport report choice with finite recovery and donation, real bounded non-damaging radio sound lure, wet/damp/dry shared street finish, discovered open objective index and updated player guide. 277 Unity and 89 native distinct scenarios passed (88 first attempts plus one retry and three confirmations). Full core regression passed and signed Mac build promoted. Reclaimed County retained for rollback.
