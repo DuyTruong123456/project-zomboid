@@ -9,6 +9,7 @@ namespace Greywood
         GUIStyle radioBody;
         bool objectiveInboxOpen,weatherOutlookOpen;
         int objectiveInboxPage;
+        ObjectiveInboxFilter objectiveInboxFilter;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
         bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap;
@@ -138,7 +139,7 @@ namespace Greywood
             }
             }
             if(Button(x+211,653,207,"Map"))Show(ScreenMode.Map);
-            if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=weatherOutlookOpen=false;objectiveInboxPage=0;}
+            if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=weatherOutlookOpen=false;objectiveInboxPage=0;objectiveInboxFilter=ObjectiveInboxFilter.All;}
             float a=x+458;
             Panel(new Rect(a,125,531,592),Tint(0xe2d3b1));
             if(Button(a+25,137,114,"Radio log",!fieldLeadsOpen&&!guideOpen&&!recoveryOpen&&!objectiveInboxOpen&&!weatherOutlookOpen,39,15)){fieldLeadsOpen=guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;}
@@ -227,13 +228,20 @@ namespace Greywood
 
         void ObjectiveInboxPanel(float a)
         {
-            var rows=ObjectiveInbox.Build(game);
+            var all=ObjectiveInbox.Build(game);
+            Text(a+28,183,475,"Read objectives without changing tracking.",14,Coal,24);
+            for(int i=0;i<4;i++)
+            {
+                var filter=(ObjectiveInboxFilter)i;int count=ObjectiveInbox.FilterCount(all,filter);
+                if(Button(a+28+i*119,208,115,Tr(ObjectiveInbox.FilterLabel(filter))+" "+count,objectiveInboxFilter==filter,29,12))
+                {objectiveInboxFilter=filter;objectiveInboxPage=0;}
+            }
+            var rows=ObjectiveInbox.Filter(all,objectiveInboxFilter);
             objectiveInboxPage=FieldJournalLayout.ClampPage(objectiveInboxPage,rows.Count);
-            Text(a+28,183,475,"Choose an objective to read its details. Tracking only changes when you choose Track.",15,Coal,48);
             int first=FieldJournalLayout.First(objectiveInboxPage,rows.Count);
             for(int i=first;i<FieldJournalLayout.End(objectiveInboxPage,rows.Count);i++)
             {
-                var row=rows[i];float y=233+(i-first)*87;
+                var row=rows[i];float y=243+(i-first)*87;
                 if(Button(a+28,y,475,"",false,79))OpenObjectiveInboxEntry(row);
                 Text(a+42,y+3,447,row.Title,19,Ivory,38);
                 string status=Tr(row.Status)+(row.Tracked?"    •    "+Tr("Tracked"):"")+
@@ -241,7 +249,7 @@ namespace Greywood
                     (row.Count>1?"    •    "+Tr("Open calls")+" "+row.Count:"");
                 Text(a+42,y+43,447,status,16,row.Urgent?0xff8874:Green,28,localize:false);
             }
-            if(rows.Count==0)Text(a+28,243,475,"No open objectives right now.",18,Coal,65);
+            if(rows.Count==0)Text(a+28,247,475,objectiveInboxFilter==ObjectiveInboxFilter.All?"No open objectives right now.":"No open objectives in this category.",18,Coal,65);
             int pages=FieldJournalLayout.Pages(rows.Count);
             if(objectiveInboxPage>0&&Button(a+28,620,153,"‹",false,38,22))objectiveInboxPage--;
             Text(a+225,623,92,(objectiveInboxPage+1)+" / "+pages,17,Coal);

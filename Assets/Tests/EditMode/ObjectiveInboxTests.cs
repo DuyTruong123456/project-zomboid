@@ -80,6 +80,18 @@ public sealed class ObjectiveInboxTests
         Assert.AreEqual(1,g.tracking);
     }
 
+    [Test] public void CategoriesPartitionOnlyKnownRowsWithoutTrackingChanges()
+    {
+        var g=new Expedition{scares=true};Assert.True(g.ChooseOrigin(SurvivorOrigin.Projectionist));g.Kit=g.Done=true;
+        Assert.True(g.StartFieldLead(Expedition.RangerLead));g.X=g.CameraX=-90;g.Z=g.CameraZ=49;g.minutes=450;g.explored.Add(6);g.Refresh(true);g.Travel(0);
+        Assert.True(g.RainMissionActive);int track=g.tracking,pin=g.pin,guide=g.guideTracking,visits=g.visited.Count,entries=g.entries.Count;
+        var all=ObjectiveInbox.Build(g);var story=ObjectiveInbox.Filter(all,ObjectiveInboxFilter.Story);var calls=ObjectiveInbox.Filter(all,ObjectiveInboxFilter.Calls);var reports=ObjectiveInbox.Filter(all,ObjectiveInboxFilter.Reports);
+        Assert.True(story.Any(r=>r.Kind==ObjectiveInboxKind.Personal));Assert.True(calls.Any(r=>r.Kind==ObjectiveInboxKind.Storm));Assert.True(reports.Any(r=>r.Kind==ObjectiveInboxKind.FieldLead));
+        Assert.AreEqual(all.Count,story.Count+calls.Count+reports.Count);Assert.False(all.Any(r=>r.Kind==ObjectiveInboxKind.Medical));
+        Assert.AreEqual(track,g.tracking);Assert.AreEqual(pin,g.pin);Assert.AreEqual(guide,g.guideTracking);Assert.AreEqual(visits,g.visited.Count);Assert.AreEqual(entries,g.entries.Count);
+        foreach(ObjectiveInboxFilter filter in System.Enum.GetValues(typeof(ObjectiveInboxFilter)))Assert.AreNotEqual(ObjectiveInbox.FilterLabel(filter),FieldLocalization.Translate(ObjectiveInbox.FilterLabel(filter),true));
+    }
+
     [Test] public void OpenIndexLabelsAreVietnameseAndEnglishUntouched()
     {
         foreach(string text in new[]{"Open objectives","Open calls","Choose an objective to read its details. Tracking only changes when you choose Track.","No open objectives right now."})

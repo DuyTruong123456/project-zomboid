@@ -12,6 +12,8 @@ public static class RainbreakChecks
         Need(!g.Raining&&!g.RainbreakSeen,"dry trip doesn't trigger the encounter");
         g.minutes=450;g.Travel(0);
         Need(g.Raining&&g.RainbreakSupplies,"rain encounter is armed and cache stocked");
+        var inbox=ObjectiveInbox.Build(g);var calls=ObjectiveInbox.Filter(inbox,ObjectiveInboxFilter.Calls);
+        Need(calls.Count==1&&calls[0].Kind==ObjectiveInboxKind.Storm&&ObjectiveInbox.FilterCount(inbox,ObjectiveInboxFilter.Story)==1&&ObjectiveInbox.FilterCount(inbox,ObjectiveInboxFilter.Reports)==0,"real storm call shown only in call category and campaign remains separate");
         Need(g.enemies.FindAll(e=>Rainbreak.IsWalker(e.id)).Count==Rainbreak.Count,"three distinct walkers");
         foreach(var e in g.enemies)if(Rainbreak.IsWalker(e.id))
         {

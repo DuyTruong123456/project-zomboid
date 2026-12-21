@@ -1,0 +1,3 @@
+# Mission inbox categories
+
+The existing read-only open-objective inbox now offers All, Story, Relief calls, and Field reports. Counts and filtering use only actual currently open and already known objectives, preserving existing urgent/deadline/return ordering. Personal and campaign stories, triggered world-event relief, and optional field reports remain distinct. Selection never changes the tracked story, route, guide, discoveries, reward or event state; only explicit existing Track actions do that. Category changes return to the first page, and the layout is localized in English/Vietnamese.

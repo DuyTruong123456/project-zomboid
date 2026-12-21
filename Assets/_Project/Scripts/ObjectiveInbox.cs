@@ -2,6 +2,7 @@ using System.Collections.Generic;
 namespace Greywood
 {
     public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap }
+    public enum ObjectiveInboxFilter { All, Story, Calls, Reports }
     public readonly struct ObjectiveInboxEntry
     {
         public readonly ObjectiveInboxKind Kind;
@@ -15,6 +16,20 @@ namespace Greywood
     // never reveals a hidden incident or pays/advances/tracks anything.
     public static class ObjectiveInbox
     {
+        public static string FilterLabel(ObjectiveInboxFilter filter)=>filter switch {ObjectiveInboxFilter.Story=>"Story tasks",ObjectiveInboxFilter.Calls=>"Relief calls",ObjectiveInboxFilter.Reports=>"Field reports",_=>"All objectives"};
+        public static ObjectiveInboxFilter Category(ObjectiveInboxKind kind)=>kind switch
+        {
+            ObjectiveInboxKind.Campaign or ObjectiveInboxKind.Personal or ObjectiveInboxKind.Epilogue or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge or ObjectiveInboxKind.NoaWaystation or ObjectiveInboxKind.CalderStation or ObjectiveInboxKind.InezRoute=>ObjectiveInboxFilter.Story,
+            ObjectiveInboxKind.Medical or ObjectiveInboxKind.Courier or ObjectiveInboxKind.Storm or ObjectiveInboxKind.Community or ObjectiveInboxKind.Pump or ObjectiveInboxKind.Raid or ObjectiveInboxKind.Flight=>ObjectiveInboxFilter.Calls,
+            _=>ObjectiveInboxFilter.Reports
+        };
+        public static int FilterCount(IReadOnlyList<ObjectiveInboxEntry> rows,ObjectiveInboxFilter filter)
+        {
+            if(filter==ObjectiveInboxFilter.All)return rows.Count;
+            int count=0;foreach(var row in rows)if(Category(row.Kind)==filter)count++;return count;
+        }
+        public static List<ObjectiveInboxEntry> Filter(List<ObjectiveInboxEntry> rows,ObjectiveInboxFilter filter)=>
+            filter==ObjectiveInboxFilter.All?rows:rows.FindAll(row=>Category(row.Kind)==filter);
         public static string InitialChapter(int index)=>index switch
         {0=>"Clinic supplies",1=>"Safe return",2=>"Survive the night",3=>"Signal for help",_=>"Clean water"};
         public static List<ObjectiveInboxEntry> Build(Expedition g)
