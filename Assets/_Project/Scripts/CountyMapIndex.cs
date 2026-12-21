@@ -9,14 +9,47 @@ namespace Greywood
         public readonly string Title;
         public readonly float X,Z;
         public readonly bool Localize;
-        public MapFocusEntry(MapFocusKind kind,string title,float x,float z,bool localize=true)
-        {Kind=kind;Title=title;X=x;Z=z;Localize=localize;}
+        public readonly MapNoteKind NoteKind;
+        public MapFocusEntry(MapFocusKind kind,string title,float x,float z,bool localize=true,MapNoteKind noteKind=MapNoteKind.Plain)
+        {Kind=kind;Title=title;X=x;Z=z;Localize=localize;NoteKind=noteKind;}
         public string Category=>Kind switch
         {
             MapFocusKind.Objective=>"Current objective",MapFocusKind.FieldLead=>"Field lead",
             MapFocusKind.Courier=>"Courier",MapFocusKind.Home=>"Shelter",MapFocusKind.Camp=>"Camp",
-            MapFocusKind.Note=>"Map note",_=>"Visited landmark"
+            MapFocusKind.Note=>MapNoteCategory.Label(NoteKind),_=>"Visited landmark"
         };
+    }
+    public static class MapNoteCategory
+    {
+        public static bool Valid(MapNoteKind kind)=>(uint)kind<4;
+        public static string Label(MapNoteKind kind)=>kind switch {MapNoteKind.Supplies=>"Supply note",MapNoteKind.Risk=>"Danger note",MapNoteKind.Rest=>"Rest note",_=>"Map note"};
+        public static string Short(MapNoteKind kind)=>kind switch {MapNoteKind.Supplies=>"Loot pin",MapNoteKind.Risk=>"Risk pin",MapNoteKind.Rest=>"Rest pin",_=>"Plain pin"};
+        public static int Ink(MapNoteKind kind)=>kind switch {MapNoteKind.Supplies=>0x276a80,MapNoteKind.Risk=>0xa53e25,MapNoteKind.Rest=>0x39713d,_=>0x983824};
+        public static int Accent(MapNoteKind kind)=>kind switch {MapNoteKind.Supplies=>0x85d6e4,MapNoteKind.Risk=>0xe99575,MapNoteKind.Rest=>0x98c78e,_=>0xe7d6af};
+    }
+    public sealed partial class Expedition
+    {
+        static string NoteText(string text)=>string.IsNullOrEmpty(text)?"":text.Length>26?text.Substring(0,26):text;
+        public int AddMapNote(float x,float z,string text,MapNoteKind kind)
+        {
+            if(marks.Count>=64||!(Math.Abs(x)<=County.Edge&&Math.Abs(z)<=County.Edge)||!MapNoteCategory.Valid(kind))return -1;
+            marks.Add(new Mark{x=x,z=z,text=NoteText(text),labelKind=2,category=(int)kind});return marks.Count-1;
+        }
+        public bool UpdateMapNote(int index,string text,MapNoteKind kind)
+        {
+            if((uint)index>=marks.Count||!MapNoteCategory.Valid(kind))return false;
+            var mark=marks[index];mark.text=NoteText(text);mark.labelKind=2;mark.category=(int)kind;return true;
+        }
+        public bool RemoveMapNote(int index)
+        {
+            if((uint)index>=marks.Count)return false;
+            if(pin==index)pin=-1;else if(pin>index)pin--;marks.RemoveAt(index);return true;
+        }
+        public bool ToggleMapNote(int index)
+        {
+            if((uint)index>=marks.Count)return false;
+            pin=pin==index?-1:index;return true;
+        }
     }
     // A view-only index of the knowledge already represented by the county map.
     // These rows never create marks, visit entries, guide tracking or missions.
@@ -76,7 +109,7 @@ namespace Greywood
                 if(game.HasPin&&game.pin==i)continue; // Already the first objective row.
                 var mark=game.marks[i];
                 places.Add(new MapFocusEntry(MapFocusKind.Note,string.IsNullOrEmpty(mark.text)?"Map note":mark.text,
-                    mark.x,mark.z,!mark.UserNamed||string.IsNullOrEmpty(mark.text)));
+                    mark.x,mark.z,!mark.UserNamed||string.IsNullOrEmpty(mark.text),mark.Category));
             }
             places.Sort((a,b)=>{
                 int sort=game.Range(a.X,a.Z).CompareTo(game.Range(b.X,b.Z));

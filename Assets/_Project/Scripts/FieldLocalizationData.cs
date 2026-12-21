@@ -1797,6 +1797,8 @@ namespace Greywood
             ["Current objective"]="Mục tiêu hiện tại",
             ["Field lead"]="Manh mối đang làm",
             ["Map note"]="Ghi chú bản đồ",
+            ["Supply note"]="Ghi chú vật tư",["Danger note"]="Ghi chú nguy hiểm",["Rest note"]="Ghi chú nghỉ ngơi",
+            ["Loot pin"]="Vật tư",["Risk pin"]="Nguy hiểm",["Rest pin"]="Nơi nghỉ",["Plain pin"]="Ghi chú",
             ["Visited landmark"]="Địa điểm đã ghé",
             ["Choose a place to center the map."]="Chọn một nơi để căn giữa bản đồ.",
             ["Practice guide"]="Hướng dẫn luyện kỹ năng",["Back to skills"]="Về kỹ năng",

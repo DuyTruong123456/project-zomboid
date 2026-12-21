@@ -91,6 +91,26 @@ public sealed class CountyMapIndexTests
         Assert.AreEqual(0,CountyMapIndex.ClampPage(-5,12));Assert.AreEqual(1,CountyMapIndex.ClampPage(9,5));
     }
 
+    [Test] public void TypedNotesPersistAndLegacyLabelsStayNeutral()
+    {
+        MapRoadPlanChecks.NoteCategories();var g=new Expedition();
+        g.marks.Add(new Mark{x=2,z=3,text="Old note",labelKind=0});
+        int i=g.AddMapNote(4,5,"Clinic",MapNoteKind.Supplies);g.ToggleMapNote(i);
+        string path=System.IO.Path.Combine(System.IO.Path.GetTempPath(),"greywood-map-notes-"+System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.AreEqual(MapNoteKind.Plain,copy.marks[i-1].Category);Assert.AreEqual(MapNoteKind.Supplies,copy.marks[i].Category);
+            Assert.AreEqual(i,copy.pin);Assert.AreEqual("Clinic",copy.Objective);Assert.True(copy.HasCustomPin);
+        }
+        finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
+        foreach(var k in new[]{MapNoteKind.Supplies,MapNoteKind.Risk,MapNoteKind.Rest})
+        {
+            Assert.AreNotEqual(MapNoteCategory.Label(k),FieldLocalization.Translate(MapNoteCategory.Label(k),true));
+            Assert.AreNotEqual(MapNoteCategory.Short(k),FieldLocalization.Translate(MapNoteCategory.Short(k),true));
+        }
+    }
+
     [Test] public void SidebarLabelsAreVietnameseAndUserNamesRemainRaw()
     {
         foreach(string text in new[]{"Known places","Current objective","Field lead","Visited landmark","Map note","Choose a place to center the map."})

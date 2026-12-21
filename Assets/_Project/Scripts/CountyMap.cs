@@ -7,6 +7,7 @@ namespace Greywood
         float chartScale=9;
         Vector2 pan;
         string note="Rally";
+        MapNoteKind noteKind;
         bool placePin,editingNote;
         int marker=-1,mapIndexPage;
         bool knownPlacesOpen;
@@ -60,6 +61,7 @@ namespace Greywood
             Dot(0,0,Green,12);if(game.Destination(out float x,out float z))Dot(x,z,Gold,8);
             foreach(var h in game.parcels) if(game.visited.Contains(h.id)) Dot(h.x,h.z,h.Safe?Green:Ivory,4);
             if(game.FieldLeadDestination(out float fx,out float fz))Dot(fx,fz,0x8fe2d6,8);
+            foreach(var mark in game.marks)if(mark.Category!=MapNoteKind.Plain)Dot(mark.x,mark.z,MapNoteCategory.Accent(mark.Category),5);
             Dot(game.X,game.Z,Red,7);
             Text(left+8,top+size-29,size-16,game.Locality,11,Gold,29);
         }
@@ -70,7 +72,7 @@ namespace Greywood
         }
         void Map()
         {
-            if(mapIndexRun!=game){mapIndexRun=game;knownPlacesOpen=false;mapIndexPage=0;marker=-1;mapRouteShown=false;mapRouteDirty=true;mapRoute=null;}
+            if(mapIndexRun!=game){mapIndexRun=game;knownPlacesOpen=false;mapIndexPage=0;marker=-1;noteKind=MapNoteKind.Plain;mapRouteShown=false;mapRouteDirty=true;mapRoute=null;}
             if(mapRouteShown)
             {
                 bool target=game.Destination(out float routeX,out float routeZ);
@@ -93,10 +95,7 @@ namespace Greywood
             if(over && placePin && ev.type==EventType.MouseDown)
             {
                 var p=(ev.mousePosition-center)/chartScale;
-                if(Mathf.Abs(p.x)<=County.Edge && Mathf.Abs(p.y)<=County.Edge && game.marks.Count<64)
-                {
-                    game.marks.Add(new Mark{x=p.x,z=-p.y,text=note,labelKind=2});marker=game.marks.Count-1;
-                }
+                int added=game.AddMapNote(p.x,-p.y,note,noteKind);if(added>=0)marker=added;
                 placePin=false;ev.Use();
             }
             void Dot(float a,float b,string title,int color,bool localize=true)
@@ -245,8 +244,19 @@ namespace Greywood
             }
             for(int i=0;i<game.marks.Count;i++)
             {
-                var m=game.marks[i];var p=Point(m.x,m.z);Dot(m.x,m.z,m.text,game.explored.Contains(County.Zone(m.x,m.z))?rust:Gold,!m.UserNamed);
-                if(GUI.Button(new Rect(p.x-14,p.y-14,28,28),GUIContent.none,GUIStyle.none)){marker=i;note=m.text;knownPlacesOpen=false;}
+                var m=game.marks[i];var p=Point(m.x,m.z);var kind=m.Category;
+                bool surveyed=game.explored.Contains(County.Zone(m.x,m.z));
+                int color=kind==MapNoteKind.Plain?(surveyed?rust:Gold):surveyed?MapNoteCategory.Ink(kind):MapNoteCategory.Accent(kind);
+                if(kind==MapNoteKind.Plain)Dot(m.x,m.z,m.text,color,!m.UserNamed);
+                else
+                {
+                    // Different silhouettes, not just color: a crate, warning exclamation, or roof.
+                    if(kind==MapNoteKind.Supplies){Panel(new Rect(p.x-7,p.y-6,14,12),Tint(color));Panel(new Rect(p.x-5,p.y-2,10,2),Tint(0xe7d6af));}
+                    else if(kind==MapNoteKind.Risk){Panel(new Rect(p.x-2,p.y-8,4,10),Tint(color));Panel(new Rect(p.x-2,p.y+5,4,4),Tint(color));}
+                    else {Panel(new Rect(p.x-7,p.y-1,14,8),Tint(color));Panel(new Rect(p.x-5,p.y-4,10,3),Tint(color));Panel(new Rect(p.x-3,p.y-7,6,3),Tint(color));}
+                    Text(p.x-69,p.y+6,138,m.text,13,color,22,TextAnchor.MiddleCenter,false);
+                }
+                if(GUI.Button(new Rect(p.x-14,p.y-14,28,28),GUIContent.none,GUIStyle.none)){marker=i;note=m.text;noteKind=kind;knownPlacesOpen=false;}
             }
             foreach(var b in game.outposts)
             {
@@ -302,13 +312,19 @@ namespace Greywood
                 GUI.SetNextControlName("pinNote");
                 note=GUI.TextField(new Rect(a,409,298,42),note,26,entry);
                 editingNote=GUI.GetNameOfFocusedControl()=="pinNote";
-                if(Button(a,460,298,placePin?"Tap map to pin • cancel":"Pin note on map",placePin))placePin=!placePin;
+                for(int i=0;i<4;i++)
+                {
+                    var kind=(MapNoteKind)i;float bx=a+i*75;
+                    if(Button(bx,454,72,MapNoteCategory.Short(kind),noteKind==kind,30,12))noteKind=kind;
+                    Panel(new Rect(bx+4,480,64,3),Tint(MapNoteCategory.Accent(kind)));
+                }
+                if(Button(a,489,298,placePin?"Tap map to pin • cancel":"Pin note on map",placePin,36,15))placePin=!placePin;
                 if(marker>=0 && marker<game.marks.Count)
                 {
-                    if(Button(a,515,137,"Update")){game.marks[marker].text=note;game.marks[marker].labelKind=2;}
-                    if(Button(a+152,515,146,"Remove")){if(game.pin==marker)game.pin=-1;else if(game.pin>marker)game.pin--;game.marks.RemoveAt(marker);marker=-1;}
+                    if(Button(a,531,137,"Update",false,36))game.UpdateMapNote(marker,note,noteKind);
+                    if(Button(a+152,531,146,"Remove",false,36)&&game.RemoveMapNote(marker))marker=-1;
                 }
-                if(marker>=0 && marker<game.marks.Count && Button(a,570,298,game.pin==marker?"Stop tracking":"Track pin",game.pin==marker))game.pin=game.pin==marker?-1:marker;
+                if(marker>=0 && marker<game.marks.Count && Button(a,573,298,game.pin==marker?"Stop tracking":"Track pin",game.pin==marker,37))game.ToggleMapNote(marker);
             }
             if(game.Destination(out float gx,out float gz) && Button(a,653,298,"Find target",false,42))CenterMap(gx,gz);
             Text(a,knownPlacesOpen?717:699,304,mapRouteShown?"Route estimate, not a safety guarantee":"Red ring / target     Green / shelter",15,Green,24);
@@ -325,7 +341,7 @@ namespace Greywood
             {
                 var row=rows[i];float y=408+(i-first)*52;
                 if(Button(a,y,298,"",false,49))CenterMap(row.X,row.Z);
-                int tint=row.Kind==MapFocusKind.Objective?Gold:row.Kind is MapFocusKind.FieldLead or MapFocusKind.Courier?0x8fe2d6:Green;
+                int tint=row.Kind==MapFocusKind.Note&&row.NoteKind!=MapNoteKind.Plain?MapNoteCategory.Accent(row.NoteKind):row.Kind==MapFocusKind.Objective?Gold:row.Kind is MapFocusKind.FieldLead or MapFocusKind.Courier?0x8fe2d6:Green;
                 Text(a+12,y,274,Tr(row.Category)+"   •   "+Mathf.RoundToInt(game.Range(row.X,row.Z))+" m",12,tint,13,localize:false);
                 Text(a+12,y+13,274,row.Title,14,Ivory,36,localize:row.Localize);
             }

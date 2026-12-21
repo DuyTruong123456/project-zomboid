@@ -1,0 +1,5 @@
+# Map note categories
+
+A survivor can label an ordinary field note, supply cache, suspected danger or rest spot using four small category controls on the existing county survey. Supply crates, risk exclamations and rest roofs have different silhouettes and colors on the map, with corresponding nearby minimap colors and known-place labels. These are exclusively player annotations, not new discovered objects, safety judgments, actual loot, or revealed infected. The player-supplied label remains literal when English/Vietnamese changes.
+
+Existing authored marks and earlier saved notes default to the original plain style. The existing 64-mark cap, world bounds, exact selected-note updates, tracked-pin deletion correction and prior mission tracking remain intact. Invalid map coordinates/categories are refused. `MapRoadPlanChecks.NoteCategories`, `CountyMapIndexTests.TypedNotesPersistAndLegacyLabelsStayNeutral`, and `-mapNoteCategorySmoke` cover the actual data model, save round-trip, bilingual map and index visuals.
