@@ -12,7 +12,7 @@ namespace Greywood
         ObjectiveInboxFilter objectiveInboxFilter;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -65,7 +65,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -109,6 +109,8 @@ namespace Greywood
             observedAlderMap=game.AlderMapDiscovered;
             if(game.NoaWinterDiscovered&&!observedNoaWinter){personalPage=false;chroniclePage=true;chronicleChoice=game.NoaWinterRow;}
             observedNoaWinter=game.NoaWinterDiscovered;
+            if(game.EliWeatherDiscovered&&!observedEliWeather){personalPage=false;chroniclePage=true;chronicleChoice=game.EliWeatherRow;}
+            observedEliWeather=game.EliWeatherDiscovered;
         }
         void Notebook()
         {
@@ -344,7 +346,9 @@ namespace Greywood
             if(game.henReportStatus!=0)rows.Add((game.HenReportActive&&game.tracking==Expedition.HenReportTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.HenReportLabel,"Rowan's orchard meal"));
             if(game.AlderMapDiscovered)rows.Add((game.AlderMapActive&&game.tracking==Expedition.AlderMapTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.AlderMapLabel,"Alderbreak pencil map"));
             if(game.NoaWinterDiscovered)rows.Add((game.NoaWinterActive&&game.tracking==Expedition.NoaWinterTracking?"Tracked":game.NoaWinterLabel,"Before the thaw"));
+            if(game.EliWeatherDiscovered)rows.Add((game.EliWeatherActive&&game.tracking==Expedition.EliWeatherTracking?"Tracked":game.EliWeatherLabel,"The weather handover"));
             DrawChronicleRows(x,rows);
+            if(game.EliWeatherDiscovered&&chronicleChoice==game.EliWeatherRow){EliWeatherNotebook(x);return;}
             if(game.NoaWinterDiscovered&&chronicleChoice==game.NoaWinterRow){NoaWinterNotebook(x);return;}
             if(game.AlderMapDiscovered&&chronicleChoice==game.AlderMapChronicleIndex){AlderMapNotebook(x);return;}
             if(chronicleChoice==21){HenReportNotebook(x);return;}
@@ -392,6 +396,20 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void EliWeatherNotebook(float x)
+        {
+            Text(x,402,410,"The weather handover",18,Gold,28);
+            Text(x,429,410,game.EliWeatherObjective,17,Gold,40);
+            Text(x,470,405,game.EliWeatherInstruction,16,Ivory,95);
+            if(game.eliWeatherBoundary>0)
+            {
+                int t=(int)game.eliWeatherBoundary;
+                Text(x,567,405,Tr(game.eliWeatherRainAfter?"Rain expected":"Dry weather expected")+"  "+Tr("Day")+" "+t/1440+"  "+(t%1440/60).ToString("00")+":"+(t%60).ToString("00"),15,Gold,28,localize:false);
+            }
+            if(game.EliWeatherCanSample&&Button(x,601,405,"Record exposed reading",true,40,15))game.Tell(game.SampleEliWeather());
+            if(game.EliWeatherCanFile&&Button(x,601,405,"File weather handover",true,40,15))game.Tell(game.FileEliWeather());
+            if(game.EliWeatherActive&&Button(x,653,198,"Track",game.tracking==Expedition.EliWeatherTracking,48,16))game.TrackEliWeather();
+        }
         void NoaWinterNotebook(float x)
         {
             Text(x,402,410,"Before the thaw",18,Gold,28);
