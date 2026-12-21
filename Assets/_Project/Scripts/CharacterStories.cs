@@ -109,7 +109,7 @@ namespace Greywood
         // Called only from the authorized Inspect branch.
         void PersonalStoryInspect(Fitting o)
         {
-            ObserveMaraWardStart(o);ObserveEliShiftStart(o);
+            ObserveMaraWardStart(o);ObserveEliShiftStart(o);ObserveMorganRefugeStart(o);
             if(!PersonalStoryActive || personalStoryStage!=0 || o.house==null || o.kind!=Fixture.Note)return;
             bool match=Origin switch {
                 SurvivorOrigin.ClinicAide=>o.house.id==Parcel.Mercy && o==o.house.Find(Fixture.Note),

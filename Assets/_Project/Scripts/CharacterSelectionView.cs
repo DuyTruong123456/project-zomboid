@@ -104,6 +104,7 @@ namespace Greywood
         {
             if(maraSecondPage&&game.MaraWardDiscovered){MaraWardNotebook(x);return;}
             if(maraSecondPage&&game.EliShiftDiscovered){EliShiftNotebook(x);return;}
+            if(maraSecondPage&&game.MorganRefugeDiscovered){MorganRefugeNotebook(x);return;}
             Text(x,125,417,game.PersonalStoryTitle,25,Gold,43);
             Text(x,168,417,SurvivorBackground.Context(game.Origin),17,Ivory,108);
             for(int i=0;i<Expedition.PersonalStoryEnd;i++)
@@ -117,8 +118,8 @@ namespace Greywood
             }
             if(game.PersonalStoryCompleted)
             {
-                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":game.Origin==SurvivorOrigin.RailTechnician&&!game.EliShiftDiscovered?"First report filed. Return to the freight manifest for a second chapter.":"Personal story completed",17,Green,51);
-                if((game.MaraWardDiscovered||game.EliShiftDiscovered)&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
+                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":game.Origin==SurvivorOrigin.RailTechnician&&!game.EliShiftDiscovered?"First report filed. Return to the freight manifest for a second chapter.":game.Origin==SurvivorOrigin.Morgan&&!game.MorganRefugeDiscovered?"First report filed. Return to the Willow principal file for a second chapter.":"Personal story completed",17,Green,51);
+                if((game.MaraWardDiscovered||game.EliShiftDiscovered||game.MorganRefugeDiscovered)&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
             }
             else if(game.PersonalStoryStage==3)
             {
@@ -131,6 +132,23 @@ namespace Greywood
                 Text(x,586,417,"This is an optional journey alongside the main county story.",17,Green,51);
                 if(Button(x,653,198,game.tracking==Expedition.PersonalStoryTracking?"Tracked":"Track",true,48,17))game.TrackPersonalStory();
             }
+        }
+        void MorganRefugeNotebook(float x)
+        {
+            Text(x,125,265,"A classroom refuge",25,Gold,43);
+            if(Button(x+281,130,136,"First chapter",false,35,14)){maraSecondPage=false;return;}
+            Text(x,168,417,game.MorganRefugeInstruction,17,Ivory,132);
+            Text(x,307,417,game.MorganRefugeLabel,16,Green,28);
+            Text(x,337,417,game.MorganRefugeObjective,20,Gold,50);
+            if(game.MorganRefugeBunk!=null)
+                Text(x,398,417,Tr("Paid Willow bunk")+"   /   "+Tr("Level")+" "+game.MorganRefugeBunk.rank,16,Green,35,localize:false);
+            if(game.morganRefugeResident>=0)
+                Text(x,439,417,Tr("Recorded Willow resident")+"   /   "+Resident.Names[game.morganRefugeResident],16,Green,35,localize:false);
+            else if(game.MorganRefugeOccupant!=null)
+                Text(x,439,417,Tr("Willow resident present")+"   /   "+game.MorganRefugeOccupant.Name,16,Green,35,localize:false);
+            if(game.MorganCanFilePrepared&&Button(x,521,405,"File prepared refuge report",true,47,15))game.Tell(game.FileMorganRefuge(false));
+            if(game.MorganCanFileOccupied&&Button(x,575,405,"File occupied refuge report",true,47,15))game.Tell(game.FileMorganRefuge(true));
+            if(game.MorganRefugeActive&&Button(x,653,198,"Track",game.tracking==Expedition.MorganRefugeTracking,48,16))game.TrackMorganRefuge();
         }
         void EliShiftNotebook(float x)
         {

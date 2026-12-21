@@ -155,7 +155,7 @@ namespace Greywood
         {
             string reason=CheckSite(s);if(reason!="")return reason;
             Pay(Item.Wood,s.Plan.wood);Pay(Item.Parts,s.Plan.scrap);
-            s.work=s.Plan.time;Current.sites.Add(s);Refresh(true);Noise(s.X,s.Z,10,"knock");
+            s.work=s.Plan.time;Current.sites.Add(s);ObserveMorganRefugeBunk(Current,s);Refresh(true);Noise(s.X,s.Z,10,"knock");
             return "Materials committed • work here or assign a builder";
         }
         void StorageSize()=>Stores.limit=Math.Max(Stores.Load,90+24*Current.Levels(Facility.Store));
@@ -181,17 +181,18 @@ namespace Greywood
                 int n=(int)(s.Plan.wood*s.work/s.Plan.time*.5f);
                 if(n>0 && !Stores.Add(Item.Wood,n))return "Free locker space";
                 foreach(var p in camp.people)if(p.homeId==Current.id && p.bay==s.bay){p.bay=-1;p.target=null;p.task=0;}
-                Current.sites.Remove(s);Refresh(true);return "Cancelled • recovered "+n+" planks";
+                Current.sites.Remove(s);ObserveMorganRefugeCancelled(Current,s);Refresh(true);return "Cancelled • recovered "+n+" planks";
             }
             if(action=="Repair" && s.hp<s.MaxHealth)
             {
                 if(!Pay(Item.Parts,1))return "Need scrap";
-                s.hp=s.MaxHealth;RaidRecoveryPaidRepair(Current,s);StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
+                bool restoredBunk=s.kind==Facility.Bunk&&s.hp<=0&&s.work<=0;
+                s.hp=s.MaxHealth;if(restoredBunk)ObserveMorganRefugeBunk(Current,s);RaidRecoveryPaidRepair(Current,s);StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
             }
             if(action=="Upgrade" && s.Ready && s.rank<3)
             {
                 if(Stock(Item.Wood)<s.rank || !Pay(Item.Parts,1))return "Need planks and scrap";
-                Pay(Item.Wood,s.rank);s.rank++;s.hp+=50;StorageSize();Advance(15*s.rank);GainSkill(PlayerSkill.Workshop,2);return "Upgraded";
+                Pay(Item.Wood,s.rank);s.rank++;s.hp+=50;ObserveMorganRefugeBunk(Current,s);StorageSize();Advance(15*s.rank);GainSkill(PlayerSkill.Workshop,2);return "Upgraded";
             }
             return "Unavailable";
         }

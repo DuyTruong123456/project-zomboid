@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -63,7 +63,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=false;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=false;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -93,6 +93,8 @@ namespace Greywood
             observedMaraWardOpen=game.MaraWardActive;
             if(game.EliShiftActive&&!observedEliShiftOpen){personalPage=true;maraSecondPage=true;}
             observedEliShiftOpen=game.EliShiftActive;
+            if(game.MorganRefugeActive&&!observedMorganRefugeOpen){personalPage=true;maraSecondPage=true;}
+            observedMorganRefugeOpen=game.MorganRefugeActive;
         }
         void Notebook()
         {
@@ -240,8 +242,8 @@ namespace Greywood
             // Reading a page never changes the active tracked objective or its pin.
             if(row.Kind==ObjectiveInboxKind.FieldLead)
             {fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;return;}
-            if(row.Kind is ObjectiveInboxKind.Personal or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift)
-            {personalPage=true;maraSecondPage=row.Kind is ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift;return;}
+            if(row.Kind is ObjectiveInboxKind.Personal or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge)
+            {personalPage=true;maraSecondPage=row.Kind is ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge;return;}
             personalPage=false;chroniclePage=ObjectiveInbox.IsChronicle(row,game.CampaignChapter);
             if(chroniclePage)
             {
