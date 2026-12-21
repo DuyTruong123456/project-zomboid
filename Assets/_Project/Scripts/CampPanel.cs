@@ -61,7 +61,7 @@ namespace Greywood
         void CommunityAidPanel(float x)
         {
             Text(x,119,960,"MUTUAL AID NETWORK",25,Gold,43);
-            Text(x,169,463,"Only real relief for an actual shortage improves settlement trust.",17,Ivory,66);
+            Text(x,169,463,"One real courier per appeal; keep two servings per resident, plus one at home. Turning off stops new dispatches, not journeys.",16,Ivory,72);
             int line=0;
             foreach(var b in game.outposts)
             {
@@ -84,6 +84,11 @@ namespace Greywood
             }
             if(!game.communityAidEverFulfilled)Text(a,606,469,"First successful relief • 2 skill points",16,Green,32);
             else Text(a,606,469,"First relief reward earned • 2 skill points",16,Green,32);
+            var origin=game.Current;
+            Text(x,566,465,origin.Name+"   /   "+Tr("Automatic relief policy"),16,Gold,25);
+            Text(x,592,465,game.AutoReliefStatus(origin),14,Green,40);
+            if(Button(x,632,465,origin.autoRelief?Expedition.ReliefPolicyOn:Expedition.ReliefPolicyOff,origin.autoRelief,25,14))
+                response=game.ToggleAutoRelief();
             if(Button(x,659,476,"Supply courier routes",false,34,15)){section=6;response="";}
             if(Button(a,659,469,"Settlements",false,34,15)){section=5;response="";}
         }

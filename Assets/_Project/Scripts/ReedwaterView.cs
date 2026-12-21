@@ -120,6 +120,7 @@ namespace Greywood
             var rock=new[]{WoodlandFinish("Shale dark",0x4b544d),WoodlandFinish("Shale bright",0x6c7163),WoodlandFinish("Mossy boulder",0x59674b)};
             var reed=new[]{WoodlandFinish("Rushes olive",0x71814b),WoodlandFinish("Rushes straw",0x8e8959),WoodlandFinish("Rushes shaded",0x4f633b)};
             var wood=new[]{WoodlandFinish("Pier planks dark oak",0x544639),WoodlandFinish("Pier planks silvered oak",0x867261),WoodlandFinish("Pier planks weathered oak",0x6d5847)};
+            var boardwalk=BoardwalkMaterialSet();
             var darkSilt=WoodlandFinish("Reedwater outer leaf litter",0x595447);
             var gravel=WoodlandFinish("Reedwater clay shore",0x77725b);
             var wet=WoodlandFinish("Waterlogged clay",0x4b624c,.32f);
@@ -202,6 +203,7 @@ namespace Greywood
                     }
                 }
                 reedwaterCanopies.Add((t,crownRoot.gameObject));
+                if(t.type!=2)RecordWoodlandPlant(crownRoot,t.seed,false);
                 if(Reedwater.TrailGap(t.x,t.z)>2.2f)
                     Piece("Leaf duff",round,leaf,t.x,-.083f,t.z,R(.68f,1.84f),1,R(.8f,1.94f),R(0,360),false);
             }
@@ -220,6 +222,7 @@ namespace Greywood
                 if(Reedwater.TrailGap(x,z)<1.42f || Mathf.Abs(z-Reedwater.Z)<1.44f && x>Reedwater.PierStart)continue;
                 float f=R(.45f,1.22f);
                 Piece("Shore rushes",blades,reed[i%3],x,-.071f,z,f,f,f,R(0,360),false);
+                RecordWoodlandPlant(reedwaterRoot.GetChild(reedwaterRoot.childCount-1),i*73+14,true);
                 if(i%3==0)Piece("Bank stones",stone,rock[i%3],x+.32f,-.092f,z,R(.29f,.69f),R(.16f,.43f),R(.23f,.54f),R(0,360));
             }
             for(int i=0;i<22;i++)
@@ -240,7 +243,7 @@ namespace Greywood
             float start=Reedwater.PierStart,end=Reedwater.PierEnd;
             for(float x=start+.145f;x<=end;x+=.285f)
             {
-                Piece("Boardwalk weathered slat",block,wood[rng.Next(wood.Length)],x,.008f+R(-.006f,.008f),Reedwater.Z,
+                Piece("Boardwalk weathered slat",block,boardwalk[rng.Next(boardwalk.Length)],x,.008f+R(-.006f,.008f),Reedwater.Z,
                     .273f,.093f,Reedwater.PierHalf*2.04f,R(-.8f,.8f));
             }
             foreach(int side in new[]{-1,1})
@@ -273,7 +276,7 @@ namespace Greywood
             if(!reedwaterRoot)return;
             bool show=game.level==0 && game.Range(Reedwater.X,Reedwater.Z)<53;
             if(reedwaterRoot.gameObject.activeSelf!=show)reedwaterRoot.gameObject.SetActive(show);
-            if(!show)return;
+            if(!show){UpdateWoodlandWeather(false);return;}
             float waterScale=game.PondWaterline/.993f;
             void ScaleShore(Transform shore)
             {
@@ -289,7 +292,14 @@ namespace Greywood
                 bool visible=game.Range(tree.x,tree.z)>2.72f;
                 if(crown.activeSelf!=visible)crown.SetActive(visible);
             }
-            if(economy)return;
+            UpdateWoodlandWeather(true);
+            if(economy||prefs.quietCamera)
+            {
+                foreach(var (wave,x,z,phase) in reedwaterWaves)wave.localPosition=new Vector3(x,wave.localPosition.y,z);
+                reedwaterWater.color=Color.Lerp(Tint(0x243b48),Tint(0x376568),daylight);
+                reedwaterRipple.color=Color.Lerp(Tint(0x3d5d65),Tint(0x76a19a),daylight*.85f);
+                return;
+            }
             foreach(var (wave,x,z,phase) in reedwaterWaves)
             {
                 var at=wave.localPosition;at.x=x+.15f*Mathf.Sin(clock*.29f+phase);at.z=z+.10f*Mathf.Cos(clock*.39f+phase);

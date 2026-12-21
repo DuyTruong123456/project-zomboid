@@ -173,6 +173,7 @@ namespace Greywood
             }
             if(guard && ResetWatch(p,target==null?12:near,dt))return true;
             if(target==null)return false;
+            ConsiderCompanionAlert(p,target,near);
             p.faceX=target.x-p.x;p.faceZ=target.z-p.z;p.task=0;
             if(CriticalFollower(p))
             {
@@ -255,6 +256,7 @@ namespace Greywood
         }
         void People(float dt)
         {
+            BeginCompanionAlert();
             UpdateFormation(dt);
             foreach(var p in camp.people)
             {
@@ -305,6 +307,7 @@ namespace Greywood
                     try{DutyStep(p,dt,false);}finally{simulation=null;}
                 }
             }
+            FinishCompanionAlert(dt);
         }
     }
 }

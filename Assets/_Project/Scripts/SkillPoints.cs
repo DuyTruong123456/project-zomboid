@@ -2,13 +2,16 @@ using System;
 
 namespace Greywood
 {
+    // Point-spend paths are distinct from the three skill-by-use XP categories.
+    public enum TalentPath { Trailcraft, Care, Workshop, Endurance, Scavenging }
     public sealed partial class Expedition
     {
         // Claims are append-only save fields. Currency derives from those finite
         // verified rewards, never from an independent, resettable balance.
         public int skillPointDistricts,skillPointLandmarks,skillPointMissions,skillPointLeads;
         public bool skillPersonalStoryRewarded;
-        public int[] skillPointTalents=new int[3];
+        public const int TalentPathCount=5;
+        public int[] skillPointTalents=new int[TalentPathCount];
         public const int MaximumTalentRank=3;
         static readonly int[] TalentCosts={3,5,7};
 
@@ -34,28 +37,35 @@ namespace Greywood
         public int ExplorationSkillPoints=>Bits(skillPointDistricts&DistrictRewardMask)+Bits(skillPointLandmarks&Mask(SkillLandmarks.Length));
         public int MissionSkillPoints=>2*Bits(skillPointMissions&Mask(MissionRewardCount))+Bits(skillPointLeads&Mask(LeadRewardCount))+(skillPersonalStoryRewarded?3:0);
         public int SkillPointsEarned=>ExplorationSkillPoints+MissionSkillPoints;
-        public int TalentRank(PlayerSkill kind)=>skillPointTalents!=null&&(uint)kind<3&&(uint)kind<skillPointTalents.Length
+        public int TalentRank(PlayerSkill kind)=>(uint)kind<3?TalentRank((TalentPath)kind):0;
+        public int TalentRank(TalentPath kind)=>skillPointTalents!=null&&(uint)kind<TalentPathCount&&(uint)kind<skillPointTalents.Length
             ?Math.Max(0,Math.Min(MaximumTalentRank,skillPointTalents[(int)kind])):0;
         public int SkillPointsSpent
         {
             get
             {
                 int spent=0;
-                for(int i=0;i<3;i++)for(int n=0;n<TalentRank((PlayerSkill)i);n++)spent+=TalentCosts[n];
+                for(int i=0;i<TalentPathCount;i++)for(int n=0;n<TalentRank((TalentPath)i);n++)spent+=TalentCosts[n];
                 return spent;
             }
         }
         public int SkillPointsAvailable=>Math.Max(0,SkillPointsEarned-SkillPointsSpent);
-        public int SkillPointCost(PlayerSkill kind)=>((uint)kind>=3||TalentRank(kind)>=MaximumTalentRank)?0:TalentCosts[TalentRank(kind)];
+        public int SkillPointCost(PlayerSkill kind)=>(uint)kind<3?SkillPointCost((TalentPath)kind):0;
+        public int SkillPointCost(TalentPath kind)=>((uint)kind>=TalentPathCount||TalentRank(kind)>=MaximumTalentRank)?0:TalentCosts[TalentRank(kind)];
+        public static string TalentName(TalentPath kind)=>kind switch
+        {TalentPath.Endurance=>"Endurance",TalentPath.Scavenging=>"Scavenging",_=>SkillName((PlayerSkill)kind)};
+        public float SprintStaminaMultiplier=>1-.05f*TalentRank(TalentPath.Endurance);
+        public float SearchDurationMultiplier=>1-.07f*TalentRank(TalentPath.Scavenging);
         // New talent ranks coexist with skill-by-use XP: they do not create XP,
         // bypass its daily cap, reset its ranks, or turn old saves into new runs.
-        public bool TrainTalent(PlayerSkill kind)
+        public bool TrainTalent(PlayerSkill kind)=>(uint)kind<3&&TrainTalent((TalentPath)kind);
+        public bool TrainTalent(TalentPath kind)
         {
             int cost=SkillPointCost(kind);
-            if(health<=0||cost==0||skillPointTalents==null||skillPointTalents.Length!=3)return false;
+            if(health<=0||cost==0||skillPointTalents==null||skillPointTalents.Length!=TalentPathCount)return false;
             if(SkillPointsAvailable<cost){Tell("Not enough skill points");return false;}
             skillPointTalents[(int)kind]++;
-            Tell("Talent developed • "+SkillName(kind));
+            Tell("Talent developed • "+TalentName(kind));
             return true;
         }
         void ReportSkillPoints(int before,bool notify)
@@ -132,16 +142,16 @@ namespace Greywood
             skillPointLandmarks&=Mask(SkillLandmarks.Length);
             skillPointMissions&=Mask(MissionRewardCount);
             skillPointLeads&=Mask(LeadRewardCount);
-            if(skillPointTalents==null)skillPointTalents=new int[3];
-            else if(skillPointTalents.Length!=3)Array.Resize(ref skillPointTalents,3);
-            for(int i=0;i<3;i++)skillPointTalents[i]=Math.Max(0,Math.Min(MaximumTalentRank,skillPointTalents[i]));
+            if(skillPointTalents==null)skillPointTalents=new int[TalentPathCount];
+            else if(skillPointTalents.Length!=TalentPathCount)Array.Resize(ref skillPointTalents,TalentPathCount);
+            for(int i=0;i<TalentPathCount;i++)skillPointTalents[i]=Math.Max(0,Math.Min(MaximumTalentRank,skillPointTalents[i]));
             // Legacy saves are retroactively credited for their existing visited
             // and completed objectives, without new notifications or duplicate payout.
             skillLastDistrictCount=skillLastVisitCount=-1;
             ObserveExplorationSkillPoints(false);ObserveMissionSkillPoints(false);
             // A malformed or edited purchase history cannot produce negative
             // points or retain a talent it couldn't afford. Valid saves never enter this loop.
-            for(int i=2;i>=0&&SkillPointsSpent>SkillPointsEarned;i--)
+            for(int i=TalentPathCount-1;i>=0&&SkillPointsSpent>SkillPointsEarned;i--)
                 while(skillPointTalents[i]>0&&SkillPointsSpent>SkillPointsEarned)skillPointTalents[i]--;
         }
     }

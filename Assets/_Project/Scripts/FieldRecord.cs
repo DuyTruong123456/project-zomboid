@@ -329,33 +329,57 @@ namespace Greywood
                 if(game.FieldLeadHome && Button(a+268,638,232,"Set lead aside",false,48,17))game.LeaveFieldLead();
             }
         }
+        bool specializationsOpen;
         void SkillsPanel(float x)
         {
             Text(x,116,472,Tr("Skill points available")+"    "+game.SkillPointsAvailable,23,Gold,34);
             Text(x,148,472,Tr("Exploration")+" "+game.ExplorationSkillPoints+"  •  "+Tr("Missions")+" "+game.MissionSkillPoints+"  •  "+Tr("Spent")+" "+game.SkillPointsSpent,15,Green,30);
-            for(int i=0;i<3;i++)
+            if(Button(x,179,230,"Skill practice",!specializationsOpen,34,16))specializationsOpen=false;
+            if(Button(x+241,179,231,"Specializations",specializationsOpen,34,16))specializationsOpen=true;
+            if(specializationsOpen)SpecializationPanel(x);
+            else for(int i=0;i<3;i++)
             {
-                var skill=(PlayerSkill)i;int rank=game.SkillRank(skill),xp=game.SkillXP(skill),talent=game.TalentRank(skill),cost=game.SkillPointCost(skill),y=184+i*151;
+                var skill=(PlayerSkill)i;int rank=game.SkillRank(skill),xp=game.SkillXP(skill),talent=game.TalentRank(skill),cost=game.SkillPointCost(skill),y=219+i*137;
                 Panel(new Rect(x,y,471,1),Tint(0x454b3b));
-                Text(x,y+5,342,Tr(Expedition.SkillName(skill))+"   /   "+Tr("Rank")+" "+rank+" / 3",20,Gold);
-                Text(x+365,y+5,104,xp+" / 20 XP",15,Green);
-                Panel(new Rect(x,y+39,471,6),Tint(0x333c35));Panel(new Rect(x,y+39,471*xp/20f,6),Tint(Green));
-                foreach(int threshold in Expedition.SkillThresholds)Panel(new Rect(x+Mathf.Min(468,471*threshold/20f),y+36,2,12),Tint(Gold));
+                Text(x,y+2,342,Tr(Expedition.SkillName(skill))+"   /   "+Tr("Rank")+" "+rank+" / 3",20,Gold,29);
+                Text(x+365,y+2,104,xp+" / 20 XP",15,Green,29);
+                Panel(new Rect(x,y+34,471,6),Tint(0x333c35));Panel(new Rect(x,y+34,471*xp/20f,6),Tint(Green));
+                foreach(int threshold in Expedition.SkillThresholds)Panel(new Rect(x+Mathf.Min(468,471*threshold/20f),y+31,2,12),Tint(Gold));
                 string benefit=i==0?Tr("Gather time")+" −"+Mathf.RoundToInt((1-game.GatherMultiplier)*100)+"%   /   "+Tr("Quiet footstep noise")+" −"+Mathf.RoundToInt((1-game.QuietFootMultiplier)*100)+"%":
                     i==1?Tr("Wound treatment bonus")+" +"+game.CareBonus*2+"–"+game.CareBonus*3:Tr("Manual construction speed")+" +"+Mathf.RoundToInt((game.WorkshopMultiplier-1)*100)+"%";
-                Text(x,y+48,471,benefit,15,Ivory,32);
-                Text(x,y+85,226,Tr("Talent rank")+" "+talent+" / "+Expedition.MaximumTalentRank,18,Gold,38);
-                if(cost==0)Text(x+242,y+85,229,"Talent mastered",15,Green,38,TextAnchor.MiddleCenter);
-                else if(game.SkillPointsAvailable>=cost)
-                {
-                    if(Button(x+242,y+81,229,Tr("Develop")+" • "+cost+" "+Tr("pts"),true,42,16))game.TrainTalent(skill);
-                }
-                else Text(x+242,y+85,229,Tr("Requires")+" "+cost+" "+Tr("pts"),16,Green,38,TextAnchor.MiddleCenter);
-                Text(x,y+126,471,Tr("Today")+"   "+game.SkillDaily(skill)+" / 5 XP"+(rank==3?"   •   "+Tr("Mastered"):"   •   "+Tr("Next rank")+" "+Expedition.SkillThresholds[rank+1]+" XP"),14,Green,21);
+                Text(x,y+43,471,benefit,15,Ivory,29);
+                TalentPurchaseRow(x,y+73,(TalentPath)i,talent,cost);
+                Text(x,y+113,471,Tr("Today")+"   "+game.SkillDaily(skill)+" / 5 XP"+(rank==3?"   •   "+Tr("Mastered"):"   •   "+Tr("Next rank")+" "+Expedition.SkillThresholds[rank+1]+" XP"),14,Green,21);
             }
-            Text(x,645,472,"Discover new landmarks, finish missions, then develop permanent talents.",16,Gold,52);
+            Text(x,645,472,specializationsOpen?"Point-only talents use the same earned skill points. No additional XP category.":"Discover new landmarks, finish missions, then develop permanent talents.",16,Gold,52);
             if(game.noticeTime>0 && (game.notice.StartsWith("Talent developed",System.StringComparison.Ordinal)||game.notice=="Not enough skill points"))
                 Text(x,706,472,Message(game.notice),15,Green,28);
+        }
+        void TalentPurchaseRow(float x,float y,TalentPath path,int rank,int cost)
+        {
+            Text(x,y,226,Tr("Talent rank")+" "+rank+" / "+Expedition.MaximumTalentRank,18,Gold,37);
+            if(cost==0)Text(x+242,y,229,"Talent mastered",15,Green,37,TextAnchor.MiddleCenter);
+            else if(game.SkillPointsAvailable>=cost)
+            {
+                if(Button(x+242,y,229,Tr("Develop")+" • "+cost+" "+Tr("pts"),true,37,16))game.TrainTalent(path);
+            }
+            else Text(x+242,y,229,Tr("Requires")+" "+cost+" "+Tr("pts"),16,Green,37,TextAnchor.MiddleCenter);
+        }
+        void SpecializationPanel(float x)
+        {
+            for(int i=0;i<2;i++)
+            {
+                bool endurance=i==0;
+                var path=endurance?TalentPath.Endurance:TalentPath.Scavenging;
+                int rank=game.TalentRank(path),cost=game.SkillPointCost(path),percent=endurance?5:7;
+                float y=226+i*199;
+                Panel(new Rect(x,y,471,187),Tint(0x303a32));
+                Text(x+12,y+7,447,Expedition.TalentName(path),23,Gold,33);
+                Text(x+12,y+43,447,endurance?"Run longer before stamina runs out. Does not reduce combat or other stamina costs.":"Search furniture and supply containers faster. Loot, noise and interruption rules stay the same.",17,Ivory,77);
+                string metric=Tr(endurance?"Sprint stamina cost":"Search duration");
+                Text(x+12,y+121,447,metric+" −"+rank*percent+"%"+(cost>0?"   •   "+Tr("Next rank")+" −"+(rank+1)*percent+"%":""),16,Green,26,localize:false);
+                TalentPurchaseRow(x,y+150,path,rank,cost);
+            }
         }
         void Medical()
         {

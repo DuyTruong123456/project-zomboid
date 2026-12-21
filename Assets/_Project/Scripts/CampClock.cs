@@ -165,7 +165,7 @@ namespace Greywood
                 foreach(var b in outposts)TickBase(b,minutesPassed,skipping);
             }
             finally{simulation=null;}
-            CommunityRequestCheck();CheckRaidRecovery();
+            CommunityRequestCheck();CheckRaidRecovery();AutoReliefTick();
         }
         void TickBase(Settlement b,float minutesPassed,bool skipping)
         {

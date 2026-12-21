@@ -83,7 +83,7 @@ namespace Greywood
             }
             bool fast=sprint && !crouch && Energy>.01f && magnitude>.1f;
             Metabolism(dt,magnitude,fast,crouch);
-            Energy=Math.Min(1,Math.Max(0,Energy+dt*(fast?(gear[3]>0?-.12f:-.17f):sprint?0:.12f*(1-fatigue*.007f)*WeatherRecovery*WoundRecovery)));
+            Energy=Math.Min(1,Math.Max(0,Energy+dt*(fast?(gear[3]>0?-.12f:-.17f)*SprintStaminaMultiplier:sprint?0:.12f*(1-fatigue*.007f)*WeatherRecovery*WoundRecovery)));
             float speed=(crouch?1.6f:fast?5.8f:3.2f)*(health<30?.72f:1)*(fatigue>85?.8f:1)*.707107f/Math.Max(1,magnitude);
             if(grab>0 || searching!=null || ForestBusy || pushTime>.2f){speed=0;vx=vz=0;}
             else if(!pistolDrawn && Primary==Item.Spear)speed*=.87f;

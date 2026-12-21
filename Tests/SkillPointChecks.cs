@@ -19,6 +19,83 @@ public static class SkillPointChecks
         g.Open=true;At(g,14,0);g.Step(0,0,false,false,true,.016f);g.Progress();
         Need(g.Kit&&g.MissionSkillPoints==2,"actual starting kit is one completed mission");
     }
+    public static void Specializations()
+    {
+        Need(Enum.GetValues(typeof(PlayerSkill)).Length==3,"only original XP categories");
+        Need(Enum.GetValues(typeof(TalentPath)).Length==5,"five paid talent paths");
+        Expedition Discover()
+        {
+            var run=Start();
+            for(int district=0;district<9;district++)At(run,(district%3-1)*60,(district/3-1)*60);
+            foreach(int id in new[]{Parcel.Mercy,Parcel.Police,Parcel.FireStation,Parcel.School,Parcel.Prison,Parcel.Mall,Parcel.Cinema,Parcel.Graveyard,Parcel.AirportTerminal,Parcel.Zoo,Parcel.TestZone,RailYard.Id})
+            {
+                var place=run.ByKey(id);At(run,place.x,place.z-place.d-1.2f);
+            }
+            return run;
+        }
+        var runner=Discover();var stock=runner.SkillPointsAvailable;
+        int[] oldXP=(int[])runner.skillExperience.Clone(),oldToday=(int[])runner.skillToday.Clone();
+        Need(stock>=18&&!runner.TrainTalent((TalentPath)(-1))&&!runner.TrainTalent((TalentPath)5)&&runner.SkillPointCost((TalentPath)5)==0,"invalid specializations cannot spend");
+        Need(runner.TrainTalent(TalentPath.Scavenging),"shared currency first search talent");
+        foreach(int cost in new[]{3,5,7})
+        {
+            Need(runner.SkillPointCost(TalentPath.Endurance)==cost,"next endurance cost");
+            Need(runner.TrainTalent(TalentPath.Endurance),"buy actual map-earned endurance");
+        }
+        Need(runner.SkillPointsAvailable==stock-18&&runner.SkillPointCost(TalentPath.Endurance)==0&&!runner.TrainTalent(TalentPath.Endurance),"same balance, cap, total spend");
+        Need(runner.skillExperience.Length==3&&runner.skillToday.Length==3&&runner.SkillXP(PlayerSkill.Trailcraft)==oldXP[0]&&runner.SkillXP(PlayerSkill.Care)==oldXP[1]&&runner.SkillXP(PlayerSkill.Workshop)==oldXP[2]&&runner.skillToday[0]==oldToday[0]&&runner.skillToday[1]==oldToday[1]&&runner.skillToday[2]==oldToday[2],"talent spend does not create practice XP");
+        var baseline=Start();
+        float Sprint(Expedition run,bool sprint)
+        {
+            At(run,0,-9);run.Energy=1;run.health=100;run.fatigue=22;
+            float sx=run.X,sz=run.Z;
+            for(int i=0;i<24;i++)run.Step(1,0,sprint,false,false,.05f);
+            Need(Expedition.Distance(sx,sz,run.X,run.Z)>1,"actual movement under test");
+            return 1-run.Energy;
+        }
+        float baseDrain=Sprint(baseline,true),trainedDrain=Sprint(runner,true);
+        Need(baseDrain>.1f&&Math.Abs(trainedDrain/baseDrain-.85f)<.002f,"rank 3 reduces actual sprint drain by 15 percent");
+        Need(Sprint(baseline,false)<.001f&&Sprint(runner,false)<.001f,"normal walking unchanged");
+        Need(Math.Abs(runner.SprintStaminaMultiplier-.85f)<.0001f,"maximum endurance bound");
+
+        var scavenger=Discover();stock=scavenger.SkillPointsAvailable;
+        foreach(int cost in new[]{3,5,7})
+        {
+            Need(scavenger.SkillPointCost(TalentPath.Scavenging)==cost,"next scavenging cost");
+            Need(scavenger.TrainTalent(TalentPath.Scavenging),"buy actual map-earned scavenging");
+        }
+        Need(scavenger.SkillPointsAvailable==stock-15&&scavenger.SkillPointCost(TalentPath.Scavenging)==0&&!scavenger.TrainTalent(TalentPath.Scavenging),"scavenging cap and spend");
+        float Search(Expedition run,bool interrupt)
+        {
+            var place=run.ByKey(Parcel.Cinema);
+            var item=place.items.Find(o=>o.label=="Concessions counter");
+            At(run,item.X+.65f,item.Z,item.house.Level);
+            if(!item.state.open)run.Act(item,"Open");
+            int stockBefore=item.state.stock,load=run.bag.Load;
+            run.Act(item,"Search");Need(run.searching==item,"actual timed fixture search");
+            float time=run.period;
+            if(interrupt)
+            {
+                run.Step(1,0,false,false,false,.05f);
+                Need(run.searching==null&&!item.state.searched&&item.state.stock==stockBefore,"movement still cancels trained search");
+                run.Plant();At(run,item.X+.65f,item.Z,item.house.Level);
+                run.Act(item,"Search");Need(run.searching==item,"cancelled search can resume normally");
+            }
+            run.Travel(time*.9f);Need(!item.state.searched&&run.searching==item,"no instantaneous result");
+            run.Travel(time*.11f);Need(item.state.searched&&run.searching==null&&item.state.stock==stockBefore&&run.bag.Load==load,"search never creates loot");
+            run.Act(item,"Take");Need(item.state.stock==stockBefore-1&&run.bag.Load==load+1,"normal finite Take");
+            return time;
+        }
+        float ordinary=Search(Start(),false),quicker=Search(scavenger,true);
+        Need(Math.Abs(quicker/ordinary-.79f)<.001f&&Math.Abs(scavenger.SearchDurationMultiplier-.79f)<.001f,"rank 3 reduces actual timed search by 21 percent");
+        int earned=runner.SkillPointsEarned,spent=runner.SkillPointsSpent;
+        Need(runner.RestoreCounty()&&runner.SkillPointsEarned==earned&&runner.SkillPointsSpent==spent&&runner.TalentRank(TalentPath.Endurance)==3&&runner.TalentRank(TalentPath.Scavenging)==1,"new specialization state restores without extra reward");
+        var old=Start();FirstClinic(old);old.skillPointTalents=new[]{1,0,0};
+        Need(old.RestoreCounty()&&old.skillPointTalents.Length==5&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0&&old.SkillPointsAvailable==1,"old 3-slot purchased talent preserved");
+        old.skillPointTalents=new[]{1,0,0,99,99};
+        Need(old.RestoreCounty()&&old.SkillPointsSpent==3&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0,"reject malformed overspend in new paths before old valid rank");
+        Console.WriteLine("Specializations: actual sprint stamina, finite timed search, cancellation, shared currency, rank caps and legacy migration passed.");
+    }
     public static void Run()
     {
         var g=Start();
@@ -95,6 +172,7 @@ public static class SkillPointChecks
         At(master,0,0);master.camp.claimed=true;master.camp.nextRaid=99;
         var site=new Installation{kind=Facility.Hearth,bay=0,work=15};master.camp.sites.Add(site);
         float workStart=master.minutes;Need(master.Construct(site,"Work")=="Construction complete"&&master.minutes-workStart<14,"trained workshop speeds real construction");
+        Specializations();
         Console.WriteLine("Skill points: real map, completed missions, purchases and modifiers, legacy migration, repeat guard and world report passed.");
     }
 }

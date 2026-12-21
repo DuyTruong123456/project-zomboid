@@ -47,6 +47,40 @@ public sealed class SkillPointTests
         }
         finally{File.Delete(file);}
     }
+    [Test] public void OldThreeSlotTalentArrayAndNewSpecializationsRoundTrip()
+    {
+        var g=Clinic();g.skillPointTalents=new[]{1,0,0};
+        string file=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(5,loaded.skillPointTalents.Length);Assert.AreEqual(1,loaded.TalentRank(PlayerSkill.Trailcraft));
+            Assert.AreEqual(1,loaded.SkillPointsAvailable);
+            Assert.AreEqual(0,loaded.TalentRank(TalentPath.Endurance));Assert.AreEqual(0,loaded.TalentRank(TalentPath.Scavenging));
+            // More genuine map discoveries fund both new paths on one ledger.
+            for(int district=0;district<9;district++)
+            {
+                loaded.level=0;loaded.X=loaded.CameraX=(district%3-1)*60;loaded.Z=loaded.CameraZ=(district/3-1)*60;
+                loaded.Refresh(true);loaded.Travel(0);loaded.enemies.Clear();loaded.Progress();
+            }
+            Assert.True(loaded.TrainTalent(TalentPath.Endurance));Assert.True(loaded.TrainTalent(TalentPath.Scavenging));
+            int earned=loaded.SkillPointsEarned;
+            Assert.True(SaveSlots.Write(file,loaded));loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(earned,loaded.SkillPointsEarned);Assert.AreEqual(9,loaded.SkillPointsSpent);
+            Assert.AreEqual(1,loaded.TalentRank(TalentPath.Endurance));Assert.AreEqual(1,loaded.TalentRank(TalentPath.Scavenging));
+            Assert.AreEqual(.95f,loaded.SprintStaminaMultiplier,.001f);Assert.AreEqual(.93f,loaded.SearchDurationMultiplier,.001f);
+            Assert.AreEqual(3,loaded.skillExperience.Length);Assert.AreEqual(3,loaded.skillToday.Length);
+        }
+        finally{File.Delete(file);}
+    }
+    [Test] public void SpecializationLabelsAndDevelopNoticeAreVietnamese()
+    {
+        Assert.AreEqual("Sức bền",FieldLocalization.Translate(Expedition.TalentName(TalentPath.Endurance),true));
+        Assert.AreEqual("Lục soát",FieldLocalization.Translate(Expedition.TalentName(TalentPath.Scavenging),true));
+        Assert.AreEqual("Đã phát triển năng khiếu • Sức bền",FieldLocalization.Translate("Talent developed • Endurance",true));
+        Assert.AreEqual("Talent developed • Endurance",FieldLocalization.Translate("Talent developed • Endurance",false));
+        Assert.AreEqual("Chuyên môn",FieldLocalization.Translate("Specializations",true));
+    }
     [Test] public void SpendingIsBoundedAndXpUnchanged()
     {
         var g=Clinic();

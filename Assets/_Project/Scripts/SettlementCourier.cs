@@ -167,7 +167,11 @@ namespace Greywood
         {
             var origin=Current;var dest=Base(receiver);
             if(!AtCamp||level!=0||!origin.claimed||Combat)return "Return to a safe claimed settlement";
-            if(dest==null||dest==origin||!dest.claimed)return "Select another claimed settlement";
+            return BeginCourier(p,origin,dest,item,amount);
+        }
+        string BeginCourier(Resident p,Settlement origin,Settlement dest,Item item,int amount)
+        {
+            if(origin==null||!origin.claimed||dest==null||dest==origin||!dest.claimed)return "Select another claimed settlement";
             if(p==null||!p.joined||p.team||p.escort||p.ride.Active||p.courier.Active||p.courier.HasCargo||p.salvageLoad>0||
                 p.hp<50||p.level!=0||p.homeId!=origin.id||p.fatigue>=75||p.hunger>=70||p.thirst>=70||p.bleedRate>0)
                 return "Select a healthy available resident";

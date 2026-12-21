@@ -43,3 +43,6 @@ Verified/promoted Mac: actual post-raid fence recovery and finite paid repairs, 
 
 ### Six Paths & Survival Details — 2026-12-21
 Verified/promoted Mac: six selectable and fully tested personal origins with distinct starts/dress, no duplicate rewards. Meals preserve per-serving expiry, real car glazing and electrical wear reflect actual conditions, infected retain fair visible quarry. Real translated journal clues and all six actual story completions rendered. 239 Unity tests and 77 native scenarios passed, full core suite and signed Mac candidate. Previous Aftermath rollback retained; existing user saves untouched.
+
+### Specialists & Living Relief — 2026-12-21
+Verified/promoted Mac: five finite point-spend talents while preserving three skill-by-use XP paths, opt-in actual community logistics with real local reserves and courier routes, weather-responsive forest and boardwalk visuals, fair real companion callouts. Core model, 248 Unity and 82 native scenarios passed. Observed hospital and rainy woodland median 16.67 ms over 120 rendered frames each on this Mac. Six Paths rollback retained.
