@@ -56,8 +56,34 @@ public static class WorldChecks
         }
         Console.WriteLine("Residential roofs: "+supported+" actual residential roofs, "+upper+" matching upper floors, palette counts "+string.Join(",",counts)+", exact supported types, shared weather ranges passed");
     }
+    static void HospitalCubicles()
+    {
+        var g=new Expedition{scares=false};var h=g.ByKey(Parcel.Mercy);var ward=h.above;
+        int count=0;
+        foreach(var floor in new[]{h,ward})
+        {
+            var detailed=HospitalCubicleAppearance.Layout(floor,false);
+            var low=HospitalCubicleAppearance.Layout(floor,true);
+            Check(detailed.Count==(floor.id==Parcel.Mercy?1:2)&&low.Count==1,"actual authored Mercy/ICU beds receive appropriate permanent cubicles");
+            int before=floor.items.Count;
+            foreach(var q in detailed)
+            {
+                var bed=floor.items.Find(o=>o.id==q.Bed);
+                Check(bed!=null&&HospitalCubicleAppearance.Clear(floor,bed)&&q.X==bed.x&&q.Z==bed.z&&q.Room==floor.Room(bed.x,bed.z),"original bed-supported clearance and room");
+                Check(HospitalCubicleAppearance.XExtent<bed.Bounds.w*.5f&&HospitalCubicleAppearance.ZExtent<bed.Bounds.d*.5f,"curtain/rail stays wholly over authored mattress footprint");
+                var state=bed.state;float old=state.x;state.x=.19f;
+                var plan=HospitalCubicleAppearance.Layout(floor,false).Find(x=>x.Bed==q.Bed);
+                Check(plan.Bed==q.Bed&&plan.X==q.X&&plan.Z==q.Z,"permanent cubicle does not travel with movable bed");
+                state.x=old;count++;
+            }
+            Check(floor.items.Count==before,"no new interaction or loot");
+        }
+        Check(HospitalCubicleAppearance.Layout(g.ByKey(Parcel.Police),false).Count==0&&HospitalCubicleAppearance.Layout(g.shelter,false).Count==0,"no fake cubicles outside Mercy");
+        Console.WriteLine("Mercy cubicles: "+count+" authored bed footprints, full room clearance, permanent anchor, economy cap, no new fittings");
+    }
     public static void Run()
     {
+        HospitalCubicles();
         foreach(bool single in new[]{true,false})
         foreach(int hz in new[]{10,30,60,120})
         {

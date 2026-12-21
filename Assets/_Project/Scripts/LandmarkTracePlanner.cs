@@ -144,4 +144,49 @@ namespace Greywood
             return result;
         }
     }
+    // Permanent retracted cubicle infrastructure attached to the authored
+    // hospital bed position, not a movable/lootable curtain or a sight barrier.
+    public readonly struct HospitalCubicle
+    {
+        public readonly int Bed,Room;
+        public readonly float X,Z;
+        public HospitalCubicle(int bed,int room,float x,float z){Bed=bed;Room=room;X=x;Z=z;}
+    }
+    public static class HospitalCubicleAppearance
+    {
+        public const float XExtent=.96f,ZExtent=.43f,MinY=1.11f,MaxY=2.48f;
+        public static bool Supports(Parcel h)=>h!=null&&h.id is Parcel.Mercy or Parcel.WardFloor;
+        public static bool Clear(Parcel h,Fitting bed)
+        {
+            if(!Supports(h)||bed==null||bed.kind!=Fixture.Bed||bed.yaw!=0||bed.house!=h)return false;
+            int room=h.Room(bed.x,bed.z);
+            for(int a=-1;a<=1;a+=2)for(int b=-1;b<=1;b+=2)
+            {
+                float x=bed.x+a*XExtent,z=bed.z+b*ZExtent;
+                if(!h.Contains(x,z)||h.Room(x,z)!=room)return false;
+            }
+            bool Touch(float x,float z,float w,float d)=>Math.Abs(x-bed.x)<w*.5f+XExtent+.025f&&Math.Abs(z-bed.z)<d*.5f+ZExtent+.025f;
+            foreach(var wall in h.walls)if(Touch(wall.x,wall.z,wall.w,wall.d))return false;
+            foreach(var other in h.items)
+            {
+                if(other==bed)continue;
+                var box=other.Bounds;
+                if(Touch(other.x,other.z,box.w,box.d))return false;
+                if(other.kind==Fixture.Stairs&&Expedition.Distance(other.x,other.z,bed.x,bed.z)<2.5f)return false;
+            }
+            return true;
+        }
+        public static List<HospitalCubicle> Layout(Parcel h,bool economy)
+        {
+            var result=new List<HospitalCubicle>(2);
+            if(!Supports(h))return result;
+            foreach(var bed in h.items)
+                if(Clear(h,bed))
+                {
+                    result.Add(new HospitalCubicle(bed.id,h.Room(bed.x,bed.z),bed.x,bed.z));
+                    if(result.Count==(economy?1:2))break;
+                }
+            return result;
+        }
+    }
 }

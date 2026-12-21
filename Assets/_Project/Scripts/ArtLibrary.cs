@@ -9,6 +9,7 @@ namespace Greywood
     {
         readonly Material paint;
         public Material BaseFinish=>paint;
+        public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
         public Material HealthyHair(string name)=>Surface(name,0);
         readonly Dictionary<string,Material> healthyEyeFinishes=new();
         // The pinned source Cornea is a translucent untextured outer shell.
@@ -115,6 +116,8 @@ namespace Greywood
                 case "Grip": map="brown_leather"; color=0x604438;break;
                 case "Pack": map="denim_fabric"; color=0x997c56;break;
                 case "Pipe":map="rusty_painted_metal";color=0x53838c;break;
+                case "HospitalRail":map="rusty_painted_metal";color=0xb0b6af;gloss=.19f;metal=.13f;break;
+                case "HospitalPleat":map="denim_fabric";color=0x91aaa3;gloss=.05f;break;
                 case "Steel":map=null;color=0x91a1aa;gloss=.48f;metal=.48f;break;
                 case "Rubber":map=null;color=0x283039;break;
                 case "Sage":map="denim_fabric";color=0x708753;break;

@@ -239,6 +239,7 @@ namespace Greywood
             if(front>=0)WallDecay(c,front,false,terraces&&h.below==null&&h.id%3!=0);
             if(right>=0)WallDecay(c,right,true,terraces&&h.below==null&&h.id%3==0);
             if(!LandmarkTraces(c))IndoorTraces(c);
+            DressHospitalCubicles(c);
             DressResidentialFloor(c);
             if(h.below!=null)return;
             DressFacadeStory(c,front);
