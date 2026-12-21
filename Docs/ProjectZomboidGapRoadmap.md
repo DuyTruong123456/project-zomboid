@@ -76,3 +76,6 @@ Priority 1 Stage A (fair visible threat stress) and Priority 2 Stage A (raw fish
 
 ## Implementation checkpoint: Sustainable County
 The signed combined release implements original perishable venison, starter refrigerator and progressive rolling mains interruptions, a real seasonal calendar, actual animal-care food loop, player boredom and reading; the recipe ledger and opt-in starts provide further replayable depth. These narrow playable systems cover portions of priorities 1–6, not parity with the full Project Zomboid simulation. Wider utility, farming, building, animal species, sandbox controls and networking/mod platform remain staged or separate major product tracks.
+
+## Implementation checkpoint: Shifting County
+Original season-specific agriculture, limited structural improvements, additional individual infected behavior, terrain-dependent footstep awareness, fruit perishability, six staggered residential electricity feeders, and two grounded optional stories now playable. These extend several documented gaps; the mature reference game's broader sandbox, crafting, utilities and mod/network ecosystem remain substantially larger.

@@ -96,7 +96,7 @@ namespace Greywood
             if(next==ScreenMode.Map)mapRouteDirty=true;
             if(next==ScreenMode.Map && game.Range(0,0)>25)pan=new Vector2(-game.X,game.Z)*chartScale;
             if(next==ScreenMode.Record)StartCoroutine(Portrait());
-            if(next==ScreenMode.Journal){leaf=0;taskIndex=Mathf.Min(4,game.Stage);}
+            if(next==ScreenMode.Journal){leaf=0;taskIndex=Mathf.Min(4,game.Stage);SyncNotebookSelection();}
             mode=next;if(leaving)PlanCamera();opened=Time.unscaledTime;
             ResetInput();context=editingNote=placePin=split=storage=work=false;placeSlot=selected=-1;
             ResetCraftLedger();

@@ -216,14 +216,14 @@ namespace Greywood
                 var g=new Expedition{scares=false,silence=999,minutes=700,hunger=0,thirst=0};g.enemies.Clear();
                 void At(float x,float z,int level=0){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.level=level;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();}
                 void Use(Fitting o,string action){float x=o.X,z=o.Z+(SecurityAlarms.Is(o)?.72f:-.65f);if(!o.house.Contains(x,z)){x=o.X+(o.X>o.house.x?-.65f:.65f);z=o.Z;}At(x,z,o.house.Level);g.Act(o,action);g.Progress();}
-                Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual Mara origin");var h=g.ByKey(Parcel.Mercy);var ward=h.above;var meds=ward.Find(Fixture.Medicine);
+                Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual Mara origin");g.callsign=SurvivorBackground.Name(SurvivorOrigin.ClinicAide);var h=g.ByKey(Parcel.Mercy);var ward=h.above;var meds=ward.Find(Fixture.Medicine);
                 Use(h.Find(Fixture.Note),"Inspect");Require(g.maraWardStatus==0,"second chapter locked before first arc");
                 Use(ward.Find(Fixture.Panel),"Switch on");Use(meds,"Release");if(!meds.state.open)Use(meds,"Open");Use(meds,"Search");
                 for(int i=0;i<100&&!meds.state.searched;i++)g.Step(0,0,false,false,false,.05f);
                 Require(meds.state.searched,"actual searched pharmacy");Use(meds,"Take");Require(g.PersonalStoryStage==3,"actual finite first story evidence");
                 At(0,0);Require(g.FilePersonalStory()&&g.PersonalStoryCompleted,"actual filed first Mara story");g.Claim();g.Claim();g.camp.nextRaid=99;
                 Use(h.Find(Fixture.Note),"Inspect");Require(g.maraWardStatus==Expedition.MaraWardOpen&&g.MaraWardActive,"actual second chapter triggered by re-inspection");
-                Enter(g);Show(ScreenMode.Journal);yield return null;personalPage=true;maraSecondPage=true;
+                Enter(g);Show(ScreenMode.Journal);yield return null;Require(personalPage&&maraSecondPage,"actual new personal chapter selected on journal entry");
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("MaraSecondChapterVI",.12f);prefs.vi=old;
                 Require(g.TrackMaraWard(),"explicit real mission tracking");Show(ScreenMode.Map);CenterMap(h.x,h.z);yield return Capture("MaraSecondChapterMap",.12f);Show(ScreenMode.Play);
                 Use(g.AlarmAt(ward.id),"Isolate alarm");At(h.x,h.z);g.Establish();var source=g.Current;Require(source.id==Parcel.Mercy,"real claimed Mercy");source.nextRaid=99;
@@ -274,12 +274,26 @@ namespace Greywood
                 foreach(string action in new[]{"Cook","Cook fish","Cook game"})g.Act(oven,action);
                 Require(g.MealNow==now&&g.bag.Count(Item.Food)==food&&g.bag.Count(Item.Fish)==1&&g.bag.Count(Item.Venison)==1,"no actual recipe consumes food before interrupted feeder");
                 g.minutes=410;g.clockResidual=0;g.Act(oven,"Cook");Require(g.minutes==420&&!ash.Power&&panel.state.on&&willow.Power&&g.bag.Count(Item.Ration)==1,"actual ten-minute cook finishes precisely at local outage");
-                At(panel);Present();yield return null;Require(choices.Contains(panel),"actual local breaker available");choice=choices.IndexOf(panel);context=true;yield return null;
+                // The corner breaker is mounted beside the fridge. Stand on an actual
+                // unobstructed interior tile with the same visible interaction used by players.
+                bool ApproachPanel(Fitting f)
+                {
+                    for(float radius=.65f;radius<1.9f;radius+=.15f)for(int k=0;k<24;k++)
+                    {
+                        float a=k*Mathf.PI/12;float x=f.X+radius*Mathf.Cos(a),z=f.Z+radius*Mathf.Sin(a);
+                        if(!f.house.Contains(x,z))continue;
+                        g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.level=f.house.Level;g.Plant();g.Refresh(true);g.Travel(0);
+                        if(g.obstacles.Exists(o=>o.Overlaps(x,z))||!g.Revealed(f.house,f.X,f.Z))continue;
+                        Present();if(choices.Contains(f))return true;
+                    }
+                    return false;
+                }
+                Require(ApproachPanel(panel),"actual reachable local breaker available");yield return null;choice=choices.IndexOf(panel);context=true;yield return null;
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("LocalFeederOutageVI",.12f);prefs.vi=old;context=false;
                 Require(g.LocalMainsNextTime(panel)=="09:00","actual local recovery time");
                 g.Act(panel,"Switch off");g.Advance(120);Require(ash.MainsAvailable&&!ash.Power&&!panel.state.on,"returned supply cannot flip actual manual breaker");
                 g.Act(panel,"Switch on");Require(ash.Power,"actual breaker restores power");
-                g.minutes=780;g.clockResidual=0;Require(ash.Power&&!willow.Power&&willow.Find(Fixture.Panel).state.on,"different actual homes stagger independent grids");At(willow.Find(Fixture.Panel));Present();yield return null;yield return Capture("WillowFeederLaterOutage",.12f);
+                g.minutes=780;g.clockResidual=0;Require(ash.Power&&!willow.Power&&willow.Find(Fixture.Panel).state.on,"different actual homes stagger independent grids");Require(ApproachPanel(willow.Find(Fixture.Panel)),"actual reachable Willow breaker");choice=choices.IndexOf(willow.Find(Fixture.Panel));context=true;yield return null;yield return Capture("WillowFeederLaterOutage",.12f);context=false;
                 string path=Path.Combine(output,"staggered-feeder-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.ByKey(19).Power&&!copy.ByKey(43).Power,"actual clock derives independent local feeder after save");}finally{if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Staggered feeder smoke PASS: actual ordinary residential powers and cooking boundary, bilingual local panel, manual switch and save");inRun=false;Application.Quit();yield break;
@@ -326,8 +340,11 @@ namespace Greywood
                 Show(ScreenMode.Play);g.Advance(1220);Require(g.henReportStatus==Expedition.HenReportEgg&&g.henEggs==1,"new genuine egg advances event");
                 OrchardHenChecks.Stand(g,OrchardHen.CookTask);Use();Require(g.henReportStatus==Expedition.HenReportCooked&&g.bag.Count(Item.Ration)==1,"actual egg and plank produce real meal and return-ready report");
                 Require(g.FileHenReport()=="Meet Rowan safely at his open stall after cooking","remote report refused");
-                g.Advance(100);g.X=g.CameraX=OrchardTrade.X-1.65f;g.Z=g.CameraZ=OrchardTrade.Z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();
-                Require(g.CanTrade&&g.HenReportReady,"actual reachable safe open Rowan stall");
+                for(int i=0;i<40&&!g.TradeHours;i++)g.Advance(25);
+                Require(g.TradeHours,"actual dry daytime trading window");
+                g.X=g.CameraX=OrchardTrade.X-1.65f;g.Z=g.CameraZ=OrchardTrade.Z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();
+                for(int i=0;i<400&&!g.CanTrade;i++)g.Step(0,0,false,false,false,.05f);
+                Require(g.CanTrade&&g.HenReportReady,"actual reachable safe open Rowan stall: "+g.TradePrompt);
                 int points=g.MissionSkillPoints,trust=g.traderTrust,meal=g.bag.Count(Item.Ration);float before=g.MealNow;
                 Require(g.FileHenReport()=="Orchard meal report filed"&&g.henReportStatus==Expedition.HenReportFiled&&g.MissionSkillPoints==points&&g.traderTrust==trust&&g.bag.Count(Item.Ration)==meal&&g.MealNow==before,"actual historical record no fabricated rewards or duplicate items");
                 Show(ScreenMode.Journal);yield return null;chroniclePage=true;chronicleChoice=21;yield return Capture("OrchardMealHistoricalFiled",.12f);

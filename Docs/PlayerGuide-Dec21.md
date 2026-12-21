@@ -114,3 +114,12 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - Raw venison's age starts when a deer dies. Harvest before its game deadline and cool/cook before spoilage. A real orchard hen may produce finite eggs with paid apple and water care; eggs cook into real meals at the outside station with one plank.
 - Boredom grows only during extended genuinely idle safe indoor play. Actual outdoor walking gradually relieves it. In a safe shelter carry a real book or approach Maya's shared book after her actual gift, then use Read for comfort in Survivor once daily.
 - The Fort barracks and aid store now have distinct abandoned belongings on actual furniture. Decorative items do not invent loot.
+
+### Shifting County
+- Seasonal weather affects real crop growth. Check the garden forecast for individual seed types.
+- Build an intact palisade, then stand beside it and install cross-bracing for 2 planks, 1 scrap and 20 minutes. It adds 40 structural health, not extra collision footprint.
+- Ordinary infected can be more persistent or easily distracted; their actual last-seen search and response to competing audible cues vary. Footsteps on pavement, grass, wet ground, mud, indoors, boardwalks and water have distinct positional sounds and hearing ranges.
+- Fruit individually spoils three game days after picking. Cool fresh fruit in the powered closed fridge; spoiled apples cannot feed you or the hen.
+- Paying for the hen's first feed and water can trigger Rowan's orchard-meal report. Produce a new egg, actually cook it, and safely meet Rowan at his open stall in dry daylight. This historical report gives no duplicated item or skill reward.
+- From day 31, six ordinary homes have staggered electric feeder outages; manual circuits remain independent. The circuit panel shows recovery time and cooking requires continuous power.
+- Mara can re-read the Mercy admission record after her original story to open Living Ward. Restore the existing clinic, assign a real healthy medic and fuel its generator; produce a new paid medical batch. File the report at the workbench with actual stock or witnessed proper patient care.

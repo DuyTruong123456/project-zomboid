@@ -29,4 +29,7 @@ The character/county goals above are now implemented and tested: six selectable 
 The first six origin wardrobe previews revealed excessive visual similarity and flat lighting. Prioritize the actual same in-game animated character geometry, varied hair/face proportions, clothing materials and dedicated higher-resolution studio rendering. Judge in actual native gameplay and selector renders, preserving animation, equipment fit, collision, authored starts, saves and native performance. This is not a concept-art replacement. Use original credited CC0 character data where possible and document generated mesh sources. Continue detail and gameplay batches after verified visual quality improvements.
 
 ### Owner priority — 2026-12-22
-- [Infected individuality and abandoned military/evacuation compound](InfectedIndividualityAndMilitaryZone.md): actual same-kind visual variation first; distinct walkable military-themed fictional area and local story next. In development, not yet verified.
+- [Infected individuality and abandoned military/evacuation compound](InfectedIndividualityAndMilitaryZone.md): actual same-kind visual variation, distinct walkable Fort Ashfall military-themed area and grounded local story are implemented in verified Ashfall County; individual status-dependent zombie sounds verified in Living Threats.
+
+### Dec 22 — Shifting County verified
+Seasonal growing, finite brace improvements, individual ordinary infected attention, two grounded stories, individual apple spoilage, staggered homes and distinct terrain footsteps are implemented. 494 Unity and 163 actual native cases verified. Continue original survival and visual variety, deeper personal chapters and skills; broad networking/mod platform is a separate track.

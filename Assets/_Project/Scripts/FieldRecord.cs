@@ -61,12 +61,8 @@ namespace Greywood
             "Restore the pump northwest of home. The tank refills each day.",
             "Enter every sector. Each discovery reveals a section of the county survey.",
             "Kill five walkers. Use a shove to make space before striking."};
-        void Notebook()
+        void SyncNotebookSelection()
         {
-            float x=w/2-490;
-            Panel(new Rect(x-32,32,1044,732),ink);
-            Text(x,68,game.HasPersonalStory?220:267,"FIELD JOURNAL",26,Gold);
-            Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green,localize:false);
             if(chronicleRun!=game){observedMaraWardOpen=false;maraSecondPage=game.tracking==Expedition.MaraWardTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
@@ -95,6 +91,14 @@ namespace Greywood
             observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;observedIrisAuditOpen=irisAudit;observedMarcusWatchOpen=marcusWatch;observedFortOpen=fortMission;observedHenReportOpen=henReport;
             if(game.MaraWardActive&&!observedMaraWardOpen){personalPage=true;maraSecondPage=true;}
             observedMaraWardOpen=game.MaraWardActive;
+        }
+        void Notebook()
+        {
+            float x=w/2-490;
+            Panel(new Rect(x-32,32,1044,732),ink);
+            Text(x,68,game.HasPersonalStory?220:267,"FIELD JOURNAL",26,Gold);
+            Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green,localize:false);
+            SyncNotebookSelection();
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
