@@ -5,6 +5,7 @@ using UnityEngine;
 
 public sealed class WeatherExposureTests
 {
+    [Test] public void ActualWinterRoomPowerAndDrafts(){ColdRoomChecks.Run();}
     [Test] public void WetnessAndChillSurviveReload()
     {
         var g=new Expedition{wetness=68,chill=46};

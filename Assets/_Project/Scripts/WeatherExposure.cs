@@ -45,11 +45,40 @@ namespace Greywood
             return false;
         }
 
+        // Ordinary homes on the existing explicitly modeled residential
+        // circuits have abstract electric heating. No invented portable heater
+        // or fuel source: an actual closed room and working circuit matter.
+        Parcel ClimateRoom()
+        {
+            if(driver!=0||boarding!=0)return null;
+            if(Home&&level==0)return shelter;
+            if(inside==null||inside==shelter)return null;
+            var house=inside.below??inside;
+            return ResidentialMains.Feeder(house.id)!=ResidentialMains.Unrestricted?house:null;
+        }
+        bool ClimateSealed(Parcel house)
+        {
+            if(house==shelter)return !Open;
+            var door=house.Find(Fixture.Door);var window=house.Find(Fixture.Window);
+            return door!=null&&!door.state.open&&!door.state.broken&&(window==null||!window.state.open&&!window.state.broken);
+        }
+        public string ColdRoomStatus
+        {
+            get
+            {
+                var h=ClimateRoom();
+                if(h==null||CountySeasons.ColdLoad(day)<.8f||HotHearth())return "";
+                return !ClimateSealed(h)?"Drafty room":!h.Power?"Unheated room":"";
+            }
+        }
         void WeatherExposure(float amount)
         {
             if(amount<=0)return;
             bool cover=RainCover, wading=ShoreWading&&driver==0, hot=HotHearth();
             float cabin=VehicleRainIngress;
+            var climateRoom=ClimateRoom();
+            int climateFeeder=climateRoom==null?ResidentialMains.Unrestricted:ResidentialMains.Feeder(climateRoom.id);
+            bool switched=climateRoom!=null&&ClimateSealed(climateRoom)&&climateRoom.Find(Fixture.Panel)?.state.on==true;
 
             // The weather schedule changes in 150-minute blocks; sampling at the start of
             // each short interval also works when resting over a weather or midnight boundary.
@@ -62,6 +91,11 @@ namespace Greywood
                 // Land exactly on real rain and midnight boundaries even
                 // during a long unclaimed-camp time skip.
                 double boundary=dayStart+Math.Min(1440,(block+1)*WeatherCalendar.BlockMinutes);
+                // The weather clock uses (day-1)*1440; residential utility
+                // uses day*1440. Land on an actual feeder boundary exactly,
+                // preserving the same result for sleep and minute slices.
+                if(switched&&climateFeeder!=ResidentialMains.Unrestricted)
+                    boundary=Math.Min(boundary,ResidentialMains.NextChange(climateFeeder,now+1440)-1440);
                 float step=(float)Math.Min(5,Math.Min(end-t,Math.Max(.000001,boundary-t)));
                 bool rain=WeatherCalendar.RainBlock(d,block), night=m<300 || m>=1140;
                 float coat=GarmentProtection(1),boots=GarmentProtection(3);
@@ -77,6 +111,9 @@ namespace Greywood
                 // existing protection. No freezing or new damage/route rule.
                 if(!hot&&!cover&&driver==0)
                     chillRate+=CountySeasons.ColdLoad(d)*(night?.42f:.20f)*(1-.55f*coat);
+                if(!hot&&cover&&!wading&&climateFeeder!=ResidentialMains.Unrestricted&&CountySeasons.ColdLoad(d)>=.8f&&
+                    !(switched&&ResidentialMains.Available(climateFeeder,now+1440)))
+                    chillRate+=.28f*CountySeasons.ColdLoad(d)*(1-.4f*coat);
                 chill=ValidPercent(chill+step*chillRate);
                 if(chill>=70)fatigue=Math.Min(100,fatigue+step*(chill-65)*.0025f);
                 GarmentWeatherWear(ingress>0?step*ingress:step,rain&&(!cover||ingress>0),wading);
