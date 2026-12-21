@@ -14,6 +14,19 @@ namespace Greywood
         }
         public static void Run()
         {
+            var wipers=Cabin(100);var windshield=wipers.Car;wipers.Ignition();
+            Need(windshield.running&&WindshieldWiperAppearance.Sweep(windshield,wipers.Raining,true,false),"actual occupied rainy running vehicle can sweep");
+            Need(!WindshieldWiperAppearance.Sweep(windshield,false,true,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,false,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,true,true),"dry/empty/reduced-motion stays parked");
+            float min=0,max=-100;
+            for(int i=0;i<140;i++)
+            {
+                float a=WindshieldWiperAppearance.Angle(i*.01f);min=Math.Min(min,a);max=Math.Max(max,a);
+                Need(a>=WindshieldWiperAppearance.Park-.001f&&a<=WindshieldWiperAppearance.SweepEnd+.001f,"bounded genuine wiper sweep");
+            }
+            Need(min==WindshieldWiperAppearance.Park&&max>-15,"actual full range and park");
+            windshield.parts[(int)CarPart.Windows]=0;Need(!WindshieldWiperAppearance.Visible(windshield),"missing glazing hides wipers");
+            Need(!WindshieldWiperAppearance.Supports(wipers.fleet[2])&&!WindshieldWiperAppearance.Supports(Expedition.StationEngine()),"wrecks and apparatus unchanged");
+            Console.WriteLine("Windshield wipers: current occupied ignition/rain, bounded sweep, dry/reduced park, missing and wreck gating");
             var intact=Cabin(100);var cracked=Cabin(20);var missing=Cabin(0);var coat=Cabin(0,true);
             Need(intact.Raining&&intact.RainCover&&intact.VehicleRainIngress==0&&intact.VehicleRainLabel==null,"intact roof and windows cover");
             Need(cracked.VehicleRainIngress>0&&cracked.VehicleRainIngress<missing.VehicleRainIngress&&missing.VehicleRainLabel=="Rain enters broken glazing","actual glass condition");

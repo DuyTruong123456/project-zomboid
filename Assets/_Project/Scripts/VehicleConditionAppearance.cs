@@ -17,4 +17,20 @@ namespace Greywood
         // panels, no invisible loot indicators or independent pane hit points.
         public const int MaxWindowMeshes=3,MaxPanels=4;
     }
+    public static class WindshieldWiperAppearance
+    {
+        public const float Park=-76f,SweepEnd=-14f,Cycle=1.35f,PivotHeight=.065f;
+        public const float InnerArm=.31f,BladeFrom=.265f,BladeTo=.56f;
+        public static float Side(int i)=>i==0?-.55f:.035f;
+        public static bool Supports(Vehicle v)=>v!=null&&(v.type==0||v.type==1)&&!v.Ruined;
+        public static bool Visible(Vehicle v)=>Supports(v)&&v.parts[(int)CarPart.Windows]>0;
+        public static bool Sweep(Vehicle v,bool rain,bool occupied,bool reduced)=>Visible(v)&&rain&&occupied&&v.running&&!reduced&&
+            v.parts[(int)CarPart.Windows]>30&&v.parts[(int)CarPart.Battery]>0;
+        public static float Angle(float elapsed)
+        {
+            float phase=elapsed%Cycle/Cycle;
+            float x=phase<.39f?phase/.39f:phase<.85f?1-(phase-.39f)/.46f:0;
+            return Park+(SweepEnd-Park)*x*x*(3-2*x);
+        }
+    }
 }
