@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Greywood
 {
@@ -29,6 +30,61 @@ namespace Greywood
         public static int WaterTask=>All.Length+1;
         public static int FishTask=>All.Length+2;
         public static int RestTask=>All.Length+3;
+    }
+
+    public readonly struct FallenBirchLeaf
+    {
+        public readonly float X,Z,Length,Angle;
+        public readonly int Sample,Tree;
+        public FallenBirchLeaf(float x,float z,float length,float angle,int sample,int tree)
+        {X=x;Z=z;Length=length;Angle=angle;Sample=sample;Tree=tree;}
+    }
+    public static class BirchLitterAppearance
+    {
+        public const int AutumnCap=432,PerTreeCap=18;
+        // Each actual photographic card fits inside this validated disk.
+        public const float Envelope=.18f,PathClear=.94f,HarvestClear=1.85f;
+        public static bool Shows(CountySeason season)=>season is CountySeason.Autumn or CountySeason.Winter;
+        public static bool Keeps(FallenBirchLeaf leaf,CountySeason season,bool economy)
+        {
+            if(season==CountySeason.Autumn)return !economy||leaf.Sample%3==0;
+            if(season==CountySeason.Winter)return leaf.Sample%(economy?9:5)==0;
+            return false;
+        }
+        static bool Near(float x,float z,float a,float b,float r)
+        {float dx=x-a,dz=z-b;return dx*dx+dz*dz<r*r;}
+        public static bool Clear(List<Parcel> parcels,float x,float z)
+        {
+            if(!Reedwater.InForest(x,z)||Reedwater.TrailGap(x,z)<PathClear||County.StreetDistance(x,z)<4.25f||
+                Reedwater.Shore(x,z)<1.25f||Foxglove.Clearing(x,z)||
+                !SceneryClearance.BuildingFree(parcels,x,z,Envelope+.15f)||
+                Near(x,z,AlderbreakPaperMap.CacheX,AlderbreakPaperMap.CacheZ,HarvestClear)||
+                Near(x,z,ShorelineStation.X,ShorelineStation.Z,HarvestClear))return false;
+            foreach(var node in ForestGoods.All)if(Near(x,z,node.x,node.z,HarvestClear))return false;
+            foreach(var t in Reedwater.Trees)if(Near(x,z,t.x,t.z,t.radius+Envelope))return false;
+            return true;
+        }
+        public static List<FallenBirchLeaf> Layout(List<Parcel> parcels)
+        {
+            var found=new List<FallenBirchLeaf>(AutumnCap);
+            foreach(var tree in Reedwater.Trees)
+            {
+                if(tree.type!=1)continue;
+                var rng=new Random(4319+tree.seed*157);
+                float Pull(float a,float b)=>a+(b-a)*(float)rng.NextDouble();
+                int accepted=0;
+                for(int i=0;i<32&&accepted<PerTreeCap;i++)
+                {
+                    float angle=Pull(0,(float)(Math.PI*2)),distance=Pull(.53f,1.68f);
+                    float x=tree.x+(float)Math.Cos(angle)*distance,z=tree.z+(float)Math.Sin(angle)*distance;
+                    float length=Pull(.14f,.27f),turn=Pull(0,360);
+                    if(!Clear(parcels,x,z)||found.Exists(v=>Near(x,z,v.X,v.Z,.052f)))continue;
+                    if(found.Count==AutumnCap)return found;
+                    found.Add(new FallenBirchLeaf(x,z,length,turn,accepted++,tree.seed));
+                }
+            }
+            return found;
+        }
     }
 
     public sealed partial class Expedition

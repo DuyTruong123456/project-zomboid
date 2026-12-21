@@ -303,7 +303,7 @@ namespace Greywood
             reedwaterGauge=Sign("Reedwater water level gauge","NORMAL WATER",-124.9f,61.45f,2.28f);
             Sign("Ranger cabin sign","RANGER CABIN",-126.52f,73.44f,2.25f);
 
-            BuildForestGoods();BuildFoxglove();reedwaterRoot.gameObject.SetActive(false);
+            BuildBirchLitter();BuildForestGoods();BuildFoxglove();reedwaterRoot.gameObject.SetActive(false);
         }
         void ReedwaterScene(float daylight)
         {
@@ -327,6 +327,7 @@ namespace Greywood
                 if(crown.activeSelf!=visible)crown.SetActive(visible);
             }
             UpdateSeasonalBirch();
+            UpdateBirchLitter();
             UpdateNaturalWoodlandLods();
             UpdateWoodlandWeather(true);
             if(economy||prefs.quietCamera)

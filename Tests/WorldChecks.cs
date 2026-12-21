@@ -172,8 +172,25 @@ public static class WorldChecks
         Check(count==2&&h.items.FindAll(f=>f.kind==Fixture.InnerDoor).TrueForAll(f=>f.state.locked),"exact two cell fixtures and real locks unchanged");
         Console.WriteLine("Blackridge service chases: two actual toilets, original rear wall clearance, rooms and locks unchanged");
     }
+    static void BirchGroundLitter()
+    {
+        var g=new Expedition();var a=BirchLitterAppearance.Layout(g.parcels);var b=BirchLitterAppearance.Layout(g.parcels);
+        Check(a.Count>=160&&a.Count<=BirchLitterAppearance.AutumnCap&&a.Count==b.Count,"actual bounded and recognizable natural woodland leaf density");
+        for(int i=0;i<a.Count;i++)
+        {
+            var q=a[i];Check(q.X==b[i].X&&q.Z==b[i].Z&&q.Angle==b[i].Angle&&
+                BirchLitterAppearance.Clear(g.parcels,q.X,q.Z),"deterministic exact path, shoreline, harvest, building and trunk clearance");
+            Check(q.Sample>=0&&q.Sample<BirchLitterAppearance.PerTreeCap&&q.Length>=.14f&&q.Length<=.27f,"validated original card envelope");
+            Check(!BirchLitterAppearance.Keeps(q,CountySeason.Summer,false)&&!BirchLitterAppearance.Keeps(q,CountySeason.Spring,true),"no unseasonal new foliage");
+        }
+        int econ=a.FindAll(q=>BirchLitterAppearance.Keeps(q,CountySeason.Autumn,true)).Count;
+        int winter=a.FindAll(q=>BirchLitterAppearance.Keeps(q,CountySeason.Winter,false)).Count;
+        Check(econ<a.Count*.5f&&winter<a.Count*.35f&&winter>20,"actual autumn economy and winter settled leaf density");
+        Console.WriteLine("Birch ground litter: "+a.Count+" actual tree-centered cards, "+econ+" economy, "+winter+" winter and verified world clearance");
+    }
     public static void Run()
     {
+        BirchGroundLitter();
         BlackridgeService();
         CollectorDetail();
         GutterRunoff();
