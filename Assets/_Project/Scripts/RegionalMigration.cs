@@ -79,13 +79,14 @@ namespace Greywood
             migrationBlocks.AddRange(Reedwater.Pool);migrationBlocks.AddRange(Foxglove.Blocks);migrationBlocks.AddRange(RailYard.Blocks);
             foreach(var tree in Reedwater.Trees)migrationBlocks.Add(new Block(tree.x,tree.z,tree.radius*2,tree.radius*2));
         }
-        bool MigrationClear(float x,float z,float a,float b)
+        bool MigrationClear(float x,float z,float a,float b,float padding=.34f)
         {
-            if(Math.Abs(a)>County.Edge-.4f || Math.Abs(b)>County.Edge-.4f)return false;
+            float edge=County.Edge-Math.Max(.4f,padding);
+            if(Math.Abs(a)>edge || Math.Abs(b)>edge)return false;
             float minX=Math.Min(x,a),maxX=Math.Max(x,a),minZ=Math.Min(z,b),maxZ=Math.Max(z,b);
             foreach(var box in migrationBlocks)
             {
-                float w=box.w*.5f+.34f,d=box.d*.5f+.34f;
+                float w=box.w*.5f+padding,d=box.d*.5f+padding;
                 if(maxX<box.x-w || minX>box.x+w || maxZ<box.z-d || minZ>box.z+d)continue;
                 float lo=0,hi=1;
                 bool Axis(float delta,float from,float half)

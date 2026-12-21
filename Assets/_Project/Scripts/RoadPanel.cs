@@ -83,6 +83,7 @@ namespace Greywood
             Text(43,120,349,(v.running?"Running":"Engine off")+"    /    "+(v.lights?"Lights on":"Lights off"),17,v.running?Green:Gold);
             if(cabinWeather)
                 Text(43,150,349,(rainLabel==null?"":Tr(rainLabel)+" • ")+Tr(game.WetState)+" / "+Tr(game.ChillState),15,rainLabel!=null?Gold:0x96cadd,34,localize:false);
+            if(Mathf.Abs(v.speed)<=.35f&&game.boarding==0&&Button(w-249,26,108,"Map",false,41,16))Show(ScreenMode.Map);
             if(Button(w-133,26,108,"Pause"))Show(ScreenMode.Pause);
             if(game.PassengerCount>0 || game.WaitingPassengers>0)
             {
@@ -110,7 +111,7 @@ namespace Greywood
             else
             {
                 Panel(new Rect(w/2-489,714,978,60),ink);
-                Text(w/2-485,723,970,"W S   Drive / reverse      A D   Steer      Space   Brake      R   Ignition      F   Lights      H   Horn      E   Exit",17,Ivory,40,TextAnchor.MiddleCenter);
+                Text(w/2-485,723,970,"W S   Drive / reverse      A D   Steer      Space   Brake      R   Ignition      F   Lights      H   Horn      M   Map      E   Exit",16,Ivory,40,TextAnchor.MiddleCenter);
             }
         }
         Rect RoadPad(int i)
@@ -127,6 +128,11 @@ namespace Greywood
             float dt=Time.deltaTime;
             if(keys!=null && game.driver!=0)
             {
+                if(keys.mKey.wasPressedThisFrame&&game.Car is Vehicle current)
+                {
+                    if(Mathf.Abs(current.speed)<=.35f&&game.boarding==0){Show(ScreenMode.Map);return;}
+                    game.Tell("Stop the vehicle to plan");
+                }
                 if(keys.eKey.wasPressedThisFrame)game.Disembark();
                 if(keys.jKey.wasPressedThisFrame)game.LeaveWaitingPassengers();
                 if(keys.rKey.wasPressedThisFrame)game.Ignition();

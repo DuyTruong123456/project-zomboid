@@ -30,9 +30,30 @@ namespace Greywood
             Need(g.AddMapNote(0,0,"Full",MapNoteKind.Rest)==-1&&g.marks.Count==64&&g.visited.Count==visits&&g.explored.Count==known&&g.SkillPointsEarned==points,"no map knowledge or progression from notes");
             Console.WriteLine("Map categories: original authored/legacy notes, three independent markings, bounded input, literal names, index, tracked removal and no discovery passed");
         }
+        public static Expedition DriveFixture()
+        {
+            var g=InventorySortChecks.Home();var car=InventorySortChecks.AtCar(g);g.enemies.Clear();
+            Need(g.Board(car),"real vehicle boarding");for(int i=0;i<45&&g.boarding!=0;i++)g.Drive(0,0,true,.05f);
+            Need(g.Car==car&&g.boarding==0&&Math.Abs(car.speed)<=.35f,"actual finished stationary boarding");g.explored.Clear();g.explored.Add(4);
+            g.marks.Clear();g.pin=g.AddMapNote(8,18,"North road",MapNoteKind.Plain);return g;
+        }
+        public static void DriveChecks()
+        {
+            var g=DriveFixture();var car=g.Car;float x=g.X,z=g.Z,fuel=car.fuel;int track=g.tracking,pin=g.pin,visited=g.visited.Count;
+            var route=g.PlanKnownRoute();Need(route.Ready&&route.Status=="Estimated road route to approach"&&route.OutsideTarget&&route.Length<60,"actual surveyed vehicle approach "+route.Status);
+            Need(Math.Abs(route.Points[0]-x)<.01f&&Math.Abs(route.Points[1]-z)<.01f&&Math.Abs(route.Points[route.Points.Length-2]-8)<.01f&&Math.Abs(route.Points[route.Points.Length-1]-18)<.01f,"exact physical car start and nearest road target");
+            for(int i=2;i<route.Points.Length;i+=2)Need(g.MapRouteKnown(route.Points[i-2],route.Points[i-1],route.Points[i],route.Points[i+1]),"all actual route segments are surveyed");
+            Need(g.X==x&&g.Z==z&&g.tracking==track&&g.pin==pin&&g.visited.Count==visited&&car.fuel==fuel,"road plan read-only, no actual travel or fuel");
+            g.marks[pin].x=8;g.marks[pin].z=25;var blocked=g.PlanKnownRoute();
+            Need(!blocked.Ready||Expedition.Distance(blocked.Points[blocked.Points.Length-2],blocked.Points[blocked.Points.Length-1],8,25)>.5f,"actual overturned wreck cannot be the vehicle approach");
+            g.marks[pin].x=0;g.marks[pin].z=0;route=g.PlanKnownRoute();Need(route.Ready&&!g.shelter.Contains(route.Points[route.Points.Length-2],route.Points[route.Points.Length-1]),"interior destination stops at real exterior road, never inside shelter");
+            g.marks[pin].x=60;g.marks[pin].z=95;Need(g.PlanKnownRoute().Status=="Destination is not surveyed","hidden road not revealed");
+            car.speed=2;Need(g.PlanKnownRoute().Status=="Stop the vehicle to plan","moving vehicle cannot plan");car.speed=0;
+            Console.WriteLine("Vehicle map route: physical stationary boarding, surveyed road graph and exterior approach, read-only fuel/position and moving/unknown guards passed");
+        }
         public static void Run()
         {
-            NoteCategories();var g=KnownHomeDetour();float x=g.X,z=g.Z,bag=g.bag.Load;int points=g.SkillPointsEarned,marks=g.marks.Count;
+            NoteCategories();DriveChecks();var g=KnownHomeDetour();float x=g.X,z=g.Z,bag=g.bag.Load;int points=g.SkillPointsEarned,marks=g.marks.Count;
             var plan=g.PlanKnownRoute();
             Need(plan.Ready&&plan.Length>14.2f&&plan.Points.Length>=6,"actual obstacle detour around shelter: "+plan.Status);
             Need(plan.Points[0]==x&&plan.Points[1]==z&&plan.Points[plan.Points.Length-2]==7&&plan.Points[plan.Points.Length-1]==0,"exact outdoor endpoints");

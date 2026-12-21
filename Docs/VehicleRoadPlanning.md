@@ -1,0 +1,3 @@
+# Stationary vehicle map routing
+
+When physically stopped in an occupied vehicle, use M (or the Map button) to read the county survey without stepping out. The optional road estimate follows surveyed authored road axes, using actual vehicle width clearance and conservative turn radius against county buildings, trees, fences, water and stationary vehicles. A route ends at a surveyed road approach, not an interior door; it never drives the car, starts an engine, spends fuel, changes tracking, or reveals unknown sectors. No route may be available where a parking connection or turn is not clear. This is a planning estimate, not a safety guarantee; walking mode retains its original swept pedestrian plan. English and Vietnamese labels distinguish the stopped vehicle route.

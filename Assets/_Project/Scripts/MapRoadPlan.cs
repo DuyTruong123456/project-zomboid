@@ -44,6 +44,7 @@ namespace Greywood
         }
         public MapRoadPlan PlanKnownRoute()
         {
+            if(Car is Vehicle car)return PlanKnownDriveRoute(car);
             MapRoadPlan No(string why)=>new(null,why);
             if(level!=0||inside!=null||shelter.Contains(X,Z))return No("Step outside to plan");
             if(!Destination(out float tx,out float tz)||float.IsNaN(tx)||float.IsNaN(tz)||
@@ -140,5 +141,81 @@ namespace Greywood
             }
             return No("No surveyed route found");
         }
+        MapRoadPlan PlanKnownDriveRoute(Vehicle car)
+        {
+            MapRoadPlan No(string why)=>new(null,why);
+            if(Math.Abs(car.speed)>.35f||boarding!=0)return No("Stop the vehicle to plan");
+            if(!Destination(out float tx,out float tz)||!(Math.Abs(tx)<=County.Edge-.4f&&Math.Abs(tz)<=County.Edge-.4f))return No("Track a valid destination first");
+            if(!explored.Contains(County.Zone(X,Z))||!explored.Contains(County.Zone(tx,tz)))return No("Destination is not surveyed");
+            MigrationObstacles();
+            float padding=car.Spec.width*.5f+.22f,turn=(float)Math.Sqrt(car.Spec.width*car.Spec.width+car.Spec.length*car.Spec.length)*.5f+.12f;
+            bool Clear(float x,float z,float a,float b)=>MapRouteKnown(x,z,a,b)&&MigrationClear(x,z,a,b,padding);
+            bool Junction(float x,float z)=>MigrationClear(x,z,x,z,turn);
+            var roadX=County.RoadsX;var roadZ=County.RoadsZ;int w=roadX.Length,h=roadZ.Length,n=w*h;
+            var starts=new List<(float x,float z,float cost)>();var finishes=new List<(float x,float z,float cost)>();
+            void Project(float x,float z,float limit,bool start,List<(float x,float z,float cost)> result)
+            {
+                void Try(float a,float b)
+                {
+                    float distance=Distance(x,z,a,b);if(distance>limit||!MapRouteKnown(x,z,a,b)||!MigrationClear(a,b,a,b,padding))return;
+                    if(start&&!Clear(x,z,a,b))return;
+                    if(!result.Exists(p=>Distance(p.x,p.z,a,b)<.05f))result.Add((a,b,distance));
+                }
+                foreach(int lane in roadX)Try(lane,z);foreach(int lane in roadZ)Try(x,lane);
+            }
+            Project(X,Z,10,true,starts);Project(tx,tz,32,false,finishes);
+            if(starts.Count==0||finishes.Count==0)return No("No surveyed vehicle approach");
+            float best=float.MaxValue;float[] chosen=null;
+            void Candidate(float distance,List<float> points)
+            {
+                if(distance<best&&points.Count>=4){best=distance;chosen=points.ToArray();}
+            }
+            void Point(List<float> points,float x,float z)
+            {if(points.Count==0||Distance(points[points.Count-2],points[points.Count-1],x,z)>.05f){points.Add(x);points.Add(z);}}
+            // Same-road short trip avoids a needless distant intersection.
+            foreach(var a in starts)foreach(var b in finishes)
+                if((Math.Abs(a.x-b.x)<.05f||Math.Abs(a.z-b.z)<.05f)&&Clear(a.x,a.z,b.x,b.z))
+                {var path=new List<float>();Point(path,X,Z);Point(path,a.x,a.z);Point(path,b.x,b.z);Candidate(a.cost+Distance(a.x,a.z,b.x,b.z)+b.cost*3,path);}
+            var dist=new float[n];var prev=new int[n];var visited=new bool[n];var seeds=new int[n];var endCost=new float[n];var endSeed=new int[n];
+            for(int i=0;i<n;i++){dist[i]=endCost[i]=float.MaxValue;prev[i]=-2;seeds[i]=endSeed[i]=-1;}
+            void Connect(List<(float x,float z,float cost)> projections,bool start)
+            {
+                for(int p=0;p<projections.Count;p++)
+                {
+                    var a=projections[p];for(int i=0;i<n;i++)
+                    {
+                        float x=roadX[i%w],z=roadZ[i/w];
+                        if(!(Math.Abs(a.x-x)<.05f||Math.Abs(a.z-z)<.05f)||Distance(a.x,a.z,x,z)>110||!Junction(x,z)||!Clear(a.x,a.z,x,z))continue;
+                        float cost=Distance(a.x,a.z,x,z)+a.cost*(start?1:3);
+                        if(start&&cost<dist[i]){dist[i]=cost;prev[i]=-1;seeds[i]=p;}
+                        if(!start&&cost<endCost[i]){endCost[i]=cost;endSeed[i]=p;}
+                    }
+                }
+            }
+            Connect(starts,true);Connect(finishes,false);
+            for(int pass=0;pass<n;pass++)
+            {
+                float cost=float.MaxValue;int current=-1;for(int k=0;k<n;k++)if(!visited[k]&&dist[k]<cost){cost=dist[k];current=k;}
+                if(current<0||cost>best||cost>900)break;visited[current]=true;
+                if(endSeed[current]>=0&&cost+endCost[current]<best)
+                {
+                    var backward=new List<int>();int k=current;while(k>=0&&backward.Count<n){backward.Add(k);k=prev[k];}
+                    if(k==-1&&seeds[backward[backward.Count-1]]>=0)
+                    {
+                        var a=starts[seeds[backward[backward.Count-1]]];var b=finishes[endSeed[current]];var path=new List<float>();Point(path,X,Z);Point(path,a.x,a.z);
+                        for(int j=backward.Count-1;j>=0;j--){int node=backward[j];Point(path,roadX[node%w],roadZ[node/w]);}Point(path,b.x,b.z);Candidate(cost+endCost[current],path);
+                    }
+                }
+                int ix=current%w,iz=current/w;float cx=roadX[ix],cz=roadZ[iz];
+                void Neighbor(int x,int z)
+                {
+                    if(x<0||x>=w||z<0||z>=h)return;int k=x+z*w;float nx=roadX[x],nz=roadZ[z],c=cost+Distance(cx,cz,nx,nz);
+                    if(visited[k]||c>=dist[k]||!Junction(nx,nz)||!Clear(cx,cz,nx,nz))return;dist[k]=c;prev[k]=current;
+                }
+                Neighbor(ix-1,iz);Neighbor(ix+1,iz);Neighbor(ix,iz-1);Neighbor(ix,iz+1);
+            }
+            return chosen==null?No("No surveyed vehicle approach"):new MapRoadPlan(chosen,"Estimated road route to approach",true);
+        }
+
     }
 }
