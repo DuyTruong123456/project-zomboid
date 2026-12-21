@@ -9,6 +9,8 @@ namespace Greywood
     {
         readonly Material paint;
         public Material BaseFinish=>paint;
+        public Material BlackridgeSteel=>Surface("Pipe",0);
+        public Material BlackridgePanel=>Surface("Enamel",0);
         readonly Mesh[] civilianSeamMeshes=new Mesh[8];
         public Mesh CivilianSeam(CivilianWear style)=>civilianSeamMeshes[(int)style]??=CivilianWearMesh.Build(style);
         public Material CivilianCloth=>Surface("Pack",0);

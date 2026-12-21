@@ -238,4 +238,37 @@ namespace Greywood
             return plans;
         }
     }
+    public static class BlackridgeServiceAppearance
+    {
+        public const float HalfWidth=.31f, Projection=.115f, MinY=.30f, MaxY=1.63f;
+        public static bool Supports(Parcel h)=>h!=null&&h.id==Parcel.Prison+400&&h.below?.id==Parcel.Prison;
+        public static int RearWall(Parcel h)
+        {
+            if(!Supports(h))return -1;
+            for(int i=0;i<h.walls.Count;i++)
+            {
+                var b=h.walls[i];
+                if(b.w>b.d&&Math.Abs(b.z-(h.z+h.d))<.025f)return i;
+            }
+            return -1;
+        }
+        public static bool Clear(Parcel h,Fitting fixture,int wall)
+        {
+            if(fixture==null||fixture.kind!=Fixture.Toilet||fixture.house!=h||wall<0||RearWall(h)!=wall)return false;
+            var b=h.walls[wall];
+            if(Math.Abs(fixture.x-b.x)+HalfWidth+.12f>=b.w*.5f||Math.Abs(fixture.z-b.z)>.96f||
+               b.z-fixture.z<.62f)return false;
+            float z=b.z-.24f;int room=h.Room(fixture.x,fixture.z);
+            for(int a=-1;a<=1;a+=2)
+                if(!h.Contains(fixture.x+a*HalfWidth,z)||h.Room(fixture.x+a*HalfWidth,z)!=room)return false;
+            foreach(var f in h.items)
+            {
+                var box=f.Bounds;
+                if(Math.Abs(f.x-fixture.x)<box.w*.5f+HalfWidth+.02f&&
+                    Math.Abs(f.z-z)<box.d*.5f+.15f)return false;
+                if((f.Passage||f.kind==Fixture.Stairs)&&Expedition.Distance(f.x,f.z,fixture.x,z)<1.5f)return false;
+            }
+            return true;
+        }
+    }
 }

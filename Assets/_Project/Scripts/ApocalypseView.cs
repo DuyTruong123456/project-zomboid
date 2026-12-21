@@ -241,6 +241,7 @@ namespace Greywood
             if(!LandmarkTraces(c))IndoorTraces(c);
             DressHospitalCubicles(c);
             DressPoliceWallDetails(c);
+            DressBlackridgeService(c);
             DressResidentialFloor(c);
             if(h.below!=null)return;
             DressFacadeStory(c,front);

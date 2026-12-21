@@ -160,8 +160,21 @@ public static class WorldChecks
         s.hp=0;Check(!CollectorAppearance.Gauge(s)&&CampConstructionAppearance.Look(s)==CampBuildLook.Wreck,"actual failed collector shows no operational gauge");
         Console.WriteLine("Collector detail: actual phased installation, finite real rain production, fill and destroyed states");
     }
+    static void BlackridgeService()
+    {
+        var g=new Expedition();var ground=g.ByKey(Parcel.Prison);var h=ground.above;int wall=BlackridgeServiceAppearance.RearWall(h);
+        Check(wall>=0&&BlackridgeServiceAppearance.RearWall(ground)==-1&&BlackridgeServiceAppearance.RearWall(g.ByKey(Parcel.Mall).above)==-1,"actual upstairs Blackridge rear wall only");
+        int count=0;
+        foreach(var f in h.items)if(BlackridgeServiceAppearance.Clear(h,f,wall))
+        {
+            Check(f.kind==Fixture.Toilet&&!f.state.removed&&h.Room(f.x,h.z+h.d-.24f)==h.Room(f.x,f.z),"actual cell and original toilet linkage");count++;
+        }
+        Check(count==2&&h.items.FindAll(f=>f.kind==Fixture.InnerDoor).TrueForAll(f=>f.state.locked),"exact two cell fixtures and real locks unchanged");
+        Console.WriteLine("Blackridge service chases: two actual toilets, original rear wall clearance, rooms and locks unchanged");
+    }
     public static void Run()
     {
+        BlackridgeService();
         CollectorDetail();
         GutterRunoff();
         SeasonalBirches();
