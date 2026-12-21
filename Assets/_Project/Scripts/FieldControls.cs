@@ -47,7 +47,7 @@ namespace Greywood
             d*=size;return new Rect(cx-d*.5f,y-d*.5f,d,d);
         }
         bool Available(Pad id)=>id switch {
-            Pad.Aim or Pad.Reload=>game.pistolDrawn,Pad.Use=>focus!=null || game.Prompt.Length>0 || game.TalkNear()!=null,
+            Pad.Aim or Pad.Reload=>game.FirearmDrawn,Pad.Use=>focus!=null || game.Prompt.Length>0 || game.TalkNear()!=null,
             Pad.Board=>game.AtDoor,_=>true};
         void ResetInput()
         {
@@ -103,7 +103,7 @@ namespace Greywood
                             if(Vector2.Distance(zone.center,point)>zone.width*.5f)continue;
                             switch(pad)
                             {
-                                case Pad.Attack:Strike(game.pistolDrawn);break;
+                                case Pad.Attack:Strike(game.FirearmDrawn);break;
                                 case Pad.Aim:aimOrigin=point;aimFinger=id;aiming=true;break;
                                 case Pad.Swap:StartWheel(point,id);break;
                                 case Pad.Push:game.Push();break;
@@ -138,6 +138,7 @@ namespace Greywood
                 if(k.digit1Key.wasPressedThisFrame)Switch(game.gear[5]);
                 if(k.digit2Key.wasPressedThisFrame)Switch(Expedition.Sidearm);
                 if(k.digit3Key.wasPressedThisFrame)Switch(0);
+                if(k.digit4Key.wasPressedThisFrame)Switch(Expedition.FieldRifle);
                 if(k.digit5Key.wasPressedThisFrame)game.Consume(Item.Food);
                 if(k.digit6Key.wasPressedThisFrame)game.Consume(Item.Water);
                 if(k.digit7Key.wasPressedThisFrame)game.Consume(Item.Bandage);
@@ -145,10 +146,11 @@ namespace Greywood
                 if(k.rKey.wasPressedThisFrame)ReloadWeapon();
                 if(k.vKey.wasPressedThisFrame)game.Push();
                 if(k.yKey.wasPressedThisFrame && !swingPending && attackTime<=0)AimScrap(mouse);
+                if(k.uKey.wasPressedThisFrame && !swingPending && attackTime<=0)AimCharge(mouse);
                 if(k.fKey.wasPressedThisFrame)ToggleLight();
                 if(k.bKey.wasPressedThisFrame)game.Barricade();
                 if(k.f5Key.wasPressedThisFrame){Save();game.Tell(status);}
-                if(k.spaceKey.wasPressedThisFrame)Strike(game.pistolDrawn);
+                if(k.spaceKey.wasPressedThisFrame)Strike(game.FirearmDrawn);
                 if(k.equalsKey.wasPressedThisFrame)zoom=Mathf.Max(2.35f,zoom-.5f);
                 if(k.minusKey.wasPressedThisFrame)zoom=Mathf.Min(11,zoom+.5f);
             }
@@ -162,11 +164,11 @@ namespace Greywood
                     Switch(weapons[(weapons.IndexOf(game.Drawn)+(controls.Scroll>0?1:n-1))%n]);
                 }
             }
-            aiming=game.pistolDrawn && mouse.rightButton.isPressed;
+            aiming=game.FirearmDrawn && mouse.rightButton.isPressed;
             if(aiming)SetAim(point-ScreenPoint(view.WorldToScreenPoint(new Vector3(game.X,FloorHeight+.85f,game.Z))));
             if(mouse.leftButton.wasPressedThisFrame && point.y>159 && point.y<750 && !(point.x<225 && point.y<285) &&
                 !(point.x>w-192 && point.y<490) && !(Mathf.Abs(point.x-w/2)<230 && point.y>530))
-                Strike(game.pistolDrawn,game.pistolDrawn);
+                Strike(game.FirearmDrawn,game.FirearmDrawn);
         }
     }
 }

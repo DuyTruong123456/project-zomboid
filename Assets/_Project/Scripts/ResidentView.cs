@@ -8,7 +8,7 @@ namespace Greywood
     sealed partial class ResidentView
     {
         readonly Transform jug,hikerDressing,fieldDressing,courierParcel;
-        readonly Transform root,body,spine,head,pack,weapon,axe,pistol,knife,spear,hammer,helmet;
+        readonly Transform root,body,spine,head,pack,weapon,axe,pistol,rifle,knife,spear,hammer,helmet;
         readonly Transform[] arms=new Transform[2],elbows=new Transform[2],hands=new Transform[2];
         readonly Transform[] thighs=new Transform[2],knees=new Transform[2],feet=new Transform[2];
         readonly Transform[,,] fingers=new Transform[2,4,3];
@@ -30,7 +30,7 @@ namespace Greywood
             lens.transform.LookAt(center);
         }
         public Vector3 WorkGrip=>hands[1].position;
-        public Vector3 Muzzle=>pistol.position+pistol.up*.107f-pistol.right*.108f;
+        public Vector3 Muzzle=>rifle && rifle.gameObject.activeSelf?rifle.position+rifle.up*.1f-rifle.right*.47f:pistol.position+pistol.up*.107f-pistol.right*.108f;
         readonly int kind;
         readonly Transform officerHelmet;
         readonly Transform wildHat;
@@ -127,6 +127,7 @@ namespace Greywood
                 weapon=art.Place("Bat",Vector3.zero);
                 axe=art.Place("wooden_axe",Vector3.zero,0,1.27f);
                 pistol=art.Place("service_pistol",Vector3.zero);
+                if(id==0){rifle=art.Place("FieldRifle",Vector3.zero);rifle.SetParent(root,false);rifle.gameObject.SetActive(false);}
                 knife=art.Place("Knife",Vector3.zero);
                 spear=art.Place("Spear",Vector3.zero);
                 hammer=art.Place("Hammer",Vector3.zero);
@@ -687,11 +688,14 @@ namespace Greywood
             spear.gameObject.SetActive(carry && !gun && tool==spear);
             hammer.gameObject.SetActive(carry && !gun && tool==hammer);
             axe.gameObject.SetActive(carry && !gun && tool==axe);
-            pistol.gameObject.SetActive(carry && gun);
+            bool longarm=gun && npc==null && world.RifleDrawn && rifle;
+            pistol.gameObject.SetActive(carry && gun && !longarm);
+            if(rifle)rifle.gameObject.SetActive(carry && longarm);
             if(gun)
             {
                 var rotation=root.rotation*Quaternion.Euler(0,90,-fire*24+load*33-guard*68);
-                pistol.SetPositionAndRotation(grip-rotation*new Vector3(.077f,.032f,0),rotation);
+                if(longarm)rifle.SetPositionAndRotation(grip-rotation*new Vector3(.01f,.032f,0),rotation);
+                else pistol.SetPositionAndRotation(grip-rotation*new Vector3(.077f,.032f,0),rotation);
             }
             else
             {
@@ -699,8 +703,8 @@ namespace Greywood
             }
             if(carry)
             {
-                var prop=gun?pistol:tool;
-                var bounds=prop.GetComponent<Renderer>().bounds;
+                var prop=gun?(longarm?rifle:pistol):tool;
+                var bounds=longarm?new Bounds(prop.position+prop.rotation*new Vector3(-.12f,.08f,0),new Vector3(.5f,.25f,.5f)):prop.GetComponent<Renderer>().bounds;
                 var offset=Vector3.zero;
                 void Avoid(Block b)
                 {

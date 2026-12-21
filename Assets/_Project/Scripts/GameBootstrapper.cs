@@ -134,8 +134,8 @@ namespace Greywood
             if(game.ForestBusy)game.CancelForestWork();
             if(game.grab>0){game.Push();return;}
             if(game.switching>0 || game.reloading>0 || game.climb>0 || swingPending || game.pushTime>0 || game.searching!=null)return;
-            if((gun?game.pistolWear:game.Wear)>=100){game.Tell("Broken • repair at a workbench");return;}
-            if(gun && game.rounds==0) { ReloadWeapon(); return; }
+            if((gun?game.FirearmWear:game.Wear)>=100){game.Tell("Broken • repair at a workbench");return;}
+            if(gun && game.Magazine==0) { ReloadWeapon(); return; }
             float x=aiming?AimDirection.x:0,z=aiming?AimDirection.z:0;
             if(aim && Mouse.current!=null)
             {
@@ -148,7 +148,7 @@ namespace Greywood
             attackDirection=new Vector3(x,0,z);
             if(!aim && !aiming)
             {
-                float near=gun?14:game.Melee.reach;
+                float near=gun?game.FireReach:game.Melee.reach;
                 foreach(var e in game.enemies)
                 {
                     float r=game.Range(e.x,e.z);
@@ -166,7 +166,7 @@ namespace Greywood
                     float best=100000;
                     foreach(var e in game.enemies)
                     {
-                        if(e.level!=game.level || e.hp<=0 || game.Range(e.x,e.z)>14)continue;
+                        if(e.level!=game.level || e.hp<=0 || game.Range(e.x,e.z)>game.FireReach)continue;
                         Vector2 sole=view.WorldToScreenPoint(Footing(e.x,e.z));
                         Vector2 delta=Mouse.current.position.ReadValue()-sole;
                         float pixels=Screen.height/(2*zoom);
@@ -181,7 +181,7 @@ namespace Greywood
                 game.Attack(true,x,z,region);
             }
             else swingPending=true;
-            cycleLength=gun?.38f:game.Melee.wind/.475f;attackTime=cycleLength;gunTime=gun?.72f:0;
+            cycleLength=gun?game.FireCycle:game.Melee.wind/.475f;attackTime=cycleLength;gunTime=gun?.72f:0;
         }
         void Update()
         {

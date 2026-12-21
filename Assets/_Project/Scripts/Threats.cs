@@ -112,19 +112,19 @@ namespace Greywood
         public void Attack(bool gun,float aimX=0,float aimZ=0,ZoneHit zone=ZoneHit.Torso)
         {
             var weapon=Melee;
-            if(health<=0 || weaponDelay>0 || grab>0 || pushTime>0 || (gun?rounds<=0:Energy<weapon.cost))return;
+            if(health<=0 || weaponDelay>0 || grab>0 || pushTime>0 || (gun?Magazine<=0:Energy<weapon.cost))return;
             if(switching>0 || reloading>0)return;
-            if((gun?pistolWear:Wear)>=100){Tell("Broken • repair at a workbench");return;}
-            weaponDelay=gun?.38f:weapon.interval;
-            if(gun){rounds--;pistolWear=Math.Min(100,pistolWear+1);}else
+            if((gun?FirearmWear:Wear)>=100){Tell("Broken • repair at a workbench");return;}
+            weaponDelay=gun?FireCycle:weapon.interval;
+            if(gun){if(RifleDrawn){rifleRounds--;rifleWear=Math.Min(100,rifleWear+2);}else{rounds--;pistolWear=Math.Min(100,pistolWear+1);}}else
             {
                 Energy-=weapon.cost;
                 if(gear[5]>0)damage[5]=Math.Min(100,damage[5]+weapon.wear);
                 else clubWear=Math.Min(100,clubWear+weapon.wear);
             }
-            Noise(X,Z,gun?32:5,gun?"gun":"swing");
+            Noise(X,Z,gun?(RifleDrawn?44:32):5,gun?(RifleDrawn?"rifle":"gun"):"swing");
             Infected victim=null;
-            float nearest=gun?14:weapon.reach;
+            float nearest=gun?FireReach:weapon.reach;
             float length=Distance(0,0,aimX,aimZ);
             foreach(var e in enemies)
             {
@@ -144,7 +144,7 @@ namespace Greywood
             else if(!gun && Primary==Item.Axe && zone==ZoneHit.Torso)zone=victim.hp<=58?ZoneHit.Head:ZoneHit.Arm;
             victim.zone=zone;
             bool finish=!gun && nearest<1.37f && victim.stagger>.48f && !victim.brute;
-            int hit=gun?75:weapon.power+Math.Min(12,kills);
+            int hit=gun?(RifleDrawn?104:75):weapon.power+Math.Min(12,kills);
             if(victim.armored && zone is ZoneHit.Torso or ZoneHit.Arm)hit=(int)(hit*.58f);
             victim.hp-=finish?200:zone==ZoneHit.Head?hit*5/4:zone==ZoneHit.Leg?hit*2/3:hit;
             float inv=1/Math.Max(.1f,nearest);

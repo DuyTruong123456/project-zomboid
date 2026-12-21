@@ -47,6 +47,9 @@ namespace Greywood
             Install(Fixture.Box,1.22f,d-.8f,0,Item.Radio,1).label="Evidence • radio";
             Install(Fixture.Medicine,-1.25f,d-.69f,0,Item.Bandage,2);
             SecurityAlarms.Install(this);
+            // Append to preserve all established fitting IDs and existing saves.
+            Install(Fixture.Case,w*.5f+.8f,d-.85f,0,Item.Rifle,1).label="Recovered field rifle";
+            Install(Fixture.Box,w-.70f,split+1.05f,-90,Item.RifleAmmo,6).label="Rifle ammunition";
         }
     }
 

@@ -7,6 +7,32 @@ namespace Greywood
         public const float ScrapFlight=.48f;
         public float scrapFlight,scrapFromX,scrapFromZ,scrapToX,scrapToZ;
         public int scrapFloor;
+        [NonSerialized] public float chargeFlash,chargeX,chargeZ;
+        [NonSerialized] public int chargeFloor;
+        public const float ChargePulseRadius=2.7f;
+
+        // Fictional consumable: abstract game-only pulse, never a crafting recipe.
+        public bool TossSignalCharge(float x,float z)
+        {
+            if(health<=0 || driver!=0 || boarding!=0 || HandsBusy || switching>0 || reloading>0 || weaponDelay>0 || scrapFlight>0)return false;
+            if(bag.Count(Item.SignalCharge)==0){Tell("No signal charge");return false;}
+            if(float.IsNaN(x)||float.IsNaN(z)||float.IsInfinity(x)||float.IsInfinity(z))return false;
+            float distance=Range(x,z);if(distance<2f){Tell("No clear place to throw");return false;}
+            float reach=Math.Min(distance,7.5f),scale=reach/distance;
+            float tx=X+(x-X)*scale,tz=Z+(z-Z)*scale;
+            if(Math.Abs(tx)>County.Edge-.15f || Math.Abs(tz)>County.Edge-.15f || !Clear(X,Z,tx,tz)){Tell("No clear place to throw");return false;}
+            if(!bag.Take(Item.SignalCharge))return false;
+            chargeX=tx;chargeZ=tz;chargeFloor=level;chargeFlash=.85f;weaponDelay=1.1f;
+            Noise(tx,tz,26,"pulse");
+            foreach(var e in enemies)
+            {
+                if(e.hp<=0 || e.level!=level || e.wildDeer || e.zooAnimal!=0 || e.stair.InFlight || Distance(tx,tz,e.x,e.z)>ChargePulseRadius || !Clear(tx,tz,e.x,e.z))continue;
+                e.stagger=2.1f;e.wind=0;e.hp-=e.armored?24:42;
+                if(e.hp<=0){e.intent=Intent.Dead;kills++;}
+                else Sound?.Invoke("hit",e.x,e.z);
+            }
+            Tell("Signal charge discharged");return true;
+        }
 
         public bool TossScrap(float x,float z)
         {
@@ -38,6 +64,7 @@ namespace Greywood
 
         void TickScrap(double seconds)
         {
+            chargeFlash=Math.Max(0,chargeFlash-(float)seconds);
             if(scrapFlight<=0)return;
             scrapFlight=Math.Max(0,scrapFlight-(float)seconds);
             if(scrapFlight>0 || scrapFloor!=level)return;

@@ -8,7 +8,8 @@ namespace Greywood
     {
         readonly Dictionary<string,AudioClip> clips=new();
         readonly AudioSource[] pool=new AudioSource[16];
-        readonly AudioSource wind,rain,breath,engine,tires,fire;
+        readonly AudioSource wind,rain,breath,engine,tires,fire,roof,nightLife,hum;
+        public AmbientMix Ambience{get;private set;}
         public float fireLevel;
         readonly Transform ear;
         Expedition run;
@@ -36,6 +37,7 @@ namespace Greywood
             Make("draw",.31f,135,.94f,3); Make("click",.12f,705,.56f,6);
             Make("wind",4,58,.8f,0); Make("rain",4,0,1,0); Make("breath",2,90,.98f,0);
             Make("step",.13f,95,.56f,7); Make("splash",.19f,147,.92f,5); Make("gun",.55f,118,.8f,9);
+            Make("rifle",.68f,83,.87f,7);Make("pulse",.94f,360,.38f,3);
             Make("chime",.94f,687,.11f,3.2f);MakeCrowCall();
             Make("door",.46f,66,.38f,6); Make("swing",.23f,170,.85f,5); Make("clatter",.52f,410,.79f,6);
             Make("bite",.41f,108,.45f,4); Make("hit",.25f,79,.7f,7);
@@ -47,6 +49,7 @@ namespace Greywood
             Make("engine",2,48,.22f,0);Make("rolling",2,90,.91f,0);Make("blaze",3,56,.91f,0);
             engine=Loop("engine");tires=Loop("rolling");fire=Loop("blaze");
             wind=Loop("wind"); rain=Loop("rain"); breath=Loop("breath");
+            MakeEnvironment(); roof=Loop("roofRain");nightLife=Loop("nightLife");hum=Loop("poweredHum");
         }
         void Make(string name,float duration,float pitch,float noise,float decay)
         {
@@ -78,7 +81,7 @@ namespace Greywood
                     continue;
                 }
                 if(name=="rustle" || name=="scratch")env*=.18f+.72f*Mathf.Pow(Mathf.Abs(Mathf.Sin(13*t)),4);
-                samples[i]=env*((1-noise)*tone+noise*(name=="rain" || name=="glass" || name=="gun"?hiss:low*2));
+                samples[i]=env*((1-noise)*tone+noise*(name=="rain" || name=="glass" || name=="gun" || name=="rifle"?hiss:low*2));
             }
             var clip=AudioClip.Create(name,n,1,22050,false);
             clip.SetData(samples,0); clips[name]=clip;
@@ -99,11 +102,51 @@ namespace Greywood
             }
             var clip=AudioClip.Create("crow",data.Length,1,rate,false);clip.SetData(data,0);clips["crow"]=clip;
         }
+        // Distinct seamless, deterministic loops, synthesized once rather than streaming or allocating per frame.
+        void MakeEnvironment()
+        {
+            const int rate=22050, seconds=8;int size=rate*seconds;
+            var rainDrops=new float[size];var insects=new float[size];var current=new float[size];
+            var rng=new System.Random(1107);float low=0,drop=0;
+            for(int i=0;i<size;i++)
+            {
+                float t=i/(float)rate;float noise=(float)rng.NextDouble()*2-1;
+                low+=(noise-low)*.035f;
+                if(rng.NextDouble()<.004)drop=.3f+(float)rng.NextDouble()*.5f;
+                drop*=.994f;
+                rainDrops[i]=.36f*low+drop*(.55f*noise+.22f*Mathf.Sin(t*1300));
+                float pulse=Mathf.Pow(Mathf.Max(0,Mathf.Sin(t*2*Mathf.PI*1.25f)),7);
+                float answer=Mathf.Pow(Mathf.Max(0,Mathf.Sin((t+.52f)*2*Mathf.PI*.75f)),10);
+                insects[i]=.32f*pulse*Mathf.Sin(t*2*Mathf.PI*2120)*(.6f+.4f*Mathf.Sin(t*2*Mathf.PI*16))+.18f*answer*Mathf.Sin(t*2*Mathf.PI*2830);
+                current[i]=.36f*Mathf.Sin(t*2*Mathf.PI*60)+.14f*Mathf.Sin(t*2*Mathf.PI*120)+.025f*low;
+            }
+            // Fade loop edges only enough to eliminate a seam/click.
+            for(int i=0;i<512;i++)
+            {
+                float a=i/512f;int j=size-1-i;
+                rainDrops[i]*=a;rainDrops[j]*=a;insects[i]*=a;insects[j]*=a;current[i]*=a;current[j]*=a;
+            }
+            void Clip(string name,float[] samples){var c=AudioClip.Create(name,size,1,rate,false);c.SetData(samples,0);clips[name]=c;}
+            Clip("roofRain",rainDrops);Clip("nightLife",insects);Clip("poweredHum",current);
+        }
+        static void Fade(AudioSource source,float volume,bool paused)
+        {
+            source.volume=paused?0:Mathf.Lerp(source.volume,volume,1-Mathf.Exp(-5*Mathf.Max(.001f,Time.unscaledDeltaTime)));
+        }
         AudioSource Loop(string name)
         {
             var source=ear.gameObject.AddComponent<AudioSource>();
             source.clip=clips[name]; source.loop=true; source.volume=0; source.Play();
             return source;
+        }
+        public void Release()
+        {
+            if(run!=null)run.Sound=null;
+            run=null;
+            foreach(var voice in pool)if(voice){voice.Stop();Object.Destroy(voice.gameObject);}
+            if(ear)Object.Destroy(ear.gameObject);
+            foreach(var clip in clips.Values)if(clip)Object.Destroy(clip);
+            clips.Clear();
         }
         public void Attach(Expedition game)
         {
@@ -135,9 +178,10 @@ namespace Greywood
                 tires.volume=Volume*Effects*Mathf.Clamp01(speed*.14f)*(car.braking?.72f:.24f);
             }
             else engine.volume=tires.volume=0;
-            wind.volume=v*(run.Indoors?.045f:.14f);
-            rain.volume=run.Raining?v*((run.Indoors || run.RainCover)?.045f:.16f):0;
-            breath.volume=v*(1-run.Energy)*.32f;
+            Ambience=AmbientMix.At(run,paused);
+            Fade(wind,v*Ambience.Wind,paused);Fade(rain,v*Ambience.Rain,paused);
+            Fade(roof,v*Ambience.Roof,paused);Fade(nightLife,v*Ambience.NightLife,paused);
+            Fade(hum,v*Ambience.Hum,paused);Fade(breath,v*Ambience.Breath,paused);
         }
     }
 }

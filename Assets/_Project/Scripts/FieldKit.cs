@@ -15,7 +15,9 @@ namespace Greywood
             int slot=Pack.Gear(item);
             if(slot==5){if(Switch((int)item+1,i))Show(ScreenMode.Play);else game.Tell("Hands busy");}
             else if(slot>=0)game.Equip(i);
-            else if(item==Item.Ammo){if(!game.pistolDrawn)game.Tell("Draw the pistol first");else{ReloadWeapon();if(game.reloading>0)Show(ScreenMode.Play);}}
+            else if(item==Item.Ammo || item==Item.RifleAmmo){if(!game.FirearmDrawn || game.SelectedAmmo!=item)game.Tell(item==Item.Ammo?"Draw the pistol first":"Draw the rifle first");else{ReloadWeapon();if(game.reloading>0)Show(ScreenMode.Play);}}
+            else if(item==Item.Rifle){if(game.RecoverRifle()){Switch(Expedition.FieldRifle);Show(ScreenMode.Play);}}
+            else if(item==Item.SignalCharge){if(game.TossSignalCharge(game.X+5*game.FaceX,game.Z+5*game.FaceZ))Show(ScreenMode.Play);}
             else if(item==Item.Journal){game.Tell("Mercy hospital lies northeast. Supplies at the freight depot.");game.LogEntry(game.notice);}
             else if(item==Item.Cell){game.bag.Take(item);game.battery=100;game.Tell("High beam charged");}
             else game.Consume(item);
@@ -161,8 +163,8 @@ namespace Greywood
                 Text(x+97,599,482,Tr("Condition")+" "+(100-pack.wear[detail])+"%   •   "+Tr("Stack limit")+" "+Pack.Stack(item)+(item==Item.Ration?"   •   "+Tr(game.Fresh):""),15,Green);
                 if(selected>=0 && !storage)
                 {
-                    bool usable=item is Item.Food or Item.Water or Item.Kit or Item.Bandage or Item.Antiseptic or Item.Ammo or Item.Ration or Item.Journal or Item.Cell or Item.Apple;
-                    if((slot>=0||usable) && Button(x,638,145,slot>=0?"Equip":item==Item.Journal?"Read":item==Item.Ammo?"Reload":"Use",true))
+                    bool usable=item is Item.Food or Item.Water or Item.Kit or Item.Bandage or Item.Antiseptic or Item.Ammo or Item.RifleAmmo or Item.Rifle or Item.SignalCharge or Item.Ration or Item.Journal or Item.Cell or Item.Apple;
+                    if((slot>=0||usable) && Button(x,638,145,slot>=0 || item==Item.Rifle?"Equip":item==Item.Journal?"Read":item is Item.Ammo or Item.RifleAmmo?"Reload":item==Item.SignalCharge?"Throw":"Use",true))
                     {
                         UseItem(selected);
                     }

@@ -3,27 +3,12 @@ namespace Greywood
 {
     public sealed partial class GameBootstrapper
     {
-        string Tr(string s)=>prefs.vi && s!=null && vi.TryGetValue(s,out string translated)?translated:s;
-        string Message(string value)
-        {
-            if(!prefs.vi || string.IsNullOrEmpty(value))return value;
-            if(vi.TryGetValue(value,out var translated))return translated;
-            foreach(string prefix in prefixes)
-            {
-                if(!value.StartsWith(prefix+" ",System.StringComparison.Ordinal))continue;
-                var detail=value.Substring(prefix.Length+1);
-                int split=detail.IndexOf(" × ",System.StringComparison.Ordinal);
-                return Tr(prefix)+" "+(split<0?Tr(detail):Tr(detail.Substring(0,split))+detail.Substring(split));
-            }
-            int separator=value.IndexOf("   /   ",System.StringComparison.Ordinal);
-            return separator<0?value:Tr(value.Substring(0,separator))+"   /   "+Tr(value.Substring(separator+7));
-        }
-        string JournalLine(string line)
-        {
-            int start=line.IndexOf("    ",System.StringComparison.Ordinal);
-            return !prefs.vi || start<0?line:line.Substring(0,start+4)+Message(line.Substring(start+4));
-        }
-        static readonly string[] prefixes={"Found","Dropped","Used","Entering","Entered","Saved to slot","Scout the county","Clear walkers"};
+        string Tr(string s)=>FieldLocalization.Translate(s,prefs.vi);
+        string Message(string s)=>FieldLocalization.Translate(s,prefs.vi);
+        string JournalLine(string line)=>FieldLocalization.Journal(line,prefs.vi);
+    }
+    public static partial class FieldLocalization
+    {
         static readonly Dictionary<string,string> vi=new(){
             ["Sneak behind calm infected. Noise and light expose you."]="Lén đi sau lưng xác sống chưa phát hiện bạn. Tiếng động và ánh sáng sẽ làm lộ vị trí.",
             ["Trail guide"]="Cẩm nang khám phá",
@@ -64,7 +49,6 @@ namespace Greywood
             ["Mist"]="Sương mù",
             ["Needs bandage"]="Cần băng bó",
             ["Needs water"]="Cần nước",
-            ["Needs food"]="Cần đồ ăn",
             ["Needs a rest"]="Cần nghỉ",
             ["Resting under cover"]="Nghỉ dưới mái che",
             ["Barter with Rowan"]="Đổi đồ với Rowan",

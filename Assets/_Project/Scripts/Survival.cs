@@ -1,7 +1,7 @@
 using System;
 namespace Greywood
 {
-    public enum Item { Food,Water,Bandage,Wood,Ammo,Kit,Cloth,Parts,Herbs,Radio,Axe,Antiseptic,Knife,Spear,Hammer,Journal,Fuel,Coat,Rucksack,Helmet,Jeans,Boots,Belt,Torch,Ration,Cell,Fish,Apple,Venison }
+    public enum Item { Food,Water,Bandage,Wood,Ammo,Kit,Cloth,Parts,Herbs,Radio,Axe,Antiseptic,Knife,Spear,Hammer,Journal,Fuel,Coat,Rucksack,Helmet,Jeans,Boots,Belt,Torch,Ration,Cell,Fish,Apple,Venison,Rifle,RifleAmmo,SignalCharge }
     [Serializable]
     public sealed class Pack
     {
@@ -18,9 +18,9 @@ namespace Greywood
             if(slot<0 || !Add(item)) return false;
             wear[slot]=used;return true;
         }
-        public static readonly string[] Labels={"Beans","Water","Bandage","Plank","Rounds","Med kit","Cloth","Scrap","Herbs","Radio","Axe","Salve","Knife","Spear","Hammer","Book","Fuel","Coat","Trail pack","Helmet","Jeans","Boots","Belt","Torch","Meal","Battery","Raw fish","Apple","Raw venison"};
-        public static readonly int[] Weight={1,1,1,2,0,2,1,1,1,2,3,1,1,2,1,1,2,2,2,1,1,1,1,1,1,1,1,1,2};
-        public static int Stack(Item item)=>item==Item.Ammo?12:item is Item.Fish or Item.Venison?2:Gear(item)>=0?1:4;
+        public static readonly string[] Labels={"Beans","Water","Bandage","Plank","Rounds","Med kit","Cloth","Scrap","Herbs","Radio","Axe","Salve","Knife","Spear","Hammer","Book","Fuel","Coat","Trail pack","Helmet","Jeans","Boots","Belt","Torch","Meal","Battery","Raw fish","Apple","Raw venison","Rifle","Rifle rounds","Signal charge"};
+        public static readonly int[] Weight={1,1,1,2,0,2,1,1,1,2,3,1,1,2,1,1,2,2,2,1,1,1,1,1,1,1,1,1,2,4,0,1};
+        public static int Stack(Item item)=>item is Item.Ammo or Item.RifleAmmo?12:item is Item.Fish or Item.Venison or Item.SignalCharge?2:item==Item.Rifle || Gear(item)>=0?1:4;
         public int Load
         {
             get { int n=0; for(int i=0;i<12;i++) n+=Weight[ids[i]]*counts[i]; return n; }
@@ -121,7 +121,7 @@ namespace Greywood
                     c.fuel=Math.Max(0,c.fuel-used);
                     c.on=c.fuel>0;c.expires=c.on?c.expires+used*180:0;
                 }
-            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);
+            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);RainMissionTick();
             hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
             thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);
@@ -149,6 +149,7 @@ namespace Greywood
         }
         public void Reload()
         {
+            if(RifleDrawn){int amount=Math.Min(RifleCapacity-rifleRounds,bag.Count(Item.RifleAmmo));if(amount>0 && bag.Take(Item.RifleAmmo,amount)){rifleRounds+=amount;weaponDelay=.7f;Tell("Rifle loaded");}else Tell(rifleRounds>=RifleCapacity?"Magazine full":"Out of spare rounds");return;}
             int n=Math.Min(6-rounds,bag.Count(Item.Ammo));
             if(n>0 && bag.Take(Item.Ammo,n)) { rounds+=n; weaponDelay=.7f; Tell("Pistol loaded"); }
             else Tell(rounds==6?"Magazine full":"Out of spare rounds");

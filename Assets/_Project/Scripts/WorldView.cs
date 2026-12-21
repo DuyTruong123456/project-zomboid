@@ -86,6 +86,7 @@ namespace Greywood
             foreach(var rig in rigs.Values)foreach(var mesh in rig.meshes)Destroy(mesh);
             Destroy(fabric);Destroy(disc);Destroy(shade);art?.Release();
             weather?.Release();groundMist?.Release();FreeReedwater();
+            FreeApocalypse();sounds?.Release();
             if(grading) Destroy(grading);
         }
         void Quality()
@@ -117,7 +118,7 @@ namespace Greywood
         {
             float dt=Mathf.Min(.05f,Time.deltaTime);
             if(terrainRoot)terrainRoot.gameObject.SetActive(FloorHeight>=0);
-            StreamCounty(dt);DrawCommunity(dt);RoadScene(dt);FireScene();DrawZooAnimals(dt);DrawThrownScrap();DrawCrows();
+            StreamCounty(dt);DrawCommunity(dt);RoadScene(dt);FireScene();DrawZooAnimals(dt);DrawThrownScrap();DrawSignalCharge();DrawCrows();
             if((lastRoadCenter-new Vector2(game.X,game.Z)).sqrMagnitude>16)
             {
                 lastRoadCenter=new Vector2(game.X,game.Z);
@@ -205,7 +206,7 @@ namespace Greywood
             }
             if(seat)survivor.Hide();
             else survivor.Tick(actor,dt,transit||controls.Crouch||touchCrouch||(game.ForestBusy&&!game.OrchardGathering),game.health<=0,
-                game.damageFlash,Swing,game.pistolDrawn || gunTime>0,game.Primary==Item.Axe,
+                game.damageFlash,Swing,game.FirearmDrawn || gunTime>0,game.Primary==Item.Axe,
                 game.searching!=null?new Vector3(game.searching.X-game.X,0,game.searching.Z-game.Z):
                 game.ForestBusy?new Vector3(game.ForestTarget().x-game.X,0,game.ForestTarget().z-game.Z):
                 attackTime>0||gunTime>0?attackDirection:aiming?AimDirection:Vector3.zero,0,game,reloadTime/.82f);

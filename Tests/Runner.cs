@@ -7,6 +7,7 @@ public static class Runner
     public static void Main()
     {
         Checks.Run();
+        StoryMissionChecks.Run();
         MotorChecks.Run();WorldChecks.Run();ReedwaterChecks.Run();FieldBehaviorChecks.Run();FieldLeadChecks.Run();DistractionChecks.Run();RainbreakChecks.Run(); CompanionTacticsChecks.Run(); WeatherExposureChecks.Run(); CrewSalvageChecks.Run(); CrowChecks.Run(); WoundChecks.Run(); SecurityAlarmChecks.Run(); ForestGoodsChecks.Run(); UrbanInfectedChecks.Run(); FoxgloveChecks.Run(); PlayerSkillsChecks.Run(); ResidentGrowthChecks.Run(); RailYardChecks.Run(); FishingChecks.Run();OrchardTradeChecks.Run();FieldCampChecks.Run();MerchantBehaviorChecks.Run();InfectedGazeChecks.Run();TrailGuideChecks.Run();NightProcessionChecks.Run();NightWatchChecks.Run();OrchardFruitChecks.Run();MorningMistChecks.Run();NightShadeChecks.Run();MireCrawlerChecks.Run();CompanionNeedsChecks.Run();CampusChecks.Run();
         SettlementChecks.Outposts();SettlementChecks.Workers();SettlementChecks.Run(); Console.WriteLine("Settlement loop passed");
         OutpostCoverage.Run();CommunityBenchmark.Run();

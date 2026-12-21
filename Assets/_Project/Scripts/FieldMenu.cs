@@ -25,7 +25,7 @@ namespace Greywood
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
                 if(stamp>last){last=stamp;latest=i;}
-                files[i]=$"{g.callsign}    /    {TimeStamp(g)}    /    {g.inside?.name??g.District}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp:dd MMM yyyy  HH:mm}";
+                files[i]=$"{g.callsign}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
             }
         }
         void Menu()
@@ -39,6 +39,7 @@ namespace Greywood
                 Panel(new Rect(x,104,67,4),Tint(Gold));
                 Text(x,132,451,"AFTER THE",62,Ivory,76);
                 Text(x-4,193,410,"FALL",106,Ivory,122);
+                if(Button(x+463,49,230,prefs.vi?"Tiếng Việt   /   English":"English   /   Tiếng Việt",false,43,16))ToggleLanguage();
                 if(mode==ScreenMode.Menu)
                 {
                     if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
@@ -113,10 +114,16 @@ namespace Greywood
             {
                 string[] lines=mode==ScreenMode.Credits?new[]{"AFTER THE FALL    /    Greywood","Character meshes    /    MakeHuman","Scenery, surfaces and supplies    /    Poly Haven","Sound design    /    Greywood procedural audio","Rendering    /    Unity Universal Render Pipeline"}:
                     Mobile?new[]{"Drag the stick to move. Tap Sprint or Crouch.","Strike or fire with the large button. Push breaks a grab.","Hold Aim and drag to face a target. Fire with another finger.","Tap Swap for the previous weapon. Hold and slide to choose.","Use opens nearby actions. Move to cancel a search.","Tap a stack for details. Drag it or select an empty slot.","Adjust hand position and sizes under Touch layout.","Sneak behind calm infected. Noise and light expose you."}:
-                    new[]{"WASD    Move        Shift    Run        C    Sneak        V    Push","E    Use        Q    Cycle        B    Board        F    Light        F5    Save","1    Primary       2    Pistol       3    Bat       Scroll    Cycle",shortcuts[prefs.shortcut]+Tr("    Tap to swap, hold and point to select, release to draw"),"Space    Auto strike       Left click    Attack       Right hold    Aim       R    Reload","5 – 8    Food, water, bandage, med kit        Alt + scroll    Zoom","Tab    Pack        M    Map        J    Journal        H    Survivor        Esc    Back","Sneak behind calm infected. Noise and light expose you."};
+                    new[]{"WASD    Move        Shift    Run        C    Sneak        V    Push","E    Use        Q    Cycle        B    Board        F    Light        F5    Save","1    Primary    2    Pistol    3    Bat    4    Rifle    U    Signal charge",shortcuts[prefs.shortcut]+Tr("    Tap to swap, hold and point to select, release to draw"),"Space    Auto strike       Left click    Attack       Right hold    Aim       R    Reload","5 – 8    Food, water, bandage, med kit        Alt + scroll    Zoom","Tab    Pack        M    Map        J    Journal        H    Survivor        Esc    Back","Sneak behind calm infected. Noise and light expose you."};
                 for(int i=0;i<lines.Length;i++)Text(x,201+i*66,900,lines[i],20,i==0?Gold:Ivory,56);
             }
             Text(x,709,910,Message(status),15,Gold);
+        }
+        void ToggleLanguage()
+        {
+            prefs.vi=!prefs.vi;
+            if(!smoke){PlayerPrefs.SetString("field-ui",JsonUtility.ToJson(prefs));PlayerPrefs.Save();}
+            RefreshFiles();
         }
         void ApplyPreferences()
         {
@@ -167,7 +174,7 @@ namespace Greywood
                     if(Row("Reset layout")){prefs.leftHand=false;prefs.stick=90;prefs.stickX=138;prefs.stickY=638;prefs.buttons=1;prefs.offsetX=prefs.offsetY=0;prefs.alpha=.9f;}
                     break;
                 case 5:
-                    if(Row(prefs.vi?"Tiếng Việt":"English")){prefs.vi=!prefs.vi;RefreshFiles();}
+                    if(Row(Tr("Language")+"   /   "+(prefs.vi?"Tiếng Việt":"English")))ToggleLanguage();
                     if(Row("High contrast",prefs.contrast))prefs.contrast=!prefs.contrast;
                     if(Row("Reduce motion",prefs.quietCamera))prefs.quietCamera=!prefs.quietCamera;
                     Slider("Text size",ref prefs.type,.9f,1.18f);Slider("Interface scale",ref prefs.ui,.85f,1);Slider("Flash intensity",ref prefs.flash,0,1);break;

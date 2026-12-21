@@ -4,6 +4,9 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         int leaf,taskIndex;
+        Expedition chronicleRun;
+        bool chroniclePage;
+        int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
         int selectedLead=Expedition.RangerLead;
@@ -36,8 +39,19 @@ namespace Greywood
         {
             float x=w/2-490;
             Panel(new Rect(x-32,32,1044,732),ink);
-            Text(x,68,400,"FIELD JOURNAL",26,Gold);
+            Text(x,68,267,"FIELD JOURNAL",26,Gold);
             Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green);
+            int chapter=game.CampaignChapter;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive)
+            {
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive;
+                chronicleChoice=game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
+            }
+            observedCampaign=chapter;observedRainMission=game.rainMission;
+            if(Button(x+276,65,142,chroniclePage?"Earlier pages":"Chronicle",false,38,16))chroniclePage=!chroniclePage;
+            if(chroniclePage)ChronicleNotebook(x);
+            else
+            {
             for(int i=0;i<7;i++)
             {
                 int t=i<5?0:i-4;
@@ -49,6 +63,7 @@ namespace Greywood
             if(taskIndex==game.Stage && taskIndex<5 || taskIndex==5 && game.explored.Count<9 || taskIndex==6 && game.kills<5)
             {
                 if(Button(x,653,198,"Track",true)){game.tracking=taskIndex<5?0:taskIndex-4;game.pin=-1;game.ClearGuide();}
+            }
             }
             if(Button(x+211,653,207,"Map"))Show(ScreenMode.Map);
             float a=x+458;
@@ -71,6 +86,46 @@ namespace Greywood
             Text(a+225,656,92,(leaf+1)+" / "+Mathf.Max(1,(game.entries.Count+6)/7),17,Coal);
             if((leaf+1)*7<game.entries.Count && Button(a+345,646,153,"Older"))leaf++;
         }
+        void ChronicleNotebook(float x)
+        {
+            int chapter=game.CampaignChapter;
+            for(int i=0;i<4;i++)
+            {
+                int current=i+5;
+                string state=chapter>current?"Done":chapter<current?"Locked":
+                    game.tracking==0&&!game.HasPin&&!game.HasGuide?"Tracked":"Active";
+                if(Button(x,127+i*55,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,49,16))chronicleChoice=i;
+            }
+            string eventState=game.rainMission switch{1=>game.tracking==Expedition.RainMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active",2=>"RETURN",3=>"FILED",4=>"Expired",_=>"Unheard"};
+            if(Button(x,347,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,49,16))chronicleChoice=4;
+            bool world=chronicleChoice==4;int selection=chronicleChoice+5;
+            Text(x,411,410,world?"WORLD EVENT":"AFTER THE DAWN",18,Gold,28);
+            string details=world?game.RainMissionInstruction:Expedition.CampaignDescription(selection);
+            Text(x,447,405,details,18,Ivory,124);
+            if(world)
+            {
+                Text(x,575,405,game.rainMission==1?Tr("Hours remaining")+"    "+game.RainMissionHours:Tr("Shelter reward: first-aid kit"),16,Gold,30);
+                if(game.rainMission==2&&game.FieldLeadHome)
+                {
+                    if(Button(x,653,198,"File storm report",true,48,16))game.FileRainReport();
+                }
+                else if(game.RainMissionActive&&Button(x,653,198,"Track",true))
+                {game.tracking=Expedition.RainMissionTracking;game.pin=-1;game.ClearGuide();}
+            }
+            else
+            {
+                Text(x,575,405,selection==chapter?game.CampaignObjective:chapter>selection?"Chapter completed":"Finish the preceding chapter first",16,Gold,62);
+                if(selection==8 && chapter==8 && game.FieldLeadHome)
+                {
+                    if(Button(x,653,198,"File network report",true,48,16))game.FileNetworkReport();
+                }
+                else if(selection==chapter&&Button(x,653,198,"Track",true))
+                {game.tracking=0;game.pin=-1;game.ClearGuide();}
+            }
+            if(game.noticeTime>0 && (world&&game.rainMission==2||!world&&chapter==8))
+                Text(x,612,405,Message(game.notice),13,Green,34);
+        }
+
         void RecoveryPanel(float a)
         {
             int stabilized=game.StabilizedDistricts;

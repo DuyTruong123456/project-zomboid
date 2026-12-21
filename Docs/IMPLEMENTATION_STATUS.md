@@ -25,3 +25,6 @@
 - Verified: finite unvisited-district population budgets can mobilize real baseline infected in response to strong neighboring noise; preserve identity through discovery and save/load.
 - Verified: recovery journal and map show district stability from real secured staffed settlements, restored services and recent logistics; losing security reverses stability. Three stabilized districts plus the original story form the recovery goal.
 - Planned, not delivered: independent multi-community factions and branching endings.
+
+### Language Horizon — 2026-12-21
+Verified/promoted on Mac: extensive English/Vietnamese UI with embedded accent font and toggle; four-chapter shared story continuation and one real timed Rainbreak world event; deterministic Ash Terraces decay and powered slow lighting; contextual weather/indoor/night audio; fictional field rifle and finite signal pulse with separate inventory/save economy. Core, 171 Unity tests and 57 unique native scenarios passed; no production or external assets required. Next in isolated drafts: courier distress, landmark interiors, street traces, distinct starting survivor/personal story choices, discovery/mission skill points.

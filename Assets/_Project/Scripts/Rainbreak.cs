@@ -69,6 +69,7 @@ namespace Greywood
             }
             Milestone("Rainbreak turnout • Walkers heading for cover");
             LogEntry("A trail-crew lamp is on at Bramble lodge. There is first aid inside. The shelter's open sides make a noisy distraction possible.");
+            StartRainMission();
         }
 
         bool RainbreakClue(Fitting o)

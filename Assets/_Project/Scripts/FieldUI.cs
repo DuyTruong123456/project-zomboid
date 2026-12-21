@@ -6,6 +6,7 @@ namespace Greywood
         const int Ivory=0xf4efdc,Gold=0xeab965,Green=0xa5c7a2,Red=0xff8874,Coal=0x171b17;
         Color ink=>new Color(.068f,.084f,.073f,prefs.contrast?1:.935f);
         GUIStyle label,entry;
+        Font vietnameseFont;
         float w,scale,inset;
         Texture2D fabric,disc,shade;
         static bool Mobile=>Application.isMobilePlatform;
@@ -55,7 +56,11 @@ namespace Greywood
             var value=new GUIContent(text);
             float len=label.CalcSize(value).x;
             if(len>width) {
-                if(height>=size*2.55f && size<=22 && !text.Contains("\n"))label.wordWrap=true;
+                if(height>=size*2.55f && size<=22 && !text.Contains("\n"))
+                {
+                    label.wordWrap=true;
+                    while(label.fontSize>11 && label.CalcHeight(value,width)>height)label.fontSize--;
+                }
                 else label.fontSize=Mathf.Max(11,Mathf.FloorToInt(label.fontSize*width/len));
             }
             GUI.Label(new Rect(x,y,width,height),value,label);
@@ -76,6 +81,9 @@ namespace Greywood
         {
             label??=new GUIStyle(GUI.skin.label){fontStyle=FontStyle.Bold,padding=new RectOffset(),richText=false,clipping=TextClipping.Clip};
             entry??=new GUIStyle(GUI.skin.textField){fontSize=21,alignment=TextAnchor.MiddleLeft};
+            if(prefs.vi && !vietnameseFont)vietnameseFont=Resources.Load<Font>("Fonts/Inter-Regular");
+            label.font=prefs.vi && vietnameseFont?vietnameseFont:GUI.skin.label.font;
+            entry.font=prefs.vi && vietnameseFont?vietnameseFont:GUI.skin.textField.font;
             Measure();
             GUI.matrix=Matrix4x4.TRS(new Vector3(inset,topInset,0),Quaternion.identity,new Vector3(scale,scale,1));
             if(mode==ScreenMode.Vehicle){RoadPanel();return;}
@@ -147,18 +155,19 @@ namespace Greywood
             if(Mobile && !context)
             {
                 float strip=w-404;
-                if(Button(strip,163,110,game.Melee.name,!game.pistolDrawn,54))Switch(game.gear[5]);
+                if(Button(strip,163,110,game.Melee.name,!game.FirearmDrawn,54))Switch(game.gear[5]);
                 if(Button(strip+116,163,110,"Pistol",game.pistolDrawn,54))Switch(-1);
+                if(game.rifleOwned && Button(strip+232,163,110,"Rifle",game.RifleDrawn,54))Switch(Expedition.FieldRifle);
             }
             int wear=game.Condition(game.Drawn);
-            string ammo=game.pistolDrawn?$"   {game.rounds} / {game.bag.Count(Item.Ammo)}   "+Tr("Rounds"):"";
+            string ammo=game.FirearmDrawn?$"   {game.Magazine} / {game.bag.Count(game.SelectedAmmo)}   "+Tr("Rounds"):"";
             float wx=w-412;
             Panel(new Rect(wx,79,393,74),ink);
-            Text(wx+14,84,364,Tr(game.InHand)+ammo+"     •    "+wear+"%",19,wear<20 || game.pistolDrawn && game.rounds<2?Red:Ivory);
-            string action=game.switching>0?"Drawing":game.reloading>0?"Reloading":game.pistolDrawn && game.rounds==0?"Reload":Tr("Light")+"   "+Tr(game.flashlight?"ON":"OFF")+"  "+(int)game.battery+"%";
+            Text(wx+14,84,364,Tr(game.InHand)+ammo+"     •    "+wear+"%",19,wear<20 || game.FirearmDrawn && game.Magazine<2?Red:Ivory);
+            string action=game.switching>0?"Drawing":game.reloading>0?"Reloading":game.FirearmDrawn && game.Magazine==0?"Reload":Tr("Light")+"   "+Tr(game.flashlight?"ON":"OFF")+"  "+(int)game.battery+"%";
             Text(wx+14,114,198,action,15,Gold);
             Text(wx+221,114,162,(Mobile?Tr("Swap"):shortcuts[prefs.shortcut].ToString())+"   /   "+Tr(Expedition.WeaponName(game.QuickWeapon)),15,Green);
-            Panel(new Rect(wx,150,393*(game.switching>0?1-game.switching/.34f:game.reloading>0?1-game.reloading/.82f:wear*.01f),3),Tint(Gold));
+            Panel(new Rect(wx,150,393*(game.switching>0?1-game.switching/.34f:game.reloading>0?1-game.reloading/game.ReloadCycle:wear*.01f),3),Tint(Gold));
             float warningY=full?180:100;
             if(game.bleeding>0 || game.health<25 || game.hunger>=90 || game.thirst>=90)
             {
@@ -183,6 +192,12 @@ namespace Greywood
                 Panel(new Rect(19,warningY,297,38),ink);
                 Text(35,warningY+3,266,Tr(game.WoundState)+"   /   "+Tr("Treat wounds"),17,game.woundLoad>=80?Red:Gold);
                 warningY+=42;
+            }
+            int chargeCount=game.bag.Count(Item.SignalCharge);
+            if(chargeCount>0 && !context && warningY<365)
+            {
+                Panel(new Rect(19,warningY,297,38),ink);
+                Text(35,warningY+3,266,(Mobile?Tr("Pack"):"U")+"   /   "+Tr("Signal charge")+" ×"+chargeCount,17,Green);
             }
             if(game.AlarmStatus is string alarmStatus)
             {
@@ -246,7 +261,7 @@ namespace Greywood
                 Circle(b,active || id==Pad.Attack?Tint(Gold):new Color(.85f,.85f,.75f,.62f));
                 b.xMin+=3;b.xMax-=3;b.yMin+=3;b.yMax-=3;
                 Circle(b,active?Tint(Gold):ink);
-                string title=id==Pad.Attack?game.grab>0?"Push":game.pistolDrawn?"Fire":"Strike":id==Pad.Lamp?"Light":id.ToString();
+                string title=id==Pad.Attack?game.grab>0?"Push":game.FirearmDrawn?"Fire":"Strike":id==Pad.Lamp?"Light":id.ToString();
                 Text(b.x+7,b.y,b.width-14,title,id==Pad.Attack?23:18,active?Coal:Ivory,b.height,TextAnchor.MiddleCenter);
             }
             GUI.color=old;
@@ -262,7 +277,8 @@ namespace Greywood
                 var p=center+new Vector2(Mathf.Sin(angle),-Mathf.Cos(angle))*171;
                 int key=weapons[i];bool on=i==wheelIndex;
                 Circle(new Rect(p.x-76,p.y-76,152,152),Tint(on?Gold:key==game.Drawn?0x52604c:0x333b33));
-                if(key>0)Icon(key-1,p.x-29,p.y-60,58);
+                if(key==Expedition.FieldRifle)Icon((int)Item.Rifle,p.x-29,p.y-60,58);
+                else if(key>0)Icon(key-1,p.x-29,p.y-60,58);
                 else
                 {
                     var m=GUI.matrix;
@@ -273,7 +289,7 @@ namespace Greywood
                     GUI.matrix=m;
                 }
                 Text(p.x-60,p.y,120,Expedition.WeaponName(key),19,on?Coal:Ivory,28,TextAnchor.MiddleCenter);
-                Text(p.x-58,p.y+25,116,(key<0?game.rounds+"/6   ":"")+game.Condition(key)+"%",15,on?Coal:Green,25,TextAnchor.MiddleCenter);
+                Text(p.x-58,p.y+25,116,(key==Expedition.FieldRifle?game.rifleRounds+"/"+Expedition.RifleCapacity+"   ":key==Expedition.Sidearm?game.rounds+"/6   ":"")+game.Condition(key)+"%",15,on?Coal:Green,25,TextAnchor.MiddleCenter);
             }
             Text(center.x-90,center.y-22,180,wheelIndex<0?"Cancel":"Release to draw",17,Gold,44,TextAnchor.MiddleCenter);
         }

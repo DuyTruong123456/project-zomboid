@@ -12,7 +12,7 @@ public sealed class SceneTests
         var voices=Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
         Assert.AreEqual(16,System.Array.FindAll(voices,v=>!v.loop).Length);
         var loops=System.Array.FindAll(voices,v=>v.loop);
-        CollectionAssert.AreEquivalent(new[]{"wind","rain","breath","engine","rolling","blaze"},System.Array.ConvertAll(loops,v=>v.clip.name));
+        CollectionAssert.AreEquivalent(new[]{"wind","rain","breath","engine","rolling","blaze","roofRain","nightLife","poweredHum"},System.Array.ConvertAll(loops,v=>v.clip.name));
     }
     [UnityTest]
     public IEnumerator ReloadSceneAndReuseVoices()

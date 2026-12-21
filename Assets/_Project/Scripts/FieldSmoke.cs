@@ -10,6 +10,11 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool vietnameseSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-vietnameseSmoke");
+            bool fieldArsenalSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fieldArsenalSmoke");
+            bool storyCampaignSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-storyCampaignSmoke");
+            bool apocalypseDetailSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-apocalypseDetailSmoke");
+            bool ambienceSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-ambienceSmoke");
             bool regionalRecoverySmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-regionalRecoverySmoke");
             bool districtReserveSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-districtReserveSmoke");
             bool physicalRaidSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-physicalRaidSmoke");
@@ -62,7 +67,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             smoke=true;
             string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");
@@ -78,6 +83,16 @@ namespace Greywood
                 kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(key));yield return null;
                 InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
             }
+            IEnumerator KeyUntil(Key key,System.Func<bool> observed)
+            {
+                // An isolated virtual keyboard can miss a press on a scene/UI transition.
+                // Retry only if its actual state change has not happened (never toggle twice).
+                for(int i=0;i<3&&!observed();i++)
+                {
+                    if(i>0)Debug.Log("Field input retry "+key+" attempt "+(i+1));
+                    yield return KeyTap(key);yield return null;
+                }
+            }
             IEnumerator Capture(string name,float delay=.36f)
             {
                 yield return new WaitForSecondsRealtime(delay);
@@ -85,6 +100,93 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(vietnameseSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vietnamese smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                bool original=prefs.vi;prefs.vi=false;Show(ScreenMode.Menu);yield return null;yield return Capture("LanguageEnglishMenu",.1f);
+                Require(Tr("New game")=="New game","untouched English menu string");ToggleLanguage();Require(prefs.vi&&Tr("New game")!="New game","real menu toggle and translation");
+                yield return Capture("LanguageVietnameseMenu",.15f);Require(vietnameseFont!=null&&vietnameseFont.HasCharacter('ệ')&&vietnameseFont.HasCharacter('ứ'),"embedded Vietnamese accented font available");
+                var g=new Expedition{Kit=true,Done=true,rested=true,transmitted=true,pump=true,scares=false,silence=999};g.enemies.Clear();g.bag.Add(Item.RifleAmmo,4);Enter(g);
+                yield return KeyUntil(Key.Tab,()=>mode==ScreenMode.Pack);Require(mode==ScreenMode.Pack,"actual pack shortcut");yield return Capture("LanguageVietnamesePack",.15f);Show(ScreenMode.Play);
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"actual journal shortcut");chroniclePage=true;chronicleChoice=0;
+                Require(Tr(Expedition.CampaignTitle(5))!=Expedition.CampaignTitle(5),"new campaign localization");yield return Capture("LanguageVietnameseJournal",.15f);Show(ScreenMode.Play);
+                yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual map shortcut");yield return Capture("LanguageVietnameseMap",.15f);Show(ScreenMode.Play);
+                ToggleLanguage();Require(!prefs.vi&&Tr("New game")=="New game","switch back to English without changing game state");prefs.vi=original;
+                Debug.Log("Vietnamese localization smoke PASS: direct menu toggle, embedded accented glyphs, native pack/journal/map, unchanged English");inRun=false;Application.Quit();yield break;
+            }
+            if(fieldArsenalSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Field arsenal smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{X=-96,Z=60,CameraX=-96,CameraZ=60,minutes=760,scares=false,silence=999};g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
+                Require(g.bag.Add(Item.Rifle)&&g.bag.Add(Item.RifleAmmo,7)&&g.bag.Add(Item.SignalCharge,2),"finite inventory fixture");g.Refresh(true);Enter(g);
+                yield return KeyUntil(Key.Tab,()=>mode==ScreenMode.Pack);Require(mode==ScreenMode.Pack,"actual pack key");yield return Capture("FieldArsenalInventory",.15f);
+                Require(g.RecoverRifle(),"collect distinct rifle once");Show(ScreenMode.Play);yield return KeyUntil(Key.Digit4,()=>g.RifleDrawn||g.switching>0);
+                for(int i=0;i<180&&(!g.RifleDrawn||g.switching>0);i++)yield return null;
+                Require(g.RifleDrawn&&!g.pistolDrawn&&g.switching==0,"actual rifle key draws distinct gun and finishes switch");yield return KeyUntil(Key.R,()=>g.reloading>0||g.rifleRounds>0);
+                Require(g.reloading>0||g.rifleRounds>0,"actual reload started: switch="+g.switching+" ammo="+g.bag.Count(Item.RifleAmmo));
+                for(int i=0;i<240&&g.rifleRounds==0;i++)yield return null;
+                Require(g.rifleRounds==Expedition.RifleCapacity&&g.bag.Count(Item.RifleAmmo)==3&&g.rounds==6,"actual reload key consumes independent ammo: loaded="+g.rifleRounds+" reserve="+g.bag.Count(Item.RifleAmmo)+" pistol="+g.rounds);yield return Capture("FieldArsenalRifle",.15f);
+                Infected far=null;for(int i=0;i<24&&far==null;i++)
+                {float a=i*Mathf.PI/12,x=g.X+17*Mathf.Cos(a),z=g.Z+17*Mathf.Sin(a);if(Mathf.Abs(x)<County.Edge-1&&Mathf.Abs(z)<County.Edge-1&&g.Clear(g.X,g.Z,x,z))far=new Infected(9931,x,z){level=0,stagger=120};}
+                Require(far!=null,"open game-range sight line fixture");g.enemies.Add(far);yield return KeyUntil(Key.Space,()=>g.rifleRounds<Expedition.RifleCapacity);
+                Require(far.hp<=0&&g.rifleRounds==3&&g.rounds==6,"real attack input and rifle-only ammo economy");
+                for(int i=0;i<240&&g.weaponDelay>0;i++)yield return null;
+                float tx=g.X,tz=g.Z+5;Require(g.Clear(g.X,g.Z,tx,tz),"open pulse target fixture");var pulseTarget=new Infected(9932,tx,tz){stagger=120};g.enemies.Add(pulseTarget);
+                var mouse=InputSystem.AddDevice<Mouse>();smokeMouse=mouse;Present();var p=view.WorldToScreenPoint(new Vector3(tx,FloorHeight+.03f,tz));InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(p.x,p.y)});yield return null;
+                yield return KeyUntil(Key.U,()=>g.bag.Count(Item.SignalCharge)<2);Require(g.bag.Count(Item.SignalCharge)==1&&g.chargeFlash>0&&pulseTarget.hp<65,"actual fictional signal pulse input, one item consumed");
+                yield return Capture("FieldArsenalSignalPulse",.05f);Debug.Log("Field arsenal smoke PASS: actual pack, rifle draw/reload/attack, separate ammunition and fictional pulse input");inRun=false;Application.Quit();yield break;
+            }
+            if(ambienceSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Ambient smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=455,scares=false,silence=999};g.enemies.Clear();Enter(g);
+                sounds.Tick(false);Require(sounds.Ambience.Rain>.145f&&sounds.Ambience.Roof==0,"exposed rain layer");yield return Capture("AmbienceOutdoorRain",.15f);
+                g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Present();sounds.Tick(false);
+                Require(sounds.Ambience.Rain<.05f&&sounds.Ambience.Roof>0,"distinct sheltered roof rain");yield return Capture("AmbienceShelteredRain",.15f);
+                g.X=g.CameraX=-90;g.Z=g.CameraZ=49;g.minutes=1200;g.Refresh(true);g.Travel(0);Present();sounds.Tick(false);
+                Require(sounds.Ambience.NightLife>0&&sounds.Ambience.Rain==0,"dry night ambient layer");yield return Capture("AmbienceNight",.15f);
+                sounds.Tick(true);Require(sounds.Ambience.NightLife==0&&sounds.Ambience.Wind==0,"pause mutes ambient layers");
+                Debug.Log("Contextual ambience smoke PASS: outdoor rain, roof rain, dry night and pause");inRun=false;Application.Quit();yield break;
+            }
+            if(apocalypseDetailSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Apocalypse detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{day=1,minutes=820,scares=false,silence=999};g.enemies.Clear();var h=g.ByKey(19);Require(h!=null&&h.zone==3,"Dale apartment identity");
+                g.X=g.CameraX=h.x-2;g.Z=g.CameraZ=h.z-h.d-1;g.Refresh(true);g.Travel(0);Enter(g);g.noticeTime=0;yield return null;yield return null;
+                Require(chunks.TryGetValue(h.id,out var c)&&c.detailed&&c.decay!=null,"detailed Ash chunk streamed");
+                Require(c.decay.roots.Exists(t=>t&&t.name=="Ash terraces mural"),"authored graffiti rendered");
+                Require(c.decay.roots.Exists(t=>t&&t.name=="Damp plaster and rust")&&c.decay.roots.Exists(t=>t&&t.name=="Doorstep litter"),"wall and doorstep decay meshes");
+                Require(c.decay.lamp!=null&&ApocalypseLook.LampCondition(h.id)==1,"damaged porch lamp created");
+                g.minutes=820;Present();yield return Capture("AshTerracesDay",.2f);
+                var panel=h.Find(Fixture.Panel);Require(panel!=null,"real local power panel");panel.state.on=true;g.minutes=1200;
+                float flashPref=prefs.flash;prefs.flash=1;float lo=999,hi=-1;for(int i=0;i<96;i++){clock=i*.05f;UpdateDecayLighting(c,false);lo=Mathf.Min(lo,c.decay.lamp.intensity);hi=Mathf.Max(hi,c.decay.lamp.intensity);}
+                Require(hi-lo>.25f,"slow flicker varies with real power");Present();yield return Capture("AshTerracesNight",.25f);
+                panel.state.on=false;UpdateDecayLighting(c,false);Require(!c.decay.lamp.enabled&&c.decay.lamp.intensity==0,"cut power actually disables lamp");
+                prefs.flash=flashPref;g.X=g.CameraX=h.x;g.Z=g.CameraZ=h.z;g.Refresh(true);g.Travel(0);Present();yield return Capture("AshTerracesInterior",.25f);
+                Debug.Log("Apocalypse detail smoke PASS: deterministic streamed graffiti, weathered walls, household debris, power-sensitive lights");inRun=false;Application.Quit();yield break;
+            }
+            if(storyCampaignSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Story campaign smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void At(Expedition g,float x,float z,int level=0){g.level=level;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Progress();Present();}
+                void Use(Expedition g,Fitting o,string verb){Require(o!=null,"fixture exists for "+verb);At(g,o.X,o.Z-.62f,o.house.Level);g.Act(o,verb);g.Progress();}
+                var g=new Expedition{Kit=true,Done=true,rested=true,transmitted=true,pump=true,scares=false,silence=999};g.enemies.Clear();Enter(g);Require(g.CampaignChapter==5,"sequel begins after original tutorial");
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"real journal key");chroniclePage=true;chronicleChoice=0;yield return Capture("StoryFirstChapter",.15f);Show(ScreenMode.Play);
+                var dispatchParcel=g.ByKey(Parcel.PoliceFloor);Use(g,dispatchParcel.Find(Fixture.Radio),"Broadcast");Require(g.CampaignChapter==5,"unpowered dispatch blocks progression");
+                Use(g,dispatchParcel.Find(Fixture.Panel),"Switch on");Use(g,dispatchParcel.Find(Fixture.Radio),"Broadcast");Require(g.CampaignChapter==6,"powered dispatch advances");
+                Use(g,g.ByKey(Parcel.FireStation).Find(Fixture.Note),"Inspect");Require(g.CampaignChapter==7,"incident log advances");
+                var rail=g.ByKey(RailYard.Id);Use(g,rail.Find(Fixture.Note),"Inspect");Use(g,rail.Find(Fixture.Panel),"Switch on");Require(g.bag.Add(Item.Parts),"scrap collected");Use(g,g.RailSignal,"Test freight signal");Require(g.CampaignChapter==8&&g.SignalLive,"repaired freight signal");
+                At(g,0,0);Require(g.FileNetworkReport()&&g.CampaignChapter==9&&g.locker.Count(Item.Fuel)==2&&!g.FileNetworkReport(),"single actual story reward");
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"journal after mission completion");chroniclePage=true;chronicleChoice=3;yield return Capture("StoryCompleted",.15f);
+                var rain=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=450,scares=true,silence=999};rain.enemies.Clear();rain.explored.Add(6);rain.Refresh(true);rain.Travel(0);Enter(rain);Require(rain.rainMission==1&&rain.RainMissionHours==8,"real rain encounter mission trigger");
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"world event journal");chroniclePage=true;chronicleChoice=4;yield return Capture("WorldEventStormAid",.15f);Show(ScreenMode.Play);
+                rain.tracking=Expedition.RainMissionTracking;Require(rain.Destination(out var x,out var z)&&Mathf.Abs(x-rain.RainbreakCache.X)<.01f,"world event map bearing");
+                yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"real map key");yield return Capture("WorldEventMap",.15f);Show(ScreenMode.Play);
+                var cache=rain.RainbreakCache;rain.enemies.Clear();At(rain,cache.X-1.15f,cache.Z);rain.Act(cache,"Open");rain.Act(cache,"Search");rain.Travel(4);Require(cache.state.searched,"actual cache search");rain.Act(cache,"Take");Require(rain.rainMission==2&&rain.bag.Count(Item.Antiseptic)==1&&!rain.FileRainReport(),"medicine recovered with no remote reward");
+                At(rain,0,0);Require(rain.FileRainReport()&&rain.rainMission==3&&rain.locker.Count(Item.Kit)==1&&!rain.FileRainReport(),"shelter report unique reward");
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"filed event journal");chroniclePage=true;chronicleChoice=4;yield return Capture("WorldEventFiled",.15f);
+                Debug.Log("Story campaign smoke PASS: sequel, real dispatch/manifest/signal interactions, rain-triggered mission, journal/map and unique rewards");inRun=false;Application.Quit();yield break;
             }
             if(regionalRecoverySmoke)
             {

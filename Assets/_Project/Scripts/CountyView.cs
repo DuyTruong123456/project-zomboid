@@ -24,6 +24,7 @@ namespace Greywood
             public bool detailed;
             public Transform tiles,details,grounds,deck,stairDetails;
             public Mesh tileOpening;
+            public DecayDecor decay;
         }
         sealed class Prop
         {
@@ -66,6 +67,7 @@ namespace Greywood
         }
         void ReleaseChunk(Chunk c)
         {
+            ReleaseDecay(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
@@ -227,7 +229,7 @@ namespace Greywood
             if(h.below!=null)
             {
                 foreach(var o in h.items)if(o.kind!=Fixture.Stairs)c.props.Add(MakeProp(o));
-                return c;
+                DressApocalypse(c);return c;
             }
             int firstTrim=c.models.Count;
             Add("Jamb",h.x,h.z-h.d);
@@ -277,7 +279,7 @@ namespace Greywood
             if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
-            return c;
+            DressApocalypse(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
         // so tiled landmarks don't visually cover the stairs with a floating floor.
@@ -410,6 +412,13 @@ namespace Greywood
                 p.bulb.transform.position=pos+Vector3.up*(f==Fixture.Lamp?1.62f:.62f)+q*Vector3.forward*.31f;
                 p.bulb.intensity=f==Fixture.Lamp?(game.Night?7.2f:4):f==Fixture.Sink?.25f:.8f+.2f*Mathf.Sin(clock*17);
                 p.bulb.range=f==Fixture.Lamp?(game.Night?8.5f:6):p.bulb.range;
+                // Interactive lamps remain functional when switched on: only a
+                // damaged house lamp dips visually, never becomes a silent gameplay trap.
+                if(f==Fixture.Lamp && o.house.zone==3 && p.bulb.enabled && ApocalypseLook.LampCondition(o.id)==1)
+                {
+                    float wear=ApocalypseLook.LampLevel(o.id,clock,true,true,prefs.flash);
+                    p.bulb.intensity*=.45f+.55f*wear;
+                }
             }
             int show=!s.removed && s.stock>0 && (f==Fixture.Table || o.Container && s.searched && s.open)?
                 (f==Fixture.Table?s.item:(int)o.loot):-1;
@@ -499,6 +508,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
+                UpdateDecayLighting(c,inside);
                 foreach(var p in c.props)
                 {
                     var o=p.o;

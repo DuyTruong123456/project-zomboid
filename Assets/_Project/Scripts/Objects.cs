@@ -120,6 +120,7 @@ namespace Greywood
         [NonSerialized] public float scareTime;
         public bool RestoreCounty()
         {
+            if(!ValidFieldArsenal())return false;
             if(!(cordonDose>=0 && cordonDose<=100 && cordonFilterWear>=0 && cordonFilterWear<1.001f))return false;
             if(enemies==null || enemies.Exists(e=>e==null || (uint)e.zooAnimal>7 || (uint)e.missing>31 || e.hp>0 && (e.missing&16)!=0))return false;
             if(camp?.people?.Count is 4 or 7 or 8 or 9)
@@ -153,7 +154,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();return true;
         }
         void ApplyLegacySites()
         {
@@ -333,7 +334,7 @@ namespace Greywood
                 case "Take":
                     if(s.stock<=0 || !bag.Insert(o.kind==Fixture.Table?(Item)s.item:o.loot,100-s.condition)){Tell("Pack full");return;}
                     if(o.loot==Item.Ration && mealExpiry==0)mealExpiry=day*1440+minutes+480;
-                    s.stock--;if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
+                    s.stock--;RainMissionTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
                 case "Place":
                     if(slot<0 || bag.counts[slot]==0){Tell("Select an item to place");return;}
                     s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;bag.counts[slot]--;break;
@@ -381,7 +382,7 @@ namespace Greywood
                 case "Craft spear":
                     if(bag.Count(Item.Wood)<1 || bag.Count(Item.Parts)<1 || !bag.Add(Item.Spear)){Need("plank, scrap and room");return;}
                     bag.Take(Item.Wood);bag.Take(Item.Parts);Advance(10);GainSkill(PlayerSkill.Workshop,1);break;
-                case "Repair gear":if(pistolDrawn){if(pistolWear==0){Tell("Already in good condition");return;}if(!bag.Take(Item.Parts)){Need("scrap");return;}pistolWear=0;GainSkill(PlayerSkill.Workshop,1);break;}if(Wear==0){Tell("Already in good condition");return;}if(!bag.Take(Item.Parts)){Need("scrap");return;}if(gear[5]>0)damage[5]=0;else clubWear=0;GainSkill(PlayerSkill.Workshop,1);break;
+                case "Repair gear":if(FirearmDrawn){if(FirearmWear==0){Tell("Already in good condition");return;}if(!bag.Take(Item.Parts)){Need("scrap");return;}if(RifleDrawn)rifleWear=0;else pistolWear=0;GainSkill(PlayerSkill.Workshop,1);break;}if(Wear==0){Tell("Already in good condition");return;}if(!bag.Take(Item.Parts)){Need("scrap");return;}if(gear[5]>0)damage[5]=0;else clubWear=0;GainSkill(PlayerSkill.Workshop,1);break;
                 case "Move":
                     float dx=s.x,dz=s.z;
                     s.x+=(X>o.X?-.55f:.55f);s.z+=(Z>o.Z?-.55f:.55f);

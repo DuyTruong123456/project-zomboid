@@ -165,6 +165,12 @@ namespace Greywood
                 Put(Fixture.Fridge,-w+.65f,-2,"Juice bar",Item.Water,4);
                 Put(Fixture.Desk,3,-3,"Information",Item.Journal,1);
             }
+            // Append only: preserve fitting IDs in old saves.
+            if(Campus==Prison && upper)
+            {
+                Put(Fixture.Case,-w+.8f,-5.05f,"Rifle ammunition",Item.RifleAmmo,8);
+                Put(Fixture.Box,-w+2.15f,-4.7f,"Emergency signal charges",Item.SignalCharge,2);
+            }
         }
     }
     public sealed partial class Expedition
