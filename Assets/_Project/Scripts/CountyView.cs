@@ -10,6 +10,7 @@ namespace Greywood
         {
             public Parcel parcel;
             public Transform roof;
+            public Transform storefrontLip;
             public Renderer stageScreen;
             public Light rainLamp,watchLamp,railLamp;
             public Transform railLens;
@@ -158,7 +159,7 @@ namespace Greywood
                 var canopy=Add("Foundation",h.x,h.z-h.d-.68f,2.46f,0,1,1);
                 canopy.localScale=new Vector3(.73f,.63f,.19f);c.facade.Add(canopy);
                 var lip=Add("Sill",h.x,h.z-h.d-1.36f,2.18f);
-                lip.localScale=new Vector3(.74f,.73f,.84f);c.facade.Add(lip);
+                lip.localScale=new Vector3(.74f,.73f,.84f);c.facade.Add(lip);c.storefrontLip=lip;
             }
             if(h.plan==Plan.Depot)
             {

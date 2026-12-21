@@ -1,0 +1,7 @@
+# Raid recovery: broken defenses
+
+A remote physical infected raid attacks existing palisades using arrived, living infected. When an actual fence falls to 60% integrity or worse, the site retains a recovery marker. The event becomes visible after the wave ends, if the player has a working radio signal or physically visits the settlement. Multiple fences remain in a queue; the Chronicle reports one at a time. The map points to the actual installation, with an exit-stair marker when underground or upstairs.
+
+Repair uses the existing camp construction repair action at the settlement (one actual scrap, ten minutes), or a builder/mechanic's existing local locker scrap and labor. Partial labor does not complete the recovery. Only a fully restored fence with a successful paid repair can grant completion; nearby actual residents gain up to three morale. No free items, skill points, invented enemies or residents. Repeated observation or saving and loading cannot award the same repair twice. Damage caused by other systems does not invent raid recovery events. Existing local raid combat and non-scare legacy raid rules are unchanged.
+
+The Chronicle row supports English and Vietnamese. Tests exercise actual remote waves, radio/local revelation, physical map coordinates, remote/no-scrap refusal, resident construction, finite material conservation, persistence and no false trigger from ordinary wear. The existing settlement repair action remains available at the physical camp, as before.

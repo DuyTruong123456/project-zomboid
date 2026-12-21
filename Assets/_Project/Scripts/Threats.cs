@@ -390,7 +390,8 @@ namespace Greywood
                 if(e.limp>0)step*=.42f;
                 if(Night)step*=1.09f;
                 dx*=step; dz*=step;
-                foreach(var other in enemies)
+                if(e.zooAnimal==0&&!e.wildDeer)SteerInfectedCrowd(e,dt,ref dx,ref dz);
+                else foreach(var other in enemies)
                 {
                     if(other==e || other.level!=level || other.hp<=0) continue;
                     float gap=Distance(e.x,e.z,other.x,other.z);

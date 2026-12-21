@@ -64,7 +64,7 @@ namespace Greywood
             {
                 case Duty.Builder:case Duty.Mechanic:
                     if(s.work>0){float before=s.work;Work(s,4+p.Skill(Duty.Builder));worked=s.work<before;}
-                    else if(Stores.Take(Item.Parts)){s.hp=Math.Min(s.MaxHealth,s.hp+35+p.Skill(p.job)*15);StorageSize();worked=true;}
+                    else if(Stores.Take(Item.Parts)){s.hp=Math.Min(s.MaxHealth,s.hp+35+p.Skill(p.job)*15);RaidRecoveryPaidRepair(Current,s);StorageSize();worked=true;}
                     break;
                 case Duty.Farmer:
                     string result=s.soil<Seed.All[p.seed].soil && s.crop<0 && Stores.Count(Item.Herbs)>0?
@@ -164,7 +164,7 @@ namespace Greywood
                 foreach(var b in outposts)TickBase(b,minutesPassed,skipping);
             }
             finally{simulation=null;}
-            CommunityRequestCheck();
+            CommunityRequestCheck();CheckRaidRecovery();
         }
         void TickBase(Settlement b,float minutesPassed,bool skipping)
         {

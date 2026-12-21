@@ -220,7 +220,7 @@ namespace Greywood
                 var e=game.enemies[i];
                 if(e.zooAnimal!=0 || game.Range(e.x,e.z)>21 || !(game.SeeStairAgent(e.stair) || !e.stair.InFlight && e.level==game.level && game.VisibleAt(e.x,e.z))) { walkers[i]?.Cull(dt);continue; }
                 int kind=e.brute?3:e.crawler?4:e.runner?2:1;
-                if(walkers[i]!=null && (walkers[i].Armored!=e.armored || walkers[i].Firefighter!=e.firefighter || walkers[i].Variant!=e.variant || walkers[i].Type!=kind && !walkers[i].ChangedGait(e))){walkers[i].Release();walkers[i]=null;}
+                if(walkers[i]!=null && (walkers[i].Identity!=e.id || walkers[i].Armored!=e.armored || walkers[i].Firefighter!=e.firefighter || walkers[i].Variant!=e.variant || walkers[i].Type!=kind && !walkers[i].ChangedGait(e))){walkers[i].Release();walkers[i]=null;}
                 walkers[i]??=new ResidentView(art,kind,e.id,e.armored,e.firefighter,e.variant);
                 if(e.FieldSearch)e.EnsureGaze();
                 var dir=e.intent==Intent.Hunt?new Vector3(e.tx-e.x,0,e.tz-e.z):

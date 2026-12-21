@@ -37,3 +37,6 @@ Verified/promoted Mac: realistic roster-based companion movement and critical wo
 
 ### Mutual Aid & Final Roll Call — 2026-12-21
 Verified/promoted Mac: four personal stories (Morgan has a distinct Willow Academy arc), finite real settlement relief with trust and pledge consequences, realistic multi-wall acoustic search, facade and true passage-condition detail, 604 added Vietnamese exact phrases and 39 templates, preserved raw personal names/notes, fixed incorrect map label. 220 Unity tests + all 70 native scenarios passed; complete core model and signed Mac candidate. Prior verified Survivor Depth rollback retained; user saves unchanged.
+
+### Aftermath & Fallen Crowds — 2026-12-21
+Verified/promoted Mac: actual post-raid fence recovery and finite paid repairs, bounded physical infected crowd separation, stable civilian/institution/variant clothing, future-proof paginated Chronicle and measured radio text, more visible powered facade lettering and Vietnamese compass. 230 Unity tests and all 74 native scenarios passed on final candidate. Mutual Aid rollback retained; old saves untouched.

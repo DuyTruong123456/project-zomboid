@@ -38,7 +38,7 @@ namespace Greywood
         public Facility kind;
         public float hp=100,work,wet,soil=55,growth,dry,processing;
         public PlanCost Plan=>PlanCost.All[(int)kind];
-        public bool placed;
+        public bool placed,raidRecoveryPending,raidRecoveryPaid;
         public float worldX,worldZ;
         public float X=>placed?worldX:-6-bay%3*2.5f;
         public float Z=>placed?worldZ:-7+bay/3*2.8f;
@@ -184,7 +184,7 @@ namespace Greywood
             if(action=="Repair" && s.hp<s.MaxHealth)
             {
                 if(!Pay(Item.Parts,1))return "Need scrap";
-                s.hp=s.MaxHealth;StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
+                s.hp=s.MaxHealth;RaidRecoveryPaidRepair(Current,s);StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
             }
             if(action=="Upgrade" && s.Ready && s.rank<3)
             {

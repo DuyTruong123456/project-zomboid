@@ -154,7 +154,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreSkillPoints();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreRaidRecovery();RestoreSkillPoints();return true;
         }
         void ApplyLegacySites()
         {

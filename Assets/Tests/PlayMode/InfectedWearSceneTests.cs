@@ -1,0 +1,68 @@
+using System;
+using System.Collections;
+using System.Linq;
+using System.Reflection;
+using Greywood;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Object=UnityEngine.Object;
+public sealed class InfectedWearSceneTests
+{
+    static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    [UnityTest] public IEnumerator ActualRigsHaveBoundedRenderOnlyTrimAndIndividualMaterialBlocks()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(controller);
+        var art=typeof(GameBootstrapper).GetField("art",Private).GetValue(controller);
+        var type=typeof(GameBootstrapper).GetField("survivor",Private).GetValue(controller).GetType();
+        var actors=new[]
+        {
+            (1,false,false,InfectedVariant.Classic,1),
+            (9000+Parcel.School*10,false,false,InfectedVariant.Classic,1),
+            (9000+Parcel.Prison*10,false,false,InfectedVariant.Classic,2),
+            (9000+Parcel.Mall*10,false,false,InfectedVariant.Classic,1),
+            (Parcel.PoliceOfficer,true,false,InfectedVariant.Classic,3),
+            (Parcel.BurnedFirefighter,false,true,InfectedVariant.Classic,1),
+            (16001,false,false,InfectedVariant.Bramble,1),
+            (16002,false,false,InfectedVariant.Wader,1),
+            (16003,false,false,InfectedVariant.WardDrifter,1),
+            (16004,false,false,InfectedVariant.Caller,1),
+            (16005,false,false,InfectedVariant.Listener,1),
+            (16006,false,false,InfectedVariant.Shade,1),
+            (16007,false,false,InfectedVariant.MireCrawler,4)
+        };
+        foreach(var (id,armor,fire,variant,kind) in actors)
+        {
+            var actor=Activator.CreateInstance(type,new object[]{art,kind,id,armor,fire,variant});
+            var root=(Transform)type.GetField("root",Private).GetValue(actor);
+            var expected=InfectedAppearance.Attire(id,armor,fire,variant);
+            Assert.AreEqual(expected,type.GetProperty("Attire").GetValue(actor));
+            Assert.AreEqual(id,type.GetProperty("Identity").GetValue(actor));
+            var trim=root.GetComponentsInChildren<Transform>(true).Where(t=>t.name.StartsWith("Infected wear / ")).ToArray();
+            Assert.AreEqual(InfectedAppearance.TrimCount(expected),trim.Length);
+            foreach(var piece in trim)
+            {
+                Assert.AreEqual("spine_01",piece.parent.name);Assert.IsNull(piece.GetComponent<Collider>());
+                Assert.NotNull(piece.GetComponent<MeshFilter>().sharedMesh);
+                Assert.True(piece.GetComponent<MeshRenderer>().HasPropertyBlock());
+            }
+            int tinted=0;
+            foreach(var renderer in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            for(int i=0;i<renderer.sharedMaterials.Length;i++)
+            {
+                var mat=renderer.sharedMaterials[i];int tint=InfectedAppearance.Tint(expected,id,mat.name);
+                if(tint<0)continue;
+                var block=new MaterialPropertyBlock();renderer.GetPropertyBlock(block,i);
+                Assert.AreEqual((Color)new Color32((byte)(tint>>16),(byte)(tint>>8),(byte)tint,255),block.GetColor("_BaseColor"));
+                tinted++;
+            }
+            Assert.Greater(tinted,0);
+            type.GetMethod("Hide").Invoke(actor,null);Assert.False(root.gameObject.activeSelf);
+            type.GetMethod("Reset").Invoke(actor,null);Assert.AreEqual(trim.Length,(int)type.GetProperty("InfectedTrimCount").GetValue(actor));
+            type.GetMethod("Release").Invoke(actor,null);yield return null;Assert.True(root==null);
+        }
+        LogAssert.NoUnexpectedReceived();
+    }
+}

@@ -117,7 +117,7 @@ namespace Greywood
             if(strength==0)return;
             var fence=b.sites.Find(s=>s.kind==Facility.Fence&&s.Ready);
             if(fence!=null)
-            {fence.hp=Math.Max(0,fence.hp-strength);return;}
+            {DamageRaidFence(fence,strength);return;}
             if(!HitRemoteGate(b,strength))return;
             b.raidBreachTicks++;
             if(!CourierStore(b).Take(Item.Food)&&b.water>0)b.water--;

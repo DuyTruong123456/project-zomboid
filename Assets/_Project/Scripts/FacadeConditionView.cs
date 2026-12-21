@@ -52,6 +52,20 @@ namespace Greywood
             float x=block.x+(painted?0:side*block.w*.14f);
             float y=painted?1.92f:1.76f;
             var anchor=new Vector3(x,h.Elevation+y,bounds.min.z-.018f);
+            // A storefront awning hides paint mounted on the wall at street
+            // camera height. Mount the old badge on its genuine front lip
+            // instead, inheriting the same cutaway and pool lifetime.
+            if(style==FacadeStory.Storefront&&c.storefrontLip)
+            {
+                var lipRenderers=c.storefrontLip.GetComponentsInChildren<Renderer>();
+                if(lipRenderers.Length>0)
+                {
+                    var lipBounds=lipRenderers[0].bounds;
+                    for(int i=1;i<lipRenderers.Length;i++)lipBounds.Encapsulate(lipRenderers[i].bounds);
+                    wall=c.storefrontLip;width=Mathf.Min(2.6f,lipBounds.size.x*.65f);height=.48f;
+                    anchor=new Vector3(lipBounds.center.x,lipBounds.center.y-.03f,lipBounds.min.z-.02f);
+                }
+            }
             var mesh=new DecayMesh();
             Vector3 P(float a,float b,float layer)=>new Vector3(a*width,b*height,-layer);
             void Quad(float x0,float y0,float x1,float y1,int tint,float layer=.001f,float tear=0)

@@ -59,7 +59,7 @@ public sealed class FacadeConditionSceneTests
         Assert.NotNull(panel);
         var storeChunk=chunks[shop.id];Assert.NotNull(storeChunk);
         var sign=Field(storeChunk,"facadeSign");Assert.NotNull(sign);
-        var signRoot=(Transform)Field(sign,"root");Assert.IsNull(signRoot.GetComponent<Light>());Assert.IsNull(signRoot.GetComponent<Collider>());
+        var signRoot=(Transform)Field(sign,"root");Assert.AreEqual(Field(storeChunk,"storefrontLip"),signRoot.parent,"old lettering is mounted on the visible actual awning lip");Assert.IsNull(signRoot.GetComponent<Light>());Assert.IsNull(signRoot.GetComponent<Collider>());
         Assert.AreEqual(false,Field(sign,"lit"));
         g.minutes=1220;
         Stand(panel.X-.70f,panel.Z);

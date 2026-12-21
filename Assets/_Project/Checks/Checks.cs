@@ -13,6 +13,7 @@ namespace Greywood
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();
             InfectedAcousticsChecks.Run();
+            InfectedCrowdChecks.Run();
             var tension=new Expedition{X=8};
             tension.enemies.Clear();
             tension.Suspense(4);

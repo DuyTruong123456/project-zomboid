@@ -5,6 +5,14 @@ namespace Greywood
     {
         static readonly Dictionary<string,string> supplement=new()
         {
+            ["Raid recovery"]="Khôi phục sau cuộc đột kích",
+            ["RAID RECOVERY"]="KHÔI PHỤC SAU ĐỘT KÍCH",
+            ["Restore the damaged palisade"]="Sửa hàng rào phòng thủ bị hư hỏng",
+            ["Visit the marked settlement after the wave. Repair the damaged palisade from its camp construction panel, or assign a builder or mechanic and put scrap in the local locker."]="Đến khu định cư được đánh dấu sau cuộc tấn công. Sửa hàng rào trong bảng xây dựng của trại, hoặc phân công thợ xây/thợ máy và cất phế liệu vào kho địa phương.",
+            ["The community repaired its damaged defenses with real materials."]="Cộng đồng đã sửa hệ thống phòng thủ bằng vật liệu thực tế.",
+            ["A physical infected wave can severely damage an existing palisade. Hear the report by radio, or visit the settlement."]="Một đợt xác sống thực sự có thể làm hư hại nặng hàng rào. Nghe báo cáo qua radio hoặc tới khu định cư.",
+            ["Palisade restored"]="Đã sửa hàng rào phòng thủ",
+            ["Raid recovery needed"]="Cần phục hồi sau đột kích",
             ["Community aid"]="Cứu trợ cộng đồng",
             ["COMMUNITY AID"]="CỨU TRỢ CỘNG ĐỒNG",
             ["Unproven"]="Chưa có uy tín",

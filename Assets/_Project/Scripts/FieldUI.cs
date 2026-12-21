@@ -13,6 +13,7 @@ namespace Greywood
         static readonly ScreenMode[] pages={ScreenMode.Pack,ScreenMode.Record,ScreenMode.Map,ScreenMode.Journal};
         static readonly string[] titles={"Pack","Survivor","Map","Journal"};
         static readonly string[] compass={"N","NE","E","SE","S","SW","W","NW"};
+        static readonly string[] compassVi={"B","ĐB","Đ","ĐN","N","TN","T","TB"};
         void InitUI()
         {
             prefs.quality=economy?0:1;prefs.master=sounds.Volume;
@@ -133,7 +134,7 @@ namespace Greywood
             if(!game.Destination(out float x,out float z))return "";
             int index=(Mathf.RoundToInt(Mathf.Atan2(x-game.X,z-game.Z)*4/Mathf.PI)+8)%8;
             float r=game.Range(x,z);
-            return r<1.5f?"   •":"    "+compass[index]+"  "+Mathf.RoundToInt(r)+" m";
+            return r<1.5f?"   •":"    "+(prefs.vi?compassVi:compass)[index]+"  "+Mathf.RoundToInt(r)+" m";
         }
         string TimeStamp(Expedition g)=>$"{Tr("Day")} {g.day:00}    {(int)g.minutes/60:00}:{(int)g.minutes%60:00}";
         void Hud()

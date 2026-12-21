@@ -74,7 +74,7 @@ namespace Greywood
         bool initialized;
         public ResidentView(ArtLibrary art,int type,int id,bool armored=false,bool firefighter=false,InfectedVariant variant=InfectedVariant.Classic)
         {
-            kind=type;Firefighter=firefighter;traumaMaterial=art.BaseFinish;Variant=variant;
+            Identity=id;kind=type;Firefighter=firefighter;traumaMaterial=art.BaseFinish;Variant=variant;
             size=variant==InfectedVariant.Bramble?.94f:variant==InfectedVariant.Wader?1.095f:variant==InfectedVariant.Shade?.98f:
                 type==3?1.21f:type==2?1.0f:type==0?1.075f:1.01f;
             root=new GameObject(type==0?(id==0?"Survivor":"Neighbor "+id):"Infected "+id).transform;
@@ -137,6 +137,7 @@ namespace Greywood
             }
             if(variant!=InfectedVariant.Classic)
                 wildHat=WildOutfit(art,id,variant);
+            if(type!=0)DressInfected(art,id,armored,firefighter,variant);
             restHead=Quaternion.Inverse(root.rotation)*head.rotation;
             restSpine=Quaternion.Inverse(root.rotation)*spine.rotation;
             if(armored || firefighter)

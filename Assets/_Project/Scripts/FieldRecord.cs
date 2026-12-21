@@ -4,8 +4,11 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         int leaf,taskIndex;
+        Vector2 radioScroll;
+        Expedition radioRun;
+        GUIStyle radioBody;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -45,14 +48,15 @@ namespace Greywood
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid)
+            bool recovery=game.RaidRecoveryActive,newRecovery=recovery&&!observedRaidRecoveryOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen;
-                if(newAid)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery;
+                if(newAid||newRecovery)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -86,38 +90,90 @@ namespace Greywood
             if(recoveryOpen){RecoveryPanel(a);return;}
             if(guideOpen){TrailGuidePanel(a);return;}
             if(fieldLeadsOpen){FieldLeadsPanel(a);return;}
-            leaf=Mathf.Clamp(leaf,0,Mathf.Max(0,(game.entries.Count-1)/7));
-            for(int i=0;i<7;i++)
-            {
-                float y=190+i*62;
-                Panel(new Rect(a+28,y+59,472,1),Tint(0xa59a7f));
-                if(leaf*7+i<game.entries.Count)Text(a+28,y,470,JournalLine(game.entries[leaf*7+i]),17,Coal,58);
-            }
-            if(leaf>0 && Button(a+28,646,153,"Newer"))leaf--;
-            Text(a+225,656,92,(leaf+1)+" / "+Mathf.Max(1,(game.entries.Count+6)/7),17,Coal);
-            if((leaf+1)*7<game.entries.Count && Button(a+345,646,153,"Older"))leaf++;
+            RadioNotebook(a);
+
         }
+        void RadioNotebook(float a)
+        {
+            if(radioRun!=game){radioRun=game;leaf=0;radioScroll=Vector2.zero;}
+            int pages=FieldJournalLayout.Pages(game.entries.Count);
+            int page=FieldJournalLayout.ClampPage(leaf,game.entries.Count);
+            if(page!=leaf){leaf=page;radioScroll=Vector2.zero;}
+            int start=FieldJournalLayout.First(leaf,game.entries.Count);
+            int count=FieldJournalLayout.End(leaf,game.entries.Count)-start;
+            var rows=new string[count];var heights=new float[count];
+            radioBody??=new GUIStyle(label){alignment=TextAnchor.UpperLeft,wordWrap=true,fontStyle=FontStyle.Normal,clipping=TextClipping.Clip};
+            radioBody.font=label.font;radioBody.fontSize=Mathf.RoundToInt(17*prefs.type);
+            radioBody.normal.textColor=Tint(Coal);
+            const float viewportHeight=444, contentWidth=460, textWidth=444;
+            float contentHeight=0;
+            for(int i=0;i<count;i++)
+            {
+                rows[i]=JournalLine(game.entries[start+i]);
+                heights[i]=FieldJournalLayout.RadioRowHeight(radioBody.CalcHeight(new GUIContent(rows[i]),textWidth));
+                contentHeight+=heights[i];
+            }
+            radioScroll=GUI.BeginScrollView(new Rect(a+26,190,479,viewportHeight),radioScroll,
+                new Rect(0,0,contentWidth,Mathf.Max(viewportHeight,contentHeight)),false,contentHeight>viewportHeight);
+            float y=0;
+            for(int i=0;i<count;i++)
+            {
+                if(i%2==1)Panel(new Rect(0,y,contentWidth,heights[i]-1),Tint(0xd5c7a6));
+                GUI.Label(new Rect(8,y+9,textWidth,heights[i]-18),rows[i],radioBody);
+                Panel(new Rect(0,y+heights[i]-1,contentWidth,1),Tint(0xa59a7f));
+                y+=heights[i];
+            }
+            GUI.EndScrollView();
+            if(leaf>0 && Button(a+28,646,153,"Newer")){leaf--;radioScroll=Vector2.zero;}
+            Text(a+225,656,92,(leaf+1)+" / "+pages,17,Coal);
+            if(leaf+1<pages && Button(a+345,646,153,"Older")){leaf++;radioScroll=Vector2.zero;}
+        }
+        void DrawChronicleRows(float x,System.Collections.Generic.List<(string state,string title)> rows)
+        {
+            chronicleChoice=FieldJournalLayout.ClampEntry(chronicleChoice,rows.Count);
+            int page=FieldJournalLayout.PageForEntry(chronicleChoice),pages=FieldJournalLayout.Pages(rows.Count);
+            if(page>0&&Button(x,126,44,"‹",false,40,24))
+                chronicleChoice=FieldJournalLayout.First(--page,rows.Count);
+            if(page+1<pages&&Button(x+374,126,44,"›",false,40,24))
+                chronicleChoice=FieldJournalLayout.First(++page,rows.Count);
+            Text(x+50,125,318,Tr(page==0?"AFTER THE DAWN":"WORLD EVENT")+"   "+(page+1)+" / "+pages,
+                16,Gold,42,TextAnchor.MiddleCenter,localize:false);
+            int first=FieldJournalLayout.First(page,rows.Count);
+            for(int i=first;i<FieldJournalLayout.End(page,rows.Count);i++)
+            {
+                float y=FieldJournalLayout.ChronicleRowY(i-first);bool selected=chronicleChoice==i;
+                if(Button(x,y,418,"",selected,49))chronicleChoice=i;
+                Text(x+14,y+3,390,rows[i].state,13,selected?Coal:Green,18);
+                Text(x+14,y+20,390,rows[i].title,18,selected?Coal:Ivory,27);
+            }
+        }
+
         void ChronicleNotebook(float x)
         {
             int chapter=game.CampaignChapter;
+            var rows=new System.Collections.Generic.List<(string state,string title)>();
             for(int i=0;i<4;i++)
             {
                 int current=i+5;
                 string state=chapter>current?"Done":chapter<current?"Locked":
                     game.tracking==0&&!game.HasPin&&!game.HasGuide?"Tracked":"Active";
-                if(Button(x,127+i*33,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,30,15))chronicleChoice=i;
+                rows.Add((state,Expedition.CampaignTitle(current)));
             }
             string eventState=game.rainMission switch{1=>game.tracking==Expedition.RainMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active",2=>"RETURN",3=>"FILED",4=>"Expired",_=>"Unheard"};
-            if(Button(x,259,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,30,15))chronicleChoice=4;
+            rows.Add((eventState,"The storm aid call"));
             var courier=game.CourierIncidentSelected;
             string courierState=game.CourierIncidentOpen(courier)&&game.tracking==Expedition.CourierMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":
                 courier==null?"Unheard":game.HasOpenCourierIncident?"Active":"Done";
-            if(Button(x,292,418,Tr(courierState)+"    /    "+Tr("Roadside distress"),chronicleChoice==5,30,15))chronicleChoice=5;
+            rows.Add((courierState,"Roadside distress"));
             string blackoutState=game.PumpBlackoutCompleted?"Done":game.PumpBlackoutActive?game.tracking==Expedition.BlackoutMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":"Unheard";
-            if(Button(x,325,418,Tr(blackoutState)+"    /    "+Tr("Pump blackout relief"),chronicleChoice==6,30,15))chronicleChoice=6;
+            rows.Add((blackoutState,"Pump blackout relief"));
             string aidState=game.CommunityAidActive?game.tracking==Expedition.CommunityAidTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":
                 game.communityStatus==Expedition.AidFulfilled?"Done":game.CommunityAidLabel;
-            if(Button(x,358,418,Tr(aidState)+"    /    "+Tr("Community aid"),chronicleChoice==7,30,15))chronicleChoice=7;
+            rows.Add((aidState,"Community aid"));
+            string raidState=game.RaidRecoveryActive?game.tracking==Expedition.RaidRecoveryTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":game.raidRecoveryCompleted>0?"Done":"Unheard";
+            rows.Add((raidState,"Raid recovery"));
+            DrawChronicleRows(x,rows);
+            if(chronicleChoice==8){RaidRecoveryNotebook(x);return;}
             if(chronicleChoice==7){CommunityAidNotebook(x);return;}
             if(chronicleChoice==6){PumpBlackoutNotebook(x);return;}
             if(chronicleChoice==5){CourierNotebook(x,courier);return;}
@@ -149,6 +205,18 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void RaidRecoveryNotebook(float x)
+        {
+            Text(x,427,410,"RAID RECOVERY",18,Gold,28);
+            var b=game.RaidRecoveryBase;var s=game.RaidRecoveryFence;
+            Text(x,456,410,b?.Name??Tr("Settlements"),17,Gold,28);
+            Text(x,488,405,game.RaidRecoveryInstruction,16,Ivory,106);
+            if(game.RaidRecoveryActive&&s!=null)
+            {
+                Text(x,596,405,Tr("Palisade")+"   "+Mathf.CeilToInt(s.hp)+" / "+Mathf.CeilToInt(s.MaxHealth),16,Green,30);
+                if(Button(x,653,198,"Track",game.tracking==Expedition.RaidRecoveryTracking))game.TrackRaidRecovery();
+            }
+        }
         void CommunityAidNotebook(float x)
         {
             var b=game.CommunityAidBase;
