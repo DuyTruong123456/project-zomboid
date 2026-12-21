@@ -3,9 +3,29 @@ namespace Greywood
 {
     // Append-only persisted IDs; absent legacy fields are standard starts.
     public enum StartChallenge { Standard, LeanSupplies, ExhaustedArrival, ScavengedHomes, WinterArrival, AutumnArrival, SpringArrival }
+    // Explicit independent climate axis. Zero preserves the old preset date.
+    public enum ArrivalClimate { Original, Autumn, Winter, Spring }
+    public static class ArrivalClimates
+    {
+        public const int Count=4;
+        public static bool Valid(ArrivalClimate climate)=>(uint)climate<Count;
+        public static ArrivalClimate Legacy(StartChallenge challenge)=>challenge switch
+        {StartChallenge.AutumnArrival=>ArrivalClimate.Autumn,StartChallenge.WinterArrival=>ArrivalClimate.Winter,StartChallenge.SpringArrival=>ArrivalClimate.Spring,_=>ArrivalClimate.Original};
+        public static string Name(ArrivalClimate climate)=>climate switch
+        {ArrivalClimate.Autumn=>"Autumn",ArrivalClimate.Winter=>"Winter",ArrivalClimate.Spring=>"Spring",_=>"Late summer"};
+        public static string Description(ArrivalClimate climate)=>climate switch
+        {
+            ArrivalClimate.Autumn=>"01/09 • Autumn foliage and cooler weather.",
+            ArrivalClimate.Winter=>"01/01 • Winter cold, frost and rain.",
+            ArrivalClimate.Spring=>"01/04 • Spring regrowth and warmer weather.",
+            _=>"18/08 • Original late-summer climate."
+        };
+        public static int Offset(ArrivalClimate climate)=>climate switch
+        {ArrivalClimate.Winter=>CountySeasons.WinterStartOffset,ArrivalClimate.Autumn=>CountySeasons.AutumnStartOffset,ArrivalClimate.Spring=>CountySeasons.SpringStartOffset,_=>0};
+    }
     public static class ChallengeStarts
     {
-        public const int Count=7, LayoutCodeMax=999999;
+        public const int Count=7, SupplyCount=4, LayoutCodeMax=999999;
         public static int LayoutCode(int value)=>Math.Clamp(value,0,LayoutCodeMax);
         public static bool ScavengedStock(int code,int house,int fixture)
         {
@@ -40,15 +60,18 @@ namespace Greywood
     }
     public sealed partial class Expedition
     {
-        public int startChallenge, scavengedLayoutCode;
+        public int startChallenge, scavengedLayoutCode, startClimate;
         public bool startChallengeApplied;
         public StartChallenge StartPreset=>ChallengeStarts.Valid((StartChallenge)startChallenge)?(StartChallenge)startChallenge:StartChallenge.Standard;
+        public ArrivalClimate ExplicitClimate=>ArrivalClimates.Valid((ArrivalClimate)startClimate)?(ArrivalClimate)startClimate:ArrivalClimate.Original;
+        public ArrivalClimate ArrivalClimatePreset=>ExplicitClimate!=ArrivalClimate.Original?ExplicitClimate:ArrivalClimates.Legacy(StartPreset);
+
         // Only accept a newly selected origin, before first entry or game time.
         // Original presets remain unchanged. Scavenged Homes modifies only explicitly ordinary residential fixture stock.
-        public bool ChooseStartChallenge(StartChallenge value,int layoutCode=0)
+        public bool ChooseStartChallenge(StartChallenge value,int layoutCode=0,ArrivalClimate climate=ArrivalClimate.Original)
         {
-            if(!originChosen||startChallengeApplied||elapsed!=0||entries.Count!=0||Stage!=0||!ChallengeStarts.Valid(value))return false;
-            startChallenge=(int)value;startChallengeApplied=true;
+            if(!originChosen||startChallengeApplied||elapsed!=0||entries.Count!=0||Stage!=0||!ChallengeStarts.Valid(value)||!ArrivalClimates.Valid(climate)||((int)value>=ChallengeStarts.SupplyCount&&climate!=ArrivalClimate.Original))return false;
+            startChallenge=(int)value;startClimate=(int)climate;startChallengeApplied=true;
             scavengedLayoutCode=value==StartChallenge.ScavengedHomes?ChallengeStarts.LayoutCode(layoutCode):0;
             switch(value)
             {
@@ -81,7 +104,7 @@ namespace Greywood
         public static bool ScavengedHome(int id)=>id is 19 or 20 or 21 or 23 or 24 or 43 or 44 or 45 or 46 or 47;
         public void RestoreStartChallenge()
         {
-            startChallenge=(int)StartPreset;startChallengeApplied=true;
+            startChallenge=(int)StartPreset;startClimate=(int)StartPreset>=ChallengeStarts.SupplyCount?0:(int)ExplicitClimate;startChallengeApplied=true;
             scavengedLayoutCode=StartPreset==StartChallenge.ScavengedHomes?ChallengeStarts.LayoutCode(scavengedLayoutCode):0;
         }
     }

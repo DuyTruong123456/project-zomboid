@@ -100,7 +100,7 @@ namespace Greywood
     {
         // Challenge changes only calendar climate; all mission, resource,
         // electricity and survival deadlines continue to use original day.
-        public int CalendarOffset=>StartPreset switch {StartChallenge.WinterArrival=>CountySeasons.WinterStartOffset,StartChallenge.AutumnArrival=>CountySeasons.AutumnStartOffset,StartChallenge.SpringArrival=>CountySeasons.SpringStartOffset,_=>0};
+        public int CalendarOffset=>ArrivalClimates.Offset(ArrivalClimatePreset);
         public int CalendarDay(int survivalDay)=>CountySeasons.OffsetDay(survivalDay,CalendarOffset);
         public CountyDate CalendarDate
         {

@@ -74,6 +74,36 @@ namespace Greywood
             }
             Console.WriteLine("Autumn/spring starts: all six original starts, exact Year1 dates and midnight, original gear/story/utilities and legacy rain windows passed");
         }
+        public static void MixedStarts()
+        {
+            foreach(var climate in new[]{ArrivalClimate.Autumn,ArrivalClimate.Winter,ArrivalClimate.Spring})
+            foreach(var challenge in new[]{StartChallenge.Standard,StartChallenge.LeanSupplies,StartChallenge.ExhaustedArrival,StartChallenge.ScavengedHomes})
+            foreach(var origin in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.FireResponder})
+            {
+                var baseline=new Expedition{ambientPopulation=AmbientPopulation.Crowded};
+                var combined=new Expedition{ambientPopulation=AmbientPopulation.Crowded};
+                Need(baseline.ChooseOrigin(origin)&&combined.ChooseOrigin(origin),"same actual origin");
+                Need(baseline.ChooseStartChallenge(challenge,123456)&&combined.ChooseStartChallenge(challenge,123456,climate),"actual independent choices");
+                Need(combined.StartPreset==challenge&&combined.ExplicitClimate==climate&&combined.CalendarOffset==ArrivalClimates.Offset(climate),"separate saved selections and actual rebased weather");
+                Need(combined.CalendarDate.Year==1&&combined.CalendarDate.Season==(climate==ArrivalClimate.Autumn?CountySeason.Autumn:climate==ArrivalClimate.Winter?CountySeason.Winter:CountySeason.Spring)&&combined.day==1&&combined.Stage==0&&combined.PersonalStoryStage==0,"first survival story and actual requested weather season coexist");
+                Need(combined.hunger==baseline.hunger&&combined.thirst==baseline.thirst&&combined.fatigue==baseline.fatigue&&combined.Energy==baseline.Energy&&combined.rounds==baseline.rounds&&combined.health==baseline.health&&combined.ShelterMainsAvailable==baseline.ShelterMainsAvailable&&combined.enemies.Count==baseline.enemies.Count,"all actual challenge costs, starting population and original utilities preserved");
+                foreach(Item item in Enum.GetValues(typeof(Item)))Need(combined.bag.Count(item)==baseline.bag.Count(item),"actual same inventory for same supply option");
+                foreach(var house in combined.parcels)if(Expedition.ScavengedHome(house.id))
+                {
+                    var other=baseline.ByKey(house.id);
+                    for(int n=0;n<house.items.Count;n++)Need(house.items[n].state.stock==other.items[n].state.stock,"seeded physical stock unchanged by season");
+                }
+                Need(!combined.ChooseStartChallenge(StartChallenge.Standard,0,ArrivalClimate.Original),"no mid-run option mutation");
+                combined.hungerPerHour=combined.thirstPerHour=combined.fatiguePerHour=0;combined.minutes=1439;combined.Advance(2);
+                Need(combined.day==2&&combined.CalendarDate.Day==2&&combined.CalendarDate.Year==1,"actual midnight with combined climate");
+            }
+            var old=new Expedition{startChallenge=(int)StartChallenge.WinterArrival};old.RestoreStartChallenge();
+            Need(old.ExplicitClimate==ArrivalClimate.Original&&old.ArrivalClimatePreset==ArrivalClimate.Winter&&old.CalendarDate.Numeric=="01/01","legacy seasonal save retained");
+            var invalid=new Expedition{startClimate=999};invalid.RestoreStartChallenge();Need(invalid.CalendarOffset==0&&invalid.ExplicitClimate==ArrivalClimate.Original,"invalid climate restores original");
+            var bad=new Expedition();bad.ChooseOrigin(SurvivorOrigin.Morgan);
+            Need(!bad.ChooseStartChallenge(StartChallenge.WinterArrival,0,ArrivalClimate.Spring)&&!bad.startChallengeApplied,"conflicting legacy and explicit dates rejected before mutation");
+            Console.WriteLine("Mixed arrival settings: 36 actual challenge/season/origin combinations with crowded population, same physical stock, gear and original story days; legacy saves retained");
+        }
         public static int BonusDay(out int bonus)
         {
             for(int d=50;d<180;d++)
@@ -168,7 +198,7 @@ namespace Greywood
         }
         public static void Run()
         {
-            WinterArrival();OtherArrivals();
+            WinterArrival();OtherArrivals();MixedStarts();
             FrostChecks();
             var date=CountySeasons.Date(1);Need(date.Numeric=="18/08"&&date.Year==1&&date.Season==CountySeason.Summer,"day one late summer calendar");
             date=CountySeasons.Date(15);Need(date.Numeric=="01/09"&&date.Season==CountySeason.Autumn,"actual next month boundary");

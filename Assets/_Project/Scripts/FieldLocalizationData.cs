@@ -448,6 +448,13 @@ namespace Greywood
             ["Last sleep"]="Giấc ngủ gần nhất",["Restful sleep"]="Ngủ ngon",["Restless sleep"]="Ngủ không sâu",["Uncomfortable sleep"]="Ngủ không thoải mái",
             ["Rested, but sleep was uncomfortable"]="Đã nghỉ, nhưng giấc ngủ không thoải mái",
             ["Challenge start"]="Thử thách khởi đầu",
+            ["Arrival season"]="Mùa bắt đầu",["Late summer"]="Cuối hè",
+            ["01/09 • Autumn foliage and cooler weather."]="01/09 • Lá mùa thu và trời mát dần.",
+            ["01/01 • Winter cold, frost and rain."]="01/01 • Mùa đông lạnh, sương giá và mưa.",
+            ["01/04 • Spring regrowth and warmer weather."]="01/04 • Cây cối mùa xuân mọc lại, trời ấm dần.",
+            ["18/08 • Original late-summer climate."]="18/08 • Khí hậu cuối hè ban đầu.",
+            ["Season changes climate, not story or survival days."]="Mùa chỉ đổi khí hậu, không đổi cốt truyện hay ngày sinh tồn.",
+
             ["Standard start"]="Khởi đầu tiêu chuẩn",
             ["Lean supplies"]="Thiếu tiếp tế",
             ["Exhausted arrival"]="Kiệt sức khi đến nơi",

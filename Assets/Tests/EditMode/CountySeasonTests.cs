@@ -3,6 +3,22 @@ using NUnit.Framework;
 using UnityEngine;
 public sealed class CountySeasonTests
 {
+    [Test] public void MixedOptionsPersistThroughActualSaveSlot()
+    {
+        var g=new Expedition{ambientPopulation=AmbientPopulation.Crowded};
+        Assert.True(g.ChooseOrigin(SurvivorOrigin.ClinicAide));
+        Assert.True(g.ChooseStartChallenge(StartChallenge.ScavengedHomes,123456,ArrivalClimate.Winter));
+        string path=System.IO.Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.AreEqual(StartChallenge.ScavengedHomes,copy.StartPreset);Assert.AreEqual(123456,copy.scavengedLayoutCode);
+            Assert.AreEqual(ArrivalClimate.Winter,copy.ExplicitClimate);Assert.AreEqual(AmbientPopulation.Crowded,copy.PopulationPreset);
+            Assert.AreEqual("01/01",copy.CalendarDate.Numeric);Assert.AreEqual(1,copy.day);
+            Assert.False(copy.ChooseStartChallenge(StartChallenge.Standard,0,ArrivalClimate.Spring));
+        }
+        finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
+    }
     [Test] public void ActualDryWinterFrostClock(){CountySeasonChecks.FrostChecks();}
     [Test] public void DateWeatherAndExposure()=>CountySeasonChecks.Run();
     [Test] public void ActualPlantedGardenSeasonAndGrowthSurviveSaveSlots()

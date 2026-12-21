@@ -11,6 +11,8 @@ namespace Greywood
         int SelectedScavengedCode=>int.TryParse(scavengedCodeField,out int code)?ChallengeStarts.LayoutCode(code):0;
         bool scareMode=true;
         StartChallenge selectedStartChallenge=StartChallenge.Standard;
+        ArrivalClimate selectedClimate=ArrivalClimate.Original;
+        ArrivalClimate MenuClimate=>(int)selectedStartChallenge>=ChallengeStarts.SupplyCount?ArrivalClimates.Legacy(selectedStartChallenge):selectedClimate;
         AmbientPopulation selectedPopulation=AmbientPopulation.Standard;
         float custom=1;
         readonly string[] files=new string[4];
@@ -28,7 +30,7 @@ namespace Greywood
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
                 if(stamp>last){last=stamp;latest=i;}
-                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.PopulationPreset==AmbientPopulation.Standard?"":Tr(AmbientPopulationRules.Name(g.PopulationPreset))+"   ")}{(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+(g.StartPreset==StartChallenge.ScavengedHomes&&g.scavengedLayoutCode>0?" #"+g.scavengedLayoutCode:"")+"   ")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
+                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.PopulationPreset==AmbientPopulation.Standard?"":Tr(AmbientPopulationRules.Name(g.PopulationPreset))+"   ")}{(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+(g.StartPreset==StartChallenge.ScavengedHomes&&g.scavengedLayoutCode>0?" #"+g.scavengedLayoutCode:"")+"   ")}{(g.ExplicitClimate!=ArrivalClimate.Original?Tr(ArrivalClimates.Name(g.ExplicitClimate))+"   ":"")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
             }
         }
         void Menu()
@@ -47,7 +49,7 @@ namespace Greywood
                 {
                     if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
                     if(latest==0)Text(x,350,357,"No living survivors",17,Green);
-                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedPopulation=AmbientPopulation.Standard;scavengedCodeField="0";slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
+                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedClimate=ArrivalClimate.Original;selectedPopulation=AmbientPopulation.Standard;scavengedCodeField="0";slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
                     if(Button(x,459,361,"Load game"))Show(ScreenMode.Load);
                     if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
                     if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
@@ -107,24 +109,35 @@ namespace Greywood
                     if(Button(x+i*307,472,300,AmbientPopulationRules.Name(preset),selectedPopulation==preset,37,16))selectedPopulation=preset;
                 }
                 Text(x,511,914,AmbientPopulationRules.Description(selectedPopulation),15,Green,30);
-                Text(x,542,914,"Challenge start",16,Gold,23);
-                for(int i=0;i<ChallengeStarts.Count;i++)
+                // Independent dimensions: stock hardships can now be
+                // combined with any arrival season and any population.
+                Text(x,542,440,"Challenge start",16,Gold,23);
+                Text(x+472,542,442,"Arrival season",16,Gold,23);
+                var supply=(int)selectedStartChallenge<ChallengeStarts.SupplyCount?selectedStartChallenge:StartChallenge.Standard;
+                for(int i=0;i<ChallengeStarts.SupplyCount;i++)
                 {
                     var preset=(StartChallenge)i;
-                    float step=928f/ChallengeStarts.Count;
-                    if(Button(x+i*step,566,step-7,ChallengeStarts.Name(preset),selectedStartChallenge==preset,37,12))selectedStartChallenge=preset;
+                    if(Button(x+i*115,566,109,ChallengeStarts.Name(preset),supply==preset,36,12))
+                    {selectedClimate=MenuClimate;selectedStartChallenge=preset;}
                 }
-                if(selectedStartChallenge==StartChallenge.ScavengedHomes)
+                for(int i=0;i<ArrivalClimates.Count;i++)
                 {
-                    Text(x,604,615,ChallengeStarts.Description(selectedStartChallenge),15,Green,42);
-                    Text(x+627,603,281,"Layout code (0 = classic)",15,Gold,20);
-                    string raw=GUI.TextField(new Rect(x+627,620,135,28),scavengedCodeField,6,entry);
+                    var climate=(ArrivalClimate)i;
+                    if(Button(x+472+i*113,566,108,ArrivalClimates.Name(climate),MenuClimate==climate,36,13))
+                    {selectedClimate=climate;selectedStartChallenge=supply;}
+                }
+                Text(x,604,450,ChallengeStarts.Description(supply),14,Green,44);
+                Text(x+472,604,442,ArrivalClimates.Description(MenuClimate),15,Green,27);
+                Text(x+472,633,442,"Season changes climate, not story or survival days.",13,Green,30);
+                if(supply==StartChallenge.ScavengedHomes)
+                {
+                    Text(x,650,260,"Layout code (0 = classic)",14,Gold,22);
+                    string raw=GUI.TextField(new Rect(x+260,647,95,28),scavengedCodeField,6,entry);
                     var digits=new System.Text.StringBuilder(6);foreach(char c in raw)if(c>='0'&&c<='9')digits.Append(c);
                     scavengedCodeField=digits.ToString();
-                    if(Button(x+771,620,143,"Shuffle",false,25,15))scavengedCodeField=UnityEngine.Random.Range(1,ChallengeStarts.LayoutCodeMax+1).ToString();
+                    if(Button(x+360,647,95,"Shuffle",false,27,13))scavengedCodeField=UnityEngine.Random.Range(1,ChallengeStarts.LayoutCodeMax+1).ToString();
                 }
-                else Text(x,604,914,ChallengeStarts.Description(selectedStartChallenge),15,Green,42);
-                if(Button(x,650,914,"Start game",true,53,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}
+                if(Button(x,686,914,"Start game",true,46,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}
             }
             else if(mode is ScreenMode.Delete or ScreenMode.Replace)
             {
@@ -146,7 +159,7 @@ namespace Greywood
                     new[]{"WASD    Move        Shift    Run        C    Sneak        V    Push","E    Use        Q    Cycle        B    Board        F    Light        F5    Save","1    Primary    2    Pistol    3    Bat    4    Rifle    U    Signal charge",shortcuts[prefs.shortcut]+Tr("    Tap to swap, hold and point to select, release to draw"),"Space    Auto strike       Left click    Attack       Right hold    Aim       R    Reload","5 – 8    Food, water, bandage, med kit        Alt + scroll    Zoom","Tab    Pack        M    Map        J    Journal        H    Survivor        Esc    Back","Sneak in grass; boards and splashes carry. Noise and light expose you."};
                 for(int i=0;i<lines.Length;i++)Text(x,201+i*66,900,lines[i],20,i==0?Gold:Ivory,56);
             }
-            Text(x,709,910,Message(status),15,Gold);
+            Text(x,mode==ScreenMode.New?738:709,910,Message(status),15,Gold);
         }
         void ToggleLanguage()
         {
