@@ -5,7 +5,7 @@ namespace Greywood
     {
         int leaf,taskIndex;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -43,13 +43,14 @@ namespace Greywood
             Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green);
             if(chronicleRun!=game)personalPage=game.tracking==Expedition.PersonalStoryTracking&&game.HasPersonalStory;
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier)
+            bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen;
-                chronicleChoice=game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen;
+                chronicleChoice=game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -102,14 +103,17 @@ namespace Greywood
                 int current=i+5;
                 string state=chapter>current?"Done":chapter<current?"Locked":
                     game.tracking==0&&!game.HasPin&&!game.HasGuide?"Tracked":"Active";
-                if(Button(x,127+i*43,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,40,16))chronicleChoice=i;
+                if(Button(x,127+i*37,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,34,16))chronicleChoice=i;
             }
             string eventState=game.rainMission switch{1=>game.tracking==Expedition.RainMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active",2=>"RETURN",3=>"FILED",4=>"Expired",_=>"Unheard"};
-            if(Button(x,299,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,40,16))chronicleChoice=4;
+            if(Button(x,275,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,34,16))chronicleChoice=4;
             var courier=game.CourierIncidentSelected;
             string courierState=game.CourierIncidentOpen(courier)&&game.tracking==Expedition.CourierMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":
                 courier==null?"Unheard":game.HasOpenCourierIncident?"Active":"Done";
-            if(Button(x,342,418,Tr(courierState)+"    /    "+Tr("Roadside distress"),chronicleChoice==5,40,16))chronicleChoice=5;
+            if(Button(x,312,418,Tr(courierState)+"    /    "+Tr("Roadside distress"),chronicleChoice==5,34,16))chronicleChoice=5;
+            string blackoutState=game.PumpBlackoutCompleted?"Done":game.PumpBlackoutActive?game.tracking==Expedition.BlackoutMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":"Unheard";
+            if(Button(x,349,418,Tr(blackoutState)+"    /    "+Tr("Pump blackout relief"),chronicleChoice==6,34,16))chronicleChoice=6;
+            if(chronicleChoice==6){PumpBlackoutNotebook(x);return;}
             if(chronicleChoice==5){CourierNotebook(x,courier);return;}
             bool world=chronicleChoice==4;int selection=chronicleChoice+5;
             Text(x,411,410,world?"WORLD EVENT":"AFTER THE DAWN",18,Gold,28);
@@ -137,6 +141,19 @@ namespace Greywood
             }
             if(game.noticeTime>0 && (world&&game.rainMission==2||!world&&chapter==8))
                 Text(x,612,405,Message(game.notice),13,Green,34);
+        }
+
+        void PumpBlackoutNotebook(float x)
+        {
+            Text(x,402,410,"PUMP BLACKOUT RELIEF",18,Gold,28);
+            Text(x,432,410,Tr("Municipal pump house")+"   /   "+Tr(game.PumpBlackoutLabel),17,Gold,28);
+            Text(x,464,405,game.PumpBlackoutInstruction,17,Ivory,113);
+            if(game.PumpBlackoutActive)
+            {
+                Text(x,579,405,game.PumpBlackoutObjective,17,Green,52);
+                if(Button(x,653,198,"Track",game.tracking==Expedition.BlackoutMissionTracking,48,16))game.TrackPumpBlackout();
+            }
+            else if(game.PumpBlackoutCompleted)Text(x,586,405,"Restored once • 2 skill points",17,Green,52);
         }
 
         void CourierNotebook(float x,Resident p)
@@ -253,7 +270,7 @@ namespace Greywood
             Panel(new Rect(x-36,32,1036,732),ink);
             Text(x,70,450,game.callsign,36,Ivory,53);
             Text(x,132,453,TimeStamp(game)+"   /   "+Tr(game.Locality)+"    /    "+Tr("Kills")+"  "+game.kills,18,Gold);
-            Text(x,171,450,game.OriginRole,16,Gold,30);
+            Text(x,171,450,Tr(game.OriginRole)+"   /   "+Tr(OriginAppearance.Caption(game.Origin)),15,SurvivorBackground.Accent(game.Origin),30);
             if(portrait)GUI.DrawTexture(new Rect(x+289,203,160,220),portrait);
             Text(x,428,451,$"{(int)game.elapsed/3600}h {(int)game.elapsed/60%60}m    /    {Tr(game.InHand)}    {game.Condition(game.Drawn)}%",16,Gold);
             Meter(x,207,"Health",game.health/100,Red);

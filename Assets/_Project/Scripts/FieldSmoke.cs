@@ -10,6 +10,11 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool fixtureWearSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fixtureWearSmoke");
+            bool sceneryClearanceSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-sceneryClearanceSmoke");
+            bool originAccessoriesSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-originAccessoriesSmoke");
+            bool companionFormationSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-companionFormationSmoke");
+            bool pumpBlackoutSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-pumpBlackoutSmoke");
             bool characterOriginsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-characterOriginsSmoke");
             bool skillPointsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-skillPointsSmoke");
             bool courierDistressSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-courierDistressSmoke");
@@ -72,7 +77,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             smoke=true;
             string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");
@@ -105,6 +110,76 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(fixtureWearSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fixture wear smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();var h=g.ByKey(19);var fridge=h.Find(Fixture.Fridge);Require(fridge!=null&&fridge.state.stock==3,"real preexisting stocked fridge");
+                g.X=g.CameraX=fridge.X+1.02f;g.Z=g.CameraZ=fridge.Z;g.Refresh(true);g.Travel(0);Enter(g);g.noticeTime=0;zoom=4.2f;yield return null;
+                Require(chunks.TryGetValue(19,out var c),"Ash household chunk");var p=c.props.Find(prop=>prop.o==fridge);Require(p!=null&&p.wear!=null&&p.wear.exterior!=null&&p.wear.empty!=null,"selected physical surface and empty rub marks");
+                Require(!p.wear.exterior.root.GetComponent<Collider>()&&!p.wear.empty.root.GetComponent<Collider>(),"render-only detail");
+                Require(p.wear.state==FixtureWearState.Weathered&&p.content==null&&!p.wear.empty.root.gameObject.activeSelf,"closed fixture cannot reveal hidden stock");yield return Capture("FixtureWeatheredClosed",.15f);
+                g.Act(fridge,"Open");Present();yield return Capture("FixtureUnsearchedOpen",.32f);Require(p.wear.state==FixtureWearState.Weathered&&p.content==null&&!p.wear.empty.root.gameObject.activeSelf,"unsearched open fixture cannot leak exact contents");
+                g.Act(fridge,"Search");for(int i=0;i<100&&!fridge.state.searched;i++)g.Step(0,0,false,false,false,.05f);Present();yield return Capture("FixtureSearchedStock",.28f);
+                Require(fridge.state.searched&&p.wear.state==FixtureWearState.SearchedOpen&&p.content!=null&&!p.wear.empty.root.gameObject.activeSelf,"real search reveals actual existing stock");
+                fridge.state.condition=25;Present();yield return null;Require(p.wear.tier==3&&p.wear.state==FixtureWearState.SearchedOpen,"actual visible item condition tier, cabinet remains state correct");
+                int qty=fridge.state.stock;for(int i=0;i<qty;i++)g.Act(fridge,"Take");Present();yield return Capture("FixtureKnownEmpty",.3f);Require(fridge.state.stock==0&&p.wear.state==FixtureWearState.EmptyOpen&&p.content==null&&p.wear.empty.root.gameObject.activeSelf,"actual emptied stock visible, no imaginary item");
+                g.Act(fridge,"Close");Present();yield return Capture("FixtureSearchedClosed",.25f);Require(p.wear.state==FixtureWearState.SearchedClosed&&!p.wear.empty.root.gameObject.activeSelf,"closed door hides empty cavity");
+                var exterior=p.wear.exterior.root;var empty=p.wear.empty.root;g.X=g.CameraX=h.x+46;g.Z=g.CameraZ=h.z;g.Refresh(true);g.Travel(0);Present();yield return null;Require(p.wear==null&&(!exterior||!exterior.gameObject.activeSelf)&&(!empty||!empty.gameObject.activeSelf),"unload detaches marks before pooled fixture return");
+                g.X=g.CameraX=fridge.X+1.02f;g.Z=g.CameraZ=fridge.Z;g.Refresh(true);g.Travel(0);Present();yield return null;Require(chunks.TryGetValue(19,out var revisit),"actual chunk revisited");var again=revisit.props.Find(prop=>prop.o==fridge);Require(again?.wear!=null&&again.wear.state==FixtureWearState.SearchedClosed&&fridge.state.stock==0,"deterministic detail on revisit with actual retained search state");
+                Debug.Log("Fixture wear smoke PASS: actual weathered, unsearched, searched stocked, emptied, closed and pooled revisit states");inRun=false;Application.Quit();yield break;
+            }
+            if(sceneryClearanceSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Scenery clearance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                Require(foliage.Count>50,"real decorative plants retained");foreach(var t in foliage)Require(t&&SceneryClearance.BuildingFree(g.parcels,t.position.x,t.position.z,.04f),"no decorative plant anchor in any building: "+t.position);
+                var floor=g.ByKey(Parcel.Mall+400);Require(floor!=null,"Galleria upper gallery exists");var trace=LandmarkTracePlanner.Layout(floor,false)[0];g.level=floor.Level;g.X=g.CameraX=trace.x+.28f;g.Z=g.CameraZ=trace.z+.24f;g.Refresh(true);g.Travel(0);Enter(g);g.noticeTime=0;zoom=4.8f;yield return Capture("SceneryCleanMallGallery",.2f);
+                Require(chunks.TryGetValue(Parcel.Mall,out var c)&&c.parcel.id==floor.id,"actual gallery streamed");Require(reedwaterCanopies.Count>0,"authored woodland canopy retained");
+                Debug.Log("Scenery clearance smoke PASS: no county-building foliage anchors, real clean Mall gallery and forest retained");inRun=false;Application.Quit();yield break;
+            }
+            if(originAccessoriesSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Origin accessories smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                Show(ScreenMode.Character);yield return Capture("OriginOutfitsSelection",.12f);scareMode=false;
+                foreach(var origin in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
+                {
+                    selectedOrigin=origin;nameField=SurvivorBackground.Name(origin);Show(ScreenMode.New);Begin();game.enemies.Clear();game.silence=999;
+                    Require(survivor.OriginAccessoriesMatch(origin)&&survivor.OriginAccessoryCount==OriginAppearance.Count(origin),"actual distinct selected rig accessories "+origin);
+                    survivor.ApplyOriginLook(origin);survivor.ApplyOriginLook(origin);Require(survivor.OriginAccessoriesMatch(origin)&&survivor.OriginAccessoryCount==OriginAppearance.Count(origin),"repeat look never duplicates accessories "+origin);
+                    zoom=3.6f;yield return Capture("OriginOutfit_"+origin,.15f);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"native survivor portrait "+origin);skillsOpen=false;yield return Capture("OriginPortrait_"+origin,.25f);
+                    Show(ScreenMode.Menu);Require(survivor.OriginAccessoriesMatch(SurvivorOrigin.Morgan)&&survivor.OriginAccessoryCount==0,"menu resets original appearance cleanly");
+                }
+                Debug.Log("Origin accessories smoke PASS: four character rigs, origin-specific visual accessories, idempotent switches and native portraits");inRun=false;Application.Quit();yield break;
+            }
+            if(companionFormationSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Companion formation smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{X=2.8f,Z=0,CameraX=2.8f,Open=false,FaceX=1,scares=false,silence=999,minutes=746};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;g.Refresh(true);
+                Resident Ally(int id,float x,float z,Order order=Order.Follow){var p=g.camp.people[id];p.joined=p.seen=p.armed=p.team=true;p.escort=false;p.homeId=0;p.level=0;p.x=x;p.z=z;p.order=order;p.hunger=p.thirst=5;return p;}
+                var p=Ally(0,1.32f,0);var q=Ally(2,.10f,0);Enter(g);for(int i=0;i<3;i++)g.Step(0,0,false,false,false,.05f);
+                Require(g.CompanionSingleFile&&g.CompanionFormationGoal(p,out var ax,out var az)&&g.CompanionFormationGoal(q,out var bx,out var bz)&&Mathf.Abs(az)<.12f&&Mathf.Abs(bz)<.12f&&ax>bx,"distinct physical single file at actual door");yield return Capture("CompanionDoorQueue",.1f);
+                g.Step(0,0,false,false,true,.05f);Require(g.Open,"normal player door interaction");bool ahead=false,behind=false;
+                for(int i=0;i<40;i++){g.Step(1,-1,false,false,false,.05f);if(p.x>4.45f)ahead=true;if(q.x>4.45f){Require(ahead,"order respected");behind=true;}}
+                g.Plant();for(int i=0;i<45;i++)g.Step(0,0,false,false,false,.05f);Require(ahead&&behind&&p.x>4.45f&&q.x>4.45f&&p.Gap(q.x,q.z)>.5f,"both teammates physically pass door without overlapping");Present();yield return Capture("CompanionDoorExited",.15f);
+                var field=new Expedition{X=8,Z=20,CameraX=8,CameraZ=20,FaceX=1,Open=true,scares=false,silence=999,minutes=746};field.enemies.Clear();field.Refresh(true);field.obstacles.Clear();field.local.Clear();field.nearby.Clear();Enter(field);g=field;var wounded=Ally(0,8,18,Order.Attack);wounded.hp=30;wounded.bleedRate=1.35f;wounded.pistol=true;wounded.ammo=5;
+                field.enemies.Add(new Infected(7991,8,25));int bandages=field.bag.Count(Item.Bandage);for(int i=0;i<8;i++)field.Step(0,0,false,false,false,.05f);
+                Require(wounded.ammo==5&&wounded.order==Order.Attack&&field.CriticalFollower(wounded)&&field.bag.Count(Item.Bandage)==bandages,"critical ally declines pursuit without invented treatment");field.enemies.Clear();var threat=new Infected(7992,wounded.x+1.4f,wounded.z);field.enemies.Add(threat);float before=wounded.Gap(threat.x,threat.z);field.Step(0,0,false,false,false,.05f);
+                Require(wounded.activity=="Retreating to protect wound"&&wounded.ammo==5&&wounded.Gap(threat.x,threat.z)>before,"physical wounded retreat");Present();yield return Capture("CompanionWoundedRetreat",.12f);
+                Debug.Log("Companion formation smoke PASS: actual shelter single-file route, physical teammates, self-preserving wounded follower without free treatment");inRun=false;Application.Quit();yield break;
+            }
+            if(pumpBlackoutSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pump blackout smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=PumpBlackoutChecks.Setup(out var source,out var worker);g.CameraX=g.X;g.CameraZ=g.Z;Require(g.WaterGridReady,"actual working water grid");g.Advance(60);Require(g.waterGridIntroduced&&g.waterGridDelivered>0&&source.diesel>0,"real prior flow");g.Advance(5);Require(source.diesel<=.01f&&g.pumpBlackoutState==Expedition.BlackoutNeedsFuel,"real natural outage");Enter(g);
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"actual blackout Chronicle");chroniclePage=true;chronicleChoice=6;yield return Capture("PumpBlackoutCall",.15f);Require(g.TrackPumpBlackout()&&g.Destination(out var x,out var z)&&Expedition.Distance(x,z,source.At(0).X,source.At(0).Z)<.02f,"map directs to actual generator");Show(ScreenMode.Play);
+                yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual pump map");yield return Capture("PumpBlackoutMap",.12f);Show(ScreenMode.Play);
+                int points=g.MissionSkillPoints;Require(g.bag.Add(Item.Fuel),"real aid fuel");int fuel=g.bag.Count(Item.Fuel);g.selectedCamp=source.id;Require(g.WaterAction("Fuel")!="Generator fueled"&&g.bag.Count(Item.Fuel)==fuel,"remote refuel blocked");
+                g.X=g.CameraX=source.X;g.Z=g.CameraZ=source.Z;g.level=0;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.SelectLocal();Present();Require(g.AtCamp&&g.Current==source,"physically reached pump");Require(g.WaterAction("Fuel")=="Generator fueled"&&g.bag.Count(Item.Fuel)==fuel-1&&g.pumpBlackoutState==Expedition.BlackoutAwaitingFlow&&g.MissionSkillPoints==points,"actual paid refuel not complete until flow");
+                int delivered=g.waterGridDelivered;worker.job=Duty.Rest;g.Advance(60);Require(g.waterGridDelivered==delivered,"absent operator prevents fake completion");var sink=source.house.Find(Fixture.Sink);worker.x=sink.X+1.25f;worker.z=sink.Z;worker.level=0;worker.job=Duty.Water;source.raw=source.Tank;source.water=0;g.Advance(60);Require(g.waterGridDelivered==delivered,"full raw tank prevents fake completion");
+                var filter=new Installation{kind=Facility.Filter,bay=1,placed=true,worldX=source.X+6,worldZ=source.Z+4};source.sites.Add(filter);Require(g.Process(filter)=="Batch started","normal finite filter batch");g.Advance(60);Require(g.waterGridDelivered>delivered&&g.PumpBlackoutCompleted&&g.MissionSkillPoints==points+2&&!g.TrackPumpBlackout(),"real recovered water and single reward");
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"completed relief journal");chroniclePage=true;chronicleChoice=6;yield return Capture("PumpBlackoutRestored",.15f);
+                Debug.Log("Pump blackout smoke PASS: real working pump, natural outage, journal/map, physical fuel and finite restored water reward");inRun=false;Application.Quit();yield break;
             }
             if(skillPointsSmoke)
             {

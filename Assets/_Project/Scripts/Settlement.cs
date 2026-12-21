@@ -210,7 +210,7 @@ namespace Greywood
             if(action=="Bottle" && Current.water>0 && bag.Add(Item.Water)){Current.water--;return "Packed water";}
             if(action=="Deposit" && Current.water<Current.Tank && Pay(Item.Water,1)){Current.water++;return "Stored 1 L";}
             if(action=="Well" && Current.Levels(Facility.Well)>0 && Current.raw<Current.Tank){Current.raw=Math.Min(Current.Tank,Current.raw+3);Advance(8);return "Well water collected";}
-            if(action=="Fuel" && Current.Levels(Facility.Generator)>0 && Pay(Item.Fuel,1)){Current.diesel+=360;return "Generator fueled";}
+            if(action=="Fuel" && Current.Levels(Facility.Generator)>0 && Pay(Item.Fuel,1)){Current.diesel+=360;PumpBlackoutFuelDelivered(Current);return "Generator fueled";}
             return "Check supplies, storage and equipment";
         }
         public string Process(Installation s,bool meal=false)

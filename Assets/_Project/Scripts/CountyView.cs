@@ -33,6 +33,7 @@ namespace Greywood
             public float progress;
             public Light bulb;
             public int shown=-1;
+            public FixtureWearRig wear;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -76,6 +77,7 @@ namespace Greywood
             foreach(var t in c.models) Return(t);
             foreach(var p in c.props)
             {
+                ReleaseFixtureWear(p);
                 if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -93,7 +95,7 @@ namespace Greywood
             if(h==game.shelter || h.id==88)
             {
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
-                return c;
+                DressFixtureWear(c);return c;
             }
             int v=h.zone+2+h.id%3;
             float baseY=h.Elevation;
@@ -230,7 +232,7 @@ namespace Greywood
             if(h.below!=null)
             {
                 foreach(var o in h.items)if(o.kind!=Fixture.Stairs)c.props.Add(MakeProp(o));
-                DressApocalypse(c);return c;
+                DressApocalypse(c);DressFixtureWear(c);return c;
             }
             int firstTrim=c.models.Count;
             Add("Jamb",h.x,h.z-h.d);
@@ -280,7 +282,7 @@ namespace Greywood
             if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
-            DressApocalypse(c);return c;
+            DressApocalypse(c);DressFixtureWear(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
         // so tiled landmarks don't visually cover the stairs with a floating floor.
@@ -425,9 +427,11 @@ namespace Greywood
                 (f==Fixture.Table?s.item:(int)o.loot):-1;
             if(p.shown!=show)
             {
-                Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
+                ClearWearContent(p);Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
+                CaptureWearContent(p);
             }
             if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):new Vector3(0,.42f,.45f));
+            AnimateFixtureWear(p);
         }
         void StreamCounty(float dt)
         {

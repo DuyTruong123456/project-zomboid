@@ -1,0 +1,87 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Greywood
+{
+    sealed partial class ResidentView
+    {
+        // Created once in the actual player's bind pose; all parts attach to live
+        // bones. Only one background cohort is active at a time, never per-NPC.
+        Transform[][] originWear;
+        int appliedOrigin=-1;
+        const string OriginWearPrefix="Origin wear / ";
+        void BuildOriginWear(ArtLibrary art)
+        {
+            originWear=new Transform[SurvivorBackground.Count][];
+            Vector3 shoulders=(arms[0].position+arms[1].position)*.5f;
+            // Waist and shoulder midpoint follow the same spine used by the
+            // backpack, but every pouch is on the front/left and flat.
+            for(int i=0;i<SurvivorBackground.Count;i++)
+            {
+                var origin=(SurvivorOrigin)i;originWear[i]=new Transform[OriginAppearance.Count(origin)];
+                for(int k=0;k<originWear[i].Length;k++)
+                {
+                    var spec=OriginAppearance.Part(origin,k);
+                    Transform bone=spine;Vector3 center=spine.position;Quaternion frame=Quaternion.identity;
+                    switch(spec.anchor)
+                    {
+                        case OriginAnchor.Chest:center=Vector3.Lerp(spine.position,shoulders,.60f);break;
+                        case OriginAnchor.Neck:center=head.position-Vector3.up*.05f;break;
+                        case OriginAnchor.LeftUpperArm:
+                            bone=arms[0];center=Vector3.Lerp(arms[0].position,elbows[0].position,.43f);
+                            frame=Quaternion.FromToRotation(Vector3.up,elbows[0].position-arms[0].position);break;
+                    }
+                    // Keep the pose-relative frame, then attach to the anatomical
+                    // bone preserving world dimensions; no manual per-frame updates.
+                    var piece=new GameObject(OriginWearPrefix+spec.label);
+                    var t=piece.transform;
+                    t.SetPositionAndRotation(center+frame*new Vector3(spec.x,spec.y,spec.z),frame*Quaternion.Euler(spec.pitch,0,spec.roll));
+                    t.localScale=new Vector3(spec.w,spec.h,spec.d);
+                    t.SetParent(bone,true);
+                    var mesh=piece.AddComponent<MeshFilter>();
+                    mesh.sharedMesh=Resources.GetBuiltinResource<Mesh>(spec.shape switch
+                        {OriginShape.Sphere=>"Sphere.fbx",OriginShape.Cylinder=>"Cylinder.fbx",_=>"Cube.fbx"});
+                    var renderer=piece.AddComponent<MeshRenderer>();renderer.sharedMaterial=art.BaseFinish;
+                    renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=true;
+                    var color=new MaterialPropertyBlock();color.SetColor("_BaseColor",new Color32((byte)(spec.tint>>16),(byte)(spec.tint>>8),(byte)spec.tint,255));
+                    color.SetFloat("_Metallic",0);color.SetFloat("_Smoothness",.10f);renderer.SetPropertyBlock(color);
+                    // No primitive factory/collider, no real slot or usable item.
+                    originWear[i][k]=t;piece.SetActive(false);
+                }
+            }
+        }
+        void SwitchOriginWear(SurvivorOrigin origin)
+        {
+            if(originWear==null)return;
+            int chosen=(int)origin;
+            for(int i=0;i<originWear.Length;i++)foreach(var part in originWear[i])
+                if(part)part.gameObject.SetActive(i==chosen);
+        }
+        public int OriginAccessoryCount
+        {
+            get
+            {
+                if(originWear==null)return 0;
+                int count=0;
+                foreach(var group in originWear)foreach(var part in group)if(part&&part.gameObject.activeSelf)count++;
+                return count;
+            }
+        }
+        // Useful for a real-player screenshot smoke: all visible parts must be
+        // exactly the current cohort and have their actual render-only components.
+        public bool OriginAccessoriesMatch(SurvivorOrigin origin)
+        {
+            if(originWear==null)return origin==SurvivorOrigin.Morgan;
+            for(int i=0;i<originWear.Length;i++)for(int k=0;k<originWear[i].Length;k++)
+            {
+                var part=originWear[i][k];
+                if(!part || part.gameObject.activeSelf!=(i==(int)origin) || part.GetComponent<Collider>() ||
+                    !part.TryGetComponent<MeshFilter>(out var mesh) || !mesh.sharedMesh ||
+                    !part.TryGetComponent<MeshRenderer>(out var renderer) || !renderer.sharedMaterial || !renderer.HasPropertyBlock())return false;
+                var anchor=OriginAppearance.Part((SurvivorOrigin)i,k).anchor;
+                if(part.parent!=(anchor==OriginAnchor.LeftUpperArm?arms[0]:spine))return false;
+            }
+            return OriginAccessoryCount==OriginAppearance.Count(origin);
+        }
+    }
+}

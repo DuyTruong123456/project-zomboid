@@ -101,7 +101,11 @@ namespace Greywood
                 float x=Rand(-237,237),z=Rand(-237,237);
                 if(Mathf.Abs(x)<95 && Mathf.Abs(z)<95 || Reedwater.InForest(x,z)) continue;
                 if(County.StreetDistance(x,z)<5 || game.parcels.Exists(h=>Mathf.Abs(h.x-x)<h.w+2 && Mathf.Abs(h.z-z)<h.d+2))continue;
-                if(i%2==0) foliage.Add(Put("pine_sapling_small",x,z,-.18f,Rand(0,360),Rand(2.4f,5.8f)));
+                if(i%2==0)
+                {
+                    float yaw=Rand(0,360),size=Rand(2.4f,5.8f);
+                    if(SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(2,.57f*size)))foliage.Add(Put("pine_sapling_small",x,z,-.18f,yaw,size));
+                }
             }
             BuildReedwater();
             for(int i=0;i<530;i++)
@@ -110,14 +114,22 @@ namespace Greywood
                 if(Mathf.Abs(x-8)<4) continue;
                 if(Mathf.Abs(x)>25 || Mathf.Abs(z)>23)
                 {
-                    if(i%2==0 && Mathf.Abs(x-8)>4 && Mathf.Abs(z)<26) Put("pine_sapling_small",x,z,-.2f,Rand(0,360),Rand(2.5f,5.7f));
+                    if(i%2==0 && Mathf.Abs(x-8)>4 && Mathf.Abs(z)<26)
+                    {
+                        float yaw=Rand(0,360),size=Rand(2.5f,5.7f);
+                        if(SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(2,.57f*size)))foliage.Add(Put("pine_sapling_small",x,z,-.2f,yaw,size));
+                    }
                     continue;
                 }
                 if(Mathf.Abs(x-16*Mathf.Round(x/16))<4.35f && Mathf.Abs(z-14*Mathf.Round(z/14))<4.35f) continue;
                 string plant=i%7==0?"fern_02":i%2==0?"grass_medium_01":"weed_plant_02";
-                foliage.Add(Put(plant,x,z,-.115f,Rand(0,360),plant=="fern_02"?Rand(.6f,1.4f):Rand(1.5f,3.4f)));
+                float plantYaw=Rand(0,360),plantSize=plant=="fern_02"?Rand(.6f,1.4f):Rand(1.5f,3.4f);
+                if(SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(.25f,plantSize*.24f)))foliage.Add(Put(plant,x,z,-.115f,plantYaw,plantSize));
                 if(i%9==0 && Mathf.Abs(z)>5 && Mathf.Abs(x)>5)
-                    foliage.Add(Put("pine_sapling_small",x,z,-.15f,Rand(0,360),Rand(1.45f,2.45f)));
+                {
+                    float yaw=Rand(0,360),size=Rand(1.45f,2.45f);
+                    if(SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(1.15f,size*.57f)))foliage.Add(Put("pine_sapling_small",x,z,-.15f,yaw,size));
+                }
             }
         }
     }

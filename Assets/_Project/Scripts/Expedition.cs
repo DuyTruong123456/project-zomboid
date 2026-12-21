@@ -58,13 +58,13 @@ namespace Greywood
         public void Step(float right,float up,bool sprint,bool crouch,bool interact,float dt)
         {
             if(health<=0){ResetWatch();return;}
-            if(driver!=0 || boarding!=0){ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
+            if(driver!=0 || boarding!=0){ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
             TickClock(dt);
             dt=Math.Min(.05f,Math.Max(0,dt));
-            if(WalkingStairs){ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
+            if(WalkingStairs){ResetFormationNavigation();ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
             if(climb>0)
             {
-                ResetWatch();
+                ResetFormationNavigation();ResetWatch();
                 climb=Math.Max(0,climb-dt*.79f);
                 CameraX=X+(fromX-X)*climb;CameraZ=Z+(fromZ-Z)*climb;
                 if(climb==0)Travel(0);
@@ -92,7 +92,7 @@ namespace Greywood
             vx+=((right-up)*speed-vx)*t;
             vz+=((right+up)*speed-vz)*t;
             if(speed>0 && TryWalkStairs((right-up)*.707107f,(right+up)*.707107f))
-            {WalkStairs(right,up,crouch,dt);TickStairAgents(dt);return;}
+            {ResetFormationNavigation();WalkStairs(right,up,crouch,dt);TickStairAgents(dt);return;}
             if(CanMove(X+vx*dt,Z)) X+=vx*dt;
             if(CanMove(X,Z+vz*dt)) Z+=vz*dt;
             if(Kit && Home && !Open) Done=true;

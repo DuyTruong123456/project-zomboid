@@ -112,7 +112,7 @@ namespace Greywood
             CourierIncidentTreatment(p,wasBleeding&&p.bleedRate==0);
             return p.Name+" • "+Pack.Labels[(int)item];
         }
-        void Walk(Resident p,float a,float b,float dt,float stop)
+        void Walk(Resident p,float a,float b,float dt,float stop,bool formation=false)
         {
             float distance=p.Gap(a,b);if(distance<stop)return;
             var guide=p.nav??=new Infected(-1,0,0);
@@ -132,11 +132,19 @@ namespace Greywood
             foreach(var other in camp.people)
             {
                 float d=p.Gap(other.x,other.z);
-                if(other!=p && other.level==p.level && d<.82f && d>.001f){dx+=dt*5*(p.x-other.x)*(.82f-d)/d;dz+=dt*5*(p.z-other.z)*(.82f-d)/d;}
+                if(other!=p && other.level==p.level && (!formation||other.hp>0&&!other.stair.InFlight&&!other.ride.Seated&&(other.Active||other.seen)) && d<.82f && d>.001f)
+                {dx+=dt*5*(p.x-other.x)*(.82f-d)/d;dz+=dt*5*(p.z-other.z)*(.82f-d)/d;}
+            }
+            if(formation)
+            {
+                float gap=p.Gap(X,Z);
+                if(gap>.001f&&gap<.93f){dx+=dt*5*(p.x-X)*(.93f-gap)/gap;dz+=dt*5*(p.z-Z)*(.93f-gap)/gap;}
+                float length=Distance(0,0,dx,dz),budget=dt*speed;
+                if(length>budget&&length>.001f){dx*=budget/length;dz*=budget/length;}
             }
             float oldX=p.x,oldZ=p.z;
-            if(Free(p.x+dx,p.z) && !(Car?.Contains(p.x+dx,p.z,.44f)??false))p.x+=dx;
-            if(Free(p.x,p.z+dz) && !(Car?.Contains(p.x,p.z+dz,.44f)??false))p.z+=dz;
+            if(Free(p.x+dx,p.z) && !(Car?.Contains(p.x+dx,p.z,.44f)??false) && (!formation||FormationStepFree(p,p.x+dx,p.z)))p.x+=dx;
+            if(Free(p.x,p.z+dz) && !(Car?.Contains(p.x,p.z+dz,.44f)??false) && (!formation||FormationStepFree(p,p.x,p.z+dz)))p.z+=dz;
             p.repick=p.Gap(oldX,oldZ)<dt*.12f?p.repick+dt:0;
             if(p.repick>1.3f)
             {
@@ -166,6 +174,13 @@ namespace Greywood
             if(guard && ResetWatch(p,target==null?12:near,dt))return true;
             if(target==null)return false;
             p.faceX=target.x-p.x;p.faceZ=target.z-p.z;p.task=0;
+            if(CriticalFollower(p))
+            {
+                // Following/attack-capable field teammates protect themselves
+                // when critically wounded. Explicit Stay/Hold/Return are unaffected.
+                if(near>2.45f)return false;
+                FallBack(p,target,guard,dt);p.activity="Retreating to protect wound";return true;
+            }
             if(p.hp<(p.id==2?37:22) || !p.armed || p.wear>=100 || p.team && p.order==Order.Avoid)
             {
                 if(near>2)return false;
@@ -236,6 +251,7 @@ namespace Greywood
         }
         void People(float dt)
         {
+            UpdateFormation(dt);
             foreach(var p in camp.people)
             {
                 if(p.hp<=0 || p.level!=level || p.stair.Active || p.ride.Active)continue;
@@ -260,6 +276,7 @@ namespace Greywood
                 }
                 else if(p.Following)
                 {
+                    if(FormationFollower(p)){FollowFormation(p,dt);continue;}
                     if(p.escort)
                     {
                         p.activity="Escorting to "+home.Name;

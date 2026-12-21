@@ -22,8 +22,12 @@ namespace Greywood
         float clearance=1,guard;
         public void ApplyOriginLook(SurvivorOrigin origin)
         {
-            if(kind!=0)return;
-            bool forest=origin==SurvivorOrigin.ForestSurveyor;
+            // NPCs and infected do not share the player's cosmetic state.
+            if(kind!=0 || originWear==null)return;
+            if((uint)origin>=SurvivorBackground.Count)origin=SurvivorOrigin.Morgan;
+            if(appliedOrigin==(int)origin)return;
+            appliedOrigin=(int)origin;SwitchOriginWear(origin);
+            bool forest=OriginAppearance.Hooded(origin);
             foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
                 if(renderer.name=="Cloth_hoodie")renderer.gameObject.SetActive(forest);
@@ -97,6 +101,7 @@ namespace Greywood
                 arms[i]=bones["upperarm"+side]; elbows[i]=bones["lowerarm"+side]; hands[i]=bones["hand"+side];
                 thighs[i]=bones["thigh"+side]; knees[i]=bones["calf"+side]; feet[i]=bones["foot"+side];toes[i]=bones["ball"+side];
             }
+            if(type==0 && id==0)BuildOriginWear(art);
             if(type==0 && id>0)
             {
                 var wrap=GameObject.CreatePrimitive(PrimitiveType.Cylinder);wrap.name="Survivor field dressing";

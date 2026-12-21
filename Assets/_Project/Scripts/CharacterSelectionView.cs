@@ -17,6 +17,7 @@ namespace Greywood
                 Panel(new Rect(x,y,6,107),Tint(accent));
                 Text(x+18,y+7,240,SurvivorBackground.Name(id),24,Ivory,34);
                 Text(x+18,y+41,240,SurvivorBackground.Role(id),16,accent,27);
+                Text(x+18,y+72,240,OriginAppearance.Caption(id),14,Green,28);
                 Text(x+271,y+6,470,SurvivorBackground.Context(id),15,Ivory,56);
                 Text(x+271,y+64,470,SurvivorBackground.StartKit(id),15,Green,38);
                 if(Button(x+752,y+29,146,chosen?"Selected":"Choose",chosen,54,17))

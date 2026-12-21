@@ -88,6 +88,7 @@ namespace Greywood
         }
         void WaterGridClock(float minutesPassed)
         {
+            pumpPoweredBeforeDebits=false;
             if(waterGridDay!=day){waterGridDay=day;waterGridDelivered=0;}
             if(minutesPassed<=0 || !pump || !transmitted || WaterGridSource==null || !WaterGridReady)return;
             var source=WaterGridSource;
@@ -116,7 +117,7 @@ namespace Greywood
                     if(!filled)break;
                 }
                 if(delivered<=0)continue;
-                waterGridDelivered+=delivered;
+                waterGridDelivered+=delivered;PumpBlackoutWaterDelivered(delivered);
                 if(GridOperator() is Resident operatorOnDuty)PracticeDuty(operatorOnDuty,Duty.Water);
                 // Pump vibration is a real regional-noise tradeoff even when
                 // the player is away; no omniscient same-floor hearing shortcut.
@@ -127,6 +128,7 @@ namespace Greywood
                     Milestone("Municipal pump flowing • linked tanks receive raw water");
                 }
             }
+            CapturePumpBeforeDebits();
         }
         void RestoreWaterGrid()
         {

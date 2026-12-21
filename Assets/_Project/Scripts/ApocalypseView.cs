@@ -283,7 +283,7 @@ namespace Greywood
         }
         void FreeApocalypse()
         {
-            FreeStreetTraces();
+            FreeFixtureWear();FreeStreetTraces();
             foreach(var c in chunks.Values)ReleaseDecay(c);
             foreach(var m in decayFinishes.Values)if(m)Destroy(m);
             decayFinishes.Clear();

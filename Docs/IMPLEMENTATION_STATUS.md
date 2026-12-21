@@ -31,3 +31,6 @@ Verified/promoted on Mac: extensive English/Vietnamese UI with embedded accent f
 
 ### Living County — 2026-12-21
 Verified/promoted Mac: four starting origins with three genuine personal story chains; persistent finite skill points alongside skill-by-use XP, UI in English/Vietnamese; radio/local courier distress, aid and actual cargo return/recovery; eight rendered landmark floors and bounded streamed street remnants. 186 Unity tests, full model suite, 62 native scenarios; fixed skill-reward HUD priority so urgent companion needs are visible. Old Mac app retained for rollback and real saves unchanged.
+
+### Survivor Depth — 2026-12-21
+Verified/promoted Mac: realistic roster-based companion movement and critical wounded retreat, three distinct origin accessory sets, actual municipal pump fuel blackout/restoration mission, building foliage clearance, searched/empty/damaged fixture appearance. Full core suite, 203 Unity tests, 67 unique native scenarios; all native scenarios passed first attempt. Living County build retained. Next batch corrects stale map Clinic label on other tracked quests and adds Morgan's own story, local shortage relief, improved infected hearing, rendered facade damage, and additional Vietnamese strings.
