@@ -47,6 +47,7 @@ namespace Greywood
 
         void Enter(Expedition run)
         {
+            CloseCharacterPreview();
             ClearCounty();marker=-1;pan=Vector2.zero;placePin=false;selected=drag=-1;
             inRun=true;ResetInput();game=run;game.Progress();if(game.entries.Count==0)game.LogEntry(game.District+"   /   "+game.Goal); sounds.Attach(run);
             survivor.Reset();survivor.ApplyOriginLook(game.Origin);merchantView?.Reset(); foreach(var walker in walkers) walker?.Reset();
@@ -80,6 +81,7 @@ namespace Greywood
         float opened;
         void Show(ScreenMode next)
         {
+            if(mode==ScreenMode.Character&&next!=ScreenMode.Character)CloseCharacterPreview();
             bool leaving=mode==ScreenMode.Camp;
             if(next==ScreenMode.Camp)
             {
@@ -100,6 +102,7 @@ namespace Greywood
         }
         void Back()
         {
+            if(mode==ScreenMode.Character&&characterPreviewOpen){CloseCharacterPreview();return;}
             Show(mode switch {
                 ScreenMode.Replace or ScreenMode.Character=>ScreenMode.New,ScreenMode.Delete=>ScreenMode.Load,
                 ScreenMode.Settings or ScreenMode.Controls or ScreenMode.Credits=>inRun?ScreenMode.Pause:ScreenMode.Menu,

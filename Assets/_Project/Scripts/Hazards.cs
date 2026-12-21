@@ -71,32 +71,60 @@ namespace Greywood
             }
             if(!breathing)smokeDose=Math.Max(0,smokeDose-minutesPassed*1.5f);
         }
-        bool HeatOnRoute(float x,float z,float a,float b)
+        // Match resident emergency heat avoidance and navigation margins.
+        // No change to player heat/smoke damage or the real active blaze list.
+        const float ResidentHeatRadius=2.85f,ResidentHeatPlan=2.95f;
+        static float BlazeSegmentGap(Blaze f,float x,float z,float a,float b)
         {
             float dx=a-x,dz=b-z,len=dx*dx+dz*dz;
-            if(len<.001f)return false;
+            float t=len<.000001f?0:Math.Max(0,Math.Min(1,((f.x-x)*dx+(f.z-z)*dz)/len));
+            return Distance(x+dx*t,z+dz*t,f.x,f.z);
+        }
+        bool HeatOnRoute(float x,float z,float a,float b,float radius=2.75f)
+        {
+            if(Distance(x,z,a,b)<.001f)return false;
+            foreach(var f in fires)if(f.Active&&BlazeSegmentGap(f,x,z,a,b)<radius)return true;
+            return false;
+        }
+        bool ResidentHeatStep(Resident p,float x,float z)
+        {
+            if(p.level!=0)return true;
             foreach(var f in fires)if(f.Active)
             {
-                float t=Math.Max(0,Math.Min(1,((f.x-x)*dx+(f.z-z)*dz)/len));
-                if(Distance(x+dx*t,z+dz*t,f.x,f.z)<2.75f)return true;
+                float before=p.Gap(f.x,f.z);
+                if(before<ResidentHeatRadius)
+                {
+                    // An actor already in danger may leave it, but never
+                    // voluntarily move deeper or enter an additional blaze.
+                    if(BlazeSegmentGap(f,p.x,p.z,x,z)<before-.0001f)return false;
+                }
+                else if(BlazeSegmentGap(f,p.x,p.z,x,z)<ResidentHeatRadius)return false;
             }
-            return false;
+            return true;
+        }
+        float ClosestBlazeGap(float x,float z)
+        {
+            float gap=float.PositiveInfinity;
+            foreach(var f in fires)if(f.Active)gap=Math.Min(gap,Distance(x,z,f.x,f.z));
+            return gap;
         }
         bool EscapeHeat(Resident p,float dt)
         {
-            if(!FireNear(p.x,p.z,2.85f))return false;
+            if(!FireNear(p.x,p.z,ResidentHeatRadius))return false;
             p.activity="Escaping heat";p.task=0;
-            float best=0,dx=0,dz=0;
-            for(int i=0;i<12;i++)
+            float step=dt*3,best=ClosestBlazeGap(p.x,p.z),tx=p.x,tz=p.z;
+            for(int i=0;i<16;i++)
             {
-                float a=(float)Math.Cos(i*.523599f),b=(float)Math.Sin(i*.523599f);
-                if(!Free(p.x+a*.42f,p.z+b*.42f))continue;
-                float gap=10;
-                foreach(var f in fires)if(f.Active)gap=Math.Min(gap,Distance(p.x+a,p.z+b,f.x,f.z));
-                if(gap>best){best=gap;dx=a;dz=b;}
+                float angle=i*(float)Math.PI/8;
+                float x=p.x+step*(float)Math.Cos(angle),z=p.z+step*(float)Math.Sin(angle);
+                if(!Free(x,z)||!Clear(p.x,p.z,x,z,movement:true,padding:.28f)||
+                   (Car?.Contains(x,z,.44f)??false)||!ResidentHeatStep(p,x,z))continue;
+                float gap=ClosestBlazeGap(x,z);
+                if(gap>best+.0001f){best=gap;tx=x;tz=z;}
             }
-            p.x+=dx*dt*3;p.z+=dz*dt*3;
-            return true;
+            // If no physically legal outward step exists, retain the current
+            // location rather than clipping a wall or choosing deeper heat.
+            p.faceX=tx-p.x;p.faceZ=tz-p.z;p.x=tx;p.z=tz;return true;
         }
     }
 }

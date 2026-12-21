@@ -63,3 +63,6 @@ For full developer details see [implementation status](IMPLEMENTATION_STATUS.md)
 
 ### Weathered Survivors
 Check actual worn garment condition in the survivor record (H). Safe shelter tables or camp workshops allow cloth mending; the repair spends actual cloth. Real rain and wading visibly soak the selected origin's fabric. Closing an existing curtain over an exposed window blocks sight, not sound or movement. In the skills record, open the point ledger to see the discoveries and completed missions that awarded points and the actual ranks purchased.
+
+### Recovery Charter
+After genuinely stabilizing three districts and finishing the earlier main story, return to the safe home radio. The Chronicle lets you record a mutual-aid or local-refuge charter. This records your current real progress, not a game-over; continue caring for your world afterward. New game survivor selection includes a preview of each real outfit and starting kit before choosing.

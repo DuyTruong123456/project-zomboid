@@ -6,6 +6,10 @@ namespace Greywood
         static readonly Dictionary<string,string> personalVi=new()
         {
             ["Morgan"]="Morgan",["Mara Bell"]="Mara Bell",["Eli Mercer"]="Eli Mercer",["Noa Vale"]="Noa Vale",
+            ["Preview appearance"]="Xem ngoại hình",["Actual survivor clothing"]="Trang phục nhân vật thật",
+            ["Preparing preview…"]="Đang chuẩn bị hình ảnh…",["Starting kit"]="Trang bị ban đầu",
+            ["Clothing preview only. Starting equipment is listed separately."]="Chỉ xem trước trang phục. Trang bị ban đầu được liệt kê riêng.",
+            ["Back to survivors"]="Về danh sách nhân vật",
             ["Choose survivor"]="Chọn nhân vật",["Choose"]="Chọn",["Selected"]="Đã chọn",["Change"]="Đổi",
             ["County survivor"]="Người sống sót trong hạt",["Clinic aide"]="Trợ lý y tế",["Rail technician"]="Kỹ thuật viên đường sắt",["Forest surveyor"]="Nhân viên khảo sát rừng",
             ["Original travel jacket"]="Áo khoác hành trình gốc",["Canvas satchel and armband"]="Túi vải và băng tay",

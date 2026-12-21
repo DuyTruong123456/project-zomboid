@@ -29,6 +29,10 @@ namespace Greywood
             var root=new GameObject("Bay "+(site.bay+1)+" "+site.Plan.name).transform;
             root.position=new Vector3(site.X,-.095f,site.Z);
             root.rotation=Quaternion.Euler(0,site.turn*90,0);
+            if(!preview&&CampConstructionAppearance.Construction(CampConstructionAppearance.Look(site)))
+            {
+                ConstructionModel(root,site,CampConstructionAppearance.Look(site));return root;
+            }
             if(!site.Ready && !preview)
             {
                 YardProp(root,"wooden_crate_01",-.36f,0,0,.58f,.6f,.53f);
@@ -64,7 +68,8 @@ namespace Greywood
                 string model=site.kind switch {Facility.Hearth=>"Range",Facility.Store=>"old_military_crate",Facility.Bunk=>"vintage_day_bed",
                     Facility.Fence=>"Fence",Facility.Workshop=>"Bench",Facility.Infirmary=>"wooden_table_02",Facility.Well=>"Basin",
                     Facility.Generator=>"portable_generator",Facility.Pump=>"Pump",_=>"painted_wooden_nightstand"};
-                YardProp(root,model,0,0,0,1.54f,site.kind==Facility.Fence?.22f:1,site.kind==Facility.Fence?1.36f:.85f);
+                var built=YardProp(root,model,0,0,0,1.54f,site.kind==Facility.Fence?.22f:1,site.kind==Facility.Fence?1.36f:.85f);
+                if(!preview&&site.kind==Facility.Fence)WeatherFence(built,CampConstructionAppearance.Look(site));
                 if(site.kind==Facility.Infirmary)
                 {
                     YardProp(root,"medical_box",0,.86f,0,.52f,.35f,.28f);
@@ -129,10 +134,11 @@ namespace Greywood
                 var s=owner.At(i-offset);
                 if(s==null){if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
                 int key=(int)s.kind*10000+s.rank*1000+(s.Ready?100:0)+(s.kind==Facility.Collector?6*owner.raw/owner.Tank:s.Stage*10+s.crop);
+                key+=CampConstructionAppearance.VisualKey(s,economy);
                 if(s==game.MercyClinicStation)key+=1000000+(game.mercyClinicPending?1000000:0)+(owner.stores.Count(Item.Bandage)>0?2000000:0)+(owner.stores.Count(Item.Antiseptic)>0?4000000:0);
                 if(nearby && (!yard[i] || yardShape[i]!=key))
                 {
-                    if(yard[i])Destroy(yard[i].gameObject);
+                    if(yard[i]){yard[i].gameObject.SetActive(false);Destroy(yard[i].gameObject);}
                     yard[i]=FacilityModel(s,false,owner);yardShape[i]=key;
                 }
                 if(yard[i])yard[i].gameObject.SetActive(nearby);

@@ -142,7 +142,7 @@ namespace Greywood
             z=Z-formationHeadingZ*depth-formationHeadingX*side;
         }
         bool FormationLeaderSpot(float x,float z)=>Free(x,z)&&Clear(X,Z,x,z,movement:true,padding:.29f)&&
-            (level!=0||!HeatOnRoute(X,Z,x,z));
+            (level!=0||!HeatOnRoute(X,Z,x,z,ResidentHeatPlan));
         // Sample distance along the player’s actual, bounded movement trail rather
         // than a line through a wall. At a bend, the farther rank stays before it.
         bool FormationTrailBack(float distance,out float x,out float z)
@@ -161,7 +161,7 @@ namespace Greywood
         bool FormationSpot(Resident p,float x,float z,bool leaderClear,bool reserve=true)
         {
             if(Range(x,z)<.92f||!Free(x,z)||leaderClear&&!FormationLeaderSpot(x,z)||
-                (Car?.Contains(x,z,.44f)??false)||level==0&&FireNear(x,z,2.8f))return false;
+                (Car?.Contains(x,z,.44f)??false)||level==0&&FireNear(x,z,ResidentHeatPlan))return false;
             foreach(var q in camp.people)
             {
                 if(q==p||q.hp<=0||q.level!=level||q.stair.InFlight||q.ride.Seated)continue;

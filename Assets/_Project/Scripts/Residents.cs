@@ -123,7 +123,7 @@ namespace Greywood
             float k=Math.Min(dt*speed,distance-stop);
             float dx=(a-p.x)/distance*k,dz=(b-p.z)/distance*k;
             p.waitRoute-=dt;
-            if(!Free(p.x+dx,p.z+dz) || !Clear(p.x,p.z,a,b,movement:true,padding:.29f) || p.level==0 && HeatOnRoute(p.x,p.z,a,b))
+            if(!Free(p.x+dx,p.z+dz) || !Clear(p.x,p.z,a,b,movement:true,padding:.29f) || p.level==0 && HeatOnRoute(p.x,p.z,a,b,ResidentHeatPlan))
             {
                 if(p.waitRoute<=0 || p.Gap(guide.nx,guide.nz)<.08f && p.waitRoute<.15f)
                 {Route(guide,avoidHeat:p.level==0,avoidCar:p.ride.stage==RideStage.Approach?Car:null);p.waitRoute=.16f;}
@@ -144,8 +144,8 @@ namespace Greywood
                 if(length>budget&&length>.001f){dx*=budget/length;dz*=budget/length;}
             }
             float oldX=p.x,oldZ=p.z;
-            if(Free(p.x+dx,p.z) && !(Car?.Contains(p.x+dx,p.z,.44f)??false) && (!formation||FormationStepFree(p,p.x+dx,p.z)))p.x+=dx;
-            if(Free(p.x,p.z+dz) && !(Car?.Contains(p.x,p.z+dz,.44f)??false) && (!formation||FormationStepFree(p,p.x,p.z+dz)))p.z+=dz;
+            if(Free(p.x+dx,p.z) && ResidentHeatStep(p,p.x+dx,p.z) && !(Car?.Contains(p.x+dx,p.z,.44f)??false) && (!formation||FormationStepFree(p,p.x+dx,p.z)))p.x+=dx;
+            if(Free(p.x,p.z+dz) && ResidentHeatStep(p,p.x,p.z+dz) && !(Car?.Contains(p.x,p.z+dz,.44f)??false) && (!formation||FormationStepFree(p,p.x,p.z+dz)))p.z+=dz;
             p.repick=p.Gap(oldX,oldZ)<dt*.12f?p.repick+dt:0;
             if(p.repick>1.3f)
             {

@@ -55,3 +55,6 @@ Verified/promoted Mac: actual airport report choice with finite recovery and don
 
 ### Weathered Survivors & Quiet Windows — 2026-12-21
 Verified/promoted Mac: actual garment protection/condition and paid mending, origin-specific wet fabric, real independent curtain sight concealment with preserved sound and movement, finite bilingual earned/spent ledger. Full core, 292 Unity tests and 93 distinct first-attempt native scenarios passed; signed Mac candidate promoted. Grounded Flight rollback retained.
+
+### Recovery Charter & Survivor Preview — 2026-12-21
+Verified/promoted Mac: actual regional recovery charter and continuing-world reflection, six real wardrobe/starting-kit previews without preselection or save, progressive real camp construction and resident heat detours. 303 Unity tests and 97 distinct native scenarios passed on final signed candidate after smoke-only corrections; prior original attempts retained. Weathered Survivors rollback retained.

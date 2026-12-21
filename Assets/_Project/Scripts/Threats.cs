@@ -197,7 +197,8 @@ namespace Greywood
                     int i=current+d;
                     if(i<0 || i>=Cells || (d==1 && i%Width==0) || (d==-1 && current%Width==0) || parent[i]!=0) continue;
                     if(passable[i]==0) passable[i]=(byte)(Free(GridX(i),GridZ(i))?1:2);
-                    if(avoidHeat && FireNear(GridX(i),GridZ(i),2.7f))continue;
+                    if(avoidHeat && (FireNear(GridX(i),GridZ(i),ResidentHeatPlan)||
+                       HeatOnRoute(current==start?e.x:GridX(current),current==start?e.z:GridZ(current),GridX(i),GridZ(i),ResidentHeatRadius)))continue;
                     if(avoidCar!=null && avoidCar.Contains(GridX(i),GridZ(i),.44f))continue;
                     if(passable[i]!=1 && !(e.crawler && CrawlSpace(GridX(i),GridZ(i))) || proposed.HasValue && proposed.Value.Overlaps(GridX(i),GridZ(i))) continue;
                     queue[tail++]=i; parent[i]=current;

@@ -7,16 +7,19 @@ namespace Greywood
         SurvivorOrigin selectedOrigin=SurvivorOrigin.Morgan;
         bool personalPage;
         int characterPage;
+        bool characterPreviewOpen,characterPreviewReady;
+        SurvivorOrigin previewOrigin;
+        int characterPreviewGeneration;
         void CharacterSelect(float x)
         {
+            if(characterPreviewOpen){CharacterPreviewPanel(x);return;}
             Text(x,159,914,"Choose a survivor background. Each begins at the same shelter, with a different past, supplies and optional life story.",17,Green,50);
-            const int perPage=3;
-            int pages=(SurvivorBackground.Count+perPage-1)/perPage;
-            characterPage=Mathf.Clamp(characterPage,0,pages-1);
-            int first=characterPage*perPage;
-            for(int i=first;i<Mathf.Min(first+perPage,SurvivorBackground.Count);i++)
+            int pages=CharacterSelectionRules.PageCount;
+            characterPage=CharacterSelectionRules.ClampPage(characterPage);
+            int first=CharacterSelectionRules.First(characterPage);
+            for(int i=first;i<CharacterSelectionRules.End(characterPage);i++)
             {
-                var id=(SurvivorOrigin)i;float y=211+(i-first)*153;
+                var id=(SurvivorOrigin)i;float y=CharacterSelectionRules.CardY(i-first);
                 bool chosen=selectedOrigin==id;int accent=SurvivorBackground.Accent(id);
                 Panel(new Rect(x,y,914,140),Tint(chosen?0x4a5140:0x303a32));
                 Panel(new Rect(x,y,6,140),Tint(accent));
@@ -25,15 +28,58 @@ namespace Greywood
                 Text(x+18,y+82,240,OriginAppearance.Caption(id),14,Green,28);
                 Text(x+271,y+6,470,SurvivorBackground.Context(id),16,Ivory,75);
                 Text(x+271,y+85,470,SurvivorBackground.StartKit(id),16,Green,46);
-                if(Button(x+752,y+42,146,chosen?"Selected":"Choose",chosen,54,17))
-                {
-                    if(string.IsNullOrWhiteSpace(nameField)||nameField==SurvivorBackground.Name(selectedOrigin))nameField=SurvivorBackground.Name(id);
-                    selectedOrigin=id;Show(ScreenMode.New);return;
-                }
+                if(Button(x+752,y+17,146,chosen?"Selected":"Choose",chosen,45,17)){ChooseCharacter(id);return;}
+                if(Button(x+752,y+76,146,"Preview appearance",false,45,15)){OpenCharacterPreview(id);return;}
             }
             if(characterPage>0&&Button(x,674,210,"Previous page",false,44,16))characterPage--;
             Text(x+290,674,334,(characterPage+1)+" / "+pages,18,Gold,44,TextAnchor.MiddleCenter);
             if(characterPage+1<pages&&Button(x+704,674,210,"Next page",false,44,16))characterPage++;
+        }
+        void ChooseCharacter(SurvivorOrigin id)
+        {
+            if(!CharacterSelectionRules.Valid(id))return;
+            nameField=CharacterSelectionRules.NameForChoice(nameField,selectedOrigin,id);
+            selectedOrigin=id;Show(ScreenMode.New);
+        }
+        void OpenCharacterPreview(SurvivorOrigin id)
+        {
+            if(inRun||!CharacterSelectionRules.Valid(id))return;
+            characterPreviewOpen=true;characterPreviewReady=false;previewOrigin=id;
+            survivor.ApplyOriginLook(id);
+            StartCoroutine(CaptureCharacterPreview(++characterPreviewGeneration));
+        }
+        System.Collections.IEnumerator CaptureCharacterPreview(int generation)
+        {
+            if(!characterPreviewOpen||generation!=characterPreviewGeneration||mode!=ScreenMode.Character)yield break;
+            yield return Portrait(true,generation);
+            if(characterPreviewOpen&&generation==characterPreviewGeneration&&mode==ScreenMode.Character)
+                characterPreviewReady=true;
+        }
+        void CloseCharacterPreview()
+        {
+            if(!characterPreviewOpen)return;
+            characterPreviewOpen=characterPreviewReady=false;characterPreviewGeneration++;
+            StopPortraitCapture();
+            survivor.ApplyOriginLook(inRun?game.Origin:SurvivorOrigin.Morgan);
+        }
+        void CharacterPreviewPanel(float x)
+        {
+            var id=previewOrigin;int accent=SurvivorBackground.Accent(id);
+            Panel(new Rect(x,166,326,471),Tint(0x303a32));
+            Text(x+13,173,300,"Actual survivor clothing",17,accent,36,TextAnchor.MiddleCenter);
+            if(characterPreviewReady&&portrait)GUI.DrawTexture(new Rect(x+9,216,308,409),portrait,ScaleMode.ScaleToFit);
+            else Text(x+16,356,294,"Preparing preview…",17,Green,48,TextAnchor.MiddleCenter);
+            float a=x+350;
+            Text(a,177,564,SurvivorBackground.Name(id),35,Ivory,52,localize:false);
+            Text(a,230,564,SurvivorBackground.Role(id),22,accent,35);
+            Text(a,274,564,SurvivorBackground.Context(id),18,Ivory,128);
+            Panel(new Rect(a,409,564,1),Tint(0x535c4b));
+            Text(a,417,564,"Starting kit",19,Gold,32);
+            Text(a,452,564,SurvivorBackground.StartKit(id),18,Ivory,80);
+            Text(a,538,564,OriginAppearance.Caption(id),18,accent,45);
+            Text(a,589,564,"Clothing preview only. Starting equipment is listed separately.",16,Green,43);
+            if(Button(x,655,326,"Back to survivors",false,54,18)){CloseCharacterPreview();return;}
+            if(Button(a,655,564,id==selectedOrigin?"Selected":"Choose",true,54,19)){ChooseCharacter(id);return;}
         }
         void PersonalNotebook(float x)
         {

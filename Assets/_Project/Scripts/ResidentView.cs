@@ -51,14 +51,20 @@ namespace Greywood
             }
             CachePlayerFabric();
         }
-        public void FramePortrait(Camera lens,int layer=28)
+        public Dictionary<GameObject,int> FramePortrait(Camera lens,int layer=28,bool fullBody=false,bool captureLayers=false)
         {
-
-            foreach(var child in root.GetComponentsInChildren<Renderer>(true))child.gameObject.layer=layer;
+            var layers=captureLayers?new Dictionary<GameObject,int>():null;
+            foreach(var child in root.GetComponentsInChildren<Renderer>(true))
+            {
+                var obj=child.gameObject;
+                if(layers!=null&&!layers.ContainsKey(obj))layers.Add(obj,obj.layer);
+                obj.layer=layer;
+            }
             lens.cullingMask=1<<layer;
-            var center=head.position-Vector3.up*.21f;
-            lens.transform.position=center+root.forward*2.2f+root.right*.58f+Vector3.up*.22f;
+            var center=head.position-Vector3.up*(fullBody?.72f:.21f);
+            lens.transform.position=center+root.forward*2.2f+root.right*.58f+Vector3.up*(fullBody?.10f:.22f);
             lens.transform.LookAt(center);
+            return layers;
         }
         public Vector3 WorkGrip=>hands[1].position;
         public Vector3 Muzzle=>rifle && rifle.gameObject.activeSelf?rifle.position+rifle.up*.1f-rifle.right*.47f:pistol.position+pistol.up*.107f-pistol.right*.108f;

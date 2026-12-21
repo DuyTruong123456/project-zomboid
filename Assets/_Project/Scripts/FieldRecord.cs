@@ -11,26 +11,43 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
         int selectedLead=Expedition.RangerLead;
         Camera portraitCamera;
         RenderTexture portrait;
-        System.Collections.IEnumerator Portrait()
+        int portraitCaptureGeneration;
+        System.Collections.Generic.Dictionary<GameObject,int> portraitLayers;
+        void StopPortraitCapture()
         {
+            portraitCaptureGeneration++;
+            if(portraitCamera)portraitCamera.enabled=false;
+            if(portraitLayers!=null)
+            {
+                foreach(var layer in portraitLayers)if(layer.Key)layer.Key.layer=layer.Value;
+                portraitLayers=null;
+            }
+        }
+        System.Collections.IEnumerator Portrait(bool fullBody=false,int previewGeneration=-1)
+        {
+            if(fullBody&&(!characterPreviewOpen||previewGeneration!=characterPreviewGeneration||mode!=ScreenMode.Character))yield break;
+            StopPortraitCapture();
+            int generation=portraitCaptureGeneration;
             if(!portraitCamera)
             {
                 portraitCamera=new GameObject("Record portrait").AddComponent<Camera>();
-                portraitCamera.orthographic=true;portraitCamera.orthographicSize=.54f;
+                portraitCamera.enabled=false;portraitCamera.orthographic=true;
                 portraitCamera.clearFlags=CameraClearFlags.SolidColor;portraitCamera.backgroundColor=Tint(0x4a5043);
                 portrait=new RenderTexture(256,352,24);
                 portraitCamera.targetTexture=portrait;
             }
-            survivor.FramePortrait(portraitCamera);portraitCamera.enabled=true;
+            portraitCamera.orthographicSize=fullBody?1.04f:.54f;
+            portraitLayers=survivor.FramePortrait(portraitCamera,fullBody:fullBody,captureLayers:true);
+            portraitCamera.enabled=true;
             yield return new WaitForEndOfFrame();
-            portraitCamera.enabled=false;
+            if(generation==portraitCaptureGeneration)StopPortraitCapture();
         }
         static readonly string[] chapters={ObjectiveInbox.InitialChapter(0),ObjectiveInbox.InitialChapter(1),ObjectiveInbox.InitialChapter(2),ObjectiveInbox.InitialChapter(3),ObjectiveInbox.InitialChapter(4),"County survey","Clear five walkers"};
         static readonly string[] steps={
@@ -54,14 +71,15 @@ namespace Greywood
             bool recovery=game.RaidRecoveryActive,newRecovery=recovery&&!observedRaidRecoveryOpen;
             bool medical=game.MedicalAppealActive,newMedical=medical&&!observedMedicalOpen;
             bool flight=game.FlightReliefActive,newFlight=flight&&!observedFlightOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight)
+            bool epilogue=game.RecoveryEpilogueActive,newEpilogue=epilogue&&!observedEpilogueOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight;
-                if(newAid||newRecovery||newMedical||newFlight)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
-                    game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                    game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -230,7 +248,11 @@ namespace Greywood
             string flightState=game.flightReliefResolution!=0?"Done":game.FlightReliefActive?
                 game.tracking==Expedition.FlightReliefTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":"Unheard";
             rows.Add((flightState,"Grounded flight relief"));
+            string epilogueState=game.RecoveryEpilogueFiled?"Done":game.RecoveryEpilogueActive?
+                game.tracking==Expedition.RecoveryEpilogueTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"RETURN":"Locked";
+            rows.Add((epilogueState,"The county survives"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==11){RecoveryEpilogueNotebook(x);return;}
             if(chronicleChoice==10){FlightReliefNotebook(x);return;}
             if(chronicleChoice==9){MedicalAppealNotebook(x);return;}
             if(chronicleChoice==8){RaidRecoveryNotebook(x);return;}
@@ -265,6 +287,30 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void RecoveryEpilogueNotebook(float x)
+        {
+            Text(x,402,410,game.RecoveryEpilogueFiled?game.RecoveryEpilogueLabel:"THE COUNTY SURVIVES",18,Gold,28);
+            if(!game.recoveryGoalAchieved)
+            {Text(x,445,405,game.RecoveryEpilogueInstruction,17,Ivory,100);return;}
+            Text(x,430,405,game.RecoveryEpilogueReflection,16,Gold,60);
+            Text(x,490,405,game.RecoveryEpilogueInstruction,15,Ivory,83);
+            var summary=game.RecoveryEpilogueFiled?game.RecoveryEpilogueRecorded:game.RecoveryEpilogueLive();
+            string when=game.RecoveryEpilogueFiled?Tr("At filing")+"   "+Tr("Day")+" "+game.recoveryEpilogueDay:Tr("Current recovery");
+            Text(x,572,405,when+"   •   "+Tr("Stabilized districts")+" "+summary.stable+"/9",14,Green,23,localize:false);
+            Text(x,594,405,Tr("Claims")+" "+summary.claims+"   •   "+Tr("Residents")+" "+summary.residents+"   •   "+Tr("Trusted partners")+" "+summary.trusted+"   •   "+Tr("Services")+" "+summary.ServiceCount+"/7",13,Green,23,localize:false);
+            if(game.RecoveryEpilogueActive)
+            {
+                if(Button(x,617,198,"Mutual-aid charter",true,34,14))game.Tell(game.FileRecoveryEpilogue(Expedition.RecoveryCountyCharter));
+                if(Button(x+211,617,207,"Local refuge charter",true,34,14))game.Tell(game.FileRecoveryEpilogue(Expedition.RecoveryRefugeCharter));
+                if(Button(x,653,198,"Track",game.tracking==Expedition.RecoveryEpilogueTracking,48,16))game.TrackRecoveryEpilogue();
+                if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,21);
+            }
+            else
+            {
+                Text(x,617,405,game.RecoveryServiceText(summary.services),14,Green,35);
+                Text(x,652,198,game.RecoveryEpiloguePersonalLabel,14,Gold,35);
+            }
+        }
         void FlightReliefNotebook(float x)
         {
             Text(x,402,410,"GROUNDED FLIGHT RELIEF",18,Gold,28);
@@ -371,7 +417,12 @@ namespace Greywood
         {
             int stabilized=game.StabilizedDistricts;
             Text(a+28,183,477,"REGIONAL RECOVERY   /   "+stabilized+" of "+Expedition.RecoveryGoal+" stabilized",19,Coal,29);
-            Text(a+28,214,477,game.recoveryGoalAchieved?"Recovery milestone achieved • maintain the network":"Build three stable districts, then complete the original water mission.",14,0x4c5840,33);
+            if(game.recoveryGoalAchieved)
+            {
+                if(Button(a+28,214,477,"Recovery milestone achieved • Read epilogue",false,28,14))
+                {chroniclePage=true;personalPage=false;chronicleChoice=11;}
+            }
+            else Text(a+28,214,477,"Build three stable districts, then complete the original water mission.",14,0x4c5840,33);
             for(int i=0;i<9;i++)
             {
                 float y=246+i*30;

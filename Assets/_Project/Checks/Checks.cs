@@ -19,6 +19,7 @@ namespace Greywood
             StairTrafficChecks.Run();
             RadioLureChecks.Run();
             CurtainSightChecks.Run();
+            ResidentHeatChecks.Run();
             var tension=new Expedition{X=8};
             tension.enemies.Clear();
             tension.Suspense(4);
