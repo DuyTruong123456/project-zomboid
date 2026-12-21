@@ -379,6 +379,8 @@ namespace Greywood
             a.rotation=Quaternion.FromToRotation(elbow-a.position,goal)*a.rotation;
             b.rotation=Quaternion.FromToRotation(c.position-b.position,a.position+dir*d-b.position)*b.rotation;
         }
+        public InfectedPosture VisualPosture=>InfectedPostureAppearance.Profile(Identity);
+        public InfectedPosturePose AppliedPosture{get;private set;}
         public int Type=>kind;
         public void Release(){ClearTrauma();if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
@@ -387,6 +389,7 @@ namespace Greywood
         public void Tick(Vector3 pos,float dt,bool crouch,bool dead,float hit,float swing,bool gun,bool chopping,
                          Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null,bool wardrobePreview=false)
         {
+            AppliedPosture=default;
             if(!root.gameObject.activeSelf){root.gameObject.SetActive(true);foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(true);}
             if(hikerDressing)hikerDressing.gameObject.SetActive(npc!=null&&npc.id==HikerRescue.Index&&npc.aided);
             if(fieldDressing)fieldDressing.gameObject.SetActive(npc!=null&&npc.woundDressing>0);
@@ -506,6 +509,17 @@ namespace Greywood
                     arms[i].Rotate(forward,side*collapse*52,Space.World);
                     Pitch(arms[i],-collapse*38);
                 }
+            }
+            // Stable individual upper-body presentation, independent of the
+            // actual locomotion clip, attack logic, foot contact and AI. Fade
+            // completely for real injury, attacks, recoil or ground poses.
+            if(infected!=null&&!dead&&!crawl&&!grounded&&InfectedPostureAppearance.Eligible(kind,infected.id,infected.variant,infected.armored,infected.firefighter,infected.injury!=Affliction.Normal))
+            {
+                float weight=(1-collapse)*(1-lunge)*(1-pain);
+                AppliedPosture=InfectedPostureAppearance.Pose(infected.id,phase,moving,weight);
+                Pitch(spine,AppliedPosture.SpinePitch);spine.Rotate(forward,AppliedPosture.SpineRoll,Space.World);
+                Pitch(head,AppliedPosture.HeadPitch);head.Rotate(Vector3.up,AppliedPosture.HeadYaw,Space.World);
+                Pitch(arms[0],AppliedPosture.LeftArm);Pitch(arms[1],AppliedPosture.RightArm);
             }
             // Anchor the lowest sole during crouches and the chest during a fall.
             float ground=pos.y;

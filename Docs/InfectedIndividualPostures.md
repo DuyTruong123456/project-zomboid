@@ -1,0 +1,2 @@
+# Individual infected posture
+Ordinary same-kind civilian walker/runner IDs derive one of four stable upper-body poses: loose arms, slumped, tilted, or asymmetrically reaching. Real imported locomotion, physical movement, target logic, health, collision, ground anchoring and footwear stay unchanged. Offsets are bounded and fade with an actual attack/recoil or fall; injured and special/crawler variants retain their original authored gait. No new enemy type or state marker; this is independent visual individuality.

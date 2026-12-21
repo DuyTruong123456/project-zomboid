@@ -5,6 +5,7 @@ using NUnit.Framework;
 public sealed class InfectedAppearanceTests
 {
     [Test] public void StableIndividualWardrobes()=>InfectedIndividualChecks.Run();
+    [Test] public void StableIndividualPostureVariants()=>InfectedIndividualChecks.Postures();
     [Test] public void ClassicEncounterRolesAndPalettes()
     {
         foreach(int offset in new[]{0,400})

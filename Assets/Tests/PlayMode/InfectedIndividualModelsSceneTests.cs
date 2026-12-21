@@ -12,6 +12,28 @@ using Object=UnityEngine.Object;
 public sealed class InfectedIndividualModelsSceneTests
 {
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    [UnityTest] public IEnumerator SameModelOrdinaryWalkersHaveActualDistinctUpperBodyPoseWithoutChangingGait()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var c=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(c);
+        var klass=typeof(GameBootstrapper);var art=klass.GetField("art",Private).GetValue(c);var player=klass.GetField("survivor",Private).GetValue(c);var type=player.GetType();
+        var g=new Expedition{scares=false};g.enemies.Clear();
+        var poses=new List<Quaternion>();var actors=new List<object>();
+        foreach(InfectedPosture profile in Enum.GetValues(typeof(InfectedPosture)))
+        {
+            int id=Enumerable.Range(100,2900).First(i=>InfectedModelAppearance.Desired(1,i)=="Walker"&&InfectedPostureAppearance.Profile(i)==profile);
+            var e=new Infected(id,8,12);var actor=Activator.CreateInstance(type,new object[]{art,1,id,false,false,InfectedVariant.Classic});actors.Add(actor);
+            for(int step=0;step<5;step++)type.GetMethod("Tick").Invoke(actor,new object[]{new Vector3(8,0,12+step*.025f),.033f,false,false,0f,0f,false,false,Vector3.forward,0f,g,0f,ZoneHit.Torso,null,e,false});
+            Assert.AreEqual(profile,type.GetProperty("VisualPosture").GetValue(actor));Assert.AreEqual("Walker",type.GetProperty("VisualModel").GetValue(actor));
+            var pose=(InfectedPosturePose)type.GetProperty("AppliedPosture").GetValue(actor);Assert.AreNotEqual(0,pose.SpinePitch);
+            var spine=(Transform)type.GetField("spine",Private).GetValue(actor);poses.Add(spine.localRotation);
+            e.injury=Affliction.Limping;type.GetMethod("Tick").Invoke(actor,new object[]{new Vector3(8,0,12.15f),.033f,false,false,0f,0f,false,false,Vector3.forward,0f,g,0f,ZoneHit.Torso,null,e,false});
+            Assert.AreEqual(0,((InfectedPosturePose)type.GetProperty("AppliedPosture").GetValue(actor)).SpinePitch,"existing actual injury pose takes priority");
+        }
+        Assert.Greater(Quaternion.Angle(poses[0],poses[1]),5);
+        foreach(var actor in actors)type.GetMethod("Release").Invoke(actor,null);
+        yield return null;yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualSameKindModelsHaveDistinctFittedGeometryAndCorrectGait()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

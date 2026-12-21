@@ -22,6 +22,32 @@ namespace Greywood
             return -1;
         }
     }
+    public enum InfectedPosture { LooseArms, Slumped, Tilted, AsymmetricReach }
+    public readonly struct InfectedPosturePose
+    {
+        public readonly float SpinePitch,SpineRoll,HeadPitch,HeadYaw,LeftArm,RightArm;
+        public InfectedPosturePose(float spinePitch,float spineRoll,float headPitch,float headYaw,float leftArm,float rightArm)
+        {SpinePitch=spinePitch;SpineRoll=spineRoll;HeadPitch=headPitch;HeadYaw=headYaw;LeftArm=leftArm;RightArm=rightArm;}
+    }
+    public static class InfectedPostureAppearance
+    {
+        static uint Hash(int id)
+        {unchecked{uint x=(uint)id^0xa781cd53u;x=(x^(x>>16))*0x7feb352du;x=(x^(x>>15))*0x846ca68bu;return x^(x>>16);}}
+        public static InfectedPosture Profile(int id)=>(InfectedPosture)(Hash(id)%4);
+        public static bool Eligible(int kind,int id,InfectedVariant variant,bool armored,bool firefighter,bool injured)
+            =>kind is 1 or 2&&variant==InfectedVariant.Classic&&!armored&&!firefighter&&!injured&&InfectedAppearance.Attire(id,armored,firefighter,variant)==InfectedAttire.Civilian;
+        public static InfectedPosturePose Pose(int id,float phase,float moving,float weight)
+        {
+            float w=System.Math.Max(0,System.Math.Min(1,weight)),side=(Hash(id)&8)==0?-1:1;
+            float sway=(float)System.Math.Sin(phase)*System.Math.Max(0,System.Math.Min(1,moving));
+            return Profile(id) switch {
+                InfectedPosture.Slumped=>new(12*w,side*2*w,13*w,0,16*w,22*w),
+                InfectedPosture.Tilted=>new(3*w,side*(11+2*sway)*w,-4*w,side*9*w,side*7*w,-side*7*w),
+                InfectedPosture.AsymmetricReach=>new(7*w,side*5*w,-5*w,side*5*w,(side>0?-19:23)*w,(side>0?23:-19)*w),
+                _=>new(1*w,side*(3+3*sway)*w,-3*w,side*3*w,13*w,10*w)
+            };
+        }
+    }
     public static class InfectedAppearance
     {
         public static InfectedAttire Attire(int id,bool armored,bool firefighter,InfectedVariant variant)

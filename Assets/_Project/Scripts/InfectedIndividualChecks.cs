@@ -13,8 +13,28 @@ namespace Greywood
                 result+=InfectedAppearance.Tint(attire,id,material)+"/";
             return result+InfectedAppearance.Wear(id)+"/"+InfectedAppearance.WearTint(id);
         }
+        public static void Postures()
+        {
+            var counts=new int[4];for(int id=100;id<300;id++)
+            {
+                int k=(int)InfectedPostureAppearance.Profile(id);counts[k]++;
+                var pose=InfectedPostureAppearance.Pose(id,1.7f,1,1);var same=InfectedPostureAppearance.Pose(id,1.7f,1,1);
+                Need(pose.SpinePitch==same.SpinePitch&&pose.LeftArm==same.LeftArm,"stable ordinary individual pose");
+                var zero=InfectedPostureAppearance.Pose(id,1.7f,1,0);
+                Need(zero.SpinePitch==0&&zero.SpineRoll==0&&zero.LeftArm==0&&zero.RightArm==0,"actual action blend zero");
+                Need(Math.Abs(pose.SpinePitch)<=12&&Math.Abs(pose.SpineRoll)<=13&&Math.Abs(pose.LeftArm)<=23&&Math.Abs(pose.RightArm)<=23,"bounded upper-body offsets");
+            }
+            foreach(int n in counts)Need(n>30&&n<72,"genuine independent four-posture diversity");
+            Need(InfectedPostureAppearance.Eligible(1,120,InfectedVariant.Classic,false,false,false)&&
+                !InfectedPostureAppearance.Eligible(1,120,InfectedVariant.Classic,false,false,true)&&
+                !InfectedPostureAppearance.Eligible(4,120,InfectedVariant.Classic,false,false,false)&&
+                !InfectedPostureAppearance.Eligible(1,120,InfectedVariant.Listener,false,false,false)&&
+                !InfectedPostureAppearance.Eligible(1,120,InfectedVariant.Classic,true,false,false),"actual injury, special and crawl exclusion");
+            Console.WriteLine("Infected individual posture: four stable same-kind looks, bounded visual only, actual action/injury and specialized exclusions passed");
+        }
         public static void Run()
         {
+            Postures();
             var signatures=new HashSet<string>();var trims=new HashSet<CivilianWear>();
             var top=new HashSet<int>();var skin=new HashSet<int>();var hair=new HashSet<int>();var trousers=new HashSet<int>();var shoes=new HashSet<int>();
             foreach(int id in GroupIds())
