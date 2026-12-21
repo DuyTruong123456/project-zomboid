@@ -150,7 +150,7 @@ namespace Greywood
             if(Button(w-72,18,54,"II",false,53)){Show(ScreenMode.Pause);return;}
             float box=Mathf.Min(465,x-340),cx=(316+x-box)/2;
             Panel(new Rect(cx,18,box,81),ink);
-            Text(cx+12,25,box-24,TimeStamp(game)+"    /    "+Tr(game.Locality)+"    "+(Tr(game.Phase)+(game.Raining?" • "+Tr("Rain"):"")+(game.Mist>.18f?" • "+Tr("Mist"):"")),15,Green);
+            Text(cx+12,25,box-24,TimeStamp(game)+"    /    "+Tr(game.Locality)+"    "+(Tr(game.Phase)+(game.Raining?" • "+Tr("Rain"):"")+(game.Mist>.18f?" • "+Tr("Mist"):"")+(!game.Indoors&&CountyFrostAppearance.Condition(game)!=GroundFrost.None?" • "+Tr("Frost"):"")),15,Green);
             Text(cx+12,57,box-24,(game.HasCustomPin?game.Objective:Message(game.Objective))+Bearing(),18,Gold,localize:!game.HasCustomPin);
             if(!context && !prefs.compact)Minimap();
             if(Mobile && !context)

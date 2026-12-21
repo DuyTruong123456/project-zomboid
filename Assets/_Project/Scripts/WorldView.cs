@@ -133,6 +133,7 @@ namespace Greywood
             }
             if(roadCenterMoved || streetTraceEconomy!=economy)RefreshStreetTraces();
             art.StreetWeather(StreetWeatherAppearance.Condition(game),economy||prefs.quietCamera);
+            art.GroundFrostWeather(CountyFrostAppearance.Condition(game));
             float daylight=Mathf.SmoothStep(0,1,Mathf.Min((game.minutes-300)/60,(1140-game.minutes)/60));
             sun.transform.rotation=Quaternion.Euler(Mathf.Lerp(8,54,Mathf.Clamp01(1-Mathf.Abs(game.minutes-750)/500)), -36+game.minutes*.055f,0);
             sun.intensity=Mathf.Lerp(.075f,game.Raining?.77f:1.46f,daylight);

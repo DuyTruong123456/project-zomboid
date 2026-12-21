@@ -78,6 +78,22 @@ namespace Greywood
             return -1;
         }
     }
+    public enum GroundFrost { None, Light, Heavy }
+    public static class CountyFrostAppearance
+    {
+        // Derived from the actual persistent calendar and dry dawn weather.
+        // No system clock, arbitrary particles, new colliders or gameplay damage.
+        public static GroundFrost Condition(Expedition g)
+        {
+            if(g==null||g.CalendarDate.Season!=CountySeason.Winter||g.Raining)return GroundFrost.None;
+            float m=g.minutes;
+            if(m<0||m>=1440)return GroundFrost.None;
+            if(m<330)return GroundFrost.Heavy;
+            return m<450||m>=1320?GroundFrost.Light:GroundFrost.None;
+        }
+        public static string Map(GroundFrost frost)=>frost switch {
+            GroundFrost.Light=>"leafy_grass_frost_light",GroundFrost.Heavy=>"leafy_grass_frost_heavy",_=>"leafy_grass"};
+    }
     public sealed partial class Expedition
     {
         public CountyDate CalendarDate=>CountySeasons.Date(day);

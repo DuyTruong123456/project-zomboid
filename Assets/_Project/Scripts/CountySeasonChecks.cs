@@ -84,8 +84,29 @@ namespace Greywood
             Need(harvest.Tend(mature,5,"Harvest").StartsWith("Stored")&&mature.crop<0&&harvest.locker.Count(Item.Food)==food+Seed.All[5].yield&&harvest.camp.seeds==seeds+2,"winter harvest preserves exact original yield and seed recovery");
             Console.WriteLine("Seasonal gardens: original fortnight, eight viable crops, real winter growth advantage, finite watering/worker, season boundary clocks and exact harvest passed");
         }
+        public static int FrostDay()
+        {
+            for(int d=106;d<196;d++)
+                if(!WeatherCalendar.Raining(d,325)&&!WeatherCalendar.Raining(d,390)&&!WeatherCalendar.Raining(d,740))return d;
+            throw new Exception("County seasons: no actual dry winter dawn and midday");
+        }
+        public static void FrostChecks()
+        {
+            var g=Outside(FrostDay(),325);
+            Need(CountyFrostAppearance.Condition(g)==GroundFrost.Heavy,"actual dry winter cold dawn");
+            g.minutes=390;Need(CountyFrostAppearance.Condition(g)==GroundFrost.Light,"actual frost recedes at warmer dawn");
+            g.minutes=740;Need(CountyFrostAppearance.Condition(g)==GroundFrost.None,"actual dry winter noon melts frost");
+            g.day=1;g.minutes=325;Need(CountyFrostAppearance.Condition(g)==GroundFrost.None,"summer dry dawn has no frost");
+            g.day=196;Need(CountyFrostAppearance.Condition(g)==GroundFrost.None,"spring no residual winter frost");
+            bool rainChecked=false;
+            for(int d=106;d<196&&!rainChecked;d++)for(int m=0;m<450&&!rainChecked;m+=30)
+                if(WeatherCalendar.Raining(d,m)){g.day=d;g.minutes=m;Need(CountyFrostAppearance.Condition(g)==GroundFrost.None,"active rain replaces frost");rainChecked=true;}
+            Need(rainChecked,"actual winter rain checked");
+            Console.WriteLine("County frost: actual season/dry dawn, heavy/light melt, summer/spring and rain guard passed");
+        }
         public static void Run()
         {
+            FrostChecks();
             var date=CountySeasons.Date(1);Need(date.Numeric=="18/08"&&date.Year==1&&date.Season==CountySeason.Summer,"day one late summer calendar");
             date=CountySeasons.Date(15);Need(date.Numeric=="01/09"&&date.Season==CountySeason.Autumn,"actual next month boundary");
             date=CountySeasons.Date(106);Need(date.Numeric=="01/12"&&date.Season==CountySeason.Winter,"winter begins at December");

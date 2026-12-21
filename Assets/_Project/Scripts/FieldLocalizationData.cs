@@ -1017,6 +1017,7 @@ namespace Greywood
             ["Static. Someone is breathing on the line."]="Tiếng rè. Có ai đó đang thở ở đầu dây.",
             ["Board door and window. Clear threats and bleeding"]="Đóng ván cửa chính và cửa sổ. Dọn đe dọa và cầm máu",
             ["Rested four hours"]="Đã nghỉ bốn giờ",
+            ["Frost"]="Sương giá",
             ["Take a one-hour nap"]="Chợp mắt một giờ",
             ["Nap • 1 hr"]="Chợp mắt • 1 giờ",
             ["Secure a reachable bed and clear threats before napping"]="Bảo vệ chỗ ngủ và dọn nguy hiểm trước khi chợp mắt",

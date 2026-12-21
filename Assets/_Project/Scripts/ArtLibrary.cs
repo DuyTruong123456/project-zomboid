@@ -290,6 +290,21 @@ namespace Greywood
             Apply("worn_asphalt",0x939797,true);
             Apply("concrete_pavement_02",0xb9b1a8,false);
         }
+        GroundFrost groundFrost=(GroundFrost)(-1);
+        Texture groundDryMap;Color groundDryTint;
+        public void GroundFrostWeather(GroundFrost condition)
+        {
+            if(!finishes.TryGetValue(("leafy_grass",0),out var grass)||groundFrost==condition)return;
+            if(!groundDryMap){groundDryMap=grass.GetTexture("_BaseMap");groundDryTint=grass.GetColor("_BaseColor");}
+            if(condition==GroundFrost.None)
+            {grass.SetTexture("_BaseMap",groundDryMap);grass.SetColor("_BaseColor",groundDryTint);groundFrost=condition;return;}
+            string key=CountyFrostAppearance.Map(condition);
+            if(!maps.TryGetValue(key,out var frost))maps[key]=frost=Resources.Load<Texture2D>("Art/Maps/"+key);
+            if(!frost)return;
+            grass.SetTexture("_BaseMap",frost);
+            grass.SetColor("_BaseColor",Color.Lerp(groundDryTint,new Color(.91f,.94f,.99f),condition==GroundFrost.Heavy?.64f:.34f));
+            groundFrost=condition;
+        }
         public void LightLamps(float strength)
         {
             var amber=new Color(3.8f,2.28f,.9f)*strength;

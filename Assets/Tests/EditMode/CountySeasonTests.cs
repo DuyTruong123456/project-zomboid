@@ -3,6 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 public sealed class CountySeasonTests
 {
+    [Test] public void ActualDryWinterFrostClock(){CountySeasonChecks.FrostChecks();}
     [Test] public void DateWeatherAndExposure()=>CountySeasonChecks.Run();
     [Test] public void ActualPlantedGardenSeasonAndGrowthSurviveSaveSlots()
     {
