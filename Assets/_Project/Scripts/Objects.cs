@@ -104,6 +104,7 @@ namespace Greywood
             if(kind is Fixture.Chair or Fixture.Sofa or Fixture.Table or Fixture.Box)
             {yield return "Move";yield return "Dismantle";}
             if(g.TrainingNoteAvailable(this))yield return "Study training notes";
+            if(g.NoaWinterCanPrepare(this))yield return Expedition.NoaWinterPrepareAction;
             yield return "Inspect";
         }
     }
@@ -337,8 +338,9 @@ namespace Greywood
                 case "Test freight signal":TestRailSignal(o);return;
                 case EliTrialAction:Tell(RunEliBackupTrial(o));return;
                 case "Study training notes":StudyTrainingNote(o);return;
+                case NoaWinterPrepareAction:Tell(PrepareNoaWinter(o));return;
                 case "Inspect":
-                    FieldLeadInspect(o);PersonalStoryInspect(o);
+                    FieldLeadInspect(o);PersonalStoryInspect(o);ObserveNoaWinterNote(o);
                     if(RainbreakClue(o) || InspectAlarm(o) || ReadFoxglove(o) || ReadRailManifest(o))return;
                     if(InspectFortMission(o) || InspectIrisAudit(o) || InspectRegentVigil(o) || InspectPrisonReview(o) || ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
                     if(o.kind==Fixture.Note && h.id==Parcel.Mercy)staffPass=true;

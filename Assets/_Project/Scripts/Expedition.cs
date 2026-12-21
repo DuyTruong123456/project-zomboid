@@ -58,11 +58,11 @@ namespace Greywood
         public void Plant(){vx=vz=0;}
         public void Step(float right,float up,bool sprint,bool crouch,bool interact,float dt)
         {
-            if(health<=0){CancelInezWalk();ResetWatch();return;}
-            if(driver!=0 || boarding!=0){CancelInezWalk();ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
+            if(health<=0){ResetNoaWinterWalk();CancelInezWalk();ResetWatch();return;}
+            if(driver!=0 || boarding!=0){ResetNoaWinterWalk();CancelInezWalk();ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
             float moodSeconds=dt;TickClock(dt);
             dt=Math.Min(.05f,Math.Max(0,dt));
-            if(WalkingStairs){CancelInezWalk();ResetFormationNavigation();ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
+            if(WalkingStairs){ResetNoaWinterWalk();CancelInezWalk();ResetFormationNavigation();ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
             if(climb>0)
             {
                 CancelInezWalk();ResetFormationNavigation();ResetWatch();
@@ -101,7 +101,7 @@ namespace Greywood
             if(CanMove(X,Z+vz*dt)) Z+=vz*dt;
             Footstep(surveyOldX,surveyOldZ,dt,magnitude,fast,crouch);
             FitnessPractice(surveyOldX,surveyOldZ,fast);
-            PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);MoodWalk(surveyOldX,surveyOldZ);ObserveInezWalk(surveyOldX,surveyOldZ);ObserveAlderTrailWalk(surveyOldX,surveyOldZ);
+            PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);MoodWalk(surveyOldX,surveyOldZ);ObserveInezWalk(surveyOldX,surveyOldZ);ObserveAlderTrailWalk(surveyOldX,surveyOldZ);ObserveNoaWinterWalk(surveyOldX,surveyOldZ);
             if(Kit && Home && !Open) Done=true;
             float follow=1-(float)Math.Exp(-7*dt);
             CameraX+=(X-CameraX)*follow;

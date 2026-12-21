@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter }
     public enum ObjectiveInboxFilter { All, Story, Calls, Reports }
     public readonly struct ObjectiveInboxEntry
     {
@@ -19,7 +19,7 @@ namespace Greywood
         public static string FilterLabel(ObjectiveInboxFilter filter)=>filter switch {ObjectiveInboxFilter.Story=>"Story tasks",ObjectiveInboxFilter.Calls=>"Relief calls",ObjectiveInboxFilter.Reports=>"Field reports",_=>"All objectives"};
         public static ObjectiveInboxFilter Category(ObjectiveInboxKind kind)=>kind switch
         {
-            ObjectiveInboxKind.Campaign or ObjectiveInboxKind.Personal or ObjectiveInboxKind.Epilogue or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge or ObjectiveInboxKind.NoaWaystation or ObjectiveInboxKind.CalderStation or ObjectiveInboxKind.InezRoute=>ObjectiveInboxFilter.Story,
+            ObjectiveInboxKind.Campaign or ObjectiveInboxKind.Personal or ObjectiveInboxKind.Epilogue or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge or ObjectiveInboxKind.NoaWaystation or ObjectiveInboxKind.CalderStation or ObjectiveInboxKind.InezRoute or ObjectiveInboxKind.NoaWinter=>ObjectiveInboxFilter.Story,
             ObjectiveInboxKind.Medical or ObjectiveInboxKind.Courier or ObjectiveInboxKind.Storm or ObjectiveInboxKind.Community or ObjectiveInboxKind.Pump or ObjectiveInboxKind.Raid or ObjectiveInboxKind.Flight=>ObjectiveInboxFilter.Calls,
             _=>ObjectiveInboxFilter.Reports
         };
@@ -85,6 +85,7 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FortMission,"Fort Ashfall evacuation records",g.FortMissionLabel,Tracked(Expedition.FortMissionTracking),selection:20));
             if(g.HenReportActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.HenReport,"Rowan's orchard meal",g.HenReportLabel,Tracked(Expedition.HenReportTracking),selection:21));
+            if(g.NoaWinterActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.NoaWinter,"Before the thaw",g.NoaWinterLabel,Tracked(Expedition.NoaWinterTracking),selection:g.NoaWinterRow));
             if(g.AlderMapActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.AlderMap,"Alderbreak pencil map",g.AlderMapLabel,Tracked(Expedition.AlderMapTracking),selection:g.AlderMapChronicleIndex));
             if(g.ActiveFieldLead!=0)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FieldLead,Expedition.FieldLeadName(g.ActiveFieldLead),g.FieldLeadReady?"RETURN":"Active"));

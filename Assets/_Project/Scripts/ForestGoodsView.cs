@@ -8,7 +8,7 @@ namespace Greywood
         GameObject[,] forestLeafPlants,forestHerbSprigs;
         CountySeason lastHerbSeason;
         bool herbSeasonInitialized;
-        GameObject shorelineBuiltView,alderMapTin;
+        GameObject shorelineBuiltView,alderMapTin,noaWinterFlags;
         Renderer shorelineFlag;
         Material[] shorelineFlagColors;
         Mesh HerbFlowerCluster()
@@ -88,6 +88,15 @@ namespace Greywood
             alderMapTin=YardProp(cache,"medical_box",.09f,.02f,-.13f,.43f,.31f,.18f,18).gameObject;
             alderMapTin.name="Finite trail first aid tin";
             foreach(var collider in cache.GetComponentsInChildren<Collider>(true)){collider.enabled=false;Destroy(collider);}
+            noaWinterFlags=new GameObject("Noa’s surveyed winter trail flags");noaWinterFlags.transform.SetParent(reedwaterRoot,false);
+            var flagSkin=WoodlandFinish("Muted winter trail cloth",0xbe8044,.13f);
+            for(int i=1;i<Expedition.NoaWinterPosts.Length;i+=2)
+            {
+                var p=Expedition.NoaWinterPosts[i];
+                Piece(noaWinterFlags.transform,"Nonblocking trail tag stake",PrimitiveType.Cube,new Vector3(p.x-.65f,.18f,p.z+.55f),new Vector3(.055f,.37f,.055f),old);
+                Piece(noaWinterFlags.transform,"Actual cloth trail flag",PrimitiveType.Cube,new Vector3(p.x-.58f,.35f,p.z+.55f),new Vector3(.15f,.11f,.025f),flagSkin,25);
+            }
+            noaWinterFlags.SetActive(false);
             var dock=new GameObject("Pond collection station").transform;dock.SetParent(reedwaterRoot,false);
             dock.localPosition=new Vector3(ForestGoods.WaterX,.055f,ForestGoods.WaterZ+.54f);
             Piece(dock,"Dipper metal body",PrimitiveType.Cylinder,new Vector3(0,.13f,0),new Vector3(.30f,.14f,.30f),metal);
@@ -124,6 +133,7 @@ namespace Greywood
         void UpdateForestGoods()
         {
             if(forestHarvest==null)return;
+            if(noaWinterFlags&&noaWinterFlags.activeSelf!=game.NoaWinterSurveyed)noaWinterFlags.SetActive(game.NoaWinterSurveyed);
             if(alderMapTin&&alderMapTin.activeSelf==game.AlderMapCollected)alderMapTin.SetActive(!game.AlderMapCollected);
             if(shorelineBuiltView)
             {
