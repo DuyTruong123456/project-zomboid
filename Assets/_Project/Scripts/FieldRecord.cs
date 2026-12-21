@@ -5,7 +5,7 @@ namespace Greywood
     {
         int leaf,taskIndex;
         Expedition chronicleRun;
-        bool chroniclePage;
+        bool chroniclePage,observedCourierOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -39,17 +39,25 @@ namespace Greywood
         {
             float x=w/2-490;
             Panel(new Rect(x-32,32,1044,732),ink);
-            Text(x,68,267,"FIELD JOURNAL",26,Gold);
+            Text(x,68,game.HasPersonalStory?220:267,"FIELD JOURNAL",26,Gold);
             Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green);
-            int chapter=game.CampaignChapter;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive)
+            if(chronicleRun!=game)personalPage=game.tracking==Expedition.PersonalStoryTracking&&game.HasPersonalStory;
+            int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive;
-                chronicleChoice=game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen;
+                chronicleChoice=game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                    game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;
-            if(Button(x+276,65,142,chroniclePage?"Earlier pages":"Chronicle",false,38,16))chroniclePage=!chroniclePage;
-            if(chroniclePage)ChronicleNotebook(x);
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;
+            if(game.HasPersonalStory)
+            {
+                if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
+                if(Button(x+347,65,103,"Personal",personalPage,38,14))personalPage=!personalPage;
+            }
+            else if(Button(x+276,65,142,chroniclePage?"Earlier pages":"Chronicle",false,38,16))chroniclePage=!chroniclePage;
+            if(personalPage&&game.HasPersonalStory)PersonalNotebook(x);
+            else if(chroniclePage)ChronicleNotebook(x);
             else
             {
             for(int i=0;i<7;i++)
@@ -94,10 +102,15 @@ namespace Greywood
                 int current=i+5;
                 string state=chapter>current?"Done":chapter<current?"Locked":
                     game.tracking==0&&!game.HasPin&&!game.HasGuide?"Tracked":"Active";
-                if(Button(x,127+i*55,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,49,16))chronicleChoice=i;
+                if(Button(x,127+i*43,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,40,16))chronicleChoice=i;
             }
             string eventState=game.rainMission switch{1=>game.tracking==Expedition.RainMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active",2=>"RETURN",3=>"FILED",4=>"Expired",_=>"Unheard"};
-            if(Button(x,347,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,49,16))chronicleChoice=4;
+            if(Button(x,299,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,40,16))chronicleChoice=4;
+            var courier=game.CourierIncidentSelected;
+            string courierState=game.CourierIncidentOpen(courier)&&game.tracking==Expedition.CourierMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":
+                courier==null?"Unheard":game.HasOpenCourierIncident?"Active":"Done";
+            if(Button(x,342,418,Tr(courierState)+"    /    "+Tr("Roadside distress"),chronicleChoice==5,40,16))chronicleChoice=5;
+            if(chronicleChoice==5){CourierNotebook(x,courier);return;}
             bool world=chronicleChoice==4;int selection=chronicleChoice+5;
             Text(x,411,410,world?"WORLD EVENT":"AFTER THE DAWN",18,Gold,28);
             string details=world?game.RainMissionInstruction:Expedition.CampaignDescription(selection);
@@ -124,6 +137,29 @@ namespace Greywood
             }
             if(game.noticeTime>0 && (world&&game.rainMission==2||!world&&chapter==8))
                 Text(x,612,405,Message(game.notice),13,Green,34);
+        }
+
+        void CourierNotebook(float x,Resident p)
+        {
+            Text(x,402,410,"COURIER DISTRESS",18,Gold,28);
+            if(p!=null&&p.courierIncidentKnown)
+            {
+                Text(x,432,410,p.Name+"   /   "+Tr(game.CourierIncidentLabel(p)),17,Gold,26);
+                Text(x,461,405,game.CourierIncidentInstruction(p),17,Ivory,97);
+                string cargo=p.courier.HasCargo?game.CourierCargo(p):"No cargo";
+                Text(x,559,405,Tr("Cargo")+": "+Message(cargo)+"   /   HP "+Mathf.CeilToInt(p.hp),15,Green,27);
+                if(game.CourierIncidentOpen(p))
+                {
+                    if(Button(x,595,198,"Track",game.tracking==Expedition.CourierMissionTracking,43,16))game.TrackCourierIncident();
+                    if(p.courierIncident==Expedition.CourierNeedsAid&&Button(x+211,595,207,"Treat courier",true,43,16))
+                        game.Tell(game.TreatCourierMission());
+                    if(p.courierIncident==Expedition.CourierFallen&&Button(x+211,595,207,"Recover cargo",true,43,16))
+                        game.Tell(game.RecoverCourierMissionCargo());
+                }
+                if(game.noticeTime>0)Text(x,638,405,Message(game.notice),13,Green,15);
+                if(game.CourierIncidentCount>1&&Button(x,653,198,"Next courier call",false,48,16))game.NextCourierIncident();
+            }
+            else Text(x,447,405,game.CourierIncidentInstruction(null),18,Ivory,124);
         }
 
         void RecoveryPanel(float a)
@@ -185,21 +221,31 @@ namespace Greywood
         }
         void SkillsPanel(float x)
         {
-            Text(x,127,472,Tr("Learn practical skills by doing."),18,Gold);
+            Text(x,116,472,Tr("Skill points available")+"    "+game.SkillPointsAvailable,23,Gold,34);
+            Text(x,148,472,Tr("Exploration")+" "+game.ExplorationSkillPoints+"  •  "+Tr("Missions")+" "+game.MissionSkillPoints+"  •  "+Tr("Spent")+" "+game.SkillPointsSpent,15,Green,30);
             for(int i=0;i<3;i++)
             {
-                var skill=(PlayerSkill)i;int rank=game.SkillRank(skill),xp=game.SkillXP(skill),y=175+i*153;
+                var skill=(PlayerSkill)i;int rank=game.SkillRank(skill),xp=game.SkillXP(skill),talent=game.TalentRank(skill),cost=game.SkillPointCost(skill),y=184+i*151;
                 Panel(new Rect(x,y,471,1),Tint(0x454b3b));
-                Text(x,y+12,362,Tr(Expedition.SkillName(skill))+"   /   "+Tr("Rank")+" "+rank+" / 3",22,Gold);
-                Text(x+365,y+12,104,xp+" / 20",17,Green);
-                Panel(new Rect(x,y+49,471,8),Tint(0x333c35));Panel(new Rect(x,y+49,471*xp/20f,8),Tint(Green));
-                foreach(int threshold in Expedition.SkillThresholds)Panel(new Rect(x+Mathf.Min(468,471*threshold/20f),y+46,2,14),Tint(Gold));
-                string benefit=i==0?Tr("Gather time")+" −"+(rank*6)+"%   /   "+Tr("Quiet footstep noise")+" −"+(rank*7)+"%":
-                    i==1?Tr("Wound treatment bonus")+" +"+rank*2+"–"+rank*3:Tr("Manual construction speed")+" +"+rank*8+"%";
-                Text(x,y+65,471,benefit,17,Ivory,48);
-                Text(x,y+116,471,Tr("Today")+"   "+game.SkillDaily(skill)+" / 5 XP"+(rank==3?"   •   "+Tr("Mastered"):"   •   "+Tr("Next rank")+" "+Expedition.SkillThresholds[rank+1]+" XP"),15,Green);
+                Text(x,y+5,342,Tr(Expedition.SkillName(skill))+"   /   "+Tr("Rank")+" "+rank+" / 3",20,Gold);
+                Text(x+365,y+5,104,xp+" / 20 XP",15,Green);
+                Panel(new Rect(x,y+39,471,6),Tint(0x333c35));Panel(new Rect(x,y+39,471*xp/20f,6),Tint(Green));
+                foreach(int threshold in Expedition.SkillThresholds)Panel(new Rect(x+Mathf.Min(468,471*threshold/20f),y+36,2,12),Tint(Gold));
+                string benefit=i==0?Tr("Gather time")+" −"+Mathf.RoundToInt((1-game.GatherMultiplier)*100)+"%   /   "+Tr("Quiet footstep noise")+" −"+Mathf.RoundToInt((1-game.QuietFootMultiplier)*100)+"%":
+                    i==1?Tr("Wound treatment bonus")+" +"+game.CareBonus*2+"–"+game.CareBonus*3:Tr("Manual construction speed")+" +"+Mathf.RoundToInt((game.WorkshopMultiplier-1)*100)+"%";
+                Text(x,y+48,471,benefit,15,Ivory,32);
+                Text(x,y+85,226,Tr("Talent rank")+" "+talent+" / "+Expedition.MaximumTalentRank,18,Gold,38);
+                if(cost==0)Text(x+242,y+85,229,"Talent mastered",15,Green,38,TextAnchor.MiddleCenter);
+                else if(game.SkillPointsAvailable>=cost)
+                {
+                    if(Button(x+242,y+81,229,Tr("Develop")+" • "+cost+" "+Tr("pts"),true,42,16))game.TrainTalent(skill);
+                }
+                else Text(x+242,y+85,229,Tr("Requires")+" "+cost+" "+Tr("pts"),16,Green,38,TextAnchor.MiddleCenter);
+                Text(x,y+126,471,Tr("Today")+"   "+game.SkillDaily(skill)+" / 5 XP"+(rank==3?"   •   "+Tr("Mastered"):"   •   "+Tr("Next rank")+" "+Expedition.SkillThresholds[rank+1]+" XP"),14,Green,21);
             }
-            Text(x,657,472,Tr("Gather and explore • treat actual wounds • finish or repair construction."),16,Gold,72);
+            Text(x,645,472,"Discover new landmarks, finish missions, then develop permanent talents.",16,Gold,52);
+            if(game.noticeTime>0 && (game.notice.StartsWith("Talent developed",System.StringComparison.Ordinal)||game.notice=="Not enough skill points"))
+                Text(x,706,472,Message(game.notice),15,Green,28);
         }
         void Medical()
         {
@@ -207,6 +253,7 @@ namespace Greywood
             Panel(new Rect(x-36,32,1036,732),ink);
             Text(x,70,450,game.callsign,36,Ivory,53);
             Text(x,132,453,TimeStamp(game)+"   /   "+Tr(game.Locality)+"    /    "+Tr("Kills")+"  "+game.kills,18,Gold);
+            Text(x,171,450,game.OriginRole,16,Gold,30);
             if(portrait)GUI.DrawTexture(new Rect(x+289,203,160,220),portrait);
             Text(x,428,451,$"{(int)game.elapsed/3600}h {(int)game.elapsed/60%60}m    /    {Tr(game.InHand)}    {game.Condition(game.Drawn)}%",16,Gold);
             Meter(x,207,"Health",game.health/100,Red);

@@ -1,0 +1,147 @@
+using System;
+using System.Collections.Generic;
+
+namespace Greywood
+{
+    // Environmental traces, not gameplay pickups. Keep all placements deterministic
+    // and validate against the same authored parcel layout used by actual movement.
+    public enum LandmarkTraceKind
+    {
+        PoliceFiles,PoliceEvidence,MedicalChart,MedicalWrap,SchoolNotebook,SchoolLunch,MallReceipts,MallDisplay
+    }
+    public readonly struct LandmarkTrace
+    {
+        public readonly LandmarkTraceKind kind;
+        public readonly int fixture,room;
+        public readonly float x,z;
+        public LandmarkTrace(LandmarkTraceKind kind,int fixture,int room,float x,float z)
+        {this.kind=kind;this.fixture=fixture;this.room=room;this.x=x;this.z=z;}
+    }
+    public static class LandmarkTracePlanner
+    {
+        // A square envelope contains the entire low-profile mesh and its torn edges.
+        // Clearance below includes this envelope; never place around a doorway or
+        // stair just because it happens to be open.
+        public const float Radius=.47f;
+        public const int FullCap=3,EconomyCap=2;
+        const float Margin=.08f;
+        static readonly float[] radii={1.25f,1.58f,1.92f,2.25f,2.5f};
+        const int Angles=12;
+        public static bool Supports(Parcel h)=>h!=null && (h.PoliceStation || h.id==Parcel.Mercy || h.id==Parcel.WardFloor ||
+            h.Campus==Parcel.School || h.Campus==Parcel.Mall);
+        public static bool TryKind(Parcel h,Fitting o,out LandmarkTraceKind kind)
+        {
+            kind=default;
+            if(o==null || !Supports(h))return false;
+            if(h.PoliceStation)
+            {
+                if(o.kind==Fixture.Desk || o.kind==Fixture.Table){kind=LandmarkTraceKind.PoliceFiles;return true;}
+                if(o.kind==Fixture.Case || o.kind==Fixture.Box || o.kind==Fixture.Bed){kind=LandmarkTraceKind.PoliceEvidence;return true;}
+            }
+            else if(h.id==Parcel.Mercy || h.id==Parcel.WardFloor)
+            {
+                if(o.kind==Fixture.Desk || o.kind==Fixture.Table){kind=LandmarkTraceKind.MedicalChart;return true;}
+                if(o.kind==Fixture.Bed || o.kind==Fixture.Medicine){kind=LandmarkTraceKind.MedicalWrap;return true;}
+            }
+            else if(h.Campus==Parcel.School)
+            {
+                if(o.kind==Fixture.Desk || o.kind==Fixture.Bookcase){kind=LandmarkTraceKind.SchoolNotebook;return true;}
+                if(o.kind==Fixture.Table || o.kind==Fixture.Fridge){kind=LandmarkTraceKind.SchoolLunch;return true;}
+            }
+            else if(h.Campus==Parcel.Mall)
+            {
+                if(o.kind==Fixture.Desk || o.kind==Fixture.Table){kind=LandmarkTraceKind.MallReceipts;return true;}
+                if(o.kind==Fixture.Wardrobe || o.kind==Fixture.Cupboard || o.kind==Fixture.Box){kind=LandmarkTraceKind.MallDisplay;return true;}
+            }
+            return false;
+        }
+        static bool Near(float x,float z,float a,float b,float range)
+        {
+            float dx=x-a,dz=z-b;return dx*dx+dz*dz<range*range;
+        }
+        static bool Touches(float x,float z,Block b,float clearance)
+            =>Math.Abs(x-b.x)<b.w*.5f+clearance && Math.Abs(z-b.z)<b.d*.5f+clearance;
+        public static bool Clear(Parcel h,float x,float z,int room)
+        {
+            if(!Supports(h))return false;
+            float guard=Radius+Margin;
+            // Room mask visibility is sampled at a mesh root; prove the full mesh
+            // remains in that room so unrevealed corridors cannot leak details.
+            for(int a=-1;a<=1;a+=2)for(int b=-1;b<=1;b+=2)
+            {
+                float px=x+a*guard,pz=z+b*guard;
+                if(!h.Contains(px,pz) || h.Room(px,pz)!=room)return false;
+            }
+            foreach(var wall in h.walls)if(Touches(x,z,wall,guard))return false;
+            foreach(var f in h.items)
+            {
+                // Even an open passage, moved fixture or temporarily unoccupied
+                // fitting retains clear space. No visual prop resembles a blocker.
+                if(Touches(x,z,f.Bounds,guard))return false;
+                if(f.Passage && Near(x,z,f.X,f.Z,1.55f+Radius))return false;
+                if(f.kind==Fixture.Stairs)
+                {
+                    if(Near(x,z,f.X,f.Z,1.8f+Radius))return false;
+                    var other=(h.above??h.below)?.Find(Fixture.Stairs);
+                    if(other!=null)
+                    {
+                        // Continuous stair travel and foundation cut-out connect
+                        // both landings; protect the full projected flight envelope.
+                        float left=Math.Min(f.X,other.X)-.9f-guard,right=Math.Max(f.X,other.X)+.9f+guard;
+                        float back=Math.Min(f.Z,other.Z)-.9f-guard,front=Math.Max(f.Z,other.Z)+.9f+guard;
+                        if(x>left && x<right && z>back && z<front)return false;
+                    }
+                }
+            }
+            return true;
+        }
+        static int StartAngle(int parcel,int id)
+        {
+            unchecked
+            {
+                uint n=(uint)parcel*0x9e3779b9u+(uint)id*0x85ebca6bu;n^=n>>16;n*=0x7feb352du;n^=n>>15;
+                return (int)(n%Angles);
+            }
+        }
+        static bool Place(Parcel h,Fitting f,LandmarkTraceKind kind,List<LandmarkTrace> placed)
+        {
+            int room=h.Room(f.X,f.Z),phase=StartAngle(h.id,f.id);
+            foreach(float distance in radii)
+            for(int i=0;i<Angles;i++)
+            {
+                double angle=(i+phase)*Math.PI*2/Angles;
+                float x=f.X+distance*(float)Math.Cos(angle),z=f.Z+distance*(float)Math.Sin(angle);
+                if(!Clear(h,x,z,room))continue;
+                bool crowded=false;
+                foreach(var existing in placed)if(Near(x,z,existing.x,existing.z,1.55f)){crowded=true;break;}
+                if(crowded)continue;
+                placed.Add(new LandmarkTrace(kind,f.id,room,x,z));return true;
+            }
+            return false;
+        }
+        public static List<LandmarkTrace> Layout(Parcel h,bool economy=false)
+        {
+            int cap=economy?EconomyCap:FullCap;
+            var result=new List<LandmarkTrace>(cap);
+            if(!Supports(h))return result;
+            // Novel rooms and types first, then up to the global cap when space
+            // permits. Economy mode never creates two traces in the same room.
+            var usedRooms=new bool[3];var usedKinds=new bool[8];
+            for(int pass=0;pass<(economy?2:3) && result.Count<cap;pass++)
+            {
+                foreach(var f in h.items)
+                {
+                    if(result.Count>=cap)break;
+                    if(f.state.removed || !TryKind(h,f,out var kind))continue;
+                    int room=h.Room(f.X,f.Z);
+                    if(usedRooms[room] && pass<2 || usedKinds[(int)kind] && pass==0)continue;
+                    bool used=false;
+                    foreach(var trace in result)if(trace.fixture==f.id){used=true;break;}
+                    if(used || !Place(h,f,kind,result))continue;
+                    usedRooms[room]=true;usedKinds[(int)kind]=true;
+                }
+            }
+            return result;
+        }
+    }
+}

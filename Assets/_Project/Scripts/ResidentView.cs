@@ -20,6 +20,31 @@ namespace Greywood
         readonly Transform[] toes=new Transform[2];
         Vector3 fallDirection;
         float clearance=1,guard;
+        public void ApplyOriginLook(SurvivorOrigin origin)
+        {
+            if(kind!=0)return;
+            bool forest=origin==SurvivorOrigin.ForestSurveyor;
+            foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(renderer.name=="Cloth_hoodie")renderer.gameObject.SetActive(forest);
+                if(renderer.name=="Cloth_jacket")renderer.gameObject.SetActive(!forest);
+                var mats=renderer.sharedMaterials;
+                for(int i=0;i<mats.Length;i++)
+                {
+                    if(origin==SurvivorOrigin.Morgan){renderer.SetPropertyBlock(null,i);continue;}
+                    string name=mats[i].name;int color=name switch
+                    {
+                        "Skin"=>origin==SurvivorOrigin.ClinicAide?0xd6aa88:origin==SurvivorOrigin.RailTechnician?0xb7825e:0xe0b88c,
+                        "Cloth_jacket" or "Cloth_hoodie"=>SurvivorBackground.Accent(origin),
+                        "Cloth_jeans"=>origin==SurvivorOrigin.ClinicAide?0x525e68:origin==SurvivorOrigin.RailTechnician?0x675f4d:0x465549,
+                        "Hair_short04" or "Hair_short02" or "Hair_bob01"=>origin==SurvivorOrigin.ClinicAide?0x49352c:origin==SurvivorOrigin.RailTechnician?0x3e362d:0x73603f,
+                        _=>-1
+                    };
+                    if(color<0){renderer.SetPropertyBlock(null,i);continue;}
+                    var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",new Color32((byte)(color>>16),(byte)(color>>8),(byte)color,255));renderer.SetPropertyBlock(block,i);
+                }
+            }
+        }
         public void FramePortrait(Camera lens,int layer=28)
         {
 

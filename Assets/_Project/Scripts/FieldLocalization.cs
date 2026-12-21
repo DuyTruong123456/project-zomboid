@@ -17,6 +17,7 @@ namespace Greywood
             var result=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
             foreach(var pair in vi)result[pair.Key]=pair.Value;
             foreach(var pair in supplement)result.TryAdd(pair.Key,pair.Value);
+            foreach(var pair in personalVi)result.TryAdd(pair.Key,pair.Value);
             return result;
         });
         static readonly Regex slot=new(@"\{(\d+)\}",RegexOptions.CultureInvariant);
@@ -30,7 +31,7 @@ namespace Greywood
         }
         static bool Exact(string value,out string translated)
         {
-            if(vi.TryGetValue(value,out translated)||supplement.TryGetValue(value,out translated))return true;
+            if(vi.TryGetValue(value,out translated)||supplement.TryGetValue(value,out translated)||personalVi.TryGetValue(value,out translated))return true;
             if(!folded.Value.TryGetValue(value,out translated))return false;
             if(value.Equals(value.ToUpperInvariant(),StringComparison.Ordinal))translated=translated.ToUpperInvariant();
             return true;

@@ -238,7 +238,7 @@ namespace Greywood
             bool terraces=ApocalypseLook.IsAshTerrace(h);
             if(front>=0)WallDecay(c,front,false,terraces&&h.below==null&&h.id%3!=0);
             if(right>=0)WallDecay(c,right,true,terraces&&h.below==null&&h.id%3==0);
-            IndoorTraces(c);
+            if(!LandmarkTraces(c))IndoorTraces(c);
             if(h.below!=null)return;
             if(front>=0 && (terraces || h.zone==5 || h.id%4==1))DamagedPorchLamp(c,front);
             // A distinct abandoned doorstep cluster, low against the wall and off
@@ -283,6 +283,7 @@ namespace Greywood
         }
         void FreeApocalypse()
         {
+            FreeStreetTraces();
             foreach(var c in chunks.Values)ReleaseDecay(c);
             foreach(var m in decayFinishes.Values)if(m)Destroy(m);
             decayFinishes.Clear();

@@ -94,6 +94,12 @@ namespace Greywood
             if(!p.joined || p.hp<=0 || !(p.level==level && Range(p.x,p.z)<3 || AtCamp && !p.team && p.homeId==Current.id && p.Gap(Current.X,Current.Z)<18))return "Move closer";
             if(item==Item.Ammo && p.spare>=24)return "Reserve full";
             if(item is Item.Bandage or Item.Antiseptic or Item.Kit && p.hp>=100 && p.woundSeverity==0 && p.bleedRate==0)return "No treatment needed";
+            if(p.courier.Active&&p.courierIncident==CourierNeedsAid&&(item is Item.Bandage or Item.Kit))
+            {
+                if(!CourierAidNear(p))return "Approach the wounded courier";
+                if(!CourierAidSafe(p))return "Clear the threats before treating the courier";
+            }
+            bool wasBleeding=p.bleedRate>0;
             if(!(AtCamp?Pay(item,1):bag.Take(item)))return "Need "+Pack.Labels[(int)item];
             switch(item){
                 case Item.Ammo:p.pistol=true;p.armed=true;p.spare++;break;
@@ -103,6 +109,7 @@ namespace Greywood
                 case Item.Kit:p.hp=Math.Min(100,p.hp+56);TreatResidentTrauma(p,item);break;
                 case Item.Water:p.thirst=Math.Max(0,p.thirst-55);break;
                 case Item.Food:p.hunger=Math.Max(0,p.hunger-50);break;}
+            CourierIncidentTreatment(p,wasBleeding&&p.bleedRate==0);
             return p.Name+" • "+Pack.Labels[(int)item];
         }
         void Walk(Resident p,float a,float b,float dt,float stop)
@@ -202,6 +209,7 @@ namespace Greywood
             if(p.hp<=0 || damage<=0)return;
             p.hp=Math.Max(0,p.hp-damage);if(flash)p.hurt=.34f;
             if(trauma)MarkResidentTrauma(p,damage);
+            CourierIncidentInjury(p);
             if(p.hp<=0)
             {
                 p.salvageRun=0;p.team=p.escort=false;if(p.id==HikerRescue.Index)p.seen=true;Milestone(p.Name+" died");

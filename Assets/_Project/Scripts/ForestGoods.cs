@@ -148,7 +148,7 @@ namespace Greywood
             }
             var f=ForestGoods.All[i-1];
             if(!ForestNodeReady(i-1) || !bag.Add(f.item,f.count)){Tell("Pack full • nothing taken");return;}
-            forestReady[i-1]=f.regrowth>0?day+f.regrowth:int.MaxValue;
+            forestReady[i-1]=f.regrowth>0?day+f.regrowth:int.MaxValue;PersonalStoryGather(f.item);
             GainSkill(PlayerSkill.Trailcraft,1);Noise(X,Z,7,"rustle");Tell(f.Herb?"Gathered 2 herbs":"Recovered 2 trail boards");
         }
     }

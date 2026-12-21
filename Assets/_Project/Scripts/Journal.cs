@@ -14,7 +14,7 @@ namespace Greywood
         public string Objective=>HasPin?marks[pin].text:HasGuide?TrailGuide.Name(guideTracking):StoryObjective;
         string StoryObjective=>tracking switch {
             1=>"Scout the county   "+explored.Count+" / 9",2=>"Clear walkers   "+Math.Min(kills,5)+" / 5",
-            RainMissionTracking=>RainMissionObjective,
+            RainMissionTracking=>RainMissionObjective,CourierMissionTracking=>CourierMissionObjective,PersonalStoryTracking=>PersonalStoryObjective,
             _=>Stage>=5?CampaignObjective:Stage==2 && boards==0 && bag.Count(Item.Wood)==0?"Find planks at the timber yard":Stage==3 && bag.Count(Item.Radio)==0?"Find a radio at West relay":Stage==3 && bag.Count(Item.Parts)<2?"Collect scrap for the radio":Goal.Split('·')[0].Trim()};
         public bool Destination(out float x,out float z)
         {
@@ -22,6 +22,8 @@ namespace Greywood
             if(HasPin){x=marks[pin].x;z=marks[pin].z;return true;}
             if(HasGuide)return GuideSpot(guideTracking,out x,out z);
             if(tracking==RainMissionTracking)return RainMissionDestination(out x,out z);
+            if(tracking==CourierMissionTracking)return CourierMissionDestination(out x,out z);
+            if(tracking==PersonalStoryTracking)return PersonalStoryDestination(out x,out z);
             if(tracking!=0)return false;
             switch(Stage)
             {
@@ -45,7 +47,7 @@ namespace Greywood
         [NonSerialized] int lastStage=-1,lastKills,lastAreas;
         [NonSerialized] public float eventTime;
         [NonSerialized] public string eventText;
-        void Milestone(string value){LogEntry(value);eventText=value;eventTime=3;}
+        void Milestone(string value){LogEntry(value);eventText=value;eventTime=3;ObserveMissionSkillPoints();}
         public void Progress()
         {
             if(lastStage>=0)
@@ -54,7 +56,7 @@ namespace Greywood
                 if(lastAreas<9 && explored.Count==9){Milestone("All sectors surveyed");if(tracking==1)tracking=0;}
                 if(Stage!=lastStage)Milestone(Stage==5?"Water restored":StoryObjective);
             }
-            CheckFieldLeadPosition();MissionProgress();
+            CheckFieldLeadPosition();MissionProgress();PersonalStoryProgress();ObserveMissionSkillPoints();
             lastStage=Stage;lastKills=kills;lastAreas=explored.Count;
         }
     }

@@ -90,7 +90,7 @@ namespace Greywood
         public void TickClock(double seconds)
         {
             if(seconds<=0 || health<=0)return;
-            TickScrap(seconds);AdvanceMinutes(seconds*(1440/DaySeconds));
+            TickScrap(seconds);TickSkillPointNotice(seconds);AdvanceMinutes(seconds*(1440/DaySeconds));
         }
         public bool hardcore,flashlight;
         public string notice="";

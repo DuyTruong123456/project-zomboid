@@ -154,7 +154,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory())return false;RestoreSkillPoints();return true;
         }
         void ApplyLegacySites()
         {
@@ -260,6 +260,7 @@ namespace Greywood
             ReedwaterTravel();HikerTravel();
             RainbreakTravel();FoxgloveTravel();RailYardTravel();TradeTravel(dt);
             DuskWatchTravel(dt);ProcessionTravel();ShadeTravel();MireTravel();WildlifeTravel();
+            ObserveExplorationSkillPoints();
             remote+=dt;
             if(remote>=2)
             {
@@ -315,7 +316,7 @@ namespace Greywood
                 case "Isolate alarm":IsolateAlarm(o);return;
                 case "Test freight signal":TestRailSignal(o);return;
                 case "Inspect":
-                    FieldLeadInspect(o);
+                    FieldLeadInspect(o);PersonalStoryInspect(o);
                     if(RainbreakClue(o) || InspectAlarm(o) || ReadFoxglove(o) || ReadRailManifest(o))return;
                     if(ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
                     if(o.kind==Fixture.Note && h.id==Parcel.Mercy)staffPass=true;
@@ -334,7 +335,7 @@ namespace Greywood
                 case "Take":
                     if(s.stock<=0 || !bag.Insert(o.kind==Fixture.Table?(Item)s.item:o.loot,100-s.condition)){Tell("Pack full");return;}
                     if(o.loot==Item.Ration && mealExpiry==0)mealExpiry=day*1440+minutes+480;
-                    s.stock--;RainMissionTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
+                    s.stock--;RainMissionTake(o);PersonalStoryTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
                 case "Place":
                     if(slot<0 || bag.counts[slot]==0){Tell("Select an item to place");return;}
                     s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;bag.counts[slot]--;break;

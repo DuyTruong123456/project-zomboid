@@ -178,6 +178,7 @@ namespace Greywood
             var route=CourierRoadPath(origin,dest)??FineCourierPath(origin,dest);if(route==null)return "No clear connected road route";
             // Route and all prerequisites are validated before any supplies leave.
             if(!store.Take(item,amount))return "Supplies unavailable";
+            ResetCourierIncident(p);
             var r=p.courier;r.origin=origin.id;r.destination=dest.id;r.item=(int)item;r.amount=amount;r.route=route;r.index=0;
             r.returning=r.lost=false;r.carry=r.dangerCooldown=0;
             p.salvageRun=0;p.task=p.wait=0;p.target=null;p.activity=CourierLabel(p);
@@ -212,7 +213,7 @@ namespace Greywood
             r.amount=0;
             if(r.returning)
             {
-                r.Clear();p.activity="Returned from delivery";p.waitRoute=0;LogEntry(p.Name+" returned to "+b.Name);return;
+                CourierIncidentReturned(p);r.Clear();p.activity="Returned from delivery";p.waitRoute=0;LogEntry(p.Name+" returned to "+b.Name);return;
             }
             b.courierDeliveries=Math.Min(9999,b.courierDeliveries+1);b.courierDeliveryDay=day;
             Milestone(p.Name+" delivered "+cargo+" to "+b.Name);

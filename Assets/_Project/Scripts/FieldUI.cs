@@ -198,6 +198,13 @@ namespace Greywood
             {
                 Panel(new Rect(19,warningY,297,38),ink);
                 Text(35,warningY+3,266,(Mobile?Tr("Pack"):"U")+"   /   "+Tr("Signal charge")+" ×"+chargeCount,17,Green);
+                warningY+=42;
+            }
+            if(game.skillPointNoticeTime>0&&game.skillPointNoticeGain>0&&warningY<365&&!context)
+            {
+                Panel(new Rect(19,warningY,297,38),ink);
+                Text(35,warningY+3,266,Tr("Skill points earned")+"  +"+game.skillPointNoticeGain,17,Green);
+                warningY+=42;
             }
             if(game.AlarmStatus is string alarmStatus)
             {

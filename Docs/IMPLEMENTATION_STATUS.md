@@ -28,3 +28,6 @@
 
 ### Language Horizon — 2026-12-21
 Verified/promoted on Mac: extensive English/Vietnamese UI with embedded accent font and toggle; four-chapter shared story continuation and one real timed Rainbreak world event; deterministic Ash Terraces decay and powered slow lighting; contextual weather/indoor/night audio; fictional field rifle and finite signal pulse with separate inventory/save economy. Core, 171 Unity tests and 57 unique native scenarios passed; no production or external assets required. Next in isolated drafts: courier distress, landmark interiors, street traces, distinct starting survivor/personal story choices, discovery/mission skill points.
+
+### Living County — 2026-12-21
+Verified/promoted Mac: four starting origins with three genuine personal story chains; persistent finite skill points alongside skill-by-use XP, UI in English/Vietnamese; radio/local courier distress, aid and actual cargo return/recovery; eight rendered landmark floors and bounded streamed street remnants. 186 Unity tests, full model suite, 62 native scenarios; fixed skill-reward HUD priority so urgent companion needs are visible. Old Mac app retained for rollback and real saves unchanged.

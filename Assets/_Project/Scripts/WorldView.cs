@@ -119,7 +119,8 @@ namespace Greywood
             float dt=Mathf.Min(.05f,Time.deltaTime);
             if(terrainRoot)terrainRoot.gameObject.SetActive(FloorHeight>=0);
             StreamCounty(dt);DrawCommunity(dt);RoadScene(dt);FireScene();DrawZooAnimals(dt);DrawThrownScrap();DrawSignalCharge();DrawCrows();
-            if((lastRoadCenter-new Vector2(game.X,game.Z)).sqrMagnitude>16)
+            bool roadCenterMoved=(lastRoadCenter-new Vector2(game.X,game.Z)).sqrMagnitude>16;
+            if(roadCenterMoved)
             {
                 lastRoadCenter=new Vector2(game.X,game.Z);
                 foreach(var street in streets)
@@ -128,6 +129,7 @@ namespace Greywood
                     street.gameObject.SetActive(game.Range(p.x,p.z)<46);
                 }
             }
+            if(roadCenterMoved || streetTraceEconomy!=economy)RefreshStreetTraces();
             float daylight=Mathf.SmoothStep(0,1,Mathf.Min((game.minutes-300)/60,(1140-game.minutes)/60));
             sun.transform.rotation=Quaternion.Euler(Mathf.Lerp(8,54,Mathf.Clamp01(1-Mathf.Abs(game.minutes-750)/500)), -36+game.minutes*.055f,0);
             sun.intensity=Mathf.Lerp(.075f,game.Raining?.77f:1.46f,daylight);

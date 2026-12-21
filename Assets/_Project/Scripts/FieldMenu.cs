@@ -25,7 +25,7 @@ namespace Greywood
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
                 if(stamp>last){last=stamp;latest=i;}
-                files[i]=$"{g.callsign}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
+                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
             }
         }
         void Menu()
@@ -68,7 +68,7 @@ namespace Greywood
                 Text(x,746,480,Message(status),16,Gold);return;
             }
             Panel(new Rect(x-38,42,990,715),ink);
-            string title=mode switch {ScreenMode.New=>"New game",ScreenMode.Load=>"Load game",ScreenMode.Delete=>"Delete save",ScreenMode.Replace=>"Replace save",_=>mode.ToString()};
+            string title=mode switch {ScreenMode.New=>"New game",ScreenMode.Character=>"Choose survivor",ScreenMode.Load=>"Load game",ScreenMode.Delete=>"Delete save",ScreenMode.Replace=>"Replace save",_=>mode.ToString()};
             Text(x,76,679,title,34,Ivory,52);
             if(Button(x+766,76,148,"Back")){Back();return;}
             Panel(new Rect(x,149,914,2),Tint(Gold));
@@ -83,9 +83,11 @@ namespace Greywood
                     Panel(new Rect(x,y+133,914,1),Tint(0x494d42));
                 }
             }
+            else if(mode==ScreenMode.Character)CharacterSelect(x);
             else if(mode==ScreenMode.New)
             {
-                Text(x,179,265,"Survivor",18,Gold);
+                Text(x,179,205,"Survivor",18,Gold);
+                if(Button(x+210,171,228,Tr(SurvivorBackground.Role(selectedOrigin))+"   /   "+Tr("Change"),false,42,15)){Show(ScreenMode.Character);return;}
                 nameField=GUI.TextField(new Rect(x,218,438,51),nameField,22,entry);
                 Text(x+491,179,366,"Save slot",18,Gold);
                 for(int i=1;i<=3;i++)if(Button(x+491+(i-1)*144,218,135,"0"+i,slot==i,51))slot=i;

@@ -123,7 +123,7 @@ namespace Greywood
                 Milestone(CampaignTitle(chapter));
             lastCampaign=chapter;
             if(rainMission==0&&Raining&&level==0&&Range(Rainbreak.X,Rainbreak.Z)<=26)StartRainMission();
-            RainMissionTick();
+            RainMissionTick();CourierMissionTick();
         }
         void RestoreStoryMissions()
         {
@@ -138,6 +138,7 @@ namespace Greywood
             }
             if(rainMission!=1)rainDeadline=0;
             if(tracking==RainMissionTracking&&!RainMissionActive)tracking=0;
+            RestoreCourierIncidents();
         }
     }
 }

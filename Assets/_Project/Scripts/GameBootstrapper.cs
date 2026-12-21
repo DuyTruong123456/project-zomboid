@@ -11,7 +11,7 @@ namespace Greywood
         Expedition game=new Expedition();
         public Expedition Current=>game;
         Camera view;
-        enum ScreenMode { Menu, Play, Pause, Pack, Map, Death, Replace, Delete, New, Load, Settings, Controls, Credits, Record, Journal, Loot, Camp, Vehicle, Trade, FieldFire }
+        enum ScreenMode { Menu, Play, Pause, Pack, Map, Death, Replace, Delete, New, Load, Settings, Controls, Credits, Record, Journal, Loot, Camp, Vehicle, Trade, FieldFire, Character }
         ScreenMode mode=ScreenMode.Menu;
         Soundscape sounds;
         int slot=1,selected=-1;
@@ -49,7 +49,7 @@ namespace Greywood
         {
             ClearCounty();marker=-1;pan=Vector2.zero;placePin=false;selected=drag=-1;
             inRun=true;ResetInput();game=run;game.Progress();if(game.entries.Count==0)game.LogEntry(game.District+"   /   "+game.Goal); sounds.Attach(run);
-            survivor.Reset();merchantView?.Reset(); foreach(var walker in walkers) walker?.Reset();
+            survivor.Reset();survivor.ApplyOriginLook(game.Origin);merchantView?.Reset(); foreach(var walker in walkers) walker?.Reset();
             openness=game.Open?1:0;attackTime=gunTime=reloadTime=0;swingPending=false;
             mode=ScreenMode.Play;
             selected=-1; storage=split=touchSprint=touchCrouch=useNext=false;
@@ -59,7 +59,8 @@ namespace Greywood
         }
         void Begin()
         {
-            Enter(new Expedition{hardcore=hard,callsign=string.IsNullOrWhiteSpace(nameField)?"Morgan":nameField.Trim(),difficulty=levelIndex,pressure=Pressure,scares=scareMode});
+            var run=new Expedition{hardcore=hard,callsign=string.IsNullOrWhiteSpace(nameField)?SurvivorBackground.Name(selectedOrigin):nameField.Trim(),difficulty=levelIndex,pressure=Pressure,scares=scareMode};
+            run.ChooseOrigin(selectedOrigin);Enter(run);
             Save();
         }
         void Save()
@@ -87,7 +88,7 @@ namespace Greywood
             }
             if(mode==ScreenMode.Settings)ApplyPreferences();
             if(next==ScreenMode.Menu){
-                if(inRun){ClearCounty();game=new Expedition{minutes=1100};sounds.Attach(game);survivor.Reset();foreach(var e in walkers)e?.Reset();attackTime=gunTime=reloadTime=0;swingPending=false;}
+                if(inRun){ClearCounty();game=new Expedition{minutes=1100};sounds.Attach(game);survivor.Reset();survivor.ApplyOriginLook(SurvivorOrigin.Morgan);foreach(var e in walkers)e?.Reset();attackTime=gunTime=reloadTime=0;swingPending=false;}
                 inRun=false;RefreshFiles();
             }
             if(next==ScreenMode.Map && game.Range(0,0)>25)pan=new Vector2(-game.X,game.Z)*chartScale;
@@ -100,7 +101,7 @@ namespace Greywood
         void Back()
         {
             Show(mode switch {
-                ScreenMode.Replace=>ScreenMode.New,ScreenMode.Delete=>ScreenMode.Load,
+                ScreenMode.Replace or ScreenMode.Character=>ScreenMode.New,ScreenMode.Delete=>ScreenMode.Load,
                 ScreenMode.Settings or ScreenMode.Controls or ScreenMode.Credits=>inRun?ScreenMode.Pause:ScreenMode.Menu,
                 ScreenMode.New or ScreenMode.Load or ScreenMode.Death=>ScreenMode.Menu,
                 ScreenMode.Play=>ScreenMode.Pause,_=>ScreenMode.Play});

@@ -25,19 +25,19 @@ namespace Greywood
             // The capacity check reserves all slots before changing the pack.
             pack.Add(Item.Wood,loot.wood);pack.Add(Item.Parts,loot.parts);return true;
         }
-        public Resident LostCargoNear()
+        public Resident LostCargoNear(Resident expected=null)
         {
             if(driver!=0)return null;
-            return camp.people.Find(p=>p.hp<=0 && (p.salvageLoad>0||p.courier.HasCargo) && p.level==level && Range(p.x,p.z)<2 && Clear(X,Z,p.x,p.z));
+            return camp.people.Find(p=>(expected==null||p==expected)&&p.hp<=0 && (p.salvageLoad>0||p.courier.HasCargo) && p.level==level && Range(p.x,p.z)<2 && Clear(X,Z,p.x,p.z));
         }
-        public string RecoverCrewCargo()
+        public string RecoverCrewCargo(Resident expected=null)
         {
-            var p=LostCargoNear();if(p==null)return "Walk up to the lost cargo";
+            var p=LostCargoNear(expected);if(p==null)return "Walk up to the lost cargo";
             if(Combat)return "Lose pursuers first";
             if(p.courier.HasCargo)
             {
                 string cargo=CourierCargo(p);if(!bag.Add((Item)p.courier.item,p.courier.amount))return "Pack full • courier cargo left";
-                p.courier.Clear();Milestone("Recovered "+p.Name+"’s courier cargo • "+cargo);return "Courier cargo recovered";
+                CourierIncidentCargoRecovered(p);p.courier.Clear();Milestone("Recovered "+p.Name+"’s courier cargo • "+cargo);return "Courier cargo recovered";
             }
             int i=p.salvageLoad-1;
             if(!CarryCache(bag,i))return "Make room for the whole load";
