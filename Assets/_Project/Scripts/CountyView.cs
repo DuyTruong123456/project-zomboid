@@ -11,6 +11,7 @@ namespace Greywood
             public Parcel parcel;
             public Transform roof;
             public List<RoofMaterialBinding> roofFinish;
+            public ResidentialDrainRig roofDrain;
             public Transform storefrontLip;
             public Renderer stageScreen;
             public Light rainLamp,watchLamp,railLamp;
@@ -115,7 +116,7 @@ namespace Greywood
         }
         void ReleaseChunk(Chunk c)
         {
-            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialRoof(c);
+            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialDrainage(c);ReleaseResidentialRoof(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
@@ -277,6 +278,7 @@ namespace Greywood
                 var wall=Add(h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,v);
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
+            DressResidentialDrainage(c);
             if(h.below!=null)
             {
                 foreach(var o in h.items)if(o.kind!=Fixture.Stairs)c.props.Add(MakeProp(o));

@@ -98,4 +98,55 @@ namespace Greywood
             };
         }
     }
+
+    public readonly struct ResidentialDrainLayout
+    {
+        public readonly int Wall,Side;
+        public readonly float X,Coverage;
+        public readonly bool MissingShoe;
+        public ResidentialDrainLayout(int wall,int side,float x,float coverage,bool missingShoe)
+        {Wall=wall;Side=side;X=x;Coverage=coverage;MissingShoe=missingShoe;}
+    }
+    public static class ResidentialDrainAppearance
+    {
+        // Use an actual ground-floor exterior wall, not a generated interior
+        // partition or guessed facade. Exclude the existing door/window openings.
+        public static bool Clear(Parcel h,int wall,float x)
+        {
+            if(h==null||(uint)wall>=h.walls.Count)return false;
+            var b=h.walls[wall];
+            if(System.Math.Abs(b.z-(h.z-h.d))>.20f||b.w<=b.d||b.w<.9f||
+                System.Math.Abs(x-b.x)>(b.w*.5f-.24f))return false;
+            foreach(var f in h.items)
+                if(f.Passage&&System.Math.Abs(f.Z-(h.z-h.d))<.42f&&
+                    System.Math.Abs(f.X-x)<f.Bounds.w*.5f+.32f)return false;
+            return true;
+        }
+        public static bool TryLayout(Parcel h,out ResidentialDrainLayout result)
+        {
+            result=default;
+            if(!ResidentialRoofAppearance.Supports(h)||h.below!=null||h.Elevation!=0)return false;
+            int key=ResidentialRoofAppearance.Key(h),preferred=(h.id&1)==0?1:-1;
+            for(int pass=0;pass<2;pass++)
+            {
+                int side=pass==0?preferred:-preferred,chosen=-1;float target=h.x+side*(h.w-.40f),x=0,best=.71f;
+                for(int i=0;i<h.walls.Count;i++)
+                {
+                    var b=h.walls[i];
+                    if(b.w<.9f)continue;
+                    float test=System.Math.Max(b.x-b.w*.5f+.25f,System.Math.Min(b.x+b.w*.5f-.25f,target));
+                    float gap=System.Math.Abs(test-target);
+                    if(gap>=best||!Clear(h,i,test))continue;
+                    chosen=i;x=test;best=gap;
+                }
+                if(chosen<0)continue;
+                // The older visual palette has a chance of an incomplete
+                // far end or missing lower shoe; no actual damage/loot state implied.
+                bool worn=(key&1)==1;
+                float coverage=worn&&h.id%3!=0?.68f+(h.id%4)*.065f:1f;
+                result=new ResidentialDrainLayout(chosen,side,x,coverage,worn&&h.id%3==1);return true;
+            }
+            return false;
+        }
+    }
 }

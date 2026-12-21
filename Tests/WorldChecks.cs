@@ -3,6 +3,26 @@ using System;
 public static class WorldChecks
 {
     static void Check(bool value,string label){if(!value)throw new Exception(label);}
+    static void RoofDrainage()
+    {
+        var g=new Expedition{scares=false};int roofs=0,missing=0,partial=0,nearLeft=0,nearRight=0;
+        foreach(var h in g.parcels)
+        {
+            if(!ResidentialDrainAppearance.TryLayout(h,out var plan))continue;
+            roofs++;
+            Check(ResidentialRoofAppearance.Supports(h)&&h.Elevation==0&&h.below==null,"ordinary ground roof drainage only");
+            Check(ResidentialDrainAppearance.Clear(h,plan.Wall,plan.X),"actual real solid exterior segment");
+            var wall=h.walls[plan.Wall];
+            Check(Math.Abs(wall.z-(h.z-h.d))<.21f&&Math.Abs(plan.X-h.x)>=h.w-1.15f,"downpipe near real corner/eave");
+            Check(plan.Coverage>=.679f&&plan.Coverage<=1,"bounded aged gutter coverage");
+            Check(ResidentialDrainAppearance.TryLayout(h,out var same)&&same.Wall==plan.Wall&&same.Side==plan.Side&&same.X==plan.X&&same.Coverage==plan.Coverage,"deterministic placement across chunk rebuild");
+            if(plan.MissingShoe)missing++;if(plan.Coverage<1)partial++;if(plan.Side<0)nearLeft++;else nearRight++;
+            if(h.above!=null)Check(!ResidentialDrainAppearance.TryLayout(h.above,out _),"active upper floor cannot duplicate exterior pipe");
+        }
+        Check(roofs>=25&&nearLeft>5&&nearRight>5&&missing>0&&partial>0,"meaningful authentic varied roof coverage");
+        Check(!ResidentialDrainAppearance.TryLayout(g.shelter,out _)&&!ResidentialDrainAppearance.TryLayout(g.ByKey(Parcel.Mercy),out _)&&!ResidentialDrainAppearance.TryLayout(g.ByKey(Reedwater.Cabin),out _),"special/landmark structures untouched");
+        Console.WriteLine("Residential drainage: "+roofs+" actual clear front walls, "+partial+" aged partial gutters, "+missing+" missing lower shoes, both outer corners and no upper duplicates passed");
+    }
     static void RoofPalettes()
     {
         var g=new Expedition{scares=false};var counts=new int[ResidentialRoofAppearance.PaletteCount];
@@ -113,7 +133,7 @@ public static class WorldChecks
         var sound=new Expedition{X=29,Z=38,scares=true,silence=0};
         sound.enemies.Clear();sound.Refresh(true);sound.Travel(0);sound.Suspense(.05f);
         Check((sound.events&32)!=0 && sound.silence>0,"Cottage rescue cue");
-        RoofPalettes();
+        RoofPalettes();RoofDrainage();
         Console.WriteLine("World checks passed");
     }
 }

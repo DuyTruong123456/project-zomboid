@@ -11,6 +11,7 @@ namespace Greywood
         IEnumerator Start()
         {
             bool eliBackupShiftSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-eliBackupShiftSmoke");
+            bool residentialDrainageSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentialDrainageSmoke");
             bool scavengedHomesSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-scavengedHomesSmoke");
             bool woundRegionsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-woundRegionsSmoke");
             bool residentialRoofSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentialRoofSmoke");
@@ -179,7 +180,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!scavengedHomesSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!scavengedHomesSmoke && !residentialDrainageSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -270,6 +271,65 @@ namespace Greywood
                 }
                 finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Eli backup shift smoke PASS: actual original story and correct callsign, automatic second Journal, real paid generator 15-minute trial, both switch-state reports, EN/VI, disposable saves");inRun=false;Application.Quit();yield break;
+            }
+            if(residentialDrainageSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential drainage smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();g.camp.nextRaid=99;
+                bool oldEconomy=economy,oldQuiet=prefs.quietCamera;economy=false;prefs.quietCamera=false;
+                void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();}
+                void Exterior(Parcel h)=>At(h.x+h.w+2,h.z-h.d-3);
+                void Frame(Parcel h)
+                {
+                    // Keep the actual exterior position and normal cutaway;
+                    // move only the screenshot camera toward the real roof.
+                    g.CameraX=h.x+1.45f;g.CameraZ=h.z-h.d*.35f;zoom=7.1f;Present();g.noticeTime=0;
+                }
+                ResidentialDrainRig Inspect(Parcel h)
+                {
+                    Require(chunks.TryGetValue(h.id,out var c)&&c.roofDrain!=null,"actual streamed drainage "+h.id);
+                    var rig=c.roofDrain;var roof=c.roof;
+                    Require(ResidentialDrainAppearance.Clear(h,rig.layout.Wall,rig.layout.X),"actual clear solid facade "+h.id);
+                    Require(rig.root.parent==roof&&roof.gameObject.activeSelf&&rig.root.gameObject.activeInHierarchy,"original visible roof parent "+h.id);
+                    var rr=rig.root.GetComponent<MeshRenderer>();var mf=rig.root.GetComponent<MeshFilter>();
+                    Require(rr&&mf&&mf.sharedMesh==rig.mesh&&rig.mesh.vertexCount<=312&&rig.mesh.vertexCount>120&&rig.mesh.subMeshCount==2&&rig.root.GetComponentsInChildren<Collider>(true).Length==0,"bounded physical mesh, no collision "+h.id);
+                    var real=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(roof.GetComponentsInChildren<MeshRenderer>(true),r=>r!=rr));
+                    Require(real.Length>0,"real original roof geometry "+h.id);
+                    var bounds=real[0].bounds;for(int i=1;i<real.Length;i++)bounds.Encapsulate(real[i].bounds);
+                    Require(RenderBounds(c.walls[rig.layout.Wall],out var wall),"actual front wall renderer");
+                    var d=rr.bounds;
+                    Require(d.min.x>=bounds.min.x-.01f&&d.max.x<=bounds.max.x+.01f&&d.min.z>=bounds.min.z-.25f&&d.max.z<=wall.min.z+.04f&&d.max.y<=bounds.min.y+.14f&&d.min.y>=h.Elevation+.17f,"actual eave and wall placement geometry "+h.id);
+                    Require(rr.sharedMaterials[0]==art.ResidentialRoofFinish(ResidentialRoofAppearance.Key(h),true)&&rr.sharedMaterials[0].GetTexture("_BaseMap")&&rr.sharedMaterials[0].GetTexture("_BumpMap"),"actual shared textured roof metal "+h.id);
+                    var screen=view.WorldToViewportPoint(d.center);Require(screen.z>0&&screen.x>.035f&&screen.x<.965f&&screen.y>.035f&&screen.y<.965f,"actual gutter inside screenshot framing "+h.id);
+                    return rig;
+                }
+                var hazel=g.ByKey(130);var bell=g.ByKey(131);
+                Exterior(hazel);Enter(g);Frame(hazel);yield return null;Frame(hazel);
+                var aged=Inspect(hazel);var oldRoot=aged.root;var oldMesh=aged.mesh;int full=oldMesh.vertexCount;
+                Require(aged.layout.Coverage<1&&aged.layout.MissingShoe,"Hazel actual partial gutter and missing lower shoe");
+                var metal=aged.root.GetComponent<MeshRenderer>().sharedMaterials[0];Color dry=metal.GetColor("_BaseColor");
+                Require(!g.Raining&&StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Dry,"actual dry Hazel weather");
+                yield return Capture("HazelWeatheredDrainageDry",.06f);
+                g.minutes=450;Frame(hazel);yield return null;Frame(hazel);
+                Require(g.Raining&&metal.GetColor("_BaseColor").r<dry.r,"existing rain darkens actual gutter metal");
+                yield return Capture("HazelWeatheredDrainageRain",.06f);
+                g.minutes=650;Frame(hazel);yield return null;Frame(hazel);
+                Require(metal.GetColor("_BaseColor")==dry,"actual dry weather restores same material");
+                At(hazel.x,hazel.z);Present();yield return null;
+                Require(chunks[hazel.id].roofDrain!=null&&!chunks[hazel.id].roof.gameObject.activeSelf&&!chunks[hazel.id].roofDrain.root.gameObject.activeInHierarchy,"real interior cutaway hides roof and pipe");
+                yield return Capture("HazelDrainageCutaway",.08f);
+                At(0,0);Present();yield return null;yield return null;
+                Require(!chunks.ContainsKey(hazel.id)&&!oldRoot&&!oldMesh,"actual stream cleanup destroys detached drainage mesh");
+                Exterior(bell);Frame(bell);yield return null;Frame(bell);
+                var intact=Inspect(bell);Require(intact.layout.Coverage==1&&!intact.layout.MissingShoe,"Bell actual complete original gutter and downpipe");
+                yield return Capture("BellIntactDrainageDry",.06f);
+                At(0,0);Present();yield return null;
+                economy=true;Exterior(hazel);Frame(hazel);yield return null;Frame(hazel);
+                var reduced=Inspect(hazel);Require(reduced.mesh.vertexCount<full&&reduced.mesh.vertexCount<=240,"actual economy drainage has fewer vertices");
+                yield return Capture("HazelDrainageEconomy",.06f);
+                economy=oldEconomy;prefs.quietCamera=oldQuiet;
+                Debug.Log("Residential drainage smoke PASS: actual Hazel partial and Bell intact textured eaves, real geometry/clear facade, rain/dry, original cutaway, destroyed streamed mesh, economy and actual captures");
+                inRun=false;Application.Quit();yield break;
             }
             if(scavengedHomesSmoke)
             {
