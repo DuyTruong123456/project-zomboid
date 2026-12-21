@@ -105,6 +105,7 @@ namespace Greywood
             if(maraSecondPage&&game.MaraWardDiscovered){MaraWardNotebook(x);return;}
             if(maraSecondPage&&game.EliShiftDiscovered){EliShiftNotebook(x);return;}
             if(maraSecondPage&&game.MorganRefugeDiscovered){MorganRefugeNotebook(x);return;}
+            if(maraSecondPage&&game.InezRouteDiscovered){InezRouteNotebook(x);return;}
             if(maraSecondPage&&game.CalderStationDiscovered){CalderStationNotebook(x);return;}
             if(maraSecondPage&&game.NoaWaystationDiscovered){NoaWaystationNotebook(x);return;}
             Text(x,125,417,game.PersonalStoryTitle,25,Gold,43);
@@ -120,8 +121,8 @@ namespace Greywood
             }
             if(game.PersonalStoryCompleted)
             {
-                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":game.Origin==SurvivorOrigin.RailTechnician&&!game.EliShiftDiscovered?"First report filed. Return to the freight manifest for a second chapter.":game.Origin==SurvivorOrigin.Morgan&&!game.MorganRefugeDiscovered?"First report filed. Return to the Willow principal file for a second chapter.":game.Origin==SurvivorOrigin.ForestSurveyor&&!game.NoaWaystationDiscovered?"First report filed. Return to the ranger cabin notebook for a second chapter.":game.Origin==SurvivorOrigin.FireResponder&&!game.CalderStationDiscovered?"First report filed. Return to the fire crew dispatch log for a second chapter.":"Personal story completed",17,Green,51);
-                if((game.MaraWardDiscovered||game.EliShiftDiscovered||game.MorganRefugeDiscovered||game.NoaWaystationDiscovered||game.CalderStationDiscovered)&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
+                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":game.Origin==SurvivorOrigin.RailTechnician&&!game.EliShiftDiscovered?"First report filed. Return to the freight manifest for a second chapter.":game.Origin==SurvivorOrigin.Morgan&&!game.MorganRefugeDiscovered?"First report filed. Return to the Willow principal file for a second chapter.":game.Origin==SurvivorOrigin.ForestSurveyor&&!game.NoaWaystationDiscovered?"First report filed. Return to the ranger cabin notebook for a second chapter.":game.Origin==SurvivorOrigin.FireResponder&&!game.CalderStationDiscovered?"First report filed. Return to the fire crew dispatch log for a second chapter.":game.Origin==SurvivorOrigin.Projectionist&&!game.InezRouteDiscovered?"First report filed. Return to the showtime register for a second chapter.":"Personal story completed",17,Green,51);
+                if((game.MaraWardDiscovered||game.EliShiftDiscovered||game.MorganRefugeDiscovered||game.NoaWaystationDiscovered||game.CalderStationDiscovered||game.InezRouteDiscovered)&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
             }
             else if(game.PersonalStoryStage==3)
             {
@@ -134,6 +135,18 @@ namespace Greywood
                 Text(x,586,417,"This is an optional journey alongside the main county story.",17,Green,51);
                 if(Button(x,653,198,game.tracking==Expedition.PersonalStoryTracking?"Tracked":"Track",true,48,17))game.TrackPersonalStory();
             }
+        }
+        void InezRouteNotebook(float x)
+        {
+            Text(x,125,265,"The way out in darkness",25,Gold,43);
+            if(Button(x+281,130,136,"First chapter",false,35,14)){maraSecondPage=false;return;}
+            Text(x,168,417,game.InezRouteInstruction,17,Ivory,132);
+            Text(x,307,417,game.InezRouteLabel,16,Green,28);
+            Text(x,337,417,game.InezRouteObjective,20,Gold,65);
+            if(game.inezRouteBatteryAt>0)Text(x,409,417,"Real battery used",16,Green,35);
+            if(game.InezRouteEvidence)Text(x,447,417,Tr("Actual walked distance")+"   "+game.inezRouteMeters.ToString("0.0")+" m",16,Green,38,localize:false);
+            if(game.InezCanFile&&Button(x,575,405,"File dark route report",true,47,15))game.Tell(game.FileInezRoute());
+            if(game.InezRouteActive&&Button(x,653,198,"Track",game.tracking==Expedition.InezRouteTracking,48,16))game.TrackInezRoute();
         }
         void CalderStationNotebook(float x)
         {

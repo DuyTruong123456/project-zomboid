@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute }
     public readonly struct ObjectiveInboxEntry
     {
         public readonly ObjectiveInboxKind Kind;
@@ -72,6 +72,7 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.HenReport,"Rowan's orchard meal",g.HenReportLabel,Tracked(Expedition.HenReportTracking),selection:21));
             if(g.ActiveFieldLead!=0)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FieldLead,Expedition.FieldLeadName(g.ActiveFieldLead),g.FieldLeadReady?"RETURN":"Active"));
+            if(g.InezRouteActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.InezRoute,"The way out in darkness",g.InezRouteLabel,Tracked(Expedition.InezRouteTracking)));
             if(g.CalderStationActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.CalderStation,"The station after the fire",g.CalderStationLabel,Tracked(Expedition.CalderStationTracking)));
             if(g.NoaWaystationActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.NoaWaystation,"The trail waystation",g.NoaWaystationLabel,Tracked(Expedition.NoaWaystationTracking)));
             if(g.MorganRefugeActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MorganRefuge,"A classroom refuge",g.MorganRefugeLabel,Tracked(Expedition.MorganRefugeTracking)));
@@ -93,7 +94,7 @@ namespace Greywood
             return ordered;
         }
         public static bool IsChronicle(ObjectiveInboxEntry entry,int campaignChapter)=>
-            entry.Kind!=ObjectiveInboxKind.Personal&&entry.Kind!=ObjectiveInboxKind.MaraWard&&entry.Kind!=ObjectiveInboxKind.EliShift&&entry.Kind!=ObjectiveInboxKind.MorganRefuge&&entry.Kind!=ObjectiveInboxKind.NoaWaystation&&entry.Kind!=ObjectiveInboxKind.CalderStation&&entry.Kind!=ObjectiveInboxKind.FieldLead&&
+            entry.Kind!=ObjectiveInboxKind.Personal&&entry.Kind!=ObjectiveInboxKind.MaraWard&&entry.Kind!=ObjectiveInboxKind.EliShift&&entry.Kind!=ObjectiveInboxKind.MorganRefuge&&entry.Kind!=ObjectiveInboxKind.NoaWaystation&&entry.Kind!=ObjectiveInboxKind.CalderStation&&entry.Kind!=ObjectiveInboxKind.InezRoute&&entry.Kind!=ObjectiveInboxKind.FieldLead&&
             (entry.Kind!=ObjectiveInboxKind.Campaign||campaignChapter>=5);
     }
 }

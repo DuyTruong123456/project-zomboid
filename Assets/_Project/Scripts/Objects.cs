@@ -319,6 +319,7 @@ namespace Greywood
             if(climb>0 || o==null || (o.house?.Level??o.state.level)!=level || o.state.removed || Range(o.X,o.Z)>2 || searching!=null) return;
             bool allowed=false;foreach(var a in o.Actions(this)) if(a==action) allowed=true;
             if(!allowed) return;
+            if(action=="Inspect")ObserveInezRouteInspect(o);
             if(DuskWatchAction(o,action) || LocalExpansionAction(o,action) || AirportAction(o,action) || ZooAction(o,action) || ZooAnnexAction(o,action))return;
             var s=o.state;var h=o.house;
             if(o.kind==Fixture.Table && (action=="Place" || action=="Move" || action=="Dismantle") &&

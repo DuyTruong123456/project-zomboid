@@ -58,14 +58,14 @@ namespace Greywood
         public void Plant(){vx=vz=0;}
         public void Step(float right,float up,bool sprint,bool crouch,bool interact,float dt)
         {
-            if(health<=0){ResetWatch();return;}
-            if(driver!=0 || boarding!=0){ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
+            if(health<=0){CancelInezWalk();ResetWatch();return;}
+            if(driver!=0 || boarding!=0){CancelInezWalk();ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
             float moodSeconds=dt;TickClock(dt);
             dt=Math.Min(.05f,Math.Max(0,dt));
-            if(WalkingStairs){ResetFormationNavigation();ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
+            if(WalkingStairs){CancelInezWalk();ResetFormationNavigation();ResetWatch();WalkStairs(right,up,crouch,dt);damageFlash=Math.Max(0,damageFlash-dt);TickStairAgents(dt);return;}
             if(climb>0)
             {
-                ResetFormationNavigation();ResetWatch();
+                CancelInezWalk();ResetFormationNavigation();ResetWatch();
                 climb=Math.Max(0,climb-dt*.79f);
                 CameraX=X+(fromX-X)*climb;CameraZ=Z+(fromZ-Z)*climb;
                 if(climb==0)Travel(0);
@@ -94,12 +94,12 @@ namespace Greywood
             vx+=((right-up)*speed-vx)*t;
             vz+=((right+up)*speed-vz)*t;
             if(speed>0 && TryWalkStairs((right-up)*.707107f,(right+up)*.707107f))
-            {ResetFormationNavigation();WalkStairs(right,up,crouch,dt);TickStairAgents(dt);return;}
+            {CancelInezWalk();ResetFormationNavigation();WalkStairs(right,up,crouch,dt);TickStairAgents(dt);return;}
             float surveyOldX=X,surveyOldZ=Z;
             if(CanMove(X+vx*dt,Z)) X+=vx*dt;
             if(CanMove(X,Z+vz*dt)) Z+=vz*dt;
             Footstep(surveyOldX,surveyOldZ,dt,magnitude,fast,crouch);
-            PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);MoodWalk(surveyOldX,surveyOldZ);
+            PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);MoodWalk(surveyOldX,surveyOldZ);ObserveInezWalk(surveyOldX,surveyOldZ);
             if(Kit && Home && !Open) Done=true;
             float follow=1-(float)Math.Exp(-7*dt);
             CameraX+=(X-CameraX)*follow;

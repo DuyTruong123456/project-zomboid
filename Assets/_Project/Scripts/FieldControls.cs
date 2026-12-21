@@ -123,7 +123,7 @@ namespace Greywood
                 if(id==wheelFinger){if(finger.phase.ReadValue()==UnityEngine.InputSystem.TouchPhase.Canceled)ResetInput();else UpdateWheel(point,end);}
             }
         }
-        void ToggleLight(){if(game.battery<=0)game.Tell("Flashlight battery empty");else game.flashlight=!game.flashlight;}
+        void ToggleLight(){if(game.battery<=0)game.Tell("Flashlight battery empty");else {game.flashlight=!game.flashlight;if(!game.flashlight)game.CancelInezWalk();}}
         void CombatInput(Keyboard k)
         {
             if(Application.isMobilePlatform){ReadTouch();return;}

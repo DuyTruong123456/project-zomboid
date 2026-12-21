@@ -19,7 +19,7 @@ namespace Greywood
             else if(item==Item.Rifle){if(game.RecoverRifle()){Switch(Expedition.FieldRifle);Show(ScreenMode.Play);}}
             else if(item==Item.SignalCharge){if(game.TossSignalCharge(game.X+5*game.FaceX,game.Z+5*game.FaceZ))Show(ScreenMode.Play);}
             else if(item==Item.Journal){game.Tell("Mercy hospital lies northeast. Supplies at the freight depot.");game.LogEntry(game.notice);}
-            else if(item==Item.Cell){game.bag.Take(item);game.battery=100;game.Tell("High beam charged");}
+            else if(item==Item.Cell)game.RechargeFlashlight();
             else game.Consume(item,i);
             selected=drag=dropConfirm=-1;split=false;
         }
