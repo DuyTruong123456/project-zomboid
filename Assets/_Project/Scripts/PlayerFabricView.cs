@@ -14,6 +14,7 @@ namespace Greywood
         }
         List<WetFabricSlot> wetFabric;
         public FabricWetLook PlayerWetLook {get;private set;}
+        public int PlayerMudLook {get;private set;}
         public int PlayerFabricSlots=>wetFabric?.Count??0;
         // Only the real player's skinned clothing slots. Do not attach any
         // effects to bare skin/hair or metal origin accessories; preserve their
@@ -48,27 +49,35 @@ namespace Greywood
                 slot.gloss=slot.material.GetFloat("_Smoothness");
                 if(appliedOrigin>=0&&!slot.dry.isEmpty)slot.gloss=slot.dry.GetFloat("_Smoothness");
             }
-            PlayerWetLook=FabricWetLook.Dry;
+            PlayerWetLook=FabricWetLook.Dry;PlayerMudLook=0;
         }
-        public void UpdatePlayerWetLook(float wetness)
+        public void UpdatePlayerWetLook(float wetness)=>UpdatePlayerFabric(wetness,0);
+        public void UpdatePlayerFabric(float wetness,int mudSteps)
         {
             if(originWear==null)return; // actual player only, not NPC or infected
             if(wetFabric==null)CachePlayerFabric();
-            var next=PlayerFabricAppearance.Look(wetness);
-            if(next==PlayerWetLook)return;
+            var next=PlayerFabricAppearance.Look(wetness);int mud=PlayerFabricAppearance.MudLevel(mudSteps);
+            if(next==PlayerWetLook&&mud==PlayerMudLook)return;
             foreach(var slot in wetFabric)
             {
-                if(next==FabricWetLook.Dry)
+                int sole=slot.boots?mud:0;
+                if(next==FabricWetLook.Dry&&sole==0)
                 {
                     slot.renderer.SetPropertyBlock(slot.dry.isEmpty?null:slot.dry,slot.index);
                     continue;
                 }
                 var c=slot.tint;float shade=PlayerFabricAppearance.Shade(next,slot.boots);
-                slot.effect.SetColor("_BaseColor",new Color(c.r*shade,c.g*shade,c.b*shade,c.a));
-                slot.effect.SetFloat("_Smoothness",PlayerFabricAppearance.Gloss(next,slot.gloss,slot.boots));
+                var wet=new Color(c.r*shade,c.g*shade,c.b*shade,c.a);
+                // Existing actual carried mud loads only the original boot
+                // material. Retain source texture, normals and all body slots.
+                if(sole>0)wet=Color.Lerp(wet,new Color(.30f,.20f,.11f,c.a),PlayerFabricAppearance.MudBlend(sole));
+                slot.effect.SetColor("_BaseColor",wet);
+                float gloss=PlayerFabricAppearance.Gloss(next,slot.gloss,slot.boots);
+                if(sole>0)gloss=Mathf.Max(0,gloss-.025f*sole);
+                slot.effect.SetFloat("_Smoothness",gloss);
                 slot.renderer.SetPropertyBlock(slot.effect,slot.index);
             }
-            PlayerWetLook=next;
+            PlayerWetLook=next;PlayerMudLook=mud;
         }
     }
 }

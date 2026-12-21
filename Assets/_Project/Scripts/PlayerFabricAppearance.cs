@@ -6,6 +6,8 @@ namespace Greywood
         // Mirrors existing WetState thresholds. No independent weather clock,
         // gear damage, altered chill rate, or persistent cosmetic state.
         public static FabricWetLook Look(float wetness)=>float.IsNaN(wetness)||wetness<15?FabricWetLook.Dry:wetness<55?FabricWetLook.Damp:FabricWetLook.Soaked;
+        public static int MudLevel(int steps)=>steps<=0?0:steps>=6?3:(steps+1)/2;
+        public static float MudBlend(int level)=>level<=0?0:level>=3?.36f:level*.12f;
         public static bool Fabric(string material)=>material=="Cloth_tshirt"||material=="Cloth_jacket"||material=="Cloth_hoodie"||
             material=="Cloth_shirt"||material=="Cloth_jeans"||material=="Cloth_boots";
         public static float Shade(FabricWetLook look,bool boots)=>look switch {
