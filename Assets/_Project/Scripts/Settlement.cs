@@ -237,7 +237,7 @@ namespace Greywood
         {
             if(!Current.sites.Contains(s) || (uint)seed>=Seed.All.Length || s.kind!=Facility.Garden || !s.Ready)return "Prepare a garden first";
             if(action=="Plant" && s.crop<0 && camp.seeds>0 && s.soil>=Seed.All[seed].soil)
-            {camp.seeds--;s.crop=seed;s.growth=s.dry=0;LinhGardenPlant(Current,s,seed,worker,remote);return "Planted "+Seed.All[seed].name;}
+            {camp.seeds--;s.crop=seed;s.growth=s.dry=0;LinhGardenPlant(Current,s,seed,worker,remote);if(ManualGardenPractice(s,worker,remote))GainGardeningPractice();return "Planted "+Seed.All[seed].name;}
             if(action=="Water" && s.wet<100 && (Current.raw>0 || Current.water>0))
             {if(Current.raw>0)Current.raw--;else Current.water--;s.wet=Math.Min(100,s.wet+65);return "Watered • 1 L";}
             if(action=="Feed" && s.soil<100 && Pay(Item.Herbs,1)){s.soil=Math.Min(100,s.soil+45);return "Composted herbs";}
@@ -246,8 +246,9 @@ namespace Greywood
                 int n=Seed.All[s.crop].yield+s.rank-1;
                 if(!Stores.Add(s.crop==3?Item.Herbs:Item.Food,n))return "Free locker space";
                 camp.seeds+=2;Current.foodToday+=s.crop==3?0:n;
-                int harvestedCrop=s.crop;s.soil=Math.Min(100,Math.Max(15,s.soil-(s.crop==6?-10:12)));s.crop=-1;s.growth=0;
-                LinhGardenHarvest(Current,s,harvestedCrop,n,worker,remote);return "Stored "+n+" • recovered two seeds";
+                bool manual=ManualGardenPractice(s,worker,remote);
+                int harvestedCrop=s.crop;s.soil=Math.Min(100,Math.Max(15,s.soil-(s.crop==6?-10:manual?GardeningSoilCost:12)));s.crop=-1;s.growth=0;
+                LinhGardenHarvest(Current,s,harvestedCrop,n,worker,remote);if(manual)GainGardeningPractice();return "Stored "+n+" • recovered two seeds";
             }
             return "Check soil, seed, water or growth";
         }

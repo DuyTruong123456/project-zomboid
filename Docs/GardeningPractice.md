@@ -1,0 +1,3 @@
+# Gardening practice
+
+A sixth independent skill rewards real nearby manual planting and successful matured crop harvest at a claimed camp. Every one costs the original seed or consumes the actual mature crop, and the original food and seed output stays unchanged. Each rank conserves two soil points on the player's own depleted-soil harvest (12, 10, 8, or 6 instead of 12). Beans still restore soil as before. The existing resident automation, distant camp controls, watering, growth rate, crop seasons, and talent points are unchanged. Five daily XP and twenty mastery limits, legacy neutral defaults, actual nearby safety, and independent save fields mirror other practice skills.

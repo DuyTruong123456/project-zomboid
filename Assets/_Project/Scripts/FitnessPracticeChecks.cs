@@ -44,4 +44,47 @@ namespace Greywood
             Console.WriteLine("Fitness practice: actual sixty-meter sprint, no blocked/idle/time-skip XP, daily cap, actual stamina recovery and independent persistent ranks passed");
         }
     }
+    public static class GardeningPracticeChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Gardening practice: "+why);}
+        public static Expedition Ready(out Installation plot)
+        {
+            var g=new Expedition{scares=false,silence=999,minutes=420,hungerPerHour=0,thirstPerHour=0,fatiguePerHour=0};
+            g.camp.claimed=true;g.camp.nextRaid=int.MaxValue;g.camp.seeds=6;g.camp.raw=4;g.enemies.Clear();
+            plot=new Installation{kind=Facility.Garden,bay=0,soil=100};g.camp.sites.Add(plot);
+            g.X=g.CameraX=plot.X;g.Z=g.CameraZ=plot.Z-1.7f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            Need(g.AtCamp&&g.Range(plot.X,plot.Z)<2.6f,"actual reachable garden approach");return g;
+        }
+        public static void Grow(Expedition g,Installation plot)
+        {
+            Need(g.Tend(plot,3,"Plant")=="Planted Herbs","actual paid herb seed");
+            Need(g.Tend(plot,3,"Water")=="Watered • 1 L","actual irrigation");
+            for(int n=0;n<5&&plot.Stage<5;n++)g.Advance(180);
+            Need(plot.Stage==5,"physical timed crop maturation");
+        }
+        public static Expedition Trained()
+        {
+            var g=Ready(out var plot);int herbs=g.locker.Count(Item.Herbs),seeds=g.camp.seeds,points=g.SkillPointsEarned;
+            Grow(g,plot);Need(g.SkillXP(PlayerSkill.Gardening)==1&&g.SkillDaily(PlayerSkill.Gardening)==1,"successful physical planting only, no water/time XP");
+            Need(g.Tend(plot,3,"Harvest").StartsWith("Stored")&&g.SkillXP(PlayerSkill.Gardening)==2&&plot.soil==88&&g.locker.Count(Item.Herbs)==herbs+2&&g.camp.seeds==seeds+1,"actual original harvest with one practice point");
+            Need(!g.Tend(plot,3,"Harvest").StartsWith("Stored")&&g.SkillXP(PlayerSkill.Gardening)==2&&g.SkillPointsEarned==points,"failed repeat and no paid points");return g;
+        }
+        public static void Run()
+        {
+            Trained();var g=Ready(out var plot);g.gardeningExperience=4;Grow(g,plot);int herb=g.locker.Count(Item.Herbs);
+            Need(g.GardeningSoilCost==10&&g.Tend(plot,3,"Harvest").StartsWith("Stored")&&plot.soil==90&&g.locker.Count(Item.Herbs)==herb+2,"rank saves exactly two soil, unchanged output");
+            // A fresh morning fixture allows the whole second real crop cycle inside one calendar day.
+            g.day++;g.minutes=420;g.gardeningExperience=9;g.gardeningDay=g.day;g.gardeningToday=4;Need(g.Tend(plot,3,"Plant").StartsWith("Planted")&&g.SkillXP(PlayerSkill.Gardening)==10&&g.SkillDaily(PlayerSkill.Gardening)==5,"physical planting reaches daily cap and rank");
+            Need(g.Tend(plot,3,"Water")=="Watered • 1 L"&&g.SkillXP(PlayerSkill.Gardening)==10,"no water practice");
+            for(int n=0;n<4&&plot.Stage<5;n++)g.Advance(180);
+            Need(plot.Stage==5&&g.Tend(plot,3,"Harvest").StartsWith("Stored")&&g.SkillXP(PlayerSkill.Gardening)==10&&plot.soil==82,"capped successful actual harvest still gets earned soil care");
+            var trainedPlot=plot;var remote=Ready(out plot);remote.X=remote.CameraX=9;remote.Z=remote.CameraZ=9;remote.Refresh(true);remote.Travel(0);remote.Plant();
+            Need(remote.Tend(plot,3,"Plant").StartsWith("Planted")&&remote.SkillXP(PlayerSkill.Gardening)==0,"ordinary distant legacy planting no personal XP");
+            var crew=Ready(out plot);var worker=crew.camp.people[0];worker.joined=true;worker.job=Duty.Farmer;worker.x=plot.X;worker.z=plot.Z;
+            Need(crew.Tend(plot,3,"Plant",worker).StartsWith("Planted")&&crew.SkillXP(PlayerSkill.Gardening)==0,"resident planting no player XP");
+            g.day++;Need(g.SkillDaily(PlayerSkill.Gardening)==0&&g.Tend(trainedPlot,3,"Plant")=="Planted Herbs"&&g.SkillXP(PlayerSkill.Gardening)==11&&g.SkillDaily(PlayerSkill.Gardening)==1,"actual new-day personal planting awards practice again");
+            Console.WriteLine("Gardening practice: real nearby paid seed and matured harvest, daily cap, exact soil benefit, crew/distance/water/failed action negatives passed");
+        }
+    }
+
 }

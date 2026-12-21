@@ -765,9 +765,10 @@ namespace Greywood
             if(specializationsOpen)Text(x,645,472,"Point-only talents use the same earned skill points. No additional XP category.",16,Gold,52);
             else
             {
-                if(Button(x,645,151,"Practice guide",false,38,15))practiceGuideOpen=true;
-                if(Button(x+160,645,151,Tr("Cooking")+" • "+game.SkillRank(PlayerSkill.Cooking)+"/3",false,38,15)){practiceGuideSkill=PlayerSkill.Cooking;practiceGuideOpen=true;}
-                if(Button(x+320,645,152,Tr("Fitness")+" • "+game.SkillRank(PlayerSkill.Fitness)+"/3",false,38,15)){practiceGuideSkill=PlayerSkill.Fitness;practiceGuideOpen=true;}
+                if(Button(x,645,113,"Practice guide",false,38,12))practiceGuideOpen=true;
+                if(Button(x+119,645,113,Tr("Cooking")+" • "+game.SkillRank(PlayerSkill.Cooking)+"/3",false,38,13)){practiceGuideSkill=PlayerSkill.Cooking;practiceGuideOpen=true;}
+                if(Button(x+238,645,113,Tr("Fitness")+" • "+game.SkillRank(PlayerSkill.Fitness)+"/3",false,38,13)){practiceGuideSkill=PlayerSkill.Fitness;practiceGuideOpen=true;}
+                if(Button(x+357,645,115,Tr("Gardening")+" • "+game.SkillRank(PlayerSkill.Gardening)+"/3",false,38,13)){practiceGuideSkill=PlayerSkill.Gardening;practiceGuideOpen=true;}
                 Text(x,684,472,"Practice XP and permanent talent points are separate.",14,Green,21);
             }
             if(game.noticeTime>0 && (game.notice.StartsWith("Talent developed",System.StringComparison.Ordinal)||game.notice=="Not enough skill points"))
@@ -775,10 +776,10 @@ namespace Greywood
         }
         void PracticeGuidePanel(float x)
         {
-            for(int i=0;i<5;i++)
+            for(int i=0;i<6;i++)
             {
                 var skill=(PlayerSkill)i;
-                if(Button(x+i*95,222,91,Expedition.SkillName(skill),practiceGuideSkill==skill,34,14))practiceGuideSkill=skill;
+                if(Button(x+i*79,222,75,Expedition.SkillName(skill),practiceGuideSkill==skill,34,12))practiceGuideSkill=skill;
             }
             var p=SkillPracticeGuide.Progress(game,practiceGuideSkill);
             Text(x,262,472,Tr("Rank")+" "+p.Rank+" / 3   •   "+p.XP+" / "+Expedition.SkillExperienceLimit+" XP",20,Gold,34,localize:false);
