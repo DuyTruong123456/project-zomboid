@@ -1,7 +1,7 @@
 using System;
 namespace Greywood
 {
-    public enum FootGround { Pavement, WetPavement, Grass, WetGrass, Interior, Boardwalk, Mud, Water, Stairs }
+    public enum FootGround { Pavement, WetPavement, Grass, WetGrass, Interior, Boardwalk, Mud, Water, Stairs, FrostGrass }
     public static class FootstepSurfaces
     {
         public static float Radius(FootGround ground,bool fast,bool crouch,float skill)
@@ -13,6 +13,7 @@ namespace Greywood
                 FootGround.Water=>fast?16:crouch?3.25f:7,
                 FootGround.Mud=>fast?14:crouch?2.2f:5.5f,
                 FootGround.Grass=>normal*.82f,
+                FootGround.FrostGrass=>normal*.98f,
                 FootGround.WetGrass=>normal*.91f,
                 FootGround.WetPavement=>normal*1.08f,
                 FootGround.Interior=>normal*1.07f,
@@ -22,7 +23,7 @@ namespace Greywood
         }
         public static string Sound(FootGround ground)=>ground switch {
             FootGround.Water=>"splash",FootGround.Mud=>"stepMud",
-            FootGround.Grass=>"stepGrass",FootGround.WetGrass=>"stepMud",
+            FootGround.Grass=>"stepGrass",FootGround.FrostGrass=>"stepFrost",FootGround.WetGrass=>"stepMud",
             FootGround.WetPavement=>"stepWet",FootGround.Interior=>"stepIndoor",
             FootGround.Boardwalk or FootGround.Stairs=>"stepBoardwalk",_=>"step"};
     }
@@ -42,7 +43,7 @@ namespace Greywood
                 if(PondMud(X,Z))return FootGround.Mud;
                 bool hard=County.StreetDistance(X,Z)<3.91f;
                 return hard?(Raining?FootGround.WetPavement:FootGround.Pavement):
-                    (Raining?FootGround.WetGrass:FootGround.Grass);
+                    (Raining?FootGround.WetGrass:CountyFrostAppearance.Condition(this)==GroundFrost.Heavy?FootGround.FrostGrass:FootGround.Grass);
             }
         }
         void Footstep(float oldX,float oldZ,float dt,float magnitude,bool fast,bool crouch)

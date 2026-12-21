@@ -25,8 +25,24 @@ namespace Greywood
             for(int i=0;i<fps*2;i++)g.Step(1,1,sprint,crouch,false,1f/fps);
             return count;
         }
+        public static Expedition Frost()
+        {
+            var g=CountySeasonChecks.Outside(CountySeasonChecks.FrostDay(),325);
+            if(g.CurrentFootGround!=FootGround.FrostGrass)throw new Exception("Frost footsteps: actual exposed frosted grass unavailable");
+            return g;
+        }
+        public static void FrostChecks()
+        {
+            var g=Frost();string cue=null;float x=0,z=0;g.Sound=(key,a,b)=>{if(key=="stepFrost"){cue=key;x=a;z=b;}};
+            g.Step(1,1,false,false,false,.05f);
+            if(cue!="stepFrost"||Expedition.Distance(x,z,g.X,g.Z)>.001f)throw new Exception("Frost footsteps: real post-movement source expected");
+            if(FootstepSurfaces.Radius(FootGround.FrostGrass,false,false,1)<=FootstepSurfaces.Radius(FootGround.Grass,false,false,1))throw new Exception("Frost footsteps: audible bounded difference");
+            g.minutes=390;if(g.CurrentFootGround!=FootGround.Grass)throw new Exception("Frost footsteps: melted/light frost restores old grass");
+            Console.WriteLine("Frost footsteps: confirmed actual cold ground, distinct positional crunch, bounded hearing and dry restoration passed");
+        }
         public static void Run()
         {
+            FrostChecks();
             var g=At(8,10);Need(g.CurrentFootGround==FootGround.Pavement&&OneStep(g)=="step","actual dry road keeps base cue");
             g=At(-90,49);Need(g.CurrentFootGround==FootGround.Grass&&OneStep(g)=="stepGrass","actual soft outdoor ground");
             g=At(8,10,450);Need(g.CurrentFootGround==FootGround.WetPavement&&OneStep(g)=="stepWet","actual rain on roadway");

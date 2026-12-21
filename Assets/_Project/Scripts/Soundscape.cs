@@ -55,6 +55,7 @@ namespace Greywood
             Make("wind",4,58,.8f,0); Make("rain",4,0,1,0); Make("breath",2,90,.98f,0);
             Make("step",.13f,95,.56f,7);
             Make("stepGrass",.17f,82,.94f,8);
+            Make("stepFrost",.19f,205,.96f,9);
             Make("stepMud",.21f,65,.83f,6);
             Make("stepWet",.16f,132,.82f,7);
             Make("stepIndoor",.15f,140,.46f,8);
