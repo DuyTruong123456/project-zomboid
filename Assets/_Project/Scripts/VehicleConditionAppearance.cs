@@ -17,6 +17,15 @@ namespace Greywood
         // panels, no invisible loot indicators or independent pane hit points.
         public const int MaxWindowMeshes=3,MaxPanels=4;
     }
+    public static class FittedWheelAppearance
+    {
+        public const int MaxVertices=644;
+        // Preserve the sparse/altered original wheels on wrecks and the
+        // separate authored fire apparatus, even after a chassis rebuild.
+        public static bool Supports(Vehicle v)=>v!=null&&(v.type==0||v.type==1)&&!v.Ruined;
+        public static int Segments(int type,bool economy)=>economy?12:type==0?24:28;
+        public static int Spokes(int type)=>type==0?6:4;
+    }
     public static class WindshieldWiperAppearance
     {
         public const float Park=-76f,SweepEnd=-14f,Cycle=1.35f,PivotHeight=.065f;

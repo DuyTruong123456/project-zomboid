@@ -27,6 +27,16 @@ namespace Greywood
             windshield.parts[(int)CarPart.Windows]=0;Need(!WindshieldWiperAppearance.Visible(windshield),"missing glazing hides wipers");
             Need(!WindshieldWiperAppearance.Supports(wipers.fleet[2])&&!WindshieldWiperAppearance.Supports(Expedition.StationEngine()),"wrecks and apparatus unchanged");
             Console.WriteLine("Windshield wipers: current occupied ignition/rain, bounded sweep, dry/reduced park, missing and wreck gating");
+            Need(FittedWheelAppearance.Supports(wipers.fleet[0])&&FittedWheelAppearance.Supports(wipers.fleet[1])&&
+                !FittedWheelAppearance.Supports(wipers.fleet[2])&&!FittedWheelAppearance.Supports(Expedition.StationEngine()),"fitted wheel sedan/SUV only, authored wreck and fire apparatus retained");
+            for(int type=0;type<2;type++)
+            {
+                Need(FittedWheelAppearance.Segments(type,false)%FittedWheelAppearance.Spokes(type)==0&&
+                    FittedWheelAppearance.Segments(type,true)%FittedWheelAppearance.Spokes(type)==0,"spoke detail lands evenly on full/economy rims");
+                Need(22*FittedWheelAppearance.Segments(type,false)+6*FittedWheelAppearance.Spokes(type)<=FittedWheelAppearance.MaxVertices,
+                    "wheel profile remains within shared geometry cap");
+            }
+            Console.WriteLine("Fitted wheels: original sedan/SUV gate, authored wreck and apparatus retained, distinct profiles and bounded economy");
             var intact=Cabin(100);var cracked=Cabin(20);var missing=Cabin(0);var coat=Cabin(0,true);
             Need(intact.Raining&&intact.RainCover&&intact.VehicleRainIngress==0&&intact.VehicleRainLabel==null,"intact roof and windows cover");
             Need(cracked.VehicleRainIngress>0&&cracked.VehicleRainIngress<missing.VehicleRainIngress&&missing.VehicleRainLabel=="Rain enters broken glazing","actual glass condition");
