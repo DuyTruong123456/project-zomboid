@@ -175,7 +175,9 @@ namespace Greywood
         string WeatherTime(int day,int minute)=>Tr("Day")+" "+day.ToString("00")+"  "+(minute/60).ToString("00")+":"+(minute%60).ToString("00");
         void WeatherOutlookPanel(float a)
         {
-            Text(a+28,184,475,"Weather outlook",23,Coal,39);
+            var date=game.CalendarDate;
+            Text(a+28,184,475,Tr("Weather outlook")+" • "+Tr(game.CalendarSeason)+" "+date.Numeric+
+                " ("+Tr("Year")+" "+date.Year+")",19,Coal,39,localize:false);
             if(game.TryWeatherOutlook(out var periods))
             {
                 Text(a+28,226,475,game.WeatherRadio==WeatherRadioSource.RepairedTransmitter?"Receiving via repaired transmitter":"Receiving via nearby powered radio",16,0x4c5840,34);

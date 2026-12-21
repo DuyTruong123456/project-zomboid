@@ -15,9 +15,11 @@ namespace Greywood
     public static class WeatherCalendar
     {
         public const int BlockMinutes=150,DayMinutes=1440,OutlookMinutes=360;
-        // Exactly the original weather predicate. The final block of a day is
-        // shorter; the following day starts a new calculation at minute zero.
-        public static bool RainBlock(int day,int block)=>(day*7+block)%4==2;
+        // Original wet windows are always retained, including the first
+        // fourteen survival days in late summer and every later summer.
+        internal static bool LegacyRainBlock(int day,int block)=>((long)day*7+block)%4==2;
+        public static bool RainBlock(int day,int block)=>LegacyRainBlock(day,block)||
+            block>=0&&block<10&&CountySeasons.ExtraRainBlock(day)==block;
         public static bool Raining(int day,float minute)=>RainBlock(day,(int)(minute/BlockMinutes));
         public static List<WeatherPeriod> Outlook(int day,float minute)
         {

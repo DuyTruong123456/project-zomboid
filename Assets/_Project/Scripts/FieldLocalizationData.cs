@@ -1376,6 +1376,7 @@ namespace Greywood
             ["Not enough skill points"]="Không đủ điểm kỹ năng",
             ["Skill points earned"]="Đã nhận điểm kỹ năng",
             ["Talent developed"]="Đã phát triển năng khiếu",
+            ["Summer"]="Mùa hè",["Autumn"]="Mùa thu",["Winter"]="Mùa đông",["Spring"]="Mùa xuân",["Year"]="Năm",
             ["Weather outlook"]="Dự báo thời tiết",["Receiving via repaired transmitter"]="Đang nhận qua bộ phát đã sửa",
             ["Receiving via nearby powered radio"]="Đang nhận qua radio có điện ở gần",
             ["Current weather"]="Thời tiết hiện tại",["Next six in-game hours"]="Sáu giờ trong game tiếp theo",

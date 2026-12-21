@@ -56,10 +56,14 @@ namespace Greywood
             double end=(day-1)*1440d+minutes+clockResidual;
             for(double t=end-amount;t<end-1e-6;)
             {
-                float step=(float)Math.Min(5,end-t);
-                int d=1+(int)Math.Floor(Math.Max(0,t)/1440d);
-                float m=(float)(Math.Max(0,t)%1440);
-                bool rain=WeatherCalendar.Raining(d,m), night=m<300 || m>=1140;
+                double now=Math.Max(0,t),dayStart=Math.Floor(now/1440d)*1440d;
+                int d=1+(int)(dayStart/1440d);
+                float m=(float)(now-dayStart);int block=(int)((now-dayStart)/WeatherCalendar.BlockMinutes);
+                // Land exactly on real rain and midnight boundaries even
+                // during a long unclaimed-camp time skip.
+                double boundary=dayStart+Math.Min(1440,(block+1)*WeatherCalendar.BlockMinutes);
+                float step=(float)Math.Min(5,Math.Min(end-t,Math.Max(.000001,boundary-t)));
+                bool rain=WeatherCalendar.RainBlock(d,block), night=m<300 || m>=1140;
                 float coat=GarmentProtection(1),boots=GarmentProtection(3);
                 float ingress=rain?cabin:0;
                 float wetRate=wading?1.28f-.42f*boots:rain&&!cover?.65f-.36f*coat:ingress>0?ingress*(.65f-.36f*coat)-.10f*(1-ingress):hot?-1.2f:cover?-.49f:night?-.095f:-.26f;
@@ -68,6 +72,11 @@ namespace Greywood
                 float chillRate=hot?-.95f:ingress>0?(wetness>=35?effect*(1-.46f*coat)*ingress:0)-.46f*(1-ingress):cover&&!wading?-.46f:
                     wetness>=35 && (night || rain || wading)?effect*(1-.46f*coat)-(night?0:.20f):
                     -.24f;
+                // Gradual cool-season outdoor chill, especially at night.
+                // Warm shelters, intact vehicle roofs and coats retain their
+                // existing protection. No freezing or new damage/route rule.
+                if(!hot&&!cover&&driver==0)
+                    chillRate+=CountySeasons.ColdLoad(d)*(night?.42f:.20f)*(1-.55f*coat);
                 chill=ValidPercent(chill+step*chillRate);
                 if(chill>=70)fatigue=Math.Min(100,fatigue+step*(chill-65)*.0025f);
                 GarmentWeatherWear(ingress>0?step*ingress:step,rain&&(!cover||ingress>0),wading);
