@@ -348,8 +348,8 @@ namespace Greywood
                 {
                     if(game.Stores.Count(Item.Venison)>0)
                     {
-                        if(Button(x,495,228,"Cook fish",false,48,16))response=game.ProcessFish(s);
-                        if(Button(x+240,495,228,"Cook venison",true,48,16))response=game.ProcessVenison(s);
+                        if(Button(x,495,228,Tr("Cook fish"),game.Stores.FreshFishCount(game.MealNow+15f/s.rank)>0,48,16))response=Message(game.ProcessFish(s));
+                        if(Button(x+240,495,228,Tr("Cook venison"),game.Stores.FreshVenisonCount(game.MealNow+20f/s.rank)>0,48,16))response=Message(game.ProcessVenison(s));
                         Text(x,550,468,"Each uses a plank and 1 L clean water",15,Green);
                     }
                     else if(Button(x,495,468,Tr("Cook fish • plank + 1 L")))response=Message(game.ProcessFish(s));

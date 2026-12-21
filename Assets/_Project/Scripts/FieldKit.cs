@@ -165,7 +165,7 @@ namespace Greywood
                 Icon(id,x,544,83);
                 Text(x+97,542,471,Tr(Pack.Labels[id])+"   × "+pack.counts[detail]+"    /    "+Pack.Weight[id]+" "+Tr("kg each    /    1 slot"),18,Gold);
                 Text(x+97,572,488,Tr(ItemCatalog.Notes[id])+(slot==5?"   /   "+Weapon.For(item).power+" hit   •   "+Weapon.For(item).reach+" m":""),15);
-                Text(x+97,599,482,Pack.Perishable(item)?Tr(game.MealStatus(pack,detail))+"   •   "+Tr(item==Item.Fish?"Fresh fish":"Fresh servings")+" "+(item==Item.Fish?pack.FreshFish(detail,game.MealNow):pack.FreshMeals(detail,game.MealNow))+"/"+pack.counts[detail]:Tr("Condition")+" "+(100-pack.wear[detail])+"%   •   "+Tr("Stack limit")+" "+Pack.Stack(item),15,Green);
+                Text(x+97,599,482,Pack.Perishable(item)?Tr(game.MealStatus(pack,detail))+"   •   "+Tr(item==Item.Fish?"Fresh fish":item==Item.Venison?"Fresh venison":"Fresh servings")+" "+pack.FreshPerishables(detail,game.MealNow)+"/"+pack.counts[detail]:Tr("Condition")+" "+(100-pack.wear[detail])+"%   •   "+Tr("Stack limit")+" "+Pack.Stack(item),15,Green);
                 if(selected>=0 && !storage)
                 {
                     bool usable=item is Item.Food or Item.Water or Item.Kit or Item.Bandage or Item.Antiseptic or Item.Ammo or Item.RifleAmmo or Item.Rifle or Item.SignalCharge or Item.Ration or Item.Journal or Item.Cell or Item.Apple;
@@ -280,7 +280,7 @@ namespace Greywood
                     {game.Act(o,action,i);placeSlot=-1;break;}
                     j++;
                 }
-                if(j==0){game.Tell(chilled?"Select raw fish or a meal":"Pack empty");placeSlot=-1;}
+                if(j==0){game.Tell(chilled?"Select raw fish, venison or a meal":"Pack empty");placeSlot=-1;}
                 return;
             }
             foreach(var action in o.Actions(game))

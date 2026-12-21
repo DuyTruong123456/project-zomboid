@@ -20,7 +20,7 @@ namespace Greywood
             if(Button(x+28,432,324,Tr("Cook fish")+"  •  ×"+game.bag.FreshFishCount(game.MealNow+12),game.fieldFireFuel>=36&&game.bag.FreshFishCount(game.MealNow+12)>0,53,18))fireResponse=game.TendFieldFire("Cook fish");
             if(venison)
             {
-                if(Button(x+368,432,322,"Cook venison  •  ×"+game.bag.Count(Item.Venison),game.fieldFireFuel>=45,53,18))fireResponse=game.TendFieldFire("Cook game");
+                if(Button(x+368,432,322,Tr("Cook venison")+"  •  ×"+game.bag.FreshVenisonCount(game.MealNow+15),game.fieldFireFuel>=45&&game.bag.FreshVenisonCount(game.MealNow+15)>0,53,18))fireResponse=game.TendFieldFire("Cook game");
                 if(Button(x+28,498,208,Tr("Extinguish"),game.FieldFireLit,48,16))fireResponse=game.TendFieldFire("Extinguish");
                 Text(x+248,500,442,Tr(fireResponse),17,Green,45);
             }

@@ -21,6 +21,10 @@ public static class FieldCampChecks
         g.bag.Take(Item.Fish,2);
         g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);Need(g.TendFieldFire("Cook fish")=="Cooked fish meal"&&g.bag.Count(Item.Ration)==1&&g.bag.Count(Item.Fish)==0,"raw fish cooks outdoors");
         Need(g.fieldFireFuel<120&&g.fieldFireFuel>90,"elapsed fire fuel");
+        g.bag.AddVenison(g.MealNow-1);g.bag.AddVenison(g.MealNow+14);
+        float fire=g.fieldFireFuel;
+        Need(g.TendFieldFire("Cook game")=="Need venison fresh enough to cook"&&g.fieldFireFuel==fire&&g.bag.Count(Item.Venison)==2,"fire rejects spoiled venison before fuel or time use");
+        g.bag.Take(Item.Venison,2);
         g.wetness=70;g.chill=75;Need(g.TendFieldFire("Warm up")=="Warmed by campfire"&&g.wetness<45&&g.chill<50,"warm and dry");
         g.minutes=1100;Need(g.Raining,"rain test day and clock");
         var left=g.fieldFireFuel;g.Advance(5);Need(g.fieldFireFuel<left-13,"rain accelerates burn");

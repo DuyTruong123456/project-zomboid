@@ -75,7 +75,7 @@ namespace Greywood
                 if(!s.locked) yield return s.open?"Close":"Open";
                 if(g.HomeFridge(this)&&s.open)
                 {
-                    if(g.bag.Count(Item.Fish)>0||g.bag.Count(Item.Ration)>0)yield return "Store chilled food";
+                    if(g.bag.Count(Item.Fish)>0||g.bag.Count(Item.Ration)>0||g.bag.Count(Item.Venison)>0)yield return "Store chilled food";
                     if(g.coldStorage.Load>0)yield return "Take chilled food";
                 }
                 if(Passage && !s.open)
@@ -150,7 +150,7 @@ namespace Greywood
             {
                 if(c!=null&&c.boarded&&c.barricadeIntegrity==0)c.barricadeIntegrity=100;
                 if(c==null || c.barricadeIntegrity<0||c.barricadeIntegrity>100 || !ids.Add(c.id) || c.stock<0 || c.stock>12 || c.item<0 || c.item>=Pack.Labels.Length || c.condition<0 || c.condition>100 || !(Math.Abs(c.x)<=County.Edge && Math.Abs(c.z)<=County.Edge)) return false;
-                if(!(c.mealDeadline>=-1&&c.mealDeadline<=MealNow+(c.item==(int)Item.Fish?RawFishLifetime:720)))c.mealDeadline=-1;
+                if(!(c.mealDeadline>=-1&&c.mealDeadline<=MealNow+Pack.PerishableLifetime((Item)c.item)))c.mealDeadline=-1;
                 if(c.id>=100000)
                 {
                     if(c.id>=nextDrop) return false;
@@ -346,7 +346,7 @@ namespace Greywood
                         Fixture.Bath=>"A ring of mud. Someone washed boots here.",Fixture.Toilet=>"The tank is dry.",Fixture.Washer=>"A uniform is trapped behind the glass.",
                         _=>h.clue});LogEntry(notice);return;
                 case "Pick up":
-                    if(!((Item)s.item==Item.Ration?bag.AddMeal(s.mealDeadline):(Item)s.item==Item.Fish?bag.AddFish(s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
+                    if(!(Pack.Perishable((Item)s.item)?bag.AddPerishable((Item)s.item,s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
                     changes.Remove(s);drops.Remove(o);s.removed=true;revision++;Refresh(true);return;
                 case "Search":
                     period=remaining=SearchTime(o.kind)*SearchDurationMultiplier;searching=o;Noise(o.X,o.Z,o.kind is Fixture.Wardrobe or Fixture.Bookcase or Fixture.Box?9:6,"rustle");return;
@@ -355,7 +355,7 @@ namespace Greywood
                     // Original sealed cache meals begin aging on first successful
                     // opening; placed or dropped unknown-age meals stay stale.
                     float deadline=s.mealDeadline==0&&o.kind!=Fixture.Table?MealNow+480:s.mealDeadline;
-                    if(s.stock<=0 || !(loot==Item.Ration?bag.AddMeal(deadline):loot==Item.Fish?bag.AddFish(s.mealDeadline):bag.Insert(loot,100-s.condition))){Tell("Pack full");return;}
+                    if(s.stock<=0 || !(Pack.Perishable(loot)?bag.AddPerishable(loot,loot==Item.Ration?deadline:s.mealDeadline):bag.Insert(loot,100-s.condition))){Tell("Pack full");return;}
                     if(loot==Item.Ration)s.mealDeadline=deadline==0?-1:deadline;
                     s.stock--;IrisAuditTake(o);RainMissionTake(o);PersonalStoryTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
                 case "Store chilled food":MoveColdFood(o,false,slot);return;

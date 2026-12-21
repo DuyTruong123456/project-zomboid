@@ -10,6 +10,7 @@ namespace Greywood
     {
         public const int WildlifeEncounter=16309,FirstWildDeer=16310;
         public const int WildHarvestTask=100;
+        public const float RawVenisonLifetime=480;
         public bool wildlifeMaterialized;
         [NonSerialized] int wildHarvestId;
         public float WildlifeNow=>day*1440+minutes;
@@ -136,7 +137,7 @@ namespace Greywood
                 e.wildFear=float.IsNaN(e.wildFear)?0:Math.Max(0,Math.Min(12,e.wildFear));e.wildPause=float.IsNaN(e.wildPause)?0:Math.Max(0,Math.Min(10,e.wildPause));
                 if(!(Math.Abs(e.wildGoalX)<=County.Edge&&Math.Abs(e.wildGoalZ)<=County.Edge)){e.wildGoalX=e.x;e.wildGoalZ=e.z;}
                 if(!(Math.Abs(e.wildTrackX)<=County.Edge&&Math.Abs(e.wildTrackZ)<=County.Edge))e.wildSeen=false;
-                if(e.hp<=0&&e.wildDeathTime<=0)e.wildDeathTime=WildlifeNow;
+                if(e.hp<=0&&!(e.wildDeathTime>0&&e.wildDeathTime<=WildlifeNow))e.wildDeathTime=WildlifeNow-RawVenisonLifetime;
             }
         }
         Infected WildCarcassNear()
@@ -156,10 +157,12 @@ namespace Greywood
             for(int i=0;i<bag.counts.Length;i++)if(bag.counts[i]>0&&(Item)bag.ids[i] is Item.Knife or Item.Axe&&bag.wear[i]<100)return i;
             return -1;
         }
-        public string WildHarvestPrompt=>WildBlade()==-1?"Knife or axe required":"E   Harvest venison";
+        public float WildVenisonDeadline(Infected e)=>e!=null&&e.wildDeathTime>0&&e.wildDeathTime<=WildlifeNow?e.wildDeathTime+RawVenisonLifetime:0;
+        public string WildHarvestPrompt=>WildVenisonDeadline(WildCarcassNear())<=WildlifeNow?"Venison spoiled • cannot harvest":WildBlade()==-1?"Knife or axe required":"E   Harvest venison";
         void StartWildHarvest()
         {
             var e=WildCarcassNear();if(e==null)return;
+            if(WildVenisonDeadline(e)<=WildlifeNow){Tell("Venison spoiled • cannot harvest");return;}
             if(WildBlade()==-1){Tell("Need a usable knife or axe");return;}
             wildHarvestId=e.id;forestTask=WildHarvestTask;forestLeft=forestTotal=4.6f*GatherMultiplier;Plant();Noise(X,Z,5,"rustle");
         }
@@ -172,7 +175,9 @@ namespace Greywood
         {
             var e=WildCarcassNear();int blade=WildBlade();
             if(e==null||e.id!=wildHarvestId||blade==-1){Tell("Cannot harvest here");return;}
-            if(!bag.Add(Item.Venison,2)){Tell("Pack full • venison left on carcass");return;}
+            float deadline=WildVenisonDeadline(e);
+            if(deadline<=WildlifeNow){Tell("Venison spoiled • cannot harvest");return;}
+            if(!bag.AddVenison(deadline,2)){Tell("Pack full • venison left on carcass");return;}
             if(blade==-2)damage[5]=Math.Min(100,damage[5]+3);else bag.wear[blade]=Math.Min(100,bag.wear[blade]+3);
             e.wildHarvested=true;GainSkill(PlayerSkill.Trailcraft,2);Noise(X,Z,6,"rustle");
             Tell("Harvested two raw venison • cook before eating");
@@ -180,16 +185,18 @@ namespace Greywood
         void CookVenison(Fitting o)
         {
             if(!o.house.Power){Tell("Need electricity");return;}
+            if(bag.FreshVenisonCount(MealNow+15)<1){Tell("Need venison fresh enough to cook");return;}
             var after=bag.Copy();
-            if(!after.Take(Item.Venison)||!after.AddMeal(MealNow+720+15)){Tell("Need raw venison and pack space");return;}
+            if(!after.TakeFreshVenison(MealNow+15)||!after.AddMeal(MealNow+720+15)){Tell("Need raw venison and pack space");return;}
             bag.Apply(after);Advance(15);
             Noise(o.X,o.Z,5,"knock");Tell("Cooked venison meal");
         }
         public string ProcessVenison(Installation s)
         {
             if(s==null||s.kind!=Facility.Hearth||!s.Ready||s.processing>0||!Current.sites.Contains(s))return "Station unavailable";
-            if(Current.water<1||Stores.Count(Item.Venison)<1||!Pay(Item.Wood,1))return "Need raw venison in locker, clean water and wood";
-            Current.water--;Stores.Take(Item.Venison);s.recipe=2;s.processing=20f/s.rank;return "Batch started";
+            if(Stores.FreshVenisonCount(MealNow+20f/s.rank)<1)return "Need venison fresh enough to cook";
+            if(Current.water<1||!Pay(Item.Wood,1))return "Need raw venison in locker, clean water and wood";
+            Current.water--;Stores.TakeFreshVenison(MealNow+20f/s.rank);s.recipe=2;s.processing=20f/s.rank;return "Batch started";
         }
     }
 }

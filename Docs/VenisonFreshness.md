@@ -1,0 +1,19 @@
+# Venison freshness and carcass age
+
+Raw venison joins the existing individually dated meal/fish inventory. The game tuning value is 480 in-game minutes from the actual deer death, not from the harvest. This is fictional balance, not real food-safety advice. The two genuine harvested portions inherit the same recorded absolute source deadline, and no subsequent split, merge, table/ground transfer, locker, vehicle or refrigerator resets it.
+
+An old carcass remains visibly present until its existing 24-hour cleanup, but cannot be harvested after the venison deadline. A harvest that runs past the deadline neither marks the carcass harvested nor consumes blade wear. Existing dead carcasses with missing or future death timestamps restore as spoiled. Existing unknown-age inventory venison remains stale. This does not add food poisoning or change actual hunting combat.
+
+The actual starter refrigerator accepts venison (2 kg/unit) in the same six kilogram compartment. Its existing closed/intact/powered condition halves the remaining age decay, never revives spoiled meat, and stops cooling when the real breaker is off or door opens. Individual deadlines remain bounded on save; ordinary table and ground storage remain uncooled.
+
+Actual microwave and campfire require at least 15 minutes of remaining freshness, settlement hearth requires 20/rank minutes, with the same strict expiry boundary as fish. Mixed stacks select the oldest eligible unit only. Spoiled or too-close-to-expiry raw venison cannot make a fresh meal or charge wood, water, elapsed time, or another food unit. Resident cooks skip stale venison and can prepare fresh fish or ordinary food. English/Vietnamese inventory, fridge selection, field fire and cook/harvest messages distinguish freshness. Apples and canned food remain unchanged.
+
+## Native check
+
+1. Use the existing actual Alderbreak wildlife smoke (real timed harvest and campfire), confirm genuine deer death timestamp and two raw venison deadlines exactly death+480. Delay the real harvest in an isolated fixture, then confirm remaining lifetime is reduced rather than reset.
+2. While same real carcass is still visible (before 24 hours), move game time beyond 480 minutes and attempt harvest. Assert no new inventory, no blade charge, no fresh harvest action. Check English Venison spoiled • cannot harvest and Vietnamese Thịt nai đã hỏng • không thể lấy.
+3. Seed one stale and one fresh venison via explicit AddVenison(MealNow-1) and AddVenison(MealNow+120); use real inventory mixed freshness, split/merge, table, ground and trunk/locker transfer. Place in starter fridge, close and test half-rate deadline extension on power, open/flip real breaker and test normal decay; recover and compare exact deadline.
+4. Verify actual oven, Foxglove fire and settlement hearth refuse expired or soon-expiring venison, with no resource/time charge. Add genuinely fresh venison and cook, leaving stale unit intact. Resident duty should use fresh fish even with stale venison in locker.
+5. Save/load the fridge and a ground dropped stale item; verify original metadata and no duplicate items. Old generic Add(Item.Venison) represents unknown age and deliberately remains stale. Synthetic setup expecting fresh raw meat should explicitly use AddVenison(MealNow+RawVenisonLifetime[, count]). No existing phase23 FieldSmoke case used synthetic generic venison add; original hunting smoke acquires real harvest.
+
+Pure FishingChecks.VenisonChecks exercises actual herd, timed harvest, late harvest, legacy timestamp, mixed inventory, table and ground, oven, powered refrigerator and settlement hearth. FieldCampChecks verifies real fueled fire rejects stale or too-close venison. The existing resident-cook test includes stale venison plus eligible fish. ForestWildlifeTests now verifies real harvest source date, actual carcass expiration and real SaveSlots venison cold/ground roundtrip. No Unity jobs were run in this isolated draft.

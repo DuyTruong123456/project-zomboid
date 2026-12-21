@@ -83,6 +83,55 @@ public static class FishingChecks
         var legacy=Start();legacy.coldStorage=null;Need(legacy.RestoreCounty()&&legacy.coldStorage.Load==0&&legacy.coldStorage.limit==Expedition.ColdStorageCapacity,"legacy save creates empty compartment");
         Console.WriteLine("Home refrigeration: actual fridge, independent loot, hard capacity, physical breaker/door, finite aging and atomic transfers passed");
     }
+    static void VenisonChecks()
+    {
+        var g=new Expedition{scares=true,silence=999,minutes=740,X=-124,Z=73};g.enemies.Clear();
+        for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+        g.Refresh(true);g.Travel(0);g.enemies.RemoveAll(e=>!e.wildDeer);
+        Need(g.enemies.Count==3,"actual forest deer herd");
+        var deer=g.enemies[0];At(g,deer.x+.7f,deer.z);g.Attack(true,-1,0);
+        Need(deer.hp<=0&&deer.wildDeathTime>0,"actual dead deer timestamp");
+        float deadline=deer.wildDeathTime+Expedition.RawVenisonLifetime;
+        g.Advance(30);At(g,deer.x+.7f,deer.z);g.bag.Insert(Item.Knife,0);Begin(g);
+        Need(g.WildlifeHarvesting,"actual timed harvest");
+        Wait(g);Need(deer.wildHarvested&&g.bag.Count(Item.Venison)==2,"finite harvested meat");
+        int raw=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Venison);
+        Need(g.bag.VenisonDeadline(raw)==deadline&&g.bag.FreshVenison(raw,g.MealNow)==2,"harvest uses death time, not fresh reset");
+        var stale=g.enemies[1];stale.x=deer.x;stale.z=deer.z;stale.hp=0;stale.wildDeathTime=g.MealNow-Expedition.RawVenisonLifetime-1;
+        At(g,stale.x+.7f,stale.z);
+        Need(g.ForestPrompt=="Venison spoiled • cannot harvest"&&g.WildCarcassVisible(stale),"old carcass remains visible but cannot refresh meat: "+g.ForestPrompt+" at "+g.X+","+g.Z+" death "+stale.wildDeathTime+" now "+g.MealNow);
+        Begin(g);Need(!g.WildlifeHarvesting&&!stale.wildHarvested&&g.bag.Count(Item.Venison)==2,"spoiled carcass refuses actual harvest");
+        stale.wildDeathTime=0;Need(g.RestoreCounty()&&g.WildVenisonDeadline(stale)<=g.MealNow,"old unknown carcass cannot become fresh on load");
+        var p=new Pack();p.AddVenison(1100);p.AddVenison(900);p.AddFish(1100);p.Move(0,11,true);
+        Need(p.VenisonDeadline(11)==900&&p.VenisonDeadline(0)==1100&&p.FreshFishCount(1000)==1,"mixed split independent of fish");
+        var locker=new Pack();Need(p.TransferOne(locker,11)&&locker.VenisonDeadline(0)==900,"locker exact age");
+        Need(!p.TakeFreshVenison(1100)&&p.Count(Item.Venison)==1,"exact expiry boundary");
+        p.Add(Item.Venison);Need(p.FreshVenisonCount(1000)==1&&p.TakeFreshVenison(1000)&&p.FreshVenisonCount(1000)==0,"legacy unknown venison stale and select fresh only");
+        g=Start();At(g,0,0);float now=g.MealNow;
+        g.bag.AddVenison(now-1);g.bag.AddVenison(now+12);var oven=g.shelter.Find(Fixture.Microwave);At(g,oven.X,oven.Z+.67f);
+        g.Act(oven,"Cook game");Need(g.bag.Count(Item.Venison)==2&&g.bag.Count(Item.Ration)==0,"oven rejects stale and soon expired");
+        g.bag.AddVenison(now+120);g.Act(oven,"Cook game");Need(g.bag.Count(Item.Venison)==2&&g.bag.Count(Item.Ration)==1&&g.bag.FreshVenisonCount(g.MealNow)==0,"oven cooks fresh only");
+        raw=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Venison);
+        g.Drop(raw);var drop=g.drops.Find(o=>o.state.item==(int)Item.Venison);Need(drop!=null&&drop.state.mealDeadline==now-1,"ground exact spoiled deadline");
+        g.Act(drop,"Pick up");Need(g.bag.Count(Item.Venison)==2&&g.bag.FreshVenisonCount(g.MealNow)==0,"ground pickup cannot refresh");
+        var table=g.shelter.Find(Fixture.Table);At(g,table.X,table.Z+.67f);
+        raw=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Venison);g.Act(table,"Place",raw);
+        Need(table.state.item==(int)Item.Venison&&table.state.mealDeadline==now-1,"table exact spoiled deadline");
+        g.Act(table,"Take");Need(g.bag.Count(Item.Venison)==2&&g.bag.FreshVenisonCount(g.MealNow)==0,"table pickup cannot refresh");
+        g.bag.Take(Item.Venison,2);g.bag.AddVenison(g.MealNow+60);float coldDeadline=g.MealNow+60;
+        var fridge=g.shelter.Find(Fixture.Fridge);At(g,fridge.X,fridge.Z+.67f);g.Act(fridge,"Open");raw=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Venison);
+        g.Act(fridge,"Store chilled food",raw);g.Act(fridge,"Close");g.Advance(40);
+        raw=Array.FindIndex(g.coldStorage.ids,id=>id==(int)Item.Venison);
+        Need(g.coldStorage.Count(Item.Venison)==1&&g.coldStorage.VenisonDeadline(raw)==coldDeadline+20,"actual closed powered venison compartment ages half rate");
+        g.Act(fridge,"Open");g.Act(fridge,"Take chilled food",raw);
+        raw=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Venison);Need(g.bag.VenisonDeadline(raw)==coldDeadline+20,"cold withdrawal exact deadline");
+        At(g,0,0);g.camp.claimed=true;g.camp.nextRaid=99;var hearth=new Installation{kind=Facility.Hearth,bay=0};g.camp.sites.Add(hearth);
+        g.locker.AddVenison(g.MealNow+18);g.locker.Add(Item.Wood);g.camp.water=1;
+        Need(g.ProcessVenison(hearth)=="Need venison fresh enough to cook"&&g.camp.water==1&&g.locker.Count(Item.Wood)==1,"hearth refuses soon expired before charges");
+        Need(g.bag.TransferOne(g.locker,raw)&&g.ProcessVenison(hearth)=="Batch started","hearth selects chilled genuine fresh portion");
+        g.Advance(25);Need(g.locker.Count(Item.Venison)==1&&g.locker.Count(Item.Ration)==2&&g.locker.FreshVenisonCount(g.MealNow)==0,"hearth leaves stale and prepares two meals");
+        Console.WriteLine("Venison freshness: true carcass age, late harvest refusal, exact transfer, cold storage and oven/hearth passed");
+    }
     public static void Run()
     {
         var g=Start();g.bag.Add(Item.Wood);g.Craft(3);
@@ -113,9 +162,9 @@ public static class FishingChecks
         g=Start();At(g,0,0);g.camp.claimed=true;g.camp.nextRaid=99;
         stove=new Installation{kind=Facility.Hearth,bay=0};g.camp.sites.Add(stove);
         var cook=g.camp.people[4];cook.seen=cook.joined=true;cook.level=0;cook.x=5;cook.z=0;cook.job=Duty.Cook;
-        g.locker.AddFish(g.MealNow+Expedition.RawFishLifetime);g.locker.Add(Item.Wood);g.camp.water=1;
-        g.Advance(25);Need(g.locker.Count(Item.Fish)==0&&g.locker.Count(Item.Ration)==2,"resident cooks actually prepare fish from stores");
-        FreshnessChecks();RefrigerationChecks();
+        g.locker.AddFish(g.MealNow+Expedition.RawFishLifetime);g.locker.AddVenison(g.MealNow-1);g.locker.Add(Item.Wood);g.camp.water=1;
+        g.Advance(25);Need(g.locker.Count(Item.Fish)==0&&g.locker.Count(Item.Venison)==1&&g.locker.Count(Item.Ration)==2,"resident cooks actual fresh fish despite older spoiled venison");
+        FreshnessChecks();RefrigerationChecks();VenisonChecks();
         Console.WriteLine("Pond fishing: actual rig, timed catch, cancellation, full pack, daily stock, raw item and oven/hearth cooking passed");
     }
 }
