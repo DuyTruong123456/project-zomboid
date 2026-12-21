@@ -12,7 +12,7 @@ namespace Greywood
         ObjectiveInboxFilter objectiveInboxFilter;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather,observedCalderMill,observedIrisExit;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather,observedCalderMill,observedIrisExit,observedMaraFollow;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -65,7 +65,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=observedCalderMill=observedIrisExit=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=observedCalderMill=observedIrisExit=observedMaraFollow=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -115,6 +115,8 @@ namespace Greywood
             observedCalderMill=game.CalderMillDiscovered;
             if(game.IrisExitDiscovered&&!observedIrisExit){personalPage=false;chroniclePage=true;chronicleChoice=game.IrisExitRow;}
             observedIrisExit=game.IrisExitDiscovered;
+            if(game.MaraFollowDiscovered&&!observedMaraFollow){personalPage=false;chroniclePage=true;chronicleChoice=game.MaraFollowRow;}
+            observedMaraFollow=game.MaraFollowDiscovered;
         }
         void Notebook()
         {
@@ -353,7 +355,9 @@ namespace Greywood
             if(game.EliWeatherDiscovered)rows.Add((game.EliWeatherActive&&game.tracking==Expedition.EliWeatherTracking?"Tracked":game.EliWeatherLabel,"The weather handover"));
             if(game.CalderMillDiscovered)rows.Add((game.CalderMillActive&&game.tracking==Expedition.CalderMillTracking?"Tracked":game.CalderMillLabel,"The cold mill"));
             if(game.IrisExitDiscovered)rows.Add((game.IrisExitActive&&game.tracking==Expedition.IrisExitTracking?"Tracked":game.IrisExitLabel,"Back through the front doors"));
+            if(game.MaraFollowDiscovered)rows.Add((game.MaraFollowActive&&game.tracking==Expedition.MaraFollowTracking?"Tracked":game.MaraFollowLabel,"The follow-up round"));
             DrawChronicleRows(x,rows);
+            if(game.MaraFollowDiscovered&&chronicleChoice==game.MaraFollowRow){MaraFollowNotebook(x);return;}
             if(game.IrisExitDiscovered&&chronicleChoice==game.IrisExitRow){IrisExitNotebook(x);return;}
             if(game.CalderMillDiscovered&&chronicleChoice==game.CalderMillRow){CalderMillNotebook(x);return;}
             if(game.EliWeatherDiscovered&&chronicleChoice==game.EliWeatherRow){EliWeatherNotebook(x);return;}
@@ -404,6 +408,18 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void MaraFollowNotebook(float x)
+        {
+            Text(x,402,410,"The follow-up round",18,Gold,28);
+            Text(x,430,410,game.MaraFollowObjective,17,Gold,42);
+            Text(x,476,405,game.MaraFollowInstruction,16,Ivory,105);
+            if(game.maraFollowTreatedAt>0)
+                Text(x,574,405,game.MaraFollowPatientName+(game.MaraFollowRemaining>0?"   •   "+game.MaraFollowRemaining+" "+Tr("minutes"):""),15,Green,22,localize:false);
+            if(game.MaraFollowCanRegister&&Button(x,598,405,"Register local infirmary",true,40,15))game.Tell(game.RegisterMaraFollow());
+            if(game.MaraFollowCanCheck&&Button(x,598,405,"Check recovering resident",true,40,15))game.Tell(game.CheckMaraPatient());
+            if(game.MaraFollowCanFile&&Button(x,598,405,"File follow-up round",true,40,15))game.Tell(game.FileMaraFollow());
+            if(game.MaraFollowActive&&Button(x,653,198,"Track",game.tracking==Expedition.MaraFollowTracking,48,16))game.TrackMaraFollow();
+        }
         void IrisExitNotebook(float x)
         {
             Text(x,402,410,"Back through the front doors",18,Gold,28);

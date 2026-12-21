@@ -79,7 +79,9 @@ namespace Greywood
                 case Duty.Cook:worked=(Stores.FreshVenisonCount(MealNow+20f/s.rank)>0?ProcessVenison(s):Stores.FreshFishCount(MealNow+15f/s.rank)>0?ProcessFish(s):Process(s,true))=="Batch started";break;
                 case Duty.Medic:
                     var patient=TriagePatient(s,!remote);
+                    float oldHp=patient?.hp??0,oldWound=patient?.woundSeverity??0,oldBleed=patient?.bleedRate??0;
                     worked=TreatTriagePatient(p,patient);
+                    if(worked&&!remote)ObserveMaraFollowTreatment(Current,s,p,patient,oldHp,oldWound,oldBleed);
                     if(!worked){p.activity="Waiting for patient";p.wait=1;}
                     break;
             }
