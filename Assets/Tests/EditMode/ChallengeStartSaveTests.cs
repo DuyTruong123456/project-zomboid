@@ -7,6 +7,14 @@ using UnityEngine;
 public sealed class ChallengeStartSaveTests
 {
     [Serializable] sealed class LegacyWrapper {public int version=1;public string data;public bool ended;}
+    [Test] public void ScavengedHomeActualStockRemainsFiniteAfterSave()
+    {
+        var g=new Expedition();Assert.True(g.ChooseOrigin(SurvivorOrigin.Morgan));Assert.True(g.ChooseStartChallenge(StartChallenge.ScavengedHomes));
+        var f=g.ByKey(19).Find(Fixture.Fridge);int stock=f.state.stock;Assert.Greater(stock,0);
+        string file=System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try{Assert.True(SaveSlots.Write(file,g));var copy=SaveSlots.Read(file);Assert.NotNull(copy);Assert.AreEqual(StartChallenge.ScavengedHomes,copy.StartPreset);Assert.AreEqual(stock,copy.ByKey(19).Find(Fixture.Fridge).state.stock);Assert.False(copy.ChooseStartChallenge(StartChallenge.ScavengedHomes));}
+        finally{System.IO.File.Delete(file);}
+    }
     [Test] public void ActualSaveReloadPreservesPresetAndConsumedResourcesAndMigratesLegacy()
     {
         string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");

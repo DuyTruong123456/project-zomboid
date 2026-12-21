@@ -110,7 +110,7 @@ namespace Greywood
                 for(int i=0;i<ChallengeStarts.Count;i++)
                 {
                     var preset=(StartChallenge)i;
-                    if(Button(x+i*307,566,300,ChallengeStarts.Name(preset),selectedStartChallenge==preset,37,16))selectedStartChallenge=preset;
+                    if(Button(x+i*232,566,218,ChallengeStarts.Name(preset),selectedStartChallenge==preset,37,15))selectedStartChallenge=preset;
                 }
                 Text(x,604,914,ChallengeStarts.Description(selectedStartChallenge),15,Green,42);
                 if(Button(x,650,914,"Start game",true,53,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}

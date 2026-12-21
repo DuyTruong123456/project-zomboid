@@ -47,6 +47,7 @@ public sealed class ChallengeStartsTests
             }
         }
     }
+    [Test] public void ScavengedHomesAreOptInAndPreserveActualOriginAndMissionStock(){ScavengedHomesChecks.Run();}
     [Test] public void PresetRejectsUnchosenOrPlayedGamesAndRestoreNeverReapplies()
     {
         var raw=new Expedition();Assert.False(raw.ChooseStartChallenge(StartChallenge.LeanSupplies));

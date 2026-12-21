@@ -2,21 +2,23 @@ using System;
 namespace Greywood
 {
     // Append-only persisted IDs; absent legacy fields are standard starts.
-    public enum StartChallenge { Standard, LeanSupplies, ExhaustedArrival }
+    public enum StartChallenge { Standard, LeanSupplies, ExhaustedArrival, ScavengedHomes }
     public static class ChallengeStarts
     {
-        public const int Count=3;
+        public const int Count=4;
         public static bool Valid(StartChallenge value)=>(uint)value<Count;
         public static string Name(StartChallenge value)=>value switch
         {
             StartChallenge.LeanSupplies=>"Lean supplies",
             StartChallenge.ExhaustedArrival=>"Exhausted arrival",
+            StartChallenge.ScavengedHomes=>"Scavenged homes",
             _=>"Standard start"
         };
         public static string Description(StartChallenge value)=>value switch
         {
             StartChallenge.LeanSupplies=>"One less food and bandage, up to two fewer loaded rounds. Keep your water and origin extras.",
             StartChallenge.ExhaustedArrival=>"Start with +18 hunger, +18 thirst, +20 fatigue and 65% stamina. Health and gear are intact.",
+            StartChallenge.ScavengedHomes=>"Some food and medical supplies in ten ordinary homes are already taken. Shelter, starting kit and story supplies are unchanged.",
             _=>"Original shelter start. Keep all standard supplies and your survivor's background."
         };
     }
@@ -26,7 +28,7 @@ namespace Greywood
         public bool startChallengeApplied;
         public StartChallenge StartPreset=>ChallengeStarts.Valid((StartChallenge)startChallenge)?(StartChallenge)startChallenge:StartChallenge.Standard;
         // Only accept a newly selected origin, before first entry or game time.
-        // No choices modify calendar, world stock, difficulty, NPCs or mission state.
+        // Original presets remain unchanged. Scavenged Homes modifies only explicitly ordinary residential fixture stock.
         public bool ChooseStartChallenge(StartChallenge value)
         {
             if(!originChosen||startChallengeApplied||elapsed!=0||entries.Count!=0||Stage!=0||!ChallengeStarts.Valid(value))return false;
@@ -39,11 +41,27 @@ namespace Greywood
                 case StartChallenge.ExhaustedArrival:
                     hunger=Math.Min(80,hunger+18);thirst=Math.Min(80,thirst+18);fatigue=Math.Min(80,fatigue+20);
                     Energy=Math.Min(Energy,.65f);break;
+                case StartChallenge.ScavengedHomes:
+                    // These ten explicitly authored ordinary residential houses are
+                    // outside origin stories and the starting district. No named
+                    // landmark stock, unique items, tools or access is altered.
+                    foreach(var house in parcels)
+                    {
+                        if(!ScavengedHome(house.id))continue;
+                        foreach(var f in house.items)
+                        {
+                            if(!f.Container||f.state.stock<=1||f.loot is not (Item.Food or Item.Bandage or Item.Antiseptic))continue;
+                            if(f.kind!=Fixture.Fridge&&(f.id+house.id)%2!=0)continue;
+                            f.state.stock--;Changed(f);
+                        }
+                    }
+                    break;
             }
             return true;
         }
         // Existing saves have no preset; loading any save closes the only
         // creation-time hook. Loading never applies starter effects a second time.
+        public static bool ScavengedHome(int id)=>id is 19 or 20 or 21 or 23 or 24 or 43 or 44 or 45 or 46 or 47;
         public void RestoreStartChallenge()
         {
             startChallenge=(int)StartPreset;startChallengeApplied=true;
