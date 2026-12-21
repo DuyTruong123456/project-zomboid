@@ -8,6 +8,24 @@ namespace Greywood
         [NonSerialized] public int rainRestHome;
         [NonSerialized] public float rainRestX,rainRestZ,rainRestRetry;
     }
+    public enum ResidentShelterPose { Standing, RainRest, ColdHuddle }
+    public static class ResidentShelterPoseAppearance
+    {
+        public static ResidentShelterPose Look(Expedition world,Resident person,bool conflictingMotion)
+        {
+            if(world==null||person==null||conflictingMotion||!person.joined||person.job!=Duty.Rest||person.team||
+               person.escort||person.courier.Active||person.stair.Active||person.ride.Active||person.level!=0||
+               person.hp<75||person.bleedRate>0||person.woundSeverity>15||person.task>0||person.swing>0||person.reload>0||person.hurt>0||
+               world.Combat)return ResidentShelterPose.Standing;
+            // Exactly the already existing arrived weather-shelter activity;
+            // merely seeking a room or being nearby in bad weather is not rest.
+            if(person.activity=="Sheltering from cold"&&world.ColdRestWeather&&!world.Raining)return ResidentShelterPose.ColdHuddle;
+            if(person.activity=="Sheltering from rain"&&world.Raining)return ResidentShelterPose.RainRest;
+            return ResidentShelterPose.Standing;
+        }
+        public static float ShoulderPitch(ResidentShelterPose pose)=>pose==ResidentShelterPose.ColdHuddle?13:6;
+        public static float Asymmetry(int id)=>(id&1)==0?-1:1;
+    }
     public sealed partial class Expedition
     {
         static void ClearRainRest(Resident p)

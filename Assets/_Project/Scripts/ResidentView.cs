@@ -101,6 +101,8 @@ namespace Greywood
         readonly float size;
         float descent;
         float cycle,elapsed,moving,running,duck,fall,flinch;
+        public ResidentShelterPose AppliedShelterPose {get;private set;}
+        public float ShelterPoseWeight {get;private set;}
         Vector3 previous,forward;
         bool initialized;
         public ResidentView(ArtLibrary art,int type,int id,bool armored=false,bool firefighter=false,InfectedVariant variant=InfectedVariant.Classic)
@@ -385,11 +387,12 @@ namespace Greywood
         public void Release(){ClearTrauma();if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
         public void Cull(float dt){Hide();AdvanceTrauma(dt,false);}
-        public void Reset() { ResetHealthyBlink();UpdatePlayerWetLook(0);ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
+        public void Reset() { AppliedShelterPose=default;ShelterPoseWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
         public void Tick(Vector3 pos,float dt,bool crouch,bool dead,float hit,float swing,bool gun,bool chopping,
                          Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null,bool wardrobePreview=false)
         {
             AppliedPosture=default;
+            AppliedShelterPose=default;
             if(!root.gameObject.activeSelf){root.gameObject.SetActive(true);foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(true);}
             if(hikerDressing)hikerDressing.gameObject.SetActive(npc!=null&&npc.id==HikerRescue.Index&&npc.aided);
             if(fieldDressing)fieldDressing.gameObject.SetActive(npc!=null&&npc.woundDressing>0);
@@ -738,6 +741,32 @@ namespace Greywood
                     Reach(i,Vector3.Lerp(hands[i].position,waist,lower),right*side-up);
                 }
             }
+            var shelterPose=ResidentShelterPoseAppearance.Look(world,npc,working||gun||chopping||dead||crouch||
+                swing>0||hit>0||reload>0||speed>.10f||moving>.12f||fall>0);
+            if(shelterPose!=ResidentShelterPose.Standing&&Room(world,pos,forward,.36f)<.29f)shelterPose=ResidentShelterPose.Standing;
+            // Enter softly, leave immediately for the real action/foot gait.
+            ShelterPoseWeight=shelterPose==ResidentShelterPose.Standing?0:Mathf.MoveTowards(ShelterPoseWeight,1,dt*3.3f);
+            AppliedShelterPose=shelterPose;
+            bool emptyHands=npc!=null&&(!npc.armed||npc.wear>=100);
+            if(ShelterPoseWeight>0)
+            {
+                float w=ShelterPoseWeight,side=ResidentShelterPoseAppearance.Asymmetry(npc.id);
+                bool cold=shelterPose==ResidentShelterPose.ColdHuddle;
+                // Only upper-body bones. Foot placement and frame's original
+                // body displacement have already been anchored above.
+                Pitch(spine,ResidentShelterPoseAppearance.ShoulderPitch(shelterPose)*w);
+                spine.Rotate(forward,side*(cold?3.5f:2)*w,Space.World);
+                Pitch(head,(cold?6:2)*w);
+                var chest=(arms[0].position+arms[1].position)*.5f;
+                var left=chest+right*(cold?(emptyHands?.076f:-.048f):-.105f)+forward*(cold?.235f:.162f)-up*(cold?.205f:.34f);
+                Reach(0,Vector3.Lerp(hands[0].position,left,w),-right-up);
+                // Armed NPCs keep the original, existing equipment-ready hand.
+                if(emptyHands)
+                {
+                    var rightHand=chest+right*(cold?-.06f:.11f)+forward*(cold?.292f:.17f)-up*(cold?.26f:.40f);
+                    Reach(1,Vector3.Lerp(hands[1].position,rightHand,w),right-up);
+                }
+            }
             if(flinch>0)spine.Rotate(forward,Mathf.Clamp(Vector3.Dot(right,new Vector3(world.injuryX,0,world.injuryZ)),-1,1)*flinch*24,Space.World);
             if(collapse>0)
             {
@@ -766,7 +795,7 @@ namespace Greywood
             if(blade.sqrMagnitude<.001f) blade=Vector3.Cross(right,axis);
             if(thrust && guard<.1f){axis=Vector3.Slerp(idleAxis,forward,stroke);blade=Vector3.Cross(right,axis);}
             var q=Quaternion.LookRotation(blade,axis);
-            if(!manual && collapse<.5f) Grip(1,gun?up:axis,gun);
+            if(!manual && collapse<.5f && !(emptyHands&&ShelterPoseWeight>0)) Grip(1,gun?up:axis,gun);
             if(gun) Grip(0,up,false);
             Vector3 grip=fingers[1,1,0].position-root.right*.021f;
             var crown=head.rotation*Quaternion.Inverse(restHead);

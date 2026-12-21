@@ -41,6 +41,11 @@ namespace Greywood
             AdvanceWalk(g,p,450);
             Need(g.ColdRestWeather&&!g.Raining&&g.shelter.Contains(p.x,p.z)&&p.activity=="Sheltering from cold"&&p.job==Duty.Rest,"actual off-duty neighbor physically retreats from dry winter cold");
             Need(g.locker.Count(Item.Food)==food&&bunk.Ready,"no free heat, resource or job changes");
+            Need(ResidentShelterPoseAppearance.Look(g,p,false)==ResidentShelterPose.ColdHuddle&&
+                ResidentShelterPoseAppearance.Look(g,p,true)==ResidentShelterPose.Standing,"actual arrived cold resident pose and real-motion suppression");
+            p.hurt=.2f;Need(ResidentShelterPoseAppearance.Look(g,p,false)==ResidentShelterPose.Standing,"real injury beats gesture");p.hurt=0;
+            p.activity="Seeking shelter from cold";Need(ResidentShelterPoseAppearance.Look(g,p,false)==ResidentShelterPose.Standing,"seeking route never takes rest gesture");
+            p.activity="Sheltering from cold";
             g.minutes=DryWarmInterval(g);AdvanceWalk(g,p,450);
             Need(!g.ColdRestWeather&&!g.Raining&&!g.shelter.Contains(p.x,p.z)&&p.Gap(bunk.X,bunk.Z)<1.51f,"actual daytime return to original safe bunk");
             g=ExposedColdBunk();p=g.camp.people[0];g.Open=false;g.Refresh(true);AdvanceWalk(g,p,180);
@@ -59,6 +64,8 @@ namespace Greywood
             AdvanceWalk(g,p,450);
             Need(g.Raining&&g.shelter.Contains(p.x,p.z)&&p.activity=="Sheltering from rain"&&p.job==Duty.Rest,"idle resident physically chooses actual roof instead of exposed daybed");
             Need(p.Gap(oldX,oldZ)>5&&g.locker.Count(Item.Food)==food&&bunk.Ready,"no invented cover, job changes, or resource consumption");
+            Need(ResidentShelterPoseAppearance.Look(g,p,false)==ResidentShelterPose.RainRest,"real arrived rain gesture");
+            p.task=1;Need(ResidentShelterPoseAppearance.Look(g,p,false)==ResidentShelterPose.Standing,"actual work beats weather gesture");p.task=0;
             float x=p.x,z=p.z;AdvanceWalk(g,p,40);Need(p.Gap(x,z)<.001f,"settled under cover without oscillation");
             g.minutes=600;Need(!g.Raining,"dry weather resumes");
             AdvanceWalk(g,p,450);
