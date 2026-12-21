@@ -45,6 +45,7 @@ namespace Greywood
             public InteriorLampRig interiorLamp;
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
+            public Transform fortDressing;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -88,7 +89,7 @@ namespace Greywood
             foreach(var t in c.models) Return(t);
             foreach(var p in c.props)
             {
-                ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);
+                ReleaseFortInterior(p);ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);
                 if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -293,7 +294,7 @@ namespace Greywood
             if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
-            DressMilitaryCompound(c);DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);return c;
+            DressMilitaryCompound(c);DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);DressFortInteriors(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
         // so tiled landmarks don't visually cover the stairs with a floating floor.
