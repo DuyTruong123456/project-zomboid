@@ -168,6 +168,7 @@ namespace Greywood
         public string Construct(Installation s,string action)
         {
             if(action==BraceAction)return BracePalisade(s);
+            if(action==ReclaimAction)return ReclaimStructure(s);
             if(!AtCamp || !Current.sites.Contains(s) || Combat)return "Return to a safe camp";
             if(action=="Work" && s.work>0)
             {

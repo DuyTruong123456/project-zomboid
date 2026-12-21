@@ -52,5 +52,23 @@ public static class PalisadeBracingChecks
         At(braced,-4.6f,-7);braced.locker.Add(Item.Parts,1);
         Need(braced.Construct(bonus,"Repair")=="Repaired"&&bonus.hp==140&&bonus.braced,"existing finite repair preserves structural maximum");
     }
-    public static void Run(){Paid();Wave();Console.WriteLine("Palisade bracing: actual valid construction and approach, atomic resources, one-time +40 structural health, unchanged route and original upgrade/real wave damage/repair passed");}
+    public static void Reclaim()
+    {
+        var g=Built(out var fence);int wood=g.locker.Count(Item.Wood),points=g.MissionSkillPoints,xp=g.SkillXP(PlayerSkill.Workshop);
+        float time=g.MealNow;At(g,0,0);
+        Need(g.ReclaimStructure(fence)=="Stand beside the actual structure"&&g.camp.sites.Contains(fence),"remote no mutation");
+        At(g,-4.6f,-7);fence.raidRecoveryPending=true;Need(g.ReclaimStructure(fence)=="Finish the raid recovery first","cannot erase pending real repair");fence.raidRecoveryPending=false;
+        var worker=g.camp.people[0];worker.joined=true;worker.homeId=g.camp.id;worker.bay=fence.bay;
+        Need(g.ReclaimStructure(fence)=="Reassign the structure's workers first","assigned resident blocks removal");worker.bay=-1;worker.joined=false;
+        g.locker.limit=g.locker.Load;Need(g.ReclaimStructure(fence)=="Free locker space"&&g.locker.Count(Item.Wood)==wood&&g.MealNow==time,"full storage atomically rejects");
+        g.locker.limit=90;
+        Need(g.ReclaimStructure(fence)=="Structure reclaimed • 1 plank"&&!g.camp.sites.Contains(fence)&&g.locker.Count(Item.Wood)==wood+1&&g.MealNow==time+10,"actual finite refund and physical deletion");
+        Need(g.MissionSkillPoints==points&&g.SkillXP(PlayerSkill.Workshop)==xp&&g.ReclaimStructure(fence)=="Choose a built raised bed or palisade","no payout/duplicate");
+        At(g,-2,-6);var bed=new Installation{kind=Facility.Garden,bay=0};
+        Need(g.PlaceSite(bed).StartsWith("Materials committed"),"actual reused freed placement bay");g.Construct(bed,"Work");g.Construct(bed,"Work");
+        At(g,-4.6f,-7);bed.crop=1;Need(g.ReclaimStructure(bed)=="Harvest or clear the crop first","actual planted crop protected");bed.crop=-1;bed.hp=0;
+        wood=g.locker.Count(Item.Wood);time=g.MealNow;Need(g.ReclaimStructure(bed)=="Wreck cleared • no reusable wood"&&!g.camp.sites.Contains(bed)&&g.locker.Count(Item.Wood)==wood&&g.MealNow==time+10,"real damaged structure clears with no free plank");
+        Console.WriteLine("Reclaim: actual finite construction refund, freed bay, crop/crew/raid/remote/full locker exclusions, no duplicate payout");
+    }
+    public static void Run(){Paid();Wave();Reclaim();Console.WriteLine("Palisade bracing: actual valid construction and approach, atomic resources, one-time +40 structural health, unchanged route and original upgrade/real wave damage/repair passed");}
 }

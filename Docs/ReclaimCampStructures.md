@@ -1,0 +1,3 @@
+# Reclaim camp garden and palisade layouts
+
+A player can locally dismantle a completed empty raised bed or palisade in a safe camp. A structure at least half intact returns one plank into the actual locker; a wreck returns none. No refund for rank or bracing, no XP or quest points, ten minutes and ordinary work noise. Crops, workers, outstanding raid-repair obligations, occupied footprints, distant/blocked approaches, nearby threats and full locker prevent the action without mutation. The actual bay/collision is released for a different arrangement. Storage, generators, named story facilities, and all other structures are protected from this first feature.

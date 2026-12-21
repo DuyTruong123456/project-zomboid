@@ -47,6 +47,22 @@ public sealed class PalisadeBracingTests
         var legacy=JsonUtility.FromJson<Installation>("{\"kind\":5,\"hp\":100,\"rank\":1}");
         Assert.False(legacy.braced);Assert.AreEqual(100,legacy.MaxHealth);
     }
+    [Test] public void ReclaimedBayAndFiniteRefundSurviveActualSave()
+    {
+        var g=Build(out var fence);int old=g.locker.Count(Item.Wood);float time=g.MealNow;
+        Assert.AreEqual("Structure reclaimed • 1 plank",g.Construct(fence,Expedition.ReclaimAction));
+        Assert.IsNull(g.camp.At(0));Assert.AreEqual(old+1,g.locker.Count(Item.Wood));Assert.AreEqual(time+10,g.MealNow,.01f);
+        Assert.AreEqual("Choose a built raised bed or palisade",g.ReclaimStructure(fence));
+        string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.IsNull(copy.camp.At(0));Assert.AreEqual(old+1,copy.locker.Count(Item.Wood));
+            At(copy,-2,-6);Assert.AreEqual("",copy.CheckSite(new Installation{kind=Facility.Garden,bay=0}));
+        } finally {File.Delete(path);}
+        foreach(string key in new[]{"Reclaim • 1 plank • 10 min","Clear wreck • 10 min","Structure reclaimed • 1 plank","Wreck cleared • no reusable wood"})
+            Assert.AreNotEqual(key,FieldLocalization.Translate(key,true));
+    }
     [Test] public void BilingualLabelsAndRenderedStateAreStable()
     {
         foreach(string key in new[]{"Already cross-braced","Cross-bracing installed","Stand beside the actual palisade","Clear the approach to the palisade","Need 2 planks and 1 scrap","Cross-bracing • +40 structural HP","Brace • 2 planks + 1 scrap • 20 min"})

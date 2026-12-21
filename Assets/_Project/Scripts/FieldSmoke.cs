@@ -2476,6 +2476,15 @@ namespace Greywood
                 string path=Path.Combine(output,"palisade-bracing-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.camp.At(0).braced&&copy.camp.At(0).MaxHealth==140,"actual brace survives save");}finally{if(File.Exists(path))File.Delete(path);}
                 before=g.MealNow;Require(g.Construct(fence,Expedition.BraceAction)=="Already cross-braced"&&g.MealNow==before,"no duplicate improvement");
+                Show(ScreenMode.Camp);section=1;bay=0;yield return Capture("ActualPalisadeReclaimOptions",.12f);
+                prefs.vi=true;yield return Capture("ActualPalisadeReclaimVI",.12f);prefs.vi=old;
+                wood=g.locker.Count(Item.Wood);before=g.MealNow;
+                Require(g.Construct(fence,Expedition.ReclaimAction)=="Structure reclaimed • 1 plank"&&g.camp.At(0)==null&&g.locker.Count(Item.Wood)==wood+1&&g.MealNow==before+10,"actual finite reclaimed braced fence, no extra bracing refund");
+                Show(ScreenMode.Play);Present();yield return null;
+                Require(yard[0]==null&&!g.obstacles.Exists(o=>o.Overlaps(bounds.x,bounds.z)),"actual geometry and collision released");
+                yield return Capture("ActualReclaimedPalisadeSpace",.12f);
+                At(-2,-6);var garden=new Installation{kind=Facility.Garden,bay=0};
+                Require(g.CheckSite(garden)=="","real new garden placement now available");
                 Debug.Log("Palisade bracing smoke PASS: actual viable placement, bilingual cost, finite improvement, actual wood beams, unchanged footprint and save");inRun=false;Application.Quit();yield break;
             }
             if(seasonalGardenSmoke)

@@ -306,9 +306,15 @@ namespace Greywood
                         Text(x,555,475,block==""?"Cross-bracing • +40 structural HP":block,16,block==""?Green:Gold,31);
                         if(Button(x,596,475,"Brace • 2 planks + 1 scrap • 20 min",block=="",48,16))response=game.Construct(s,Expedition.BraceAction);
                     }
-                    if(Button(x,650,475,"Manage production",true,38,16))section=2;
+                    string reclaim=game.CheckReclaim(s);
+                    if(Button(x,650,275,game.ReclaimPlanks(s)>0?"Reclaim • 1 plank • 10 min":"Clear wreck • 10 min",reclaim=="",38,14))response=game.Construct(s,Expedition.ReclaimAction);
+                    if(Button(x+284,650,191,"Manage production",true,38,14))section=2;
                 }
-                else if(Button(x,586,475,"Manage production",true,54))section=2;
+                else
+                {
+                    if(Button(x,586,475,"Manage production",true,54))section=2;
+                    if(s.kind==Facility.Garden&&Button(x,650,475,game.ReclaimPlanks(s)>0?"Reclaim • 1 plank • 10 min":"Clear wreck • 10 min",game.CheckReclaim(s)=="",38,16))response=game.Construct(s,Expedition.ReclaimAction);
+                }
             }
         }
         void Pantry(float x)
