@@ -76,7 +76,7 @@ namespace Greywood
                 Put(Fixture.Lamp,s*(w-.52f),split-.66f);
             }
             Put(Fixture.Stairs,w-1.6f,upper?split-1.13f:1.06f-d,Campus==Mall?(upper?"Down escalator":"Up escalator"):null);
-            Put(Fixture.Note,-w+.19f,-d+1.3f,upper?"Shift log":"Entry register",height:1.2f,yaw:90);
+            Put(Fixture.Note,-w+.19f,-d+1.3f,upper?(Campus==Mall?Expedition.MaintenanceTrainingNote:"Shift log"):"Entry register",height:1.2f,yaw:90);
             Put(Fixture.Panel,w-.19f,-d+1.5f,"East breaker",height:1.25f,yaw:-90).state.on=Campus==School;
             clue=Campus switch{
                 School=>"Final roll call • Class 2B is barricaded. The key is in the principal's file downstairs.",

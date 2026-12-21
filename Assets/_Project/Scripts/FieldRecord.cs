@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -76,14 +76,15 @@ namespace Greywood
             bool epilogue=game.RecoveryEpilogueActive,newEpilogue=epilogue&&!observedEpilogueOpen;
             bool reading=game.ReadingCornerActive,newReading=reading&&!observedReadingOpen;
             bool responseEngine=game.ResponseEngineActive,newResponse=responseEngine&&!observedResponseOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse)
+            bool pondSurvey=game.PondSurveyActive,newPond=pondSurvey&&!observedPondSurveyOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine;
-                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:newResponse?13:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -291,7 +292,9 @@ namespace Greywood
             rows.Add((readingState,"Maya's reading corner"));
             string responseState=game.ResponseEngineActive&&game.tracking==Expedition.ResponseEngineTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.ResponseEngineLabel;
             rows.Add((responseState,"Mateo's response engine"));
+            rows.Add((game.PondSurveyActive&&game.tracking==Expedition.PondSurveyTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.PondSurveyLabel,"Reedwater survey"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==14){PondSurveyNotebook(x);return;}
             if(chronicleChoice==13){ResponseEngineNotebook(x);return;}
             if(chronicleChoice==12){ReadingCornerNotebook(x);return;}
             if(chronicleChoice==11){RecoveryEpilogueNotebook(x);return;}
@@ -329,6 +332,16 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void PondSurveyNotebook(float x)
+        {
+            Text(x,402,410,"REEDWATER SURVEY",18,Gold,28);
+            Text(x,432,410,game.PondSurveyActive?game.PondSurveyObjective:game.PondSurveyLabel,17,Gold,35);
+            Text(x,470,405,game.PondSurveyInstruction,16,Ivory,118);
+            Text(x,588,405,Tr("Current water level")+" "+game.pondLevel.ToString("0.0")+(game.pondSurveyReading>0?"  •  "+Tr("Recorded water level")+" "+game.pondSurveyReading.ToString("0.0"):""),15,Green,30,localize:false);
+            if(game.PondSurveyReady&&Button(x,618,198,"File survey",true,33,15))game.Tell(game.FilePondSurvey());
+            if(game.PondSurveyActive&&Button(x,653,198,"Track",game.tracking==Expedition.PondSurveyTracking,48,16))game.TrackPondSurvey();
+            if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
+        }
         void ResponseEngineNotebook(float x)
         {
             Text(x,402,410,"MATEO'S RESPONSE ENGINE",18,Gold,28);
@@ -554,7 +567,7 @@ namespace Greywood
         void SkillsPanel(float x)
         {
             Text(x,116,472,Tr("Skill points available")+"    "+game.SkillPointsAvailable,23,Gold,34);
-            Text(x,148,472,Tr("Exploration")+" "+game.ExplorationSkillPoints+"  •  "+Tr("Missions")+" "+game.MissionSkillPoints+"  •  "+Tr("Spent")+" "+game.SkillPointsSpent,15,Green,30);
+            Text(x,148,472,Tr("Exploration")+" "+game.ExplorationSkillPoints+"  •  "+Tr("Missions")+" "+game.MissionSkillPoints+"  •  "+Tr("Training")+" "+game.TrainingSkillPoints+"  •  "+Tr("Spent")+" "+game.SkillPointsSpent,15,Green,30);
             if(skillLedgerRun!=game){skillLedgerRun=game;pointLedgerOpen=ledgerSpentOpen=practiceGuideOpen=false;skillLedgerPage=0;}
             if(Button(x,179,151,"Skill practice",!specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=pointLedgerOpen=practiceGuideOpen=false;}
             if(Button(x+160,179,151,"Specializations",specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=true;pointLedgerOpen=practiceGuideOpen=false;}
@@ -635,7 +648,7 @@ namespace Greywood
             const int pageSize=8;
             int pages=Mathf.Max(1,(claims.Count+pageSize-1)/pageSize);
             skillLedgerPage=Mathf.Clamp(skillLedgerPage,0,pages-1);
-            Text(x,261,472,Tr("Earned points")+"   "+game.SkillPointsEarned+"    •    "+Tr("Reward claims")+" "+claims.Count,19,Gold,35,localize:false);
+            Text(x,261,472,Tr("Earned points")+"   "+game.SkillPointsEarned+" / "+Expedition.MaximumSkillPoints+"    •    "+Tr("Reward claims")+" "+claims.Count,19,Gold,35,localize:false);
             int first=skillLedgerPage*pageSize;
             for(int i=first;i<Mathf.Min(first+pageSize,claims.Count);i++)
             {
@@ -649,7 +662,8 @@ namespace Greywood
             if(skillLedgerPage>0&&Button(x,620,136,"‹",false,38,22))skillLedgerPage--;
             Text(x+151,620,170,(skillLedgerPage+1)+" / "+pages,17,Gold,38,TextAnchor.MiddleCenter);
             if(skillLedgerPage+1<pages&&Button(x+336,620,136,"›",false,38,22))skillLedgerPage++;
-            Text(x,666,472,"Only earned claims appear here. Revisits and repeated reports do not grant more points.",16,Green,62);
+            Text(x,664,472,"Only earned claims appear. Revisits and repeated reports do not pay again.",14,Green,32);
+            Text(x,699,472,"Unique training notes earn one point each.",15,Gold,28);
         }
         void TalentPurchaseRow(float x,float y,TalentPath path,int rank,int cost)
         {

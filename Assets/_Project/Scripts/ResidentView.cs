@@ -27,12 +27,9 @@ namespace Greywood
             if((uint)origin>=SurvivorBackground.Count)origin=SurvivorOrigin.Morgan;
             if(appliedOrigin==(int)origin)return;
             UpdatePlayerWetLook(0);
-            appliedOrigin=(int)origin;SwitchOriginWear(origin);SwitchOriginHair(origin,false);ApplyOriginFace(origin);ApplyOriginPhysique(origin);
-            bool forest=OriginAppearance.Hooded(origin);
+            appliedOrigin=(int)origin;SwitchOriginWear(origin);SwitchOriginHair(origin,false);ApplyOriginFace(origin);ApplyOriginPhysique(origin);SwitchOriginOutfit(origin,false);
             foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
-                if(renderer.name=="Cloth_hoodie")renderer.gameObject.SetActive(forest);
-                if(renderer.name=="Cloth_jacket")renderer.gameObject.SetActive(!forest);
                 var mats=renderer.sharedMaterials;
                 for(int i=0;i<mats.Length;i++)
                 {
@@ -41,6 +38,7 @@ namespace Greywood
                     {
                         "Skin"=>OriginHeadAppearance.Skin(origin),
                         "Cloth_jacket" or "Cloth_hoodie"=>SurvivorBackground.Accent(origin),
+                        "Cloth_shirt"=>OriginOutfitAppearance.ShirtTint(origin),
                         "Cloth_jeans"=>OriginHeadAppearance.Jeans(origin),
                         "Hair_short04" or "Hair_short02" or "Hair_bob01"=>OriginHeadAppearance.HairTint(origin),
                         _=>-1
@@ -127,7 +125,7 @@ namespace Greywood
                 arms[i]=bones["upperarm"+side]; elbows[i]=bones["lowerarm"+side]; hands[i]=bones["hand"+side];
                 thighs[i]=bones["thigh"+side]; knees[i]=bones["calf"+side]; feet[i]=bones["foot"+side];toes[i]=bones["ball"+side];
             }
-            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);BuildOriginPhysique(bones);}
+            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);BuildOriginPhysique(bones);CacheOriginOutfit(bones);}
             if(type==0 && id>0)
             {
                 var wrap=GameObject.CreatePrimitive(PrimitiveType.Cylinder);wrap.name="Survivor field dressing";
@@ -438,6 +436,7 @@ namespace Greywood
             motion.enabled=true;
             motion.Sample();
             motion.enabled=false;
+            UpdateOriginOutfit(world.gear[1]>0,wardrobePreview);
             // The clothing selector uses the actual animated survivor's relaxed
             // idle mesh, not the generic gameplay weapon-ready stance.
             if(wardrobePreview&&originWear!=null)
@@ -445,7 +444,7 @@ namespace Greywood
                 body.localRotation=Quaternion.identity;body.localPosition=Vector3.zero;
                 foreach(var gearView in new[]{weapon,axe,pistol,rifle,knife,spear,hammer,helmet,pack})
                     if(gearView)gearView.gameObject.SetActive(false);
-                UpdateOriginHairHelmet(false);return;
+                UpdateOriginHairHelmet(false);RefreshOriginStraps(dt,true);return;
             }
             float collapse=Mathf.SmoothStep(0,1,fall);
             bool crawl=kind==4 || infected!=null && infected.crawler;
@@ -795,6 +794,7 @@ namespace Greywood
                     prop.position+=offset;
                 }
             }
+            RefreshOriginStraps(dt,false);
         }
     }
 }

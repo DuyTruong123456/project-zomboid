@@ -38,7 +38,7 @@ public sealed class OriginPhysiqueSceneTests
             for(int k=0;k<attachments[(int)origin].Length;k++)
             {
                 var part=attachments[(int)origin][k];var spec=OriginAppearance.Part(origin,k);
-                float shift=spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor):0;
+                float shift=spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor)+OriginOutfitAppearance.ForwardShift(OriginOutfitAppearance.Base(origin),spec.anchor):0;
                 Assert.That(Vector3.Distance(part.localPosition,rest[(int)origin][k]+axes[(int)origin][k]*shift),Is.LessThan(.0001f));
             }
             for(int i=0;i<renderers.Length;i++)
@@ -69,11 +69,11 @@ public sealed class OriginPhysiqueSceneTests
             for(int k=0;k<attachments[(int)origin].Length;k++)
             {
                 var part=attachments[(int)origin][k];var spec=OriginAppearance.Part(origin,k);
-                float shift=spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor):0;
+                float shift=spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor)+OriginOutfitAppearance.ForwardShift(OriginOutfitAppearance.Base(origin),spec.anchor):0;
                 Assert.That(Vector3.Distance(part.localPosition,rest[(int)origin][k]+axes[(int)origin][k]*shift),Is.LessThan(.0001f));
                 Assert.That(Vector3.Distance(root.position,part.position),Is.LessThan(2.2f));
             }
-            var garment=renderers[OriginAppearance.Hooded(origin)?2:1];
+            var garment=renderers.First(r=>r.name==OriginOutfitAppearance.MeshName(OriginOutfitAppearance.Base(origin)));
             var baked=new Mesh();var neutral=new Mesh();garment.BakeMesh(baked);
             for(int k=0;k<garment.sharedMesh.blendShapeCount;k++)garment.SetBlendShapeWeight(k,0);
             garment.BakeMesh(neutral);

@@ -93,8 +93,10 @@ namespace Greywood
             vz+=((right+up)*speed-vz)*t;
             if(speed>0 && TryWalkStairs((right-up)*.707107f,(right+up)*.707107f))
             {ResetFormationNavigation();WalkStairs(right,up,crouch,dt);TickStairAgents(dt);return;}
+            float surveyOldX=X,surveyOldZ=Z;
             if(CanMove(X+vx*dt,Z)) X+=vx*dt;
             if(CanMove(X,Z+vz*dt)) Z+=vz*dt;
+            PondSurveyWalk(surveyOldX,surveyOldZ);
             if(Kit && Home && !Open) Done=true;
             float follow=1-(float)Math.Exp(-7*dt);
             CameraX+=(X-CameraX)*follow;

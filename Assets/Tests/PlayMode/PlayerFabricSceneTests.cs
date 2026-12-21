@@ -21,7 +21,7 @@ public sealed class PlayerFabricSceneTests
         foreach(SurvivorOrigin origin in Enum.GetValues(typeof(SurvivorOrigin)))
         {
             look.Invoke(player,new object[]{origin});wet.Invoke(player,new object[]{0f});
-            var garment=root.GetComponentsInChildren<SkinnedMeshRenderer>(true).First(r=>r.name==(OriginAppearance.Hooded(origin)?"Cloth_hoodie":"Cloth_jacket"));
+            var garment=root.GetComponentsInChildren<SkinnedMeshRenderer>(true).First(r=>r.name==OriginOutfitAppearance.MeshName(OriginOutfitAppearance.Base(origin)));
             var mat=garment.sharedMaterial;var shared=mat.GetColor("_BaseColor");
             var dry=new MaterialPropertyBlock();garment.GetPropertyBlock(dry,0);
             Color baseline=dry.isEmpty?shared:dry.GetColor("_BaseColor");

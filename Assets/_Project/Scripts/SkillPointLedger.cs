@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum SkillLedgerKind { District, Landmark, Mission, FieldReport, Personal, Talent }
+    public enum SkillLedgerKind { District, Landmark, Mission, FieldReport, Personal, Talent, Training }
     public readonly struct SkillLedgerEntry
     {
         public readonly SkillLedgerKind Kind;
@@ -13,7 +13,7 @@ namespace Greywood
         {
             SkillLedgerKind.District=>"Discovered district",SkillLedgerKind.Landmark=>"Discovered landmark",
             SkillLedgerKind.Mission=>"Completed mission",SkillLedgerKind.FieldReport=>"Filed field report",
-            SkillLedgerKind.Personal=>"Personal report",_=>"Talent rank"
+            SkillLedgerKind.Personal=>"Personal report",SkillLedgerKind.Training=>"Studied training notes",_=>"Talent rank"
         };
     }
     public sealed partial class Expedition
@@ -44,6 +44,7 @@ namespace Greywood
                 rows.Add(new SkillLedgerEntry(SkillLedgerKind.FieldReport,FieldLeadName(RangerLead+i),1));
             if(skillPersonalStoryRewarded)
                 rows.Add(new SkillLedgerEntry(SkillLedgerKind.Personal,HasPersonalStory?PersonalStoryTitle:"Personal story completed",3));
+            AppendTrainingLedger(rows);
             return rows;
         }
         static string MissionClaimTitle(int index)

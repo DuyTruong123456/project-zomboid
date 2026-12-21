@@ -97,6 +97,7 @@ namespace Greywood
             if(g.BatteryRadio(this)&&!s.on)yield return "Start battery lure";
             if(kind is Fixture.Chair or Fixture.Sofa or Fixture.Table or Fixture.Box)
             {yield return "Move";yield return "Dismantle";}
+            if(g.TrainingNoteAvailable(this))yield return "Study training notes";
             yield return "Inspect";
         }
     }
@@ -163,7 +164,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestoreSkillPoints();RestoreRadioLure();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestoreSkillPoints();RestoreRadioLure();return true;
         }
         void ApplyLegacySites()
         {
@@ -266,7 +267,7 @@ namespace Greywood
                 if(!rooms.Contains(room))rooms.Add(room);
                 if(scares && inside.Split)CheckHouse(inside);
             }
-            ReedwaterTravel();HikerTravel();
+            ReedwaterTravel();CheckPondSurvey();HikerTravel();
             RainbreakTravel();FoxgloveTravel();RailYardTravel();TradeTravel(dt);
             DuskWatchTravel(dt);ProcessionTravel();ShadeTravel();MireTravel();WildlifeTravel();
             ObserveExplorationSkillPoints();
@@ -324,6 +325,7 @@ namespace Greywood
                 case "Release":ReleaseLock(o);return;
                 case "Isolate alarm":IsolateAlarm(o);return;
                 case "Test freight signal":TestRailSignal(o);return;
+                case "Study training notes":StudyTrainingNote(o);return;
                 case "Inspect":
                     FieldLeadInspect(o);PersonalStoryInspect(o);
                     if(RainbreakClue(o) || InspectAlarm(o) || ReadFoxglove(o) || ReadRailManifest(o))return;

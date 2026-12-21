@@ -75,3 +75,6 @@ The six origin models now have their own fitted physiques and outfit shapes. In 
 
 ### Crafted County
 Mateo's optional response-engine request appears after the real fire station rescue and safe local introduction. Repair the existing engine using actual tools and parts, drive it at least eight meters and park at the settlement to report. Eligible local workers now take a finite water break at actual accessible storage. Nutrition ranks in **Specializations** improve fresh prepared meals, not stale or canned food. The point ledger lists all six talent paths.
+
+### Rain and Knowledge
+Mara and Inez now have distinctly fitted shirts; an actual equipped coat shows an outer jacket. A local rain-swollen Reedwater survey asks you to physically walk the boardwalk both ways and file your measurement at the ranger cabin. Workers with real hunger can take a shared meal break at accessible storage, each consuming their own finite food. Look for the **Study training notes** interaction at three unique authored market/mall/observation notes after safely discovering them: each takes eight game minutes and earns exactly one permanent skill point. See these in the Training category of the earned point ledger.

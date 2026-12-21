@@ -94,13 +94,7 @@ namespace Greywood
             bool fieldRest=FieldRestSafe(p);p.fatigue=Math.Max(0,p.fatigue+hours*(fieldRest?-6:off?(remote||ShelteredRest(p)?-8:-4):3));
             if(p.homeId==Current.id && p.joined && !p.team && p.Gap(Current.X,Current.Z)<17)
             {
-                if(p.hunger>=50)
-                {
-                    int meal=Stores.OldestMealSlot();
-                    if(meal>=0){p.hunger=Math.Max(0,p.hunger-(Stores.MealFresh(meal,MealNow)?60:20));Stores.RemoveAt(meal);}
-                    else if(Stores.Take(Item.Food))p.hunger-=40;
-                    else if(Stores.Take(Item.Apple)){p.hunger-=18;p.thirst=Math.Max(0,p.thirst-7);}
-                }
+                if(p.hunger>=50&&!DeferLocalMeal(p,remote))EatCommunityFood(p);
                 if(p.thirst>=50&&!DeferLocalWater(p,remote))DrinkCommunityWater(p);
             }
             bool hungry=p.hunger>=82 || p.thirst>=82;

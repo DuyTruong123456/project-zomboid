@@ -55,6 +55,7 @@ namespace Greywood
             if(id==Market)
             {
                 clue="Manager's log • The loading crew shut off the cold store. Restore power and pull the stockroom release.";
+                Find(Fixture.Note).label=Expedition.ColdStoreTrainingNote;
                 Find(Fixture.Panel).state.on=false;
                 foreach(int side in new[]{-1,1})
                     walls.Add(new Block(x+side*(w*.5f+.5f),z+2.71f,w-1,.18f));

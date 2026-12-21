@@ -11,6 +11,8 @@ namespace Greywood
         public Material BaseFinish=>paint;
         public Material HealthyHair(string name)=>Surface(name,0);
         readonly Dictionary<OriginAccessoryStyle,Mesh> originAccessoryMeshes=new();
+        readonly List<Mesh> originFittedMeshes=new();
+        public Mesh CreateOriginFittedMesh(string name){var m=new Mesh{name=name};originFittedMeshes.Add(m);return m;}
         public Mesh OriginWearMesh(OriginAccessoryStyle style)
         {
             if(!originAccessoryMeshes.TryGetValue(style,out var mesh))
@@ -202,6 +204,8 @@ namespace Greywood
         {
             foreach(var m in finishes.Values) Object.Destroy(m);
             foreach(var mesh in originAccessoryMeshes.Values)if(mesh)Object.Destroy(mesh);
+            foreach(var mesh in originFittedMeshes)if(mesh)Object.Destroy(mesh);
+            originFittedMeshes.Clear();
         }
     }
 }

@@ -42,7 +42,8 @@ namespace Greywood
         static int Mask(int count)=>(1<<count)-1;
         public int ExplorationSkillPoints=>Bits(skillPointDistricts&DistrictRewardMask)+Bits(skillPointLandmarks&Mask(SkillLandmarks.Length));
         public int MissionSkillPoints=>2*Bits(skillPointMissions&Mask(MissionRewardCount))+Bits(skillPointLeads&Mask(LeadRewardCount))+(skillPersonalStoryRewarded?3:0);
-        public int SkillPointsEarned=>ExplorationSkillPoints+MissionSkillPoints;
+        public int SkillPointsEarned=>ExplorationSkillPoints+MissionSkillPoints+TrainingSkillPoints;
+        public static int MaximumSkillPoints=>Bits(DistrictRewardMask)+SkillLandmarks.Length+2*MissionRewardCount+LeadRewardCount+3+TrainingNoteCount;
         public int TalentRank(PlayerSkill kind)=>(uint)kind<3?TalentRank((TalentPath)kind):0;
         public int TalentRank(TalentPath kind)=>skillPointTalents!=null&&(uint)kind<TalentPathCount&&(uint)kind<skillPointTalents.Length
             ?Math.Max(0,Math.Min(MaximumTalentRank,skillPointTalents[(int)kind])):0;
@@ -156,6 +157,7 @@ namespace Greywood
             skillPointLandmarks&=Mask(SkillLandmarks.Length);
             skillPointMissions&=Mask(MissionRewardCount);
             skillPointLeads&=Mask(LeadRewardCount);
+            skillPointTraining&=Mask(TrainingNoteCount);
             if(skillPointTalents==null)skillPointTalents=new int[TalentPathCount];
             else if(skillPointTalents.Length!=TalentPathCount)Array.Resize(ref skillPointTalents,TalentPathCount);
             for(int i=0;i<TalentPathCount;i++)skillPointTalents[i]=Math.Max(0,Math.Min(MaximumTalentRank,skillPointTalents[i]));

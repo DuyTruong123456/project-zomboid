@@ -44,6 +44,7 @@ namespace Greywood
                     var mesh=piece.AddComponent<MeshFilter>();
                     var style=OriginAccessoryAppearance.Style(spec);
                     mesh.sharedMesh=art.OriginWearMesh(style);
+                    PrepareOriginStrap(art,origin,k,t,mesh);
                     var renderer=piece.AddComponent<MeshRenderer>();
                     renderer.sharedMaterials=new[]{art.OriginWearMaterial(style),art.BaseFinish};
                     renderer.shadowCastingMode=OriginAccessoryAppearance.CastsShadow(style)?ShadowCastingMode.On:ShadowCastingMode.Off;
@@ -80,7 +81,7 @@ namespace Greywood
             {
                 var part=originWear[i][k];if(!part)continue;
                 var spec=OriginAppearance.Part((SurvivorOrigin)i,k);
-                float shift=i==appliedOrigin&&spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor):0;
+                float shift=i==appliedOrigin&&spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor)+OriginOutfitAppearance.ForwardShift(ActiveUpperGarment,spec.anchor):0;
                 part.localPosition=originWearRest[i][k]+originWearForward[i][k]*shift;
             }
         }
