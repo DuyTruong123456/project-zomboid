@@ -84,3 +84,6 @@ Mara's tied-back hair and Mara/Inez's fitted adult forms are actual animated mod
 
 ### Living Memories
 Earn Workshop rank three through actual repairs/construction practice to unlock **Expert mending** at a safe work surface; one cloth and eight game minutes restore up to 50 condition. Moving furniture exposes original worn floor footprints. After restoring the Regent projection, inspect the last screening note and rest at the original auditorium; report whether the actual lights remain lit or dark. Listener infected may briefly turn toward faint or muffled sounds before moving to investigate.
+
+### Human Stories
+Character close-ups use the new actual adult facial shapes and healthy eyes. Existing named residents now have individualized fitted clothes, hair and higher-resolution real crew portraits. Eligible civilian workers may briefly take actual accessible cover from a visible threat, then resume duty. After rescuing Linh, build a garden, grow and harvest real crops and meet her safely to report; optional replant consumes an actual seed. Generator service indicator/exhaust reflects real fuel and operational condition.

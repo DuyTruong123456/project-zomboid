@@ -94,11 +94,16 @@ namespace Greywood
             var lens=new GameObject("Crew portrait").AddComponent<Camera>();
             lens.orthographic=true;lens.orthographicSize=.49f;
             lens.clearFlags=CameraClearFlags.SolidColor;lens.backgroundColor=Tint(0x464f41);
-            faces[index]=new RenderTexture(128,176,24);lens.targetTexture=faces[index];
+            int w=economy||Application.isMobilePlatform?128:256;
+            faces[index]=new RenderTexture(w,w*11/8,24){name="Actual resident portrait "+index,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};lens.targetTexture=faces[index];
             yield return null;
-            actor.FramePortrait(lens,22+index);
-            yield return new WaitForEndOfFrame();
-            lens.enabled=false;lens.targetTexture=null;Destroy(lens.gameObject);
+            var originalLayers=actor.FramePortrait(lens,22+index,captureLayers:true,faceDetail:true);
+            try{yield return new WaitForEndOfFrame();}
+            finally
+            {
+                foreach(var layer in originalLayers)if(layer.Key)layer.Key.layer=layer.Value;
+                if(lens){lens.enabled=false;lens.targetTexture=null;Destroy(lens.gameObject);}
+            }
         }
         void DrawCommunity(float dt)
         {
@@ -107,7 +112,7 @@ namespace Greywood
             {
                 drawnCamp=c;previewKey=-1;
                 foreach(var actor in neighbors)actor?.Reset();
-                for(int i=0;i<yard.Length;i++){if(yard[i])Destroy(yard[i].gameObject);yard[i]=null;}
+                for(int i=0;i<yard.Length;i++){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;if(yard[i])Destroy(yard[i].gameObject);yard[i]=null;}
             }
             bool local=game.level==0 && game.Range(0,0)<31 && (inRun || smoke);
             if(local && !standpipe)
@@ -132,16 +137,20 @@ namespace Greywood
               for(int i=offset;i<offset+18;i++)
               {
                 var s=owner.At(i-offset);
-                if(s==null){if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
+                if(s==null){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
                 int key=(int)s.kind*10000+s.rank*1000+(s.Ready?100:0)+(s.kind==Facility.Collector?6*owner.raw/owner.Tank:s.Stage*10+s.crop);
                 key+=CampConstructionAppearance.VisualKey(s,economy);
                 if(s==game.MercyClinicStation)key+=1000000+(game.mercyClinicPending?1000000:0)+(owner.stores.Count(Item.Bandage)>0?2000000:0)+(owner.stores.Count(Item.Antiseptic)>0?4000000:0);
                 if(nearby && (!yard[i] || yardShape[i]!=key))
                 {
+                    ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;
                     if(yard[i]){yard[i].gameObject.SetActive(false);Destroy(yard[i].gameObject);}
                     yard[i]=FacilityModel(s,false,owner);yardShape[i]=key;
+                    if(s.kind==Facility.Generator&&s.Ready)
+                        yardGeneratorDetails[i]=BuildGeneratorService(yard[i],yard[i].Find("portable_generator group"),owner.id*31+s.bay);
                 }
                 if(yard[i])yard[i].gameObject.SetActive(nearby);
+                UpdateGeneratorService(yardGeneratorDetails[i],GeneratorServiceAppearance.CampLook(s,owner),nearby);
               }
             }
             for(int i=0;i<c.people.Count;i++)

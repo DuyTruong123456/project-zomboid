@@ -12,7 +12,7 @@ namespace Greywood
             public Transform[] oldBones,newBones;
             public Transform oldRoot,newRoot;
             public Bounds oldBounds,newBounds;
-            public readonly int[] indices={-1,-1,-1};
+            public readonly int[] indices={-1,-1,-1,-1};
         }
         FaceMesh[] faceMeshes;
         public int OriginFaceMeshCount=>faceMeshes?.Length??0;
@@ -46,21 +46,37 @@ namespace Greywood
                 for(int i=0;i<source.sharedMesh.blendShapeCount;i++)
                 {
                     string actual=source.sharedMesh.GetBlendShapeName(i);
-                    for(int p=0;p<3;p++)
+                    for(int p=0;p<OriginFaceGeometry.ShapeCount;p++)
                     {
                         string shape=OriginFaceGeometry.Shape(p);
                         if(actual==shape||actual.EndsWith("."+shape,StringComparison.Ordinal))mesh.indices[p]=i;
                     }
                 }
-                // Body must contain all three real shapes. Eyes may have no
-                // narrow/broad displacement by design; Weathered must align.
-                if((part=="Body"&&(mesh.indices[0]<0||mesh.indices[1]<0||mesh.indices[2]<0))||
+                // Body must contain all four shapes; eyes and brows must
+                // align with both weathered and adult fit, even where older
+                // narrow/broad shapes have no displacement.
+                if(mesh.indices[3]<0||(part=="Body"&&(mesh.indices[0]<0||mesh.indices[1]<0||mesh.indices[2]<0))||
                     (part!="Body"&&mesh.indices[2]<0))return;
                 matches.Add(mesh);
             }
             // Fail closed if ANY matching component is missing. No partial head
             // deformation that could misalign eyes or eyebrows.
             faceMeshes=matches.ToArray();
+        }
+        void ApplyHealthyEyeFinish(ArtLibrary art)
+        {
+            if(kind!=0)return;
+            foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(renderer.name!="Eyes")continue;
+                var materials=renderer.sharedMaterials;bool changed=false;
+                for(int i=0;i<materials.Length;i++)
+                {
+                    var finish=art.HealthyEyeFinish(materials[i].name);
+                    if(finish){materials[i]=finish;changed=true;}
+                }
+                if(changed)renderer.sharedMaterials=materials;
+            }
         }
         void ApplyOriginFace(SurvivorOrigin origin)
         {

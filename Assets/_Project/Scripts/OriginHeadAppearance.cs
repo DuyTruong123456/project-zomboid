@@ -29,6 +29,11 @@ namespace Greywood
         public static float FabricGloss(string material,float baseline)=>material switch {
             "Cloth_jacket" or "Cloth_hoodie"=>.13f,"Cloth_jeans" or "Cloth_shirt" or "Cloth_tshirt"=>.10f,
             "Cloth_boots"=>.24f,_=>baseline};
+        public static int IrisTint(SurvivorOrigin origin)=>origin switch {
+            SurvivorOrigin.ClinicAide=>0x98805a,SurvivorOrigin.Projectionist=>0x795340,
+            SurvivorOrigin.RailTechnician=>0x68513b,SurvivorOrigin.ForestSurveyor=>0x7b8c87,
+            SurvivorOrigin.FireResponder=>0x656d76,_=>-1};
+        public static float NormalStrength(string material,SurvivorOrigin origin)=>material=="Skin"&&(origin==SurvivorOrigin.ClinicAide||origin==SurvivorOrigin.Projectionist)?.60f:NormalStrength(material);
         public static float NormalStrength(string material)=>material switch {
             "Skin"=>.93f,"Cloth_jacket" or "Cloth_jeans" or "Cloth_boots"=>1.04f,_=>.80f};
         public static string MeshName(OriginHairStyle style)=>style switch {

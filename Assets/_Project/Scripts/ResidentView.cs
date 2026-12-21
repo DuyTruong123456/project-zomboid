@@ -37,6 +37,7 @@ namespace Greywood
                     string name=mats[i].name;int color=name switch
                     {
                         "Skin"=>OriginHeadAppearance.Skin(origin),
+                        "Iris"=>OriginHeadAppearance.IrisTint(origin),
                         "Cloth_jacket" or "Cloth_hoodie"=>SurvivorBackground.Accent(origin),
                         "Cloth_shirt"=>OriginOutfitAppearance.ShirtTint(origin),
                         "Cloth_jeans"=>OriginHeadAppearance.Jeans(origin),
@@ -49,7 +50,7 @@ namespace Greywood
                     Color palette=color<0?mats[i].GetColor("_BaseColor"):(Color)new Color32((byte)(color>>16),(byte)(color>>8),(byte)color,255);
                     block.SetColor("_BaseColor",palette);
                     if(fabric)block.SetFloat("_Smoothness",OriginHeadAppearance.FabricGloss(name,mats[i].GetFloat("_Smoothness")));
-                    if(mats[i].IsKeywordEnabled("_NORMALMAP"))block.SetFloat("_BumpScale",OriginHeadAppearance.NormalStrength(name));
+                    if(mats[i].IsKeywordEnabled("_NORMALMAP"))block.SetFloat("_BumpScale",OriginHeadAppearance.NormalStrength(name,origin));
                     if(name=="Skin")block.SetFloat("_Smoothness",.23f);
                     else if(name.StartsWith("Hair_"))block.SetFloat("_Smoothness",.24f);
                     renderer.SetPropertyBlock(block,i);
@@ -125,7 +126,8 @@ namespace Greywood
                 arms[i]=bones["upperarm"+side]; elbows[i]=bones["lowerarm"+side]; hands[i]=bones["hand"+side];
                 thighs[i]=bones["thigh"+side]; knees[i]=bones["calf"+side]; feet[i]=bones["foot"+side];toes[i]=bones["ball"+side];
             }
-            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);BuildOriginPhysique(bones);CacheOriginOutfit(bones);}
+            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);BuildOriginPhysique(bones);CacheOriginOutfit(bones);ApplyHealthyEyeFinish(art);}
+            else if(type==0)BuildNeighborLook(art,bones,id);
             if(type==0 && id>0)
             {
                 var wrap=GameObject.CreatePrimitive(PrimitiveType.Cylinder);wrap.name="Survivor field dressing";

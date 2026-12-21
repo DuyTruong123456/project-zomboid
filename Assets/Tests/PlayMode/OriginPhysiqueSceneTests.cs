@@ -54,9 +54,9 @@ public sealed class OriginPhysiqueSceneTests
                 if(i==0)
                 {
                     var face=OriginFaceGeometry.Profile(origin);int faceCount=0;
-                    for(int k=0;k<r.sharedMesh.blendShapeCount;k++)for(int p=0;p<3;p++)if(Match(r.sharedMesh.GetBlendShapeName(k),OriginFaceGeometry.Shape(p)))
+                    for(int k=0;k<r.sharedMesh.blendShapeCount;k++)for(int p=0;p<OriginFaceGeometry.ShapeCount;p++)if(Match(r.sharedMesh.GetBlendShapeName(k),OriginFaceGeometry.Shape(p)))
                     {Assert.AreEqual(face.At(p)*100,r.GetBlendShapeWeight(k),.01f);faceCount++;}
-                    Assert.AreEqual(3,faceCount);
+                    Assert.AreEqual(OriginFaceGeometry.ShapeCount,faceCount);
                 }
             }
             if(profile.Original)continue;

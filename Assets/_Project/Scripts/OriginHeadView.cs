@@ -19,7 +19,7 @@ namespace Greywood
                 int n=0;foreach(var r in originHair)if(r&&r.gameObject.activeSelf)n++;return n;
             }
         }
-        void BuildOriginHead(ArtLibrary art,Dictionary<string,Transform> bones)
+        void BuildOriginHead(ArtLibrary art,Dictionary<string,Transform> bones,OriginHairStyle? only=null)
         {
             originHair=new SkinnedMeshRenderer[4];
             foreach(var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
@@ -30,7 +30,7 @@ namespace Greywood
             var prefab=Resources.Load<GameObject>("Art/Models/ResidentHealthyHair");
             void Rebind(GameObject source,OriginHairStyle style)
             {
-                if(!source||!originHair[0])return;
+                if(only.HasValue&&only.Value!=style||!source||!originHair[0])return;
                 SkinnedMeshRenderer src=null;
                 string name=OriginHeadAppearance.MeshName(style);
                 foreach(var r in source.GetComponentsInChildren<SkinnedMeshRenderer>(true))if(r.name==name){src=r;break;}
@@ -62,7 +62,11 @@ namespace Greywood
         void SwitchOriginHair(SurvivorOrigin origin,bool helmeted)
         {
             if(originHair==null)return;
-            var chosen=OriginHeadAppearance.Hair(origin);
+            SwitchHairStyle(OriginHeadAppearance.Hair(origin),helmeted);
+        }
+        void SwitchHairStyle(OriginHairStyle chosen,bool helmeted)
+        {
+            if(originHair==null)return;
             if(!originHair[(int)chosen])chosen=OriginHairStyle.Original;
             selectedHair=chosen;hairHelmet=helmeted;
             for(int i=0;i<originHair.Length;i++)if(originHair[i])
@@ -71,7 +75,8 @@ namespace Greywood
         void UpdateOriginHairHelmet(bool helmeted)
         {
             if(originHair==null||helmeted==hairHelmet)return;
-            SwitchOriginHair(appliedOrigin>=0?(SurvivorOrigin)appliedOrigin:SurvivorOrigin.Morgan,helmeted);
+            if(neighborLook.HasValue)SwitchHairStyle(neighborLook.Value.hair,helmeted);
+            else SwitchOriginHair(appliedOrigin>=0?(SurvivorOrigin)appliedOrigin:SurvivorOrigin.Morgan,helmeted);
         }
     }
 }

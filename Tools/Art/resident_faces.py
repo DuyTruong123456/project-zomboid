@@ -8,6 +8,9 @@ the actual source facial morph targets are used. Own conversion, no copied upstr
 import bpy as b
 import bmesh
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).parent))
+from adult_head_alignment import ADULT_SHAPE,ADULT_SOURCE,eye_centroid_offset,adult_head_point
 
 b.ops.wm.read_factory_settings(use_empty=True)
 b.ops.import_scene.gltf(filepath=str(Path.cwd()/"base_body_anim.glb"))
@@ -15,6 +18,7 @@ rig=b.data.objects["Armature"]
 for t in list(rig.animation_data.nla_tracks):rig.animation_data.nla_tracks.remove(t)
 rig.animation_data.action=None
 for p in rig.pose.bones:p.matrix_basis.identity()
+adult_offset=eye_centroid_offset(b,b.data.objects["Eyes"])
 for o in list(b.context.scene.objects):
     if o.type=="MESH" and o.name not in ("Body","Eyes","Eyebrows"):
         b.data.objects.remove(o,do_unlink=True)
@@ -26,6 +30,7 @@ profiles={
     "Face_Broad":{"face_jaw_width_incr":.58,"face_chin_incr":.38,"face_nose_width_incr":.53,"face_nose_length_decr":.30,"face_cheekbones_decr":.22,"face_mouth_width_incr":.28},
     "Face_Weathered":{"age_old":.32,"face_nose_length_incr":.45,"face_cheekbones_incr":.58,"face_eye_size_decr":.20,"face_jaw_width_decr":.20,"face_lips_decr":.24},
 }
+profiles[ADULT_SHAPE]=ADULT_SOURCE
 for o in list(b.context.scene.objects):
     if o.type!="MESH":continue
     if not o.data.shape_keys:raise RuntimeError("missing source morphs "+o.name)
@@ -50,7 +55,7 @@ for o in list(b.context.scene.objects):
         for dry,v in zip(baseline,src):
             t=max(0,min(1,(dry.z-1.33)/.12))
             t=t*t*(3-2*t)
-            target.append(dry.lerp(v,t))
+            target.append(adult_head_point(dry,v,adult_offset) if name==ADULT_SHAPE else dry.lerp(v,t))
         targets[name]=target
     o.shape_key_clear()
     for vertex,co in zip(o.data.vertices,baseline):vertex.co=co

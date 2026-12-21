@@ -8,6 +8,9 @@ the actual source face, physique and gender morph targets are used. Own conversi
 import bpy as b
 import bmesh
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).parent))
+from adult_head_alignment import ADULT_SHAPE,ADULT_SOURCE,eye_centroid_offset,adult_head_point
 
 b.ops.wm.read_factory_settings(use_empty=True)
 b.ops.import_scene.gltf(filepath=str(Path.cwd()/"base_body_anim.glb"))
@@ -15,6 +18,7 @@ rig=b.data.objects["Armature"]
 for t in list(rig.animation_data.nla_tracks):rig.animation_data.nla_tracks.remove(t)
 rig.animation_data.action=None
 for p in rig.pose.bones:p.matrix_basis.identity()
+adult_offset=eye_centroid_offset(b,b.data.objects["Eyes"])
 for o in list(b.context.scene.objects):
     if o.type=="MESH" and o.name!="Body":
         b.data.objects.remove(o,do_unlink=True)
@@ -36,6 +40,7 @@ profiles={
     "Face_Broad":{"face_jaw_width_incr":.58,"face_chin_incr":.38,"face_nose_width_incr":.53,"face_nose_length_decr":.30,"face_cheekbones_decr":.22,"face_mouth_width_incr":.28},
     "Face_Weathered":{"age_old":.32,"face_nose_length_incr":.45,"face_cheekbones_incr":.58,"face_eye_size_decr":.20,"face_jaw_width_decr":.20,"face_lips_decr":.24},
 }
+profiles[ADULT_SHAPE]=ADULT_SOURCE
 physiques={"Physique_Lean":{"weight_min":.65},"Physique_Stocky":{"weight_max":.65},"Physique_FittedAdult":{"gender_male":.77,"gender_female":.18,"muscle_max":.28}}
 fit_records={}
 fit_skin={}
@@ -82,7 +87,7 @@ for o in list(b.context.scene.objects):
                 def smooth(t):
                     t=max(0,min(1,t));return t*t*(3-2*t)
                 t=smooth((1.43-dry.z)/.15)*smooth((.53-abs(dry.x))/.14)*smooth((dry.z-.09)/.23)
-            target.append(dry.lerp(v,t))
+            target.append(adult_head_point(dry,v,adult_offset) if name==ADULT_SHAPE else dry.lerp(v,t))
         targets[name]=target
     # Record full pre-cut skin/clothing mesh, same topology for nearest
     # surface fit audits. Body geometry below garments is still removed for export.

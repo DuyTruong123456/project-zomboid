@@ -26,7 +26,7 @@ public sealed class OriginFaceSceneTests
         {
             set.Invoke(player,new object[]{origin});
             var expected=OriginFaceGeometry.Profile(origin);var active=(OriginFaceProfile)type.GetProperty("ActiveFace").GetValue(player);
-            Assert.AreEqual(expected.narrow,active.narrow);Assert.AreEqual(expected.broad,active.broad);Assert.AreEqual(expected.weathered,active.weathered);
+            Assert.AreEqual(expected.narrow,active.narrow);Assert.AreEqual(expected.broad,active.broad);Assert.AreEqual(expected.weathered,active.weathered);Assert.AreEqual(expected.adultSoft,active.adultSoft);
             Assert.AreSame(material,body.sharedMaterial);Assert.AreSame(originalAnimation,root.GetComponentInChildren<Animation>());
             if(expected.Original){Assert.AreSame(original,body.sharedMesh);continue;}
             Assert.AreNotSame(original,body.sharedMesh);Assert.GreaterOrEqual(body.sharedMesh.blendShapeCount,3);
@@ -36,12 +36,12 @@ public sealed class OriginFaceSceneTests
             {
                 string name=body.sharedMesh.GetBlendShapeName(k);
                 weights[k]=body.GetBlendShapeWeight(k);
-                for(int p=0;p<3;p++)if(name==OriginFaceGeometry.Shape(p)||name.EndsWith("."+OriginFaceGeometry.Shape(p),StringComparison.Ordinal))
+                for(int p=0;p<OriginFaceGeometry.ShapeCount;p++)if(name==OriginFaceGeometry.Shape(p)||name.EndsWith("."+OriginFaceGeometry.Shape(p),StringComparison.Ordinal))
                 {
                     Assert.AreEqual(expected.At(p)*100f,weights[k],.01f);activeCount++;
                 }
             }
-            Assert.AreEqual(3,activeCount);
+            Assert.AreEqual(OriginFaceGeometry.ShapeCount,activeCount);
             var deformed=new Mesh();var rest=new Mesh();body.BakeMesh(deformed);
             for(int k=0;k<weights.Length;k++)body.SetBlendShapeWeight(k,0);
             body.BakeMesh(rest);

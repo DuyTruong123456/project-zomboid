@@ -74,3 +74,5 @@ Verified/promoted Mac: role shirts and actual coat changes, true posed curved st
 - Individual Journeys: actual healthy tied-back hair, fitted adult geometry, condition-driven vehicle art, Weatherwise, Blackridge choice and fair transient trail investigation verified on Mac. 379 Unity tests and 121 native gameplay cases first-pass; next art pass corrects known close-up eye material fidelity.
 
 - Living Memories: fitted collar straps, earned expert repair, revealed residential floor wear, Regent vigil and bounded Listener orientation; 394 Unity tests and 126 native scenarios first-pass on verified Mac player.
+
+- Human Stories: true adult face/healthy eye correction and named residents, actual civilian cover, Linh real harvest and generator service details verified on Mac. 404 Unity tests and 131 native scenarios first-pass. Natural source eyelid motion and a more open Inez bob are the next separate candidate.

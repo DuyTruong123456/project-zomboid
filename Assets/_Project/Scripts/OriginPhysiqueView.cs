@@ -14,13 +14,13 @@ namespace Greywood
             public Bounds oldBounds,newBounds;
             public bool body;
             public readonly int[] physique={-1,-1,-1};
-            public readonly int[] face={-1,-1,-1};
+            public readonly int[] face={-1,-1,-1,-1};
         }
         PhysiqueMesh[] physiqueMeshes;
         public int OriginPhysiqueMeshCount=>physiqueMeshes?.Length??0;
         public OriginPhysiqueProfile ActivePhysique {get;private set;}
         // A separately imported healthy combined Body+five wardrobe mesh asset,
-        // with the same three facial Body morphs as the existing face asset.
+        // with the same four facial Body morphs as the existing face asset.
         // Swap only the actual player's renderers, never clothing/equipment
         // game items, bones, collision, IK, animations or NPC asset references.
         void BuildOriginPhysique(Dictionary<string,Transform> bones)
@@ -48,11 +48,11 @@ namespace Greywood
                 {
                     string actual=source.sharedMesh.GetBlendShapeName(i);
                     for(int j=0;j<OriginPhysiqueAppearance.ShapeCount;j++)if(Matches(actual,OriginPhysiqueAppearance.Shape(j)))item.physique[j]=i;
-                    if(item.body)for(int j=0;j<3;j++)if(Matches(actual,OriginFaceGeometry.Shape(j)))item.face[j]=i;
+                    if(item.body)for(int j=0;j<OriginFaceGeometry.ShapeCount;j++)if(Matches(actual,OriginFaceGeometry.Shape(j)))item.face[j]=i;
                 }
                 if(item.physique[0]<0||item.physique[1]<0||
                     (name!="Cloth_boots"&&item.physique[2]<0)||
-                    item.body&&(item.face[0]<0||item.face[1]<0||item.face[2]<0))return;
+                    item.body&&(item.face[0]<0||item.face[1]<0||item.face[2]<0||item.face[3]<0))return;
                 matches.Add(item);
             }
             // All six matching components or none. Never reshape skin without
@@ -85,7 +85,7 @@ namespace Greywood
                         // Identical face morph geometry in the combined new Body
                         // asset; existing brows/eyes remain on the face asset.
                         var face=OriginFaceGeometry.Profile(origin);
-                        for(int i=0;i<3;i++)r.SetBlendShapeWeight(part.face[i],face.At(i)*100);
+                        for(int i=0;i<OriginFaceGeometry.ShapeCount;i++)r.SetBlendShapeWeight(part.face[i],face.At(i)*100);
                     }
                 }
             ActivePhysique=profile;FitOriginWear(profile);

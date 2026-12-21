@@ -69,7 +69,7 @@ namespace Greywood
                     break;
                 case Duty.Farmer:
                     string result=s.soil<Seed.All[p.seed].soil && s.crop<0 && Stores.Count(Item.Herbs)>0?
-                        Tend(s,p.seed,"Feed"):Tend(s,p.seed,s.Stage==5?"Harvest":s.crop<0?"Plant":"Water");
+                        Tend(s,p.seed,"Feed",p,remote):Tend(s,p.seed,s.Stage==5?"Harvest":s.crop<0?"Plant":"Water",p,remote);
                     worked=result.StartsWith("Planted")||result.StartsWith("Watered")||result.StartsWith("Stored")||result.StartsWith("Composted");
                     break;
                 case Duty.Water:

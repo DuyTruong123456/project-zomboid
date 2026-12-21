@@ -1,0 +1,102 @@
+using System;
+namespace Greywood
+{
+    public sealed partial class Resident
+    {
+        // Short-lived response to an actually observed threat, not a new order.
+        [NonSerialized] public bool civilianCover;
+        [NonSerialized] public float civilianX,civilianZ,civilianUntil,civilianRetry;
+        [NonSerialized] public int civilianHome;
+        [NonSerialized] public Duty civilianDuty;
+    }
+    public sealed partial class Expedition
+    {
+        bool CivilianCoverEligible(Resident p,Settlement home)
+        {
+            return p.joined&&!p.team&&!p.escort&&!p.courier.Active&&!p.courier.HasCargo&&
+                !p.ride.Active&&!p.stair.Active&&p.level==0&&level==0&&home!=null&&home.claimed&&
+                p.job is Duty.Rest or Duty.Farmer or Duty.Builder or Duty.Cook&&
+                p.salvageLoad==0&&p.Gap(home.X,home.Z)<17&&Range(p.x,p.z)<33&&
+                p.hp>=85&&p.bleedRate==0&&p.woundSeverity<25&&CareReason(p)==null&&
+                !FireNear(p.x,p.z,ResidentHeatPlan);
+        }
+        void EndCivilianCover(Resident p)
+        {
+            if(p.civilianCover)p.civilianRetry=MealNow+8;
+            p.civilianCover=false;
+        }
+        bool CivilianSpot(Resident p,Settlement home,float x,float z)
+        {
+            if(!Free(x,z)||Distance(x,z,home.X,home.Z)>=17||Range(x,z)<.86f||
+               FireNear(x,z,ResidentHeatPlan)||HeatOnRoute(p.x,p.z,x,z,ResidentHeatPlan)||
+               !Clear(p.x,p.z,x,z,movement:true,padding:.29f)||(Car?.Contains(x,z,.44f)??false))return false;
+            foreach(var q in camp.people)
+                if(q!=p&&q.Active&&q.level==p.level&&!q.ride.Seated&&!q.stair.Active&&
+                   (q.Gap(x,z)<.9f||q.civilianCover&&Distance(q.civilianX,q.civilianZ,x,z)<.9f))return false;
+            return true;
+        }
+        bool TryCivilianCover(Resident p,Settlement home,float dt)
+        {
+            if(!CivilianCoverEligible(p,home)){EndCivilianCover(p);return false;}
+            if(p.civilianCover)
+            {
+                if(p.civilianHome!=home.id||p.civilianDuty!=p.job||MealNow>=p.civilianUntil||
+                   !CivilianSpot(p,home,p.civilianX,p.civilianZ))
+                {EndCivilianCover(p);return false;}
+                if(p.Gap(p.civilianX,p.civilianZ)>.48f)
+                {
+                    p.activity="Moving behind cover";
+                    Walk(p,p.civilianX,p.civilianZ,dt,.38f);
+                    if(p.activity=="Route blocked")EndCivilianCover(p);
+                }
+                else p.activity="Waiting behind cover";
+                return true;
+            }
+            if(MealNow<p.civilianRetry)return false;
+            Infected cue=null;float nearest=6;
+            foreach(var e in enemies)
+            {
+                if(e.hp<=0||e.zooHealthy||e.Hidden||e.level!=p.level||e.stair.Active)continue;
+                float gap=p.Gap(e.x,e.z);
+                if(gap>=nearest||gap<=2.6f||!VisualClear(p.x,p.z,e.x,e.z))continue;
+                nearest=gap;cue=e;
+            }
+            if(cue==null)return false;
+            // Search a small local fan away from the observed actor. Only
+            // accept real direct walkable cover that breaks sight from that
+            // observed point. Never route toward a hidden actor.
+            float a=(float)Math.Atan2(p.z-cue.z,p.x-cue.x),best=float.MaxValue;
+            float gx=p.x,gz=p.z;
+            for(int i=0;i<15;i++)
+            {
+                float angle=a+(i==0?0:((i+1)/2)*.23f*(i%2==0?1:-1));
+                for(int j=0;j<3;j++)
+                {
+                    float radius=1.6f+j*1.2f;
+                    float x=p.x+radius*(float)Math.Cos(angle),z=p.z+radius*(float)Math.Sin(angle);
+                    if(radius>=best||Distance(cue.x,cue.z,x,z)<nearest+.2f||!CivilianSpot(p,home,x,z)||
+                       VisualClear(cue.x,cue.z,x,z)||
+                       VisualClear(cue.x,cue.z,x-.49f*(float)Math.Cos(angle),z-.49f*(float)Math.Sin(angle)))continue;
+                    // The movement itself may not create an avoidably closer
+                    // encounter with another currently visible infected.
+                    bool unsafeSpot=false;
+                    foreach(var e in enemies)
+                        if(e.hp>0&&!e.zooHealthy&&!e.Hidden&&e.level==p.level&&!e.stair.Active&&
+                           p.Gap(e.x,e.z)<6&&VisualClear(p.x,p.z,e.x,e.z)&&
+                           Distance(e.x,e.z,x,z)<p.Gap(e.x,e.z)-.15f){unsafeSpot=true;break;}
+                    if(unsafeSpot)continue;
+                    best=radius;gx=x;gz=z;
+                }
+            }
+            p.civilianRetry=MealNow+8;
+            if(best==float.MaxValue)return false;
+            p.civilianCover=true;p.civilianHome=home.id;p.civilianDuty=p.job;
+            p.civilianX=gx;p.civilianZ=gz;p.civilianUntil=MealNow+12;
+            p.waitRoute=0;p.task=0;
+            CancelWaterBreak(p);
+            if(p.socialBuddy!=0)ClearSocial(p);
+            p.activity="Moving behind cover";Walk(p,gx,gz,dt,.38f);
+            return true;
+        }
+    }
+}

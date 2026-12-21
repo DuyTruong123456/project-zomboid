@@ -10,6 +10,39 @@ namespace Greywood
         readonly Material paint;
         public Material BaseFinish=>paint;
         public Material HealthyHair(string name)=>Surface(name,0);
+        readonly Dictionary<string,Material> healthyEyeFinishes=new();
+        // The pinned source Cornea is a translucent untextured outer shell.
+        // Its UV points directly to the black texture swatch; assigning the
+        // old opaque eye map to it physically hides the iris and sclera.
+        // All healthy opt-in actors share these separate materials; do not
+        // mutate the existing infected/NPC surface cache.
+        public Material HealthyEyeFinish(string name)
+        {
+            if(name!="Eye"&&name!="Iris"&&name!="Cornea")return null;
+            if(healthyEyeFinishes.TryGetValue(name,out var cached))return cached;
+            var source=name=="Cornea"?Resources.Load<Material>("Art/HealthyCornea"):Surface(name,0);
+            var m=new Material(source?source:paint){name=name,enableInstancing=true};
+            if(name=="Cornea")
+            {
+                m.SetTexture("_BaseMap",Texture2D.whiteTexture);m.SetColor("_BaseColor",new Color(1,1,1,.08f));
+                m.SetFloat("_Metallic",0);m.SetFloat("_Smoothness",.97f);
+                m.SetFloat("_Surface",1);m.SetFloat("_Blend",0);m.SetFloat("_AlphaClip",0);
+                m.SetFloat("_SrcBlend",(int)BlendMode.SrcAlpha);m.SetFloat("_DstBlend",(int)BlendMode.OneMinusSrcAlpha);
+                m.SetFloat("_SrcBlendAlpha",(int)BlendMode.One);m.SetFloat("_DstBlendAlpha",(int)BlendMode.OneMinusSrcAlpha);
+                m.SetFloat("_ZWrite",0);m.SetFloat("_Cull",(int)CullMode.Back);
+                m.DisableKeyword("_ALPHATEST_ON");m.DisableKeyword("_ALPHAPREMULTIPLY_ON");m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                m.SetOverrideTag("RenderType","Transparent");m.renderQueue=(int)RenderQueue.Transparent;
+                m.SetShaderPassEnabled("ShadowCaster",false);m.SetShaderPassEnabled("DepthOnly",false);
+                m.SetShaderPassEnabled("DepthNormals",false);
+            }
+            else
+            {
+                m.SetFloat("_Smoothness",name=="Eye"?.75f:.70f);
+                m.SetColor("_BaseColor",name=="Eye"?Color.white:ColorOf(0x6d4728));
+            }
+            healthyEyeFinishes[name]=m;return m;
+        }
+
         readonly Dictionary<OriginAccessoryStyle,Mesh> originAccessoryMeshes=new();
         readonly List<Mesh> originFittedMeshes=new();
         public Mesh CreateOriginFittedMesh(string name){var m=new Mesh{name=name};originFittedMeshes.Add(m);return m;}
@@ -205,6 +238,8 @@ namespace Greywood
         {
             foreach(var m in finishes.Values) Object.Destroy(m);
             foreach(var mesh in originAccessoryMeshes.Values)if(mesh)Object.Destroy(mesh);
+            foreach(var eye in healthyEyeFinishes.Values)if(eye)Object.Destroy(eye);
+            healthyEyeFinishes.Clear();
             foreach(var mesh in originFittedMeshes)if(mesh)Object.Destroy(mesh);
             originFittedMeshes.Clear();
         }
