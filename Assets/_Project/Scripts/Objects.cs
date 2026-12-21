@@ -369,10 +369,10 @@ namespace Greywood
                 case "Lock":case "Unlock":s.locked=!s.locked;break;
                 case "Open":case "Close":
                     if(s.open && o.Passage && Busy(o.Bounds)){Tell("Clear the opening");return;}
-                    s.open=!s.open;Noise(o.X,o.Z,5,"door");break;
-                case "Board":if(Busy(o.Bounds)){Tell("Step back first");return;}if(!bag.Take(Item.Wood)){Need("a plank");return;}s.boarded=true;s.barricadeIntegrity=100;Noise(o.X,o.Z,12,"knock");break;
+                    s.open=!s.open;ObserveCalderStationBay(o);Noise(o.X,o.Z,5,"door");break;
+                case "Board":if(Busy(o.Bounds)){Tell("Step back first");return;}if(!bag.Take(Item.Wood)){Need("a plank");return;}s.boarded=true;s.barricadeIntegrity=100;ObserveCalderStationBoard(o);Noise(o.X,o.Z,12,"knock");break;
                 case "Unboard":if(s.barricadeIntegrity>=50&&!bag.Add(Item.Wood)){Tell("Pack full");return;}s.boarded=false;break;
-                case "Reinforce":if(!bag.Take(Item.Wood)){Need("a plank");return;}s.barricadeIntegrity=Math.Min(100,s.barricadeIntegrity+50);Noise(o.X,o.Z,12,"knock");break;
+                case "Reinforce":if(!bag.Take(Item.Wood)){Need("a plank");return;}s.barricadeIntegrity=Math.Min(100,s.barricadeIntegrity+50);ObserveCalderStationBoard(o);Noise(o.X,o.Z,12,"knock");break;
                 case "Break":s.broken=true;s.locked=false;if(o.Passage)s.condition=0;Noise(o.X,o.Z,18,"glass");break;
                 case "Repair":if(o.Passage && Busy(o.Bounds))return;if(!bag.Take(Item.Parts)){Need("scrap");return;}s.broken=false;if(o.Passage)s.condition=100;break;
                 case "Refuel":if(!bag.Take(Item.Fuel)){Need("fuel");return;}s.fuel+=3;ObserveEliShiftFuel(o);break;
