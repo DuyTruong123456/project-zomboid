@@ -46,4 +46,38 @@ namespace Greywood
             Console.WriteLine("Nap: actual safe bed and sofa, finite clock/metabolism, wetness comfort, guarded unsafe/rested/thirst and unchanged tutorial passed");
         }
     }
+    public static class MoodChatChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Mood chat: "+why);}
+        public static Expedition Rescued()
+        {
+            var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;
+            for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+            void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);}
+            var p=g.camp.people[0];p.x=2;p.z=-8;p.level=0;At(2,-7);g.Recruit(p,"Talk");
+            while(g.bag.Take(Item.Water)){}g.bag.Add(Item.Water);
+            Need(g.Recruit(p,"Help")=="Ready to travel","actual paid help");
+            g.Recruit(p,"Follow");At(5,0);for(int i=0;i<180&&!p.joined;i++)g.Step(0,0,false,false,false,1f/30);
+            Need(p.joined&&p.RelationshipLevel==1,"actual physical escort arrival");
+            At(0,0);p.x=p.z=.8f;p.job=Duty.Rest;g.playerBoredom=75;
+            g.enemies.Clear();return g;
+        }
+        public static void Run()
+        {
+            var g=Rescued();var p=g.camp.people[0];float time=g.MealNow;
+            p.job=Duty.Farmer;Need(!g.MoodChatAvailable(p)&&g.ChatForComfort(p).StartsWith("Find")&&g.MealNow==time,"busy worker refused");
+            p.job=Duty.Rest;p.level=449;Need(!g.MoodChatAvailable(p),"other floor refused");p.level=0;
+            p.x=12;Need(!g.MoodChatAvailable(p),"remote survivor refused");p.x=.8f;
+            p.team=true;Need(!g.MoodChatAvailable(p),"active teammate refused");p.team=false;
+            g.Open=true;Need(!g.MoodChatAvailable(p),"open shelter refused");g.Open=false;
+            int points=g.SkillPointsEarned,bond=p.RelationshipLevel,load=g.bag.Load;
+            Need(g.MoodChatAvailable(p),"actual real rest and proximity");
+            Need(g.ChatForComfort(p)=="Conversation eased your boredom"&&Math.Abs(g.MealNow-time-10)<.01f&&g.playerBoredom==51,"finite ten minute chat and relief");
+            Need(g.SkillPointsEarned==points&&p.RelationshipLevel==bond&&g.bag.Load==load,"no invented rewards or player stock");
+            time=g.MealNow;Need(g.ChatForComfort(p)=="Already chatted for comfort today"&&g.MealNow==time,"shared daily limit");
+            g.moodChatDay=999;g.RestorePlayerMood();Need(g.moodChatDay==g.day,"legacy bounded restore");
+            Console.WriteLine("Mood chat: real rescued resident, same room and rest, ten minute conversation, finite relief, daily guard and no rewards passed");
+        }
+    }
+
 }

@@ -1,0 +1,2 @@
+# Conversation for comfort
+A living recruited resting resident within 2.6m, on the same floor with a clear physical link inside the player's closed safe shelter, can share one 10-game-minute conversation per day (global limit). It reduces boredom by 24, but does not grant resources, trust or skill points. Active companions, busy workers, couriers, needy/injured survivors and unsafe rooms refuse. The Supplies & expedition roster shows the action in English and Vietnamese. The daily limit persists.

@@ -6,7 +6,7 @@ namespace Greywood
         // A separate fictional boredom state, not a diagnosis or threat
         // detector. It never inflicts injury, changes attacks or awards XP.
         public float playerBoredom,boredomIdleMinutes;
-        public int moodReadDay;
+        public int moodReadDay,moodChatDay;
         const float BoredomGrace=60,ReadRelief=35,ReadMinutes=15;
         public string BoredomState=>playerBoredom<20?"Engaged":playerBoredom<50?"Restless":playerBoredom<75?"Bored":"Deeply bored";
         public float BoredomRecovery=>1-.08f*Math.Max(0,Math.Min(50,playerBoredom-50))/50;
@@ -60,6 +60,25 @@ namespace Greywood
             playerBoredom=ValidPercent(playerBoredom-ReadRelief);boredomIdleMinutes=0;
             return "Reading eased your boredom";
         }
+        // A real person, within the same safe room, available for a short
+        // conversation. No passive crew bonus, work interruption or gifts.
+        public bool MoodChatAvailable(Resident p)=>p!=null&&camp.people.Contains(p)&&p.joined&&p.hp>=60&&
+            !p.escort&&!p.team&&!p.ride.Active&&!p.stair.Active&&!p.courier.Active&&!p.courier.HasCargo&&
+            p.salvageLoad==0&&p.job==Duty.Rest&&p.socialBuddy==0&&p.bleedRate<=0&&p.thirst<80&&p.hunger<80&&
+            p.fatigue<85&&p.level==level&&p.homeId==Current.id&&Range(p.x,p.z)<=2.6f&&
+            Clear(X,Z,p.x,p.z)&&MoodComfortSafe();
+        public string ChatForComfort(Resident p)
+        {
+            if(moodChatDay==day)return "Already chatted for comfort today";
+            if(playerBoredom<10)return "Not bored enough to need a chat";
+            if(!MoodChatAvailable(p))return "Find a nearby resting survivor in a safe shelter";
+            moodChatDay=day;
+            Advance(10);
+            moodChatDay=day;
+            if(!MoodChatAvailable(p))return "Conversation interrupted";
+            playerBoredom=ValidPercent(playerBoredom-24);boredomIdleMinutes=0;
+            return "Conversation eased your boredom";
+        }
         public const string NapAction="Take a one-hour nap";
         bool NapPlace(Fitting f)
         {
@@ -89,6 +108,7 @@ namespace Greywood
             playerBoredom=ValidPercent(playerBoredom);
             boredomIdleMinutes=float.IsNaN(boredomIdleMinutes)?0:Math.Max(0,Math.Min(BoredomGrace,boredomIdleMinutes));
             moodReadDay=Math.Max(0,Math.Min(day,moodReadDay));
+            moodChatDay=Math.Max(0,Math.Min(day,moodChatDay));
         }
     }
 }

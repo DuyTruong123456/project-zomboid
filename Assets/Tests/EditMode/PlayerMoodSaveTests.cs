@@ -7,6 +7,19 @@ using UnityEngine;
 public sealed class PlayerMoodSaveTests
 {
     [Serializable] sealed class LegacyWrapper {public int version=1;public string data;public bool ended;}
+    [Test] public void ActualConversationSharedDailyLimitPersists()
+    {
+        var g=MoodChatChecks.Rescued();var p=g.camp.people[0];Assert.AreEqual("Conversation eased your boredom",g.ChatForComfort(p));
+        string path=System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(g.day,copy.moodChatDay);
+            Assert.AreEqual("Already chatted for comfort today",copy.ChatForComfort(copy.camp.people[0]));
+            Assert.AreNotEqual("Chat for comfort (10m)",FieldLocalization.Translate("Chat for comfort (10m)",true));
+            Assert.AreNotEqual("Conversation eased your boredom",FieldLocalization.Translate("Conversation eased your boredom",true));
+        }
+        finally{System.IO.File.Delete(path);}
+    }
     [Test] public void ActualSaveKeepsReadCooldownAndOldSavesStartNeutral()
     {
         var g=new Expedition{minutes=700,scares=false,silence=999};g.enemies.Clear();g.playerBoredom=70;g.bag.Add(Item.Journal);

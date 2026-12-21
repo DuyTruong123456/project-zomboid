@@ -452,6 +452,8 @@ namespace Greywood
                 if((p.pistol || p.ammo+p.spare>0) && Button(x+440,586,211,p.pistol?"Draw bat":"Draw pistol"))p.pistol=!p.pistol;
                 if(Button(x,646,212,"Apply salve",false,43))response=game.Supply(p,Item.Antiseptic);
                 if(Button(x+220,646,212,"Medical kit",false,43))response=game.Supply(p,Item.Kit);
+                if(Button(x+440,646,211,game.moodChatDay==game.day?"Chatted today":"Chat for comfort (10m)",game.moodChatDay!=game.day&&game.playerBoredom>=10&&game.MoodChatAvailable(p),43,14))
+                    response=game.ChatForComfort(p);
                 return;
             }
             var selectedDuty=(Duty)trade;int targetPractice=p.PracticeTarget(selectedDuty);
