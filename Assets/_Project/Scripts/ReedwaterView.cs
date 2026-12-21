@@ -216,6 +216,7 @@ namespace Greywood
                         var crownNode=WoodlandPiece(crownRoot,"Natural birch branch sprays",leafMesh,art.WoodlandDetail("WoodlandBirchBark"),
                             Vector3.zero,Vector3.one*t.height);
                         crownNode.GetComponent<MeshRenderer>().sharedMaterials=new[]{art.WoodlandDetail("WoodlandBirchBark"),art.WoodlandDetail("WoodlandBroadleaf")};
+                        woodlandBirchSeasonal.Add((WoodlandNaturalAppearance.BirchVariant(t.seed),crownNode.GetComponent<MeshFilter>()));
                     }
                     else for(int i=0;i<3;i++)
                     {
@@ -325,6 +326,7 @@ namespace Greywood
                 bool visible=game.Range(tree.x,tree.z)>WoodlandNaturalAppearance.HideDistance;
                 if(crown.activeSelf!=visible)crown.SetActive(visible);
             }
+            UpdateSeasonalBirch();
             UpdateNaturalWoodlandLods();
             UpdateWoodlandWeather(true);
             if(economy||prefs.quietCamera)

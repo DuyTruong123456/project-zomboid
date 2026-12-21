@@ -6,7 +6,10 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         Mesh pineFull,pineMedium,pineEconomy;
-        readonly Mesh[] birchCrownMeshes=new Mesh[3];
+        readonly Mesh[] birchCrownMeshes=new Mesh[3]; // unchanged summer source
+        readonly Mesh[,] seasonalBirchMeshes=new Mesh[4,WoodlandSeasonalAppearance.VariantCount];
+        readonly List<(int variant,MeshFilter filter)> woodlandBirchSeasonal=new();
+        CountySeason? appliedBirchSeason;
         readonly List<(Reedwater.Tree tree,MeshFilter filter)> woodlandPineLods=new();
         readonly int[] pineNearest=new int[WoodlandNaturalAppearance.NearPineCap];
         readonly float[] pineNearestDistance=new float[WoodlandNaturalAppearance.NearPineCap];
@@ -70,9 +73,16 @@ namespace Greywood
                     break;
                 }
             }
-            for(int i=0;i<birchCrownMeshes.Length;i++)birchCrownMeshes[i]=BuildBirchBranchSpray(i);
+            for(int i=0;i<birchCrownMeshes.Length;i++)
+            {
+                birchCrownMeshes[i]=BuildBirchBranchSpray(i,CountySeason.Summer);
+                seasonalBirchMeshes[(int)CountySeason.Summer,i]=birchCrownMeshes[i];
+                seasonalBirchMeshes[(int)CountySeason.Autumn,i]=BuildBirchBranchSpray(i,CountySeason.Autumn);
+                seasonalBirchMeshes[(int)CountySeason.Winter,i]=BuildBirchBranchSpray(i,CountySeason.Winter);
+                seasonalBirchMeshes[(int)CountySeason.Spring,i]=BuildBirchBranchSpray(i,CountySeason.Spring);
+            }
         }
-        Mesh BuildBirchBranchSpray(int variant)
+        Mesh BuildBirchBranchSpray(int variant,CountySeason season)
         {
             var v=new List<Vector3>();var uv=new List<Vector2>();var triangles=new List<int>[] {new(),new()};
             var rng=new System.Random(21846+variant*819);
@@ -96,6 +106,10 @@ namespace Greywood
                 if(side.sqrMagnitude<.01f)side=Vector3.right;
                 // Tilt the actual photographic leaf around its branch axis.
                 side=Quaternion.AngleAxis(R(-42,42),direction)*side;
+                // Consume the exact original random draw even on the leaves
+                // that have fallen. Every branch/retained leaf stays in its
+                // original position, with identical rest shape and sway.
+                if(!WoodlandSeasonalAppearance.KeepLeaf(season,index,variant))return;
                 var normal=Vector3.Cross(side,direction).normalized;
                 int at=v.Count;
                 for(int row=0;row<3;row++)
@@ -105,7 +119,7 @@ namespace Greywood
                     // Exact cropped UV islands from the original credited
                     // broadleaf photograph/alpha mask. Alternate healthy and
                     // russet leaves; no arbitrary atlas noise or new alpha art.
-                    bool yellow=(index+variant*3)%9==0;
+                    bool yellow=WoodlandSeasonalAppearance.Russet(season,index,variant);
                     if(yellow)
                     {
                         float vy=Mathf.Lerp(.42f,.87f,u);uv.Add(new Vector2(.019f,vy));uv.Add(new Vector2(.249f,vy));
@@ -149,9 +163,23 @@ namespace Greywood
                 float a=R(0,Mathf.PI*2),r=R(.025f,.11f);var axis=new Vector3(Mathf.Cos(a),R(-.25f,.75f),Mathf.Sin(a));
                 Leaf(new Vector3(Mathf.Cos(a)*r,R(.83f,.931f),Mathf.Sin(a)*r),axis,R(.065f,.095f),R(.042f,.064f),leaf++);
             }
-            var mesh=new Mesh{name="Natural birch branch spray "+variant};mesh.SetVertices(v);mesh.SetUVs(0,uv);mesh.subMeshCount=2;
+            var mesh=new Mesh{name="Natural birch branch spray "+variant+(season==CountySeason.Summer?"":" · "+season)};mesh.SetVertices(v);mesh.SetUVs(0,uv);mesh.subMeshCount=2;
             for(int i=0;i<2;i++)mesh.SetTriangles(triangles[i],i);
             mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();reedwaterMeshes.Add(mesh);return mesh;
+        }
+        void UpdateSeasonalBirch()
+        {
+            // The only persistent source is the current game calendar. When
+            // entering/loading another season use the corresponding existing
+            // shared mesh; no per-frame allocations, no material mutation.
+            var season=game.CalendarDate.Season;
+            if(appliedBirchSeason==season)return;
+            appliedBirchSeason=season;
+            foreach(var pair in woodlandBirchSeasonal)
+            {
+                var desired=seasonalBirchMeshes[(int)season,pair.variant];
+                if(pair.filter&&desired&&pair.filter.sharedMesh!=desired)pair.filter.sharedMesh=desired;
+            }
         }
         void UpdateNaturalWoodlandLods()
         {

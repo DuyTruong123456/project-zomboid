@@ -116,8 +116,30 @@ public static class WorldChecks
         Check(count>60,"actual woodland population unchanged");
         Console.WriteLine("Natural forest: "+count+" original trees, fixed trunk/path clearance, source detail caps and exact near cutaway");
     }
+    static void SeasonalBirches()
+    {
+        foreach(CountySeason season in Enum.GetValues(typeof(CountySeason)))
+            for(int variant=0;variant<WoodlandSeasonalAppearance.VariantCount;variant++)
+            {
+                int leaves=0,russet=0;
+                for(int leaf=0;leaf<WoodlandSeasonalAppearance.OriginalLeaves;leaf++)
+                    if(WoodlandSeasonalAppearance.KeepLeaf(season,leaf,variant))
+                    {leaves++;if(WoodlandSeasonalAppearance.Russet(season,leaf,variant))russet++;}
+                Check(leaves==WoodlandSeasonalAppearance.LeafCount(season),"exact stable subset of original real birch leaf cards");
+                if(season==CountySeason.Summer)Check(leaves==192&&russet>=21&&russet<=22,"original summer canopy/UV unchanged");
+                if(season==CountySeason.Autumn)Check(russet>leaves*.60f&&russet<leaves*.85f,"actual autumn source golden leaf mixture");
+                if(season==CountySeason.Winter)Check(leaves==12&&russet==12,"winter real near-bare canopy with remaining russet leaves");
+                if(season==CountySeason.Spring)Check(leaves==152&&russet<10,"spring fresh green growth");
+            }
+        Check(CountySeasons.Date(1).Season==CountySeason.Summer,"original start summer unchanged");
+        var seasons=new System.Collections.Generic.HashSet<CountySeason>();
+        for(int day=1;day<=730;day++)seasons.Add(CountySeasons.Date(day).Season);
+        Check(seasons.Count==4,"seasonal birch follows existing persistent two-year calendar");
+        Console.WriteLine("Seasonal birch: exact 192 summer/116 autumn/12 winter/152 spring leaves, original calendar and stable variants");
+    }
     public static void Run()
     {
+        SeasonalBirches();
         PoliceInteriors();
         NaturalForest();
         HospitalCubicles();

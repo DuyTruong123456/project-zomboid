@@ -36,4 +36,22 @@ namespace Greywood
         public static float TrailEdge(int seed,int step,bool endpoint)
             =>endpoint?TrailHalfWidth:TrailHalfWidth-.11f*(float)Math.Abs(Math.Sin(seed*2.17+step*1.93));
     }
+    // Persistent calendar only, no real-world clock or random game state.
+    // 192 original source leaf cards per branch spray, stable subsets.
+    public static class WoodlandSeasonalAppearance
+    {
+        public const int OriginalLeaves=192,VariantCount=3;
+        public static int LeafCount(CountySeason season)=>season switch {
+            CountySeason.Autumn=>116,CountySeason.Winter=>12,CountySeason.Spring=>152,_=>OriginalLeaves};
+        public static bool KeepLeaf(CountySeason season,int index,int variant)
+            =>(uint)index<OriginalLeaves&&(index*73+variant*29)%OriginalLeaves<LeafCount(season);
+        // The summer formula is exactly the original source atlas selection.
+        // Autumn uses the original ochre leaf UV island, not a global material
+        // tint that would also recolor the existing grass, pine or bark.
+        public static bool Russet(CountySeason season,int index,int variant)=>season switch {
+            CountySeason.Winter=>true,
+            CountySeason.Autumn=>(index*11+variant*3)%17<12,
+            CountySeason.Spring=>(index+variant*3)%23==0,
+            _=>(index+variant*3)%9==0};
+    }
 }
