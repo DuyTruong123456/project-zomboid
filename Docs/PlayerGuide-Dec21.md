@@ -81,3 +81,6 @@ Mara and Inez now have distinctly fitted shirts; an actual equipped coat shows a
 
 ### Individual Journeys
 Mara's tied-back hair and Mara/Inez's fitted adult forms are actual animated models, not portraits. Vehicle paint/body wear now reflects real condition; a successful body repair visibly restores it. Weatherwise specialization shortens paid warming and clothing-drying time without changing supplies or awarding points. After the real Blackridge rescue, help Owen review the unlocked cells and decide whether the gate remains open or closed. Bleeding may leave temporary traces noticed by nearby infected; treatment and exposed rain prevent or remove these old clues.
+
+### Living Memories
+Earn Workshop rank three through actual repairs/construction practice to unlock **Expert mending** at a safe work surface; one cloth and eight game minutes restore up to 50 condition. Moving furniture exposes original worn floor footprints. After restoring the Regent projection, inspect the last screening note and rest at the original auditorium; report whether the actual lights remain lit or dark. Listener infected may briefly turn toward faint or muffled sounds before moving to investigate.

@@ -54,6 +54,7 @@ namespace Greywood
             }
             float weight=Math.Min(80,limit/(1+.43f*gap));
             if((e.intent==Intent.Investigate || e.intent==Intent.Search) && weight<e.heardWeight*.82f)return;
+            ConsiderListenerCue(e,gap,layers,radius);
             e.heardWeight=weight;e.ResetSweep();e.FaceCue(x-e.x,z-e.z);
             if(layers==2 && radius<16 && e.level==level)MuffledCueTarget(e,x,z,nearWall,out e.tx,out e.tz);
             else {e.tx=x;e.tz=z;}

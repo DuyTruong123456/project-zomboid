@@ -72,3 +72,5 @@ Verified/promoted Mac: rounded textured role accessories, genuine original fire 
 Verified/promoted Mac: role shirts and actual coat changes, true posed curved strap fit, rain-swollen Reedwater out-and-back survey, genuine local shared finite meals and three persistent authored training-note points. Full core and 366 Unity/115 unique native first-attempt final pass; actual earlier clipping and editor crash preserved/corrected. Crafted County rollback retained.
 
 - Individual Journeys: actual healthy tied-back hair, fitted adult geometry, condition-driven vehicle art, Weatherwise, Blackridge choice and fair transient trail investigation verified on Mac. 379 Unity tests and 121 native gameplay cases first-pass; next art pass corrects known close-up eye material fidelity.
+
+- Living Memories: fitted collar straps, earned expert repair, revealed residential floor wear, Regent vigil and bounded Listener orientation; 394 Unity tests and 126 native scenarios first-pass on verified Mac player.

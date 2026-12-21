@@ -14,6 +14,7 @@ namespace Greywood
         public readonly Mesh mesh;
         readonly Vector3[] vertices=new Vector3[Rows*Cols*2];
         readonly float[] depth=new float[Rows*Cols];
+        public int LastCoveredRow {get;private set;}=Rows-1;
         public OriginStrapFit(Transform part,Mesh mesh)
         {
             this.part=part;this.mesh=mesh;
@@ -46,28 +47,24 @@ namespace Greywood
         }
         static int At(int side,int y,int x)=>side*Rows*Cols+y*Cols+x;
         static float X(int x)=>x switch{0=>-.46f,1=>-.38f,2=>0,3=>.38f,_=>.46f};
-        static float Y(int y)=>-.49f+.98f*y/(Rows-1);
+        static float Y(int y,float upper=.49f)=>-.49f+(upper+.49f)*y/(Rows-1);
         void Finish(){mesh.SetVertices(vertices);mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();}
-        public void Fit(List<Vector3> garment,int[] triangles,Matrix4x4 garmentToStrap,Vector3[] projected)
+        // Project every actual row onto the currently posed cloth. Never
+        // extrapolate the upper end across an unoccupied neckline or shoulder.
+        void SampleDepth(int[] triangles,Vector3[] projected,float reach,float upper)
         {
-            // Single matrix transform per vertex. Triangle bounding ranges
-            // skip all geometry away from this narrow accessory strip.
-            for(int i=0;i<garment.Count;i++)projected[i]=garmentToStrap.MultiplyPoint3x4(garment[i]);
             for(int i=0;i<depth.Length;i++)depth[i]=float.NegativeInfinity;
-            float meter=part.TransformVector(Vector3.forward).magnitude;if(meter<.001f)return;
-            // Only accept near-torso hits (not an arm crossing the chest).
-            float reach=.085f/meter;
             for(int i=0;i+2<triangles.Length;i+=3)
             {
                 Vector3 a=projected[triangles[i]],b=projected[triangles[i+1]],c=projected[triangles[i+2]];
                 float loX=Mathf.Min(a.x,Mathf.Min(b.x,c.x)),hiX=Mathf.Max(a.x,Mathf.Max(b.x,c.x));
                 float loY=Mathf.Min(a.y,Mathf.Min(b.y,c.y)),hiY=Mathf.Max(a.y,Mathf.Max(b.y,c.y));
-                if(hiX<X(0)||loX>X(Cols-1)||hiY<Y(0)||loY>Y(Rows-1))continue;
+                if(hiX<X(0)||loX>X(Cols-1)||hiY<Y(0,upper)||loY>Y(Rows-1,upper))continue;
                 Vector3 u=b-a,v=c-a;float den=u.x*v.y-u.y*v.x;
                 if(Mathf.Abs(den)<.000001f)continue;
                 for(int y=0;y<Rows;y++)
                 {
-                    float qy=Y(y);if(qy<loY||qy>hiY)continue;
+                    float qy=Y(y,upper);if(qy<loY||qy>hiY)continue;
                     for(int x=0;x<Cols;x++)
                     {
                         float qx=X(x);if(qx<loX||qx>hiX)continue;
@@ -79,6 +76,31 @@ namespace Greywood
                         int k=y*Cols+x;if(z>depth[k])depth[k]=z;
                     }
                 }
+            }
+        }
+        public void Fit(List<Vector3> garment,int[] triangles,Matrix4x4 garmentToStrap,Vector3[] projected)
+        {
+            for(int i=0;i<garment.Count;i++)projected[i]=garmentToStrap.MultiplyPoint3x4(garment[i]);
+            float meter=part.TransformVector(Vector3.forward).magnitude;if(meter<.001f)return;
+            float reach=.085f/meter,upper=.49f;
+            SampleDepth(triangles,projected,reach,upper);
+            // The longer authored route ends on actual surface at the collar.
+            // If a top row has no center and substantial width hit, terminate
+            // on the last genuinely supported cross-section and re-project all
+            // 13 rows over that length; do not emit floating duplicate rows.
+            int covered=-1;
+            for(int y=Rows-1;y>=0;y--)
+            {
+                if(float.IsNegativeInfinity(depth[y*Cols+Cols/2]))continue;
+                int hits=0;for(int x=0;x<Cols;x++)if(!float.IsNegativeInfinity(depth[y*Cols+x]))hits++;
+                if(hits>=3){covered=y;break;}
+            }
+            if(covered<3){LastCoveredRow=Mathf.Max(0,covered);return;}
+            LastCoveredRow=covered;
+            if(covered<Rows-1)
+            {
+                upper=Y(covered);
+                SampleDepth(triangles,projected,reach,upper);
             }
             // At a collar opening or loose edge, use the nearest actual
             // neighbouring fitted row, not a projection through the back.
@@ -98,6 +120,7 @@ namespace Greywood
                 // A thin, flexible textile surface with a small visible seam
                 // clearance. Pose-driven rather than a permanently floating panel.
                 float back=z+.0035f/meter,front=back+.0035f/meter;
+                vertices[At(0,y,x)].y=vertices[At(1,y,x)].y=Y(y,upper);
                 vertices[At(0,y,x)].z=front;vertices[At(1,y,x)].z=back;
             }
             Finish();

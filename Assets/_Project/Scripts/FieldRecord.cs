@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -78,14 +78,15 @@ namespace Greywood
             bool responseEngine=game.ResponseEngineActive,newResponse=responseEngine&&!observedResponseOpen;
             bool pondSurvey=game.PondSurveyActive,newPond=pondSurvey&&!observedPondSurveyOpen;
             bool prisonReview=game.PrisonReviewActive,newPrison=prisonReview&&!observedPrisonReviewOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison)
+            bool regentVigil=game.RegentVigilActive,newRegent=regentVigil&&!observedRegentVigilOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison || newRegent)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview;
-                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview||regentVigil;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison||newRegent)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.RegentVigilTracking||newRegent?16:game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:newResponse?13:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -295,7 +296,9 @@ namespace Greywood
             rows.Add((responseState,"Mateo's response engine"));
             rows.Add((game.PondSurveyActive&&game.tracking==Expedition.PondSurveyTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.PondSurveyLabel,"Reedwater survey"));
             rows.Add((game.PrisonReviewActive&&game.tracking==Expedition.PrisonReviewTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.PrisonReviewLabel,"Owen's prison review"));
+            rows.Add((game.RegentVigilActive&&game.tracking==Expedition.RegentVigilTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.RegentVigilLabel,"Regent's last audience"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==16){RegentVigilNotebook(x);return;}
             if(chronicleChoice==15){PrisonReviewNotebook(x);return;}
             if(chronicleChoice==14){PondSurveyNotebook(x);return;}
             if(chronicleChoice==13){ResponseEngineNotebook(x);return;}
@@ -335,6 +338,20 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void RegentVigilNotebook(float x)
+        {
+            Text(x,402,410,"REGENT'S LAST AUDIENCE",18,Gold,28);
+            Text(x,432,410,game.RegentVigilActive?game.RegentVigilObjective:game.RegentVigilLabel,17,Gold,35);
+            Text(x,470,405,game.RegentVigilInstruction,16,Ivory,126);
+            if(game.RegentVigilActive)
+            {
+                if(game.RegentStandingVigilReady&&Button(x,612,405,"Stand vigil for 10 minutes",true,33,15))game.Tell(game.StandRegentVigil());
+                else if(game.RegentVigilCanFile(true)&&Button(x,612,405,"File the screen lit",true,33,15))game.Tell(game.FileRegentVigil(true));
+                else if(game.RegentVigilCanFile(false)&&Button(x,612,405,"File the cinema dark",true,33,15))game.Tell(game.FileRegentVigil(false));
+                if(Button(x,653,198,"Track",game.tracking==Expedition.RegentVigilTracking,48,16))game.TrackRegentVigil();
+                if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
+            }
+        }
         void PrisonReviewNotebook(float x)
         {
             Text(x,402,410,"OWEN'S PRISON REVIEW",18,Gold,28);
@@ -637,7 +654,12 @@ namespace Greywood
                 Text(x,y+1,380,action.Description,14,Ivory,SkillPracticeGuide.ActionRowHeight);
                 Text(x+387,y+1,84,"+"+action.NominalXP+" XP",16,Green,SkillPracticeGuide.ActionRowHeight,TextAnchor.MiddleRight);
             }
-            Text(x,SkillPracticeGuide.RequirementY,472,SkillPracticeGuide.Requirement(practiceGuideSkill),15,Green,45);
+            if(practiceGuideSkill==PlayerSkill.Workshop)
+            {
+                string title=Tr(game.ExpertMendingUnlocked?"Mastery unlocked":"Rank 3 mastery unlock");
+                Text(x,SkillPracticeGuide.RequirementY,472,title+"   •   "+Tr(SkillPracticeGuide.MasteryUnlock(practiceGuideSkill)),15,game.ExpertMendingUnlocked?Green:Gold,45,localize:false);
+            }
+            else Text(x,SkillPracticeGuide.RequirementY,472,SkillPracticeGuide.Requirement(practiceGuideSkill),15,Green,45);
             Text(x,680,472,"Listed XP is before daily and mastery limits.",14,Gold,22);
             if(Button(x,704,472,"Back to skills",false,37,16))practiceGuideOpen=false;
         }

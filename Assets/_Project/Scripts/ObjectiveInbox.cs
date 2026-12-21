@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil }
     public readonly struct ObjectiveInboxEntry
     {
         public readonly ObjectiveInboxKind Kind;
@@ -56,6 +56,8 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.PondSurvey,"Reedwater survey",g.PondSurveyLabel,Tracked(Expedition.PondSurveyTracking),selection:14));
             if(g.PrisonReviewActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.PrisonReview,"Owen's prison review",g.PrisonReviewLabel,Tracked(Expedition.PrisonReviewTracking),selection:15));
+            if(g.RegentVigilActive)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.RegentVigil,"Regent's last audience",g.RegentVigilLabel,Tracked(Expedition.RegentVigilTracking),selection:16));
             if(g.ActiveFieldLead!=0)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FieldLead,Expedition.FieldLeadName(g.ActiveFieldLead),g.FieldLeadReady?"RETURN":"Active"));
             if(g.PersonalStoryActive)

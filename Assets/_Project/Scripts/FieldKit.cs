@@ -171,7 +171,10 @@ namespace Greywood
                     if(slot>=0&&pack.wear[detail]>0)
                     {
                         if(Expedition.FabricGearSlot(slot))
-                        {if(Button(x+165,638,215,"Mend • 1 cloth"))game.Tell(game.MendPackedGarment(detail));}
+                        {
+                            if(Button(x+165,638,215,game.ExpertMendingUnlocked?"Expert mend • 1 cloth":"Mend • 1 cloth"))
+                                game.Tell(game.ExpertMendingUnlocked?game.ExpertMendPackedGarment(detail):game.MendPackedGarment(detail));
+                        }
                         else if(Button(x+165,638,215,"Repair • 1 scrap"))
                         {if(pack.Take(Item.Parts))pack.wear[detail]=0;else game.Tell("Need scrap");}
                     }
@@ -204,7 +207,8 @@ namespace Greywood
                     {
                         Text(x+769,y+4,149,Pack.Labels[id],15);
                         Text(x+769,y+27,45,(100-game.damage[j])+"%",13,game.damage[j]>=70?Red:Green);
-                        if(game.damage[j]>0&&Button(x+816,y+25,99,"Mend • 1 cloth",true,23,11))game.Tell(game.MendWornGarment(j));
+                        if(game.damage[j]>0&&Button(x+816,y+25,99,game.ExpertMendingUnlocked?"Expert mend":"Mend • 1 cloth",true,23,11))
+                            game.Tell(game.ExpertMendingUnlocked?game.ExpertMendWornGarment(j):game.MendWornGarment(j));
                     }
                     else Text(x+769,y+9,149,id<0?starter[j]:Pack.Labels[id],16);
                     if(id>=0 && Button(x+916,y+3,62,"Off",false,43,15)){if(j!=5)game.Unequip(j);else if(Switch(0))Show(ScreenMode.Play);else game.Tell("Hands busy");}

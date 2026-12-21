@@ -26,6 +26,7 @@ namespace Greywood
             public Transform tiles,details,grounds,deck,stairDetails;
             public Mesh tileOpening;
             public DecayDecor decay;
+            public List<ResidentialFloorRig> residentialFloor;
             public FacadeSignRig facadeSign;
             public RecoveryMarkerRig recoveryMarker;
         }
@@ -520,7 +521,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
-                UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);
+                UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
                 foreach(var p in c.props)
                 {
                     var o=p.o;

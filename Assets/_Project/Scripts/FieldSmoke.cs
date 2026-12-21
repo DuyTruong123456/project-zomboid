@@ -10,6 +10,11 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool strapRouteSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-strapRouteSmoke");
+            bool listenerOrientSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-listenerOrientSmoke");
+            bool expertMendingSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-expertMendingSmoke");
+            bool residentialFloorWearSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentialFloorWearSmoke");
+            bool regentVigilSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-regentVigilSmoke");
             bool fittedAdultSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fittedAdultSmoke");
             bool bloodTraceSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-bloodTraceSmoke");
             bool prisonReviewSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-prisonReviewSmoke");
@@ -131,7 +136,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -167,6 +172,72 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(strapRouteSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Strap route smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                Show(ScreenMode.Character);foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.Projectionist})
+                {
+                    OpenCharacterPreview(id);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
+                    Require(characterPreviewReady&&survivor.OriginAccessoriesMatch(id)&&survivor.ActiveUpperGarment==OriginUpperGarment.Shirt,"actual longer collar route on true fitted shirt");
+                    yield return Capture("StrapRouteOutfit_"+id,.12f);ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;yield return Capture("StrapRouteClose_"+id,.12f);CloseCharacterPreview();
+                }
+                var g=new Expedition{scares=false,silence=999};g.ChooseOrigin(SurvivorOrigin.ClinicAide);g.enemies.Clear();Enter(g);zoom=3.1f;g.bag.Add(Item.Coat);g.Equip(System.Array.IndexOf(g.bag.ids,(int)Item.Coat));Present();yield return null;
+                Require(survivor.ActiveUpperGarment==OriginUpperGarment.Jacket&&survivor.OriginAccessoriesMatch(g.Origin),"actual coat keeps same fitted strap");touchCrouch=true;for(int i=0;i<12;i++){g.Step(.2f,0,false,true,false,.05f);Present();yield return null;}yield return Capture("StrapRouteCoatCrouch",.12f);touchCrouch=false;
+                Debug.Log("Strap route smoke PASS: actual role cloth collar-to-pouch and badge routing, coat and crouch");inRun=false;Application.Quit();yield break;
+            }
+            if(listenerOrientSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Listener orientation smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=ListenerOrientChecks.RoadListener(out var e);float x=e.x,z=e.z,initial=e.listenerOrientTime,life=e.memory;
+                Require(e.ListeningForCue&&e.intent==Intent.Investigate&&initial>.35f,"actual weak accepted cue initiates bounded pause");
+                for(int i=0;i<3;i++){g.Think(.05f,true);Require(e.x==x&&e.z==z&&e.ListeningForCue,"actual planted orientation");}
+                Require(e.memory<life&&e.listenerOrientTime<initial,"normal memory budget consumed");
+                g.CameraX=(g.X+e.x)*.5f;g.CameraZ=(g.Z+e.z)*.5f;Enter(g);zoom=7.5f;yield return Capture("ListenerPausesForActualSound",.04f);
+                for(int i=0;i<18;i++)g.Think(.05f,true);
+                Require(!e.ListeningForCue&&Expedition.Distance(e.x,e.z,x,z)>.35f,"real movement resumes toward retained cue");Present();yield return Capture("ListenerFollowsOldSound",.12f);
+                g=ListenerOrientChecks.PoliceListener(out var muffled);Require(muffled.ListeningForCue&&muffled.listenerOrientTime>.5f,"actual obstructed acoustic cue");
+                Enter(g);yield return Capture("ListenerMuffledPoliceCue",.04f);
+                Debug.Log("Listener orientation smoke PASS: actual distant and muffled acoustic cues, bounded pause and real movement");inRun=false;Application.Quit();yield break;
+            }
+            if(expertMendingSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Expert mending smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740};g.camp.claimed=true;g.camp.nextRaid=99;g.X=g.CameraX=-2;g.Z=g.CameraZ=-6;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.locker.Add(Item.Wood);g.locker.Add(Item.Parts,22);
+                var stove=new Installation{bay=1,kind=Facility.Hearth};Require(g.PlaceSite(stove)=="Materials committed • work here or assign a builder","actual paid construction");while(!stove.Ready)g.Construct(stove,"Work");
+                Require(g.SkillXP(PlayerSkill.Workshop)==2&&!g.ExpertMendingUnlocked,"actual early rank before mastery");Enter(g);Show(ScreenMode.Record);skillsOpen=true;yield return null;specializationsOpen=false;pointLedgerOpen=false;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Workshop;yield return Capture("ExpertMendingLocked",.12f);Show(ScreenMode.Play);
+                while(g.SkillXP(PlayerSkill.Workshop)<20){if(g.SkillDaily(PlayerSkill.Workshop)==5){g.day++;g.minutes=740;}stove.hp=stove.MaxHealth-20;int stock=g.Stock(Item.Parts);Require(g.Construct(stove,"Repair")=="Repaired"&&g.Stock(Item.Parts)==stock-1,"actual finite workshop practice");}
+                Require(g.ExpertMendingUnlocked&&g.SkillRank(PlayerSkill.Workshop)==3&&g.TalentRank(PlayerSkill.Workshop)==0,"actual XP mastery no purchased rank");
+                var table=g.shelter.Find(Fixture.Table);g.X=g.CameraX=table.X;g.Z=g.CameraZ=table.Z-.85f;g.Refresh(true);g.Travel(0);g.gear[1]=(int)Item.Coat+1;g.damage[1]=80;g.locker.Add(Item.Cloth);
+                int earned=g.SkillPointsEarned,cloth=g.locker.Count(Item.Cloth);float minute=g.minutes;Require(g.ExpertMendWornGarment(1)=="Expert mending complete"&&g.damage[1]==30&&g.locker.Count(Item.Cloth)==cloth-1&&Mathf.Abs(g.minutes-minute-8)<.01f&&g.SkillPointsEarned==earned,"actual one-cloth eight-minute mastery action");
+                Show(ScreenMode.Record);skillsOpen=true;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Workshop;bool old=prefs.vi;prefs.vi=true;yield return Capture("ExpertMendingUnlockedVI",.12f);prefs.vi=old;
+                Debug.Log("Expert mending smoke PASS: genuine paid practice mastery, usable skill action, finite cloth and unchanged points");inRun=false;Application.Quit();yield break;
+            }
+            if(residentialFloorWearSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential floor wear smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=850};g.enemies.Clear();var house=g.ByKey(2);var chair=house.Find(Fixture.Chair);g.X=g.CameraX=chair.X+1;g.Z=g.CameraZ=chair.Z+.6f;g.Refresh(true);g.Travel(0);g.Plant();Enter(g);Present();yield return null;
+                var trace=chunks[house.id].residentialFloor.Find(q=>q.fixture==chair);Require(trace!=null&&trace.rim.gameObject.activeSelf&&!trace.shadow.gameObject.activeSelf,"actual original occupied footprint");var at=trace.shadow.position;int objects=house.items.Count,drop=g.drops.Count;
+                yield return Capture("ResidentialChairBefore",.12f);g.Act(chair,"Move");Present();yield return null;
+                Require(ResidentialFloorWear.Exposed(chair)&&trace.shadow.gameObject.activeSelf&&trace.shadow.position==at&&house.items.Count==objects&&g.drops.Count==drop,"actual moved chair exposes dust without fake item");yield return Capture("ResidentialChairMoved",.12f);
+                g.X=g.CameraX=chair.X+1;g.Z=g.CameraZ=chair.Z;g.Refresh(true);g.Act(chair,"Dismantle");Present();yield return null;
+                Require(chair.state.removed&&trace.shadow.gameObject.activeSelf&&trace.shadow.position==at,"actual dismantling retains historical floor wear");yield return Capture("ResidentialChairDismantled",.12f);
+                Debug.Log("Residential floor wear smoke PASS: actual occupied footprint, real move and dismantle, no invented objects");inRun=false;Application.Quit();yield break;
+            }
+            if(regentVigilSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Regent vigil smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999};g.enemies.Clear();g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                void At(int l,float x,float z){g.level=l;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
+                void Use(Fitting o,string action){At(o.house.Level,o.X,o.Z-.7f);g.Act(o,action);g.Progress();}
+                var cinema=g.ByKey(Parcel.Cinema);var booth=cinema.above;var register=cinema.items.Find(o=>o.label==Parcel.CinemaLedger);var control=booth.items.Find(o=>o.label==Parcel.CinemaControl);var gate=cinema.items.Find(o=>o.label==Parcel.ScreenGate);
+                Use(register,"Inspect");Use(booth.Find(Fixture.Panel),"Switch on");Use(control,"Inspect");Use(gate,"Release");
+                Require(g.cinemaProjection&&g.RegentVigilActive&&g.TrackRegentVigil(),"actual restored cinema and local event");Enter(g);Show(ScreenMode.Journal);yield return null;chroniclePage=true;personalPage=false;chronicleChoice=16;yield return Capture("RegentVigilCall",.12f);Show(ScreenMode.Play);
+                var door=booth.Find(Fixture.InnerDoor);if(!door.state.open)Use(door,"Open");Use(booth.items.Find(o=>o.label=="Final screening"),"Inspect");Require(g.regentVigilChecks==1,"actual original note");
+                var seat=cinema.items.Find(o=>o.label=="Auditorium seat");float start=g.MealNow;Use(seat,"Rest");Require(g.regentVigilChecks==3&&g.MealNow-start>=9.99f,"actual paid-in-time vigil in cleared auditorium");Present();yield return Capture("RegentLastAudience",.12f);
+                int points=g.SkillPointsEarned;Use(register,"Inspect");Require(g.RegentVigilCanFile(true)&&g.FileRegentVigil(true)=="Vigil filed"&&g.regentVigilStatus==Expedition.RegentVigilLit&&g.SkillPointsEarned==points&&cinema.Power&&booth.Power,"one-time actual lights-left-on choice no rewards");
+                Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=16;bool old=prefs.vi;prefs.vi=true;yield return Capture("RegentVigilReportVI",.12f);prefs.vi=old;
+                Debug.Log("Regent vigil smoke PASS: actual projection, authored note, finite ten-minute seat vigil and actual power choice");inRun=false;Application.Quit();yield break;
             }
             if(fittedAdultSmoke)
             {

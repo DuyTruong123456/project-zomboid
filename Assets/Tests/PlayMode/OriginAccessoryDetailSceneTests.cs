@@ -37,7 +37,7 @@ public sealed class OriginAccessoryDetailSceneTests
                 bool fittedStrap=mesh.name.StartsWith("Origin crafted fitted strap");
                 if(!fittedStrap)Assert.That(mesh.bounds.size.z,Is.InRange(.8f,1.006f));
                 bool band=style==OriginAccessoryStyle.ClothBand||style==OriginAccessoryStyle.FoldedScarf;
-                Assert.That(mesh.bounds.size.y,Is.InRange(band?1.99f:.8f,band?2.001f:1.006f));
+                Assert.That(mesh.bounds.size.y,Is.InRange(band?1.99f:fittedStrap?.23f:.8f,band?2.001f:1.006f));
                 if(band)Assert.True(mesh.vertices.All(v=>new Vector2(v.x,v.z).sqrMagnitude>.16f),"Annular band has an open center");
                 if(OriginAccessoryAppearance.Cloth(style))Assert.NotNull(r.sharedMaterials[0].GetTexture("_BaseMap"));
                 Assert.True(r.HasPropertyBlock());Assert.IsNull(part.GetComponent<Collider>());

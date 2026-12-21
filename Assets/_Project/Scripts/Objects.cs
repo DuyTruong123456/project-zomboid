@@ -164,7 +164,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestorePrisonReview();RestoreSkillPoints();RestoreRadioLure();RestoreBloodTraces();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestorePrisonReview();RestoreRegentVigil();RestoreSkillPoints();RestoreRadioLure();RestoreBloodTraces();return true;
         }
         void ApplyLegacySites()
         {
@@ -329,7 +329,7 @@ namespace Greywood
                 case "Inspect":
                     FieldLeadInspect(o);PersonalStoryInspect(o);
                     if(RainbreakClue(o) || InspectAlarm(o) || ReadFoxglove(o) || ReadRailManifest(o))return;
-                    if(InspectPrisonReview(o) || ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
+                    if(InspectRegentVigil(o) || InspectPrisonReview(o) || ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
                     if(o.kind==Fixture.Note && h.id==Parcel.Mercy)staffPass=true;
                     Tell(o.kind switch {
                         Fixture.Curtain=>s.open?"Curtain open • no visual screen":"Curtain closed • blocks sight, not sound",
@@ -393,7 +393,10 @@ namespace Greywood
                     if(bag.Count(Item.Food)<1 || !bag.AddMeal(MealNow+730)){Need("beans and a free slot");return;}
                     bag.Take(Item.Food);Advance(10);Noise(o.X,o.Z,5,"knock");break;
                 case "Wash":if(!pump){Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);break;
-                case "Rest":if(Combat)return;Advance(10);Energy=1;break;
+                case "Rest":
+                    if(Combat)return;
+                    bool regentRest=RegentRestStart(o);float regentStart=MealNow;
+                    Advance(10);Energy=1;RegentRestFinished(o,regentRest,regentStart);break;
                 case "Sleep":
                     if(o.kind==Fixture.Sofa && h==shelter){Sleep();return;}
                     if(!(h.below??h).Safe || Combat || bleeding>0 || enemies.Exists(e=>e.hp>0 && e.level==level && h.Contains(e.x,e.z))){Tell("Board door and window. Clear threats and bleeding");return;}

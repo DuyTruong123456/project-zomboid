@@ -41,7 +41,7 @@ namespace Greywood
             if(!(callDelay>=0 && callDelay<=12))callDelay=0;
             if(variant!=InfectedVariant.WardDrifter || !(rushTime>=0 && rushTime<=1.18f))rushTime=0;
             if(variant!=InfectedVariant.WardDrifter || !(rushDelay>=0 && rushDelay<=6.8f))rushDelay=0;
-            RestoreShade();
+            RestoreShade();RestoreListenerOrient();
         }
         public float burning,scorch,prone,axisX,axisZ;
         [NonSerialized] public int wheels;
@@ -231,6 +231,7 @@ namespace Greywood
                 }
                 e.cooldown-=dt; e.stagger-=dt;e.breachInterest=Math.Max(0,e.breachInterest-dt);e.breachSwing=Math.Max(0,e.breachSwing-dt);if(e.FieldSearch)e.EnsureGaze();
                 e.heardWeight=Math.Max(0,e.heardWeight-dt*.77f);
+                e.TickListenerOrient(dt);
                 if(e.callDelay>0)e.callDelay=Math.Max(0,e.callDelay-dt);
                 if(e.rushTime>0)e.rushTime=Math.Max(0,e.rushTime-dt);
                 if(e.rushDelay>0)e.rushDelay=Math.Max(0,e.rushDelay-dt);
@@ -275,6 +276,7 @@ namespace Greywood
                 if((camp.claimed||MerchantCanBeHunted||HikerExposed) && HuntResident(e,range,seen))seen=false;
                 else if(seen)
                 {
+                    e.listenerOrientTime=0;
                     if(e.intent!=Intent.Hunt)
                     {
                         Sound?.Invoke(e.variant==InfectedVariant.Shade?"shade":"growl",e.x,e.z);
@@ -311,7 +313,7 @@ namespace Greywood
                     if(e.FieldSearch)e.quarry=0;
                     e.memory-=dt;
                     if(e.memory<=0){e.intent=Intent.Idle;e.ResetSweep();}
-                    else if(e.intent==Intent.Hunt || e.intent==Intent.Investigate &&
+                    else if(e.intent==Intent.Hunt || e.intent==Intent.Investigate && e.listenerOrientTime<=0 &&
                        (Distance(e.x,e.z,e.tx,e.tz)<.45f || e.FieldSearch && e.searchStall>.96f))
                     {
                         if(e.FieldSearch)StartFieldSweep(e);
@@ -330,6 +332,7 @@ namespace Greywood
                         e.intent=Intent.Search;e.memory=2;
                     }
                 }
+                if(PauseListenerForCue(e))continue;
                 if(TryPassageSiege(e))continue;
                 if(e.intent==Intent.Idle || e.Calling) continue;
                 if(e.raidHome!=0 && !seen && e.intent!=Intent.Hunt && Base(e.raidHome) is Settlement post)

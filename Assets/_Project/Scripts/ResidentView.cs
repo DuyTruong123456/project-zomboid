@@ -531,7 +531,8 @@ namespace Greywood
                 }
                 if(infected!=null && infected.variant==InfectedVariant.Listener && infected.intent==Intent.Investigate)
                 {
-                    head.Rotate(forward,9*Mathf.Sin(elapsed*4)*(1-collapse),Space.World);
+                    float listen=infected.ListeningForCue?16+5*Mathf.Sin(elapsed*8):9*Mathf.Sin(elapsed*4);
+                    head.Rotate(forward,listen*(1-collapse),Space.World);
                 }
                 if(infected!=null && infected.injury==Affliction.Limping)
                 {

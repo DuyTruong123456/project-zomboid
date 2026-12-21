@@ -64,23 +64,31 @@ namespace Greywood
             return null;
         }
         bool PayGarmentCloth(Settlement b)=>CourierStore(b).Take(Item.Cloth)||bag.Take(Item.Cloth);
-        public string MendWornGarment(int slot)
+        public const int ExpertMendCondition=50,ExpertMendMinutes=8;
+        public bool ExpertMendingUnlocked=>SkillRank(PlayerSkill.Workshop)==3;
+        public string MendWornGarment(int slot)=>MendWornGarment(slot,false);
+        public string ExpertMendWornGarment(int slot)=>MendWornGarment(slot,true);
+        string MendWornGarment(int slot,bool expert)
         {
+            if(expert&&!ExpertMendingUnlocked)return "Expert mending requires Workshop mastery";
             if(!FabricGearSlot(slot)||gear[slot]<=0)return "Select a real worn garment";
             if(damage[slot]<=0)return "Clothing already in good condition";
             var b=GarmentRepairStation();if(b==null)return "Return to a safe shelter table or camp workshop";
             if(!PayGarmentCloth(b))return "Need one cloth to mend clothing";
-            damage[slot]=Math.Max(0,damage[slot]-35);ResetGarmentCarry(slot);Advance(12);
-            return "Clothing mended";
+            damage[slot]=Math.Max(0,damage[slot]-(expert?ExpertMendCondition:35));ResetGarmentCarry(slot);Advance(expert?ExpertMendMinutes:12);
+            return expert?"Expert mending complete":"Clothing mended";
         }
-        public string MendPackedGarment(int slot)
+        public string MendPackedGarment(int slot)=>MendPackedGarment(slot,false);
+        public string ExpertMendPackedGarment(int slot)=>MendPackedGarment(slot,true);
+        string MendPackedGarment(int slot,bool expert)
         {
+            if(expert&&!ExpertMendingUnlocked)return "Expert mending requires Workshop mastery";
             if((uint)slot>=12||bag.counts[slot]<=0||!FabricGearSlot(Pack.Gear((Item)bag.ids[slot])))return "Select a real packed garment";
             if(bag.wear[slot]<=0)return "Clothing already in good condition";
             var b=GarmentRepairStation();if(b==null)return "Return to a safe shelter table or camp workshop";
             if(!PayGarmentCloth(b))return "Need one cloth to mend clothing";
-            bag.wear[slot]=Math.Max(0,bag.wear[slot]-35);Advance(12);
-            return "Clothing mended";
+            bag.wear[slot]=Math.Max(0,bag.wear[slot]-(expert?ExpertMendCondition:35));Advance(expert?ExpertMendMinutes:12);
+            return expert?"Expert mending complete":"Clothing mended";
         }
     }
 }

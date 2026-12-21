@@ -62,6 +62,8 @@ namespace Greywood
             PlayerSkill.Workshop=>"Each practice rank: +8% manual construction speed.",
             _=>""
         };
+        public static string MasteryUnlock(PlayerSkill skill)=>skill==PlayerSkill.Workshop?
+            "Expert mending at a safe table or workshop: one cloth, up to 50 condition, eight minutes.":"";
         public static string Requirement(PlayerSkill skill)=>skill==PlayerSkill.Care?
             "Meaningful care means bleeding, wound condition at least 12, or health 75 or less.":"Failed or interrupted actions give no XP. Repeatable actions must succeed again.";
     }

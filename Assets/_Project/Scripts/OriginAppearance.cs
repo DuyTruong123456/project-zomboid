@@ -26,7 +26,7 @@ namespace Greywood
             new("Satchel flap",OriginAnchor.Waist,OriginShape.Cube,-.155f,.112f,.220f,.226f,.074f,.030f,0x9baea1,-5),
             new("Satchel woven seam",OriginAnchor.Waist,OriginShape.Cube,-.155f,-.022f,.218f,.185f,.015f,.018f,0x9baea1,-5),
             new("Satchel closure",OriginAnchor.Waist,OriginShape.Cube,-.155f,.077f,.243f,.040f,.032f,.012f,0x7a6547,-5),
-            new("Cross-body clinic strap",OriginAnchor.Chest,OriginShape.Cube,.002f,-.038f,.162f,.053f,.380f,.026f,0x466663,-35),
+            new("Cross-body clinic strap",OriginAnchor.Chest,OriginShape.Cube,.001f,.0365f,.162f,.053f,.512f,.026f,0x466663,-25),
             new("Faded clinic armband",OriginAnchor.LeftUpperArm,OriginShape.Cylinder,0,0,0,.18f,.045f,.18f,0xc7d2c6),
             new("Clinic band stitching",OriginAnchor.LeftUpperArm,OriginShape.Cylinder,0,.036f,0,.185f,.009f,.185f,0x739791)
         };
@@ -52,8 +52,8 @@ namespace Greywood
         static readonly OriginWearPart[] Cinema={
             new("Projectionist ticket pouch",OriginAnchor.Waist,OriginShape.Cube,.14f,.03f,.19f,.17f,.17f,.08f,0x46354f),
             new("Ticket pouch crease",OriginAnchor.Waist,OriginShape.Cube,.14f,.086f,.235f,.15f,.03f,.016f,0xa18a9d),
-            new("Projectionist lanyard left",OriginAnchor.Chest,OriginShape.Cube,-.038f,.028f,.17f,.022f,.20f,.018f,0xd1bc85,-18),
-            new("Projectionist lanyard right",OriginAnchor.Chest,OriginShape.Cube,.038f,.028f,.17f,.022f,.20f,.018f,0xd1bc85,18),
+            new("Projectionist lanyard left",OriginAnchor.Chest,OriginShape.Cube,-.05f,.12f,.17f,.022f,.362f,.018f,0xd1bc85,8),
+            new("Projectionist lanyard right",OriginAnchor.Chest,OriginShape.Cube,.05f,.12f,.17f,.022f,.362f,.018f,0xd1bc85,-8),
             new("Regent staff badge",OriginAnchor.Chest,OriginShape.Cube,0,-.087f,.19f,.093f,.102f,.025f,0x6f566f),
             new("Regent badge stripe",OriginAnchor.Chest,OriginShape.Cube,0,-.067f,.207f,.076f,.012f,.012f,0xd1bc85)
         };
