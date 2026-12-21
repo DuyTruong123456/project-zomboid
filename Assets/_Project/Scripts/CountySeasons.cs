@@ -107,6 +107,16 @@ namespace Greywood
             get{var d=CountySeasons.Date(CalendarDay(day));int initial=CountySeasons.Date(CalendarDay(1)).Year;return initial==1?d:new CountyDate(d.Year-initial+1,d.Month,d.Day,d.DayOfYear);}
         }
         public string CalendarSeason=>CalendarDate.Season.ToString();
+        // A living resident deliberately reduces normal walking speed on
+        // actual heavy frost. No slipping damage, route/role change or new
+        // state. Use the actor's own location, never the player's surface.
+        public float ResidentFrostGrip(Resident actor)
+        {
+            if(actor==null||actor.level!=0||actor.stair.InFlight||actor.ride.Seated||
+               CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy||County.StreetDistance(actor.x,actor.z)<3.91f||
+               Reedwater.Pier(actor.x,actor.z)||PondWet(actor.x,actor.z)||PondMud(actor.x,actor.z)||SoundRoofed(actor.x,actor.z,0))return 1;
+            return .91f;
+        }
         public float InfectedFrostGrip(Infected actor)
         {
             if(actor==null||actor.level!=0||actor.stair.Active||actor.wildDeer||actor.zooAnimal!=0||actor.variant is InfectedVariant.Wader or InfectedVariant.MireCrawler||

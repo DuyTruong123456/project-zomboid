@@ -44,9 +44,32 @@ namespace Greywood
             }
             Console.WriteLine("Infected frost grip: actual ordinary/runner locomotion, bounded cold grass effect, pavement, floor, wildlife and light frost exclusions passed");
         }
+        public static Expedition ResidentRoad(bool frost,out Resident actor)
+        {
+            var g=CountySeasonChecks.Outside(frost?CountySeasonChecks.FrostDay():1,325);
+            actor=g.camp.people[0];actor.joined=actor.seen=actor.team=true;actor.order=Order.Follow;
+            actor.level=0;actor.x=g.X;actor.z=g.Z+5;actor.hp=100;actor.fatigue=actor.thirst=actor.hunger=5;
+            float x=actor.x,z=actor.z;Need(!g.obstacles.Exists(o=>o.Overlaps(x,z))&&g.Clear(g.X,g.Z,x,z),"actual clear companion route");
+            return g;
+        }
+        public static void ResidentGrip()
+        {
+            var cold=ResidentRoad(true,out var p);var warm=ResidentRoad(false,out var q);
+            Need(cold.ResidentFrostGrip(p)==.91f&&warm.ResidentFrostGrip(q)==1,"real exposed frosted grass, warm unchanged");
+            float x=p.x,z=p.z;
+            for(int i=0;i<8;i++){cold.Step(0,0,false,false,false,.05f);warm.Step(0,0,false,false,false,.05f);}
+            float c=p.Gap(x,z),w=q.Gap(x,z);
+            Need(c>0&&w>c&&Math.Abs(c/w-.91f)<.04f,"real companion physical slower movement "+c+"/"+w);
+            Need(p.order==Order.Follow&&q.order==Order.Follow&&p.hp==100&&q.hp==100,"no fall damage, AI role unchanged");
+            p.x=8;p.z=10;Need(cold.ResidentFrostGrip(p)==1,"actual pavement unchanged");
+            p.x=0;p.z=0;Need(cold.ResidentFrostGrip(p)==1,"actual roof unchanged");
+            p.x=-90;p.z=54;p.level=Parcel.PoliceFloor;Need(cold.ResidentFrostGrip(p)==1,"other floor unchanged");
+            p.level=0;cold.minutes=390;Need(cold.ResidentFrostGrip(p)==1,"lighter frost unchanged");
+            Console.WriteLine("Resident frost grip: real companion walking on exposed winter grass, roof/pavement/other floor and warm time unchanged");
+        }
         public static void Run()
         {
-            InfectedGrip();
+            InfectedGrip();ResidentGrip();
             var winter=Car(true);var warm=Car(false);
             Need(winter.VehicleFrostLabel=="Frosted ground • reduced grip"&&warm.VehicleFrostLabel==null,"actual surface status");
             float w=Brake(winter),a=Brake(warm);
