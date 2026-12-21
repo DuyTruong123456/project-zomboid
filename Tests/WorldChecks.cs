@@ -137,8 +137,18 @@ public static class WorldChecks
         Check(seasons.Count==4,"seasonal birch follows existing persistent two-year calendar");
         Console.WriteLine("Seasonal birch: exact 192 summer/116 autumn/12 winter/152 spring leaves, original calendar and stable variants");
     }
+    static void GutterRunoff()
+    {
+        var g=new Expedition();var hazel=g.ByKey(130);var bell=g.ByKey(131);
+        Check(ResidentialDrainAppearance.TryLayout(hazel,out var aged)&&GutterRunoffAppearance.HasGap(aged)&&GutterRunoffAppearance.OutletLength(aged)==.62f,"actual aged downpipe and gap");
+        Check(ResidentialDrainAppearance.TryLayout(bell,out var good)&&!GutterRunoffAppearance.HasGap(good)&&GutterRunoffAppearance.OutletLength(good)==.19f,"actual intact shoe without leak");
+        Check(GutterRunoffAppearance.Visible(true,true,24)&&!GutterRunoffAppearance.Visible(false,true,24)&&!GutterRunoffAppearance.Visible(true,false,24)&&!GutterRunoffAppearance.Visible(true,true,300),"rain/cutaway/range gating");
+        Check(GutterRunoffAppearance.FullCap==3&&GutterRunoffAppearance.EconomyCap==1,"bounded shared stream slots");
+        Console.WriteLine("Gutter runoff: actual Hazel worn span and Bell intact shoe, real rain/visibility and pool caps");
+    }
     public static void Run()
     {
+        GutterRunoff();
         SeasonalBirches();
         PoliceInteriors();
         NaturalForest();

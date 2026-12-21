@@ -149,4 +149,14 @@ namespace Greywood
             return false;
         }
     }
+    public static class GutterRunoffAppearance
+    {
+        public const int FullCap=3,EconomyCap=1;
+        public const float Radius=17f;
+        public static bool Visible(bool raining,bool roofVisible,float distanceSquared)
+            =>raining&&roofVisible&&distanceSquared>=0&&distanceSquared<Radius*Radius;
+        public static bool HasGap(ResidentialDrainLayout layout)=>layout.Coverage<.999f;
+        public static float OutletLength(ResidentialDrainLayout layout)=>layout.MissingShoe?.62f:.19f;
+        public const float GapLength=.82f;
+    }
 }

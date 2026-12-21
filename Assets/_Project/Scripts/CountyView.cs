@@ -593,6 +593,7 @@ namespace Greywood
                     }
                 }
             }
+            UpdateGutterRunoff();
             choices.Clear();
             foreach(var o in game.local)
             {

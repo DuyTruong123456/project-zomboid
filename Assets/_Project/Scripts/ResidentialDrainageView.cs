@@ -11,6 +11,7 @@ namespace Greywood
             public Transform root;
             public Mesh mesh;
             public ResidentialDrainLayout layout;
+            public Vector3 outlet,gap;
         }
         // One compact textured mesh for the original eave and its pipe. World
         // lengths generate UVs, then vertices return to the actual roof parent
@@ -111,11 +112,14 @@ namespace Greywood
             var mesh=builder.Build();go.AddComponent<MeshFilter>().sharedMesh=mesh;
             var r=go.AddComponent<MeshRenderer>();r.sharedMaterials=new[]{art.ResidentialRoofFinish(ResidentialRoofAppearance.Key(c.parcel),true),DecayFinish(0x63594d)};
             r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=true;
-            c.roofDrain=new ResidentialDrainRig{root=root,mesh=mesh,layout=layout};
+            c.roofDrain=new ResidentialDrainRig{root=root,mesh=mesh,layout=layout,
+                outlet=layout.MissingShoe?foot:P(xp,baseY+.24f,pipeZ-.135f),
+                gap=P(layout.Side<0?right:left,y,z)};
         }
         void ReleaseResidentialDrainage(Chunk c)
         {
             var rig=c.roofDrain;if(rig==null)return;
+            HideGutterRunoff(rig);
             // Detach the disabled child before the roof can be rented again
             // in this frame; delayed Unity destruction cannot leak dressing.
             if(rig.root)
