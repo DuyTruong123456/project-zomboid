@@ -60,3 +60,6 @@ Open **J** for the Journal, **M** for the county map. The Chronicle's pages cont
 Check the in-game Controls page for the definitive bindings and mobile controls. A new game writes to the selected slot; choose a different slot for testing a new origin if you want to retain an existing survivor.
 
 For full developer details see [implementation status](IMPLEMENTATION_STATUS.md), [feature roadmap](FEATURE_ROADMAP.md) and [the changelog](CHANGELOG.md). Each promoted build retains a previous verified Mac app for rollback. The automated synthetic native test sessions do not use or replace your personal saves.
+
+### Weathered Survivors
+Check actual worn garment condition in the survivor record (H). Safe shelter tables or camp workshops allow cloth mending; the repair spends actual cloth. Real rain and wading visibly soak the selected origin's fabric. Closing an existing curtain over an exposed window blocks sight, not sound or movement. In the skills record, open the point ledger to see the discoveries and completed missions that awarded points and the actual ranks purchased.

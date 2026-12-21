@@ -264,7 +264,7 @@ namespace Greywood
             if(e.wind<=0){if(e.cooldown<=0){e.wind=e.BiteWind;Sound?.Invoke("growl",e.x,e.z);}return;}
             e.wind=Math.Max(0,e.wind-dt);if(e.wind>0)return;
             int armor=Armor;health=Math.Max(0,health-pressure*((e.brute?22:12)-armor));
-            bleeding=Math.Min(3,bleeding+1);MarkWound(e,armor);damageFlash=.32f;
+            bleeding=Math.Min(3,bleeding+1);MarkWound(e,armor);GarmentBiteWear(e);damageFlash=.32f;
             e.cooldown=1.45f;Sound?.Invoke("bite",e.x,e.z);Tell("Infected on the stairs");
         }
         void TickStairAgents(float dt)

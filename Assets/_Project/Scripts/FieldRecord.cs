@@ -424,13 +424,18 @@ namespace Greywood
                 if(game.FieldLeadHome && Button(a+268,638,232,"Set lead aside",false,48,17))game.LeaveFieldLead();
             }
         }
-        bool specializationsOpen;
+        bool specializationsOpen,pointLedgerOpen,ledgerSpentOpen;
+        int skillLedgerPage;
+        Expedition skillLedgerRun;
         void SkillsPanel(float x)
         {
             Text(x,116,472,Tr("Skill points available")+"    "+game.SkillPointsAvailable,23,Gold,34);
             Text(x,148,472,Tr("Exploration")+" "+game.ExplorationSkillPoints+"  •  "+Tr("Missions")+" "+game.MissionSkillPoints+"  •  "+Tr("Spent")+" "+game.SkillPointsSpent,15,Green,30);
-            if(Button(x,179,230,"Skill practice",!specializationsOpen,34,16))specializationsOpen=false;
-            if(Button(x+241,179,231,"Specializations",specializationsOpen,34,16))specializationsOpen=true;
+            if(skillLedgerRun!=game){skillLedgerRun=game;pointLedgerOpen=ledgerSpentOpen=false;skillLedgerPage=0;}
+            if(Button(x,179,151,"Skill practice",!specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=pointLedgerOpen=false;}
+            if(Button(x+160,179,151,"Specializations",specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=true;pointLedgerOpen=false;}
+            if(Button(x+320,179,152,"Point ledger",pointLedgerOpen,34,15))pointLedgerOpen=true;
+            if(pointLedgerOpen){SkillLedgerPanel(x);return;}
             if(specializationsOpen)SpecializationPanel(x);
             else for(int i=0;i<3;i++)
             {
@@ -449,6 +454,45 @@ namespace Greywood
             Text(x,645,472,specializationsOpen?"Point-only talents use the same earned skill points. No additional XP category.":"Discover new landmarks, finish missions, then develop permanent talents.",16,Gold,52);
             if(game.noticeTime>0 && (game.notice.StartsWith("Talent developed",System.StringComparison.Ordinal)||game.notice=="Not enough skill points"))
                 Text(x,706,472,Message(game.notice),15,Green,28);
+        }
+        void SkillLedgerPanel(float x)
+        {
+            if(Button(x,222,230,"Earned points",!ledgerSpentOpen,35,16)){ledgerSpentOpen=false;skillLedgerPage=0;}
+            if(Button(x+241,222,231,"Spent points",ledgerSpentOpen,35,16))ledgerSpentOpen=true;
+            if(ledgerSpentOpen)
+            {
+                Text(x,261,472,Tr("Spent points")+"   "+game.SkillPointsSpent,20,Gold,35);
+                var rows=game.SpentSkillLedger();
+                for(int i=0;i<rows.Count;i++)
+                {
+                    var row=rows[i];float y=299+i*61;
+                    Panel(new Rect(x,y,471,1),Tint(0x454b3b));
+                    Text(x,y+4,340,row.Title,19,Ivory,28);
+                    Text(x,y+30,340,Tr("Talent rank")+"   "+row.Rank+" / "+Expedition.MaximumTalentRank,14,Green,24,localize:false);
+                    Text(x+350,y+7,121,(row.Points>0?"−":"")+row.Points+" "+Tr("pts"),19,Gold,42,TextAnchor.MiddleRight,localize:false);
+                }
+                Text(x,640,472,"Each talent costs 3, 5, then 7 points. Practice XP is separate.",16,Green,70);
+                return;
+            }
+            var claims=game.EarnedSkillLedger();
+            const int pageSize=8;
+            int pages=Mathf.Max(1,(claims.Count+pageSize-1)/pageSize);
+            skillLedgerPage=Mathf.Clamp(skillLedgerPage,0,pages-1);
+            Text(x,261,472,Tr("Earned points")+"   "+game.SkillPointsEarned+"    •    "+Tr("Reward claims")+" "+claims.Count,19,Gold,35,localize:false);
+            int first=skillLedgerPage*pageSize;
+            for(int i=first;i<Mathf.Min(first+pageSize,claims.Count);i++)
+            {
+                var row=claims[i];float y=299+(i-first)*39;
+                Panel(new Rect(x,y,471,1),Tint(0x454b3b));
+                Text(x,y+1,353,row.Title,16,Ivory,22);
+                Text(x,y+21,353,row.Category,12,Green,17);
+                Text(x+354,y+3,117,"+"+row.Points+" "+Tr("pts"),18,Gold,32,TextAnchor.MiddleRight,localize:false);
+            }
+            if(claims.Count==0)Text(x,308,472,"No reward claims yet.",18,Green,53);
+            if(skillLedgerPage>0&&Button(x,620,136,"‹",false,38,22))skillLedgerPage--;
+            Text(x+151,620,170,(skillLedgerPage+1)+" / "+pages,17,Gold,38,TextAnchor.MiddleCenter);
+            if(skillLedgerPage+1<pages&&Button(x+336,620,136,"›",false,38,22))skillLedgerPage++;
+            Text(x,666,472,"Only earned claims appear here. Revisits and repeated reports do not grant more points.",16,Green,62);
         }
         void TalentPurchaseRow(float x,float y,TalentPath path,int rank,int cost)
         {

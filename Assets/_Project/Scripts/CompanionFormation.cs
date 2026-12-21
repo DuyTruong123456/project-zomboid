@@ -180,7 +180,7 @@ namespace Greywood
             foreach(var e in enemies)
             {
                 if(e.hp<=0||e.level!=p.level||e.zooHealthy||e.stair.InFlight||p.Gap(e.x,e.z)>9||
-                    !Clear(p.x,p.z,e.x,e.z))continue;
+                    !VisualClear(p.x,p.z,e.x,e.z))continue;
                 float t=Math.Max(0,Math.Min(1,((e.x-p.x)*dx+(e.z-p.z)*dz)/span));
                 if(t>.06f&&Distance(p.x+t*dx,p.z+t*dz,e.x,e.z)<1.9f)return false;
             }

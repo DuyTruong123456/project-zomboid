@@ -23,7 +23,7 @@ namespace Greywood
             e.shadeCooldown=Math.Max(0,e.shadeCooldown-dt);e.shadeProwl=false;
             if(e.crawler||!ShadeDark){e.shadeRecoil=0;return false;}
             float dx=e.x-X,dz=e.z-Z,dot=(dx*FaceX+dz*FaceZ)/Math.Max(.01f,range);
-            bool beam=flashlight&&battery>0&&driver==0&&range<7.2f&&dot>.84f&&Clear(X,Z,e.x,e.z);
+            bool beam=flashlight&&battery>0&&driver==0&&range<7.2f&&dot>.84f&&VisualClear(X,Z,e.x,e.z);
             if(beam&&e.shadeCooldown<=0&&e.shadeRecoil<=0&&e.stagger<=0)
             {
                 e.shadeRecoil=.72f;e.shadeCooldown=4.5f;e.wind=0;e.intent=Intent.Hunt;

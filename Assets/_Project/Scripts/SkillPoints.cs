@@ -40,12 +40,18 @@ namespace Greywood
         public int TalentRank(PlayerSkill kind)=>(uint)kind<3?TalentRank((TalentPath)kind):0;
         public int TalentRank(TalentPath kind)=>skillPointTalents!=null&&(uint)kind<TalentPathCount&&(uint)kind<skillPointTalents.Length
             ?Math.Max(0,Math.Min(MaximumTalentRank,skillPointTalents[(int)kind])):0;
+        public int TalentSpent(TalentPath path)
+        {
+            int spent=0;
+            for(int n=0;n<TalentRank(path);n++)spent+=TalentCosts[n];
+            return spent;
+        }
         public int SkillPointsSpent
         {
             get
             {
                 int spent=0;
-                for(int i=0;i<TalentPathCount;i++)for(int n=0;n<TalentRank((TalentPath)i);n++)spent+=TalentCosts[n];
+                for(int i=0;i<TalentPathCount;i++)spent+=TalentSpent((TalentPath)i);
                 return spent;
             }
         }

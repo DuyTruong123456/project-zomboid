@@ -35,7 +35,7 @@ namespace Greywood
                 foreach(var p in guards)
                 {
                     if(p.Gap(e.x,e.z)>visibility)continue;
-                    bool clear=remote?MigrationClear(p.x,p.z,e.x,e.z):Clear(p.x,p.z,e.x,e.z);
+                    bool clear=remote?MigrationClear(p.x,p.z,e.x,e.z):VisualClear(p.x,p.z,e.x,e.z);
                     if(clear){spotted=true;break;}
                 }
                 if(!spotted)continue;

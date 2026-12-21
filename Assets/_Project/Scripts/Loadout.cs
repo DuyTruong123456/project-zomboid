@@ -31,7 +31,7 @@ namespace Greywood
         [NonSerialized] int targetWeapon,pendingSlot=-1;
         public int Drawn=>RifleDrawn?FieldRifle:pistolDrawn?Sidearm:gear[5];
         public string InHand=>WeaponName(Drawn);
-        public int Armor=>(gear[0]>0?2:0)+(gear[1]>0?3:0)+(gear[2]>0?1:0);
+        public int Armor=>(gear[0]>0?2:0)+GarmentArmor(1,3)+GarmentArmor(2,1);
         public bool HandsBusy=>ForestBusy || health<=0 || damageFlash>0 || grab>0 || climb>0 || pushTime>0 || searching!=null;
         public static string WeaponName(int key)=>key==FieldRifle?"Rifle":key==Sidearm?"Pistol":key==0?"Bat":Pack.Labels[key-1];
         public int PackedWeapon(int key)

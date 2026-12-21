@@ -32,7 +32,7 @@ namespace Greywood
             if(j<0)return;
             int old=gear[j],used=damage[j];
             if(old!=0 && bag.Load-Pack.Weight[id]+Pack.Weight[old-1]>bag.limit){Tell("Too heavy");return;}
-            gear[j]=id+1;damage[j]=bag.wear[slot];bag.counts[slot]=0;
+            gear[j]=id+1;damage[j]=bag.wear[slot];bag.counts[slot]=0;ResetGarmentCarry(j);
             if(old!=0){bag.ids[slot]=old-1;bag.wear[slot]=used;bag.counts[slot]=1;}
             bag.limit=24+(gear[4]>0?12:0)+(gear[7]>0?4:0);
         }
@@ -41,7 +41,7 @@ namespace Greywood
             if(gear[j]==0)return;
             int cap=bag.limit-(j==4?12:j==7?4:0);
             if(bag.Load+Pack.Weight[gear[j]-1]>cap || !bag.Insert((Item)(gear[j]-1),damage[j])){Tell("Make room first");return;}
-            bag.limit=cap;gear[j]=damage[j]=0;
+            bag.limit=cap;gear[j]=damage[j]=0;ResetGarmentCarry(j);
         }
         void Displace(Infected e,float amount)
         {
@@ -70,7 +70,7 @@ namespace Greywood
             float dx=X-e.x,dz=Z-e.z;
             if(range>e.BiteReach || dx*e.aimX+dz*e.aimZ<range*.58f || !Clear(e.x,e.z,X,Z))return;
             int armor=Armor;
-            health=Math.Max(0,health-pressure*((e.brute?22:12)-armor));bleeding=Math.Min(3,bleeding+1);MarkWound(e,armor);
+            health=Math.Max(0,health-pressure*((e.brute?22:12)-armor));bleeding=Math.Min(3,bleeding+1);MarkWound(e,armor);GarmentBiteWear(e);
             if(e.variant==InfectedVariant.MireCrawler&&ShoreWading)Energy=Math.Max(0,Energy-.16f);
             damageFlash=.32f;injuryX=dx;injuryZ=dz;
             if((e.missing&3)!=0){Sound?.Invoke("bite",X,Z);return;}

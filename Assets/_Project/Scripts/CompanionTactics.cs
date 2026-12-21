@@ -48,7 +48,7 @@ namespace Greywood
                 float shift=(i%2==p.id%2?1:-1)*(i<2?1.26f:1.82f);
                 float a=p.x+dz*shift-dx*.27f,b=p.z-dx*shift-dz*.27f;
                 if(guard&&!ClearWatch(p,a,b) || !Free(a,b) || !Clear(p.x,p.z,a,b,movement:true,padding:.29f) ||
-                    !Clear(a,b,target.x,target.z) || !ClearFriendlyLane(p,target,a,b))continue;
+                    !VisualClear(a,b,target.x,target.z) || !ClearFriendlyLane(p,target,a,b))continue;
                 if(p.team && Distance(a,b,X,Z)>8f && Distance(a,b,X,Z)>p.Gap(X,Z))continue;
                 Walk(p,a,b,dt,.18f);return true;
             }

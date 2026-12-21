@@ -129,7 +129,7 @@ namespace Greywood
             foreach(var e in enemies)
             {
                 float r=Range(e.x,e.z);
-                if(e.level!=level || e.hp<=0 || e.stair.InFlight || e.wildDeer&&length<=.001f || r>nearest || !Clear(X,Z,e.x,e.z))continue;
+                if(e.level!=level || e.hp<=0 || e.stair.InFlight || e.wildDeer&&length<=.001f || r>nearest || !VisualClear(X,Z,e.x,e.z))continue;
                 if(length>.001f)
                 {
                     float projection=((e.x-X)*aimX+(e.z-Z)*aimZ)/length;
@@ -237,7 +237,7 @@ namespace Greywood
                 if(e.zooAnimal!=0 && AnimalBehavior(e,dt,range))continue;
                 if(e.Hidden)
                 {
-                    if(e.stagger<=0 && (range>e.WakeReach || !Clear(e.x,e.z,X,Z)))continue;
+                    if(e.stagger<=0 && (range>e.WakeReach || !VisualClear(e.x,e.z,X,Z)))continue;
                     e.injury=Affliction.Normal;e.cooldown=1.4f;e.stagger=.53f;
                     e.intent=Intent.Hunt;e.memory=4;e.tx=X;e.tz=Z;
                     Sound?.Invoke("growl",e.x,e.z);
@@ -264,9 +264,9 @@ namespace Greywood
                 if(e.FieldSearch && Raining && !Indoors && driver==0)sight*=.83f;
                 float mistVision=e.FieldSearch&&level==0&&!Indoors&&driver==0?MistSight(e.x,e.z):1;
                 sight*=mistVision;
-                bool seen=range<sight && Clear(e.x,e.z,X,Z);
+                bool seen=range<sight && VisualClear(e.x,e.z,X,Z);
                 if(seen && crouch && !flashlight && driver==0 && !e.SeesQuietApproach(X-e.x,Z-e.z,range))seen=false;
-                if(!seen && Night && flashlight && !e.firefighter && e.variant!=InfectedVariant.Listener && range<13*(.6f+.4f*mistVision) && Clear(e.x,e.z,X,Z))
+                if(!seen && Night && flashlight && !e.firefighter && e.variant!=InfectedVariant.Listener && range<13*(.6f+.4f*mistVision) && VisualClear(e.x,e.z,X,Z))
                 {
                     float beamX=X-e.x,beamZ=Z-e.z,len=(float)Math.Sqrt(beamX*beamX+beamZ*beamZ);
                     if(len>.01f && (beamX*FaceX+beamZ*FaceZ)/len<-.25f) seen=true;

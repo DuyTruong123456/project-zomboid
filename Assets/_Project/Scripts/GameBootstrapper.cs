@@ -153,7 +153,7 @@ namespace Greywood
                 foreach(var e in game.enemies)
                 {
                     float r=game.Range(e.x,e.z);
-                    if(e.level!=game.level || e.hp<=0 || e.wildDeer || r>near || !game.Clear(game.X,game.Z,e.x,e.z)) continue;
+                    if(e.level!=game.level || e.hp<=0 || e.wildDeer || r>near || !game.VisualClear(game.X,game.Z,e.x,e.z)) continue;
                     near=r; attackDirection=new Vector3(e.x-game.X,0,e.z-game.Z);
                 }
             }

@@ -21,7 +21,7 @@ namespace Greywood
             companionThreatSeen=true;
             if(companionAlerted||companionAlertDelay>0)return;
             bool retreat=p.morale<=28&&gap<=3.6f;
-            if(!retreat&&Clear(X,Z,target.x,target.z))return;
+            if(!retreat&&VisualClear(X,Z,target.x,target.z))return;
             if(companionSpeaker==null||retreat&&!companionRequestsRetreat)
             {companionSpeaker=p;companionThreatTarget=target;companionRequestsRetreat=retreat;}
         }

@@ -168,8 +168,13 @@ namespace Greywood
                     {
                         UseItem(selected);
                     }
-                    if(slot>=0 && pack.wear[detail]>0 && Button(x+165,638,215,"Repair • 1 scrap"))
-                    { if(pack.Take(Item.Parts))pack.wear[detail]=0;else game.Tell("Need scrap"); }
+                    if(slot>=0&&pack.wear[detail]>0)
+                    {
+                        if(Expedition.FabricGearSlot(slot))
+                        {if(Button(x+165,638,215,"Mend • 1 cloth"))game.Tell(game.MendPackedGarment(detail));}
+                        else if(Button(x+165,638,215,"Repair • 1 scrap"))
+                        {if(pack.Take(Item.Parts))pack.wear[detail]=0;else game.Tell("Need scrap");}
+                    }
                 }
             }
             else Text(x,562,590,"Drag or tap twice to move stacks. Select an item for actions.",16,Green);
@@ -195,7 +200,13 @@ namespace Greywood
                     Panel(new Rect(x+613,y,368,50),Tint(0x252b24));
                     Text(x+622,y+9,111,labels[j],15,Green);
                     if(id>=0)Icon(id,x+715,y+2,47);
-                    Text(x+769,y+9,149,id<0?starter[j]:Pack.Labels[id],16);
+                    if(id>=0&&Expedition.FabricGearSlot(j))
+                    {
+                        Text(x+769,y+4,149,Pack.Labels[id],15);
+                        Text(x+769,y+27,45,(100-game.damage[j])+"%",13,game.damage[j]>=70?Red:Green);
+                        if(game.damage[j]>0&&Button(x+816,y+25,99,"Mend • 1 cloth",true,23,11))game.Tell(game.MendWornGarment(j));
+                    }
+                    else Text(x+769,y+9,149,id<0?starter[j]:Pack.Labels[id],16);
                     if(id>=0 && Button(x+916,y+3,62,"Off",false,43,15)){if(j!=5)game.Unequip(j);else if(Switch(0))Show(ScreenMode.Play);else game.Tell("Hands busy");}
                 }
                 Text(x+616,668,374,Tr("Melee")+" "+(100-game.Wear)+"%     "+Tr("High beam")+" "+(int)game.battery+"%",16,Gold);
@@ -245,6 +256,7 @@ namespace Greywood
             var s=o.state;
             string state=s.boarded?"Barricaded":s.broken?"Broken":s.locked?"Locked":s.open?"Open":s.on?"On":o.Container||o.Passage?"Closed":"Ready";
             if(game.RadioLureActive(o))state=Tr("Battery lure active");
+            else if(o.kind==Fixture.Curtain)state=Tr(s.open?"Curtain open":"Curtain closed");
             else if(o.Passage)state=Tr(state)+"    •    "+(s.boarded?s.barricadeIntegrity:s.condition)+"% integrity";
             else if(o.house!=null)state=Tr(state)+"    •    "+Tr(o.house.Power?"Powered":"No mains");
             if(o.Container && s.open && s.searched || o.kind==Fixture.Table && s.stock>0)

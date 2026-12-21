@@ -169,7 +169,7 @@ namespace Greywood
             foreach(var e in enemies)
             {
                 if(e.level!=p.level || e.hp<=0 || e.zooHealthy || e.stair.InFlight)continue;
-                float d=p.Gap(e.x,e.z);if(d>near || !Clear(p.x,p.z,e.x,e.z))continue;
+                float d=p.Gap(e.x,e.z);if(d>near || !VisualClear(p.x,p.z,e.x,e.z))continue;
                 target=e;near=d;
             }
             if(guard && ResetWatch(p,target==null?12:near,dt))return true;
@@ -242,11 +242,11 @@ namespace Greywood
             if(camp.claimed||HikerExposed)foreach(var p in camp.people)
             {
                 if(!(camp.claimed&&p.Active || p.id==HikerRescue.Index&&HikerExposed) || p.level!=e.level || p.stair.InFlight || p.ride.Seated)continue;
-                float d=p.Gap(e.x,e.z);if(d>=7 || e.QuarryScore(p.id+1,d)>=score || !Clear(e.x,e.z,p.x,p.z))continue;
+                float d=p.Gap(e.x,e.z);if(d>=7 || e.QuarryScore(p.id+1,d)>=score || !VisualClear(e.x,e.z,p.x,p.z))continue;
                 best=d;score=e.QuarryScore(p.id+1,d);chosen=p;
             }
             bool merchant=false;
-            if(MerchantCanBeHunted && e.zooAnimal==0 && e.level==0 && trader.Gap(e.x,e.z)<7 && e.QuarryScore(-2,trader.Gap(e.x,e.z))<score && Clear(e.x,e.z,trader.x,trader.z))
+            if(MerchantCanBeHunted && e.zooAnimal==0 && e.level==0 && trader.Gap(e.x,e.z)<7 && e.QuarryScore(-2,trader.Gap(e.x,e.z))<score && VisualClear(e.x,e.z,trader.x,trader.z))
             {chosen=trader;best=trader.Gap(e.x,e.z);merchant=true;}
             if(chosen==null)return false;
             if(e.FieldSearch){e.quarry=merchant?-2:chosen.id+1;e.ResetSweep();}
@@ -263,7 +263,7 @@ namespace Greywood
             {
                 if(p.hp<=0 || p.level!=level || p.stair.Active || p.ride.Active)continue;
                 float range=Range(p.x,p.z);
-                if(!p.seen && range<8 && Clear(X,Z,p.x,p.z)){p.seen=true;Milestone("Survivor spotted • "+p.Name);}
+                if(!p.seen && range<8 && VisualClear(X,Z,p.x,p.z)){p.seen=true;Milestone("Survivor spotted • "+p.Name);}
                 if(p.id==HikerRescue.Index && !p.Active)p.hurt=Math.Max(0,p.hurt-dt);
                 if(!p.Active || range>33 && !p.team && !p.escort)continue;
                 p.hurt=Math.Max(0,p.hurt-dt);p.swing=Math.Max(0,p.swing-dt);p.cooldown-=dt;

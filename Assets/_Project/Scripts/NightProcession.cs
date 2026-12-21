@@ -49,7 +49,7 @@ namespace Greywood
             for(int i=0;i<NightProcession.Routes.Length;i++)
             {
                 var route=NightProcession.Routes[i];
-                var visible=processionDay[i]>0&&processionSeenDay[i]!=processionDay[i]?enemies.Find(e=>route.Contains(e.id)&&e.hp>0&&e.level==0&&Range(e.x,e.z)<14&&Clear(X,Z,e.x,e.z)):null;
+                var visible=processionDay[i]>0&&processionSeenDay[i]!=processionDay[i]?enemies.Find(e=>route.Contains(e.id)&&e.hp>0&&e.level==0&&Range(e.x,e.z)<14&&VisualClear(X,Z,e.x,e.z)):null;
                 if(visible!=null)
                 {
                     processionSeenDay[i]=processionDay[i];LogEntry("Night procession • "+route.name);Tell("A pack is crossing the road");

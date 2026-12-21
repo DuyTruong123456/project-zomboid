@@ -230,7 +230,7 @@ namespace Greywood
                 foreach(var site in camp.sites)obstacles.Add(site.Bounds);
                 foreach(var b in outposts)foreach(var site in b.sites)if(Range(site.X,site.Z)<50)obstacles.Add(site.Bounds);
             }
-            ReedwaterBlocks();RailYardBlocks();TradeBlocks();
+            RefreshCurtainScreens();ReedwaterBlocks();RailYardBlocks();TradeBlocks();
             foreach(var o in drops) if(o.state.level==level && Range(o.X,o.Z)<16) local.Add(o);
             Array.Clear(passable,0,Cells);
         }
@@ -330,6 +330,7 @@ namespace Greywood
                     if(ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
                     if(o.kind==Fixture.Note && h.id==Parcel.Mercy)staffPass=true;
                     Tell(o.kind switch {
+                        Fixture.Curtain=>s.open?"Curtain open • no visual screen":"Curtain closed • blocks sight, not sound",
                         Fixture.Clock=>"Clock reads "+(int)(minutes/60)+":"+((int)minutes%60).ToString("00"),
                         Fixture.Mirror=>"A tired face. Health "+(int)health+" • Fatigue "+(int)fatigue,
                         Fixture.Sink=>s.stock+" draws left in the cistern",Fixture.Generator=>"Fuel "+s.fuel+" cycles",

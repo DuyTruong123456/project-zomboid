@@ -10,6 +10,10 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool garmentConditionSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-garmentConditionSmoke");
+            bool playerWetLookSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-playerWetLookSmoke");
+            bool curtainSightSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-curtainSightSmoke");
+            bool pointLedgerSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-pointLedgerSmoke");
             bool flightReliefSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-flightReliefSmoke");
             bool radioLureSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-radioLureSmoke");
             bool streetWeatherSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-streetWeatherSmoke");
@@ -99,7 +103,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             smoke=true;
             string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");
@@ -132,6 +136,63 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(garmentConditionSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Garment condition smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=450,scares=false,silence=999};g.enemies.Clear();g.Refresh(true);
+                g.gear[1]=(int)Item.Coat+1;g.damage[1]=80;g.bag.Add(Item.Cloth);
+                Require(g.MendWornGarment(1)=="Return to a safe shelter table or camp workshop"&&g.bag.Count(Item.Cloth)==1&&g.damage[1]==80,"actual remote mend refused");
+                var table=g.shelter.Find(Fixture.Table);g.X=g.CameraX=table.X;g.Z=g.CameraZ=table.Z-.85f;g.Refresh(true);g.Travel(0);Enter(g);
+                yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record shortcut");skillsOpen=false;yield return Capture("WornCoatCondition",.15f);
+                Show(ScreenMode.Play);float before=g.minutes;
+                Require(g.MendWornGarment(1)=="Clothing mended"&&g.damage[1]==45&&g.bag.Count(Item.Cloth)==0&&Mathf.Abs(g.minutes-before-12)<.01f,"actual local cloth repair and time cost");
+                Require(g.MendWornGarment(1)=="Need one cloth to mend clothing"&&g.damage[1]==45,"no free repair");
+                g.Unequip(1);int slot=System.Array.FindIndex(g.bag.ids,i=>i==(int)Item.Coat);Require(slot>=0&&g.bag.wear[slot]==45,"real condition follows garment");
+                g.locker.Add(Item.Cloth);Require(g.MendPackedGarment(slot)=="Clothing mended"&&g.bag.wear[slot]==10&&g.locker.Count(Item.Cloth)==0,"actual local locker material mends packed garment");g.Equip(slot);
+                Require(g.gear[1]==(int)Item.Coat+1&&g.damage[1]==10&&g.GarmentProtection(1)>.89f,"repaired coat re-equips intact");
+                Show(ScreenMode.Record);skillsOpen=false;bool old=prefs.vi;prefs.vi=true;yield return Capture("MendedCoatVietnamese",.15f);prefs.vi=old;
+                var hit=new Expedition{X=0,Z=0,Open=true,minutes=750,scares=false};hit.enemies.Clear();hit.obstacles.Clear();hit.gear[1]=(int)Item.Coat+1;hit.gear[2]=(int)Item.Jeans+1;hit.gear[3]=(int)Item.Boots+1;hit.enemies.Add(new Infected(991,.7f,0));
+                for(int i=0;i<30;i++)hit.Think(.02f,false);
+                Require(hit.bleeding==1&&hit.damage[1]==6&&hit.damage[2]==2&&hit.health==92,"actual accepted bite preserves intact armor and wears clothing");
+                Debug.Log("Garment condition smoke PASS: real remote refusal, finite local cloth repairs, equipment transfers, actual bite wear and native VI");inRun=false;Application.Quit();yield break;
+            }
+            if(playerWetLookSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player wet look smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=455};Require(g.ChooseOrigin(SurvivorOrigin.ForestSurveyor),"actual Noa initial origin");
+                if(g.gear[1]>0)g.Unequip(1);g.X=g.CameraX=-90;g.Z=g.CameraZ=49;g.Refresh(true);g.Travel(0);g.enemies.Clear();Enter(g);zoom=4.65f;
+                Require(g.Raining&&!g.RainCover&&survivor.PlayerFabricSlots>0,"actual exposed forest and player fabric slots");yield return Capture("NoaDryFabric",.15f);Require(survivor.PlayerWetLook==FabricWetLook.Dry,"actual dry");
+                g.Advance(45);Present();yield return Capture("NoaDampFabric",.15f);Require(g.wetness>=15&&g.wetness<55&&survivor.PlayerWetLook==FabricWetLook.Damp,"real rain exposure changes damp fabric");
+                g.Advance(45);Present();yield return Capture("NoaSoakedFabric",.15f);Require(g.wetness>=55&&survivor.PlayerWetLook==FabricWetLook.Soaked&&survivor.OriginAccessoriesMatch(SurvivorOrigin.ForestSurveyor),"actual soaked fabric preserves role accessories");
+                g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Advance(160);Present();yield return Capture("NoaDriedFabric",.15f);
+                Require(g.RainCover&&g.wetness<15&&survivor.PlayerWetLook==FabricWetLook.Dry&&survivor.OriginAccessoriesMatch(SurvivorOrigin.ForestSurveyor),"actual covered drying restores original look");
+                Debug.Log("Player wet look smoke PASS: actual forest rain dry/damp/soaked, real shelter drying and preserved personal rig");inRun=false;Application.Quit();yield break;
+            }
+            if(curtainSightSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Curtain sight smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=CurtainSightChecks.WindowScene(out var window,out var curtain,out var e);
+                Require(window.state.open&&!curtain.state.open&&g.Clear(g.X,g.Z,e.x,e.z,movement:true)&&!g.VisualClear(g.X,g.Z,e.x,e.z)&&!g.VisibleAt(e.x,e.z),"real open window with closed curtain blocks vision not movement");
+                g.Think(.05f,false);Require(e.intent==Intent.Idle,"actual visible acquisition refused");g.Noise(g.X,g.Z,4,"step");Require(e.intent==Intent.Investigate&&e.tx==g.X&&e.tz==g.Z,"normal hearing still works");
+                g=CurtainSightChecks.WindowScene(out window,out curtain,out e);Enter(g);zoom=4.8f;yield return Capture("CurtainClosedConcealment",.12f);
+                g.Act(curtain,"Open");Require(curtain.state.open&&g.VisualClear(g.X,g.Z,e.x,e.z),"actual open curtain restores vision");g.Think(.05f,false);Require(e.intent==Intent.Hunt,"actual open drape permits pursuit");Present();yield return Capture("CurtainOpenedExposure",.12f);
+                g.Act(curtain,"Close");Require(!curtain.state.open&&g.Clear(g.X,g.Z,e.x,e.z)&&!g.VisualClear(g.X,g.Z,e.x,e.z),"normal close restores visual screen, physical aperture unchanged");
+                string path=Path.Combine(output,"curtain-smoke-save.json");try{Require(SaveSlots.Write(path,g),"synthetic closed curtain save");var copy=SaveSlots.Read(path);Require(copy!=null&&!copy.ByKey(curtain.house.id).Find(Fixture.Curtain).state.open,"actual curtain state survives save");}finally{if(File.Exists(path))File.Delete(path);}
+                Debug.Log("Curtain sight smoke PASS: physical open window, reciprocal visual cover, hearing, real open/close/pursuit and save");inRun=false;Application.Quit();yield break;
+            }
+            if(pointLedgerSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Point ledger smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,Open=true,X=14,Z=0,CameraX=14,CameraZ=0};g.enemies.Clear();g.Refresh(true);g.Travel(0);Enter(g);
+                yield return KeyUntil(Key.E,()=>g.Kit);Require(g.Kit&&g.SkillPointsAvailable==4,"actual clinic and exploration award four points");
+                Require(g.TrainTalent(TalentPath.Endurance)&&g.SkillPointsAvailable==1,"actual three point spend");
+                int earned=g.SkillPointsEarned,spent=g.SkillPointsSpent;var claims=g.EarnedSkillLedger();var ranks=g.SpentSkillLedger();
+                Require(System.Linq.Enumerable.Sum(claims,q=>q.Points)==earned&&System.Linq.Enumerable.Sum(ranks,q=>q.Points)==spent&&ranks.Count==5,"exact authoritative earned and spent totals");
+                yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record short cut");skillsOpen=true;yield return null;pointLedgerOpen=true;ledgerSpentOpen=false;skillLedgerPage=0;
+                yield return Capture("PointLedgerEarned",.15f);bool old=prefs.vi;prefs.vi=true;yield return Capture("PointLedgerEarnedVI",.15f);
+                ledgerSpentOpen=true;yield return Capture("PointLedgerSpentVI",.15f);prefs.vi=old;Require(g.SkillPointsEarned==earned&&g.SkillPointsSpent==spent&&g.SkillPointsAvailable==1,"ledger reading never changes earned balance");
+                Debug.Log("Point ledger smoke PASS: real earned discovery/mission points, five actual spent rank paths, native bilingual ledger and unchanged balance");inRun=false;Application.Quit();yield break;
             }
             if(flightReliefSmoke)
             {
@@ -2089,7 +2150,7 @@ namespace Greywood
                 Node(0);Enter(g);zoom=4.7f;g.noticeTime=0;
                 yield return Capture("ForestHerbsReady",.15f);
                 Require(GameObject.Find("Forest herb patch 0")!=null&&g.ForestPrompt.Contains("herbs"),"visual herb patch and action");
-                yield return KeyTap(Key.E);
+                yield return KeyUntil(Key.E,()=>g.ForestBusy);
                 Require(g.ForestBusy,"actual E input begins timed gathering");
                 yield return Capture("ForestHerbsGathering",.24f);
                 yield return new WaitForSecondsRealtime(3.25f);
@@ -2097,12 +2158,13 @@ namespace Greywood
                 yield return Capture("ForestHerbsPicked",.13f);
                 Node(4);g.noticeTime=0;
                 yield return Capture("ForestTrailBoards",.16f);
-                yield return KeyTap(Key.E);
+                yield return KeyUntil(Key.E,()=>g.ForestBusy);
+                Require(g.ForestBusy,"actual board gathering input begins");
                 for(int i=0;i<70 && g.ForestBusy;i++)g.Step(0,0,false,false,false,.05f);
                 Require(g.bag.Count(Item.Wood)==2&&!g.ForestNodeReady(4),"physical trail board recovery");
                 Stand(ForestGoods.WaterX,ForestGoods.WaterZ);g.noticeTime=0;
                 yield return Capture("PondWaterStation",.15f);
-                yield return KeyTap(Key.E);
+                yield return KeyUntil(Key.E,()=>g.ForestBusy);
                 Require(g.ForestBusy&&g.ForestWaterWork,"actual pond draw starts");
                 yield return Capture("PondWaterGathering",.24f);
                 yield return new WaitForSecondsRealtime(3.0f);

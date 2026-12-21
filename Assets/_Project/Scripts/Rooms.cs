@@ -135,14 +135,14 @@ namespace Greywood
         }
         public bool Revealed(Parcel h,float a,float b)
         {
-            if(h.Level!=level)return false;
+            if(h.Level!=level||CurtainScreened(X,Z,a,b))return false;
             if(h.Contains(X,Z))return h.Sight(X,Z,a,b);
             if(h.id==80 || h.id==88)return false;
             return Range(a,b)<5.6f && h.Sight(X,Z,a,b);
         }
         public bool VisibleAt(float x,float z)
         {
-            if(inside!=null && !inside.Sight(X,Z,x,z))return false;
+            if(CurtainScreened(X,Z,x,z)||inside!=null && !inside.Sight(X,Z,x,z))return false;
             foreach(var h in nearby)if(h.Contains(x,z))return Revealed(Active(h),x,z);
             if(shelter.Contains(x,z) && !Home && !Open)return false;
             return level==0;
@@ -150,11 +150,11 @@ namespace Greywood
         public float BeamRange(float dx,float dz,float limit)
         {
             float lo=0,hi=limit;
-            if(Clear(X,Z,X+dx*hi,Z+dz*hi))return hi;
+            if(VisualClear(X,Z,X+dx*hi,Z+dz*hi))return hi;
             for(int i=0;i<7;i++)
             {
                 float m=(lo+hi)*.5f;
-                if(Clear(X,Z,X+dx*m,Z+dz*m))lo=m;else hi=m;
+                if(VisualClear(X,Z,X+dx*m,Z+dz*m))lo=m;else hi=m;
             }
             return lo;
         }

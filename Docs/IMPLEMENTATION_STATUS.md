@@ -52,3 +52,6 @@ Verified/promoted Mac: actual medical appeals, service readiness aesthetics for 
 
 ### Grounded Flight & Quiet Streets — 2026-12-21
 Verified/promoted Mac: actual airport report choice with finite recovery and donation, real bounded non-damaging radio sound lure, wet/damp/dry shared street finish, discovered open objective index and updated player guide. 277 Unity and 89 native distinct scenarios passed (88 first attempts plus one retry and three confirmations). Full core regression passed and signed Mac build promoted. Reclaimed County retained for rollback.
+
+### Weathered Survivors & Quiet Windows — 2026-12-21
+Verified/promoted Mac: actual garment protection/condition and paid mending, origin-specific wet fabric, real independent curtain sight concealment with preserved sound and movement, finite bilingual earned/spent ledger. Full core, 292 Unity tests and 93 distinct first-attempt native scenarios passed; signed Mac candidate promoted. Grounded Flight rollback retained.
