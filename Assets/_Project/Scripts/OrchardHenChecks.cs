@@ -27,7 +27,7 @@ namespace Greywood
             var g=At();int apples=g.bag.Count(Item.Apple),water=g.bag.Count(Item.Water),wood=g.bag.Count(Item.Wood);
             Need(g.henEggs==0&&g.henFeed==0&&g.henWater==0&&g.Prompt=="E   Feed hen (1 apple)","one actual persistent unfed hen, no free eggs");
             g.Step(0,0,false,false,true,.05f);Need(!g.ForestBusy&&g.notice=="Need one apple","cannot create feed from nothing");
-            Need(g.bag.Add(Item.Apple)&&g.bag.Add(Item.Water)&&g.bag.Add(Item.Wood),"finite provision fixture");
+            Need(g.bag.AddApple(g.MealNow+Expedition.AppleLifetime)&&g.bag.Add(Item.Water)&&g.bag.Add(Item.Wood),"finite provision fixture");
             float x=g.henX,z=g.henZ;Use(g);
             Need(g.henFeed>1439&&g.bag.Count(Item.Apple)==apples&&g.henWater==0,"actual apple consumed exactly once");
             Need(Expedition.Distance(x,z,g.henX,g.henZ)>.1f&&OrchardHen.InPen(g.henX,g.henZ),"actual hen physically moves in fenced pen");
@@ -40,12 +40,19 @@ namespace Greywood
             Use(g);
             Need(g.henEggs==0&&g.bag.Count(Item.Wood)==wood&&g.bag.Count(Item.Ration)==meals+1&&g.bag.MealFresh(g.bag.OldestMealSlot(),g.MealNow),"one actual egg and plank become existing fresh prepared meal");
             g.Step(0,0,false,false,true,.05f);Need(!g.ForestBusy&&g.bag.Count(Item.Ration)==meals+1,"empty nest cannot duplicate meal");
-            g=At();g.bag.Add(Item.Apple);
+            g=At();g.henWater=1440;g.bag.AddApple(g.MealNow-1);
+            g.Step(0,0,false,false,true,.05f);Need(!g.HenActionBusy&&g.notice=="Need one fresh apple"&&g.henFeed==0&&g.henReportStatus==0&&g.bag.Count(Item.Apple)==1,"spoiled fruit cannot feed or start Rowan mission");
+            g.bag.AddApple(g.MealNow+.5f);g.Step(0,0,false,false,true,.05f);Need(g.HenActionBusy,"starts care with not-yet-expired apple");
+            for(int i=0;i<100&&g.HenActionBusy;i++)g.Step(0,0,false,false,false,.05f);
+            Need(!g.HenActionBusy&&g.henFeed==0&&g.henReportStatus==0&&g.bag.Count(Item.Apple)==2,"expiry during care cannot complete feeding or real mission");
+            g.bag.AddApple(g.MealNow+Expedition.AppleLifetime);Use(g);
+            Need(g.henFeed>1439&&g.bag.Count(Item.Apple)==2&&g.bag.FreshAppleCount(g.MealNow)==0&&g.henReportStatus==Expedition.HenReportCaring,"mixed stack fresh fruit triggers actual paid Rowan care mission");
+            g=At();g.bag.AddApple(g.MealNow+Expedition.AppleLifetime);
             g.Step(0,0,false,false,true,.05f);Need(g.HenActionBusy,"actual feed action starts");
             g.Step(1,0,false,false,false,.05f);Need(!g.HenActionBusy&&g.bag.Count(Item.Apple)==1&&g.henFeed==0,"movement interrupts with no payment");
             g=At();g.Advance(1201);Need(g.henEggs==0&&g.henProgress==0,"unprovided hen never generates eggs");
             g=At();g.henFeed=1440;g.Advance(1201);Need(g.henEggs==0&&g.henProgress==0,"feed alone cannot generate eggs");
-            g=At();g.bag.Add(Item.Apple);g.enemies.Add(new Infected(9930,g.X+.9f,g.Z){stagger=99});
+            g=At();g.bag.AddApple(g.MealNow+Expedition.AppleLifetime);g.enemies.Add(new Infected(9930,g.X+.9f,g.Z){stagger=99});
             g.Step(0,0,false,false,true,.05f);Need(!g.HenActionBusy&&g.henFeed==0&&g.bag.Count(Item.Apple)==1,"actual close infected prevent care");
             g=At(OrchardHen.CookTask);g.henEggs=1;g.bag=new Pack{limit=100};
             foreach(Item item in new[]{Item.Wood,Item.Food,Item.Water,Item.Bandage,Item.Ammo,Item.Kit,Item.Cloth,Item.Parts,Item.Herbs,Item.Radio,Item.Axe,Item.Antiseptic})

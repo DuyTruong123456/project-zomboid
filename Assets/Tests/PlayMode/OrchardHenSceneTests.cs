@@ -18,7 +18,7 @@ public sealed class OrchardHenSceneTests
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
         var controller=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(controller);
-        var g=OrchardHenChecks.At();g.bag.Add(Item.Apple);g.bag.Add(Item.Water);g.bag.Add(Item.Wood);
+        var g=OrchardHenChecks.At();g.bag.AddApple(g.MealNow+Expedition.AppleLifetime);g.bag.Add(Item.Water);g.bag.Add(Item.Wood);
         const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
         typeof(GameBootstrapper).GetMethod("Enter",Private).Invoke(controller,new object[]{g});
         var present=typeof(GameBootstrapper).GetMethod("Present",Private);

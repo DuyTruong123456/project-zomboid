@@ -35,7 +35,7 @@ namespace Greywood
             bool Staff(Duty duty)=>camp.people.Exists(p=>p.joined&&!p.team&&!p.escort&&!p.courier.Active&&!p.ride.Active&&p.level==0&&p.homeId==b.id&&
                 p.hp>=35&&p.job==duty&&p.Gap(b.X,b.Z)<18&&CareReason(p)==null);
             if((b.water>0||stores.Count(Item.Water)>0)&&(b.Levels(Facility.Filter)>0||b.Levels(Facility.Well)>0||b.Levels(Facility.Hearth)>0||WaterGridConnected(b)&&WaterGridReady))result|=RecoveryService.Water;
-            if(stores.Count(Item.Food)+stores.Count(Item.Ration)+stores.Count(Item.Apple)>0&&
+            if(stores.Count(Item.Food)+stores.Count(Item.Ration)+stores.FreshAppleCount(MealNow)>0&&
                 (b.sites.Exists(s=>s.kind==Facility.Garden&&s.Ready&&s.crop>=0)||b.foodToday>0||b.Levels(Facility.Hearth)>0&&Staff(Duty.Cook)))result|=RecoveryService.Food;
             if(b.Levels(Facility.Infirmary)>0&&Staff(Duty.Medic)&&(stores.Count(Item.Bandage)>0||stores.Count(Item.Kit)>0))result|=RecoveryService.Medical;
             if(transmitted&&(b==camp||b.Levels(Facility.Beacon)>0))result|=RecoveryService.Radio;

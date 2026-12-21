@@ -38,7 +38,7 @@ namespace Greywood
             if(!HomeFridge(o)||!o.state.open||o.state.broken||o.state.removed)return;
             var from=take?coldStorage:bag;
             if((uint)slot>=12||from.counts[slot]<=0||!Pack.Perishable((Item)from.ids[slot]))
-            {Tell("Select raw fish, venison or a meal");return;}
+            {Tell("Select perishable food");return;}
             if(!from.TransferOne(take?bag:coldStorage,slot))
             {Tell(take?"Pack full":"Refrigerator full");return;}
             Tell(take?"Took chilled food":"Stored chilled food");

@@ -8,22 +8,25 @@ namespace Greywood
         public int[] ids=new int[12],counts=new int[12];
         public int limit=24;
         public int[] wear=new int[12];
-        // Four independent perishable deadlines per slot (meals, fish or venison). Zero is unknown/legacy
+        // Four independent perishable deadlines per slot (meals, fish, venison or apples). Zero is unknown/legacy
         // and deliberately stale, never refreshed by transfers or recooking.
         public float[] mealDeadlines=new float[48];
-        public static bool Perishable(Item item)=>item is Item.Ration or Item.Fish or Item.Venison;
+        public static bool Perishable(Item item)=>item is Item.Ration or Item.Fish or Item.Venison or Item.Apple;
         public float PerishableDeadline(int slot)=>counts[slot]>0&&Perishable((Item)ids[slot])?mealDeadlines[slot*4]:0;
         public float MealDeadline(int slot)=>ids[slot]==(int)Item.Ration?PerishableDeadline(slot):0;
         public float FishDeadline(int slot)=>ids[slot]==(int)Item.Fish?PerishableDeadline(slot):0;
         public float VenisonDeadline(int slot)=>ids[slot]==(int)Item.Venison?PerishableDeadline(slot):0;
-        public static float PerishableLifetime(Item item)=>item switch {Item.Fish=>Expedition.RawFishLifetime,Item.Venison=>Expedition.RawVenisonLifetime,_=>720};
+        public float AppleDeadline(int slot)=>ids[slot]==(int)Item.Apple?PerishableDeadline(slot):0;
+        public static float PerishableLifetime(Item item)=>item switch {Item.Fish=>Expedition.RawFishLifetime,Item.Venison=>Expedition.RawVenisonLifetime,Item.Apple=>Expedition.AppleLifetime,_=>720};
         public bool AddPerishable(Item item,float deadline,int n=1)=>Perishable(item)&&AddCore(item,n,ValidMealDeadline(deadline));
         public bool AddVenison(float deadline,int n=1)=>AddPerishable(Item.Venison,deadline,n);
+        public bool AddApple(float deadline,int n=1)=>AddPerishable(Item.Apple,deadline,n);
         public bool AddFish(float deadline,int n=1)=>AddCore(Item.Fish,n,ValidMealDeadline(deadline));
         public int FreshFish(int slot,float now)=>ids[slot]==(int)Item.Fish?FreshPerishables(slot,now):0;
         public int FreshFishCount(float now)=>FreshPerishableCount(Item.Fish,now);
         public int FreshVenison(int slot,float now)=>ids[slot]==(int)Item.Venison?FreshPerishables(slot,now):0;
         public int FreshVenisonCount(float now)=>FreshPerishableCount(Item.Venison,now);
+        public int FreshAppleCount(float now)=>FreshPerishableCount(Item.Apple,now);
         public int FreshPerishableCount(Item item,float now)
         {
             if(!Perishable(item))return 0;
@@ -37,13 +40,16 @@ namespace Greywood
         }
         public bool TakeFreshFish(float minimumDeadline,int amount=1)=>TakeFreshPerishable(Item.Fish,minimumDeadline,amount);
         public bool TakeFreshVenison(float minimumDeadline,int amount=1)=>TakeFreshPerishable(Item.Venison,minimumDeadline,amount);
-        public bool TakeFreshPerishable(Item item,float minimumDeadline,int amount=1)
+        public bool TakeFreshApple(float minimumDeadline,int slot=-1)=>TakeFreshPerishable(Item.Apple,minimumDeadline,1,slot);
+        public bool TakeFreshPerishable(Item item,float minimumDeadline,int amount=1,int slot=-1)
         {
-            if(!Perishable(item)||amount<=0||FreshPerishableCount(item,minimumDeadline)<amount)return false;
+            if(!Perishable(item)||amount<=0||slot>=12)return false;
+            int available=slot<0?FreshPerishableCount(item,minimumDeadline):ids[slot]==(int)item?FreshPerishables(slot,minimumDeadline):0;
+            if(available<amount)return false;
             while(amount-->0)
             {
                 int best=-1,index=-1;float deadline=float.PositiveInfinity;
-                for(int i=0;i<12;i++)if(ids[i]==(int)item)
+                for(int i=0;i<12;i++)if((slot<0||slot==i)&&ids[i]==(int)item)
                     for(int j=0;j<counts[i];j++)
                     {
                         float d=mealDeadlines[i*4+j];
@@ -288,7 +294,10 @@ namespace Greywood
                 case Item.Antiseptic: bleeding=0; health=Math.Min(100,health+24); break;
                 case Item.Fish:Tell("Cook fish before eating");return;
                 case Item.Venison:Tell("Cook venison before eating");return;
-                case Item.Apple:hunger=Math.Max(0,hunger-18);thirst=Math.Max(0,thirst-7);break;
+                case Item.Apple:
+                    int apple=selectedSlot>=0&&selectedSlot<12&&bag.ids[selectedSlot]==(int)Item.Apple&&bag.counts[selectedSlot]>0?selectedSlot:-1;
+                    if(!bag.TakeFreshApple(MealNow,apple)){Tell("Apple spoiled • cannot eat");return;}
+                    hunger=Math.Max(0,hunger-18);thirst=Math.Max(0,thirst-7);Tell("Used Apple");return;
                 default: Tell("Use at the shelter workbench"); return;
             }
             WoundCare(item);bag.Take(item);if(meaningfulCare)GainSkill(PlayerSkill.Care,1); Tell("Used "+Pack.Labels[(int)item]);

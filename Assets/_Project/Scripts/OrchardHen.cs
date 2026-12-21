@@ -96,6 +96,7 @@ namespace Greywood
         {
             if(!HenSafe||!HenPrompt(task).StartsWith("E   ")){Tell(HenPrompt(task));return;}
             if(task==OrchardHen.FeedTask&&bag.Count(Item.Apple)<1){Tell("Need one apple");return;}
+            if(task==OrchardHen.FeedTask&&bag.FreshAppleCount(MealNow)<1){Tell("Need one fresh apple");return;}
             if(task==OrchardHen.WaterTask&&bag.Count(Item.Water)<1){Tell("Need one water bottle");return;}
             if(task==OrchardHen.CookTask&&bag.Count(Item.Wood)<1){Tell("Need one plank");return;}
             forestTask=task;forestTotal=forestLeft=task==OrchardHen.CookTask?3.2f:1.6f;Plant();
@@ -105,7 +106,7 @@ namespace Greywood
             if(!HenSafe||HenNear()!=task)return;
             if(task==OrchardHen.FeedTask)
             {
-                if(henFeed>240||!bag.Take(Item.Apple)){Tell("Need one apple");return;}
+                if(henFeed>240||!bag.TakeFreshApple(MealNow)){Tell("Need one fresh apple");return;}
                 henFeed=OrchardHen.DayCare;ObserveHenReportCare();Tell("Fed hen • one day of feed");Sound?.Invoke("rustle",X,Z);return;
             }
             if(task==OrchardHen.WaterTask)

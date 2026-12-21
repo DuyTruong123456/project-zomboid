@@ -62,7 +62,7 @@ namespace Greywood
             for(int i=0;i<250&&g.locker.Count(Item.Ration)>0;i++)Tick(g);
             for(int i=0;i<15;i++)Tick(g);
             Need(g.locker.Count(Item.Ration)==0&&((p.hunger<50)!=(q.hunger<50)),"last finite meal cannot be duplicated before any subsequent real harvest");
-            g=MealWorksite();p=g.camp.people[0];g.locker.Take(Item.Ration);g.locker.Add(Item.Apple,1);
+            g=MealWorksite();p=g.camp.people[0];g.locker.Take(Item.Ration);g.locker.AddApple(g.MealNow+Expedition.AppleLifetime,1);
             float thirst=p.thirst;UntilEating(g,p);
             Need(g.locker.Count(Item.Apple)==0&&p.hunger>40&&p.hunger<45&&p.thirst<thirst-5,"apple retains existing hunger and thirst relief");
 

@@ -10,6 +10,7 @@ namespace Greywood
     }
     public sealed partial class Expedition
     {
+        public const float AppleLifetime=4320;
         public int[] appleReady=new int[OrchardFruit.Count];
         public bool AppleAvailable(int i)=>i>=0&&i<OrchardFruit.Count&&appleReady!=null&&i<appleReady.Length&&day>=appleReady[i];
         public bool OrchardGathering=>ForestBusy && forestTask>=OrchardFruit.Task && forestTask<OrchardFruit.Task+OrchardFruit.Count;
@@ -35,7 +36,7 @@ namespace Greywood
         void LandApples(int index)
         {
             if(!AppleAvailable(index)){Tell("Picked clean • try another day");return;}
-            if(!bag.Add(Item.Apple,2)){Tell("Pack full • apples left on tree");return;}
+            if(!bag.AddApple(MealNow+AppleLifetime,2)){Tell("Pack full • apples left on tree");return;}
             appleReady[index]=day+2;GainSkill(PlayerSkill.Trailcraft,1);Noise(X,Z,5,"rustle");Tell("Picked two apples");
         }
     }

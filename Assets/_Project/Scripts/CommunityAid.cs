@@ -45,7 +45,7 @@ namespace Greywood
         {
             var stock=CourierStore(b);
             return item==Item.Water?b.water<=0&&stock.Count(Item.Water)==0:
-                stock.Count(Item.Food)+stock.Count(Item.Ration)+stock.Count(Item.Apple)==0;
+                stock.Count(Item.Food)+stock.Count(Item.Ration)+stock.FreshAppleCount(MealNow)==0;
         }
         int CommunityNeeds(Settlement b,Item item,out float severity)
         {

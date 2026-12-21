@@ -75,7 +75,7 @@ namespace Greywood
                 if(!s.locked) yield return s.open?"Close":"Open";
                 if(g.HomeFridge(this)&&s.open)
                 {
-                    if(g.bag.Count(Item.Fish)>0||g.bag.Count(Item.Ration)>0||g.bag.Count(Item.Venison)>0)yield return "Store chilled food";
+                    if(g.bag.Count(Item.Fish)>0||g.bag.Count(Item.Ration)>0||g.bag.Count(Item.Venison)>0||g.bag.Count(Item.Apple)>0)yield return "Store chilled food";
                     if(g.coldStorage.Load>0)yield return "Take chilled food";
                 }
                 if(Passage && !s.open)

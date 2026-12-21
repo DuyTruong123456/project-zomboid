@@ -15,7 +15,7 @@ namespace Greywood
     {
         const float WaterBreakMinutes=36,WaterDrinkMinutes=1.8f,MealEatMinutes=6;
         bool WaterStockHere=>Current.water>0||Stores.Count(Item.Water)>0;
-        bool MealStockHere=>Stores.OldestMealSlot()>=0||Stores.Count(Item.Food)>0||Stores.Count(Item.Apple)>0;
+        bool MealStockHere=>Stores.OldestMealSlot()>=0||Stores.Count(Item.Food)>0||Stores.FreshAppleCount(MealNow)>0;
         // The same established oldest-serving/freshness and fallback rules
         // apply whether a local actor arrives or the remote clock supplies them.
         bool EatCommunityFood(Resident p)
@@ -28,7 +28,7 @@ namespace Greywood
                 p.hunger=Math.Max(0,p.hunger-relief);return true;
             }
             if(Stores.Take(Item.Food)){p.hunger=Math.Max(0,p.hunger-40);return true;}
-            if(Stores.Take(Item.Apple)){p.hunger=Math.Max(0,p.hunger-18);p.thirst=Math.Max(0,p.thirst-7);return true;}
+            if(Stores.TakeFreshApple(MealNow)){p.hunger=Math.Max(0,p.hunger-18);p.thirst=Math.Max(0,p.thirst-7);return true;}
             return false;
         }
         // One shared finite consumption operation for both the original clock
