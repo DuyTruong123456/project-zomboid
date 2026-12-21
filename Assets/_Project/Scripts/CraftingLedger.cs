@@ -91,14 +91,7 @@ namespace Greywood
             }
             return false;
         }
-        bool CraftOvenPowered(Fitting o,int duration)
-        {
-            if(o.house.Find(Fixture.Panel)?.state.on==true&&(!ShelterUtility(o)||ResidentialMains.Continuous(UtilityNow,duration)))return true;
-            var gen=o.house.Find(Fixture.Generator);
-            if(gen?.state.on!=true||gen.state.fuel<=0)return false;
-            if(gen.state.expires<=0)return true; // Preserve existing old powered state.
-            return gen.state.expires-MealNow+(gen.state.fuel-1)*180>=duration;
-        }
+        bool CraftOvenPowered(Fitting o,int duration)=>ContinuousFixturePower(o,duration);
         string TravelWaterHeat(int duration)
         {
             bool oven=false,openOven=false;

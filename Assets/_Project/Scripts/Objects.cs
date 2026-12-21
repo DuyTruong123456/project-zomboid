@@ -397,7 +397,7 @@ namespace Greywood
                 case "Cook fish":CookCaughtFish(o);break;
                 case "Cook game":CookVenison(o);break;
                 case "Cook":
-                    if(!ShelterCookingPower(o,10))return;
+                    if(!UtilityCookingPower(o,10))return;
                     if(bag.Count(Item.Food)<1 || !bag.AddMeal(MealNow+730)){Need("beans and a free slot");return;}
                     bag.Take(Item.Food);Advance(10);Noise(o.X,o.Z,5,"knock");break;
                 case "Wash":if(!pump){Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);break;

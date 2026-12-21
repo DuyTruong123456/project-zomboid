@@ -62,7 +62,7 @@ namespace Greywood
         }
         void CookCaughtFish(Fitting o)
         {
-            if(!ShelterCookingPower(o,10))return;
+            if(!UtilityCookingPower(o,10))return;
             if(bag.FreshFishCount(MealNow+10)<1){Tell("Need fish fresh enough to cook");return;}
             var after=bag.Copy();
             if(!after.TakeFreshFish(MealNow+10)||!after.AddMeal(MealNow+730)){Tell("Need raw fish and a free slot");return;}
