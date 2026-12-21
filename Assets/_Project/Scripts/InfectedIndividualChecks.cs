@@ -42,6 +42,20 @@ namespace Greywood
             foreach(InfectedVariant variant in Enum.GetValues(typeof(InfectedVariant)))
                 if(variant!=InfectedVariant.Classic)
                     Need(InfectedAppearance.Tint(InfectedAppearance.Attire(16100,false,false,variant),16100,"Skin")==-1,"distinct variant skin untouched");
+            var fabricAssets=new HashSet<string>();
+            foreach(var group in new[]{(1,"Walker","Cloth_shirt"),(1,"WalkerCivilianA","Cloth_hoodie"),(1,"WalkerCivilianB","Cloth_shirt"),(1,"WalkerCivilianC","Cloth_shirt"),(2,"Runner","Cloth_hoodie"),(2,"RunnerCivilianA","Cloth_shirt"),(2,"RunnerCivilianB","Cloth_hoodie"),(3,"Brute","Cloth_tshirt"),(3,"BruteCivilianA","Cloth_hoodie"),(4,"Crawler","Cloth_tshirt"),(4,"CrawlerCivilianA","Cloth_shirt")})
+                foreach(InfectedFabricPattern pattern in Enum.GetValues(typeof(InfectedFabricPattern)))
+                {
+                    int id=InfectedFabricAppearance.IdFor(group.Item1,group.Item2,group.Item3,pattern);
+                    Need(id>0&&InfectedModelAppearance.Desired(group.Item1,id)==group.Item2&&InfectedFabricAppearance.Pattern(InfectedAttire.Civilian,id,group.Item3)==pattern,"all three actual fabrics within each same model");
+                    var asset=InfectedFabricAppearance.Asset(group.Item3,pattern);
+                    if(asset!=null)fabricAssets.Add(asset);
+                    foreach(InfectedAttire attire in Enum.GetValues(typeof(InfectedAttire)))
+                        if(attire!=InfectedAttire.Civilian)Need(InfectedFabricAppearance.Pattern(attire,id,group.Item3)==InfectedFabricPattern.Plain,"special role stays original");
+                    Need(InfectedFabricAppearance.Pattern(InfectedAttire.Civilian,id,"Cloth_jeans")==InfectedFabricPattern.Plain,"unsupported material unchanged");
+                }
+            Need(fabricAssets.Count==6,"bounded six original UV fabric maps");
+            Console.WriteLine("Same-model infected fabric: plain, stripes and checks on every existing civilian model; six source UV maps");
             Console.WriteLine("Infected individuals: 16 unique same-class combinations, 10 tops/8 skin/8 hair/8 jeans/6 boots/8 physical trim styles, stable IDs and authored roles passed");
         }
     }

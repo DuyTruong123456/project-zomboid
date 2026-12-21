@@ -24,6 +24,19 @@ namespace Greywood
         public Vector3 Skull=>head.position;
         public int Bodies=>links.Count;
         public int Sections=>pieces.Count;
+        // Keep the source individual's actual material overrides on existing
+        // detached render sections; neither shared materials nor meshes are edited.
+        static void CopySectionFinish(Renderer source,Renderer destination)
+        {
+            var block=new MaterialPropertyBlock();
+            source.GetPropertyBlock(block);
+            if(!block.isEmpty)destination.SetPropertyBlock(block);
+            for(int i=0;i<source.sharedMaterials.Length;i++)
+            {
+                block.Clear();source.GetPropertyBlock(block,i);
+                if(!block.isEmpty)destination.SetPropertyBlock(block,i);
+            }
+        }
         void Settle()
         {
             if(slot<0)return;
@@ -208,7 +221,8 @@ namespace Greywood
                 baked.vertices=points;baked.RecalculateNormals();baked.RecalculateBounds();fragments.Add(baked);
                 var visual=new GameObject("Section mesh");visual.transform.SetParent(loose,false);
                 visual.AddComponent<MeshFilter>().sharedMesh=baked;
-                visual.AddComponent<MeshRenderer>().sharedMaterials=skin.sharedMaterials;
+                var section=visual.AddComponent<MeshRenderer>();section.sharedMaterials=skin.sharedMaterials;
+                CopySectionFinish(skin,section);
             }
             if(!wound)
             {

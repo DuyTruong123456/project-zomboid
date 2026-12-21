@@ -8,6 +8,22 @@ namespace Greywood
         public int Identity {get;private set;}
         public InfectedAttire Attire {get;private set;}
         public int InfectedTrimCount {get;private set;}
+        // Native visual QA reads the actual indexed renderer block.
+        public bool FabricMatches(ArtLibrary art,string material,InfectedFabricPattern pattern)
+        {
+            var desired=art.InfectedFabricTexture(material,pattern);var block=new MaterialPropertyBlock();
+            if(pattern!=InfectedFabricPattern.Plain&&!desired)return false;
+            foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var mats=renderer.sharedMaterials;
+                for(int i=0;i<mats.Length;i++)if(mats[i].name==material)
+                {
+                    renderer.GetPropertyBlock(block,i);
+                    return block.GetTexture("_BaseMap")==desired&&mats[i].GetTexture("_BaseMap")&&mats[i].GetTexture("_BaseMap")!=desired;
+                }
+            }
+            return false;
+        }
         void DressInfected(ArtLibrary art,int id,bool armored,bool firefighter,InfectedVariant variant)
         {
             Attire=InfectedAppearance.Attire(id,armored,firefighter,variant);
@@ -22,6 +38,8 @@ namespace Greywood
                     if(tint<0)continue;
                     renderer.GetPropertyBlock(block,i);
                     block.SetColor("_BaseColor",ColorOfWear(tint));
+                    var fabric=art.InfectedFabricTexture(mats[i].name,InfectedFabricAppearance.Pattern(Attire,id,mats[i].name));
+                    if(fabric)block.SetTexture("_BaseMap",fabric);
                     block.SetFloat("_Smoothness",mats[i].name=="Skin"?.20f:mats[i].name.StartsWith("Hair_")?.17f:.11f);
                     renderer.SetPropertyBlock(block,i);
                     block.Clear();

@@ -4,6 +4,24 @@ namespace Greywood
     // current position, current gait, HP, or random state (migrants retain clothes).
     public enum InfectedAttire { Civilian, Academic, Detention, Retail, Officer, FireCrew, Wilderness, Rain, Worksite, Patient, Listener, Shade, Mire, Authored, Military }
     public enum CivilianWear { MendedPatch, DiagonalStrap, BreastPocket, KnitCollar, TornHem, NameStrip, ShoulderRepair, ZipGuard }
+    public enum InfectedFabricPattern { Plain, Stripes, Checks }
+    public static class InfectedFabricAppearance
+    {
+        public static bool Supported(string material)=>material is "Cloth_shirt" or "Cloth_hoodie" or "Cloth_tshirt";
+        public static InfectedFabricPattern Pattern(InfectedAttire attire,int id,string material)
+        {
+            if(attire!=InfectedAttire.Civilian||!Supported(material))return InfectedFabricPattern.Plain;
+            unchecked{uint x=(uint)id^0xe834a197u;x=(x^(x>>16))*0x7feb352du;x=(x^(x>>15))*0x846ca68bu;x^=x>>16;return (InfectedFabricPattern)(x%3);}
+        }
+        public static string Asset(string material,InfectedFabricPattern pattern)=>Supported(material)&&pattern!=InfectedFabricPattern.Plain?
+            material.ToLowerInvariant()+"_infected_"+(pattern==InfectedFabricPattern.Stripes?"stripe":"check"):null;
+        public static int IdFor(int kind,string model,string material,InfectedFabricPattern pattern,int ordinal=0)
+        {
+            for(int id=100;id<3000;id++)if(InfectedModelAppearance.Desired(kind,id)==model&&Pattern(InfectedAttire.Civilian,id,material)==pattern)
+                {if(ordinal--<=0)return id;}
+            return -1;
+        }
+    }
     public static class InfectedAppearance
     {
         public static InfectedAttire Attire(int id,bool armored,bool firefighter,InfectedVariant variant)

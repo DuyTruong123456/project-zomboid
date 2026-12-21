@@ -74,6 +74,13 @@ namespace Greywood
             return playerFabricDetails[name]=detail;
         }
         readonly Dictionary<string,Texture2D> maps=new();
+        public Texture2D InfectedFabricTexture(string material,InfectedFabricPattern pattern)
+        {
+            string asset=InfectedFabricAppearance.Asset(material,pattern);
+            if(asset==null)return null;
+            if(!maps.TryGetValue(asset,out var texture))maps[asset]=texture=Resources.Load<Texture2D>("Art/Maps/"+asset);
+            return texture;
+        }
         readonly Dictionary<int,Material> templates=new();
         public ArtLibrary(Material surface) { paint=surface; }
 
