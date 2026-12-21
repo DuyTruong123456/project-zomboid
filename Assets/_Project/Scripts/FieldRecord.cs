@@ -831,9 +831,12 @@ namespace Greywood
             Meter(x,391,"Fatigue",game.fatigue/100,0xcbb5d0);
             Text(x,451,465,Tr("Stress")+"   "+Tr(game.StressState)+"   "+game.playerStress.ToString("0")+"%"+
                 (game.StressRecovery<.999f?"   /   "+Tr("Stamina recovery")+" −"+((1-game.StressRecovery)*100).ToString("0")+"%":""),15,game.playerStress>=60?Gold:Green,22,localize:false);
-            Text(x,475,430,game.bleeding>0?Tr("Bleeding")+"   "+game.bleeding+" / 3":game.health<100?"Wounded • no bleeding":"No wounds",23,game.health<100?Red:Green);
-            Text(x,518,450,Tr("Armor")+"   −"+game.Armor+"   /   "+Tr("Pack")+"   "+game.bag.Load+" / "+game.bag.limit+" kg");
-            Text(x,552,465,Tr("Wound condition")+"   "+Tr(game.WoundState)+$"   /   {game.woundLoad:0}%",17,game.woundLoad>=55?Red:Gold);
+            Text(x,475,277,Tr("Boredom")+"  "+Tr(game.BoredomState)+"  "+game.playerBoredom.ToString("0")+"%"+
+                (game.BoredomRecovery<.999f?"  /  "+Tr("Stamina recovery")+" −"+((1-game.BoredomRecovery)*100).ToString("0")+"%":""),15,game.playerBoredom>=50?Gold:Green,26,localize:false);
+            if(Button(x+283,474,181,game.moodReadDay==game.day?"Read today":"Read for comfort (15m)",game.playerBoredom>=10&&game.MoodBookInReach&&game.moodReadDay!=game.day,27,14))game.Tell(game.ReadForComfort());
+            Text(x,502,430,game.bleeding>0?Tr("Bleeding")+"   "+game.bleeding+" / 3":game.health<100?"Wounded • no bleeding":"No wounds",23,game.health<100?Red:Green,30);
+            Text(x,532,450,Tr("Armor")+"   −"+game.Armor+"   /   "+Tr("Pack")+"   "+game.bag.Load+" / "+game.bag.limit+" kg",18,Ivory,28);
+            Text(x,560,465,Tr("Wound condition")+"   "+Tr(game.WoundState)+$"   /   {game.woundLoad:0}%",17,game.woundLoad>=55?Red:Gold,30);
             for(int i=0;i<3;i++){
                 var item=i==0?Item.Bandage:i==1?Item.Kit:Item.Antiseptic;int n=game.bag.Count(item);
                 if(n>0 && Button(x+i*145,596,139,Tr(Pack.Labels[(int)item])+" ×"+n))game.Consume(item);}

@@ -50,7 +50,7 @@ namespace Greywood
                     if(e==null || !(Math.Abs(e.x)<=County.Edge && Math.Abs(e.z)<=County.Edge)) return null;
                     e.NormalizeVariant();e.CheckSearchSave();
                 }
-                g.RestoreStartChallenge();g.RestoreWeather();g.RestoreWounds();g.RestoreThreatStress();g.RestorePlayerSkills();g.RestoreResidentTraining();g.RestoreRelationshipRecords();g.RestoreResidentTrauma();g.RestoreMedicalAppeal();g.RestoreForestGoods();g.RestoreScrap();g.RestoreDuskWatch();g.CameraX=g.X; g.CameraZ=g.Z;
+                g.RestoreStartChallenge();g.RestoreWeather();g.RestoreWounds();g.RestoreThreatStress();g.RestorePlayerMood();g.RestorePlayerSkills();g.RestoreResidentTraining();g.RestoreRelationshipRecords();g.RestoreResidentTrauma();g.RestoreMedicalAppeal();g.RestoreForestGoods();g.RestoreScrap();g.RestoreDuskWatch();g.CameraX=g.X; g.CameraZ=g.Z;
                 return g;
             }
             catch(Exception) { return null; }

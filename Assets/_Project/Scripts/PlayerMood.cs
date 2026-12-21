@@ -1,0 +1,70 @@
+using System;
+namespace Greywood
+{
+    public sealed partial class Expedition
+    {
+        // A separate fictional boredom state, not a diagnosis or threat
+        // detector. It never inflicts injury, changes attacks or awards XP.
+        public float playerBoredom,boredomIdleMinutes;
+        public int moodReadDay;
+        const float BoredomGrace=60,ReadRelief=35,ReadMinutes=15;
+        public string BoredomState=>playerBoredom<20?"Engaged":playerBoredom<50?"Restless":playerBoredom<75?"Bored":"Deeply bored";
+        public float BoredomRecovery=>1-.08f*Math.Max(0,Math.Min(50,playerBoredom-50))/50;
+        bool MoodShelter()
+        {
+            if(level!=0)return false;
+            if(Home&&!Open)return true;
+            return inside!=null&&Base(inside.id)?.claimed==true&&inside.Find(Fixture.Door)?.Solid==true;
+        }
+        bool MoodComfortSafe()
+        {
+            return health>0&&driver==0&&boarding==0&&climb<=0&&!WalkingStairs&&grab<=0&&searching==null&&
+                !ForestBusy&&MoodShelter()&&PerceivedThreatRate(out _)<=0;
+        }
+        // Only called by actual unpaused Step, never by time skips, construction,
+        // sleep, or menu clocks. Brief input cannot instantly erase boredom.
+        void MoodIdleTick(float seconds,float magnitude,bool interaction)
+        {
+            if(seconds<=0||float.IsNaN(seconds))return;
+            float amount=seconds*(float)(1440/DaySeconds);
+            if(magnitude>.10f||interaction||weaponDelay>0||pushTime>0||!MoodComfortSafe())
+            {boredomIdleMinutes=Math.Max(0,boredomIdleMinutes-amount*.5f);return;}
+            float waiting=Math.Max(0,BoredomGrace-boredomIdleMinutes);
+            boredomIdleMinutes=Math.Min(BoredomGrace,boredomIdleMinutes+amount);
+            playerBoredom=ValidPercent(playerBoredom+.18f*Math.Max(0,amount-waiting));
+        }
+        // Genuine outdoor walk distance provides modest long-term relief for
+        // people without a book. There is no benefit for movement input against
+        // a wall, menu clicks, coordinate changes, or a stationary safe room.
+        void MoodWalk(float oldX,float oldZ)
+        {
+            if(Indoors||playerBoredom<=0)return;
+            playerBoredom=ValidPercent(playerBoredom-.045f*Distance(oldX,oldZ,X,Z));
+        }
+        bool SharedMoodBook=>readingCornerStatus==ReadingGifted&&readingCornerBase>=0&&
+            Base(readingCornerBase)?.claimed==true&&ReadingMaya.homeId==readingCornerBase&&
+            ReadingMaya.joined&&ReadingMaya.hp>0&&!ReadingMaya.team&&!ReadingMaya.escort&&!ReadingMaya.ride.Active&&
+            !ReadingMaya.stair.Active&&!ReadingMaya.courier.Active&&ReadingMaya.level==level&&
+            Range(ReadingMaya.x,ReadingMaya.z)<=2.6f&&Clear(X,Z,ReadingMaya.x,ReadingMaya.z);
+        public bool MoodBookInReach=>bag.Count(Item.Journal)>0||SharedMoodBook;
+        public string ReadForComfort()
+        {
+            if(!MoodBookInReach)return readingCornerStatus==ReadingGifted?"Visit Maya with her shared book or carry a book":"Carry a real book to read";
+            if(!MoodComfortSafe())return "Read in a closed safe shelter";
+            if(moodReadDay==day)return "Already read for comfort today";
+            if(playerBoredom<10)return "Not bored enough to need a reading break";
+            // Existing finite book stays in the pack and remains available for
+            // Maya's optional gift; original journal Read and missions unchanged.
+            Advance(ReadMinutes);moodReadDay=day;
+            if(!MoodComfortSafe()||!MoodBookInReach)return "Reading break interrupted";
+            playerBoredom=ValidPercent(playerBoredom-ReadRelief);boredomIdleMinutes=0;
+            return "Reading eased your boredom";
+        }
+        public void RestorePlayerMood()
+        {
+            playerBoredom=ValidPercent(playerBoredom);
+            boredomIdleMinutes=float.IsNaN(boredomIdleMinutes)?0:Math.Max(0,Math.Min(BoredomGrace,boredomIdleMinutes));
+            moodReadDay=Math.Max(0,Math.Min(day,moodReadDay));
+        }
+    }
+}
