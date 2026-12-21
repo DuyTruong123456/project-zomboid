@@ -230,6 +230,15 @@ static class CampusRoute
                 }
                 Check(g.ReadingCornerActive,"Maya's request revealed only after the full physical school rescue and safe meeting");
             }
+            if(id==Parcel.Prison&&!activeInfected)
+            {
+                if(!g.PrisonReviewActive)
+                {
+                    To(p.x,p.z,(x,z)=>true,1.4f,"Owen's actual safehouse meeting");
+                    Idle(25);g.Progress();
+                }
+                Check(g.PrisonReviewActive,"Owen's prison review opens only after full physical prison rescue and safe meeting");
+            }
             if(id==Parcel.FireStation&&!activeInfected)
             {
                 if(!g.ResponseEngineActive)

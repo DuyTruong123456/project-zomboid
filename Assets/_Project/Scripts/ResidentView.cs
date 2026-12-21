@@ -40,7 +40,7 @@ namespace Greywood
                         "Cloth_jacket" or "Cloth_hoodie"=>SurvivorBackground.Accent(origin),
                         "Cloth_shirt"=>OriginOutfitAppearance.ShirtTint(origin),
                         "Cloth_jeans"=>OriginHeadAppearance.Jeans(origin),
-                        "Hair_short04" or "Hair_short02" or "Hair_bob01"=>OriginHeadAppearance.HairTint(origin),
+                        "Hair_short04" or "Hair_short02" or "Hair_bob01" or "Hair_ponytail01"=>OriginHeadAppearance.HairTint(origin),
                         _=>-1
                     };
                     bool fabric=PlayerFabricAppearance.Fabric(name);

@@ -54,7 +54,7 @@ namespace Greywood
             {
                 if(fieldFireFuel<45)return "Need more campfire fuel";
                 if(wetness<15 && chill<25)return "Already warm and dry";
-                Advance(15);wetness=Math.Max(0,wetness-22);chill=Math.Max(0,chill-23);return "Warmed by campfire";
+                Advance(WeatherCareMinutes);wetness=Math.Max(0,wetness-22);chill=Math.Max(0,chill-23);return "Warmed by campfire";
             }
             if(action is "Cook fish" or "Cook game")
             {

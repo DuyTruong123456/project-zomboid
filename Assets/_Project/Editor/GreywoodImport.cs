@@ -12,7 +12,7 @@ class GreywoodImport : AssetPostprocessor
         var model=(ModelImporter)assetImporter;
         bool resident=Path.GetFileNameWithoutExtension(assetPath) is "Resident" or "Walker" or "Runner" or "Crawler" or "Brute";
         bool face=Path.GetFileNameWithoutExtension(assetPath) is "ResidentFaceVariants" or "ResidentPhysiqueVariants";
-        bool healthyHair=Path.GetFileNameWithoutExtension(assetPath)=="ResidentHealthyHair";
+        bool healthyHair=Path.GetFileNameWithoutExtension(assetPath) is "ResidentHealthyHair" or "ResidentOpenFringeHair";
         if(resident||face||healthyHair)model.isReadable=Path.GetFileNameWithoutExtension(assetPath)!="Resident";
         model.importAnimation=resident;
         model.animationType=resident||face||healthyHair?ModelImporterAnimationType.Legacy:ModelImporterAnimationType.None;

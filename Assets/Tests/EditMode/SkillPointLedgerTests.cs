@@ -49,7 +49,7 @@ public sealed class SkillPointLedgerTests
         Assert.AreEqual(g.SkillPointsEarned,earned.Sum(r=>r.Points));Assert.AreEqual(77,g.SkillPointsEarned);
         for(int rank=0;rank<=3;rank++)
         {
-            g.skillPointTalents=new[]{rank,rank,rank,rank,rank,rank};
+            g.skillPointTalents=new[]{rank,rank,rank,rank,rank,rank,rank};
             int expected=rank==0?0:rank==1?3:rank==2?8:15;
             var spent=g.SpentSkillLedger();
             Assert.True(spent.All(r=>r.Rank==rank&&r.Points==expected));

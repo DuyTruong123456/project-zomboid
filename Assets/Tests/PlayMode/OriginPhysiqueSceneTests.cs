@@ -33,7 +33,7 @@ public sealed class OriginPhysiqueSceneTests
             set.Invoke(player,new object[]{origin});
             var profile=OriginPhysiqueAppearance.Profile(origin);
             var active=(OriginPhysiqueProfile)type.GetProperty("ActivePhysique").GetValue(player);
-            Assert.AreEqual(profile.lean,active.lean);Assert.AreEqual(profile.stocky,active.stocky);
+            Assert.AreEqual(profile.lean,active.lean);Assert.AreEqual(profile.stocky,active.stocky);Assert.AreEqual(profile.fittedAdult,active.fittedAdult);
             Assert.True((bool)type.GetMethod("OriginAccessoriesMatch").Invoke(player,new object[]{origin}));
             for(int k=0;k<attachments[(int)origin].Length;k++)
             {
@@ -48,9 +48,9 @@ public sealed class OriginPhysiqueSceneTests
                 Assert.AreNotSame(originals[i],r.sharedMesh);Assert.True(r.bones.All(b=>b&&b.IsChildOf(root)));
                 int found=0;
                 for(int k=0;k<r.sharedMesh.blendShapeCount;k++)
-                for(int p=0;p<2;p++)if(Match(r.sharedMesh.GetBlendShapeName(k),OriginPhysiqueAppearance.Shape(p)))
+                for(int p=0;p<OriginPhysiqueAppearance.ShapeCount;p++)if(Match(r.sharedMesh.GetBlendShapeName(k),OriginPhysiqueAppearance.Shape(p)))
                 {Assert.AreEqual(profile.At(p)*100,r.GetBlendShapeWeight(k),.01f);found++;}
-                Assert.AreEqual(2,found);
+                if(r.name=="Cloth_boots")Assert.That(found,Is.InRange(2,3));else Assert.AreEqual(OriginPhysiqueAppearance.ShapeCount,found);
                 if(i==0)
                 {
                     var face=OriginFaceGeometry.Profile(origin);int faceCount=0;
@@ -77,8 +77,22 @@ public sealed class OriginPhysiqueSceneTests
             var baked=new Mesh();var neutral=new Mesh();garment.BakeMesh(baked);
             for(int k=0;k<garment.sharedMesh.blendShapeCount;k++)garment.SetBlendShapeWeight(k,0);
             garment.BakeMesh(neutral);
-            for(int k=0;k<garment.sharedMesh.blendShapeCount;k++)for(int p=0;p<2;p++)
+            for(int k=0;k<garment.sharedMesh.blendShapeCount;k++)for(int p=0;p<OriginPhysiqueAppearance.ShapeCount;p++)
                 if(Match(garment.sharedMesh.GetBlendShapeName(k),OriginPhysiqueAppearance.Shape(p)))garment.SetBlendShapeWeight(k,profile.At(p)*100);
+            if(profile.fittedAdult>0)
+            {
+                var fitted=new Mesh();var previous=new Mesh();garment.BakeMesh(fitted);
+                int fit=-1;
+                for(int k=0;k<garment.sharedMesh.blendShapeCount;k++)
+                    if(Match(garment.sharedMesh.GetBlendShapeName(k),OriginPhysiqueAppearance.Shape(2)))fit=k;
+                Assert.GreaterOrEqual(fit,0);
+                garment.SetBlendShapeWeight(fit,0);garment.BakeMesh(previous);
+                garment.SetBlendShapeWeight(fit,profile.fittedAdult*100);
+                float delta=0;var fitVerts=fitted.vertices;var oldVerts=previous.vertices;
+                for(int k=0;k<fitVerts.Length;k++)delta=Mathf.Max(delta,Vector3.Distance(fitVerts[k],oldVerts[k]));
+                Assert.That(delta,Is.InRange(.005f,.05f),"Actual modest additional fitted adult silhouette");
+                Object.Destroy(fitted);Object.Destroy(previous);
+            }
             var a=baked.vertices;var b=neutral.vertices;Assert.AreEqual(a.Length,b.Length);
             float max=0;for(int i=0;i<a.Length;i++)max=Mathf.Max(max,(a[i]-b[i]).magnitude);
             Assert.Greater(max,.002f,"Actual posed garment silhouette changed "+origin);

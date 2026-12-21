@@ -13,7 +13,7 @@ namespace Greywood
             public Transform oldRoot,newRoot;
             public Bounds oldBounds,newBounds;
             public bool body;
-            public readonly int[] physique={-1,-1};
+            public readonly int[] physique={-1,-1,-1};
             public readonly int[] face={-1,-1,-1};
         }
         PhysiqueMesh[] physiqueMeshes;
@@ -47,10 +47,11 @@ namespace Greywood
                 for(int i=0;i<source.sharedMesh.blendShapeCount;i++)
                 {
                     string actual=source.sharedMesh.GetBlendShapeName(i);
-                    for(int j=0;j<2;j++)if(Matches(actual,OriginPhysiqueAppearance.Shape(j)))item.physique[j]=i;
+                    for(int j=0;j<OriginPhysiqueAppearance.ShapeCount;j++)if(Matches(actual,OriginPhysiqueAppearance.Shape(j)))item.physique[j]=i;
                     if(item.body)for(int j=0;j<3;j++)if(Matches(actual,OriginFaceGeometry.Shape(j)))item.face[j]=i;
                 }
                 if(item.physique[0]<0||item.physique[1]<0||
+                    (name!="Cloth_boots"&&item.physique[2]<0)||
                     item.body&&(item.face[0]<0||item.face[1]<0||item.face[2]<0))return;
                 matches.Add(item);
             }
@@ -77,7 +78,8 @@ namespace Greywood
                     }
                     if(r.sharedMesh!=part.variant)
                     {r.sharedMesh=part.variant;r.bones=part.newBones;r.rootBone=part.newRoot;r.localBounds=part.newBounds;}
-                    for(int i=0;i<2;i++)r.SetBlendShapeWeight(part.physique[i],profile.At(i)*100);
+                    for(int i=0;i<OriginPhysiqueAppearance.ShapeCount;i++)
+                        if(part.physique[i]>=0)r.SetBlendShapeWeight(part.physique[i],profile.At(i)*100);
                     if(part.body)
                     {
                         // Identical face morph geometry in the combined new Body

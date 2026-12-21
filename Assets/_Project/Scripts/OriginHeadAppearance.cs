@@ -1,12 +1,13 @@
 namespace Greywood
 {
-    public enum OriginHairStyle { Original, ShortCropped, LayeredBob }
+    public enum OriginHairStyle { Original, ShortCropped, LayeredBob, TiedBack }
     public static class OriginHeadAppearance
     {
         // Natural individual palettes over the actual healthy textured rig.
         // These are independent of stats, background gear or current wetness.
         public static OriginHairStyle Hair(SurvivorOrigin origin)=>origin switch {
-            SurvivorOrigin.ClinicAide or SurvivorOrigin.Projectionist=>OriginHairStyle.LayeredBob,
+            SurvivorOrigin.ClinicAide=>OriginHairStyle.TiedBack,
+            SurvivorOrigin.Projectionist=>OriginHairStyle.LayeredBob,
             SurvivorOrigin.RailTechnician or SurvivorOrigin.FireResponder=>OriginHairStyle.ShortCropped,
             _=>OriginHairStyle.Original};
         public static int Skin(SurvivorOrigin origin)=>origin switch {
@@ -31,6 +32,6 @@ namespace Greywood
         public static float NormalStrength(string material)=>material switch {
             "Skin"=>.93f,"Cloth_jacket" or "Cloth_jeans" or "Cloth_boots"=>1.04f,_=>.80f};
         public static string MeshName(OriginHairStyle style)=>style switch {
-            OriginHairStyle.ShortCropped=>"Hair_short04",OriginHairStyle.LayeredBob=>"Hair_bob01",_=>"Hair_short02"};
+            OriginHairStyle.ShortCropped=>"Hair_short04",OriginHairStyle.LayeredBob=>"Hair_bob01",OriginHairStyle.TiedBack=>"Hair_ponytail01",_=>"Hair_short02"};
     }
 }

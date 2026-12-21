@@ -49,7 +49,7 @@ public sealed class NutritionTalentTests
     {
         var g=Discover();g.skillPointTalents=new[]{1,1,1,1,1};
         int earned=g.SkillPointsEarned,available=g.SkillPointsAvailable;
-        Assert.True(g.RestoreCounty());Assert.AreEqual(6,g.skillPointTalents.Length);
+        Assert.True(g.RestoreCounty());Assert.AreEqual(Expedition.TalentPathCount,g.skillPointTalents.Length);
         Assert.AreEqual(0,g.TalentRank(TalentPath.Nutrition));Assert.AreEqual(15,g.SkillPointsSpent);
         for(int i=0;i<5;i++)Assert.AreEqual(1,g.TalentRank((TalentPath)i));
         Assert.AreEqual(earned,g.SkillPointsEarned);Assert.AreEqual(available,g.SkillPointsAvailable);
@@ -60,16 +60,16 @@ public sealed class NutritionTalentTests
         Assert.LessOrEqual(g.SkillPointsSpent,g.SkillPointsEarned);
         for(int i=0;i<5;i++)Assert.AreEqual(1,g.TalentRank((TalentPath)i));
         Assert.AreEqual(g.SkillPointsSpent,g.SpentSkillLedger().Sum(r=>r.Points));
-        Assert.AreEqual(6,g.SpentSkillLedger().Count);
+        Assert.AreEqual(Expedition.TalentPathCount,g.SpentSkillLedger().Count);
     }
 
-    [Test] public void SixPathScreenLayoutAndBilingualNutritionTextRemainExact()
+    [Test] public void PaginatedScreenLayoutAndBilingualNutritionTextRemainExact()
     {
         Assert.AreEqual(5,(int)TalentPath.Nutrition);
         for(int i=3;i<Expedition.TalentPathCount;i++)
         {
             Assert.LessOrEqual(TalentScreenLayout.SpecializationY(i)+TalentScreenLayout.SpecializationCardHeight,645);
-            if(i+1<Expedition.TalentPathCount)
+            if(i+1<Expedition.TalentPathCount&&TalentScreenLayout.SpecializationPage(i)==TalentScreenLayout.SpecializationPage(i+1))
                 Assert.Less(TalentScreenLayout.SpecializationY(i)+TalentScreenLayout.SpecializationCardHeight,TalentScreenLayout.SpecializationY(i+1));
         }
         for(int i=0;i<Expedition.TalentPathCount;i++)Assert.Less(TalentScreenLayout.SpentY(i)+TalentScreenLayout.SpentRowHeight,640);

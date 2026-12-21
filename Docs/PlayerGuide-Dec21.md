@@ -78,3 +78,6 @@ Mateo's optional response-engine request appears after the real fire station res
 
 ### Rain and Knowledge
 Mara and Inez now have distinctly fitted shirts; an actual equipped coat shows an outer jacket. A local rain-swollen Reedwater survey asks you to physically walk the boardwalk both ways and file your measurement at the ranger cabin. Workers with real hunger can take a shared meal break at accessible storage, each consuming their own finite food. Look for the **Study training notes** interaction at three unique authored market/mall/observation notes after safely discovering them: each takes eight game minutes and earns exactly one permanent skill point. See these in the Training category of the earned point ledger.
+
+### Individual Journeys
+Mara's tied-back hair and Mara/Inez's fitted adult forms are actual animated models, not portraits. Vehicle paint/body wear now reflects real condition; a successful body repair visibly restores it. Weatherwise specialization shortens paid warming and clothing-drying time without changing supplies or awarding points. After the real Blackridge rescue, help Owen review the unlocked cells and decide whether the gate remains open or closed. Bleeding may leave temporary traces noticed by nearby infected; treatment and exposed rain prevent or remove these old clues.

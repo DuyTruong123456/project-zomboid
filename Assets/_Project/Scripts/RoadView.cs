@@ -12,6 +12,7 @@ namespace Greywood
             public readonly List<Mesh> meshes=new();
             public Light beams;public bool ruined;
             public Transform[] windowStages;public WindowLook windowLook;public bool windowLookInitialized;
+            public Transform[] bodyWeather;public VehicleBodyLook bodyLook;public bool bodyLookInitialized;
         }
         readonly Dictionary<Vehicle,CarRig> rigs=new();
         readonly List<Vehicle> retire=new();
@@ -71,7 +72,7 @@ namespace Greywood
                 var mesh=new Mesh();mesh.SetVertices(pts);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();rig.meshes.Add(mesh);
                 t.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=Enamel(color);return t;
             }
-            float bed=suv?.18f:0,roof=suv?1.68f:1.39f,rear=suv?-1.97f:-1.51f,back=suv?-1.73f:-.89f;
+            float bed=VehicleBodyAppearance.BaseLift(car.type),roof=suv?1.68f:1.39f,rear=suv?-1.97f:-1.51f,back=suv?-1.73f:-.89f;
             shell.localPosition=Vector3.up*bed;
             Loft(shell,paint,(-2.06f,.78f,.34f,.79f),(-1.84f,.87f,.27f,.88f),(-.8f,.89f,.24f,.87f),(.82f,.89f,.24f,.83f),(1.74f,.86f,.29f,.76f),(2.05f,.76f,.32f,.65f));
             rig.glass=Loft(shell,burn?tire:glass,(rear,.8f,.81f,.89f),(back,.707f,.8f,roof-.04f),(.42f,.69f,.8f,roof-.045f),(1.17f,.78f,.77f,.84f));
@@ -110,7 +111,17 @@ namespace Greywood
                 Part(shell,0xc3ae83,0,.99f,-1.28f,1.79f,.13f,1.43f);
                 for(int side=-1;side<=1;side+=2)
                 {
-                    Part(shell,steel,side*.887f,1.32f,-1.23f,.035f,.58f,1.22f);
+                    // Actual apparatus compartment: recessed ribbed shutter,
+                    // old trim and handle, retained even as paint wears. Pure
+                    // fixed coachwork detail, not an additional cargo slot.
+                    Part(shell,0x343b3a,side*.895f,1.32f,-1.23f,.042f,.61f,1.26f);
+                    Part(shell,0x85867d,side*.921f,1.32f,-1.23f,.030f,.54f,1.15f);
+                    for(int rib=0;rib<7;rib++)
+                        Part(shell,0x4c514d,side*.941f,1.105f+rib*.070f,-1.23f,.013f,.014f,1.10f);
+                    Part(shell,0x303431,side*.944f,1.19f,-1.23f,.032f,.045f,.30f);
+                    Part(shell,steel,side*.961f,1.21f,-1.23f,.024f,.024f,.22f);
+                    Part(shell,0x776950,side*.912f,.89f,-1.23f,.038f,.08f,1.41f);
+                    Part(shell,0x3b3a32,side*.93f,.38f,-.22f,.19f,.055f,.62f);
                     Part(shell,0x792c27,side*.41f,roof+.1f,.17f,.44f,.16f,.27f);
                     Part(shell,steel,side*.69f,1.72f,-1.26f,.046f,.074f,1.79f);
                 }
@@ -118,7 +129,7 @@ namespace Greywood
             }
             for(int i=0;i<4;i++)
             {
-                float sign=i%2*2-1,r=suv?.39f:.323f;
+                float sign=i%2*2-1,r=VehicleBodyAppearance.WheelRadius(car.type);
                 var wheel=rig.wheel[i]=Node("Axle",root,.839f*sign,r,i<2?1.28f:-1.28f);
                 if(burn && i==1)continue;
                 Part(wheel,tire,0,0,0,2*r,.119f,2*r,0,true);
@@ -140,6 +151,7 @@ namespace Greywood
                 if(burn)rig.boot.localRotation=Quaternion.Euler(33,0,0);
             }
             BuildWindowCondition(rig,car,rear,back,roof);UpdateWindowCondition(rig,car);
+            BuildVehicleBodyWear(rig,car);UpdateVehicleBodyWear(rig,car);
             root.localScale=new Vector3(car.Spec.width/1.8f,1,car.Spec.length/4.2f);
             return rig;
         }
@@ -161,7 +173,7 @@ namespace Greywood
                 r.shell.localRotation=Quaternion.Euler(v.pitch+v.bodyPitch+jolt*5,0,v.roll+v.bodyRoll);
                 r.bonnet.localRotation=Quaternion.Euler(8-dent*29,0,dent*8);
                 r.bonnet.localPosition=new Vector3(.03f*dent,.8f+.09f*dent,1.52f-.11f*dent);
-                UpdateWindowCondition(r,v);
+                UpdateWindowCondition(r,v);UpdateVehicleBodyWear(r,v);
                 if(r.beams){r.beams.enabled=VehicleConditionAppearance.Headlamp(v,0);r.beams.intensity=22+.66f*v.parts[9];}
                 if(v==game.Car && !prefs.quietCamera)view.transform.position+=view.transform.right*jolt*.29f;
                 for(int i=0;i<2;i++)
@@ -172,11 +184,11 @@ namespace Greywood
                     r.tail[i].sharedMaterial=Enamel(tail&&v.braking?0xff170a:0x772321,tail);
                     r.reverse[i].sharedMaterial=Enamel(reverse?0xffeddf:0x93948b,reverse);
                 }
-                r.shell.localPosition=Vector3.up*((v.type==1?.18f:0)+v.heave);
+                r.shell.localPosition=Vector3.up*(VehicleBodyAppearance.BaseLift(v.type)+v.heave);
                 for(int i=0;i<4;i++)
                 {
                     var p=r.wheel[i].localPosition;
-                    p.y=(v.type==1?.39f:.323f)+(v.rise==null?0:v.rise[i]);r.wheel[i].localPosition=p;
+                    p.y=VehicleBodyAppearance.WheelRadius(v.type)+(v.rise==null?0:v.rise[i]);r.wheel[i].localPosition=p;
                 }
                 for(int i=0;i<4;i++)r.wheel[i].localRotation=Quaternion.Euler(0,i<2?v.steering*24:0,0)*Quaternion.Euler(v.spin,0,0);
                 for(int i=0;i<2;i++)

@@ -93,7 +93,7 @@ public sealed class SkillPointTests
         {
             int earned=g.SkillPointsEarned,available=g.SkillPointsAvailable;
             Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
-            Assert.AreEqual(6,loaded.skillPointTalents.Length);Assert.AreEqual(15,loaded.SkillPointsSpent);
+            Assert.AreEqual(Expedition.TalentPathCount,loaded.skillPointTalents.Length);Assert.AreEqual(15,loaded.SkillPointsSpent);
             Assert.AreEqual(available,loaded.SkillPointsAvailable);Assert.AreEqual(0,loaded.TalentRank(TalentPath.Nutrition));
             for(int i=0;i<5;i++)Assert.AreEqual(1,loaded.TalentRank((TalentPath)i));
             Assert.True(loaded.TrainTalent(TalentPath.Nutrition));
@@ -102,6 +102,38 @@ public sealed class SkillPointTests
             Assert.AreEqual(1,loaded.TalentRank(TalentPath.Nutrition));Assert.AreEqual(71,loaded.FreshMealHungerRelief);
             Assert.AreEqual(available-3,loaded.SkillPointsAvailable);
             for(int i=0;i<5;i++)Assert.AreEqual(1,loaded.TalentRank((TalentPath)i));
+        }
+        finally{File.Delete(file);}
+    }
+    [Test] public void SixSlotLegacySavePreservesRanksThenWeatherwisePurchaseRoundTrips()
+    {
+        var g=Clinic();
+        for(int district=0;district<9;district++)
+        {
+            g.X=g.CameraX=(district%3-1)*60;g.Z=g.CameraZ=(district/3-1)*60;
+            g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Progress();
+        }
+        foreach(int id in new[]{Parcel.Mercy,Parcel.Police,Parcel.School,Parcel.Prison,Parcel.Cinema,Parcel.Zoo,Parcel.FireStation,Parcel.Mall,Parcel.Graveyard,Parcel.AirportTerminal,Parcel.TestZone,RailYard.Id})
+        {
+            var site=g.ByKey(id);g.X=g.CameraX=site.x;g.Z=g.CameraZ=site.z-site.d-1.2f;
+            g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Progress();
+        }
+        Assert.GreaterOrEqual(g.SkillPointsEarned,21);
+        g.skillPointTalents=new[]{1,1,1,1,1,1};
+        string file=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            int earned=g.SkillPointsEarned,available=g.SkillPointsAvailable;
+            Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(7,loaded.skillPointTalents.Length);Assert.AreEqual(18,loaded.SkillPointsSpent);
+            Assert.AreEqual(available,loaded.SkillPointsAvailable);Assert.AreEqual(0,loaded.TalentRank(TalentPath.Weatherwise));
+            for(int i=0;i<6;i++)Assert.AreEqual(1,loaded.TalentRank((TalentPath)i));
+            Assert.True(loaded.TrainTalent(TalentPath.Weatherwise));
+            Assert.True(SaveSlots.Write(file,loaded));loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(earned,loaded.SkillPointsEarned);Assert.AreEqual(21,loaded.SkillPointsSpent);
+            Assert.AreEqual(1,loaded.TalentRank(TalentPath.Weatherwise));Assert.AreEqual(13,loaded.WeatherCareMinutes);
+            Assert.AreEqual(available-3,loaded.SkillPointsAvailable);
+            for(int i=0;i<6;i++)Assert.AreEqual(1,loaded.TalentRank((TalentPath)i));
         }
         finally{File.Delete(file);}
     }

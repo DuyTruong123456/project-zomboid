@@ -184,7 +184,7 @@ namespace Greywood
             minutes=Math.Min(1439.99988f,(float)exact);
             clockResidual=exact-minutes;
             float amount=(float)delta;
-            ExpireRadioLure();
+            ExpireRadioLure();AgeBloodTraces(amount);
             foreach(var c in changes)
                 if(c.expires>0 && c.on && day*1440+minutes>=c.expires)
                 {
@@ -192,7 +192,7 @@ namespace Greywood
                     c.fuel=Math.Max(0,c.fuel-used);
                     c.on=c.fuel>0;c.expires=c.on?c.expires+used*180:0;
                 }
-            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);CheckResponseEngine(false);
+            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);CheckResponseEngine(false);CheckPrisonReview(false);
             hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
             thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);

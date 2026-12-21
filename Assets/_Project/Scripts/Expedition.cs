@@ -96,7 +96,7 @@ namespace Greywood
             float surveyOldX=X,surveyOldZ=Z;
             if(CanMove(X+vx*dt,Z)) X+=vx*dt;
             if(CanMove(X,Z+vz*dt)) Z+=vz*dt;
-            PondSurveyWalk(surveyOldX,surveyOldZ);
+            PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);
             if(Kit && Home && !Open) Done=true;
             float follow=1-(float)Math.Exp(-7*dt);
             CameraX+=(X-CameraX)*follow;

@@ -48,6 +48,7 @@ namespace Greywood
             ["A ripe orchard apple. Eat for nutrients and a little hydration."]="Táo vườn chín. Ăn để giảm đói và khát một chút.",
             ["Mist"]="Sương mù",
             ["Needs bandage"]="Cần băng bó",
+            ["Bleeding • infected notice tracks"]="Chảy máu • xác sống nhận ra dấu vết",
             ["Going for food"]="Đang đi lấy thức ăn",
             ["Eating meal"]="Đang dùng bữa",
             ["Eating together"]="Đang dùng bữa cùng nhau",

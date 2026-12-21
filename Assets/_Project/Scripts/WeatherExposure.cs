@@ -79,7 +79,7 @@ namespace Greywood
             if(wetness<15 && chill<35)return "Clothes are already dry";
             bool lit=s.processing>.02f;
             if(!lit && !Pay(Item.Wood,1))return "Need one plank to light the stove";
-            Advance(15);
+            Advance(WeatherCareMinutes);
             wetness=Math.Max(0,wetness-57);
             chill=Math.Max(0,chill-55);
             Sound?.Invoke("rustle",s.X,s.Z);

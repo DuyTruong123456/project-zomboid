@@ -318,6 +318,7 @@ namespace Greywood
                         else e.intent=Intent.Search;
                     }
                 }
+                if(e.intent==Intent.Idle)NoticeBloodTrace(e,dt);
                 if(e.intent==Intent.Idle || e.intent==Intent.Roam)KeepProcession(e);
                 if(e.intent==Intent.Idle)RainbreakShelter(e);
                 if(e.intent==Intent.Idle && e.id>=1000 && e.id<2000)

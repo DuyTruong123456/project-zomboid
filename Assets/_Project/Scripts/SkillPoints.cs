@@ -3,12 +3,17 @@ using System;
 namespace Greywood
 {
     // Point-spend paths are distinct from the three skill-by-use XP categories.
-    public enum TalentPath { Trailcraft, Care, Workshop, Endurance, Scavenging, Nutrition }
+    public enum TalentPath { Trailcraft, Care, Workshop, Endurance, Scavenging, Nutrition, Weatherwise }
     public static class TalentScreenLayout
     {
-        public const float SpecializationCardHeight=138,SpentRowHeight=49;
-        public static float SpecializationY(int index)=>222+(index-3)*141;
-        public static float SpentY(int index)=>299+index*52;
+        public const int SpecializationPerPage=3,SpecializationFirstPath=3;
+        public const float SpecializationCardHeight=128,SpentRowHeight=43;
+        public static int SpecializationPageCount=>(Expedition.TalentPathCount-SpecializationFirstPath+SpecializationPerPage-1)/SpecializationPerPage;
+        public static int SpecializationPage(int index)=>Math.Max(0,(index-SpecializationFirstPath)/SpecializationPerPage);
+        public static int SpecializationFirst(int page)=>SpecializationFirstPath+Math.Max(0,Math.Min(SpecializationPageCount-1,page))*SpecializationPerPage;
+        public static int SpecializationEnd(int page)=>Math.Min(Expedition.TalentPathCount,SpecializationFirst(page)+SpecializationPerPage);
+        public static float SpecializationY(int index)=>251+((index-SpecializationFirstPath)%SpecializationPerPage)*131;
+        public static float SpentY(int index)=>299+index*46;
     }
     public sealed partial class Expedition
     {
@@ -16,7 +21,7 @@ namespace Greywood
         // verified rewards, never from an independent, resettable balance.
         public int skillPointDistricts,skillPointLandmarks,skillPointMissions,skillPointLeads;
         public bool skillPersonalStoryRewarded;
-        public const int TalentPathCount=6;
+        public const int TalentPathCount=7;
         public int[] skillPointTalents=new int[TalentPathCount];
         public const int MaximumTalentRank=3;
         static readonly int[] TalentCosts={3,5,7};
@@ -66,11 +71,13 @@ namespace Greywood
         public int SkillPointCost(PlayerSkill kind)=>(uint)kind<3?SkillPointCost((TalentPath)kind):0;
         public int SkillPointCost(TalentPath kind)=>((uint)kind>=TalentPathCount||TalentRank(kind)>=MaximumTalentRank)?0:TalentCosts[TalentRank(kind)];
         public static string TalentName(TalentPath kind)=>kind switch
-        {TalentPath.Endurance=>"Endurance",TalentPath.Scavenging=>"Scavenging",TalentPath.Nutrition=>"Nutrition",_=>SkillName((PlayerSkill)kind)};
+        {TalentPath.Endurance=>"Endurance",TalentPath.Scavenging=>"Scavenging",TalentPath.Nutrition=>"Nutrition",TalentPath.Weatherwise=>"Weatherwise",_=>SkillName((PlayerSkill)kind)};
         public float SprintStaminaMultiplier=>1-.05f*TalentRank(TalentPath.Endurance);
         public float SearchDurationMultiplier=>1-.07f*TalentRank(TalentPath.Scavenging);
         public const int FreshMealBaseRelief=68,NutritionReliefPerRank=3;
         public int FreshMealHungerRelief=>FreshMealBaseRelief+NutritionReliefPerRank*TalentRank(TalentPath.Nutrition);
+        public const int WeatherCareBaseMinutes=15,WeatherCareMinutesPerRank=2;
+        public int WeatherCareMinutes=>WeatherCareBaseMinutes-WeatherCareMinutesPerRank*TalentRank(TalentPath.Weatherwise);
         // New talent ranks coexist with skill-by-use XP: they do not create XP,
         // bypass its daily cap, reset its ranks, or turn old saves into new runs.
         public bool TrainTalent(PlayerSkill kind)=>(uint)kind<3&&TrainTalent((TalentPath)kind);

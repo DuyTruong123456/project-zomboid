@@ -21,19 +21,19 @@ namespace Greywood
         }
         void BuildOriginHead(ArtLibrary art,Dictionary<string,Transform> bones)
         {
-            originHair=new SkinnedMeshRenderer[3];
+            originHair=new SkinnedMeshRenderer[4];
             foreach(var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
                 if(r.name==OriginHeadAppearance.MeshName(OriginHairStyle.Original)){originHair[0]=r;break;}
             // Original healthy renderer is the authoritative local transform.
             // The new source was exported with identical healthy body fit,
             // reference pose, mesh-local axes and skeletal bind data.
             var prefab=Resources.Load<GameObject>("Art/Models/ResidentHealthyHair");
-            void Rebind(OriginHairStyle style)
+            void Rebind(GameObject source,OriginHairStyle style)
             {
-                if(!prefab||!originHair[0])return;
+                if(!source||!originHair[0])return;
                 SkinnedMeshRenderer src=null;
                 string name=OriginHeadAppearance.MeshName(style);
-                foreach(var r in prefab.GetComponentsInChildren<SkinnedMeshRenderer>(true))if(r.name==name){src=r;break;}
+                foreach(var r in source.GetComponentsInChildren<SkinnedMeshRenderer>(true))if(r.name==name){src=r;break;}
                 if(!src||!src.sharedMesh)return;
                 var sourceBones=src.bones;var mapped=new Transform[sourceBones.Length];
                 if(sourceBones.Length==0||src.sharedMesh.bindposes.Length!=sourceBones.Length)return;
@@ -54,8 +54,9 @@ namespace Greywood
                 skin.sharedMaterials=mats;
                 originHair[(int)style]=skin;
             }
-            Rebind(OriginHairStyle.ShortCropped);
-            Rebind(OriginHairStyle.LayeredBob);
+            Rebind(prefab,OriginHairStyle.ShortCropped);
+            Rebind(prefab,OriginHairStyle.LayeredBob);
+            Rebind(Resources.Load<GameObject>("Art/Models/ResidentOpenFringeHair"),OriginHairStyle.TiedBack);
             SwitchOriginHair(SurvivorOrigin.Morgan,false);
         }
         void SwitchOriginHair(SurvivorOrigin origin,bool helmeted)

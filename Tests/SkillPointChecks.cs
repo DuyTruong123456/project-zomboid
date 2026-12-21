@@ -22,7 +22,7 @@ public static class SkillPointChecks
     public static void Specializations()
     {
         Need(Enum.GetValues(typeof(PlayerSkill)).Length==3,"only original XP categories");
-        Need(Enum.GetValues(typeof(TalentPath)).Length==6,"six paid talent paths");
+        Need(Enum.GetValues(typeof(TalentPath)).Length==7,"seven paid talent paths");
         Expedition Discover()
         {
             var run=Start();
@@ -35,7 +35,7 @@ public static class SkillPointChecks
         }
         var runner=Discover();var stock=runner.SkillPointsAvailable;
         int[] oldXP=(int[])runner.skillExperience.Clone(),oldToday=(int[])runner.skillToday.Clone();
-        Need(stock>=18&&!runner.TrainTalent((TalentPath)(-1))&&!runner.TrainTalent((TalentPath)6)&&runner.SkillPointCost((TalentPath)6)==0,"invalid specializations cannot spend");
+        Need(stock>=18&&!runner.TrainTalent((TalentPath)(-1))&&!runner.TrainTalent((TalentPath)7)&&runner.SkillPointCost((TalentPath)7)==0,"invalid specializations cannot spend");
         Need(runner.TrainTalent(TalentPath.Scavenging),"shared currency first search talent");
         foreach(int cost in new[]{3,5,7})
         {
@@ -91,7 +91,7 @@ public static class SkillPointChecks
         int earned=runner.SkillPointsEarned,spent=runner.SkillPointsSpent;
         Need(runner.RestoreCounty()&&runner.SkillPointsEarned==earned&&runner.SkillPointsSpent==spent&&runner.TalentRank(TalentPath.Endurance)==3&&runner.TalentRank(TalentPath.Scavenging)==1,"new specialization state restores without extra reward");
         var old=Start();FirstClinic(old);old.skillPointTalents=new[]{1,0,0};
-        Need(old.RestoreCounty()&&old.skillPointTalents.Length==6&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0&&old.SkillPointsAvailable==1,"old 3-slot purchased talent preserved");
+        Need(old.RestoreCounty()&&old.skillPointTalents.Length==7&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0&&old.SkillPointsAvailable==1,"old 3-slot purchased talent preserved");
         old.skillPointTalents=new[]{1,0,0,99,99};
         Need(old.RestoreCounty()&&old.SkillPointsSpent==3&&old.TalentRank(PlayerSkill.Trailcraft)==1&&old.TalentRank(TalentPath.Endurance)==0&&old.TalentRank(TalentPath.Scavenging)==0,"reject malformed overspend in new paths before old valid rank");
         var nutrition=Discover();stock=nutrition.SkillPointsAvailable;
@@ -124,12 +124,53 @@ public static class SkillPointChecks
         earned=nutrition.SkillPointsEarned;spent=nutrition.SkillPointsSpent;
         Need(nutrition.RestoreCounty()&&nutrition.FreshMealHungerRelief==77&&nutrition.SkillPointsEarned==earned&&nutrition.SkillPointsSpent==spent,"nutrition restores purchased rank without new reward");
         var priorFive=Discover();priorFive.skillPointTalents=new[]{1,1,1,1,1};int before=priorFive.SkillPointsAvailable;
-        Need(priorFive.RestoreCounty()&&priorFive.skillPointTalents.Length==6&&priorFive.SkillPointsAvailable==before&&priorFive.SkillPointsSpent==15&&priorFive.TalentRank(TalentPath.Nutrition)==0,"all five previous purchased paths preserved");
+        Need(priorFive.RestoreCounty()&&priorFive.skillPointTalents.Length==7&&priorFive.SkillPointsAvailable==before&&priorFive.SkillPointsSpent==15&&priorFive.TalentRank(TalentPath.Nutrition)==0,"all five previous purchased paths preserved");
         for(int i=0;i<5;i++)Need(priorFive.TalentRank((TalentPath)i)==1,"legacy previous rank preserved");
         priorFive.skillPointTalents[5]=99;int paid=priorFive.SkillPointsEarned;
         Need(priorFive.RestoreCounty()&&priorFive.SkillPointsSpent<=paid&&priorFive.TalentRank(TalentPath.Nutrition)<=3,"malformed added rank cannot retain overspend");
         for(int i=0;i<5;i++)Need(priorFive.TalentRank((TalentPath)i)==1,"overspend trims new path before valid old ranks");
-        Console.WriteLine("Specializations: actual sprint stamina, finite timed search, cooked meal nutrition, shared currency, caps and old three/five-slot migration passed.");
+        var weather=Discover();
+        float DryActual(Expedition run)
+        {
+            At(run,0,0);run.camp.claimed=true;run.camp.nextRaid=99;
+            var stove=run.camp.sites.Find(f=>f.kind==Facility.Hearth);
+            if(stove==null){stove=new Installation{kind=Facility.Hearth,bay=0};run.camp.sites.Add(stove);}
+            run.wetness=85;run.chill=75;run.locker.Add(Item.Wood);
+            int stock=run.Stock(Item.Wood);float start=run.day*1440+run.minutes;
+            Need(run.DryAtHearth(stove)=="Dried and warmed up","actual stove drying");
+            Need(run.Stock(Item.Wood)==stock-1&&run.wetness<=28&&run.chill<=20,"fixed recovery and one real plank");
+            return run.day*1440+run.minutes-start;
+        }
+        float WarmActual(Expedition run)
+        {
+            At(run,Foxglove.RingX,Foxglove.RingZ+1.2f);run.fieldFireFuel=0;run.bag.Add(Item.Wood);
+            Need(run.TendFieldFire("Add fuel")=="Campfire lit","actual outdoor fire fuel");
+            run.minutes=750;run.wetness=70;run.chill=75;float start=run.day*1440+run.minutes;
+            Need(!run.Raining&&run.TendFieldFire("Warm up")=="Warmed by campfire","actual field warm-up");
+            float elapsed=run.day*1440+run.minutes-start;
+            Need(Math.Abs(run.fieldFireFuel-(120-elapsed))<.002f&&run.wetness<=48&&run.chill<=52,"fire burns actual minutes and fixed recovery");
+            return elapsed;
+        }
+        Need(Math.Abs(DryActual(Start())-15)<.002f&&Math.Abs(WarmActual(Start())-15)<.002f,"baseline personal recovery remains fifteen minutes");
+        foreach(int cost in new[]{3,5,7})
+        {
+            int current=weather.SkillPointsAvailable;int[] xp=(int[])weather.skillExperience.Clone();
+            Need(weather.SkillPointCost(TalentPath.Weatherwise)==cost&&weather.TrainTalent(TalentPath.Weatherwise),"same finite point costs");
+            Need(weather.SkillPointsAvailable==current-cost&&System.Linq.Enumerable.SequenceEqual(xp,weather.skillExperience),"no practice XP or currency duplication");
+            int expected=15-2*weather.TalentRank(TalentPath.Weatherwise);
+            Need(Math.Abs(DryActual(weather)-expected)<.002f&&Math.Abs(WarmActual(weather)-expected)<.002f,"both actual actions use purchased shorter duration");
+        }
+        Need(weather.TalentSpent(TalentPath.Weatherwise)==15&&!weather.TrainTalent(TalentPath.Weatherwise)&&weather.WeatherCareMinutes==9,"weatherwise rank bound");
+        int restoredEarned=weather.SkillPointsEarned;
+        Need(weather.RestoreCounty()&&weather.WeatherCareMinutes==9&&weather.SkillPointsEarned==restoredEarned&&weather.TalentSpent(TalentPath.Weatherwise)==15,"weatherwise persists");
+        var priorSix=Discover();priorSix.skillPointTalents=new[]{1,1,1,1,1,1};int oldAvailable=priorSix.SkillPointsAvailable;
+        Need(priorSix.RestoreCounty()&&priorSix.skillPointTalents.Length==7&&priorSix.SkillPointsSpent==18&&priorSix.SkillPointsAvailable==oldAvailable&&priorSix.TalentRank(TalentPath.Weatherwise)==0,"all six old ranks preserved");
+        for(int i=0;i<6;i++)Need(priorSix.TalentRank((TalentPath)i)==1,"old rank unchanged");
+        priorSix.skillPointTalents[6]=99;
+        Need(priorSix.RestoreCounty()&&priorSix.SkillPointsSpent<=priorSix.SkillPointsEarned,"invalid newest rank trimmed");
+        for(int i=0;i<6;i++)Need(priorSix.TalentRank((TalentPath)i)==1,"new overspend never erases valid old purchase");
+        Need(Expedition.MaximumSkillPoints==80,"no new points or earned sources");
+        Console.WriteLine("Specializations: actual sprint stamina, finite timed search, cooked meal nutrition, real warm/dry time, shared currency, caps and old three/five/six-slot migration passed.");
     }
     public static void Run()
     {

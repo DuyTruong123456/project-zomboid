@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -77,14 +77,15 @@ namespace Greywood
             bool reading=game.ReadingCornerActive,newReading=reading&&!observedReadingOpen;
             bool responseEngine=game.ResponseEngineActive,newResponse=responseEngine&&!observedResponseOpen;
             bool pondSurvey=game.PondSurveyActive,newPond=pondSurvey&&!observedPondSurveyOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond)
+            bool prisonReview=game.PrisonReviewActive,newPrison=prisonReview&&!observedPrisonReviewOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading || newResponse || newPond || newPrison)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey;
-                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading||responseEngine||pondSurvey||prisonReview;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading||newResponse||newPond||newPrison)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.PrisonReviewTracking||newPrison?15:game.tracking==Expedition.PondSurveyTracking||newPond?14:game.tracking==Expedition.ResponseEngineTracking?13:game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:newResponse?13:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -293,7 +294,9 @@ namespace Greywood
             string responseState=game.ResponseEngineActive&&game.tracking==Expedition.ResponseEngineTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.ResponseEngineLabel;
             rows.Add((responseState,"Mateo's response engine"));
             rows.Add((game.PondSurveyActive&&game.tracking==Expedition.PondSurveyTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.PondSurveyLabel,"Reedwater survey"));
+            rows.Add((game.PrisonReviewActive&&game.tracking==Expedition.PrisonReviewTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.PrisonReviewLabel,"Owen's prison review"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==15){PrisonReviewNotebook(x);return;}
             if(chronicleChoice==14){PondSurveyNotebook(x);return;}
             if(chronicleChoice==13){ResponseEngineNotebook(x);return;}
             if(chronicleChoice==12){ReadingCornerNotebook(x);return;}
@@ -332,6 +335,19 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void PrisonReviewNotebook(float x)
+        {
+            Text(x,402,410,"OWEN'S PRISON REVIEW",18,Gold,28);
+            Text(x,432,410,game.PrisonReviewActive?game.PrisonReviewObjective:game.PrisonReviewLabel,17,Gold,35);
+            Text(x,470,405,game.PrisonReviewInstruction,16,Ivory,126);
+            if(game.PrisonReviewActive)
+            {
+                if(game.PrisonReviewCanFile(true)&&Button(x,612,405,"File open escape routes",true,33,15))game.Tell(game.FilePrisonReview(true));
+                else if(game.PrisonReviewCanFile(false)&&Button(x,612,405,"File closed empty gates",true,33,15))game.Tell(game.FilePrisonReview(false));
+                if(Button(x,653,198,"Track",game.tracking==Expedition.PrisonReviewTracking,48,16))game.TrackPrisonReview();
+                if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
+            }
+        }
         void PondSurveyNotebook(float x)
         {
             Text(x,402,410,"REEDWATER SURVEY",18,Gold,28);
@@ -562,13 +578,13 @@ namespace Greywood
         }
         bool specializationsOpen,pointLedgerOpen,ledgerSpentOpen,practiceGuideOpen;
         PlayerSkill practiceGuideSkill;
-        int skillLedgerPage;
+        int skillLedgerPage,specializationPage;
         Expedition skillLedgerRun;
         void SkillsPanel(float x)
         {
             Text(x,116,472,Tr("Skill points available")+"    "+game.SkillPointsAvailable,23,Gold,34);
             Text(x,148,472,Tr("Exploration")+" "+game.ExplorationSkillPoints+"  •  "+Tr("Missions")+" "+game.MissionSkillPoints+"  •  "+Tr("Training")+" "+game.TrainingSkillPoints+"  •  "+Tr("Spent")+" "+game.SkillPointsSpent,15,Green,30);
-            if(skillLedgerRun!=game){skillLedgerRun=game;pointLedgerOpen=ledgerSpentOpen=practiceGuideOpen=false;skillLedgerPage=0;}
+            if(skillLedgerRun!=game){skillLedgerRun=game;pointLedgerOpen=ledgerSpentOpen=practiceGuideOpen=false;skillLedgerPage=specializationPage=0;}
             if(Button(x,179,151,"Skill practice",!specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=pointLedgerOpen=practiceGuideOpen=false;}
             if(Button(x+160,179,151,"Specializations",specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=true;pointLedgerOpen=practiceGuideOpen=false;}
             if(Button(x+320,179,152,"Point ledger",pointLedgerOpen,34,15)){pointLedgerOpen=true;practiceGuideOpen=false;}
@@ -637,9 +653,9 @@ namespace Greywood
                 {
                     var row=rows[i];float y=TalentScreenLayout.SpentY(i);
                     Panel(new Rect(x,y,471,1),Tint(0x454b3b));
-                    Text(x,y+3,340,row.Title,19,Ivory,25);
-                    Text(x,y+28,340,Tr("Talent rank")+"   "+row.Rank+" / "+Expedition.MaximumTalentRank,14,Green,21,localize:false);
-                    Text(x+350,y+7,121,(row.Points>0?"−":"")+row.Points+" "+Tr("pts"),19,Gold,42,TextAnchor.MiddleRight,localize:false);
+                    Text(x,y+2,340,row.Title,18,Ivory,23);
+                    Text(x,y+24,340,Tr("Talent rank")+"   "+row.Rank+" / "+Expedition.MaximumTalentRank,13,Green,19,localize:false);
+                    Text(x+350,y+4,121,(row.Points>0?"−":"")+row.Points+" "+Tr("pts"),18,Gold,34,TextAnchor.MiddleRight,localize:false);
                 }
                 Text(x,640,472,"Each talent costs 3, 5, then 7 points. Practice XP is separate.",16,Green,70);
                 return;
@@ -677,21 +693,28 @@ namespace Greywood
         }
         void SpecializationPanel(float x)
         {
-            for(int i=3;i<Expedition.TalentPathCount;i++)
+            int pages=TalentScreenLayout.SpecializationPageCount;
+            specializationPage=Mathf.Clamp(specializationPage,0,pages-1);
+            if(specializationPage>0&&Button(x,218,65,"‹",false,30,22))specializationPage--;
+            Text(x+72,218,328,(specializationPage+1)+" / "+pages,16,Gold,30,TextAnchor.MiddleCenter);
+            if(specializationPage+1<pages&&Button(x+407,218,65,"›",false,30,22))specializationPage++;
+            for(int i=TalentScreenLayout.SpecializationFirst(specializationPage);i<TalentScreenLayout.SpecializationEnd(specializationPage);i++)
             {
-                var path=(TalentPath)i;bool nutrition=path==TalentPath.Nutrition,endurance=path==TalentPath.Endurance;
+                var path=(TalentPath)i;bool weather=path==TalentPath.Weatherwise,nutrition=path==TalentPath.Nutrition,endurance=path==TalentPath.Endurance;
                 int rank=game.TalentRank(path),cost=game.SkillPointCost(path),percent=endurance?5:7;
                 float y=TalentScreenLayout.SpecializationY(i);
                 Panel(new Rect(x,y,471,TalentScreenLayout.SpecializationCardHeight),Tint(0x303a32));
-                Text(x+12,y+3,447,Expedition.TalentName(path),21,Gold,29);
-                string description=nutrition?"Fresh prepared meals satisfy more hunger. Stale meals and other foods are unchanged.":
+                Text(x+12,y+2,447,Expedition.TalentName(path),20,Gold,25);
+                string description=weather?"Dry clothes at a stove or warm by a lit campfire in less time. Fixed recovery and plank cost stay the same.":
+                    nutrition?"Fresh prepared meals satisfy more hunger. Stale meals and other foods are unchanged.":
                     endurance?"Run longer before stamina runs out. Does not reduce combat or other stamina costs.":"Search furniture and supply containers faster. Loot, noise and interruption rules stay the same.";
-                Text(x+12,y+32,447,description,15,Ivory,43);
-                string metric=Tr(nutrition?"Fresh meal hunger relief":endurance?"Sprint stamina cost":"Search duration");
-                string amount=nutrition?game.FreshMealHungerRelief.ToString():"−"+rank*percent+"%";
-                string next=nutrition?(game.FreshMealHungerRelief+Expedition.NutritionReliefPerRank).ToString():"−"+(rank+1)*percent+"%";
-                Text(x+12,y+77,447,metric+" "+amount+(cost>0?"   •   "+Tr("Next rank")+" "+next:""),15,Green,24,localize:false);
-                TalentPurchaseRow(x,y+101,path,rank,cost);
+                Text(x+12,y+28,447,description,15,Ivory,40);
+                string metric=Tr(weather?"Drying and warming time":nutrition?"Fresh meal hunger relief":endurance?"Sprint stamina cost":"Search duration");
+                string amount=weather?game.WeatherCareMinutes+" "+Tr("min"):nutrition?game.FreshMealHungerRelief.ToString():"−"+rank*percent+"%";
+                string next=weather?(game.WeatherCareMinutes-Expedition.WeatherCareMinutesPerRank)+" "+Tr("min"):
+                    nutrition?(game.FreshMealHungerRelief+Expedition.NutritionReliefPerRank).ToString():"−"+(rank+1)*percent+"%";
+                Text(x+12,y+69,447,metric+" "+amount+(cost>0?"   •   "+Tr("Next rank")+" "+next:""),15,Green,22,localize:false);
+                TalentPurchaseRow(x,y+91,path,rank,cost);
             }
         }
         void Medical()
