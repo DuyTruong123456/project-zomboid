@@ -184,7 +184,7 @@ namespace Greywood
         }
         void CookVenison(Fitting o)
         {
-            if(!o.house.Power){Tell("Need electricity");return;}
+            if(!ShelterCookingPower(o,15))return;
             if(bag.FreshVenisonCount(MealNow+15)<1){Tell("Need venison fresh enough to cook");return;}
             var after=bag.Copy();
             if(!after.TakeFreshVenison(MealNow+15)||!after.AddMeal(MealNow+720+15)){Tell("Need raw venison and pack space");return;}

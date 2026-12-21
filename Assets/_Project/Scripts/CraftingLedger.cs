@@ -93,7 +93,7 @@ namespace Greywood
         }
         bool CraftOvenPowered(Fitting o,int duration)
         {
-            if(o.house.Find(Fixture.Panel)?.state.on==true)return true;
+            if(o.house.Find(Fixture.Panel)?.state.on==true&&(!ShelterUtility(o)||ResidentialMains.Continuous(UtilityNow,duration)))return true;
             var gen=o.house.Find(Fixture.Generator);
             if(gen?.state.on!=true||gen.state.fuel<=0)return false;
             if(gen.state.expires<=0)return true; // Preserve existing old powered state.

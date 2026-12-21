@@ -10,7 +10,7 @@ namespace Greywood
         public const int ColdStorageCapacity=6;
         public Pack coldStorage=new Pack{limit=ColdStorageCapacity};
         public bool HomeFridge(Fitting o)=>o!=null&&o.house==shelter&&o.kind==Fixture.Fridge&&o.id==8001;
-        public bool ColdStorageCooling
+        bool ColdStorageReady
         {
             get
             {
@@ -19,14 +19,12 @@ namespace Greywood
                 // This appliance is on the existing starter-house mains circuit;
                 // that authored house has no fuel-driven generator.
                 return HomeFridge(fridge)&&!fridge.state.open&&!fridge.state.broken&&!fridge.state.removed&&
-                    panel!=null&&panel.state.on&&!panel.state.broken&&!panel.state.removed&&shelter.Power;
+                    panel!=null&&panel.state.on&&!panel.state.broken&&!panel.state.removed;
             }
         }
+        public bool ColdStorageCooling=>ColdStorageReady&&ShelterMainsAvailable;
         public string ColdStorageStatus=>ColdStorageCooling?"Cooling • slower spoilage":"Not cooling • normal spoilage";
-        void ColdStorageClock(float elapsed)
-        {
-            if(coldStorage!=null&&ColdStorageCooling)coldStorage.ChillPerishables(MealNow,elapsed);
-        }
+        void ColdStorageClock(double elapsed)=>CoolShelterFood(elapsed);
         bool RestoreColdStorage()
         {
             if(coldStorage==null)coldStorage=new Pack{limit=ColdStorageCapacity};
@@ -64,7 +62,7 @@ namespace Greywood
         }
         void CookCaughtFish(Fitting o)
         {
-            if(!o.house.Power){Tell("Need electricity");return;}
+            if(!ShelterCookingPower(o,10))return;
             if(bag.FreshFishCount(MealNow+10)<1){Tell("Need fish fresh enough to cook");return;}
             var after=bag.Copy();
             if(!after.TakeFreshFish(MealNow+10)||!after.AddMeal(MealNow+730)){Tell("Need raw fish and a free slot");return;}

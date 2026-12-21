@@ -265,6 +265,8 @@ namespace Greywood
             Text(x+72,y+109,280,state,15,Green);
             if(game.HomeFridge(o))
                 Text(x+16,y+133,335,Tr(game.ColdStorageStatus)+"   "+game.coldStorage.Load+"/"+Expedition.ColdStorageCapacity+" kg",13,game.ColdStorageCooling?Green:Gold);
+            else if(game.ShelterUtility(o)&&o.kind==Fixture.Panel)
+                Text(x+16,y+133,335,Tr(game.ShelterMainsStatus)+" "+Tr("Day")+" "+game.ShelterNextMainsDay+" "+game.ShelterNextMainsTime,13,game.ShelterMainsAvailable?Green:Gold);
             int j=0;
             if(placeSlot>=0)
             {

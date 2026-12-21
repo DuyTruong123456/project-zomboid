@@ -38,7 +38,7 @@ namespace Greywood
         {
             var rig=p.interiorLamp;var s=p.o.state;
             // Match actual Parcel.Power rule without its per-frame Find calls.
-            bool powered=rig.panel?.state.on==true||rig.generator?.state.on==true&&rig.generator.state.fuel>0;
+            bool powered=p.o.house.MainsAvailable&&rig.panel?.state.on==true||rig.generator?.state.on==true&&rig.generator.state.fuel>0;
             bool live=InteriorLampAppearance.Live(powered,s.on,s.broken,s.removed);
             p.bulb.enabled=live;
             p.bulb.transform.position=pos+Vector3.up*1.62f+q*Vector3.forward*.31f;

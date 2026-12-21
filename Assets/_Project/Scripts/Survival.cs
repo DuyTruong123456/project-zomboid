@@ -242,7 +242,7 @@ namespace Greywood
         void AdvanceSlice(double delta,bool skipping)
         {
             float stressHealthAtStart=health;
-            ColdStorageClock((float)delta);
+            ColdStorageClock(delta);
             double exact=minutes+clockResidual+delta;
             // Round only the midnight boundary, before day-dependent effects run.
             while(exact>=1440-1e-8){exact=Math.Max(0,exact-1440);day++;}

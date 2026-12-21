@@ -33,6 +33,7 @@ namespace Greywood
         public bool Home => X<3.55f && X>-4 && Math.Abs(Z)<3.8f;
         public Expedition()
         {
+            shelter.mainsAvailable=()=>ShelterMainsAvailable;
             bag.Add(Item.Bandage,2); bag.Add(Item.Water); bag.Add(Item.Food);
             Populate();
             Neighborhood.Build(obstacles);ParkedBlocks();

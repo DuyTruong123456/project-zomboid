@@ -36,7 +36,9 @@ namespace Greywood
         public bool Contains(float a,float b)=>Math.Abs(a-x)<w && Math.Abs(b-z)<d;
         public Fitting Find(Fixture f)=>items.Find(o=>o.kind==f);
         public bool Parking=>!MilitarySite && !Institution && zone!=0 && zone!=4 && (plan==Plan.Garage || plan==Plan.Office || plan==Plan.Shop || plan==Plan.Ward && id%2==0);
-        public bool Power=>Find(Fixture.Panel)?.state.on==true || (Find(Fixture.Generator)?.state.on==true && Find(Fixture.Generator).state.fuel>0);
+        [NonSerialized] internal Func<bool> mainsAvailable;
+        public bool MainsAvailable=>mainsAvailable?.Invoke()??true;
+        public bool Power=>(MainsAvailable && Find(Fixture.Panel)?.state.on==true) || (Find(Fixture.Generator)?.state.on==true && Find(Fixture.Generator).state.fuel>0);
         public bool Safe=>Find(Fixture.Door)?.state.boarded==true && (Find(Fixture.Window)?.state.boarded??true);
         public void Populate()
         {

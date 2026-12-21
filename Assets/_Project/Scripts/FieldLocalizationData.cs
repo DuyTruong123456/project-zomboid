@@ -5,6 +5,10 @@ namespace Greywood
     {
         static readonly Dictionary<string,string> supplement=new()
         {
+            ["Mains available • next outage"]="Điện lưới ổn định • lần cắt tiếp theo",
+            ["Rolling outage • power returns"]="Cắt điện luân phiên • có điện lại",
+            ["Rolling mains outage"]="Đang cắt điện luân phiên",
+            ["Power will fail before cooking finishes"]="Điện sẽ mất trước khi nấu xong",
             ["Challenge start"]="Thử thách khởi đầu",
             ["Standard start"]="Khởi đầu tiêu chuẩn",
             ["Lean supplies"]="Thiếu tiếp tế",
