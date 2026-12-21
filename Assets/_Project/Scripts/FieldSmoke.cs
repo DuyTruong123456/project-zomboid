@@ -988,7 +988,9 @@ namespace Greywood
             if(seasonalBirchSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal birch smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,740);Enter(g);zoom=6.5f;Present();yield return null;
+                bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,740);
+                g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                Require(g.WoodlandName=="Alderbreak Forest","actual forest photography position");Enter(g);zoom=6.5f;Present();yield return null;
                 Require(woodlandBirchSeasonal.Count>10,"actual authored forest birches present");
                 // Exact original forest viewpoint; use existing persistent
                 // calendar months, including actual dry frost day in winter.
@@ -997,10 +999,14 @@ namespace Greywood
                 {
                     g.day=pair.Item2;g.minutes=pair.Item1==CountySeason.Winter?390:740;Present();yield return null;
                     Require(g.CalendarDate.Season==pair.Item1&&appliedBirchSeason==pair.Item1,"actual calendar season "+pair.Item1);
+                    int visible=0;
                     foreach(var tree in woodlandBirchSeasonal)
                     {
                         var mesh=tree.filter.sharedMesh;Require(mesh==seasonalBirchMeshes[(int)pair.Item1,tree.variant]&&mesh.GetIndexCount(1)==(uint)(WoodlandSeasonalAppearance.LeafCount(pair.Item1)*12),"actual original branch/leaf mesh "+pair.Item1);
+                        var renderer=tree.filter.GetComponent<MeshRenderer>();
+                        if(renderer.gameObject.activeInHierarchy&&GeometryUtility.TestPlanesAABB(GeometryUtility.CalculateFrustumPlanes(view),renderer.bounds))visible++;
                     }
+                    Require(visible>0,"actual visible birch canopy in captured camera");
                     yield return Capture(pair.Item3,.18f);
                 }
                 economy=oldEconomy;Debug.Log("Seasonal birch smoke PASS: actual original branch geometry, same calendar-driven source leaf subsets and restored summer");inRun=false;Application.Quit();yield break;
@@ -1286,7 +1292,7 @@ namespace Greywood
                 float until=Time.unscaledTime+4;
                 while(Time.unscaledTime<until&&sounds.InfectedCaption.Length==0)yield return null;
                 Require(sounds.InfectedCaption.Length>0,"actual accepted cue caption while effects muted");
-                Require(sounds.LastInfectedStarts.Count>0||actor.intent==Intent.Hunt,"actual audible actor cue rather than fabricated message");
+                Require(System.Linq.Enumerable.Any(sounds.LastInfectedStarts,cue=>cue.Id==actor.id&&cue.Gain>=InfectedCaptionState.MinimumGain&&InfectedCaptionState.SoundLabel(cue.Cue)==sounds.InfectedCaption),"actual accepted actor cue rather than fabricated message");
                 for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)Require(GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>().volume==0,"actual muted voice");
                 yield return Capture("InfectedSoundCaptionEN",.04f);bool old=prefs.vi;prefs.vi=true;
                 yield return Capture("InfectedSoundCaptionVI",.04f);prefs.vi=old;

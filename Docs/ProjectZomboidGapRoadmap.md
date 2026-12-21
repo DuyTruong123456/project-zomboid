@@ -88,3 +88,6 @@ Actual cooking-by-use progression, contextual short rest, seasonal terrain frost
 
 ## Implementation checkpoint: Lived-in County
 Original weather/utility-linked indoor comfort, inventory management, finite food preservation, further origin stories, weather-specific footsteps, woodland ambience, and source-based environmental detail now verified. These close narrow replay and simulation gaps without copying another game or claiming full platform parity.
+
+## Implementation checkpoint: Changing Seasons
+Original reproducible scavenging layouts, optional winter start, actual seasonal vegetation/resource availability, meaningful cold exposure, bounded companion social behavior, accessible audio captions, and all six origin second stories now verified in the native Mac player. These target specific replay, interaction and atmospheric gaps; broader sandbox, free-form construction, modding and multiplayer remain separate engineering work.

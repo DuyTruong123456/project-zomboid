@@ -49,7 +49,7 @@ namespace Greywood
                 var voice=new GameObject("Infected individual voice "+i).AddComponent<AudioSource>();
                 voice.spatialBlend=.93f;voice.minDistance=4;voice.maxDistance=16;
                 voice.rolloffMode=AudioRolloffMode.Linear;voice.dopplerLevel=0;
-                voice.playOnAwake=false;infectedPool[i]=voice;
+                voice.playOnAwake=false;voice.volume=0;infectedPool[i]=voice;
             }
             MakeInfectedClips();
             Make("alarm",1.16f,620,.05f,1);Make("pour",.8f,284,.88f,1);Make("repair",.61f,140,.63f,4);
@@ -104,7 +104,7 @@ namespace Greywood
         void StopInfectedVoices()
         {
             infectedDirector.Reset();infectedStarts.Clear();infectedCaption.Clear();
-            foreach(var voice in infectedPool)if(voice){voice.Stop();voice.clip=null;}
+            foreach(var voice in infectedPool)if(voice){voice.Stop();voice.clip=null;voice.volume=0;}
             System.Array.Clear(infectedPriority,0,infectedPriority.Length);
         }
         // Only actual scheduled actor requests play on this independent pool;
@@ -116,10 +116,10 @@ namespace Greywood
             infectedCaption.Tick(dt,InfectedCaptions);
             for(int i=0;i<infectedPool.Length;i++)
             {
-                var voice=infectedPool[i];if(!voice.isPlaying)continue;
+                var voice=infectedPool[i];if(!voice.isPlaying){voice.volume=0;continue;}
                 var playing=infectedPlaying[i];var actor=run.enemies.Find(e=>e.id==playing.Id);
                 float y=1,gain=actor==null?0:run.InfectedVoiceGain(actor,InfectedVocalDirector.HearingRadius(playing.Cue),out y);
-                if(gain<=.025f||actor.hp<=0&&playing.Cue!=InfectedVocal.Collapse){voice.Stop();continue;}
+                if(gain<=.025f||actor.hp<=0&&playing.Cue!=InfectedVocal.Collapse){voice.Stop();voice.volume=0;continue;}
                 voice.transform.position=new Vector3(actor.x,y,actor.z);
                 voice.volume=Mathf.Clamp01(Volume*Effects*gain*InfectedVocalDirector.Strength(playing.Cue));
                 voice.spatialBlend=Spatial?.93f:0;

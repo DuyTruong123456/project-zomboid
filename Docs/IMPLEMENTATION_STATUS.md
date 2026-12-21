@@ -109,3 +109,6 @@ Real secured short naps, fourth actual use-based cooking practice, Morgan's clas
 
 ### Lived-in County
 Ten independently committed actual systems and art improvements. 487 EditMode +58 PlayMode and all189 native Mac gameplay scenarios verified against one exact signed player. Preservation clock and bilingual recipe search corrections, source-based forest alpha and corrected upper leaf normals, native actual rendering verified.
+
+### Changing Seasons
+Eleven independently committed systems and art improvements. 501 EditMode + 61 PlayMode and all200 native gameplay scenarios verified against the same signed Mac player. All six original survivors now have grounded second story chapters. Actual muted infected audio cues support optional bilingual captions, weather-dependent forest appearance and foraging retain physical tree placement and inventory consequences.

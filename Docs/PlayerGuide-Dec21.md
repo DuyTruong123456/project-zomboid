@@ -147,3 +147,10 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - At the fueled Foxglove fire, use the recipe ledger for one fish or game serving with cloth and a finite timed cost. Preserved food lasts 36 game hours after actual completion.
 - Woodland dawn frost creates distinct footsteps only on real frosted grass. Seasonal daytime wildlife ambience varies naturally with time and weather.
 - Alderbreak now uses genuine source pine geometry, detailed branch and leaf cards, textured real bark and trails. The same tree placements, clearance and cutaways remain. Mercy has weathered privacy tracks around real beds; Morgan's original jacket has realistic lining detail.
+
+### Changing Seasons
+- In New Game, choose Winter Arrival to begin on 1 January of year one while keeping the original survival day and starting story. Scavenged Homes accepts an optional repeatable numeric layout code.
+- Heavy frost modestly changes actual car grip on exposed grass. Long cold and wet exposure can cause fatigue-related strain and a brief positional cough; find dry shelter and warmth.
+- At Reedwater, a finite timed shoreline station shares real fish stock with manual fishing. Herbs are seasonally scarcer and regrow slower in winter; original birch foliage changes with the actual calendar.
+- Optional infected cue captions (Settings > Audio) describe accepted nearby sounds in English or Vietnamese, even when effects are muted, without indicating hidden enemy positions.
+- Inez's second story takes you through the cinema's dark service route using an actual charged torch. Police detention/evidence rooms have finer real wall, floor and equipment detail. Safe nearby off-duty rescued residents can provide one finite daily comforting conversation.
