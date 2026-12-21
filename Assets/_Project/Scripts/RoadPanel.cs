@@ -66,7 +66,7 @@ namespace Greywood
         void RoadHud()
         {
             var v=game.Car;if(v==null)return;
-            string rainLabel=game.VehicleRainLabel;
+            string rainLabel=game.VehicleRainLabel??game.VehicleFrostLabel;
             bool cabinWeather=rainLabel!=null||game.wetness>=15||game.chill>=35;
             Panel(new Rect(23,22,385,cabinWeather?188:150),ink);
             Text(43,34,348,$"{Mathf.Abs(v.speed)*3.6f:0} km/h     {(v.speed<-.1f?"R":v.speed>.1f?"D":"N")}     /     {v.fuel:0.0} L",24,Gold,42);

@@ -1102,6 +1102,7 @@ namespace Greywood
             ["Board door and window. Clear threats and bleeding"]="Đóng ván cửa chính và cửa sổ. Dọn đe dọa và cầm máu",
             ["Rested four hours"]="Đã nghỉ bốn giờ",
             ["Unheated room"]="Phòng mất sưởi",
+            ["Frosted ground • reduced grip"]="Đất đóng sương • giảm độ bám",
             ["Drafty room"]="Phòng gió lùa",
             ["Frost"]="Sương giá",
             ["Take a one-hour nap"]="Chợp mắt một giờ",

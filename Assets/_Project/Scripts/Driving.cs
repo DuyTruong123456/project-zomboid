@@ -51,12 +51,23 @@ namespace Greywood
                 if(passenger.hp>0&&passenger.ride.vehicle==v.id&&passenger.ride.Seated)Injure(passenger,harm*.65f,true);
             v.bump=.4f;Noise(X,Z,32,"crash");
         }
+        // Game-only traction on the actual visibly frosted outdoor grass.
+        // Streets/sidewalks, roofed garages, mud and open water retain their
+        // original behavior; never infer an ice surface merely from winter.
+        public float VehicleFrostGrip(Vehicle v)
+        {
+            if(v==null||CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy||County.StreetDistance(v.x,v.z)<=3.91f||
+                PondWet(v.x,v.z)||PondMud(v.x,v.z)||SoundRoofed(v.x,v.z,0))return 1;
+            return .86f;
+        }
+        public string VehicleFrostLabel=>Car!=null&&VehicleFrostGrip(Car)<1?"Frosted ground • reduced grip":null;
         void Axles(Vehicle v,float pedal,float wheel,bool hand,float dt)
         {
             var d=v.Spec;
             float road=County.StreetDistance(v.x,v.z);
             float grip=(road>3.6f?d.grip:1)*(Raining?.85f:1)*(.25f+.0075f*v.parts[3]);
             if(PondWet(v.x,v.z))grip*=.57f;else if(PondMud(v.x,v.z))grip*=.72f;
+            grip*=VehicleFrostGrip(v);
             float mass=d.mass/(d.mass+trunkWeight(v));
             float speed=Math.Abs(v.speed);
             v.braking=hand || pedal*v.speed<0;

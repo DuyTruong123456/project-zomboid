@@ -37,6 +37,7 @@ namespace Greywood
             MapRoadPlanChecks.Run();
             FollowerBreakChecks.Run();
             VehicleRainChecks.Run();
+            FrostGripChecks.Run();
             CallerRelayChecks.Run();
             InfectedModelAppearanceChecks.Run();
             InfectedIndividualChecks.Run();
