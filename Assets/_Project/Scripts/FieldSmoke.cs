@@ -989,15 +989,22 @@ namespace Greywood
                 var g=new Expedition{scares=false,silence=999,minutes=755,hungerPerHour=0,thirstPerHour=0,fatiguePerHour=0};g.enemies.Clear();
                 Require(VergeGrowthAppearance.CaptureSite(g,out var curb)&&curb.Vertical,"actual sidewalk location on an authored town road");
                 bool old=economy;var angle=view.transform.rotation;economy=false;
-                g.X=curb.X-curb.Side*.85f;g.Z=curb.Z+.85f;g.CameraX=curb.X;g.CameraZ=curb.Z;
-                g.Refresh(true);g.Travel(0);g.Plant();Enter(g);zoom=3.1f;view.transform.rotation=Quaternion.Euler(30,-52,0);Present();yield return null;
+                g.X=curb.X-curb.Side*.85f;g.Z=curb.Z-.50f;g.CameraX=curb.X;g.CameraZ=curb.Z;
+                g.Refresh(true);g.Travel(0);g.Plant();Enter(g);zoom=2.25f;view.transform.rotation=Quaternion.Euler(38,-45,0);
+                void FrameCurb()
+                {
+                    g.noticeTime=g.eventTime=0;g.CameraX=curb.X;g.CameraZ=curb.Z;Present();
+                    var vp=view.WorldToViewportPoint(new Vector3(curb.X,curb.CurbTop+.12f,curb.Z));
+                    Require(vp.z>0&&vp.x>.20f&&vp.x<.80f&&vp.y>.20f&&vp.y<.80f,"actual selected growth patch in visible camera");
+                }
+                FrameCurb();yield return null;
                 Require(!g.Indoors&&(!vergeRenderer||!vergeRenderer.gameObject.activeSelf),"actual early curb clear");
                 yield return Capture("GreywoodCurbDayOne",.08f);
-                g.Advance(4*1440);Present();yield return null;
+                g.Advance(4*1440);FrameCurb();yield return null;
                 Require(g.day==5&&vergeRenderer&&vergeRenderer.gameObject.activeSelf&&vergePlan.Exists(p=>p.Id==curb.Id),"actual fifth-day growth on the same rooted curb");
                 var actual=vergeMesh;int young=actual.vertexCount;
                 yield return Capture("GreywoodCurbDayFive",.08f);
-                g.Advance(25*1440);Present();yield return null;
+                g.Advance(25*1440);FrameCurb();yield return null;
                 Require(g.day==30&&vergeMesh==actual&&vergeMesh.vertexCount>young*2&&vergePlan.Exists(p=>p.Id==curb.Id),"actual elapsed survival month grows the same outdoor patch");
                 yield return Capture("GreywoodCurbDayThirty",.08f);
                 int full=vergeMesh.vertexCount;economy=true;Present();
@@ -1017,7 +1024,7 @@ namespace Greywood
                 {
                     g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();Present();
                 }
-                At(door.X,door.Z-3.4f);view.transform.rotation=Quaternion.Euler(33,-37,0);zoom=5.35f;Present();yield return null;
+                At(door.X,door.Z-3.4f);g.noticeTime=g.eventTime=0;view.transform.rotation=Quaternion.Euler(33,-37,0);zoom=5.35f;Present();yield return null;
                 var outside=chunks[lot.id].grounds;
                 Require(outside&&outside.gameObject.activeInHierarchy&&!g.Indoors&&!g.obstacles.Exists(b=>b.Overlaps(g.X,g.Z)),"actual visible front from a free outdoor point");
                 float sx=g.X,sz=g.Z;for(int i=0;i<8;i++){g.Step(0,1,false,false,false,.035f);Present();yield return null;}
@@ -2015,8 +2022,12 @@ namespace Greywood
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident frost grip smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 var cold=FrostGripChecks.ResidentRoad(true,out var p);var warm=FrostGripChecks.ResidentRoad(false,out var q);
                 Enter(cold);zoom=4.25f;float x=p.x,z=p.z;
-                for(int i=0;i<8;i++){cold.Step(0,0,false,false,false,.05f);warm.Step(0,0,false,false,false,.05f);Present();yield return null;}
-                Require(p.Gap(x,z)>0&&p.Gap(x,z)<q.Gap(x,z)&&Mathf.Abs(p.Gap(x,z)/q.Gap(x,z)-.91f)<.04f,"actual resident deliberately slower on frost");
+                // Compare equal explicit simulation time without yielding to Update,
+                // which would advance only the displayed cold expedition.
+                for(int i=0;i<8;i++){cold.Step(0,0,false,false,false,.05f);warm.Step(0,0,false,false,false,.05f);}
+                float coldDistance=p.Gap(x,z),warmDistance=q.Gap(x,z);
+                Require(coldDistance>0&&coldDistance<warmDistance&&Mathf.Abs(coldDistance/warmDistance-.91f)<.04f,"actual resident deliberately slower on frost "+coldDistance+"/"+warmDistance);
+                Present();
                 yield return Capture("CompanionFrostWalk",.12f);
                 FrostGripChecks.ResidentGrip();
                 Debug.Log("Resident frost grip smoke PASS: real same-route companion cautious motion, frost only, no path or role change");inRun=false;Application.Quit();yield break;

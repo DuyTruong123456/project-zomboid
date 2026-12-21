@@ -158,6 +158,15 @@ namespace Greywood
             if(offset-Across<3.53f||offset+Across>3.901f)return false;
             foreach(int crossing in spot.Vertical?County.RoadsZ:County.RoadsX)
                 if(Math.Abs(along-crossing)<4.7f+Along)return false;
+            // The original authored town lamps and waste bins are physical
+            // foreground pieces. Never grow the same tuft underneath them.
+            for(int side=-1;side<=1;side+=2)
+                for(int i=-2;i<=2;i++)
+                {
+                    float sx=8+side*3.37f,sz=12*i+side*4.67f;
+                    if(Math.Abs(spot.X-sx)<rx+.55f&&Math.Abs(spot.Z-sz)<rz+.62f)return false;
+                    if(i%2==0&&Math.Abs(spot.X-sx)<rx+.92f&&Math.Abs(spot.Z-(sz+1.52f))<rz+1.05f)return false;
+                }
             return StreetTracePlanner.ClearFeatures(spot.X,spot.Z,rx,rz,parcels,true);
         }
         public static bool CaptureSite(Expedition g,out RoadVergeSpot spot)

@@ -117,7 +117,7 @@ namespace Greywood
                     color=0xcdbda8;break;
                 case "RoadVerges":
                     map="roadside_weed_rgba";cut=true;gloss=.08f;
-                    color=variant switch {1=>0xdfc099,2=>0xc3aa81,3=>0xe0eac2,_=>0xd9e6b6};break;
+                    color=variant switch {1=>0xffe0b8,2=>0xe8d3a4,3=>0xf0ffd8,_=>0xf0ffd2};break;
                 case "GasStop":
                     map=variant==4?"plastered_wall_02":"rusty_painted_metal";
                     color=variant switch {0=>0x8c8c7b,1=>0x94554b,2=>0xb29c75,3=>0x403e39,_=>0x9b8c6d};
@@ -272,7 +272,7 @@ namespace Greywood
             if(cut)
             {
                 mat.SetFloat("_AlphaClip",1);mat.EnableKeyword("_ALPHATEST_ON");
-                mat.SetFloat("_Cutoff",.43f);mat.renderQueue=2450;
+                mat.SetFloat("_Cutoff",key=="RoadVerges"?.22f:.43f);mat.renderQueue=2450;
             }
             if(cut || key=="FishFin" || key.StartsWith("Cloth_") || key.StartsWith("PH_pine") || key=="WoodlandPineFoliage")
                 mat.SetFloat("_Cull",(int)CullMode.Off);
