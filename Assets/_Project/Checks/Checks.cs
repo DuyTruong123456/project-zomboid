@@ -10,6 +10,7 @@ namespace Greywood
         public static void Run()
         {
             FirstNight.Play();
+            BathWaterChecks.Run();
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();
             InfectedAcousticsChecks.Run();

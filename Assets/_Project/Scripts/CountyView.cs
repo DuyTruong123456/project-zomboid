@@ -81,6 +81,7 @@ namespace Greywood
             public InteriorLampRig interiorLamp;
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
+            public Transform bathWater;
             public Transform fortDressing;
         }
         readonly Dictionary<int,Chunk> chunks=new();
@@ -125,7 +126,7 @@ namespace Greywood
             foreach(var t in c.models) Return(t);
             foreach(var p in c.props)
             {
-                ReleaseFortInterior(p);ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);
+                ReleaseFortInterior(p);ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
                 if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -486,6 +487,7 @@ namespace Greywood
             if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):new Vector3(0,.42f,.45f));
             AnimateFixtureWear(p);AnimatePassageCondition(p);
             if(f==Fixture.Sink)UpdateBasinFlow(p);
+            if(f==Fixture.Bath)UpdateBathWater(p);
             if(f==Fixture.Generator)
             {
                 if(p.generatorService==null&&!s.removed)p.generatorService=BuildGeneratorService(m,m,o.id);

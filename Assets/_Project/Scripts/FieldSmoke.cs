@@ -12,6 +12,7 @@ namespace Greywood
         {
             bool eliBackupShiftSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-eliBackupShiftSmoke");
             bool residentialDrainageSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentialDrainageSmoke");
+            bool bathWaterSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-bathWaterSmoke");
             bool scavengedHomesSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-scavengedHomesSmoke");
             bool woundRegionsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-woundRegionsSmoke");
             bool residentialRoofSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-residentialRoofSmoke");
@@ -180,7 +181,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!scavengedHomesSmoke && !residentialDrainageSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!scavengedHomesSmoke && !bathWaterSmoke && !residentialDrainageSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -330,6 +331,91 @@ namespace Greywood
                 economy=oldEconomy;prefs.quietCamera=oldQuiet;
                 Debug.Log("Residential drainage smoke PASS: actual Hazel partial and Bell intact textured eaves, real geometry/clear facade, rain/dry, original cutaway, destroyed streamed mesh, economy and actual captures");
                 inRun=false;Application.Quit();yield break;
+            }
+            if(bathWaterSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Bath water smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=BathWaterChecks.OakBath(out var bath);bool old=prefs.vi;
+                prefs.vi=false;Enter(g);zoom=4.3f;
+                // Search actual unobstructed floor positions and require the
+                // streamed game's real visible interaction list, not a free
+                // remote Act call or a synthetic fixture.
+                bool Approach(Fitting f)
+                {
+                    for(float radius=.75f;radius<1.9f;radius+=.15f)for(int k=0;k<32;k++)
+                    {
+                        float a=k*Mathf.PI/16,x=f.X+radius*Mathf.Cos(a),z=f.Z+radius*Mathf.Sin(a);
+                        if(!f.house.Contains(x,z))continue;
+                        g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.level=f.house.Level;g.Plant();g.Refresh(true);g.Travel(0);
+                        if(g.obstacles.Exists(b=>b.Overlaps(x,z))||!g.Revealed(f.house,f.X,f.Z))continue;
+                        Present();if(choices.Contains(f))return true;
+                    }
+                    return false;
+                }
+                IEnumerator SelectFixture(Fitting f)
+                {
+                    Require(choices.Contains(f),"actual revealed nearby choice "+f.id);
+                    for(int attempt=0;attempt<choices.Count*3+3&&(!context||focus!=f);attempt++)
+                        yield return KeyTap(Key.Q);
+                    Require(context&&focus==f,"real Q cycles to actual contextual target "+f.id);
+                }
+                Prop BathProp()
+                {
+                    foreach(var c in chunks.Values)foreach(var p in c.props)if(p.o==bath)return p;
+                    return null;
+                }
+                bool HasAction(Fitting f,string action)
+                {foreach(string name in f.Actions(g))if(name==action)return true;return false;}
+                Require(Approach(bath),"actual indoor bath approach");yield return null;
+                Require(HasAction(bath,"Recover bathwater")&&g.BathWaterInspect(bath)=="Raw bathwater left • 3 L","actual three-litre available fixture");
+                yield return SelectFixture(bath);
+                var prop=BathProp();Require(prop!=null&&prop.bathWater&&prop.bathWater.gameObject.activeInHierarchy&&!prop.bathWater.GetComponent<Collider>(),"actual rendered shallow residue without collision");
+                float width=prop.bathWater.localScale.x;
+                yield return Capture("BathwaterAvailableEN",.12f);
+                int bottles=g.bag.Count(Item.Water);float time=g.MealNow;
+                yield return KeyUntil(Key.E,()=>g.camp.jug==2);
+                Require(g.camp.jug==2&&BathWater.Remaining(bath)==1&&g.bag.Count(Item.Water)==bottles&&
+                    g.MealNow-time>=3.99f,"actual E recovers two untreated litres and advances four game minutes");
+                Present();yield return null;prop=BathProp();
+                Require(prop!=null&&prop.bathWater&&prop.bathWater.gameObject.activeInHierarchy&&prop.bathWater.localScale.x<width,"actual residue shrinks with paid water");
+                yield return SelectFixture(bath);prefs.vi=true;
+                Require(Tr("Recover bathwater")!="Recover bathwater"&&Tr(g.BathWaterInspect(bath))!=g.BathWaterInspect(bath),"actual Vietnamese action and remaining amount");
+                yield return Capture("BathwaterPartialVI",.12f);
+                time=g.MealNow;yield return KeyUntil(Key.E,()=>g.camp.jug==3);
+                Require(g.camp.jug==3&&BathWater.Remaining(bath)==0&&!HasAction(bath,"Recover bathwater")&&g.MealNow-time>=3.99f&&g.bag.Count(Item.Water)==bottles,"last finite litre through actual E");
+                Present();yield return null;prop=BathProp();
+                Require(prop!=null&&(!prop.bathWater||!prop.bathWater.gameObject.activeSelf),"actual dry fixture no residual water surface");
+                yield return SelectFixture(bath);yield return KeyUntil(Key.E,()=>g.notice=="Bath is dry");
+                Require(g.camp.jug==3&&g.notice=="Bath is dry","actual dry fixture only inspects, cannot duplicate");
+                yield return Capture("BathwaterDepletedVI",.12f);
+                context=false;var panel=bath.house.Find(Fixture.Panel);var oven=bath.house.Find(Fixture.Oven);
+                Require(Approach(panel),"actual breaker approach");yield return null;
+                if(!panel.state.on){yield return SelectFixture(panel);Require(HasAction(panel,"Switch on"),"actual breaker action");yield return KeyUntil(Key.E,()=>panel.state.on);}
+                Require(panel.state.on&&Approach(oven),"actual powered oven approach");yield return null;
+                if(oven.state.open){yield return SelectFixture(oven);Require(HasAction(oven,"Close"),"actual oven action");yield return KeyUntil(Key.E,()=>!oven.state.open);}
+                Require(g.PreviewCraft(CraftRecipeId.TravelWater).Ready,"actual nearby powered treatment recipe");
+                context=false;yield return KeyUntil(Key.Tab,()=>mode==ScreenMode.Pack);Require(mode==ScreenMode.Pack,"actual pack keyboard opening");work=true;
+                prefs.vi=false;craftQuery="raw jug";craftSelected=craftPage=0;
+                Require(CraftingLedger.Search(craftQuery,Tr).Count==1&&CraftingLedger.Search(craftQuery,Tr)[0].Id==CraftRecipeId.TravelWater,"actual English raw-water recipe selection");
+                yield return Capture("BathwaterTreatmentEN",.12f);
+                prefs.vi=true;craftQuery="nuoc tho trong binh";craftSelected=craftPage=0;
+                Require(CraftingLedger.Search(craftQuery,Tr).Count==1&&g.PreviewCraft(CraftRecipeId.TravelWater).Ready,"actual Vietnamese treatment preview");
+                yield return Capture("BathwaterTreatmentVI",.12f);
+                // Same actual ledger transaction behind the visible Craft
+                // recipe button, already checked for physical availability.
+                time=g.MealNow;Require(g.ExecuteCraft(CraftRecipeId.TravelWater)=="Travel water boiled"&&g.camp.jug==2&&
+                    g.bag.Count(Item.Water)==bottles+1&&Mathf.Abs(g.MealNow-time-10)<.01f,"actual finite treatment consumes one raw litre and ten minutes");
+                yield return Capture("BathwaterTreatedVI",.12f);
+                string path=Path.Combine(output,"bathwater-smoke-save.json");
+                try
+                {
+                    Require(SaveSlots.Write(path,g),"actual disposable bathwater save");var copy=SaveSlots.Read(path);
+                    Require(copy!=null&&BathWater.Remaining(copy.ByKey(21).Find(Fixture.Bath))==0&&copy.camp.jug==2&&
+                        copy.bag.Count(Item.Water)==bottles+1,"actual depleted fixture, raw jug and treated bottle persisted");
+                }
+                finally{if(File.Exists(path))File.Delete(path);}
+                prefs.vi=old;
+                Debug.Log("Bath water smoke PASS: actual Q/E bath interaction, finite raw retrieval and residue, English/Vietnamese context and treatment ledger, disposable save");inRun=false;Application.Quit();yield break;
             }
             if(scavengedHomesSmoke)
             {

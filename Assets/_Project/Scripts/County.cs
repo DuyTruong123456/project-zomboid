@@ -14,7 +14,7 @@ namespace Greywood
         public int level,id,stock,condition=100,fuel=1,barricadeIntegrity=100;
         public bool open,on,searched,broken,locked,boarded,removed,spent;
         public float x,z;
-        public int item;public float expires,mealDeadline;
+        public int item,rawWaterRecovered;public float expires,mealDeadline;
     }
     [Serializable] public sealed class Mark
     {

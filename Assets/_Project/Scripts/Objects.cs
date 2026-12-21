@@ -93,6 +93,7 @@ namespace Greywood
                 case Fixture.Table:if(s.stock>0) yield return "Take";else yield return "Place";break;
                 case Fixture.Chair:yield return "Rest";break;
                 case Fixture.Shower:yield return "Wash";break;
+                case Fixture.Bath:if(g.BathWaterAvailable(this))yield return "Recover bathwater";break;
                 case Fixture.Workbench:yield return "Repair gear";yield return "Craft spear";break;
                 case Fixture.Generator:yield return "Refuel";goto case Fixture.Panel;
                 case Fixture.Sink:if(s.on) yield return "Fill";goto case Fixture.Panel;
@@ -160,6 +161,7 @@ namespace Greywood
                 var p=ByKey(c.id/100);
                 var obj=p?.items.Find(o=>o.id==c.id);
                 if(obj==null) return false;
+                c.rawWaterRecovered=Math.Max(0,Math.Min(BathWater.Capacity(obj),c.rawWaterRecovered));
                 // A pre-metadata save with a partially looted old cache may not
                 // restart aging for the remainder after migration.
                 if(obj.loot==Item.Ration&&c.mealDeadline==0&&c.stock<obj.state.stock)c.mealDeadline=-1;
@@ -344,7 +346,7 @@ namespace Greywood
                         Fixture.Mirror=>"A tired face. Health "+(int)health+" • Fatigue "+(int)fatigue,
                         Fixture.Sink=>s.stock+" draws left in the cistern",Fixture.Generator=>"Fuel "+s.fuel+" cycles",
                         Fixture.Phone=>"No dial tone. A number is scratched out.",Fixture.TV or Fixture.Computer=>"An evacuation map is taped to the screen.",
-                        Fixture.Bath=>"A ring of mud. Someone washed boots here.",Fixture.Toilet=>"The tank is dry.",Fixture.Washer=>"A uniform is trapped behind the glass.",
+                        Fixture.Bath=>BathWaterInspect(o),Fixture.Toilet=>"The tank is dry.",Fixture.Washer=>"A uniform is trapped behind the glass.",
                         _=>h.clue});LogEntry(notice);return;
                 case "Pick up":
                     if(!(Pack.Perishable((Item)s.item)?bag.AddPerishable((Item)s.item,s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
@@ -401,6 +403,7 @@ namespace Greywood
                     if(!UtilityCookingPower(o,10))return;
                     if(bag.Count(Item.Food)<1 || !bag.AddMeal(MealNow+730)){Need("beans and a free slot");return;}
                     bag.Take(Item.Food);Advance(10);Noise(o.X,o.Z,5,"knock");break;
+                case "Recover bathwater":Tell(RecoverBathWater(o));return;
                 case "Wash":if(!pump){Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);break;
                 case "Rest":
                     if(Combat)return;
