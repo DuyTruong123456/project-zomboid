@@ -85,3 +85,6 @@ Further original gap closures: opt-in finite roaming population, partially scave
 
 ## Implementation checkpoint: Winter County
 Actual cooking-by-use progression, contextual short rest, seasonal terrain frosting, individualized finite resident provisioning, genuine infected and survivor garment variation, and further original multi-stage character/supply stories now verified. These address long-term replay and simulation detail without copying the reference game. Full platform/network/mod parity remains a separate major engineering track.
+
+## Implementation checkpoint: Lived-in County
+Original weather/utility-linked indoor comfort, inventory management, finite food preservation, further origin stories, weather-specific footsteps, woodland ambience, and source-based environmental detail now verified. These close narrow replay and simulation gaps without copying another game or claiming full platform parity.

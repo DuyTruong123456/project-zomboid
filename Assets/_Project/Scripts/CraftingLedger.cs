@@ -49,6 +49,19 @@ namespace Greywood
             }
             return b.ToString();
         }
+        // Short words in a multi-token query can be meaningful Vietnamese
+        // nouns (e.g. "cá" / "ca"). Match them as real tokens, not as the
+        // first two letters of unrelated English tags such as campfire.
+        static bool SearchToken(string text,string word,bool exact)
+        {
+            if(!exact)return text.Contains(word);
+            for(int start=text.IndexOf(word,StringComparison.Ordinal);start>=0;start=text.IndexOf(word,start+word.Length,StringComparison.Ordinal))
+            {
+                int end=start+word.Length;
+                if((start==0||!char.IsLetterOrDigit(text[start-1]))&&(end==text.Length||!char.IsLetterOrDigit(text[end])))return true;
+            }
+            return false;
+        }
         public static List<CraftRecipe> Search(string query,Func<string,string> translate=null)
         {
             var rows=new List<CraftRecipe>();string[] words=Normalize(query).Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);
@@ -61,7 +74,7 @@ namespace Greywood
                 foreach(var i in r.Ingredients)Add(Pack.Labels[(int)i.Item]);
                 if(r.RawWater>0)Add("Raw jug water");
                 string haystack=Normalize(tags.ToString());bool match=true;
-                foreach(var word in words)if(!haystack.Contains(word)){match=false;break;}
+                foreach(var word in words)if(!SearchToken(haystack,word,words.Length>1&&word.Length<=2)){match=false;break;}
                 if(match)rows.Add(r);
             }
             return rows;
@@ -169,6 +182,7 @@ namespace Greywood
             // Inputs, output and capacity validated on the same snapshot.
             // Nothing mutates if a recipe cannot complete.
             bool noaWater=id==CraftRecipeId.TravelWater&&NoaWaystationWaterSource(result.Minutes);
+            float plannedPreservationExpiry=result.Recipe.Preservation?MealNow+result.Minutes+Pack.PreservedMealLifetime:0;
             bag.Apply(after);camp.jug-=result.Recipe.RawWater;
             string message;
             switch(id)
@@ -182,7 +196,9 @@ namespace Greywood
                 default:message="Travel water boiled";break;
             }
             if(result.Recipe.ShelterRecipe)crafts++;
-            Advance(result.Minutes);if(noaWater)ObserveNoaWaystationWater();Noise(X,Z,result.Recipe.ShelterRecipe?9:id==CraftRecipeId.Dressing?3:5,result.Recipe.ShelterRecipe?"knock":"rustle");
+            Advance(result.Minutes);
+            if(result.Recipe.Preservation)bag.AnchorPreservedServing(plannedPreservationExpiry,MealNow+Pack.PreservedMealLifetime);
+            if(noaWater)ObserveNoaWaystationWater();Noise(X,Z,result.Recipe.ShelterRecipe?9:id==CraftRecipeId.Dressing?3:5,result.Recipe.ShelterRecipe?"knock":"rustle");
             return message;
         }
     }

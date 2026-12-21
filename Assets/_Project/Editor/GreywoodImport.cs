@@ -38,7 +38,7 @@ class GreywoodImport : AssetPostprocessor
         // the default/mobile texture budget stays 1K. No upscaled or new asset.
         // Preserve fine alpha-cut hair strands in the isometric mip levels.
         // Match the actual shared healthy-hair material cutoff without extra maps.
-        if(assetPath.StartsWith(Root+"Maps/hair_")&&assetPath.EndsWith(".png"))
+        if(assetPath.StartsWith(Root+"Maps/hair_")&&assetPath.EndsWith(".png")||assetPath==Root+"Maps/woodland_broadleaf_rgba.png")
         {
             image.alphaIsTransparency=true;image.mipMapsPreserveCoverage=true;image.alphaTestReferenceValue=.43f;
         }

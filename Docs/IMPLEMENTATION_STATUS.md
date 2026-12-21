@@ -106,3 +106,6 @@ Real Morgan character surface/portrait refinement, opt-in actual finite roaming 
 
 ### Winter County
 Real secured short naps, fourth actual use-based cooking practice, Morgan's classroom refuge second chapter, original source-derived actual character fabric detail, real deterministic winter frost surfaces, actual independent resident hydration habits, Iris's physical delivery ledger, and genuine same-model infected clothing patterns. Corrected HUD localization layout and verified actual original terrain mesh preservation. 472 EditMode +55 PlayMode and 179/179 distinct native Mac cases on the same signed player.
+
+### Lived-in County
+Ten independently committed actual systems and art improvements. 487 EditMode +58 PlayMode and all189 native Mac gameplay scenarios verified against one exact signed player. Preservation clock and bilingual recipe search corrections, source-based forest alpha and corrected upper leaf normals, native actual rendering verified.

@@ -120,6 +120,15 @@ namespace Greywood
             if(!(Perishable(item)?to.AddPerishable(item,PerishableDeadline(slot)):to.Insert(item,wear[slot])))return false;
             return RemoveAt(slot);
         }
+        // Timed recipe staging validates capacity before any inputs are spent;
+        // anchor only the newly staged serving to the actual completion clock.
+        public void AnchorPreservedServing(float planned,float finished)
+        {
+            if(planned==finished)return;
+            for(int i=0;i<12;i++)if(ids[i]==(int)Item.Ration)
+                for(int j=counts[i]-1;j>=0;j--)if(mealDeadlines[i*4+j]==planned)
+                {mealDeadlines[i*4+j]=finished;SortMeals(i);return;}
+        }
         public void RestoreMealDeadlines(float now)
         {
             if(mealDeadlines==null||mealDeadlines.Length!=48)mealDeadlines=new float[48];
@@ -129,7 +138,13 @@ namespace Greywood
                 for(int j=0;j<4;j++)
                 {
                     float value=mealDeadlines[i*4+j];
-                    mealDeadlines[i*4+j]=j<n&&value>0&&value<=now+PerishableLifetime((Item)ids[i])?value:0;
+                    float max=now+PerishableLifetime((Item)ids[i]);
+                    // Rounded game minutes and JSON floats may differ by an
+                    // ULP. Clamp that tiny excess rather than spoiling a real
+                    // full-fresh serving on save/load; larger invalid values
+                    // remain stale and can never gain freshness.
+                    float tolerance=Math.Max(.001f,Math.Abs(max)*1.2e-7f);
+                    mealDeadlines[i*4+j]=j<n&&value>0&&value<=max+tolerance?Math.Min(value,max):0;
                 }
                 if(n>0)SortMeals(i);
             }

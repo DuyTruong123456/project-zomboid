@@ -36,3 +36,12 @@ green=np.clip((a[:,:,1]-a[:,:,0]+30)/70,0,1)
 weight=.57+.34*green
 rgb=(a*(1-weight[...,None])+brown*weight[...,None])*.91
 save("woodland_packed_trail",rgb,source)
+
+# Exact source broadleaf RGB + its original mask in an explicit RGBA PNG.
+# The source JPG may import RGB-only on the standalone target despite the
+# editor postprocess. Preserve alpha coverage and gently lift leaf midtones.
+source=MAPS/"PH_weed_plant_02_0.jpg";alpha=MAPS/"PH_weed_plant_02_0_A.png"
+rgb=np.asarray(Image.open(source).convert("RGB"),dtype=float)
+mask=np.asarray(Image.open(alpha).convert("L"),dtype=float)
+rgb=255*np.power(rgb/255,.87)
+save("woodland_broadleaf_rgba",np.dstack([rgb,mask]),source)

@@ -117,7 +117,9 @@ namespace Greywood
                         uv.Add(new Vector2(ux,narrow?.554f:.715f));uv.Add(new Vector2(ux,narrow?.695f:.992f));
                     }
                 }
-                for(int j=0;j<2;j++){int n=at+j*2;triangles[1].AddRange(new[]{n,n+2,n+1,n+1,n+2,n+3});}
+                for(int j=0;j<2;j++){int n=at+j*2;// The top side must face daylight; reversed winding lit the
+                // visible upper leaf as an underside even at noon.
+                triangles[1].AddRange(new[]{n,n+1,n+2,n+1,n+3,n+2});}
             }
             int leaf=0;
             for(int i=0;i<7;i++)

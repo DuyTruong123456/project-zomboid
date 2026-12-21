@@ -50,6 +50,13 @@ namespace Greywood
             before=InventorySortChecks.Sequence(g.bag);start=g.MealNow;fuel=g.fieldFireFuel;
             Need(g.ExecuteCraft(CraftRecipeId.PreserveFish)=="Free pack space for the result"&&InventorySortChecks.Sequence(g.bag)==before&&g.MealNow==start&&g.fieldFireFuel==fuel,"full pack atomic staging never spends a serving");
             Need(CraftingLedger.Search("preserved fish").Single().Id==CraftRecipeId.PreserveFish&&CraftingLedger.Search("preserved venison").Single().Id==CraftRecipeId.PreserveVenison,"actual searchable metadata");
+            g=Fire();g.minutes=750.037f;g.clockResidual=.000023;PayFish(g);
+            Need(g.ExecuteCraft(CraftRecipeId.PreserveFish)=="Preserved meal ready"&&g.bag.LatestPerishableDeadline(g.bag.OldestMealSlot())==g.MealNow+Pack.PreservedMealLifetime,"actual first completed fractional-clock expiry");
+            g.bag.Add(Item.Wood);g.TendFieldFire("Add fuel");g.bag.AddVenison(g.MealNow+120);g.bag.Add(Item.Cloth);
+            Need(g.ExecuteCraft(CraftRecipeId.PreserveVenison)=="Preserved meal ready"&&g.bag.LatestPerishableDeadline(g.bag.OldestMealSlot())==g.MealNow+Pack.PreservedMealLifetime,"actual second completed fractional-clock expiry");
+            var rounded=new Pack();float max=g.MealNow+Pack.PreservedMealLifetime;
+            Need(rounded.AddMeal(max+.0005f)&&rounded.AddMeal(max+2),"two restored deadline fixtures");rounded.RestoreMealDeadlines(g.MealNow);
+            Need(rounded.MealDeadline(rounded.OldestMealSlot())==0&&rounded.LatestPerishableDeadline(rounded.OldestMealSlot())==max,"roundoff is clamped, genuinely invalid future deadline stays stale");
             Console.WriteLine("Food preservation: actual Foxglove fire, distinct one-serving fish/venison transactions, longer saved deadline, normal cooking unchanged, raw freshness/fuel/danger/distance/full-pack atomic safeguards passed");
         }
     }

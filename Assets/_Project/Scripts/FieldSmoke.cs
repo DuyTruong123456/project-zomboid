@@ -680,7 +680,9 @@ namespace Greywood
                 try
                 {
                     Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);
-                    Require(copy!=null&&copy.bag.Count(Item.Ration)==2&&copy.bag.MealDeadline(copy.bag.OldestMealSlot())==expiry&&InventorySortChecks.Sequence(copy.bag)==InventorySortChecks.Sequence(g.bag),"actual individual longer expiry survives reload");
+                    Require(copy!=null,"actual two-ration save loads");
+                    Debug.Log("Preservation save detail: now="+g.MealNow.ToString("R")+" reloadedNow="+copy.MealNow.ToString("R")+" first="+expiry.ToString("R")+" actual="+InventorySortChecks.Sequence(g.bag)+" reloaded="+InventorySortChecks.Sequence(copy.bag));
+                    Require(copy.bag.Count(Item.Ration)==2&&copy.bag.MealDeadline(copy.bag.OldestMealSlot())==expiry&&InventorySortChecks.Sequence(copy.bag)==InventorySortChecks.Sequence(g.bag),"actual individual longer expiry survives reload");
                 }
                 finally{if(File.Exists(path))File.Delete(path);}
                 prefs.vi=old;Debug.Log("Food preservation smoke PASS: actual Foxglove fire, bilingual searchable recipes, finite timed fish and venison rations, exact freshness and disposable save");inRun=false;Application.Quit();yield break;
@@ -804,11 +806,16 @@ namespace Greywood
             if(naturalForestSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Natural forest smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,325);Enter(g);zoom=6.5f;Present();yield return null;yield return null;
+                bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,325);
+                g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                Require(g.WoodlandName=="Alderbreak Forest","real Alderbreak forest viewpoint");Enter(g);zoom=6.5f;Present();yield return null;yield return null;
                 Require(pineFull&&pineMedium&&pineEconomy&&pineFull.GetIndexCount(0)/3>=5000&&pineFull.GetIndexCount(0)/3<=WoodlandNaturalAppearance.PineFullCap,"actual original imported pine foliage");
                 int high=0,total=0;foreach(var pair in woodlandPineLods){total++;if(pair.filter.sharedMesh==pineFull)high++;}
-                Require(total>15&&high>0&&high<=WoodlandNaturalAppearance.NearPineCap,"actual bounded nearby full pine geometry");
+                Require(total==System.Linq.Enumerable.Count(Reedwater.Trees,t=>t.type==0)&&high>0&&high<=WoodlandNaturalAppearance.NearPineCap,"actual bounded nearby full pine geometry total="+total+" high="+high+" position="+g.X+","+g.Z);
                 Require(System.Array.TrueForAll(birchCrownMeshes,m=>m&&m.subMeshCount==2&&m.vertexCount>1000),"actual layered birch branch/photographic leaves");
+                var leafAtlas=Resources.Load<Texture2D>("Art/Maps/woodland_broadleaf_rgba");
+                Require(leafAtlas&&UnityEngine.Experimental.Rendering.GraphicsFormatUtility.HasAlphaChannel(leafAtlas.graphicsFormat),"actual standalone explicit alpha leaf atlas");
+                foreach(var m in birchCrownMeshes){var normals=m.normals;Require(System.Linq.Enumerable.Average(m.GetTriangles(1),i=>normals[i].y)>.25f,"actual upper leaf faces receive daylight");}
                 yield return Capture("NaturalForestSummerDawn",.18f);
                 g.day=CountySeasonChecks.FrostDay();g.minutes=390;Present();yield return null;bool old=prefs.vi;prefs.vi=true;yield return Capture("NaturalForestWinterLightFrostVI",.18f);prefs.vi=old;
                 g.minutes=740;Present();yield return Capture("NaturalForestMidday",.18f);

@@ -109,7 +109,7 @@ namespace Greywood
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;
                 case "WoodlandDeadBark":map="PH_dead_tree_trunk_0";color=0xb7b0a0;gloss=.06f;break;
                 case "WoodlandPineFoliage":map="PH_pine_sapling_small_1";color=0xa7b5a0;gloss=.08f;break;
-                case "WoodlandBroadleaf":map="PH_weed_plant_02_0";color=0xc9d0b9;cut=true;gloss=.12f;break;
+                case "WoodlandBroadleaf":map="woodland_broadleaf_rgba";color=0xffffff;cut=true;gloss=.12f;break;
                 case "WoodlandTrail":map="woodland_packed_trail";color=0xc6b49a;gloss=.06f;break;
                 case "WoodlandDuff":map="leafy_grass";color=0x8d8064;gloss=.04f;break;
                 case "Panel": map="wood_plank_wall"; color=variant==0?0x617871:0x747366;break;
@@ -205,7 +205,7 @@ namespace Greywood
                 return tex;
             }
             var baseMap=Load(map);
-            var normal=map==null?null:Load(key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":map+"_N");
+            var normal=map==null?null:Load(key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key=="WoodlandBroadleaf"?"PH_weed_plant_02_0_N":map+"_N");
             if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
             int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
             if(!templates.TryGetValue(flags,out var template))

@@ -25,6 +25,14 @@ public sealed class CraftingLedgerTests
         foreach(string label in new[]{"Crafting ledger","CRAFTING LEDGER","Search recipe, output or ingredient","Field dressing","Boiled travel water","Craft recipe","Recipe unavailable","Pack & jug / required"})
         {Assert.AreEqual(label,FieldLocalization.Translate(label,false));Assert.AreNotEqual(label,FieldLocalization.Translate(label,true));}
     }
+    [Test] public void ShortVietnameseRecipeNounsDoNotMatchUnrelatedEnglishTagPrefixes()
+    {
+        string Vi(string key)=>FieldLocalization.Translate(key,true);
+        Assert.AreEqual(CraftRecipeId.PreserveFish,CraftingLedger.Search("suat ca bao quan",Vi).Single().Id);
+        Assert.AreEqual(CraftRecipeId.PreserveVenison,CraftingLedger.Search("suat thit nai bao quan",Vi).Single().Id);
+        Assert.True(CraftingLedger.Search("campfire").Count>=2);
+        Assert.True(CraftingLedger.Search("ca",Vi).Count>=1); // single-word partial searches still supported
+    }
     [Test] public void AtomicLegacyAndUsefulNewRecipeOutputsPersist()
     {
         var g=Fresh();string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");

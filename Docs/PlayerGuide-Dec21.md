@@ -139,3 +139,11 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - Healthy civilian workers can take water breaks at slightly different real thirst thresholds, using existing finite local stock. Emergency needs remain unchanged.
 - Dry winter dawn frost is visible on the original terrain and melts by warmer daylight. The HUD displays the actual weather and frost without truncating long Vietnamese place names.
 - Mara/Inez original shirts and Noa's actual hoodie have more fabric detail and natural material response. Ordinary infected sharing a rig can now wear stable original plain, stripe or check fabric variants; their animated and detached appearance stays consistent.
+
+### Lived-in County
+- Closed heated residences restore warmth normally, unpowered/drafty homes recover slower in winter. Check the Survivor record for the actual room status.
+- Pack, accessible locker and reachable unlocked cargo support stable Category/Oldest food sorting. Identical gear condition and each serving's separate deadline remain unchanged.
+- Noa can report a real fire, boiled raw water, rest and safe extinguish at Foxglove; Calder can inspect the fire station training ledger, repair a real rear window and verify the shutter.
+- At the fueled Foxglove fire, use the recipe ledger for one fish or game serving with cloth and a finite timed cost. Preserved food lasts 36 game hours after actual completion.
+- Woodland dawn frost creates distinct footsteps only on real frosted grass. Seasonal daytime wildlife ambience varies naturally with time and weather.
+- Alderbreak now uses genuine source pine geometry, detailed branch and leaf cards, textured real bark and trails. The same tree placements, clearance and cutaways remain. Mercy has weathered privacy tracks around real beds; Morgan's original jacket has realistic lining detail.

@@ -35,13 +35,15 @@ public sealed class NaturalForestSceneTests
         var cedars=root.GetComponentsInChildren<MeshFilter>(true).Where(x=>x.name=="Natural cedar boughs").ToArray();
         var birches=root.GetComponentsInChildren<MeshFilter>(true).Where(x=>x.name=="Natural birch branch sprays").ToArray();
         Assert.AreEqual(Reedwater.Trees.Count(x=>x.type==0),cedars.Length);Assert.AreEqual(Reedwater.Trees.Count(x=>x.type==1),birches.Length);
-        var atlas=Resources.Load<Texture2D>("Art/Maps/PH_weed_plant_02_0");Assert.NotNull(atlas);
+        var atlas=Resources.Load<Texture2D>("Art/Maps/woodland_broadleaf_rgba");Assert.NotNull(atlas);Assert.True(UnityEngine.Experimental.Rendering.GraphicsFormatUtility.HasAlphaChannel(atlas.graphicsFormat),"standalone explicit RGBA leaf atlas");
         var birchMeshes=(Mesh[])Field(c,"birchCrownMeshes");Assert.AreEqual(3,birchMeshes.Distinct().Count());
         foreach(var b in birches)
         {
             Assert.Contains(b.sharedMesh,birchMeshes);Assert.AreEqual(2,b.sharedMesh.subMeshCount);
             Assert.That(b.sharedMesh.vertexCount,Is.InRange(1200,2400));Assert.AreEqual(b.sharedMesh.vertexCount,b.sharedMesh.uv.Length);
             Assert.That(b.sharedMesh.GetIndexCount(0)+b.sharedMesh.GetIndexCount(1),Is.LessThan(8000u));
+            var normals=b.sharedMesh.normals;var leafIndices=b.sharedMesh.GetTriangles(1);
+            Assert.Greater(leafIndices.Average(i=>normals[i].y),.25f,"actual upper leaf cards receive daylight instead of reversed underside normals");
             var materials=b.GetComponent<MeshRenderer>().sharedMaterials;Assert.AreSame(atlas,materials[1].GetTexture("_BaseMap"));Assert.True(materials[1].IsKeywordEnabled("_ALPHATEST_ON"));
             Assert.Zero(b.GetComponentsInChildren<Collider>(true).Length);
         }
