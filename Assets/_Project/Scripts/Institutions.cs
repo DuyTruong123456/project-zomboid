@@ -1,6 +1,24 @@
 using System;
 namespace Greywood
 {
+    public static class WillowPlaygroundAppearance
+    {
+        public const float BeamHeight=2.25f;
+        public const int MaxSwingVertices=650,MaxPaintVertices=200;
+        public static float PaintX(int i)=>i%2==0?0:.38f;
+        public static float PaintZ(int i)=>2+i*.65f;
+        // The exact pre-existing obstruction owns the fit. No change to
+        // buildings, authored collision, route or interaction data.
+        public static bool TrySwing(Parcel lot,out Block swing)
+        {
+            swing=default;
+            if(lot==null||lot.id!=Parcel.School)return false;
+            foreach(var b in lot.grounds)
+                if(Math.Abs(b.x-lot.x+4)<.01f&&Math.Abs(b.z-lot.z-lot.d-4)<.01f&&b.w>3&&b.d>.9f)
+                {swing=b;return true;}
+            return false;
+        }
+    }
     public sealed partial class Parcel
     {
         public const int School=61,Prison=62,Mall=63;

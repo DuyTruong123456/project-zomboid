@@ -50,6 +50,18 @@ public static class CampusChecks
     }
     public static void Run()
     {
+        var terrain=new Expedition{scares=false};var willow=terrain.ByKey(Parcel.School);
+        Check(WillowPlaygroundAppearance.TrySwing(willow,out var swing),"Willow visual grounds derive from actual swing restriction");
+        Check(swing.w==3.4f&&swing.d==1.5f&&willow.grounds.Count==6&&!WillowPlaygroundAppearance.TrySwing(willow.above,out _)
+            &&!WillowPlaygroundAppearance.TrySwing(terrain.ByKey(Parcel.Prison),out _),"original grounds and upstairs/prison isolation");
+        terrain.X=willow.x;terrain.Z=willow.z+willow.d+4;terrain.Refresh(true);
+        Check(terrain.obstacles.Exists(b=>b.x==swing.x&&b.z==swing.z&&b.w==swing.w&&b.d==swing.d),"actual school swing block still belongs to world collisions");
+        for(int i=0;i<7;i++)
+        {
+            float x=willow.x+WillowPlaygroundAppearance.PaintX(i),z=willow.z+willow.d+WillowPlaygroundAppearance.PaintZ(i);
+            Check(!terrain.obstacles.Exists(b=>b.Overlaps(x,z)),"original open middle playground route at chalk square "+i);
+        }
+        Console.WriteLine("Willow playground: original courtyard, swing block, open central approach and school-only visual gate passed");
         for(int id=61;id<=63;id++)
         {
             var g=new Expedition{scares=false};

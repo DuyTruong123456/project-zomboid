@@ -18,6 +18,7 @@ namespace Greywood
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
+        public Material WillowYardFinish(int piece)=>Surface("WillowYard",piece);
         public Material HealthyHair(string name)=>Surface(name,0);
         readonly Dictionary<string,Material> healthyEyeFinishes=new();
         // The pinned source Cornea is a translucent untextured outer shell.
@@ -112,6 +113,14 @@ namespace Greywood
                     map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
                         variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
                     color=0xcdbda8;break;
+                case "WillowYard":
+                    map=variant switch {0=>"worn_asphalt",4=>"wood_planks_dirt",5=>"cracked_concrete_02",
+                        6 or 7=>"plastered_wall_02",_=>"rusty_painted_metal"};
+                    color=variant switch {0=>0x8c9a8b,1=>0xa08a60,2=>0x895d4d,3=>0x736d60,
+                        4=>0x705a49,5=>0x6c695c,6=>0xa59773,7=>0xb2ad93,_=>0x657c74};
+                    gloss=variant is 1 or 2 or 3 or 8?.23f:.10f;
+                    metal=variant is 1 or 2 or 3 or 8?.11f:0;
+                    break;
                 case "PoliceReceptionFloor":map="old_linoleum_flooring_01";color=0x9caba9;gloss=.15f;break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
@@ -231,6 +240,11 @@ namespace Greywood
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
                 mat.SetFloat("_BumpScale",key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+            }
+            if(key=="WillowYard"&&variant==0)
+            {
+                var repeat=new Vector2(4.8f,2.56f);
+                mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }
             if(key is "PoliceReceptionFloor" or "PoliceDetentionFloor")
             {

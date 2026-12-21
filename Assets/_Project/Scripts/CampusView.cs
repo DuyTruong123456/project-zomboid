@@ -42,7 +42,8 @@ namespace Greywood
             yard.position=origin;
             Transform Part(float a,float y,float b,float w,float height,float d,int color,bool powered=false)
                 =>Structure(yard,new Vector3(a,y,b),new Vector3(w,height,d),color,powered);
-            Part(0,-.05f,4,15,.10f,8,school?0x506960:0x555452);
+            var slab=Part(0,-.05f,4,15,.10f,8,school?0x506960:0x555452);
+            if(school){slab.name="Willow original yard slab";slab.GetComponent<MeshRenderer>().sharedMaterial=art.WillowYardFinish(0);}
             if(garage)
             {
                 c.deck=Part(0,3.15f,4,15,.34f,8,0x65635d);
@@ -66,24 +67,20 @@ namespace Greywood
                 if(b.w>.15f && b.d>.15f)continue;
                 float a=b.x-h.x,z=b.z-origin.z;
                 float top=school?1.14f:2.35f;
+                void Fence(Transform part)
+                {
+                    if(school)part.GetComponent<MeshRenderer>().sharedMaterial=art.WillowYardFinish(8);
+                }
                 for(int i=0;i<=4;i++)
-                    Part(a+(i-2)*b.w/4,top/2,z+(i-2)*b.d/4,.096f,top,.096f,steel);
+                    Fence(Part(a+(i-2)*b.w/4,top/2,z+(i-2)*b.d/4,.096f,top,.096f,steel));
                 for(int j=0;j<(school?3:7);j++)
-                    Part(a,.27f+j*.31f,z,b.w,.048f,b.d,steel);
+                    Fence(Part(a,.27f+j*.31f,z,b.w,.048f,b.d,steel));
             }
             if(school)
             {
-                Part(-4,2.25f,4,3.45f,.14f,.14f,0xc48936);
-                for(int side=-1;side<=1;side+=2)
-                {
-                    for(int j=-1;j<=1;j+=2)
-                        Part(-4+1.6f*side,1.14f,4+j*.38f,.096f,2.39f,.096f,0x944836).localRotation=Quaternion.Euler(18*j,0,0);
-                    Part(-4+side*.72f,.54f,4,.68f,.085f,.35f,0x403931);
-                    foreach(int k in new[]{-1,1})Part(-4+side*.72f+k*.3f,1.42f,4,.03f,1.66f,.03f,0x9f9c8c);
-                }
-                Part(4,.5f,4,1.85f,.12f,.58f,0xb68451);
+                DressWillowPlayground(yard,h);
+                Part(4,.5f,4,1.85f,.12f,.58f,0xb68451).GetComponent<MeshRenderer>().sharedMaterial=art.WillowYardFinish(4);
                 for(int i=-1;i<=1;i+=2)Part(4+i*.71f,.25f,4,.11f,.5f,.56f,steel);
-                for(int i=0;i<7;i++)Part(i%2==0?0:.38f,.008f,2+i*.65f,.6f,.012f,.59f,i%2==0?0xb49456:0xccccc3);
                 return;
             }
             foreach(int s in new[]{-1,1})
