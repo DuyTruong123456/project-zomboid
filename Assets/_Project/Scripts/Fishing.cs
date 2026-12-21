@@ -54,14 +54,6 @@ namespace Greywood
             if(fishDay!=day){fishDay=day;fishCaught=0;}
             fishCaught=Math.Max(0,Math.Min(2,fishCaught));
         }
-        bool MakeFishingRig()
-        {
-            if(fishingRig){Tell("Fishing rig already prepared");return false;}
-            if(bag.Count(Item.Wood)<1||bag.Count(Item.Cloth)<1||bag.Count(Item.Parts)<1)
-            {Tell("Need a plank, cloth and scrap");return false;}
-            bag.Take(Item.Wood);bag.Take(Item.Cloth);bag.Take(Item.Parts);
-            fishingRig=true;GainSkill(PlayerSkill.Workshop,1);Tell("Fishing rig ready");return true;
-        }
         void LandFish()
         {
             if(FishRemaining<=0){Tell("Fish scarce • try tomorrow");return;}

@@ -1,0 +1,175 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+namespace Greywood
+{
+    public enum CraftRecipeId { Salve,Frame,Signal,FishingRig,Dressing,TravelWater }
+    public readonly struct CraftIngredient
+    {
+        public readonly Item Item;
+        public readonly int Count;
+        public CraftIngredient(Item item,int count){Item=item;Count=count;}
+    }
+    public sealed class CraftRecipe
+    {
+        public readonly CraftRecipeId Id;
+        public readonly string Title,Category,Output,Location,Tool;
+        public readonly CraftIngredient[] Ingredients;
+        public readonly Item? OutputItem;
+        public readonly int RawWater,FixedMinutes;
+        public bool ShelterRecipe=>(int)Id<=(int)CraftRecipeId.FishingRig;
+        public CraftRecipe(CraftRecipeId id,string title,string category,string output,string location,string tool,Item? outputItem,int rawWater,int fixedMinutes,params CraftIngredient[] ingredients)
+        {Id=id;Title=title;Category=category;Output=output;Location=location;Tool=tool;OutputItem=outputItem;RawWater=rawWater;FixedMinutes=fixedMinutes;Ingredients=ingredients;}
+    }
+    public static class CraftingLedger
+    {
+        public const int PageSize=3;
+        static CraftIngredient I(Item item,int count=1)=>new CraftIngredient(item,count);
+        public static readonly CraftRecipe[] Recipes={
+            new CraftRecipe(CraftRecipeId.Salve,"Healing salve","Care","Salve","Shelter interior","No separate tool",Item.Antiseptic,0,0,I(Item.Cloth),I(Item.Herbs)),
+            new CraftRecipe(CraftRecipeId.Frame,"Door frame reinforcement","Shelter","Stronger shelter frame","Shelter interior","No separate tool",null,0,0,I(Item.Wood,2),I(Item.Parts)),
+            new CraftRecipe(CraftRecipeId.Signal,"Shelter signal","Shelter","Repaired shelter radio","Shelter interior","No separate tool",null,0,0,I(Item.Radio),I(Item.Parts,2)),
+            new CraftRecipe(CraftRecipeId.FishingRig,"Fishing rig","Exploration","Fishing rig ready","Shelter interior","No separate tool",null,0,0,I(Item.Wood),I(Item.Cloth),I(Item.Parts)),
+            new CraftRecipe(CraftRecipeId.Dressing,"Field dressing","Care","Bandage","Shelter or nearby workshop","Hands or workbench",Item.Bandage,0,8,I(Item.Cloth)),
+            new CraftRecipe(CraftRecipeId.TravelWater,"Boiled travel water","Water","Water","Nearby oven or field fire","Powered oven or fueled campfire",Item.Water,1,10)
+        };
+        public static CraftRecipe Find(CraftRecipeId id)=>(uint)id<Recipes.Length?Recipes[(int)id]:null;
+        public static string Normalize(string value)
+        {
+            if(string.IsNullOrWhiteSpace(value))return "";
+            var b=new StringBuilder();
+            foreach(char ch in value.Normalize(NormalizationForm.FormD))
+            {
+                if(CharUnicodeInfo.GetUnicodeCategory(ch)==UnicodeCategory.NonSpacingMark)continue;
+                b.Append(ch=='đ'||ch=='Đ'?'d':char.ToLowerInvariant(ch));
+            }
+            return b.ToString();
+        }
+        public static List<CraftRecipe> Search(string query,Func<string,string> translate=null)
+        {
+            var rows=new List<CraftRecipe>();string[] words=Normalize(query).Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);
+            foreach(var r in Recipes)
+            {
+                if(words.Length==0){rows.Add(r);continue;}
+                var tags=new StringBuilder();
+                void Add(string t){tags.Append(' ').Append(t);if(translate!=null)tags.Append(' ').Append(translate(t));}
+                Add(r.Title);Add(r.Category);Add(r.Output);Add(r.Location);Add(r.Tool);
+                foreach(var i in r.Ingredients)Add(Pack.Labels[(int)i.Item]);
+                if(r.RawWater>0)Add("Raw jug water");
+                string haystack=Normalize(tags.ToString());bool match=true;
+                foreach(var word in words)if(!haystack.Contains(word)){match=false;break;}
+                if(match)rows.Add(r);
+            }
+            return rows;
+        }
+        public static int Pages(int count)=>Math.Max(1,(count+PageSize-1)/PageSize);
+    }
+    public readonly struct CraftRecipePreview
+    {
+        public readonly CraftRecipe Recipe;
+        public readonly string Reason;
+        public readonly int Minutes;
+        public bool Ready=>Recipe!=null&&Reason=="";
+        public CraftRecipePreview(CraftRecipe recipe,string reason,int minutes)
+        {Recipe=recipe;Reason=reason;Minutes=minutes;}
+    }
+    public sealed partial class Expedition
+    {
+        int CraftMinutes(CraftRecipe r)=>r.ShelterRecipe?Math.Max(4,13-crafts):r.FixedMinutes;
+        bool CraftFixtureNear(Fitting o)=>o!=null&&!o.state.removed&&!o.state.broken&&o.house?.Level==level&&
+            o.house.Contains(X,Z)&&Range(o.X,o.Z)<=2&&o.house.Sight(X,Z,o.X,o.Z);
+        bool CraftWorkbenchNear()
+        {
+            if(Home&&level==0)return true;
+            foreach(var o in local)if(o.kind==Fixture.Workbench&&CraftFixtureNear(o))return true;
+            bool Working(Settlement b)=>b.claimed&&Range(b.X,b.Z)<=16&&b.sites.Exists(s=>s.kind==Facility.Workshop&&s.Ready&&Range(s.X,s.Z)<=2.5f);
+            if(level==0)
+            {
+                if(Working(camp))return true;
+                foreach(var b in outposts)if(Working(b))return true;
+            }
+            return false;
+        }
+        bool CraftOvenPowered(Fitting o,int duration)
+        {
+            if(o.house.Find(Fixture.Panel)?.state.on==true)return true;
+            var gen=o.house.Find(Fixture.Generator);
+            if(gen?.state.on!=true||gen.state.fuel<=0)return false;
+            if(gen.state.expires<=0)return true; // Preserve existing old powered state.
+            return gen.state.expires-MealNow+(gen.state.fuel-1)*180>=duration;
+        }
+        string TravelWaterHeat(int duration)
+        {
+            bool oven=false,openOven=false;
+            foreach(var o in local)
+            {
+                if(o.kind!=Fixture.Oven||!CraftFixtureNear(o))continue;
+                if(o.state.open){openOven=true;continue;}
+                oven=true;if(CraftOvenPowered(o,duration))return "";
+            }
+            if(AtFieldFire)
+            {
+                if(!CanUseFieldFire)return "Campfire unsafe • clear infected";
+                if(!FieldFireLit||fieldFireFuel<duration*3)return "Need enough campfire fuel";
+                return "";
+            }
+            return oven?"Oven needs continuous power":openOven?"Close the oven first":"Approach a powered oven or lit campfire";
+        }
+        CraftRecipePreview PrepareRecipe(CraftRecipeId id,out Pack staged)
+        {
+            staged=null;var r=CraftingLedger.Find(id);
+            if(r==null)return new CraftRecipePreview(null,"Unknown recipe",0);
+            int duration=CraftMinutes(r);
+            CraftRecipePreview Blocked(string why)=>new CraftRecipePreview(r,why,duration);
+            // The original four shelter recipes keep their exact existing
+            // location, milestone, outcome and time/rank behavior.
+            if(r.ShelterRecipe)
+            {
+                if(!Home)return Blocked("Craft at the shelter");
+                if(id==CraftRecipeId.Frame&&reinforcement>=2)return Blocked("Door frame already reinforced");
+                if(id==CraftRecipeId.Signal&&transmitted)return Blocked("Shelter radio already repaired");
+                if(id==CraftRecipeId.Signal&&!rested)return Blocked("Survive the first night first");
+                if(id==CraftRecipeId.FishingRig&&fishingRig)return Blocked("Fishing rig already prepared");
+            }
+            else
+            {
+                if(health<=0||driver!=0||boarding!=0||WalkingStairs||HandsBusy||Combat)return Blocked("Return to a safe crafting place");
+                if(id==CraftRecipeId.Dressing&&!CraftWorkbenchNear())return Blocked("Approach a shelter or working workbench");
+                if(id==CraftRecipeId.TravelWater)
+                {
+                    string heat=TravelWaterHeat(duration);if(heat!="")return Blocked(heat);
+                }
+            }
+            if(camp.jug<r.RawWater)return Blocked("Need raw water in the jug");
+            var after=bag.Copy();
+            foreach(var ingredient in r.Ingredients)
+                if(!after.Take(ingredient.Item,ingredient.Count))return Blocked("Missing ingredients in pack");
+            if(r.OutputItem.HasValue&&!after.Add(r.OutputItem.Value))return Blocked("Free pack space for the result");
+            staged=after;
+            return new CraftRecipePreview(r,"",duration);
+        }
+        public CraftRecipePreview PreviewCraft(CraftRecipeId id)=>PrepareRecipe(id,out _);
+        public string ExecuteCraft(CraftRecipeId id)
+        {
+            var result=PrepareRecipe(id,out var after);
+            if(!result.Ready)return result.Reason;
+            // Inputs, output and capacity validated on the same snapshot.
+            // Nothing mutates if a recipe cannot complete.
+            bag.Apply(after);camp.jug-=result.Recipe.RawWater;
+            string message;
+            switch(id)
+            {
+                case CraftRecipeId.Salve:message="Healing salve ready";break;
+                case CraftRecipeId.Frame:reinforcement++;if(boards>0)boards++;message="Door frame reinforced";break;
+                case CraftRecipeId.Signal:transmitted=true;message="A voice answers. Hold out until dawn.";break;
+                case CraftRecipeId.FishingRig:fishingRig=true;GainSkill(PlayerSkill.Workshop,1);message="Fishing rig ready";break;
+                case CraftRecipeId.Dressing:message="Field dressing prepared";break;
+                default:message="Travel water boiled";break;
+            }
+            if(result.Recipe.ShelterRecipe)crafts++;
+            Advance(result.Minutes);Noise(X,Z,result.Recipe.ShelterRecipe?9:id==CraftRecipeId.Dressing?3:5,result.Recipe.ShelterRecipe?"knock":"rustle");
+            return message;
+        }
+    }
+}

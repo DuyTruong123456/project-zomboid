@@ -158,24 +158,9 @@ namespace Greywood
         }
         public void Craft(int recipe)
         {
-            if(!Home) { Tell("Craft at the shelter"); return; }
-            if(recipe==0 && bag.Count(Item.Cloth)>0 && bag.Count(Item.Herbs)>0)
-            {
-                if(!bag.Add(Item.Antiseptic)) { Tell("Free a slot first"); return; }
-                bag.Take(Item.Cloth); bag.Take(Item.Herbs); Tell("Healing salve ready");
-            }
-            else if(recipe==1 && reinforcement<2 && bag.Count(Item.Wood)>=2 && bag.Take(Item.Parts))
-            {
-                bag.Take(Item.Wood,2); reinforcement++; if(boards>0) boards++;
-                Tell("Door frame reinforced");
-            }
-            else if(recipe==2 && rested && !transmitted && bag.Count(Item.Radio)>0 && bag.Take(Item.Parts,2))
-            {
-                bag.Take(Item.Radio); transmitted=true; Tell("A voice answers. Hold out until dawn.");
-            }
-            else if(recipe==3){if(!MakeFishingRig())return;}
-            else { Tell("Missing materials or milestone"); return; }
-            crafts++; Advance(Math.Max(4,14-crafts)); Noise(X,Z,9,"knock");
+            // Original direct call sites and tutorial use the shared real ledger.
+            if((uint)recipe>=(uint)CraftRecipeId.Dressing){Tell("Missing materials or milestone");return;}
+            Tell(ExecuteCraft((CraftRecipeId)recipe));
         }
         void Interact()
         {

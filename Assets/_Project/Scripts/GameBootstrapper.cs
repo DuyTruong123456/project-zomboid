@@ -99,6 +99,7 @@ namespace Greywood
             if(next==ScreenMode.Journal){leaf=0;taskIndex=Mathf.Min(4,game.Stage);}
             mode=next;if(leaving)PlanCamera();opened=Time.unscaledTime;
             ResetInput();context=editingNote=placePin=split=storage=work=false;placeSlot=selected=-1;
+            ResetCraftLedger();
             touchSprint=touchCrouch=false;
         }
         void Back()
@@ -226,6 +227,7 @@ namespace Greywood
                 if(section==1 && game.AtCamp && game.Current.claimed || planning)PlanCamera();
             }
             if(!Running || mode is ScreenMode.Pause or ScreenMode.Settings or ScreenMode.Controls)return;
+            if(mode==ScreenMode.Pack&&work&&craftSearchFocused)return;
             if(keys!=null && !editingNote)
             {
                 ScreenMode next=keys.nKey.wasPressedThisFrame?ScreenMode.Camp:keys.tabKey.wasPressedThisFrame?ScreenMode.Pack:keys.mKey.wasPressedThisFrame?ScreenMode.Map:

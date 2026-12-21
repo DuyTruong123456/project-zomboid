@@ -57,7 +57,7 @@ namespace Greywood
             "Enter the clinic east of home. Collect the medical kit from the counter.",
             "Bring the kit inside your shelter and close the front door.",
             "Board the door from inside using one plank. Treat bleeding, eat and drink, then use the bed.",
-            "Find the radio at West relay and two scrap. Craft Signal at the shelter workbench in your pack.",
+            "Find the radio at West relay and two scrap. Open the crafting ledger at the shelter and craft Shelter signal.",
             "Restore the pump northwest of home. The tank refills each day.",
             "Enter every sector. Each discovery reveals a section of the county survey.",
             "Kill five walkers. Use a shove to make space before striking."};

@@ -104,7 +104,10 @@ namespace Greywood
             Text(x,72,560,(storage?Tr("Locker").ToUpper():Tr("Field pack").ToUpper())+"   /   "+pack.Load+" / "+pack.limit+" kg",25,Gold);
             Text(x+862,70,116,pack.Load*100/pack.limit+"%",20,pack.Load>=pack.limit?Red:Green);
             Panel(new Rect(x,113,570f*pack.Load/pack.limit,4),Tint(Gold));
-            if(Button(x+620,64,225,work?"Equipment":"Shelter workbench"))work=!work;
+            if(Button(x+620,64,225,work?"Equipment":"Crafting ledger"))
+            {
+                work=!work;if(!work){craftSearchFocused=false;GUI.FocusControl(null);}
+            }
             int hover=-1;
             var ev=Event.current;
             for(int i=0;i<12;i++)
@@ -183,19 +186,7 @@ namespace Greywood
                 }
             }
             else Text(x,562,590,"Drag or tap twice to move stacks. Select an item for actions.",16,Green);
-            if(work)
-            {
-                Text(x+620,148,360,Tr("SHELTER   /   RANK")+" "+(1+game.crafts),20,Gold);
-                Text(x+620,202,360,game.Home?Tr("Door frame")+" "+game.reinforcement+" / 2":"Return home to craft",18,Green);
-                if(game.Home)
-                {
-                    if(Button(x+620,267,355,"Salve   /   Cloth + herbs"))game.Craft(0);
-                    if(Button(x+620,331,355,"Frame   /   2 planks + scrap"))game.Craft(1);
-                    if(Button(x+620,395,355,"Signal   /   Radio + 2 scrap"))game.Craft(2);
-                    if(game.fishingRig)Text(x+620,466,355,Tr("Fishing rig ready"),18,Green);
-                    else if(Button(x+620,459,355,Tr("Fishing rig • plank + cloth + scrap")))game.Craft(3);
-                }
-            }
+            if(work)CraftLedgerPanel(x+620);
             else
             {
                 Text(x+620,132,355,"WORN & CARRIED",18,Gold);
