@@ -25,6 +25,21 @@ public sealed class WoundCareTests
         finally{File.Delete(file);}
     }
 
+    [Test] public void ActualContactRegionAndMovementRegression(){WoundRegionChecks.Run();}
+    [Test] public void ActualRegionalInjurySaveAndOlderUnlocalizedWounds()
+    {
+        var g=WoundRegionChecks.Hit(true);string file=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.That(loaded.legWound,Is.EqualTo(g.legWound).Within(.001f));Assert.AreEqual(0,loaded.upperWound);
+            Assert.That(loaded.LegMobility,Is.EqualTo(g.LegMobility).Within(.001f));
+            var data=Regex.Replace(JsonUtility.ToJson(g),",\"(?:legWound|upperWound)\":[^,}]+","");
+            File.WriteAllText(file,JsonUtility.ToJson(new OldRecord{data=data}));loaded=SaveSlots.Read(file);
+            Assert.NotNull(loaded);Assert.AreEqual(0,loaded.legWound);Assert.AreEqual(1,loaded.LegMobility);Assert.That(loaded.UnlocalizedWound,Is.EqualTo(g.woundLoad).Within(.001f));
+        }
+        finally{File.Delete(file);}
+    }
     [Test] public void OlderSaveWithoutWoundFieldsStartsWithoutAdditionalCondition()
     {
         var g=new Expedition{health=80,bleeding=1};

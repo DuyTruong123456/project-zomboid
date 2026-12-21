@@ -223,7 +223,7 @@ namespace Greywood
             float direction=((right-up)*.707107f*dx+(right+up)*.707107f*dz)/(length*Math.Max(1,magnitude));
             float rise=b.house.Elevation-a.house.Elevation;
             float run=(float)Math.Sqrt(length*length+rise*rise);
-            float progress=Math.Max(0,Math.Min(1,stairProgress+direction*(crouch?1.05f:1.85f)*dt/run));
+            float progress=Math.Max(0,Math.Min(1,stairProgress+direction*(crouch?1.05f:1.85f)*LegMobility*dt/run));
             if(Math.Abs(direction)>.05f){FaceX=dx/length*Math.Sign(direction);FaceZ=dz/length*Math.Sign(direction);}
             if(progress>=1 && enemies.Exists(e=>e.hp>0 && e.level==b.house.Level && Distance(e.x,e.z,b.X,b.Z)<1.45f))
             {progress=.99f;Tell("The landing is blocked");}
