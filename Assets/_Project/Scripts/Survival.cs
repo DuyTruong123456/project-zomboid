@@ -13,11 +13,13 @@ namespace Greywood
         public float[] mealDeadlines=new float[48];
         public static bool Perishable(Item item)=>item is Item.Ration or Item.Fish or Item.Venison or Item.Apple;
         public float PerishableDeadline(int slot)=>counts[slot]>0&&Perishable((Item)ids[slot])?mealDeadlines[slot*4]:0;
+        public float LatestPerishableDeadline(int slot)=>counts[slot]>0&&Perishable((Item)ids[slot])?mealDeadlines[slot*4+counts[slot]-1]:0;
         public float MealDeadline(int slot)=>ids[slot]==(int)Item.Ration?PerishableDeadline(slot):0;
         public float FishDeadline(int slot)=>ids[slot]==(int)Item.Fish?PerishableDeadline(slot):0;
         public float VenisonDeadline(int slot)=>ids[slot]==(int)Item.Venison?PerishableDeadline(slot):0;
         public float AppleDeadline(int slot)=>ids[slot]==(int)Item.Apple?PerishableDeadline(slot):0;
-        public static float PerishableLifetime(Item item)=>item switch {Item.Fish=>Expedition.RawFishLifetime,Item.Venison=>Expedition.RawVenisonLifetime,Item.Apple=>Expedition.AppleLifetime,_=>720};
+        public const int PreservedMealLifetime=2160; // fictional game minutes, normal meals still 720
+        public static float PerishableLifetime(Item item)=>item switch {Item.Fish=>Expedition.RawFishLifetime,Item.Venison=>Expedition.RawVenisonLifetime,Item.Apple=>Expedition.AppleLifetime,Item.Ration=>PreservedMealLifetime,_=>720};
         public bool AddPerishable(Item item,float deadline,int n=1)=>Perishable(item)&&AddCore(item,n,ValidMealDeadline(deadline));
         public bool AddVenison(float deadline,int n=1)=>AddPerishable(Item.Venison,deadline,n);
         public bool AddApple(float deadline,int n=1)=>AddPerishable(Item.Apple,deadline,n);

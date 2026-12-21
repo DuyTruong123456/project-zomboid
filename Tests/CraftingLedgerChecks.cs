@@ -60,7 +60,7 @@ public static class CraftingLedgerChecks
     {
         var results=CraftingLedger.Search("cloth");Need(results.Exists(r=>r.Id==CraftRecipeId.Salve)&&results.Exists(r=>r.Id==CraftRecipeId.Dressing)&&results.Exists(r=>r.Id==CraftRecipeId.FishingRig),"search actual ingredient");
         Need(CraftingLedger.Search("bandage").Single().Id==CraftRecipeId.Dressing&&CraftingLedger.Search("raw jug").Single().Id==CraftRecipeId.TravelWater,"search output and special raw input");
-        Need(CraftingLedger.Search("   ").Count==6&&CraftingLedger.Pages(6)==2&&CraftingLedger.Search("not a recipe at all").Count==0,"browse and empty filter");
+        Need(CraftingLedger.Search("   ").Count==8&&CraftingLedger.Pages(8)==3&&CraftingLedger.Search("not a recipe at all").Count==0,"browse and empty filter");
         Need(CraftingLedger.Normalize("BĂNG GẠC")=="bang gac","accent independent search");
         Legacy();NewRecipes();
         Console.WriteLine("Craft ledger: real metadata search, legacy signal/frame/rig/salve, atomic full-pack checks, reachable workbench dressing and actual powered oven/campfire water passed");

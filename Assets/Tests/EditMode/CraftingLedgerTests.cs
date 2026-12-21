@@ -15,7 +15,7 @@ public sealed class CraftingLedgerTests
     {g.level=level;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);}
     [Test] public void EnglishAndAccentInsensitiveVietnameseSearchUseActualIngredientsAndOutputs()
     {
-        Assert.AreEqual(6,CraftingLedger.Search("").Count);Assert.AreEqual(2,CraftingLedger.Pages(6));
+        Assert.AreEqual(8,CraftingLedger.Search("").Count);Assert.AreEqual(3,CraftingLedger.Pages(8));
         Assert.True(CraftingLedger.Search("cloth").Exists(r=>r.Id==CraftRecipeId.FishingRig));
         Assert.AreEqual(CraftRecipeId.Dressing,CraftingLedger.Search("bandage").Single().Id);
         Assert.AreEqual(CraftRecipeId.TravelWater,CraftingLedger.Search("raw jug").Single().Id);

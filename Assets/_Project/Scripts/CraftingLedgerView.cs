@@ -40,7 +40,8 @@ namespace Greywood
                 if(ingredients.Length>0)ingredients.Append("  •  ");
                 ingredients.Append(Tr(name)).Append(" ").Append(available).Append("/").Append(needed);
             }
-            foreach(var i in r.Ingredients)Line(Pack.Labels[(int)i.Item],i.Count,game.bag.Count(i.Item));
+            foreach(var i in r.Ingredients)
+                Line(Pack.Labels[(int)i.Item],i.Count,r.Preservation&&Pack.Perishable(i.Item)?game.bag.FreshPerishableCount(i.Item,game.MealNow+preview.Minutes):game.bag.Count(i.Item));
             if(r.RawWater>0)Line("Raw jug water",r.RawWater,game.camp.jug);
             Text(x,444,355,Tr("Pack & jug / required")+"  •  "+ingredients,15,Ivory,51,localize:false);
             Text(x,497,355,Tr("Craft location")+"  "+Tr(r.Location),15,Green,30,localize:false);

@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Text;
 namespace Greywood
 {
-    public enum CraftRecipeId { Salve,Frame,Signal,FishingRig,Dressing,TravelWater }
+    public enum CraftRecipeId { Salve,Frame,Signal,FishingRig,Dressing,TravelWater,PreserveFish,PreserveVenison }
     public readonly struct CraftIngredient
     {
         public readonly Item Item;
@@ -18,6 +18,7 @@ namespace Greywood
         public readonly CraftIngredient[] Ingredients;
         public readonly Item? OutputItem;
         public readonly int RawWater,FixedMinutes;
+        public bool Preservation=>Id is CraftRecipeId.PreserveFish or CraftRecipeId.PreserveVenison;
         public bool ShelterRecipe=>(int)Id<=(int)CraftRecipeId.FishingRig;
         public CraftRecipe(CraftRecipeId id,string title,string category,string output,string location,string tool,Item? outputItem,int rawWater,int fixedMinutes,params CraftIngredient[] ingredients)
         {Id=id;Title=title;Category=category;Output=output;Location=location;Tool=tool;OutputItem=outputItem;RawWater=rawWater;FixedMinutes=fixedMinutes;Ingredients=ingredients;}
@@ -32,7 +33,9 @@ namespace Greywood
             new CraftRecipe(CraftRecipeId.Signal,"Shelter signal","Shelter","Repaired shelter radio","Shelter interior","No separate tool",null,0,0,I(Item.Radio),I(Item.Parts,2)),
             new CraftRecipe(CraftRecipeId.FishingRig,"Fishing rig","Exploration","Fishing rig ready","Shelter interior","No separate tool",null,0,0,I(Item.Wood),I(Item.Cloth),I(Item.Parts)),
             new CraftRecipe(CraftRecipeId.Dressing,"Field dressing","Care","Bandage","Shelter or nearby workshop","Hands or workbench",Item.Bandage,0,8,I(Item.Cloth)),
-            new CraftRecipe(CraftRecipeId.TravelWater,"Boiled travel water","Water","Water","Nearby oven or field fire","Powered oven or fueled campfire",Item.Water,1,10)
+            new CraftRecipe(CraftRecipeId.TravelWater,"Boiled travel water","Water","Water","Nearby oven or field fire","Powered oven or fueled campfire",Item.Water,1,10),
+            new CraftRecipe(CraftRecipeId.PreserveFish,"Preserved fish meal","Preservation","Meal • 36 game hours freshness","Foxglove field fire","Continuously fueled campfire",Item.Ration,0,30,I(Item.Fish),I(Item.Cloth)),
+            new CraftRecipe(CraftRecipeId.PreserveVenison,"Preserved venison meal","Preservation","Meal • 36 game hours freshness","Foxglove field fire","Continuously fueled campfire",Item.Ration,0,35,I(Item.Venison),I(Item.Cloth))
         };
         public static CraftRecipe Find(CraftRecipeId id)=>(uint)id<Recipes.Length?Recipes[(int)id]:null;
         public static string Normalize(string value)
@@ -129,6 +132,12 @@ namespace Greywood
             {
                 if(health<=0||driver!=0||boarding!=0||WalkingStairs||HandsBusy||Combat)return Blocked("Return to a safe crafting place");
                 if(id==CraftRecipeId.Dressing&&!CraftWorkbenchNear())return Blocked("Approach a shelter or working workbench");
+                if(r.Preservation)
+                {
+                    if(!AtFieldFire)return Blocked("Approach the Foxglove campfire");
+                    if(!CanUseFieldFire)return Blocked("Campfire unsafe • clear infected");
+                    if(!FieldFireLit||fieldFireFuel<duration*3)return Blocked("Need enough campfire fuel");
+                }
                 if(id==CraftRecipeId.TravelWater)
                 {
                     string heat=TravelWaterHeat(duration);if(heat!="")return Blocked(heat);
@@ -137,8 +146,18 @@ namespace Greywood
             if(camp.jug<r.RawWater)return Blocked("Need raw water in the jug");
             var after=bag.Copy();
             foreach(var ingredient in r.Ingredients)
-                if(!after.Take(ingredient.Item,ingredient.Count))return Blocked("Missing ingredients in pack");
-            if(r.OutputItem.HasValue&&!after.Add(r.OutputItem.Value))return Blocked("Free pack space for the result");
+            {
+                if(r.Preservation&&Pack.Perishable(ingredient.Item))
+                {
+                    if(!after.TakeFreshPerishable(ingredient.Item,MealNow+duration,ingredient.Count))return Blocked("Need raw food fresh through preservation");
+                }
+                else if(!after.Take(ingredient.Item,ingredient.Count))return Blocked("Missing ingredients in pack");
+            }
+            if(r.Preservation)
+            {
+                if(!after.AddMeal(MealNow+duration+Pack.PreservedMealLifetime))return Blocked("Free pack space for the result");
+            }
+            else if(r.OutputItem.HasValue&&!after.Add(r.OutputItem.Value))return Blocked("Free pack space for the result");
             staged=after;
             return new CraftRecipePreview(r,"",duration);
         }
@@ -159,6 +178,7 @@ namespace Greywood
                 case CraftRecipeId.Signal:transmitted=true;message="A voice answers. Hold out until dawn.";break;
                 case CraftRecipeId.FishingRig:fishingRig=true;GainSkill(PlayerSkill.Workshop,1);message="Fishing rig ready";break;
                 case CraftRecipeId.Dressing:message="Field dressing prepared";break;
+                case CraftRecipeId.PreserveFish:case CraftRecipeId.PreserveVenison:message="Preserved meal ready";break;
                 default:message="Travel water boiled";break;
             }
             if(result.Recipe.ShelterRecipe)crafts++;
