@@ -30,11 +30,11 @@ namespace Greywood
             portraitStudioGrade=ScriptableObject.CreateInstance<VolumeProfile>();
             volume.sharedProfile=portraitStudioGrade;
             var grade=portraitStudioGrade.Add<ColorAdjustments>();
-            grade.contrast.Override(5);grade.saturation.Override(-8);grade.postExposure.Override(-.25f);
+            grade.contrast.Override(5);grade.saturation.Override(-8);grade.postExposure.Override(-.16f);
             portraitStudioGrade.Add<Tonemapping>().mode.Override(TonemappingMode.ACES);
             portraitStudioLights=new[]{
                 PortraitLight("Warm key",new Vector3(-1.25f,1.1f,.75f),0xffe6ce,2.3f),
-                PortraitLight("Cool fill",new Vector3(1.20f,.36f,.80f),0xc6d6e8,.85f),
+                PortraitLight("Cool fill",new Vector3(1.20f,.36f,.80f),0xc6d6e8,1.24f),
                 PortraitLight("Rim",new Vector3(.72f,1.05f,3.15f),0xe1dbc9,1.65f)
             };
         }

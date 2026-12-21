@@ -69,3 +69,6 @@ After genuinely stabilizing three districts and finishing the earlier main story
 
 ### Individual Survivors
 In character selection, use **Preview appearance** followed by **Face detail** to inspect the actual survivor mesh, or **Full outfit** to see their complete wardrobe. Preview does not select the character or create a save. Real personal bonds grow from meaningful rescue or supplies shared once per evidence type, not repeated resource farming. In the Journal's Radio log, a working transmitter or nearby switched-on powered receiver enables the six-hour weather outlook. Off-duty residents now physically shelter from rain when real shelter is accessible.
+
+### Fitted Lives
+The six origin models now have their own fitted physiques and outfit shapes. In **Face detail**, use **Turn face** to inspect the actual animated model from alternate angles, then **Full outfit** to return. After rescuing Maya from Willow Academy and safely meeting her at home, she may ask for a recovered real library book. The survivor Skills screen includes **Practice guide**, listing actual XP sources, next rank requirements, and the current daily allowance.

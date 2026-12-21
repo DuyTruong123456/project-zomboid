@@ -87,7 +87,7 @@ namespace Greywood
             foreach(var rig in rigs.Values)foreach(var mesh in rig.meshes)Destroy(mesh);
             Destroy(fabric);Destroy(disc);Destroy(shade);art?.Release();
             weather?.Release();groundMist?.Release();FreeReedwater();
-            FreeApocalypse();sounds?.Release();
+            FreeBlazeAftermath();FreeApocalypse();sounds?.Release();
             if(grading) Destroy(grading);
         }
         void Quality()

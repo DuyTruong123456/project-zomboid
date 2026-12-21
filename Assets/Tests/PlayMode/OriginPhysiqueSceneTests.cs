@@ -1,0 +1,93 @@
+using System;
+using System.Collections;
+using System.Linq;
+using System.Reflection;
+using Greywood;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using Object=UnityEngine.Object;
+public sealed class OriginPhysiqueSceneTests
+{
+    static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    static bool Match(string actual,string shape)=>actual==shape||actual.EndsWith("."+shape,StringComparison.Ordinal);
+    [UnityTest] public IEnumerator ActualFittedBodyAndFiveGarmentsAnimateTogetherAndKeepFaceAndAttachments()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(controller);
+        var klass=typeof(GameBootstrapper);var player=klass.GetField("survivor",Private).GetValue(controller);
+        var type=player.GetType();var root=(Transform)type.GetField("root",Private).GetValue(player);
+        Assert.AreEqual(3,type.GetProperty("OriginFaceMeshCount").GetValue(player));
+        Assert.AreEqual(6,type.GetProperty("OriginPhysiqueMeshCount").GetValue(player));
+        var names=new[]{"Body","Cloth_jacket","Cloth_hoodie","Cloth_jeans","Cloth_boots","Cloth_shirt"};
+        var renderers=names.Select(n=>root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(r=>r.name==n)).ToArray();
+        var originals=renderers.Select(r=>r.sharedMesh).ToArray();var materials=renderers.Select(r=>r.sharedMaterial).ToArray();
+        var set=type.GetMethod("ApplyOriginLook");var tick=type.GetMethod("Tick");
+        var rest=(Vector3[][])type.GetField("originWearRest",Private).GetValue(player);
+        var axes=(Vector3[][])type.GetField("originWearForward",Private).GetValue(player);
+        var attachments=(Transform[][])type.GetField("originWear",Private).GetValue(player);
+        var g=new Expedition{scares=false,silence=999};g.enemies.Clear();g.gear[0]=0;
+        foreach(SurvivorOrigin origin in Enum.GetValues(typeof(SurvivorOrigin)))
+        {
+            set.Invoke(player,new object[]{origin});
+            var profile=OriginPhysiqueAppearance.Profile(origin);
+            var active=(OriginPhysiqueProfile)type.GetProperty("ActivePhysique").GetValue(player);
+            Assert.AreEqual(profile.lean,active.lean);Assert.AreEqual(profile.stocky,active.stocky);
+            Assert.True((bool)type.GetMethod("OriginAccessoriesMatch").Invoke(player,new object[]{origin}));
+            for(int k=0;k<attachments[(int)origin].Length;k++)
+            {
+                var part=attachments[(int)origin][k];var spec=OriginAppearance.Part(origin,k);
+                float shift=spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor):0;
+                Assert.That(Vector3.Distance(part.localPosition,rest[(int)origin][k]+axes[(int)origin][k]*shift),Is.LessThan(.0001f));
+            }
+            for(int i=0;i<renderers.Length;i++)
+            {
+                var r=renderers[i];Assert.AreSame(materials[i],r.sharedMaterial);
+                if(profile.Original){Assert.AreSame(originals[i],r.sharedMesh);continue;}
+                Assert.AreNotSame(originals[i],r.sharedMesh);Assert.True(r.bones.All(b=>b&&b.IsChildOf(root)));
+                int found=0;
+                for(int k=0;k<r.sharedMesh.blendShapeCount;k++)
+                for(int p=0;p<2;p++)if(Match(r.sharedMesh.GetBlendShapeName(k),OriginPhysiqueAppearance.Shape(p)))
+                {Assert.AreEqual(profile.At(p)*100,r.GetBlendShapeWeight(k),.01f);found++;}
+                Assert.AreEqual(2,found);
+                if(i==0)
+                {
+                    var face=OriginFaceGeometry.Profile(origin);int faceCount=0;
+                    for(int k=0;k<r.sharedMesh.blendShapeCount;k++)for(int p=0;p<3;p++)if(Match(r.sharedMesh.GetBlendShapeName(k),OriginFaceGeometry.Shape(p)))
+                    {Assert.AreEqual(face.At(p)*100,r.GetBlendShapeWeight(k),.01f);faceCount++;}
+                    Assert.AreEqual(3,faceCount);
+                }
+            }
+            if(profile.Original)continue;
+            // Sample the actual player's existing walk and crouch/attack pose,
+            // verify live attachment bones remain fixed locally and genuine
+            // outer garment deforms with the matching Body in animation.
+            for(int step=0;step<8;step++)
+                tick.Invoke(player,new object[]{new Vector3(step*.13f,.05f,0),.05f,step>=4,false,0f,step>=4?.4f:0f,false,false,Vector3.right,0f,g,0f,ZoneHit.Torso,null,null,false});
+            Assert.True((bool)type.GetMethod("OriginAccessoriesMatch").Invoke(player,new object[]{origin}));
+            for(int k=0;k<attachments[(int)origin].Length;k++)
+            {
+                var part=attachments[(int)origin][k];var spec=OriginAppearance.Part(origin,k);
+                float shift=spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor):0;
+                Assert.That(Vector3.Distance(part.localPosition,rest[(int)origin][k]+axes[(int)origin][k]*shift),Is.LessThan(.0001f));
+                Assert.That(Vector3.Distance(root.position,part.position),Is.LessThan(2.2f));
+            }
+            var garment=renderers[OriginAppearance.Hooded(origin)?2:1];
+            var baked=new Mesh();var neutral=new Mesh();garment.BakeMesh(baked);
+            for(int k=0;k<garment.sharedMesh.blendShapeCount;k++)garment.SetBlendShapeWeight(k,0);
+            garment.BakeMesh(neutral);
+            for(int k=0;k<garment.sharedMesh.blendShapeCount;k++)for(int p=0;p<2;p++)
+                if(Match(garment.sharedMesh.GetBlendShapeName(k),OriginPhysiqueAppearance.Shape(p)))garment.SetBlendShapeWeight(k,profile.At(p)*100);
+            var a=baked.vertices;var b=neutral.vertices;Assert.AreEqual(a.Length,b.Length);
+            float max=0;for(int i=0;i<a.Length;i++)max=Mathf.Max(max,(a[i]-b[i]).magnitude);
+            Assert.Greater(max,.002f,"Actual posed garment silhouette changed "+origin);
+            Object.Destroy(baked);Object.Destroy(neutral);
+        }
+        set.Invoke(player,new object[]{SurvivorOrigin.Morgan});for(int i=0;i<renderers.Length;i++)Assert.AreSame(originals[i],renderers[i].sharedMesh);
+        var art=klass.GetField("art",Private).GetValue(controller);
+        var npc=Activator.CreateInstance(type,new object[]{art,0,999,false,false,InfectedVariant.Classic});
+        Assert.AreEqual(0,type.GetProperty("OriginPhysiqueMeshCount").GetValue(npc));type.GetMethod("Release").Invoke(npc,null);
+        yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
+    }
+}

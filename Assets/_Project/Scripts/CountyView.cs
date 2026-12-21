@@ -89,7 +89,7 @@ namespace Greywood
         }
         void ClearCounty()
         {
-            FreeStreetTraces();lastRoadCenter=new Vector2(999,999);
+            FreeBlazeAftermath();FreeStreetTraces();lastRoadCenter=new Vector2(999,999);
             foreach(var c in chunks.Values) ReleaseChunk(c);
             foreach(var t in pickups.Values) Return(t);
             chunks.Clear();pickups.Clear();context=false;focus=null;choice=0;seenRevision=-1;

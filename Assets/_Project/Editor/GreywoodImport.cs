@@ -11,7 +11,7 @@ class GreywoodImport : AssetPostprocessor
         if(!assetPath.StartsWith(Root)) return;
         var model=(ModelImporter)assetImporter;
         bool resident=Path.GetFileNameWithoutExtension(assetPath) is "Resident" or "Walker" or "Runner" or "Crawler" or "Brute";
-        bool face=Path.GetFileNameWithoutExtension(assetPath)=="ResidentFaceVariants";
+        bool face=Path.GetFileNameWithoutExtension(assetPath) is "ResidentFaceVariants" or "ResidentPhysiqueVariants";
         bool healthyHair=Path.GetFileNameWithoutExtension(assetPath)=="ResidentHealthyHair";
         if(resident||face||healthyHair)model.isReadable=Path.GetFileNameWithoutExtension(assetPath)!="Resident";
         model.importAnimation=resident;
@@ -32,6 +32,20 @@ class GreywoodImport : AssetPostprocessor
         image.mipmapEnabled=true;
         if(Path.GetFileNameWithoutExtension(assetPath).EndsWith("_N"))
             image.textureType=TextureImporterType.NormalMap;
+        // Preserve the original 2K healthy skin surface on desktop close-ups;
+        // the default/mobile texture budget stays 1K. No upscaled or new asset.
+        // Preserve fine alpha-cut hair strands in the isometric mip levels.
+        // Match the actual shared healthy-hair material cutoff without extra maps.
+        if(assetPath.StartsWith(Root+"Maps/hair_")&&assetPath.EndsWith(".png"))
+        {
+            image.alphaIsTransparency=true;image.mipMapsPreserveCoverage=true;image.alphaTestReferenceValue=.43f;
+        }
+        if(assetPath==Root+"Maps/skin.jpg")
+        {
+            var desktop=image.GetPlatformTextureSettings("Standalone");
+            desktop.overridden=true;desktop.maxTextureSize=2048;
+            image.SetPlatformTextureSettings(desktop);
+        }
     }
     void OnPostprocessTexture(Texture2D tex)
     {

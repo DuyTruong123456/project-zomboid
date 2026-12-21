@@ -635,6 +635,7 @@ namespace Greywood
             ("{0} • returning to shelter","{0} • đang về nơi trú"),
             ("Treated by {0}","Được {0} chữa trị"),
             ("Escorting to {0}","Đang hộ tống tới {0}"),
+            ("Going to chat • {0}","Đang đi trò chuyện • {0}"),
             ("Going to {0}","Đang đi tới {0}"),
             ("Gathering {0}","Đang thu gom {0}"),
             ("Carrying {0}","Đang mang {0}"),

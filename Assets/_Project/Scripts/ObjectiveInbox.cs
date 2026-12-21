@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading }
     public readonly struct ObjectiveInboxEntry
     {
         public readonly ObjectiveInboxKind Kind;
@@ -48,6 +48,8 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Flight,"Grounded flight relief",g.FlightReliefReady?"RETURN":"Active",Tracked(Expedition.FlightReliefTracking),selection:10));
             if(g.RecoveryEpilogueActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Epilogue,"The county survives","RETURN",Tracked(Expedition.RecoveryEpilogueTracking),selection:11));
+            if(g.ReadingCornerActive)
+                rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Reading,"Maya's reading corner",g.ReadingCornerReady?"RETURN":"Active",Tracked(Expedition.ReadingCornerTracking),selection:12));
             if(g.ActiveFieldLead!=0)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FieldLead,Expedition.FieldLeadName(g.ActiveFieldLead),g.FieldLeadReady?"RETURN":"Active"));
             if(g.PersonalStoryActive)

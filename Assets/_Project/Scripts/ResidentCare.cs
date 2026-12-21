@@ -25,9 +25,11 @@ namespace Greywood
 
         void RestPath(Resident p,float dt,bool remote,string reason)
         {
+            bool wasResting=p.activity=="Resting";
             p.activity=reason;
             if(remote)return;
             if(TryRainRest(p,dt,reason))return;
+            if(TrySocialRest(p,dt,reason,wasResting))return;
             bool shelter=Current==camp;
             bool indoors=shelter?Math.Abs(p.x)<3.75f&&Math.Abs(p.z)<3.75f:Current.house.Contains(p.x,p.z);
             bool access=shelter?Open:Current.house.Find(Fixture.Door).state.open;

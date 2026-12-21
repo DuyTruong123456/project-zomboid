@@ -61,3 +61,6 @@ Verified/promoted Mac: actual regional recovery charter and continuing-world ref
 
 ### Individual Survivors & Living Bonds — 2026-12-21
 Verified/promoted Mac: real source-derived facial geometry and healthy fitted hair across six actual origin rigs, individual materials and actual high-res wardrobe/face viewer. Real personal bond evidence, rain shelter for off-duty residents, actual damaged indoor lamp appearance and read-only six-hour radio weather outlook. Full core, 323 Unity tests and 102 distinct native cases all passed on final corrected candidate; earlier test-harness and visual issues preserved and corrected. Actual hospital/rainy woodland median 16.67ms on this Mac. Recovery Charter retained for rollback.
+
+### Fitted Lives & Reading Corner — 2026-12-21
+Verified/promoted Mac: actual source-derived physique/garment profiles, original 2K desktop skin fidelity and hair mip coverage, real face-angle selector, actual Maya library follow-up, off-duty resident social behavior, authentic fire soot, bilingual skill practice guide. Core and 340 Unity/107 distinct native first-attempt final candidate pass, prior import/VI test corrections documented. Individual Survivors rollback retained.

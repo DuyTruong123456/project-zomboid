@@ -8,17 +8,20 @@ namespace Greywood
         // Created once in the actual player's bind pose; all parts attach to live
         // bones. Only one background cohort is active at a time, never per-NPC.
         Transform[][] originWear;
+        Vector3[][] originWearRest,originWearForward;
         int appliedOrigin=-1;
         const string OriginWearPrefix="Origin wear / ";
         void BuildOriginWear(ArtLibrary art)
         {
             originWear=new Transform[SurvivorBackground.Count][];
+            originWearRest=new Vector3[SurvivorBackground.Count][];originWearForward=new Vector3[SurvivorBackground.Count][];
             Vector3 shoulders=(arms[0].position+arms[1].position)*.5f;
             // Waist and shoulder midpoint follow the same spine used by the
             // backpack, but every pouch is on the front/left and flat.
             for(int i=0;i<SurvivorBackground.Count;i++)
             {
                 var origin=(SurvivorOrigin)i;originWear[i]=new Transform[OriginAppearance.Count(origin)];
+                originWearRest[i]=new Vector3[originWear[i].Length];originWearForward[i]=new Vector3[originWear[i].Length];
                 for(int k=0;k<originWear[i].Length;k++)
                 {
                     var spec=OriginAppearance.Part(origin,k);
@@ -46,7 +49,8 @@ namespace Greywood
                     var color=new MaterialPropertyBlock();color.SetColor("_BaseColor",new Color32((byte)(spec.tint>>16),(byte)(spec.tint>>8),(byte)spec.tint,255));
                     color.SetFloat("_Metallic",0);color.SetFloat("_Smoothness",.10f);renderer.SetPropertyBlock(color);
                     // No primitive factory/collider, no real slot or usable item.
-                    originWear[i][k]=t;piece.SetActive(false);
+                    originWear[i][k]=t;originWearRest[i][k]=t.localPosition;
+                    originWearForward[i][k]=bone.InverseTransformVector(Vector3.forward*size);piece.SetActive(false);
                 }
             }
         }
@@ -56,6 +60,20 @@ namespace Greywood
             int chosen=(int)origin;
             for(int i=0;i<originWear.Length;i++)foreach(var part in originWear[i])
                 if(part)part.gameObject.SetActive(i==chosen);
+        }
+        void FitOriginWear(OriginPhysiqueProfile profile)
+        {
+            if(originWear==null)return;
+            // Move the front fabric straps/patches/pouches by the measured
+            // median clothing surface shift in this same authored bind frame.
+            // Bone attachment/rotation/scale stays exactly the original.
+            for(int i=0;i<originWear.Length;i++)for(int k=0;k<originWear[i].Length;k++)
+            {
+                var part=originWear[i][k];if(!part)continue;
+                var spec=OriginAppearance.Part((SurvivorOrigin)i,k);
+                float shift=i==appliedOrigin&&spec.z>0?OriginPhysiqueAppearance.ForwardShift(profile,spec.anchor):0;
+                part.localPosition=originWearRest[i][k]+originWearForward[i][k]*shift;
+            }
         }
         public int OriginAccessoryCount
         {

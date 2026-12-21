@@ -77,7 +77,7 @@ namespace Greywood
             foreach(var e in game.enemies)if(e.level==0 && e.burning>0 && e.hp>0 && game.VisibleAt(e.x,e.z))
                 Emit(e.x,e.z,.5f,.45f);
             for(int i=used;i<plumes.Length;i++)plumes[i]?.Hide();
-            sounds.fireLevel=loud;
+            sounds.fireLevel=loud;DrawBlazeAftermath();
         }
     }
 }

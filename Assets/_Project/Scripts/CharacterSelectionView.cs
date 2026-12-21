@@ -9,6 +9,7 @@ namespace Greywood
         int characterPage;
         bool characterPreviewOpen,characterPreviewReady,characterPreviewClose;
         SurvivorOrigin previewOrigin;
+        int characterPreviewAngle;
         int characterPreviewGeneration;
         void CharacterSelect(float x)
         {
@@ -44,7 +45,7 @@ namespace Greywood
         void OpenCharacterPreview(SurvivorOrigin id)
         {
             if(inRun||!CharacterSelectionRules.Valid(id))return;
-            characterPreviewOpen=true;characterPreviewReady=characterPreviewClose=false;previewOrigin=id;
+            characterPreviewOpen=true;characterPreviewReady=characterPreviewClose=false;characterPreviewAngle=0;previewOrigin=id;
             survivor.ApplyOriginLook(id);
             StartCoroutine(CaptureCharacterPreview(++characterPreviewGeneration));
         }
@@ -62,13 +63,19 @@ namespace Greywood
         void ToggleCharacterPreviewDetail()
         {
             if(!characterPreviewOpen)return;
-            characterPreviewClose=!characterPreviewClose;characterPreviewReady=false;
+            characterPreviewClose=!characterPreviewClose;characterPreviewAngle=0;characterPreviewReady=false;
             StartCoroutine(CaptureCharacterPreview(++characterPreviewGeneration));
+        }
+        void TurnCharacterFace()
+        {
+            if(!characterPreviewOpen||!characterPreviewClose)return;
+            characterPreviewAngle=characterPreviewAngle==0?-32:characterPreviewAngle<0?32:0;
+            characterPreviewReady=false;StartCoroutine(CaptureCharacterPreview(++characterPreviewGeneration));
         }
         void CloseCharacterPreview()
         {
             if(!characterPreviewOpen)return;
-            characterPreviewOpen=characterPreviewReady=characterPreviewClose=false;characterPreviewGeneration++;
+            characterPreviewOpen=characterPreviewReady=characterPreviewClose=false;characterPreviewAngle=0;characterPreviewGeneration++;
             StopPortraitCapture();
             survivor.ApplyOriginLook(inRun?game.Origin:SurvivorOrigin.Morgan);
         }
@@ -76,7 +83,8 @@ namespace Greywood
         {
             var id=previewOrigin;int accent=SurvivorBackground.Accent(id);
             Panel(new Rect(x,166,326,471),Tint(0x303a32));
-            Text(x+13,173,148,characterPreviewClose?"Face detail":"Actual survivor",16,accent,36,TextAnchor.MiddleCenter);
+            if(characterPreviewClose){if(Button(x+10,173,147,"Turn face",false,35,15))TurnCharacterFace();}
+            else Text(x+13,173,148,"Actual survivor",16,accent,36,TextAnchor.MiddleCenter);
             if(Button(x+169,173,145,characterPreviewClose?"Full outfit":"Face detail",false,35,15))ToggleCharacterPreviewDetail();
             if(characterPreviewReady&&portrait)GUI.DrawTexture(new Rect(x+9,216,308,409),portrait,ScaleMode.ScaleToFit);
             else Text(x+16,356,294,"Preparing preview…",17,Green,48,TextAnchor.MiddleCenter);

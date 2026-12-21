@@ -27,7 +27,7 @@ namespace Greywood
             if((uint)origin>=SurvivorBackground.Count)origin=SurvivorOrigin.Morgan;
             if(appliedOrigin==(int)origin)return;
             UpdatePlayerWetLook(0);
-            appliedOrigin=(int)origin;SwitchOriginWear(origin);SwitchOriginHair(origin,false);ApplyOriginFace(origin);
+            appliedOrigin=(int)origin;SwitchOriginWear(origin);SwitchOriginHair(origin,false);ApplyOriginFace(origin);ApplyOriginPhysique(origin);
             bool forest=OriginAppearance.Hooded(origin);
             foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
             {
@@ -59,7 +59,7 @@ namespace Greywood
             }
             CachePlayerFabric();
         }
-        public Dictionary<GameObject,int> FramePortrait(Camera lens,int layer=28,bool fullBody=false,bool captureLayers=false,bool faceDetail=false)
+        public Dictionary<GameObject,int> FramePortrait(Camera lens,int layer=28,bool fullBody=false,bool captureLayers=false,bool faceDetail=false,float faceAngle=0)
         {
             var layers=captureLayers?new Dictionary<GameObject,int>():null;
             foreach(var child in root.GetComponentsInChildren<Renderer>(true))
@@ -70,7 +70,16 @@ namespace Greywood
             }
             lens.cullingMask=1<<layer;
             var center=head.position-Vector3.up*(faceDetail?-.015f:fullBody?.72f:.21f);
-            lens.transform.position=center+root.forward*2.2f+root.right*(faceDetail?.38f:.58f)+Vector3.up*(faceDetail?.08f:fullBody?.10f:.22f);
+            if(faceDetail)
+            {
+                // The relaxed idle can turn the real head. Follow that pose to
+                // show the face rather than the back of asymmetric hair.
+                var ahead=Vector3.ProjectOnPlane(head.rotation*Quaternion.Inverse(restHead)*Vector3.forward,Vector3.up);
+                if(ahead.sqrMagnitude<.01f)ahead=root.forward;
+                var angle=Quaternion.AngleAxis(faceAngle,Vector3.up)*ahead.normalized;
+                lens.transform.position=center+angle*2.2f+Vector3.up*.08f;
+            }
+            else lens.transform.position=center+root.forward*2.2f+root.right*.58f+Vector3.up*(fullBody?.10f:.22f);
             lens.transform.LookAt(center);
             return layers;
         }
@@ -118,7 +127,7 @@ namespace Greywood
                 arms[i]=bones["upperarm"+side]; elbows[i]=bones["lowerarm"+side]; hands[i]=bones["hand"+side];
                 thighs[i]=bones["thigh"+side]; knees[i]=bones["calf"+side]; feet[i]=bones["foot"+side];toes[i]=bones["ball"+side];
             }
-            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);}
+            if(type==0 && id==0){BuildOriginWear(art);BuildOriginHead(art,bones);BuildOriginFace(bones);BuildOriginPhysique(bones);}
             if(type==0 && id>0)
             {
                 var wrap=GameObject.CreatePrimitive(PrimitiveType.Cylinder);wrap.name="Survivor field dressing";

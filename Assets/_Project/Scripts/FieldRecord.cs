@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -45,7 +45,7 @@ namespace Greywood
             EnsurePortraitTarget();
             bool closeFace=previewGeneration>=0&&characterPreviewClose;
             portraitCamera.orthographicSize=closeFace?.30f:fullBody?1.04f:.54f;
-            portraitLayers=survivor.FramePortrait(portraitCamera,fullBody:fullBody,captureLayers:true,faceDetail:closeFace);
+            portraitLayers=survivor.FramePortrait(portraitCamera,fullBody:fullBody,captureLayers:true,faceDetail:closeFace,faceAngle:characterPreviewAngle);
             SetPortraitStudio(true);
             portraitCamera.enabled=true;
             yield return new WaitForEndOfFrame();
@@ -74,14 +74,15 @@ namespace Greywood
             bool medical=game.MedicalAppealActive,newMedical=medical&&!observedMedicalOpen;
             bool flight=game.FlightReliefActive,newFlight=flight&&!observedFlightOpen;
             bool epilogue=game.RecoveryEpilogueActive,newEpilogue=epilogue&&!observedEpilogueOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue)
+            bool reading=game.ReadingCornerActive,newReading=reading&&!observedReadingOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical || newFlight || newEpilogue || newReading)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue;
-                if(newAid||newRecovery||newMedical||newFlight||newEpilogue)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
-                    game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:Mathf.Clamp(chapter-5,0,3);
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical||flight||epilogue||reading;
+                if(newAid||newRecovery||newMedical||newFlight||newEpilogue||newReading)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.ReadingCornerTracking?12:game.tracking==Expedition.RecoveryEpilogueTracking?11:game.tracking==Expedition.FlightReliefTracking||newFlight?10:game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                    game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -285,7 +286,10 @@ namespace Greywood
             string epilogueState=game.RecoveryEpilogueFiled?"Done":game.RecoveryEpilogueActive?
                 game.tracking==Expedition.RecoveryEpilogueTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"RETURN":"Locked";
             rows.Add((epilogueState,"The county survives"));
+            string readingState=game.ReadingCornerActive&&game.tracking==Expedition.ReadingCornerTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.ReadingCornerLabel;
+            rows.Add((readingState,"Maya's reading corner"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==12){ReadingCornerNotebook(x);return;}
             if(chronicleChoice==11){RecoveryEpilogueNotebook(x);return;}
             if(chronicleChoice==10){FlightReliefNotebook(x);return;}
             if(chronicleChoice==9){MedicalAppealNotebook(x);return;}
@@ -321,6 +325,21 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void ReadingCornerNotebook(float x)
+        {
+            Text(x,402,410,"MAYA'S READING CORNER",18,Gold,28);
+            Text(x,432,410,game.ReadingCornerActive?game.ReadingCornerObjective:game.ReadingCornerLabel,17,Gold,35);
+            Text(x,470,405,game.ReadingCornerInstruction,17,Ivory,119);
+            if(game.ReadingCornerActive)
+            {
+                Text(x,588,405,Tr("Library books recovered")+"   "+game.ReadingRecoveredBooks+"/6   •   "+Tr("Book in pack")+" "+game.bag.Count(Item.Journal),15,Green,30,localize:false);
+                if(game.ReadingCornerReady&&Button(x,618,198,"Give Maya a book",true,33,15))game.Tell(game.GiveReadingCornerBook());
+                if(Button(x,653,198,"Track",game.tracking==Expedition.ReadingCornerTracking,48,16))game.TrackReadingCorner();
+                if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
+            }
+            else if(game.readingCornerStatus==Expedition.ReadingGifted&&game.Base(game.readingCornerBase) is Settlement b)
+                Text(x,600,405,b.Name,17,Green,30,localize:false);
+        }
         void RecoveryEpilogueNotebook(float x)
         {
             Text(x,402,410,game.RecoveryEpilogueFiled?game.RecoveryEpilogueLabel:"THE COUNTY SURVIVES",18,Gold,28);
@@ -509,36 +528,70 @@ namespace Greywood
                 if(game.FieldLeadHome && Button(a+268,638,232,"Set lead aside",false,48,17))game.LeaveFieldLead();
             }
         }
-        bool specializationsOpen,pointLedgerOpen,ledgerSpentOpen;
+        bool specializationsOpen,pointLedgerOpen,ledgerSpentOpen,practiceGuideOpen;
+        PlayerSkill practiceGuideSkill;
         int skillLedgerPage;
         Expedition skillLedgerRun;
         void SkillsPanel(float x)
         {
             Text(x,116,472,Tr("Skill points available")+"    "+game.SkillPointsAvailable,23,Gold,34);
             Text(x,148,472,Tr("Exploration")+" "+game.ExplorationSkillPoints+"  •  "+Tr("Missions")+" "+game.MissionSkillPoints+"  •  "+Tr("Spent")+" "+game.SkillPointsSpent,15,Green,30);
-            if(skillLedgerRun!=game){skillLedgerRun=game;pointLedgerOpen=ledgerSpentOpen=false;skillLedgerPage=0;}
-            if(Button(x,179,151,"Skill practice",!specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=pointLedgerOpen=false;}
-            if(Button(x+160,179,151,"Specializations",specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=true;pointLedgerOpen=false;}
-            if(Button(x+320,179,152,"Point ledger",pointLedgerOpen,34,15))pointLedgerOpen=true;
+            if(skillLedgerRun!=game){skillLedgerRun=game;pointLedgerOpen=ledgerSpentOpen=practiceGuideOpen=false;skillLedgerPage=0;}
+            if(Button(x,179,151,"Skill practice",!specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=pointLedgerOpen=practiceGuideOpen=false;}
+            if(Button(x+160,179,151,"Specializations",specializationsOpen&&!pointLedgerOpen,34,15)){specializationsOpen=true;pointLedgerOpen=practiceGuideOpen=false;}
+            if(Button(x+320,179,152,"Point ledger",pointLedgerOpen,34,15)){pointLedgerOpen=true;practiceGuideOpen=false;}
             if(pointLedgerOpen){SkillLedgerPanel(x);return;}
+            if(practiceGuideOpen){PracticeGuidePanel(x);return;}
             if(specializationsOpen)SpecializationPanel(x);
             else for(int i=0;i<3;i++)
             {
-                var skill=(PlayerSkill)i;int rank=game.SkillRank(skill),xp=game.SkillXP(skill),talent=game.TalentRank(skill),cost=game.SkillPointCost(skill),y=219+i*137;
+                var skill=(PlayerSkill)i;var progress=SkillPracticeGuide.Progress(game,skill);int rank=progress.Rank,xp=progress.XP,talent=game.TalentRank(skill),cost=game.SkillPointCost(skill),y=219+i*137;
                 Panel(new Rect(x,y,471,1),Tint(0x454b3b));
                 Text(x,y+2,342,Tr(Expedition.SkillName(skill))+"   /   "+Tr("Rank")+" "+rank+" / 3",20,Gold,29);
-                Text(x+365,y+2,104,xp+" / 20 XP",15,Green,29);
-                Panel(new Rect(x,y+34,471,6),Tint(0x333c35));Panel(new Rect(x,y+34,471*xp/20f,6),Tint(Green));
-                foreach(int threshold in Expedition.SkillThresholds)Panel(new Rect(x+Mathf.Min(468,471*threshold/20f),y+31,2,12),Tint(Gold));
+                Text(x+365,y+2,104,xp+" / "+Expedition.SkillExperienceLimit+" XP",15,Green,29);
+                Panel(new Rect(x,y+34,471,6),Tint(0x333c35));Panel(new Rect(x,y+34,471f*xp/Expedition.SkillExperienceLimit,6),Tint(Green));
+                foreach(int threshold in Expedition.SkillThresholds)Panel(new Rect(x+Mathf.Min(468,471f*threshold/Expedition.SkillExperienceLimit),y+31,2,12),Tint(Gold));
                 string benefit=i==0?Tr("Gather time")+" −"+Mathf.RoundToInt((1-game.GatherMultiplier)*100)+"%   /   "+Tr("Quiet footstep noise")+" −"+Mathf.RoundToInt((1-game.QuietFootMultiplier)*100)+"%":
                     i==1?Tr("Wound treatment bonus")+" +"+game.CareBonus*2+"–"+game.CareBonus*3:Tr("Manual construction speed")+" +"+Mathf.RoundToInt((game.WorkshopMultiplier-1)*100)+"%";
                 Text(x,y+43,471,benefit,15,Ivory,29);
                 TalentPurchaseRow(x,y+73,(TalentPath)i,talent,cost);
-                Text(x,y+113,471,Tr("Today")+"   "+game.SkillDaily(skill)+" / 5 XP"+(rank==3?"   •   "+Tr("Mastered"):"   •   "+Tr("Next rank")+" "+Expedition.SkillThresholds[rank+1]+" XP"),14,Green,21);
+                Text(x,y+113,471,Tr("Today")+"   "+progress.Today+" / "+Expedition.SkillDailyLimit+" XP"+(progress.Mastered?"   •   "+Tr("Mastered"):
+                    "   •   "+progress.XPToNext+" "+Tr("XP to next rank")+(progress.CanEarnToday==0?"   •   "+Tr("Daily cap reached"):"")),14,Green,21,localize:false);
             }
-            Text(x,645,472,specializationsOpen?"Point-only talents use the same earned skill points. No additional XP category.":"Discover new landmarks, finish missions, then develop permanent talents.",16,Gold,52);
+            if(specializationsOpen)Text(x,645,472,"Point-only talents use the same earned skill points. No additional XP category.",16,Gold,52);
+            else
+            {
+                if(Button(x,645,472,"Practice guide",false,38,17))practiceGuideOpen=true;
+                Text(x,684,472,"Practice XP and permanent talent points are separate.",14,Green,21);
+            }
             if(game.noticeTime>0 && (game.notice.StartsWith("Talent developed",System.StringComparison.Ordinal)||game.notice=="Not enough skill points"))
                 Text(x,706,472,Message(game.notice),15,Green,28);
+        }
+        void PracticeGuidePanel(float x)
+        {
+            for(int i=0;i<3;i++)
+            {
+                var skill=(PlayerSkill)i;
+                if(Button(x+i*160,222,152,Expedition.SkillName(skill),practiceGuideSkill==skill,34,15))practiceGuideSkill=skill;
+            }
+            var p=SkillPracticeGuide.Progress(game,practiceGuideSkill);
+            Text(x,262,472,Tr("Rank")+" "+p.Rank+" / 3   •   "+p.XP+" / "+Expedition.SkillExperienceLimit+" XP",20,Gold,34,localize:false);
+            Text(x,296,472,Tr("Today")+" "+p.Today+" / "+Expedition.SkillDailyLimit+" XP   •   "+Tr("XP still earnable today")+" "+p.CanEarnToday,16,Green,30,localize:false);
+            string next=p.Mastered?Tr("Mastered"):p.XPToNext+" "+Tr("XP to next rank")+"   •   "+Tr(p.CanRankToday?"Reachable today":p.CanEarnToday==0?"Daily cap reached":"More than today's allowance");
+            Text(x,327,472,next,16,p.Mastered||p.CanRankToday?Green:Gold,30,localize:false);
+            Text(x,356,472,SkillPracticeGuide.RankEffect(practiceGuideSkill),16,Ivory,51);
+            Text(x,411,472,"Actions that earn practice XP",17,Gold,28);
+            var actions=SkillPracticeGuide.Actions(practiceGuideSkill);
+            for(int i=0;i<actions.Count;i++)
+            {
+                float y=SkillPracticeGuide.ActionRowY(i);var action=actions[i];
+                Panel(new Rect(x,y,471,1),Tint(0x454b3b));
+                Text(x,y+1,380,action.Description,14,Ivory,SkillPracticeGuide.ActionRowHeight);
+                Text(x+387,y+1,84,"+"+action.NominalXP+" XP",16,Green,SkillPracticeGuide.ActionRowHeight,TextAnchor.MiddleRight);
+            }
+            Text(x,SkillPracticeGuide.RequirementY,472,SkillPracticeGuide.Requirement(practiceGuideSkill),15,Green,45);
+            Text(x,680,472,"Listed XP is before daily and mastery limits.",14,Gold,22);
+            if(Button(x,704,472,"Back to skills",false,37,16))practiceGuideOpen=false;
         }
         void SkillLedgerPanel(float x)
         {
