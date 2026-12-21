@@ -11,6 +11,20 @@ using Object=UnityEngine.Object;
 public sealed class PlayerFabricSceneTests
 {
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    [UnityTest] public IEnumerator ActualLongDayFatigueAffectsOnlyIdlePose()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var c=Object.FindFirstObjectByType<GameBootstrapper>();var t=typeof(GameBootstrapper);
+        var player=t.GetField("survivor",Private).GetValue(c);var weight=player.GetType().GetProperty("PlayerExhaustionWeight");
+        var p=t.GetMethod("Present",Private);var g=FatiguePoseChecks.ActualTired();
+        t.GetMethod("Enter",Private).Invoke(c,new object[]{g});
+        for(int i=0;i<20;i++){p.Invoke(c,null);yield return null;}
+        Assert.Greater((float)weight.GetValue(player),.2f);Assert.GreaterOrEqual(g.fatigue,80);
+        for(int i=0;i<8;i++){g.Step(1,1,false,false,false,.05f);p.Invoke(c,null);yield return null;}
+        Assert.AreEqual(0f,(float)weight.GetValue(player));
+        player.GetType().GetMethod("Reset").Invoke(player,null);Assert.AreEqual(0f,(float)weight.GetValue(player));
+        yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualBootMaterialGetsMudWithoutChangingSharedTextureOrUpperGarment()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

@@ -103,6 +103,7 @@ namespace Greywood
         float cycle,elapsed,moving,running,duck,fall,flinch;
         public ResidentShelterPose AppliedShelterPose {get;private set;}
         public float ShelterPoseWeight {get;private set;}
+        public float PlayerExhaustionWeight {get;private set;}
         Vector3 previous,forward;
         bool initialized;
         public ResidentView(ArtLibrary art,int type,int id,bool armored=false,bool firefighter=false,InfectedVariant variant=InfectedVariant.Classic)
@@ -387,7 +388,7 @@ namespace Greywood
         public void Release(){ReleasePlayerDressing();ClearTrauma();if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
         public void Cull(float dt){Hide();AdvanceTrauma(dt,false);}
-        public void Reset() { AppliedShelterPose=default;ShelterPoseWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);ClearPlayerDressing();ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
+        public void Reset() { AppliedShelterPose=default;ShelterPoseWeight=0;PlayerExhaustionWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);ClearPlayerDressing();ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
         public void Tick(Vector3 pos,float dt,bool crouch,bool dead,float hit,float swing,bool gun,bool chopping,
                          Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null,bool wardrobePreview=false)
         {
@@ -459,6 +460,7 @@ namespace Greywood
             // idle mesh, not the generic gameplay weapon-ready stance.
             if(wardrobePreview&&originWear!=null)
             {
+                PlayerExhaustionWeight=0;
                 body.localRotation=Quaternion.identity;body.localPosition=Vector3.zero;
                 foreach(var gearView in new[]{weapon,axe,pistol,rifle,knife,spear,hammer,helmet,pack})
                     if(gearView)gearView.gameObject.SetActive(false);
@@ -639,6 +641,22 @@ namespace Greywood
             float twist=manual?8*Mathf.Sin(rhythm):working?7-13*drive:gun?-15:hook*(37-77*drive);
             spine.Rotate(Vector3.up,twist,Space.World);
             Pitch(spine,manual?0:gun?-fire*6:stroke*11);
+            // Actual low player stamina or long-day fatigue softens idle
+            // carriage only. No movement, aim, attack or collision effects.
+            if(kind==0&&Identity==0&&npc==null)
+            {
+                bool ready=!dead&&!wardrobePreview&&moving<.12f&&duck<.1f&&hit<=.01f&&swing<=0&&reload<=0&&
+                    look.sqrMagnitude<.01f&&!gun&&!world.Combat&&!world.HandsBusy&&world.driver==0&&world.boarding==0&&!world.WalkingStairs;
+                float target=PlayerFatigueAppearance.Weight(world.fatigue,world.Energy,ready);
+                PlayerExhaustionWeight=!ready?0:Mathf.MoveTowards(PlayerExhaustionWeight,target,dt*3);
+                if(PlayerExhaustionWeight>0)
+                {
+                    float w=PlayerExhaustionWeight;
+                    Pitch(spine,w*(10+1.25f*Mathf.Sin(elapsed*3.2f)));
+                    Pitch(head,w*5);
+                }
+            }
+
             var right=root.right;
             var up=Vector3.up;
             float sweep=thrust?0:chopping?13-24*drive:63-118*drive;

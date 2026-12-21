@@ -1,6 +1,16 @@
 namespace Greywood
 {
     public enum FabricWetLook { Dry, Damp, Soaked }
+    public static class PlayerFatigueAppearance
+    {
+        public static float Weight(float fatigue,float energy,bool ready)
+        {
+            if(!ready)return 0;
+            float tired=System.Math.Max(0,System.Math.Min(1,(fatigue-72)/22));
+            float drained=System.Math.Max(0,System.Math.Min(1,(.25f-energy)/.25f));
+            return System.Math.Max(tired,drained);
+        }
+    }
     public static class PlayerFabricAppearance
     {
         // Mirrors existing WetState thresholds. No independent weather clock,

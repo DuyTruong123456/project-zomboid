@@ -44,6 +44,25 @@ namespace Greywood
             Console.WriteLine("Fitness practice: actual sixty-meter sprint, no blocked/idle/time-skip XP, daily cap, actual stamina recovery and independent persistent ranks passed");
         }
     }
+    public static class FatiguePoseChecks
+    {
+        public static Expedition ActualTired()
+        {
+            var g=new Expedition{scares=false,silence=999,minutes=760,hungerPerHour=0,thirstPerHour=0};
+            g.X=g.CameraX=-180;g.Z=g.CameraZ=-110;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            g.Advance(1500);if(g.fatigue<80||g.health<=0)throw new Exception("Fatigue pose: actual long-day fatigue");
+            return g;
+        }
+        public static void Run()
+        {
+            var g=ActualTired();
+            if(PlayerFatigueAppearance.Weight(g.fatigue,g.Energy,true)<.4f||
+                PlayerFatigueAppearance.Weight(g.fatigue,g.Energy,false)!=0||
+                PlayerFatigueAppearance.Weight(20,.1f,true)<=0||
+                PlayerFatigueAppearance.Weight(20,1,true)!=0)throw new Exception("Fatigue pose: actual tired vs normal and input exclusions");
+            Console.WriteLine("Player fatigue appearance: actual elapsed fatigue, idle stamina weighting and activity exclusion");
+        }
+    }
     public static class GardeningPracticeChecks
     {
         static void Need(bool ok,string why){if(!ok)throw new Exception("Gardening practice: "+why);}

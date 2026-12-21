@@ -7,6 +7,7 @@ using UnityEngine;
 public sealed class PlayerSkillTests
 {
     [System.Serializable] sealed class OldRecord { public int version=1;public string data;public bool ended=false; }
+    [Test] public void RealElapsedFatiguePoseWeights()=>FatiguePoseChecks.Run();
     [Test] public void FitnessPracticeActualSprintAndSavedProgress()
     {
         FitnessPracticeChecks.Run();var g=FitnessPracticeChecks.Trained();
