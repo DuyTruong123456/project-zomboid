@@ -1,0 +1,2 @@
+# Resident shelter from cold
+Off-duty residents already used actual roof shelter during rain. During cold winter nights and dawn they now prefer the same reachable indoor rest spots even when it is dry, walking through real open doorways using existing safe navigation and returning to the original bunk in warmer dry daylight. No forced jobs, resource grants, fictitious heater or additional temperature damage; guards, assigned workers, companions' explicit orders and medical triage stay unchanged.

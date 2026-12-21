@@ -38,9 +38,11 @@ namespace Greywood
             // furniture and active fire. Never create/teleport a resident.
             return Route(check,avoidHeat:true);
         }
+        public bool ColdRestWeather=>CountySeasons.ColdLoad(CalendarDay(day))>=.80f&&(minutes<450||minutes>=1140);
         bool TryRainRest(Resident p,float dt,string reason)
         {
-            if(!Raining||p.job!=Duty.Rest||reason is not ("Resting" or "Sleeping" or "Recovery break" or "Low morale • taking a break")||
+            bool cold=!Raining&&ColdRestWeather;
+            if(!Raining&&!cold||p.job!=Duty.Rest||reason is not ("Resting" or "Sleeping" or "Recovery break" or "Low morale • taking a break")||
                !p.joined||p.team||p.escort||p.courier.Active||p.stair.Active||
                p.ride.Active||p.level!=0||!Current.claimed||p.Gap(Current.X,Current.Z)>18)
             {ClearRainRest(p);return false;}
@@ -51,7 +53,7 @@ namespace Greywood
             if(!covered&&!access){ClearRainRest(p);return false;}
             if(p.rainRestGoal&&(p.rainRestHome!=Current.id||!RainRestSpot(p,h,p.rainRestX,p.rainRestZ)))ClearRainRest(p);
             if(!p.rainRestGoal&&covered)
-            {p.activity="Sheltering from rain";return true;}
+            {p.activity=cold?"Sheltering from cold":"Sheltering from rain";return true;}
             p.rainRestRetry=Math.Max(0,p.rainRestRetry-dt);
             if(!p.rainRestGoal&&p.rainRestRetry<=0)
             {
@@ -71,8 +73,8 @@ namespace Greywood
             }
             if(!p.rainRestGoal)return false;
             if(p.Gap(p.rainRestX,p.rainRestZ)<=.70f&&covered)
-            {p.activity="Sheltering from rain";return true;}
-            p.activity="Seeking shelter from rain";
+            {p.activity=cold?"Sheltering from cold":"Sheltering from rain";return true;}
+            p.activity=cold?"Seeking shelter from cold":"Seeking shelter from rain";
             Walk(p,p.rainRestX,p.rainRestZ,dt,.52f);
             if(p.activity=="Route blocked"){ClearRainRest(p);p.rainRestRetry=2;}
             return true;

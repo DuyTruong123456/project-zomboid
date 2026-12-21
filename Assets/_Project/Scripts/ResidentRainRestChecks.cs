@@ -23,8 +23,37 @@ namespace Greywood
                 Need(!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"off-duty route respects real solid geometry");
             }
         }
+        public static Expedition ExposedColdBunk()
+        {
+            var g=ExposedBunk();g.day=CountySeasonChecks.FrostDay();g.minutes=325;
+            Need(!g.Raining&&g.ColdRestWeather,"actual dry cold dawn at original exposed bunk");
+            return g;
+        }
+        public static float DryWarmInterval(Expedition g)
+        {
+            for(int m=610;m<1080;m+=150)
+                if(!WeatherCalendar.Raining(g.day,m,g.CalendarOffset)&&!WeatherCalendar.Raining(g.day,m+70,g.CalendarOffset))return m;
+            throw new Exception("Resident cold rest: expected dry daytime interval");
+        }
+        public static void ColdRestChecks()
+        {
+            var g=ExposedColdBunk();var p=g.camp.people[0];var bunk=g.camp.sites[0];int food=g.locker.Count(Item.Food);
+            AdvanceWalk(g,p,450);
+            Need(g.ColdRestWeather&&!g.Raining&&g.shelter.Contains(p.x,p.z)&&p.activity=="Sheltering from cold"&&p.job==Duty.Rest,"actual off-duty neighbor physically retreats from dry winter cold");
+            Need(g.locker.Count(Item.Food)==food&&bunk.Ready,"no free heat, resource or job changes");
+            g.minutes=DryWarmInterval(g);AdvanceWalk(g,p,450);
+            Need(!g.ColdRestWeather&&!g.Raining&&!g.shelter.Contains(p.x,p.z)&&p.Gap(bunk.X,bunk.Z)<1.51f,"actual daytime return to original safe bunk");
+            g=ExposedColdBunk();p=g.camp.people[0];g.Open=false;g.Refresh(true);AdvanceWalk(g,p,180);
+            Need(!p.rainRestGoal&&!g.shelter.Contains(p.x,p.z),"closed real door prevents cold shelter route");
+            g=ExposedColdBunk();p=g.camp.people[0];p.team=true;p.order=Order.Stay;float x=p.x,z=p.z;AdvanceWalk(g,p,80);
+            Need(p.order==Order.Stay&&p.Gap(x,z)<.01f&&!p.rainRestGoal,"explicit companion order unchanged");
+            g=ExposedColdBunk();p=g.camp.people[0];p.job=Duty.Guard;AdvanceWalk(g,p,60);
+            Need(p.job==Duty.Guard&&p.activity=="Front patrol"&&!p.rainRestGoal,"guard retains physical duty under cold");
+            Console.WriteLine("Resident cold rest: actual dry winter roof seeking, daytime return, closed entrance and guarded duties passed");
+        }
         public static void Run()
         {
+            ColdRestChecks();
             var g=ExposedBunk();var p=g.camp.people[0];var bunk=g.camp.sites[0];
             int food=g.locker.Count(Item.Food);float oldX=p.x,oldZ=p.z;
             AdvanceWalk(g,p,450);

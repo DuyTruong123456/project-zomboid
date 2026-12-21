@@ -5,6 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 public sealed class ResidentRainRestTests
 {
+    [Test] public void ActualDryWinterIdleResidentSeeksRealRoof()=>ResidentRainRestChecks.ColdRestChecks();
     [Test] public void ActualShelterPreferenceDuringRain()=>ResidentRainRestChecks.Run();
     [Test] public void LoadedIdleResidentRecomputesRealRainRoute()
     {

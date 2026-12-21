@@ -60,6 +60,8 @@ namespace Greywood
             ["Going to chat"]="Đang đi trò chuyện",
             ["Sheltering from rain"]="Đang trú mưa",
             ["Seeking shelter from rain"]="Đang tìm nơi trú mưa",
+            ["Sheltering from cold"]="Đang trú rét",
+            ["Seeking shelter from cold"]="Đang tìm nơi trú rét",
             ["Moving behind cover"]="Đang di chuyển vào chỗ khuất",
             ["Waiting behind cover"]="Đang chờ trong chỗ khuất",
             ["Curtain open • no visual screen"]="Rèm mở • không che tầm nhìn",
