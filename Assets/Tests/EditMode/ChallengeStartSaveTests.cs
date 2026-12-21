@@ -1,0 +1,45 @@
+using System;
+using System.IO;
+using System.Text.RegularExpressions;
+using Greywood;
+using NUnit.Framework;
+using UnityEngine;
+public sealed class ChallengeStartSaveTests
+{
+    [Serializable] sealed class LegacyWrapper {public int version=1;public string data;public bool ended;}
+    [Test] public void ActualSaveReloadPreservesPresetAndConsumedResourcesAndMigratesLegacy()
+    {
+        string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+        try
+        {
+            foreach(StartChallenge id in new[]{StartChallenge.Standard,StartChallenge.LeanSupplies,StartChallenge.ExhaustedArrival})
+            {
+                var g=new Expedition{scares=false};Assert.True(g.ChooseOrigin(SurvivorOrigin.ForestSurveyor));Assert.True(g.ChooseStartChallenge(id));
+                g.Consume(Item.Water);g.Advance(15);int ammo=g.rounds,water=g.bag.Count(Item.Water);float thirst=g.thirst;
+                Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+                Assert.AreEqual(id,copy.StartPreset);Assert.AreEqual(ammo,copy.rounds);
+                Assert.AreEqual(water,copy.bag.Count(Item.Water));Assert.AreEqual(thirst,copy.thirst,.001f);
+                Assert.False(copy.ChooseStartChallenge(StartChallenge.LeanSupplies));
+            }
+            var legacy=new Expedition();legacy.ChooseOrigin(SurvivorOrigin.ClinicAide);
+            string old=JsonUtility.ToJson(legacy);
+            foreach(string key in new[]{"startChallenge","startChallengeApplied"})
+            {
+                string field="\""+key+"\":(?:-?\\d+|true|false)";
+                old=Regex.Replace(old,","+field+"|"+field+",","");
+            }
+            StringAssert.DoesNotContain("\"startChallenge\"",old);StringAssert.DoesNotContain("\"startChallengeApplied\"",old);
+            File.WriteAllText(path,JsonUtility.ToJson(new LegacyWrapper{data=old}));
+            var migrated=SaveSlots.Read(path);Assert.NotNull(migrated);Assert.AreEqual(StartChallenge.Standard,migrated.StartPreset);
+            Assert.AreEqual(legacy.rounds,migrated.rounds);Assert.AreEqual(legacy.bag.Count(Item.Food),migrated.bag.Count(Item.Food));
+            Assert.False(migrated.ChooseStartChallenge(StartChallenge.ExhaustedArrival));
+        }
+        finally{File.Delete(path);}
+    }
+    [Test] public void PresetLabelsAndExactPlayerDescriptionsAreBilingual()
+    {
+        foreach(StartChallenge id in new[]{StartChallenge.Standard,StartChallenge.LeanSupplies,StartChallenge.ExhaustedArrival})
+        foreach(string label in new[]{ChallengeStarts.Name(id),ChallengeStarts.Description(id),"Challenge start"})
+        {Assert.AreEqual(label,FieldLocalization.Translate(label,false));Assert.AreNotEqual(label,FieldLocalization.Translate(label,true));}
+    }
+}

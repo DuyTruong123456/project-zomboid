@@ -5,6 +5,13 @@ namespace Greywood
     {
         static readonly Dictionary<string,string> supplement=new()
         {
+            ["Challenge start"]="Thử thách khởi đầu",
+            ["Standard start"]="Khởi đầu tiêu chuẩn",
+            ["Lean supplies"]="Thiếu tiếp tế",
+            ["Exhausted arrival"]="Kiệt sức khi đến nơi",
+            ["One less food and bandage, up to two fewer loaded rounds. Keep your water and origin extras."]="Bớt một thức ăn và băng gạc, tối đa hai viên đạn đã nạp. Giữ nước và trang bị riêng của nhân vật.",
+            ["Start with +18 hunger, +18 thirst, +20 fatigue and 65% stamina. Health and gear are intact."]="Bắt đầu với +18 đói, +18 khát, +20 mệt mỏi và 65% thể lực. Máu và trang bị nguyên vẹn.",
+            ["Original shelter start. Keep all standard supplies and your survivor's background."]="Khởi đầu tại nơi trú ẩn cũ. Giữ toàn bộ tiếp tế tiêu chuẩn và xuất thân nhân vật.",
             ["Rain enters broken glazing"]="Mưa tạt qua kính vỡ",
             ["Rain seeps through damaged glazing"]="Mưa thấm qua kính nứt",
             ["Step outside to plan"]="Ra ngoài để lập tuyến đường",

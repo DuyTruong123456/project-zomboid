@@ -9,6 +9,7 @@ namespace Greywood
         int latest,levelIndex,settingsPage;
         string nameField="Morgan";
         bool scareMode=true;
+        StartChallenge selectedStartChallenge=StartChallenge.Standard;
         float custom=1;
         readonly string[] files=new string[4];
         readonly bool[] living=new bool[4];
@@ -25,7 +26,7 @@ namespace Greywood
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
                 if(stamp>last){last=stamp;latest=i;}
-                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
+                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+"   ")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
             }
         }
         void Menu()
@@ -44,7 +45,7 @@ namespace Greywood
                 {
                     if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
                     if(latest==0)Text(x,350,357,"No living survivors",17,Green);
-                    if(Button(x,402,361,"New game",latest==0)){slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
+                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
                     if(Button(x,459,361,"Load game"))Show(ScreenMode.Load);
                     if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
                     if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
@@ -92,11 +93,18 @@ namespace Greywood
                 Text(x+491,179,366,"Save slot",18,Gold);
                 for(int i=1;i<=3;i++)if(Button(x+491+(i-1)*144,218,135,"0"+i,slot==i,51))slot=i;
                 Text(x,294,896,files[slot],17,Green,55,localize:false);
-                for(int i=0;i<4;i++)if(Button(x+i*232,366,218,difficulties[i],levelIndex==i,56))levelIndex=i;
-                Text(x,439,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
-                if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,451,339,33),custom,.6f,1.8f);
-                if(Button(x,507,442,hard?"One life":"Checkpoints",hard))hard=!hard;
-                if(Button(x+469,507,445,scareMode?"Scares on":"Scares off",scareMode))scareMode=!scareMode;
+                for(int i=0;i<4;i++)if(Button(x+i*232,354,218,difficulties[i],levelIndex==i,50))levelIndex=i;
+                Text(x,410,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
+                if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,410,339,33),custom,.6f,1.8f);
+                if(Button(x,456,442,hard?"One life":"Checkpoints",hard))hard=!hard;
+                if(Button(x+469,456,445,scareMode?"Scares on":"Scares off",scareMode))scareMode=!scareMode;
+                Text(x,507,914,"Challenge start",16,Gold,25);
+                for(int i=0;i<ChallengeStarts.Count;i++)
+                {
+                    var preset=(StartChallenge)i;
+                    if(Button(x+i*307,535,300,ChallengeStarts.Name(preset),selectedStartChallenge==preset,42,16))selectedStartChallenge=preset;
+                }
+                Text(x,579,914,ChallengeStarts.Description(selectedStartChallenge),16,Green,43);
                 if(Button(x,628,914,"Start game",true,66,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}
             }
             else if(mode is ScreenMode.Delete or ScreenMode.Replace)
