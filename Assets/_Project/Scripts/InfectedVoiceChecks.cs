@@ -25,8 +25,27 @@ namespace Greywood
                 }
             }
         }
+        public static void Captions()
+        {
+            var c=new InfectedCaptionState();
+            InfectedVoice V(InfectedVocal cue,int priority,float gain)=>new(1,cue,1,priority,100,500,1,1,gain);
+            c.Accepted(V(InfectedVocal.Idle,1,.01f));Need(c.Label=="","inaudible cue is silent");
+            c.Accepted(V(InfectedVocal.Shamble,3,.3f));Need(c.Label=="Dragging footstep","real accepted sound label");
+            c.Accepted(V(InfectedVocal.Attack,8,.7f));Need(c.Label=="Sharp snarl","urgent cue takes priority");
+            c.Accepted(V(InfectedVocal.Idle,1,.9f));Need(c.Label=="Sharp snarl","crowd low-priority cue cannot overwrite urgent sound");
+            c.Tick(2,true);Need(c.Label=="","finite expiration");
+            c.Accepted(V(InfectedVocal.Caller,7,.5f));c.Tick(.01f,false);Need(c.Label=="","pause clears caption");
+            var g=Road(out var e,12);var d=new InfectedVocalDirector();e.injury=Affliction.Ambush;
+            for(int i=0;i<15;i++)foreach(var v in d.Tick(g,.1f,true))c.Accepted(v);
+            Need(c.Label=="","actual hidden actors cannot produce captions");
+            e.injury=Affliction.Normal;e.level=Parcel.PoliceFloor;
+            for(int i=0;i<15;i++)foreach(var v in d.Tick(g,.1f,true))c.Accepted(v);
+            Need(c.Label=="","actual separate floor cannot produce captions");
+            Console.WriteLine("Infected captions: accepted audible only, bounded priority and duration, real hidden/floor exclusion, pause clear passed");
+        }
         public static void Run()
         {
+            Captions();
             var g=Road(out var e,16);var d=new InfectedVocalDirector();var cues=new HashSet<InfectedVocal>();
             Collect(g,d,cues,true,160);
             Need(cues.Contains(InfectedVocal.Idle)&&!cues.Contains(InfectedVocal.Pursuit)&&e.intent!=Intent.Hunt,"idle non-pursuing actor has its own quiet cadence");

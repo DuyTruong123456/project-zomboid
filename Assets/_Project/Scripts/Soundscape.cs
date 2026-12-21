@@ -14,6 +14,9 @@ namespace Greywood
         readonly AudioClip[,] infectedClips=new AudioClip[9,3];
         readonly InfectedVocalDirector infectedDirector=new();
         readonly List<InfectedVoice> infectedStarts=new(InfectedVocalDirector.MaxStarts);
+        readonly InfectedCaptionState infectedCaption=new();
+        public bool InfectedCaptions;
+        public string InfectedCaption=>InfectedCaptions?infectedCaption.Label:"";
         public IReadOnlyList<InfectedVoice> LastInfectedStarts=>infectedStarts;
         public AudioClip InfectedClip(InfectedVocal cue,int take)=>infectedClips[(int)cue,Mathf.Clamp(take,1,3)-1];
 
@@ -100,7 +103,7 @@ namespace Greywood
         }
         void StopInfectedVoices()
         {
-            infectedDirector.Reset();infectedStarts.Clear();
+            infectedDirector.Reset();infectedStarts.Clear();infectedCaption.Clear();
             foreach(var voice in infectedPool)if(voice){voice.Stop();voice.clip=null;}
             System.Array.Clear(infectedPriority,0,infectedPriority.Length);
         }
@@ -109,7 +112,8 @@ namespace Greywood
         public void TickInfected(float dt,bool active)
         {
             infectedStarts.Clear();
-            if(!active||run==null||Volume*Effects<=.001f){StopInfectedVoices();return;}
+            if(!active||run==null||Volume*Effects<=.001f&&!InfectedCaptions){StopInfectedVoices();return;}
+            infectedCaption.Tick(dt,InfectedCaptions);
             for(int i=0;i<infectedPool.Length;i++)
             {
                 var voice=infectedPool[i];if(!voice.isPlaying)continue;
@@ -144,7 +148,7 @@ namespace Greywood
                 voice.clip=InfectedClip(cue.Cue,cue.Take);voice.pitch=cue.Pitch;
                 voice.volume=Mathf.Clamp01(Volume*Effects*cue.Gain);
                 voice.spatialBlend=Spatial?.93f:0;
-                voice.Play();infectedStarts.Add(cue);
+                voice.Play();infectedStarts.Add(cue);if(InfectedCaptions)infectedCaption.Accepted(cue);
             }
         }
         void Make(string name,float duration,float pitch,float noise,float decay)

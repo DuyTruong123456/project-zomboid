@@ -156,7 +156,7 @@ namespace Greywood
         void ApplyPreferences()
         {
             zoom=prefs.fieldZoom;economy=prefs.quality==0;Quality();
-            sounds.Volume=prefs.master;sounds.Effects=prefs.effects;sounds.Ambient=prefs.ambient;sounds.Spatial=prefs.spatial;
+            sounds.Volume=prefs.master;sounds.Effects=prefs.effects;sounds.Ambient=prefs.ambient;sounds.Spatial=prefs.spatial;sounds.InfectedCaptions=prefs.infectedCaptions;
             if(grading.TryGet<ColorAdjustments>(out var grade))grade.postExposure.Override(prefs.brightness);
             view.GetUniversalAdditionalCameraData().antialiasing=prefs.smooth?AntialiasingMode.SubpixelMorphologicalAntiAliasing:AntialiasingMode.None;
             PlayerPrefs.SetString("field-ui",JsonUtility.ToJson(prefs));PlayerPrefs.Save();
@@ -186,7 +186,8 @@ namespace Greywood
                     Slider("Brightness",ref prefs.brightness,-.55f,.9f);break;
                 case 1:
                     Slider("Master",ref prefs.master,0,1);Slider("Ambient",ref prefs.ambient,0,1);Slider("Effects",ref prefs.effects,0,1);
-                    if(Row("Spatial audio",prefs.spatial))prefs.spatial=!prefs.spatial;break;
+                    if(Row("Spatial audio",prefs.spatial))prefs.spatial=!prefs.spatial;
+                    if(Row("Infected sound captions",prefs.infectedCaptions))prefs.infectedCaptions=!prefs.infectedCaptions;break;
                 case 2:
                     if(Row("Compact HUD",prefs.compact))prefs.compact=!prefs.compact;
                     if(Row("Show hints",prefs.help))prefs.help=!prefs.help;

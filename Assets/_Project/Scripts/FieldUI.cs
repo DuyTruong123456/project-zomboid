@@ -246,6 +246,11 @@ namespace Greywood
                 var p=ScreenPoint(view.WorldToScreenPoint(new Vector3(game.X,FloorHeight+.85f,game.Z)+AimDirection*2.2f));
                 Circle(new Rect(p.x-7,p.y-7,14,14),Tint(Ivory));Circle(new Rect(p.x-4,p.y-4,8,8),Tint(Coal));
             }
+            if(!context&&prefs.infectedCaptions&&sounds.InfectedCaption.Length>0)
+            {
+                Panel(new Rect(w/2-190,518,380,33),ink);
+                Text(w/2-185,518,370,"["+Tr(sounds.InfectedCaption)+"]",17,Ivory,33,TextAnchor.MiddleCenter,localize:false);
+            }
             if(game.WatchProgress>0)
             {
                 Panel(new Rect(w/2-180,560,360,52),ink);

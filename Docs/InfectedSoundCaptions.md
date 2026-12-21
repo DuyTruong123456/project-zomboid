@@ -1,0 +1,2 @@
+# Optional infected sound captions
+Audio settings enable an English/Vietnamese caption for an accepted, sufficiently audible prior infected sound. The existing physical acoustic filter, bounded source scheduler and voice pool still determine what can be heard. The optional caption path works with muted effects, but never discloses exact coordinates, counts, unseen intent, hidden targets or separate floors. One prioritized descriptive sound label expires after 1.7 real seconds and clears when paused. Default is off; original audio and game behavior are unchanged.

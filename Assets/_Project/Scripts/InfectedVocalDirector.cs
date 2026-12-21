@@ -12,6 +12,32 @@ namespace Greywood
         {Id=id;Cue=cue;Take=take;Priority=priority;X=x;Z=z;Y=y;Pitch=pitch;Gain=gain;}
         public string Family=>Cue.ToString().ToLowerInvariant();
     }
+    // Optional accessibility caption for a real accepted sound. It contains
+    // no exact distance, count, position, unseen intent or hidden actor data.
+    public sealed class InfectedCaptionState
+    {
+        public const float MinimumGain=.12f,DisplaySeconds=1.7f;
+        float remaining;int priority;
+        public string Label{get;private set;}="";
+        public static string SoundLabel(InfectedVocal cue)=>cue switch {
+            InfectedVocal.Idle=>"Low moan",InfectedVocal.Noticed=>"Agitated rasp",
+            InfectedVocal.Pursuit=>"Rough growl",InfectedVocal.Attack=>"Sharp snarl",
+            InfectedVocal.Hurt=>"Harsh groan",InfectedVocal.Collapse=>"Heavy thud",
+            InfectedVocal.Listen=>"Quiet raspy breath",InfectedVocal.Caller=>"Piercing infected cry",
+            _=>"Dragging footstep"};
+        public void Clear(){Label="";priority=0;remaining=0;}
+        public void Tick(float dt,bool active)
+        {
+            if(!active){Clear();return;}
+            if(dt>0)remaining=Math.Max(0,remaining-dt);
+            if(remaining<=0)Clear();
+        }
+        public void Accepted(InfectedVoice cue)
+        {
+            if(cue.Gain<MinimumGain||float.IsNaN(cue.Gain)||remaining>0&&cue.Priority<priority)return;
+            Label=SoundLabel(cue.Cue);priority=cue.Priority;remaining=DisplaySeconds;
+        }
+    }
     public static class InfectedVoiceIdentity
     {
         static uint Hash(int id,int salt)

@@ -8,7 +8,7 @@ namespace Greywood
     {
         [System.Serializable] sealed class Preferences
         {
-            public bool smooth=true,leftHand,contrast,compact,quietCamera,help=true,vi,spatial=true,vsync;
+            public bool smooth=true,leftHand,contrast,compact,quietCamera,help=true,vi,spatial=true,vsync,infectedCaptions;
             public float fieldZoom=5.65f,stick=90,stickX=138,stickY=638,dead=.13f,gain=1,buttons=1,alpha=.9f,offsetX,offsetY,master=.52f,effects=1,ambient=1,brightness=.22f,flash=1,type=1,ui=1,aimGain=1;
             public int shortcut,quality=1;
         }

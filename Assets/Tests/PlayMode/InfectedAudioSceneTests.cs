@@ -44,7 +44,13 @@ public sealed class InfectedAudioSceneTests
         for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
             Assert.IsNull(GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>().clip);
         sound.Effects=0;sound.TickInfected(.05f,true);Assert.AreEqual(0,sound.LastInfectedStarts.Count);
-        sound.Volume=oldVolume;sound.Effects=oldEffects;sound.Spatial=oldSpatial;sound.Attach(original);
+        // With captions enabled, the same actually accepted sources are
+        // simulated at zero audible volume; no new hidden enemy information.
+        sound.InfectedCaptions=true;sound.Attach(g);sound.Effects=0;g.Think(.05f,false);sound.TickInfected(.05f,true);
+        Assert.AreEqual("Agitated rasp",sound.InfectedCaption);Assert.AreEqual(1,sound.LastInfectedStarts.Count);
+        Assert.AreEqual(0,GameObject.Find("Infected individual voice 0").GetComponent<AudioSource>().volume);
+        sound.TickInfected(.05f,false);Assert.AreEqual("",sound.InfectedCaption);
+        sound.InfectedCaptions=false;sound.Volume=oldVolume;sound.Effects=oldEffects;sound.Spatial=oldSpatial;sound.Attach(original);
         LogAssert.NoUnexpectedReceived();
     }
 }
