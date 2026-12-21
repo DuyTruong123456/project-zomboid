@@ -97,9 +97,9 @@ namespace Greywood
             {
                 var o=OrchardTrade.Offers[i];float y=278+i*70;
                 Panel(new Rect(x+28,y-4,804,1),Tint(0x454b3b));
-                int have=game.bag.Count(o.give),left=game.TradeRemaining(i),cost=game.TradeCost(i);
+                int have=o.give==Item.Fish?game.bag.FreshFishCount(game.MealNow):game.bag.Count(o.give),left=game.TradeRemaining(i),cost=game.TradeCost(i);
                 Icon((int)o.give,x+30,y,50);Icon((int)o.get,x+345,y,50);
-                Text(x+88,y+2,244,Tr(Pack.Labels[(int)o.give])+" ×"+cost+"  /  "+Tr("Have")+" "+have,19,have>=cost?Ivory:Red);
+                Text(x+88,y+2,244,Tr(o.give==Item.Fish?"Fresh fish":Pack.Labels[(int)o.give])+" ×"+cost+"  /  "+Tr("Have")+" "+have,19,have>=cost?Ivory:Red);
                 Text(x+404,y+2,217,Tr(Pack.Labels[(int)o.get])+" ×"+o.count,19,Ivory);
                 if(left==0)Text(x+663,y+12,150,Tr("Sold out today"),17,Gold);
                 else if(Button(x+655,y,172,Tr("Exchange"),have>=cost && game.CanTrade,48,18))tradeResponse=game.Exchange(i);

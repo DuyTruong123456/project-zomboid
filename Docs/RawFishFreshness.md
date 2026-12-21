@@ -1,0 +1,15 @@
+# Raw fish freshness
+
+Actual pond catches are stamped with an individual absolute in-game deadline, six game hours from landing. This is a game tuning value, not real food safety guidance. The existing serialized 48-serving deadline array is shared with raw fish without changing item IDs or the save schema. Old unknown-age fish are stale rather than gifted a new shelf life. Existing canned food and venison are unchanged.
+
+A mixed stack shows fresh fish out of total in English/Vietnamese, and keeps the oldest fish first for generic movement, splits, drops, table placement, and storage/trunk transfer. Cooking selects the earliest fish that will stay fresh for the full preparation duration; a stale fish cannot produce a fresh meal, even with available firewood, water, or electricity. Resident cooks skip stale fish and may still prepare canned food or game meat. Rowan accepts actual fresh fish only, and displays the eligible quantity. Stale fish can be discarded by dropping it and remain stale on pickup. No refrigeration, temperature modifier, or actual food poisoning is claimed here; the existing cooked-meal lifetime applies after successful preparation.
+
+## Native verification recipe
+
+1. Start a local session in English, craft the existing fishing rig, fish at Reedwater pier, and open inventory. Raw fish has Fresh and Fresh fish 1/1; record game time and exact deadline (six in-game hours).
+2. In an isolated test session, seed a second fish with a deadline in the past (or wait while catching a later fish), then verify mixed freshness. Split, swap and merge; transfer through locker and vehicle trunk; drop, wait beyond expiry, pick up. Inventory count and individual deadline must survive. Save/load verifies bag, locker, trunk and ground metadata.
+3. On a powered microwave, try stale-only fish, expect "Need fish fresh enough to cook", no input/output change. Add a truly fresh fish in the same stack, cook, check remaining stale fish and a real fresh meal. Repeat Foxglove campfire and settlement hearth; reject soon-expiring fish before consuming fuel/clean water.
+4. Verify resident cook skips stale-only fish (with canned beans present, normal meal preparation still allowed). Rowan exchange shows fresh-fish count and rejects stale fish. Switch Vietnamese and confirm "Cá còn tươi", "Cần cá còn đủ tươi để nấu" and "Rowan cần cá còn tươi".
+5. Existing synthetic fresh meal/camp/fishing standalone smoke fixtures must use AddFish(MealNow+RawFishLifetime[, count]) rather than generic Add(Item.Fish); direct generic add deliberately preserves unknown age as stale.
+
+Tests: FishingChecks (actual timed catch, finite freshness, split/swap/copy, transfer, restore, ground, oven, hearth), FieldCampChecks (actually fueled fire refusal), OrchardTradeChecks (trade freshness), FishingTests (actual SaveSlots data roundtrip). Existing meal-freshness and nutrition fixtures have been updated to explicit fresh input. No Unity test or live build was launched from the isolated draft.

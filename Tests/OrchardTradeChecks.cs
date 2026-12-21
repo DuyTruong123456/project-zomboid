@@ -22,6 +22,10 @@ public static class OrchardTradeChecks
         Need(g.bag.Valid(),"valid full-slot pack");
         Need(g.Exchange(2)=="Pack full"&&g.bag.Count(Item.Fuel)==2&&g.TradeRemaining(2)==1,"atomic full pack");
         g.bag=original;
+        g.bag.AddFish(g.MealNow-1,2);
+        Need(g.Exchange(3)=="Rowan needs fresh fish"&&g.bag.Count(Item.Fish)==2&&g.TradeRemaining(3)==1,"no trade for spoiled fish");
+        g.bag.AddFish(g.MealNow+90,2);
+        Need(g.Exchange(3)=="Trade complete"&&g.bag.Count(Item.Fish)==2&&g.bag.FreshFishCount(g.MealNow)==0,"trade consumes genuinely fresh fish only");
         var enemy=new Infected(9999,OrchardTrade.X+1,OrchardTrade.Z+2);
         g.enemies.Add(enemy);
         Need(!g.CanTrade&&g.Exchange(1)=="Rowan is not trading right now","danger shuts trade");

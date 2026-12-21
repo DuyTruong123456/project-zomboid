@@ -6,13 +6,38 @@ public sealed class FishingTests
 {
     [Test] public void FishingStateAndRawFishPersist()
     {
-        var g=new Expedition{day=2,fishingRig=true,fishDay=2,fishCaught=1};g.bag.Add(Item.Fish);
+        var g=new Expedition{day=2,fishingRig=true,fishDay=2,fishCaught=1};g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);
         string file=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
         try
         {
             Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(g.MealNow+Expedition.RawFishLifetime,loaded.bag.FishDeadline(System.Array.FindIndex(loaded.bag.ids,i=>i==(int)Item.Fish)));
             Assert.True(loaded.fishingRig);Assert.AreEqual(1,loaded.FishRemaining);Assert.AreEqual(1,loaded.bag.Count(Item.Fish));
-            loaded.day++;Assert.AreEqual(2,loaded.FishRemaining);
+            loaded.day++;Assert.AreEqual(2,loaded.FishRemaining);Assert.Zero(loaded.bag.FreshFishCount(loaded.MealNow));
+        }
+        finally{File.Delete(file);}
+    }
+    [Test] public void MixedFreshnessSurvivesActualSaveAndGroundDrop()
+    {
+        var g=new Expedition{minutes=750,scares=false};g.Refresh(true);
+        float now=g.MealNow;
+        Assert.True(g.bag.AddFish(now-2));Assert.True(g.bag.AddFish(now+120));
+        int slot=System.Array.FindIndex(g.bag.ids,i=>i==(int)Item.Fish);
+        Assert.AreEqual("Mixed freshness",g.MealStatus(g.bag,slot));
+        Assert.True(g.bag.TransferOne(g.locker,slot));
+        Assert.True(g.bag.TransferOne(g.fleet[0].trunk,slot));
+        Assert.True(g.bag.AddFish(now+90));slot=System.Array.FindIndex(g.bag.ids,i=>i==(int)Item.Fish);
+        g.Drop(slot);
+        string file=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            Assert.AreEqual(now-2,loaded.locker.FishDeadline(System.Array.FindIndex(loaded.locker.ids,i=>i==(int)Item.Fish)));
+            Assert.AreEqual(now+120,loaded.fleet[0].trunk.FishDeadline(System.Array.FindIndex(loaded.fleet[0].trunk.ids,i=>i==(int)Item.Fish)));
+            var drop=loaded.drops.Find(o=>o.state.item==(int)Item.Fish);Assert.NotNull(drop);
+            Assert.AreEqual(now+90,drop.state.mealDeadline);
+            loaded.Advance(91);loaded.Act(drop,"Pick up");
+            Assert.AreEqual(1,loaded.bag.Count(Item.Fish));Assert.Zero(loaded.bag.FreshFishCount(loaded.MealNow));
         }
         finally{File.Delete(file);}
     }

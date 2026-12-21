@@ -8,20 +8,55 @@ namespace Greywood
         public int[] ids=new int[12],counts=new int[12];
         public int limit=24;
         public int[] wear=new int[12];
-        // Four independent serving deadlines per slot. Zero is unknown/legacy
+        // Four independent perishable deadlines per slot (meals or fish). Zero is unknown/legacy
         // and deliberately stale, never refreshed by transfers or recooking.
         public float[] mealDeadlines=new float[48];
-        public float MealDeadline(int slot)=>counts[slot]>0&&ids[slot]==(int)Item.Ration?mealDeadlines[slot*4]:0;
+        public static bool Perishable(Item item)=>item is Item.Ration or Item.Fish;
+        public float PerishableDeadline(int slot)=>counts[slot]>0&&Perishable((Item)ids[slot])?mealDeadlines[slot*4]:0;
+        public float MealDeadline(int slot)=>ids[slot]==(int)Item.Ration?PerishableDeadline(slot):0;
+        public float FishDeadline(int slot)=>ids[slot]==(int)Item.Fish?PerishableDeadline(slot):0;
+        public bool AddFish(float deadline,int n=1)=>AddCore(Item.Fish,n,ValidMealDeadline(deadline));
+        public int FreshFish(int slot,float now)=>ids[slot]==(int)Item.Fish?FreshPerishables(slot,now):0;
+        public int FreshFishCount(float now)
+        {
+            int count=0;for(int i=0;i<12;i++)count+=FreshFish(i,now);return count;
+        }
+        int OldestPerishable(Item item)
+        {
+            int slot=-1;
+            for(int i=0;i<12;i++)if(counts[i]>0&&ids[i]==(int)item&&(slot<0||PerishableDeadline(i)<PerishableDeadline(slot)))slot=i;
+            return slot;
+        }
+        public bool TakeFreshFish(float minimumDeadline,int amount=1)
+        {
+            if(amount<=0||FreshFishCount(minimumDeadline)<amount)return false;
+            while(amount-->0)
+            {
+                int best=-1,index=-1;float deadline=float.PositiveInfinity;
+                for(int i=0;i<12;i++)if(ids[i]==(int)Item.Fish)
+                    for(int j=0;j<counts[i];j++)
+                    {
+                        float d=mealDeadlines[i*4+j];
+                        if(d>minimumDeadline&&d<deadline){best=i;index=j;deadline=d;}
+                    }
+                // Remove this individual fresh fish, leaving older ones intact.
+                int offset=best*4+index;
+                Array.Copy(mealDeadlines,offset+1,mealDeadlines,offset,counts[best]-index-1);
+                mealDeadlines[best*4+--counts[best]]=0;
+            }
+            return true;
+        }
         public bool MealFresh(int slot,float now)=>MealDeadline(slot)>now;
         public int OldestMealSlot()
         {
-            int slot=-1;
-            for(int i=0;i<12;i++)if(counts[i]>0&&ids[i]==(int)Item.Ration&&(slot<0||MealDeadline(i)<MealDeadline(slot)))slot=i;
-            return slot;
+            return OldestPerishable(Item.Ration);
         }
         public int FreshMeals(int slot,float now)
         {
-            if(ids[slot]!=(int)Item.Ration)return 0;
+            return ids[slot]==(int)Item.Ration?FreshPerishables(slot,now):0;
+        }
+        int FreshPerishables(int slot,float now)
+        {
             int fresh=0;for(int i=0;i<counts[slot];i++)if(mealDeadlines[slot*4+i]>now)fresh++;
             return fresh;
         }
@@ -34,7 +69,7 @@ namespace Greywood
         public bool RemoveAt(int slot,int amount=1)
         {
             if((uint)slot>=12||amount<=0||counts[slot]<amount)return false;
-            if(ids[slot]==(int)Item.Ration)
+            if(Perishable((Item)ids[slot]))
             {
                 Array.Copy(mealDeadlines,slot*4+amount,mealDeadlines,slot*4,counts[slot]-amount);
                 Array.Clear(mealDeadlines,slot*4+counts[slot]-amount,amount);
@@ -46,7 +81,7 @@ namespace Greywood
         {
             if(to==null||to==this||(uint)slot>=12||counts[slot]==0)return false;
             var item=(Item)ids[slot];
-            if(!(item==Item.Ration?to.AddMeal(MealDeadline(slot)):to.Insert(item,wear[slot])))return false;
+            if(!(item==Item.Ration?to.AddMeal(MealDeadline(slot)):item==Item.Fish?to.AddFish(FishDeadline(slot)):to.Insert(item,wear[slot])))return false;
             return RemoveAt(slot);
         }
         public void RestoreMealDeadlines(float now)
@@ -54,11 +89,11 @@ namespace Greywood
             if(mealDeadlines==null||mealDeadlines.Length!=48)mealDeadlines=new float[48];
             for(int i=0;i<12;i++)
             {
-                int n=ids[i]==(int)Item.Ration?counts[i]:0;
+                int n=Perishable((Item)ids[i])?counts[i]:0;
                 for(int j=0;j<4;j++)
                 {
                     float value=mealDeadlines[i*4+j];
-                    mealDeadlines[i*4+j]=j<n&&value>0&&value<=now+720?value:0;
+                    mealDeadlines[i*4+j]=j<n&&value>0&&value<=now+(ids[i]==(int)Item.Fish?Expedition.RawFishLifetime:720)?value:0;
                 }
                 if(n>0)SortMeals(i);
             }
@@ -100,18 +135,18 @@ namespace Greywood
                 int amount=Math.Min(n,Stack(item)-counts[i]);
                 if(counts[i]==0){wear[i]=0;ClearMealSlot(i);}
                 ids[i]=(int)item;
-                if(item==Item.Ration)for(int j=0;j<amount;j++)mealDeadlines[i*4+counts[i]+j]=deadline;
+                if(Perishable(item))for(int j=0;j<amount;j++)mealDeadlines[i*4+counts[i]+j]=deadline;
                 counts[i]+=amount;n-=amount;
-                if(item==Item.Ration)SortMeals(i);
+                if(Perishable(item))SortMeals(i);
             }
             return true;
         }
         public bool Take(Item item,int n=1)
         {
             if(n<=0 || Count(item)<n) return false;
-            if(item==Item.Ration)
+            if(Perishable(item))
             {
-                while(n-->0)RemoveAt(OldestMealSlot());
+                while(n-->0)RemoveAt(OldestPerishable(item));
                 return true;
             }
             for(int i=0;i<12 && n>0;i++) if(ids[i]==(int)item)
@@ -136,9 +171,9 @@ namespace Greywood
             if(amount<=0)return;
             if(counts[to]==0)ClearMealSlot(to);
             wear[to]=wear[from];ids[to]=ids[from];
-            if(ids[from]==(int)Item.Ration)Array.Copy(mealDeadlines,from*4,mealDeadlines,to*4+counts[to],amount);
+            if(Perishable((Item)ids[from]))Array.Copy(mealDeadlines,from*4,mealDeadlines,to*4+counts[to],amount);
             counts[to]+=amount;RemoveAt(from,amount);
-            if(ids[to]==(int)Item.Ration)SortMeals(to);
+            if(Perishable((Item)ids[to]))SortMeals(to);
         }
         public bool Valid()
         {
@@ -201,7 +236,7 @@ namespace Greywood
         public float MealNow=>day*1440+minutes;
         public string MealStatus(Pack pack,int slot)
         {
-            int fresh=pack.FreshMeals(slot,MealNow);
+            int fresh=pack.ids[slot]==(int)Item.Fish?pack.FreshFish(slot,MealNow):pack.FreshMeals(slot,MealNow);
             return fresh==0?"Stale":fresh==pack.counts[slot]?"Fresh":"Mixed freshness";
         }
         public void Consume(Item item,int selectedSlot=-1)

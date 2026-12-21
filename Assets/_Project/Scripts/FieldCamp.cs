@@ -61,8 +61,9 @@ namespace Greywood
                 bool gameMeat=action=="Cook game";var raw=gameMeat?Item.Venison:Item.Fish;
                 if(fieldFireFuel<(gameMeat?45:36))return "Need more campfire fuel";
                 if(bag.Count(raw)<1)return gameMeat?"Need raw venison":"Need raw fish";
+                if(!gameMeat&&bag.FreshFishCount(MealNow+12)<1)return "Need fish fresh enough to cook";
                 var after=bag.Copy();
-                if(!after.Take(raw)||!after.AddMeal(MealNow+720+(gameMeat?15:12)))return "Pack full";
+                if(!(gameMeat?after.Take(raw):after.TakeFreshFish(MealNow+12))||!after.AddMeal(MealNow+720+(gameMeat?15:12)))return "Pack full";
                 bag.Apply(after);
                 Advance(gameMeat?15:12);Noise(X,Z,3,"rustle");return gameMeat?"Cooked venison meal":"Cooked fish meal";
             }

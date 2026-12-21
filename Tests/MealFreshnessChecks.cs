@@ -13,7 +13,7 @@ public static class MealFreshnessChecks
     {g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);}
     public static void Run()
     {
-        var g=Start();g.bag.AddMeal(g.MealNow+5);g.bag.Add(Item.Fish);
+        var g=Start();g.bag.AddMeal(g.MealNow+5);g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);
         var oven=g.shelter.Find(Fixture.Microwave);At(g,oven.X,oven.Z+.67f);
         g.Act(oven,"Cook fish");
         int slot=g.bag.OldestMealSlot();Need(g.bag.Count(Item.Ration)==2&&g.bag.Count(Item.Fish)==0&&g.bag.FreshMeals(slot,g.MealNow)==1,"older meal expired while real new fish cooked");
@@ -46,7 +46,7 @@ public static class MealFreshnessChecks
         original=freezer.state.mealDeadline;g.Advance(481);g.Act(freezer,"Take");
         Need(freezer.state.stock==initial-2&&freezer.state.mealDeadline==original&&g.bag.FreshMeals(g.bag.OldestMealSlot(),g.MealNow)==0,"later cache pickup cannot refresh remainder");
         g=Start();At(g,0,0);g.camp.claimed=true;g.camp.nextRaid=99;
-        g.locker.AddMeal(g.MealNow+1);g.locker.Add(Item.Fish);g.locker.Add(Item.Wood);g.camp.water=1;
+        g.locker.AddMeal(g.MealNow+1);g.locker.AddFish(g.MealNow+Expedition.RawFishLifetime);g.locker.Add(Item.Wood);g.camp.water=1;
         var hearth=new Installation{kind=Facility.Hearth,bay=0};g.camp.sites.Add(hearth);
         Need(g.ProcessFish(hearth)=="Batch started","actual batch inputs");g.Advance(20);
         slot=g.locker.OldestMealSlot();Need(g.locker.Count(Item.Ration)==3&&g.locker.FreshMeals(slot,g.MealNow)==2,"batch ages independent of old locker meal");

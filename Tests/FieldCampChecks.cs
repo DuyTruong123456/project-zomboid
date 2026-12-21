@@ -16,7 +16,10 @@ public static class FieldCampChecks
         Need(g.CanUseFieldFire&&g.FieldFirePrompt.Contains("Use"),"reachable ring");
         Need(g.TendFieldFire("Add fuel")=="Need one plank","no free fuel");
         g.bag.Add(Item.Wood,2);Need(g.TendFieldFire("Add fuel")=="Campfire lit"&&g.fieldFireFuel==120&&g.bag.Count(Item.Wood)==1,"actual plank");
-        g.bag.Add(Item.Fish);Need(g.TendFieldFire("Cook fish")=="Cooked fish meal"&&g.bag.Count(Item.Ration)==1&&g.bag.Count(Item.Fish)==0,"raw fish cooks outdoors");
+        g.bag.AddFish(g.MealNow-1);g.bag.AddFish(g.MealNow+9);
+        Need(g.TendFieldFire("Cook fish")=="Need fish fresh enough to cook"&&g.fieldFireFuel==120&&g.bag.Count(Item.Fish)==2,"spoiled and soon spoiled fish cannot freshen on fire");
+        g.bag.Take(Item.Fish,2);
+        g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);Need(g.TendFieldFire("Cook fish")=="Cooked fish meal"&&g.bag.Count(Item.Ration)==1&&g.bag.Count(Item.Fish)==0,"raw fish cooks outdoors");
         Need(g.fieldFireFuel<120&&g.fieldFireFuel>90,"elapsed fire fuel");
         g.wetness=70;g.chill=75;Need(g.TendFieldFire("Warm up")=="Warmed by campfire"&&g.wetness<45&&g.chill<50,"warm and dry");
         g.minutes=1100;Need(g.Raining,"rain test day and clock");

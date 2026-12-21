@@ -271,3 +271,6 @@ Prior verified milestones and backups: [GreywoodRoadmap](GreywoodRoadmap.md).
 
 - 27 original reproducible mono clips across nine real states: idle, listening, noticing, pursuit, attack, injury, collapse, Caller and movement. Stable identity-specific pitch, cadence and variations; positional scene sources follow actual infected with wall/floor/weather attenuation, pause/volume controls, bounded 24 tracked and six active voices.
 - Real source data independently decoded, 27 imported PCM clips and actual scene source position/pitch/gain verified, real native approach/chase/attack audio and pause checked. No subjective listening claim. Corrected a legacy test to assert 16 original plus six new bounded voice sources; original failure retained. Combined fully verified Living Threats release below.
+
+## 2026-12-22 — Individual raw fish freshness (verified source batch)
+Actual caught fish have six game-hours of raw freshness, separate saved deadlines retained through inventory, trunk, locker, split, merge and drop. Spoiled or soon-expiring fish cannot become fresh meals; actual field fires, ovens, resident cooks and trade respect expiry. Bilingual mixed freshness and stale cooking refusal verified. Old unknown-age fish remain stale. Combined fully verified Living Threats release below.

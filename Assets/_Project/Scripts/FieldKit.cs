@@ -160,7 +160,7 @@ namespace Greywood
                 Icon(id,x,544,83);
                 Text(x+97,542,471,Tr(Pack.Labels[id])+"   × "+pack.counts[detail]+"    /    "+Pack.Weight[id]+" "+Tr("kg each    /    1 slot"),18,Gold);
                 Text(x+97,572,488,Tr(ItemCatalog.Notes[id])+(slot==5?"   /   "+Weapon.For(item).power+" hit   •   "+Weapon.For(item).reach+" m":""),15);
-                Text(x+97,599,482,item==Item.Ration?Tr(game.MealStatus(pack,detail))+"   •   "+Tr("Fresh servings")+" "+pack.FreshMeals(detail,game.MealNow)+"/"+pack.counts[detail]:Tr("Condition")+" "+(100-pack.wear[detail])+"%   •   "+Tr("Stack limit")+" "+Pack.Stack(item),15,Green);
+                Text(x+97,599,482,Pack.Perishable(item)?Tr(game.MealStatus(pack,detail))+"   •   "+Tr(item==Item.Fish?"Fresh fish":"Fresh servings")+" "+(item==Item.Fish?pack.FreshFish(detail,game.MealNow):pack.FreshMeals(detail,game.MealNow))+"/"+pack.counts[detail]:Tr("Condition")+" "+(100-pack.wear[detail])+"%   •   "+Tr("Stack limit")+" "+Pack.Stack(item),15,Green);
                 if(selected>=0 && !storage)
                 {
                     bool usable=item is Item.Food or Item.Water or Item.Kit or Item.Bandage or Item.Antiseptic or Item.Ammo or Item.RifleAmmo or Item.Rifle or Item.SignalCharge or Item.Ration or Item.Journal or Item.Cell or Item.Apple;

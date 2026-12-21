@@ -4,6 +4,7 @@ namespace Greywood
 {
     public sealed partial class Expedition
     {
+        public const float RawFishLifetime=360;
         public bool fishingRig;
         public int fishDay,fishCaught;
         public int FishRemaining=>fishDay==day?Math.Max(0,2-fishCaught):2;
@@ -24,7 +25,7 @@ namespace Greywood
         void LandFish()
         {
             if(FishRemaining<=0){Tell("Fish scarce • try tomorrow");return;}
-            if(!bag.Add(Item.Fish)){Tell("Pack full • fish released");return;}
+            if(!bag.AddFish(MealNow+RawFishLifetime)){Tell("Pack full • fish released");return;}
             if(fishDay!=day){fishCaught=0;fishDay=day;}
             fishCaught++;GainSkill(PlayerSkill.Trailcraft,1);
             Noise(X,Z,4,"splash");Tell("Caught a fish • cook it before eating");
@@ -32,15 +33,18 @@ namespace Greywood
         void CookCaughtFish(Fitting o)
         {
             if(!o.house.Power){Tell("Need electricity");return;}
-            if(bag.Count(Item.Fish)<1 || !bag.AddMeal(MealNow+730)){Tell("Need raw fish and a free slot");return;}
-            bag.Take(Item.Fish);Advance(10);
+            if(bag.FreshFishCount(MealNow+10)<1){Tell("Need fish fresh enough to cook");return;}
+            var after=bag.Copy();
+            if(!after.TakeFreshFish(MealNow+10)||!after.AddMeal(MealNow+730)){Tell("Need raw fish and a free slot");return;}
+            bag.Apply(after);Advance(10);
             Noise(o.X,o.Z,5,"knock");Tell("Cooked fish meal");
         }
         public string ProcessFish(Installation s)
         {
             if(s==null||s.kind!=Facility.Hearth||!s.Ready||s.processing>0||!Current.sites.Contains(s))return "Station unavailable";
-            if(Current.water<1||Stores.Count(Item.Fish)<1||!Pay(Item.Wood,1))return "Need raw fish in locker, clean water and wood";
-            Current.water--;Stores.Take(Item.Fish);s.recipe=2;s.processing=15f/s.rank;
+            if(Stores.FreshFishCount(MealNow+15f/s.rank)<1)return "Need fish fresh enough to cook";
+            if(Current.water<1||!Pay(Item.Wood,1))return "Need raw fish in locker, clean water and wood";
+            Current.water--;Stores.TakeFreshFish(MealNow+15f/s.rank);s.recipe=2;s.processing=15f/s.rank;
             return "Batch started";
         }
     }

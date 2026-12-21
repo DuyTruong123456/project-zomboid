@@ -10,6 +10,7 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool rawFishFreshnessSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-rawFishFreshnessSmoke");
             bool infectedVocalSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-infectedVocalSmoke");
             bool fortAshfallSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fortAshfallSmoke");
             bool infectedModelDiversitySmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-infectedModelDiversitySmoke");
@@ -154,7 +155,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -190,6 +191,34 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(rawFishFreshnessSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Raw fish freshness smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();g.camp.nextRaid=99;
+                var oven=g.shelter.Find(Fixture.Microwave);g.X=g.CameraX=oven.X;g.Z=g.CameraZ=oven.Z+.67f;g.Refresh(true);g.Travel(0);Enter(g);
+                float oldDeadline=g.MealNow+2;Require(g.bag.AddFish(oldDeadline),"first raw fish");
+                g.Advance(3);Require(g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime),"second fresh raw fish");
+                int fishSlot=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
+                Require(g.MealStatus(g.bag,fishSlot)=="Mixed freshness"&&g.bag.FreshFish(fishSlot,g.MealNow)==1,"mixed same-slot raw fish");
+                Show(ScreenMode.Pack);selected=fishSlot;yield return Capture("RawFishMixedFreshness",.12f);
+                bool old=prefs.vi;prefs.vi=true;yield return Capture("RawFishMixedVietnamese",.12f);prefs.vi=old;Show(ScreenMode.Play);
+                string path=Path.Combine(output,"raw-fish-freshness-smoke-save.json");
+                try
+                {
+                    Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.bag.FishDeadline(fishSlot)==oldDeadline&&copy.bag.FreshFish(fishSlot,copy.MealNow)==1,"actual save keeps separate deadlines");
+                }finally{if(File.Exists(path))File.Delete(path);}
+                Require(g.bag.TransferOne(g.locker,fishSlot)&&g.locker.FishDeadline(System.Array.FindIndex(g.locker.ids,id=>id==(int)Item.Fish))==oldDeadline,"locker takes oldest exact fish");
+                int lockerSlot=System.Array.FindIndex(g.locker.ids,id=>id==(int)Item.Fish);
+                Require(g.locker.TransferOne(g.bag,lockerSlot)&&g.bag.FishDeadline(fishSlot)==oldDeadline,"merge never refreshes");
+                g.Drop(fishSlot);var drop=g.drops.Find(o=>o.state.item==(int)Item.Fish);
+                Require(drop!=null&&drop.state.mealDeadline==oldDeadline,"raw fish physical ground deadline");g.Act(drop,"Pick up");
+                int meals=g.bag.Count(Item.Ration);g.Act(oven,"Cook fish");
+                Require(g.bag.Count(Item.Ration)==meals+1&&g.bag.Count(Item.Fish)==1&&g.bag.FreshFishCount(g.MealNow)==0,"actual oven cooks only fresh fish");
+                g.Act(oven,"Cook fish");Require(g.bag.Count(Item.Ration)==meals+1&&g.bag.Count(Item.Fish)==1&&g.notice=="Need fish fresh enough to cook","stale fish cannot produce a new meal");
+                yield return Capture("RawFishStaleCookingRefused",.12f);
+                Debug.Log("Raw fish freshness smoke PASS: mixed age and Vietnamese, actual save/locker/drop, fresh cooking and stale refusal");inRun=false;Application.Quit();yield break;
             }
             if(infectedVocalSmoke)
             {
@@ -792,7 +821,7 @@ namespace Greywood
                 var g=new Expedition{scares=false,silence=999,minutes=740};
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.Progress();}
                 for(int i=0;i<6;i++)At((i%3-1)*60,(i/3-1)*60);int avail=g.SkillPointsAvailable;Require(avail>=3&&g.TrainTalent(TalentPath.Nutrition)&&g.SkillPointsAvailable==avail-3&&g.FreshMealHungerRelief==71,"actual earned finite rank purchase");
-                At(0,0);g.bag.Add(Item.Fish);var oven=g.shelter.Find(Fixture.Microwave);At(oven.X,oven.Z+.67f);g.Act(oven,"Cook fish");
+                At(0,0);g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);var oven=g.shelter.Find(Fixture.Microwave);At(oven.X,oven.Z+.67f);g.Act(oven,"Cook fish");
                 Require(g.bag.Count(Item.Fish)==0&&g.bag.Count(Item.Ration)==1&&g.bag.MealFresh(g.bag.OldestMealSlot(),g.MealNow),"actual finite fresh meal");g.hunger=95;g.Consume(Item.Ration);Require(g.hunger==24&&g.bag.Count(Item.Ration)==0,"genuine purchased fresh meal benefit");
                 g.bag.AddMeal(g.MealNow+1);g.Advance(2);g.hunger=95;g.Consume(Item.Ration);Require(g.hunger==76,"stale unchanged");g.hunger=24;
                 Enter(g);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record key");skillsOpen=true;yield return null;specializationsOpen=true;pointLedgerOpen=false;bool old=prefs.vi;prefs.vi=true;yield return Capture("NutritionSpecializationVI",.12f);pointLedgerOpen=true;ledgerSpentOpen=true;yield return Capture("NutritionSpentLedgerVI",.12f);prefs.vi=old;
@@ -1344,7 +1373,7 @@ namespace Greywood
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Meal freshness smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
-                g.bag.AddMeal(g.MealNow+5);g.bag.Add(Item.Fish);var oven=g.shelter.Find(Fixture.Microwave);
+                g.bag.AddMeal(g.MealNow+5);g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);var oven=g.shelter.Find(Fixture.Microwave);
                 g.X=g.CameraX=oven.X;g.Z=g.CameraZ=oven.Z+.67f;g.Refresh(true);g.Travel(0);Enter(g);
                 g.Act(oven,"Cook fish");int mealSlot=g.bag.OldestMealSlot();
                 Require(g.bag.Count(Item.Ration)==2&&g.bag.Count(Item.Fish)==0&&g.bag.FreshMeals(mealSlot,g.MealNow)==1&&g.MealStatus(g.bag,mealSlot)=="Mixed freshness","old meal expires but real new cooked fish stays fresh");
@@ -2774,7 +2803,7 @@ namespace Greywood
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=1200,fatigue=65,wetness=70,chill=70};
                 g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
-                g.bag.Add(Item.Wood);g.bag.Add(Item.Fish);
+                g.bag.Add(Item.Wood);g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);
                 void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
                 Stand(Foxglove.RingX,Foxglove.RingZ+1.2f);Enter(g);zoom=5.7f;g.noticeTime=0;
                 yield return KeyTap(Key.E);Require(mode==ScreenMode.FieldFire,"actual E opens campfire controls");
@@ -2803,7 +2832,7 @@ namespace Greywood
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750};
                 g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
-                g.bag.Add(Item.Parts,2);g.bag.Add(Item.Wood);g.bag.Add(Item.Fuel);g.bag.Add(Item.Fish,2);
+                g.bag.Add(Item.Parts,2);g.bag.Add(Item.Wood);g.bag.Add(Item.Fuel);g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime,2);
                 void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.revision++;g.Plant();}
                 Stand(OrchardTrade.X,OrchardTrade.Z-16);Stand(OrchardTrade.X-1.65f,OrchardTrade.Z);
                 Enter(g);zoom=5.5f;g.noticeTime=0;yield return Capture("OrchardStall",.18f);
@@ -2850,7 +2879,7 @@ namespace Greywood
                 yield return Capture("FishingCaught",.10f);
                 Show(ScreenMode.Pack);
                 selected=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
-                Require(selected>=0&&catalog.icons[(int)Item.Fish]!=null,"real inventory fish icon");
+                Require(selected>=0&&catalog.icons[(int)Item.Fish]!=null&&g.bag.FishDeadline(selected)>g.MealNow+350,"real inventory fish icon and six-hour catch deadline");
                 yield return Capture("FishInventory",.25f);
                 Show(ScreenMode.Play);int slot=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
                 g.Drop(slot);yield return Capture("FishGroundModel",.18f);

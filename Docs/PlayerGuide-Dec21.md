@@ -99,3 +99,6 @@ Southwest of the county in Briar farms, the new compound has an evacuation check
 
 ### Listen to the infected
 Individual nearby infected now sound different through their own pitch, breath cadence, movement, approach, attack, injury and collapse. Walls and floors affect audibility; crowds use a bounded priority pool so the closest threatening cues remain distinguishable. Effects volume and spatial sound settings still apply.
+
+### Raw fish freshness
+Raw fish spoil six game-hours after catching them. A mixed stack can contain both fresh and stale fish. Cook or barter eligible fish before they spoil; transfers and picking up an old fish no longer renew the age. Inspect the exact freshness count in your pack.

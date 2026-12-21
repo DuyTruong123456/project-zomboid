@@ -26,7 +26,7 @@ public sealed class NutritionTalentTests
                 Assert.AreEqual(cost,g.SkillPointCost(TalentPath.Nutrition));Assert.True(g.TrainTalent(TalentPath.Nutrition));
                 Assert.AreEqual(before-cost,g.SkillPointsAvailable);Assert.True(xp.SequenceEqual(g.skillExperience));
             }
-            At(g,0,0);Assert.True(g.bag.Add(Item.Fish));
+            At(g,0,0);Assert.True(g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime));
             var oven=g.shelter.Find(Fixture.Microwave);At(g,oven.X,oven.Z+.67f);
             g.Act(oven,"Cook fish");
             Assert.AreEqual(0,g.bag.Count(Item.Fish));Assert.AreEqual(1,g.bag.Count(Item.Ration));

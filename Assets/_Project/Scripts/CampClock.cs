@@ -12,7 +12,7 @@ namespace Greywood
                 Duty.Mechanic=>s.hp<s.MaxHealth && Stores.Count(Item.Parts)>0,
                 Duty.Farmer=>s.Ready && s.kind==Facility.Garden && (s.Stage==5 || s.crop<0 && camp.seeds>0 || s.wet<28 && Current.raw>0),
                 Duty.Water=>s.Ready && s.processing<=0 && Current.raw>=2 && Current.water+2<=Current.Tank && (s.kind==Facility.Filter || s.kind==Facility.Hearth && Stores.Count(Item.Wood)>0),
-                Duty.Cook=>s.Ready && s.kind==Facility.Hearth && s.processing<=0 && Current.water>0 && (Stores.Count(Item.Food)>0 || Stores.Count(Item.Fish)>0 || Stores.Count(Item.Venison)>0) && Stores.Count(Item.Wood)>0,
+                Duty.Cook=>s.Ready && s.kind==Facility.Hearth && s.processing<=0 && Current.water>0 && (Stores.Count(Item.Food)>0 || Stores.FreshFishCount(MealNow+15f/s.rank)>0 || Stores.Count(Item.Venison)>0) && Stores.Count(Item.Wood)>0,
                 Duty.Medic=>s.Ready && s.kind==Facility.Infirmary && TriagePatient(s,false)!=null,
                 _=>false};
         }
@@ -76,7 +76,7 @@ namespace Greywood
                     if(s==null){int before=Current.raw;Current.raw=Math.Min(Current.Tank,Current.raw+2);p.activity="Collected 2 L";worked=Current.raw>before;}
                     else{p.activity=Process(s);worked=p.activity=="Batch started";}
                     break;
-                case Duty.Cook:worked=(Stores.Count(Item.Venison)>0?ProcessVenison(s):Stores.Count(Item.Fish)>0?ProcessFish(s):Process(s,true))=="Batch started";break;
+                case Duty.Cook:worked=(Stores.Count(Item.Venison)>0?ProcessVenison(s):Stores.FreshFishCount(MealNow+15f/s.rank)>0?ProcessFish(s):Process(s,true))=="Batch started";break;
                 case Duty.Medic:
                     var patient=TriagePatient(s,!remote);
                     worked=TreatTriagePatient(p,patient);

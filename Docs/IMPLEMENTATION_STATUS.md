@@ -88,3 +88,6 @@ Actual seven alternate individual infected models in four existing kinds, stable
 
 ### Individual infected audio (verified source batch)
 27 original authored procedural PCM clips, 9 actual states, six bounded positional sources, stable individual pitch/cadence, actual perception/occlusion and audio settings. Actual Unity clip/source and standalone approach/attack/pause checks passed as part of combined release.
+
+### Raw fish freshness (verified source batch)
+Real catch stamps an individual deadline, movement and save preserve age, actual cooking and trade require eligible fish. Existing prepared-meal rules preserved. Bilingual pack and real native save/locker/drop/oven verified.

@@ -17,7 +17,7 @@ namespace Greywood
             if(Button(x+28,366,324,Tr("Add fuel")+"  •  "+Tr("Plank")+" ×1",game.bag.Count(Item.Wood)>0 && game.fieldFireFuel<=120,53,18))fireResponse=game.TendFieldFire("Add fuel");
             if(Button(x+368,366,322,Tr("Warm up"),game.fieldFireFuel>=45,53,18))fireResponse=game.TendFieldFire("Warm up");
             bool venison=game.bag.Count(Item.Venison)>0;
-            if(Button(x+28,432,324,Tr("Cook fish")+"  •  ×"+game.bag.Count(Item.Fish),game.fieldFireFuel>=36&&game.bag.Count(Item.Fish)>0,53,18))fireResponse=game.TendFieldFire("Cook fish");
+            if(Button(x+28,432,324,Tr("Cook fish")+"  •  ×"+game.bag.FreshFishCount(game.MealNow+12),game.fieldFireFuel>=36&&game.bag.FreshFishCount(game.MealNow+12)>0,53,18))fireResponse=game.TendFieldFire("Cook fish");
             if(venison)
             {
                 if(Button(x+368,432,322,"Cook venison  •  ×"+game.bag.Count(Item.Venison),game.fieldFireFuel>=45,53,18))fireResponse=game.TendFieldFire("Cook game");

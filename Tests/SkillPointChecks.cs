@@ -98,7 +98,7 @@ public static class SkillPointChecks
         int[] nutritionXP=(int[])nutrition.skillExperience.Clone();
         float EatActualFreshMeal(Expedition run)
         {
-            At(run,0,0);Need(run.bag.Add(Item.Fish),"fish to actually cook");
+            At(run,0,0);Need(run.bag.AddFish(run.MealNow+Expedition.RawFishLifetime),"fish to actually cook");
             var oven=run.shelter.Find(Fixture.Microwave);At(run,oven.X,oven.Z+.67f);
             int servings=run.bag.Count(Item.Ration);run.Act(oven,"Cook fish");
             Need(run.bag.Count(Item.Ration)==servings+1&&run.bag.Count(Item.Fish)==0,"one real fish became one cooked meal");

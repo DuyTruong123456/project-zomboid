@@ -103,9 +103,10 @@ namespace Greywood
             var offer=OrchardTrade.Offers[id];
             int cost=TradeCost(id);
             if(bag.Count(offer.give)<cost)return "Not enough supplies";
+            if(offer.give==Item.Fish&&bag.FreshFishCount(MealNow)<cost)return "Rowan needs fresh fish";
             // Stage the trade in a private copy first; failed trades do not reorder or lose items.
             var after=TradePack();
-            if(!after.Take(offer.give,cost)||!after.Add(offer.get,offer.count))return "Pack full";
+            if(!(offer.give==Item.Fish?after.TakeFreshFish(MealNow,cost):after.Take(offer.give,cost))||!after.Add(offer.get,offer.count))return "Pack full";
             CommitTrade(after);
             if(tradeDay!=day){tradeDay=day;tradeMask=0;}
             tradeMask|=1<<id;TrustFromTrade();Noise(X,Z,3,"rustle");Tell("Trade complete");return "Trade complete";

@@ -144,7 +144,7 @@ namespace Greywood
             {
                 if(c!=null&&c.boarded&&c.barricadeIntegrity==0)c.barricadeIntegrity=100;
                 if(c==null || c.barricadeIntegrity<0||c.barricadeIntegrity>100 || !ids.Add(c.id) || c.stock<0 || c.stock>12 || c.item<0 || c.item>=Pack.Labels.Length || c.condition<0 || c.condition>100 || !(Math.Abs(c.x)<=County.Edge && Math.Abs(c.z)<=County.Edge)) return false;
-                if(!(c.mealDeadline>=-1&&c.mealDeadline<=MealNow+720))c.mealDeadline=-1;
+                if(!(c.mealDeadline>=-1&&c.mealDeadline<=MealNow+(c.item==(int)Item.Fish?RawFishLifetime:720)))c.mealDeadline=-1;
                 if(c.id>=100000)
                 {
                     if(c.id>=nextDrop) return false;
@@ -302,7 +302,7 @@ namespace Greywood
         public void Drop(int slot)
         {
             if(slot<0 || bag.counts[slot]==0) return;
-            var c=new Change{id=nextDrop++,level=level,x=X,z=Z,item=bag.ids[slot],condition=100-bag.wear[slot],stock=1,mealDeadline=bag.ids[slot]==(int)Item.Ration?(bag.MealDeadline(slot)==0?-1:bag.MealDeadline(slot)):0};
+            var c=new Change{id=nextDrop++,level=level,x=X,z=Z,item=bag.ids[slot],condition=100-bag.wear[slot],stock=1,mealDeadline=Pack.Perishable((Item)bag.ids[slot])?(bag.PerishableDeadline(slot)==0?-1:bag.PerishableDeadline(slot)):0};
             bag.RemoveAt(slot);changes.Add(c);drops.Add(new Fitting{id=c.id,state=c,kind=Fixture.Drop});
             revision++;Refresh(true);Tell("Dropped "+Pack.Labels[c.item]);
         }
@@ -340,7 +340,7 @@ namespace Greywood
                         Fixture.Bath=>"A ring of mud. Someone washed boots here.",Fixture.Toilet=>"The tank is dry.",Fixture.Washer=>"A uniform is trapped behind the glass.",
                         _=>h.clue});LogEntry(notice);return;
                 case "Pick up":
-                    if(!((Item)s.item==Item.Ration?bag.AddMeal(s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
+                    if(!((Item)s.item==Item.Ration?bag.AddMeal(s.mealDeadline):(Item)s.item==Item.Fish?bag.AddFish(s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
                     changes.Remove(s);drops.Remove(o);s.removed=true;revision++;Refresh(true);return;
                 case "Search":
                     period=remaining=SearchTime(o.kind)*SearchDurationMultiplier;searching=o;Noise(o.X,o.Z,o.kind is Fixture.Wardrobe or Fixture.Bookcase or Fixture.Box?9:6,"rustle");return;
@@ -349,12 +349,12 @@ namespace Greywood
                     // Original sealed cache meals begin aging on first successful
                     // opening; placed or dropped unknown-age meals stay stale.
                     float deadline=s.mealDeadline==0&&o.kind!=Fixture.Table?MealNow+480:s.mealDeadline;
-                    if(s.stock<=0 || !(loot==Item.Ration?bag.AddMeal(deadline):bag.Insert(loot,100-s.condition))){Tell("Pack full");return;}
+                    if(s.stock<=0 || !(loot==Item.Ration?bag.AddMeal(deadline):loot==Item.Fish?bag.AddFish(s.mealDeadline):bag.Insert(loot,100-s.condition))){Tell("Pack full");return;}
                     if(loot==Item.Ration)s.mealDeadline=deadline==0?-1:deadline;
                     s.stock--;IrisAuditTake(o);RainMissionTake(o);PersonalStoryTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
                 case "Place":
                     if(slot<0 || bag.counts[slot]==0){Tell("Select an item to place");return;}
-                    s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;s.mealDeadline=s.item==(int)Item.Ration?(bag.MealDeadline(slot)==0?-1:bag.MealDeadline(slot)):0;bag.RemoveAt(slot);break;
+                    s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;s.mealDeadline=Pack.Perishable((Item)s.item)?(bag.PerishableDeadline(slot)==0?-1:bag.PerishableDeadline(slot)):0;bag.RemoveAt(slot);break;
                 case "Lock":case "Unlock":s.locked=!s.locked;break;
                 case "Open":case "Close":
                     if(s.open && o.Passage && Busy(o.Bounds)){Tell("Clear the opening");return;}
