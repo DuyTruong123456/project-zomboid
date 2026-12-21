@@ -50,6 +50,7 @@ namespace Greywood
                 var crate=Part(names[i],PrimitiveType.Cube,x,1.02f,z0,.34f,.26f,.45f,RainMaterial(names[i],colors[i],.2f));
                 c.tradeStock[i]=crate;
             }
+            c.henPen=BuildHenPen(root);
             c.appleFruits=new Transform[OrchardFruit.Count][];
             for(int i=0;i<OrchardFruit.Count;i++)
             {
@@ -72,6 +73,7 @@ namespace Greywood
         }
         void OrchardScene(Chunk c)
         {
+            PresentHenPen(c.henPen);
             if(c.appleFruits!=null)for(int i=0;i<c.appleFruits.Length;i++)foreach(var f in c.appleFruits[i])if(f)f.gameObject.SetActive(game.AppleAvailable(i));
             if(c.tradeStock==null)return;
             for(int i=0;i<c.tradeStock.Length;i++)if(c.tradeStock[i])c.tradeStock[i].gameObject.SetActive(game.TradeRemaining(i)>0);

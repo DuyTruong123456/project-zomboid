@@ -237,7 +237,7 @@ namespace Greywood
                 foreach(var site in camp.sites)obstacles.Add(site.Bounds);
                 foreach(var b in outposts)foreach(var site in b.sites)if(Range(site.X,site.Z)<50)obstacles.Add(site.Bounds);
             }
-            RefreshCurtainScreens();ReedwaterBlocks();RailYardBlocks();TradeBlocks();
+            RefreshCurtainScreens();ReedwaterBlocks();RailYardBlocks();TradeBlocks();HenBlocks();
             foreach(var o in drops) if(o.state.level==level && Range(o.X,o.Z)<16) local.Add(o);
             Array.Clear(passable,0,Cells);
         }
@@ -274,7 +274,7 @@ namespace Greywood
                 if(scares && inside.Split)CheckHouse(inside);
             }
             FortTravel();ReedwaterTravel();CheckPondSurvey();HikerTravel();
-            RainbreakTravel();FoxgloveTravel();RailYardTravel();TradeTravel(dt);
+            RainbreakTravel();FoxgloveTravel();RailYardTravel();TradeTravel(dt);HenStep(dt);
             DuskWatchTravel(dt);ProcessionTravel();ShadeTravel();MireTravel();WildlifeTravel();
             ObserveExplorationSkillPoints();
             remote+=dt;

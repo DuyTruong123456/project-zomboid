@@ -1,0 +1,65 @@
+using System;
+namespace Greywood
+{
+    public static class OrchardHenChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Orchard hen: "+why);}
+        public static void Stand(Expedition g,int task)
+        {
+            var s=OrchardHen.Station(task);g.X=g.CameraX=s.x;g.Z=g.CameraZ=s.z;
+            g.Refresh(true);g.Travel(0);g.Plant();
+            Need(!g.obstacles.Exists(b=>b.Overlaps(s.x,s.z))&&g.inside==null,"actual free exterior service approach");
+        }
+        public static Expedition At(int task=OrchardHen.FeedTask)
+        {
+            var g=new Expedition{scares=false,minutes=600,silence=999,hunger=0,thirst=0};g.enemies.Clear();
+            Stand(g,task);return g;
+        }
+        static void Use(Expedition g)
+        {
+            g.Step(0,0,false,false,true,.05f);
+            Need(g.HenActionBusy,"actual E starts timed hen action");
+            for(int i=0;i<100&&g.HenActionBusy;i++)g.Step(0,0,false,false,false,.05f);
+            Need(!g.HenActionBusy,"actual timed action completes");
+        }
+        public static void Run()
+        {
+            var g=At();int apples=g.bag.Count(Item.Apple),water=g.bag.Count(Item.Water),wood=g.bag.Count(Item.Wood);
+            Need(g.henEggs==0&&g.henFeed==0&&g.henWater==0&&g.Prompt=="E   Feed hen (1 apple)","one actual persistent unfed hen, no free eggs");
+            g.Step(0,0,false,false,true,.05f);Need(!g.ForestBusy&&g.notice=="Need one apple","cannot create feed from nothing");
+            Need(g.bag.Add(Item.Apple)&&g.bag.Add(Item.Water)&&g.bag.Add(Item.Wood),"finite provision fixture");
+            float x=g.henX,z=g.henZ;Use(g);
+            Need(g.henFeed>1439&&g.bag.Count(Item.Apple)==apples&&g.henWater==0,"actual apple consumed exactly once");
+            Need(Expedition.Distance(x,z,g.henX,g.henZ)>.1f&&OrchardHen.InPen(g.henX,g.henZ),"actual hen physically moves in fenced pen");
+            Need(g.Prompt=="Hen has feed","no repeated payment while full");
+            Stand(g,OrchardHen.WaterTask);Use(g);
+            Need(g.henWater>1439&&g.bag.Count(Item.Water)==water&&g.HenCaredFor,"actual clean water consumed exactly once");
+            g.Advance(1220);Need(g.health>0&&g.henEggs==1&&g.henProgress>0&&g.henFeed<240,"timed paid feed and water produce finite single egg");
+            Stand(g,OrchardHen.CookTask);int meals=g.bag.Count(Item.Ration);
+            Need(g.Prompt=="E   Cook egg meal (1 plank)","real nest cooking access");
+            Use(g);
+            Need(g.henEggs==0&&g.bag.Count(Item.Wood)==wood&&g.bag.Count(Item.Ration)==meals+1&&g.bag.MealFresh(g.bag.OldestMealSlot(),g.MealNow),"one actual egg and plank become existing fresh prepared meal");
+            g.Step(0,0,false,false,true,.05f);Need(!g.ForestBusy&&g.bag.Count(Item.Ration)==meals+1,"empty nest cannot duplicate meal");
+            g=At();g.bag.Add(Item.Apple);
+            g.Step(0,0,false,false,true,.05f);Need(g.HenActionBusy,"actual feed action starts");
+            g.Step(1,0,false,false,false,.05f);Need(!g.HenActionBusy&&g.bag.Count(Item.Apple)==1&&g.henFeed==0,"movement interrupts with no payment");
+            g=At();g.Advance(1201);Need(g.henEggs==0&&g.henProgress==0,"unprovided hen never generates eggs");
+            g=At();g.henFeed=1440;g.Advance(1201);Need(g.henEggs==0&&g.henProgress==0,"feed alone cannot generate eggs");
+            g=At();g.bag.Add(Item.Apple);g.enemies.Add(new Infected(9930,g.X+.9f,g.Z){stagger=99});
+            g.Step(0,0,false,false,true,.05f);Need(!g.HenActionBusy&&g.henFeed==0&&g.bag.Count(Item.Apple)==1,"actual close infected prevent care");
+            g=At(OrchardHen.CookTask);g.henEggs=1;g.bag=new Pack{limit=100};
+            foreach(Item item in new[]{Item.Wood,Item.Food,Item.Water,Item.Bandage,Item.Ammo,Item.Kit,Item.Cloth,Item.Parts,Item.Herbs,Item.Radio,Item.Axe,Item.Antiseptic})
+                Need(g.bag.Add(item,item==Item.Wood?2:1),"full pack fixture");
+            Use(g);Need(g.henEggs==1&&g.bag.Count(Item.Wood)==2&&g.bag.Count(Item.Ration)==0,"full pack rejects cooking atomically");
+            g=At();g.henEggs=1;g.henProgress=1199;g.henFeed=g.henWater=1440;g.Advance(20);
+            Need(g.henEggs==2&&g.henProgress==0,"nest caps at two eggs");
+            g.Advance(40);Need(g.henEggs==2&&g.henProgress==0,"full nest never generates extra stock");
+            g.henX=float.NaN;g.henZ=100;g.henFeed=float.NaN;g.henWater=9000;g.henEggs=99;g.RestoreHen();
+            Need(g.henX==OrchardHen.X&&g.henZ==OrchardHen.Z&&g.henFeed==0&&g.henWater==1440&&g.henEggs==2,"malformed saved state bounded, single existing hen");
+            var a=At();var b=At();a.henFeed=a.henWater=b.henFeed=b.henWater=1440;
+            a.Advance(1210);for(int i=0;i<242;i++)b.Advance(5);
+            Need(a.henEggs==b.henEggs&&Math.Abs(a.henProgress-b.henProgress)<.01f&&Math.Abs(a.henWater-b.henWater)<.01f,"time skip and short clocks agree");
+            Console.WriteLine("Orchard hen: actual fenced movement, reachable E care, finite apple/water, timed capped eggs, fresh cooked meal, no repeat, cancellation/danger/full pack/restore/time skip passed");
+        }
+    }
+}

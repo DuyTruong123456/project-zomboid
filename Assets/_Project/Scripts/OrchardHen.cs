@@ -1,0 +1,122 @@
+using System;
+namespace Greywood
+{
+    public static class OrchardHen
+    {
+        public const float X=-55.5f,Z=-68f,Half=1.24f,DayCare=1440,LayMinutes=1200;
+        public const int FeedTask=120,WaterTask=121,CookTask=122;
+        public static readonly Block[] Fence={
+            new(X-Half,Z,.10f,2*Half,true),new(X+Half,Z,.10f,2*Half,true),
+            new(X,Z-Half,2*Half,.10f,true),new(X,Z+Half,2*Half,.10f,true),
+            new(X+Half+.48f,Z,.42f,.42f)};
+        public static (float x,float z) Station(int task)=>task switch {
+            FeedTask=>(X-Half-.48f,Z),WaterTask=>(X,Z-Half-.48f),
+            _=>(X+Half+1.0f,Z)};
+        public static bool Task(int id)=>id>=FeedTask&&id<=CookTask;
+        public static bool InPen(float x,float z)=>Math.Abs(x-X)<Half-.15f&&Math.Abs(z-Z)<Half-.15f;
+    }
+    public sealed partial class Expedition
+    {
+        // One actual resident hen, already present in the same orchard pen.
+        // Grazing/background water sustain her when neglected, but eggs
+        // require finite paid feed and water; no actor respawns or free yields.
+        public float henX=OrchardHen.X,henZ=OrchardHen.Z,henFeed,henWater,henProgress;
+        public int henEggs;
+        [NonSerialized] public float henFacingX=0,henFacingZ=1;
+        [NonSerialized] public bool henPecking;
+        public bool HenCaredFor=>henFeed>0&&henWater>0;
+        public bool HenActionBusy=>ForestBusy&&OrchardHen.Task(forestTask);
+        public void RestoreHen()
+        {
+            if(!OrchardHen.InPen(henX,henZ)){henX=OrchardHen.X;henZ=OrchardHen.Z;}
+            henFeed=CareValue(henFeed,OrchardHen.DayCare);henWater=CareValue(henWater,OrchardHen.DayCare);
+            henEggs=Math.Max(0,Math.Min(2,henEggs));henProgress=CareValue(henProgress,OrchardHen.LayMinutes-.01f);
+            if(henEggs==2)henProgress=0;
+        }
+        static float CareValue(float n,float max)=>float.IsNaN(n)?0:Math.Max(0,Math.Min(max,n));
+        void HenBlocks()
+        {
+            if(level==0&&Range(OrchardHen.X,OrchardHen.Z)<48)obstacles.AddRange(OrchardHen.Fence);
+        }
+        void HenClock(float amount)
+        {
+            if(amount<=0)return;
+            float productive=Math.Min(amount,Math.Min(henFeed,henWater));
+            henFeed=Math.Max(0,henFeed-amount);henWater=Math.Max(0,henWater-amount);
+            if(henEggs>=2){henProgress=0;return;}
+            henProgress+=productive;
+            while(henProgress>=OrchardHen.LayMinutes-.001f&&henEggs<2)
+            {henProgress=Math.Max(0,henProgress-OrchardHen.LayMinutes);henEggs++;}
+            if(henEggs==2)henProgress=0;
+            else henProgress=Math.Max(0,henProgress-(amount-productive)*.20f);
+        }
+        void HenStep(float dt)
+        {
+            if(dt<=0||level!=0||Range(OrchardHen.X,OrchardHen.Z)>24)return;
+            // Stable physical spot choice, no random/wildlife or enemy changes.
+            int phase=(int)(MealNow/12)%5;
+            float tx=OrchardHen.X,tz=OrchardHen.Z;
+            switch(phase)
+            {
+                case 0:tx-=.67f;break;
+                case 1:tz-=.68f;break;
+                case 2:tx+=.35f;tz+=.42f;break;
+                case 3:tx-=.32f;tz+=.58f;break;
+                default:tx+=.56f;tz-=.31f;break;
+            }
+            float dx=tx-henX,dz=tz-henZ,d=Distance(0,0,dx,dz);
+            henPecking=d<.09f;
+            if(henPecking)return;
+            henFacingX=dx/d;henFacingZ=dz/d;
+            float k=Math.Min(d,dt*.63f);
+            float x=henX+henFacingX*k,z=henZ+henFacingZ*k;
+            if(OrchardHen.InPen(x,z)&&Free(x,z)){henX=x;henZ=z;}
+        }
+        int HenNear()
+        {
+            if(level!=0||driver!=0||inside!=null||OrchardHen.InPen(X,Z)||Range(OrchardHen.X,OrchardHen.Z)>4)return 0;
+            int result=0;float best=1.17f;
+            for(int task=OrchardHen.FeedTask;task<=OrchardHen.CookTask;task++)
+            {
+                var s=OrchardHen.Station(task);float d=Range(s.x,s.z);
+                if(d<best&&Clear(X,Z,s.x,s.z)){result=task;best=d;}
+            }
+            return result;
+        }
+        bool HenSafe=>!Combat&&!LocalCampDanger(5)&&health>0;
+        string HenPrompt(int task)
+        {
+            if(!HenSafe)return "Hen pen unsafe • clear infected";
+            if(task==OrchardHen.FeedTask)return henFeed>240?"Hen has feed":"E   Feed hen (1 apple)";
+            if(task==OrchardHen.WaterTask)return henWater>240?"Hen has water":"E   Water hen (1 bottle)";
+            if(henEggs>0)return "E   Cook egg meal (1 plank)";
+            return HenCaredFor?"Hen laying • check nest tomorrow":"Hen needs apple and water to lay";
+        }
+        void StartHenAction(int task)
+        {
+            if(!HenSafe||!HenPrompt(task).StartsWith("E   ")){Tell(HenPrompt(task));return;}
+            if(task==OrchardHen.FeedTask&&bag.Count(Item.Apple)<1){Tell("Need one apple");return;}
+            if(task==OrchardHen.WaterTask&&bag.Count(Item.Water)<1){Tell("Need one water bottle");return;}
+            if(task==OrchardHen.CookTask&&bag.Count(Item.Wood)<1){Tell("Need one plank");return;}
+            forestTask=task;forestTotal=forestLeft=task==OrchardHen.CookTask?3.2f:1.6f;Plant();
+        }
+        void CompleteHenAction(int task)
+        {
+            if(!HenSafe||HenNear()!=task)return;
+            if(task==OrchardHen.FeedTask)
+            {
+                if(henFeed>240||!bag.Take(Item.Apple)){Tell("Need one apple");return;}
+                henFeed=OrchardHen.DayCare;Tell("Fed hen • one day of feed");Sound?.Invoke("rustle",X,Z);return;
+            }
+            if(task==OrchardHen.WaterTask)
+            {
+                if(henWater>240||!bag.Take(Item.Water)){Tell("Need one water bottle");return;}
+                henWater=OrchardHen.DayCare;Tell("Watered hen • one day of water");Sound?.Invoke("pour",X,Z);return;
+            }
+            if(henEggs<=0){Tell("Nest empty");return;}
+            var after=bag.Copy();
+            if(!after.Take(Item.Wood)||!after.AddMeal(MealNow+720+10)){Tell("Need one plank and pack space");return;}
+            bag.Apply(after);henEggs--;Advance(10);Noise(X,Z,3,"rustle");Tell("Cooked orchard egg meal");
+        }
+    }
+}

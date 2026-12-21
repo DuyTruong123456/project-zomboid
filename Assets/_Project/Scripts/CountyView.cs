@@ -16,6 +16,7 @@ namespace Greywood
             public Transform railLens;
             public Transform[] tradeStock;
             public Transform[][] appleFruits;
+            public HenPenRig henPen;
             public Transform chime;
             public readonly List<Transform> facade=new(),indoor=new(),steps=new(),trim=new();
             public readonly List<(Transform mask,int room)> covers=new();

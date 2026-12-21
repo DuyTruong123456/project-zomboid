@@ -17,6 +17,7 @@ namespace Greywood
             InfectedFocusChecks.Run();
             InfectedVoiceChecks.Run();
             CountySeasonChecks.Run();
+            OrchardHenChecks.Run();
             CompanionAlertChecks.Run();
             StairTrafficChecks.Run();
             RadioLureChecks.Run();
