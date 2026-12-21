@@ -79,3 +79,6 @@ The signed combined release implements original perishable venison, starter refr
 
 ## Implementation checkpoint: Shifting County
 Original season-specific agriculture, limited structural improvements, additional individual infected behavior, terrain-dependent footstep awareness, fruit perishability, six staggered residential electricity feeders, and two grounded optional stories now playable. These extend several documented gaps; the mature reference game's broader sandbox, crafting, utilities and mod/network ecosystem remain substantially larger.
+
+## Implementation checkpoint: Weathered County
+Further original gap closures: opt-in finite roaming population, partially scavenged household challenge, lower-body wound effects on real movement and stairs, finite recoverable household raw water and treatment, character surface improvements, genuine residential roof weathering and a second origin story. These are actual verified playable increments, not full parity with the reference game's broader simulation or network/mod platform.

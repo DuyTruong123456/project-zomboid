@@ -3,6 +3,11 @@ using NUnit.Framework;
 using UnityEngine;
 public sealed class BathWaterTests
 {
+    [Test] public void DynamicVietnameseReceiptDoesNotUseGenericRecoveredPrefix()
+    {
+        Assert.AreEqual("Đã lấy 2 L nước bồn tắm • chưa xử lý",FieldLocalization.Translate("Recovered raw bathwater • 2 L • untreated",true));
+        Assert.AreEqual("Đã lấy 1 L nước bồn tắm • chưa xử lý",FieldLocalization.Translate("Recovered raw bathwater • 1 L • untreated",true));
+    }
     [Test] public void FiniteRawWaterAndTreatment()=>BathWaterChecks.Run();
     [Test] public void FixtureDepletionSurvivesExistingSave()
     {

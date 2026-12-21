@@ -66,8 +66,13 @@ public sealed class ResidentialRoofSceneTests
         // Rebuild in full detail; original same palette and actual geometry.
         chunk=load.Invoke(controller,new object[]{house,true});roof=(Transform)Field(chunk,"roof");
         Assert.AreSame(panel,roof.GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials).First(m=>m.name=="ResidenceRoofPanel"));
+        var drainage=Field(chunk,"roofDrain");Assert.NotNull(drainage,"actual attached separately generated gutter");
+        var drainageMesh=(Mesh)Field(drainage,"mesh");
+        var rebuilt=roof.GetComponentsInChildren<MeshFilter>(true).Select(f=>f.sharedMesh).ToArray();
+        Assert.AreEqual(1,rebuilt.Count(m=>m==drainageMesh),"one distinct bounded decorative gutter mesh");
+        CollectionAssert.AreEquivalent(sourceMeshes,rebuilt.Where(m=>m!=drainageMesh).ToArray(),"all original imported roof meshes unchanged");
+        release.Invoke(controller,new[]{chunk});Assert.IsNull(Field(chunk,"roofDrain"),"decorative mesh detached before pool return");
         CollectionAssert.AreEquivalent(sourceMeshes,roof.GetComponentsInChildren<MeshFilter>(true).Select(f=>f.sharedMesh).ToArray());
-        release.Invoke(controller,new[]{chunk});
         var special=load.Invoke(controller,new object[]{g.ByKey(Reedwater.Cabin),false});
         Assert.IsNull(Field(special,"roofFinish"));release.Invoke(controller,new[]{special});
         // Exercise the real streamed cutaway in both exterior and interior.

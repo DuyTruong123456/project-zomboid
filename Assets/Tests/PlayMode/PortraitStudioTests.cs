@@ -43,7 +43,10 @@ public sealed class PortraitStudioTests
         var sun=(Light)t.GetField("sun",Private).GetValue(c);int sunMask=sun.cullingMask;float sunStrength=sun.intensity;
         t.GetMethod("SetPortraitCloseFill",Private).Invoke(c,new object[]{true});
         Assert.Less(fill.transform.localPosition.y,0);
-        Assert.Greater(fill.intensity,defaultFill);Assert.Less(key.intensity,defaultKey);Assert.Less(rim.intensity,defaultRim);
+        Assert.AreEqual(PortraitLightBalance.FullFill,defaultFill,.001f);
+        Assert.AreEqual(PortraitLightBalance.CloseFill,fill.intensity,.001f);Assert.Less(fill.intensity,defaultFill);
+        Assert.AreEqual(PortraitLightBalance.CloseKey,key.intensity,.001f);Assert.Less(key.intensity,defaultKey);
+        Assert.AreEqual(PortraitLightBalance.CloseRim,rim.intensity,.001f);Assert.Less(rim.intensity,defaultRim);
         Assert.AreNotEqual(defaultColor,fill.color);Assert.AreEqual(sunMask,sun.cullingMask);Assert.AreEqual(sunStrength,sun.intensity);
         foreach(var l in lights){Assert.False(l.enabled);Assert.AreEqual(1<<28,l.cullingMask);}
         economy.SetValue(c,true);

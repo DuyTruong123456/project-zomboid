@@ -629,6 +629,7 @@ namespace Greywood
             ("Field lead filed: {0} • {1} in the shelter locker","Đã nộp báo cáo: {0} • {1} trong kho nơi trú"),
             ("Recovered {0}’s courier cargo • {1}","Đã thu hồi hàng vận chuyển của {0} • {1}"),
             ("Recovered {0}'s courier cargo • {1}","Đã thu hồi hàng vận chuyển của {0} • {1}"),
+            ("Recovered raw bathwater • {0} L • untreated","Đã lấy {0} L nước bồn tắm • chưa xử lý"),
             ("Recovered {0}","Đã thu hồi {0}"),
             ("{0} • going to bunk","{0} • đang tới giường"),
             ("{0} • open entrance","{0} • mở lối vào"),

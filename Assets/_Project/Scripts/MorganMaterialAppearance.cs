@@ -6,7 +6,7 @@ namespace Greywood
     // living eyes and shared material library untouched.
     public static class MorganMaterialAppearance
     {
-        public const int SkinTone=0xcfa88f,AmberJacket=0xe1a063,Denim=0x788b94;
+        public const int SkinTone=0xd6ad96,AmberJacket=0xe1a063,Denim=0x788b94;
         public const float SkinGloss=.17f,SkinNormal=1.00f;
         public static bool Supported(string material)=>material=="Skin"||PlayerFabricAppearance.Fabric(material);
         public static int Tint(string material)=>material switch {

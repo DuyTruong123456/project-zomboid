@@ -25,6 +25,8 @@ public sealed class PlayerFabricSceneTests
             var mat=garment.sharedMaterial;var shared=mat.GetColor("_BaseColor");
             var dry=new MaterialPropertyBlock();garment.GetPropertyBlock(dry,0);
             Color baseline=dry.isEmpty?shared:dry.GetColor("_BaseColor");
+            float dryGloss=origin==SurvivorOrigin.Morgan?MorganMaterialAppearance.Gloss(mat.name,mat.GetFloat("_Smoothness")):OriginHeadAppearance.FabricGloss(mat.name,mat.GetFloat("_Smoothness"));
+            Assert.AreEqual(dryGloss,dry.isEmpty?mat.GetFloat("_Smoothness"):dry.GetFloat("_Smoothness"),.001f,"actual configured dry indexed gloss");
             var count=(int)type.GetProperty("PlayerFabricSlots").GetValue(player);Assert.Greater(count,0);
             var priorAttachments=(int)type.GetProperty("OriginAccessoryCount").GetValue(player);
             foreach(float amount in new[]{30f,85f,30f,0f})
@@ -37,12 +39,13 @@ public sealed class PlayerFabricSceneTests
                 {
                     Assert.AreEqual(dry.isEmpty,block.isEmpty);
                     Assert.AreEqual(baseline,block.isEmpty?shared:block.GetColor("_BaseColor"));
+                    Assert.AreEqual(dryGloss,block.isEmpty?mat.GetFloat("_Smoothness"):block.GetFloat("_Smoothness"),.001f,"exact indexed dry gloss restored");
                 }
                 else
                 {
                     float shade=PlayerFabricAppearance.Shade(expected,false);
                     Assert.AreEqual(new Color(baseline.r*shade,baseline.g*shade,baseline.b*shade,baseline.a),block.GetColor("_BaseColor"));
-                    Assert.AreEqual(PlayerFabricAppearance.Gloss(expected,origin==SurvivorOrigin.Morgan?mat.GetFloat("_Smoothness"):OriginHeadAppearance.FabricGloss(mat.name,mat.GetFloat("_Smoothness")),false),block.GetFloat("_Smoothness"),.001f);
+                    Assert.AreEqual(PlayerFabricAppearance.Gloss(expected,dryGloss,false),block.GetFloat("_Smoothness"),.001f);
                 }
                 Assert.AreEqual(shared,mat.GetColor("_BaseColor"));
                 Assert.AreEqual(priorAttachments,type.GetProperty("OriginAccessoryCount").GetValue(player));

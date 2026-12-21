@@ -15,7 +15,7 @@ namespace Greywood
             SurvivorOrigin.RailTechnician=>0xb7825e,
             SurvivorOrigin.ForestSurveyor=>0xe0b88c,
             SurvivorOrigin.Projectionist=>0xc9977b,
-            SurvivorOrigin.FireResponder=>0xbda18a,SurvivorOrigin.Morgan=>0xcfa88f,_=>-1};
+            SurvivorOrigin.FireResponder=>0xbda18a,SurvivorOrigin.Morgan=>0xd6ad96,_=>-1};
         public static int HairTint(SurvivorOrigin origin)=>origin switch {
             SurvivorOrigin.ClinicAide=>0x49352c,
             SurvivorOrigin.RailTechnician=>0x352e28,

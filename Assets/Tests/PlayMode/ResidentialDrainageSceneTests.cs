@@ -53,6 +53,16 @@ public sealed class ResidentialDrainageSceneTests
         economy.SetValue(controller,true);chunk=load.Invoke(controller,new object[]{house,true});
         rig=Field(chunk,"roofDrain");Assert.NotNull(rig);var economical=(Mesh)Field(rig,"mesh");Assert.Less(economical.vertexCount,full);
         release.Invoke(controller,new[]{chunk});economy.SetValue(controller,old);
+        var bell=g.ByKey(131);Assert.True(ResidentialDrainAppearance.TryLayout(bell,out var bellPlan));Assert.AreEqual(1,bellPlan.Coverage);Assert.False(bellPlan.MissingShoe);
+        chunk=load.Invoke(controller,new object[]{bell,true});rig=Field(chunk,"roofDrain");Assert.NotNull(rig);
+        root=(Transform)Field(rig,"root");renderer=root.GetComponent<MeshRenderer>();roof=(Transform)Field(chunk,"roof");
+        actualRoof=BoundsOf(roof.GetComponentsInChildren<MeshRenderer>(true).Where(r=>r!=renderer).Cast<Renderer>().ToArray());
+        walls=(IList)Field(chunk,"walls");actualWall=BoundsOf(((Transform)walls[bellPlan.Wall]).GetComponentsInChildren<MeshRenderer>(true).Cast<Renderer>().ToArray());
+        detail=renderer.bounds;string geometry=" Bell detail min="+detail.min.ToString("F3")+" max="+detail.max.ToString("F3")+" roof min="+actualRoof.min.ToString("F3")+" max="+actualRoof.max.ToString("F3")+" wall min="+actualWall.min.ToString("F3");
+        Assert.GreaterOrEqual(detail.min.x,actualRoof.min.x-.01f,geometry);Assert.LessOrEqual(detail.max.x,actualRoof.max.x+.01f,geometry);
+        Assert.GreaterOrEqual(detail.min.z,actualRoof.min.z-.25f,geometry);Assert.LessOrEqual(detail.max.z,actualWall.min.z+.04f,geometry);
+        Assert.LessOrEqual(detail.max.y,actualRoof.min.y+.14f,geometry);Assert.GreaterOrEqual(detail.min.y,bell.Elevation+.17f,geometry);
+        release.Invoke(controller,new[]{chunk});
         chunk=load.Invoke(controller,new object[]{house,false});Assert.IsNull(Field(chunk,"roofDrain"));release.Invoke(controller,new[]{chunk});
         chunk=load.Invoke(controller,new object[]{g.ByKey(Reedwater.Cabin),true});Assert.IsNull(Field(chunk,"roofDrain"));release.Invoke(controller,new[]{chunk});
         // Actual existing streaming cutaway hides roof and drainage together.

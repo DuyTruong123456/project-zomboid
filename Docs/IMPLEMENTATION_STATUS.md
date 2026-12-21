@@ -100,3 +100,6 @@ Real six-kilogram powered refrigerator, actual scheduled starter power interrupt
 
 ### Shifting County
 Actual timed seasonal crop growth, optional finite structural strengthening, individual ordinary infected attention differences, Rowan's triggered orchard meal event, individually aging apples, staggered timed ordinary home outages, terrain-sensitive footsteps and Mara's second medical story. Exact verified 445 EditMode + 49 PlayMode and 163/163 native gameplay cases on the same signed build.
+
+### Weathered County
+Real Morgan character surface/portrait refinement, opt-in actual finite roaming population, ten genuine shared weathered roof finishes, real localized injuries and limited movement effect, finite partially scavenged household challenge, Eli backup-signal story, original textured gutters/downpipes, and finite ordinary bathwater recovery and real treatment. Final 460 EditMode + 52 PlayMode and 171/171 actual native gameplay scenarios on exact signed player. Actual visual captures and all earlier test logs retained.

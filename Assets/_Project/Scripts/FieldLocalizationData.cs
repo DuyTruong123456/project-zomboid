@@ -1702,7 +1702,6 @@ namespace Greywood
             ("A tired face. Health {0} • Fatigue {1}","Gương mặt mệt mỏi. Máu {0} • Mệt {1}"),
             ("{0} draws left in the cistern","Bể nước còn {0} lần lấy"),
             ("Raw bathwater left • {0} L","Nước bồn tắm còn {0} L • chưa xử lý"),
-            ("Recovered raw bathwater • {0} L • untreated","Đã lấy {0} L nước bồn tắm • chưa xử lý"),
             ("Fuel {0} cycles","Nhiên liệu {0} chu kỳ"),
             ("+{0} planks   +{1} scrap   +{2} seeds","+{0} ván   +{1} phế liệu   +{2} hạt giống"),
             ("{0} completed","Hoàn tất {0}"),

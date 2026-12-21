@@ -299,7 +299,7 @@ namespace Greywood
                     var bounds=real[0].bounds;for(int i=1;i<real.Length;i++)bounds.Encapsulate(real[i].bounds);
                     Require(RenderBounds(c.walls[rig.layout.Wall],out var wall),"actual front wall renderer");
                     var d=rr.bounds;
-                    Require(d.min.x>=bounds.min.x-.01f&&d.max.x<=bounds.max.x+.01f&&d.min.z>=bounds.min.z-.25f&&d.max.z<=wall.min.z+.04f&&d.max.y<=bounds.min.y+.14f&&d.min.y>=h.Elevation+.17f,"actual eave and wall placement geometry "+h.id);
+                    Require(d.min.x>=bounds.min.x-.01f&&d.max.x<=bounds.max.x+.01f&&d.min.z>=bounds.min.z-.25f&&d.max.z<=wall.min.z+.04f&&d.max.y<=bounds.min.y+.14f&&d.min.y>=h.Elevation+.17f,"actual eave and wall placement geometry "+h.id+" detail min="+d.min.ToString("F3")+" max="+d.max.ToString("F3")+" roof min="+bounds.min.ToString("F3")+" max="+bounds.max.ToString("F3")+" wall min="+wall.min.ToString("F3"));
                     Require(rr.sharedMaterials[0]==art.ResidentialRoofFinish(ResidentialRoofAppearance.Key(h),true)&&rr.sharedMaterials[0].GetTexture("_BaseMap")&&rr.sharedMaterials[0].GetTexture("_BumpMap"),"actual shared textured roof metal "+h.id);
                     var screen=view.WorldToViewportPoint(d.center);Require(screen.z>0&&screen.x>.035f&&screen.x<.965f&&screen.y>.035f&&screen.y<.965f,"actual gutter inside screenshot framing "+h.id);
                     return rig;
@@ -380,6 +380,7 @@ namespace Greywood
                 Require(prop!=null&&prop.bathWater&&prop.bathWater.gameObject.activeInHierarchy&&prop.bathWater.localScale.x<width,"actual residue shrinks with paid water");
                 yield return SelectFixture(bath);prefs.vi=true;
                 Require(Tr("Recover bathwater")!="Recover bathwater"&&Tr(g.BathWaterInspect(bath))!=g.BathWaterInspect(bath),"actual Vietnamese action and remaining amount");
+                Require(Tr(g.notice)=="Đã lấy 2 L nước bồn tắm • chưa xử lý","actual fully localized recovery receipt");
                 yield return Capture("BathwaterPartialVI",.12f);
                 time=g.MealNow;yield return KeyUntil(Key.E,()=>g.camp.jug==3);
                 Require(g.camp.jug==3&&BathWater.Remaining(bath)==0&&!HasAction(bath,"Recover bathwater")&&g.MealNow-time>=3.99f&&g.bag.Count(Item.Water)==bottles,"last finite litre through actual E");
@@ -487,9 +488,9 @@ namespace Greywood
             if(ambientPopulationSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Ambient population smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Crowded;selectedOrigin=SurvivorOrigin.ClinicAide;selectedStartChallenge=StartChallenge.LeanSupplies;
+                Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Crowded;selectedOrigin=SurvivorOrigin.ClinicAide;nameField=SurvivorBackground.Name(selectedOrigin);selectedStartChallenge=StartChallenge.LeanSupplies;
                 yield return Capture("NewGameCrowdedPopulation",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("NewGameCrowdedPopulationVI",.12f);prefs.vi=old;
-                Begin();var g=game;Require(g.PopulationPreset==AmbientPopulation.Crowded&&g.Origin==SurvivorOrigin.ClinicAide&&g.StartPreset==StartChallenge.LeanSupplies,"actual independent origin, challenge and population");
+                Begin();var g=game;Require(g.PopulationPreset==AmbientPopulation.Crowded&&g.Origin==SurvivorOrigin.ClinicAide&&g.callsign==SurvivorBackground.Name(SurvivorOrigin.ClinicAide)&&g.StartPreset==StartChallenge.LeanSupplies,"actual independent origin, callsign, challenge and population");
                 Require(g.ConfiguredReserveCount(2)==12,"actual configured crowded district reserve");
                 AmbientPopulationChecks.Discover(g,2);Require(AmbientPopulationChecks.DistrictCount(g,2)==12&&g.DistrictReserveRemaining(2)==0,"actual finite first-visit crowded reserve");
                 int actors=g.enemies.Count;AmbientPopulationChecks.Discover(g,4);AmbientPopulationChecks.Discover(g,2);Require(AmbientPopulationChecks.DistrictCount(g,2)==12&&g.enemies.Count==actors,"actual revisit never duplicates reserve");

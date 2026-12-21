@@ -91,7 +91,10 @@ namespace Greywood
             }
             // Outlet and short top elbow hug the actual facade plane. Aged
             // roofs may be missing just the very bottom shoe, not an opening.
-            float pipeZ=wallZ-.047f,xp=layout.X;
+            // Keep the widest actual bracket clear of the front wall while
+            // still hugging the facade. Broad family roofs otherwise allow
+            // the transformed mesh bound to intrude slightly into the plaster.
+            float pipeZ=wallZ-.062f,xp=layout.X;
             var top=P(xp,y-.015f,z);
             var elbow=P(xp,y-.26f,z);
             var inlet=P(xp,y-.50f,pipeZ);
