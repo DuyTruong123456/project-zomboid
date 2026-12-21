@@ -63,6 +63,7 @@ namespace Greywood
             Make("rifle",.68f,83,.87f,7);Make("pulse",.94f,360,.38f,3);
             Make("chime",.94f,687,.11f,3.2f);MakeCrowCall();
             Make("door",.46f,66,.38f,6); Make("swing",.23f,170,.85f,5); Make("clatter",.52f,410,.79f,6);
+            Make("coldCough",.42f,137,.86f,5);
             Make("bite",.41f,108,.45f,4); Make("hit",.25f,79,.7f,7);
             Make("growl",1.6f,68,.23f,2);Make("shade",.86f,95,.72f,2.7f); Make("caller",1.35f,128,.31f,2.2f); Make("glass",1,1540,.74f,6);
             Make("knock",1.25f,80,.36f,7);

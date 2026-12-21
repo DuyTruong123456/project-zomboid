@@ -74,6 +74,7 @@ namespace Greywood
             }
             eventTime=Math.Max(0,eventTime-dt);
             Travel(dt);
+            if(dt>0)ExposureCough();
             if(interact) Interact();
             float magnitude=(float)Math.Sqrt(right*right+up*up);ForestTick(dt,magnitude);
             MoodIdleTick(moodSeconds,magnitude,interact);

@@ -5,6 +5,14 @@ using UnityEngine;
 
 public sealed class WeatherExposureTests
 {
+    [Test] public void ActualWinterExposureAndCough(){ExposureStrainChecks.Run();}
+    [Test] public void ExposureStrainAndCoughClockPersist()
+    {
+        var g=ExposureStrainChecks.Outside();g.exposureStrain=73;g.exposureCoughAt=g.MealNow+45;
+        string path=System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(73,copy.exposureStrain);Assert.That(copy.exposureCoughAt,Is.EqualTo(g.exposureCoughAt).Within(.001f));}
+        finally{System.IO.File.Delete(path);}
+    }
     [Test] public void ActualWinterRoomPowerAndDrafts(){ColdRoomChecks.Run();}
     [Test] public void WetnessAndChillSurviveReload()
     {

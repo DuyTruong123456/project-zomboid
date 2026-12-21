@@ -5,9 +5,15 @@ namespace Greywood
     public sealed partial class Expedition
     {
         public float wetness, chill;
+        // Original fictional exposure fatigue, distinct from infection and
+        // ordinary chill. Existing saves start neutral; severe effects require
+        // real sustained wet winter exposure rather than a single rainy step.
+        public float exposureStrain,exposureCoughAt;
+        public string ExposureState=>exposureStrain<20?"Clear":exposureStrain<45?"Exposure fatigue":exposureStrain<65?"Severe exposure fatigue":"Exposure cough";
+        public float ExposureRecovery=>1-.08f*Math.Max(0,Math.Min(55,exposureStrain-45))/55;
         public string WetState=>wetness<15?"Dry":wetness<55?"Damp":"Soaked";
         public string ChillState=>chill<35?"Comfortable":chill<65?"Cold":"Shivering";
-        public float WeatherRecovery=>1-Math.Max(0,chill-25)*.0055f;
+        public float WeatherRecovery=>(1-Math.Max(0,chill-25)*.0055f)*ExposureRecovery;
 
         public bool RainCover
         {
@@ -25,7 +31,8 @@ namespace Greywood
         }
         internal void RestoreWeather()
         {
-            wetness=ValidPercent(wetness);chill=ValidPercent(chill);RestoreGarmentWear();
+            wetness=ValidPercent(wetness);chill=ValidPercent(chill);exposureStrain=ValidPercent(exposureStrain);
+            exposureCoughAt=float.IsNaN(exposureCoughAt)||exposureCoughAt<0?0:Math.Min(MealNow+90,exposureCoughAt);RestoreGarmentWear();
         }
         static float ValidPercent(float v)=>float.IsNaN(v)||v<0?0:Math.Min(100,v);
 
@@ -115,10 +122,23 @@ namespace Greywood
                     !(switched&&ResidentialMains.Available(climateFeeder,now+1440)))
                     chillRate+=.28f*CountySeasons.ColdLoad(d)*(1-.4f*coat);
                 chill=ValidPercent(chill+step*chillRate);
+                if(CountySeasons.ColdLoad(d)>=.5f&&wetness>=55&&chill>=65&&!hot)
+                    exposureStrain=ValidPercent(exposureStrain+step*.17f*(cover?.45f:1));
+                else if(hot||cover&&wetness<30&&chill<45)exposureStrain=ValidPercent(exposureStrain-step*.18f);
+                else exposureStrain=ValidPercent(exposureStrain-step*.035f);
                 if(chill>=70)fatigue=Math.Min(100,fatigue+step*(chill-65)*.0025f);
                 GarmentWeatherWear(ingress>0?step*ingress:step,rain&&(!cover||ingress>0),wading);
                 t+=step;
             }
+        }
+        void ExposureCough()
+        {
+            if(exposureStrain<65||MealNow<exposureCoughAt||health<=0||driver!=0||boarding!=0||WalkingStairs||climb>0)return;
+            // Only a real unpaused on-foot simulation step can emit a cough.
+            // Time skips never queue phantom sounds or multiple catch-up coughs.
+            exposureCoughAt=MealNow+90;
+            Noise(X,Z,3.8f,"coldCough");
+            Tell("Cold exposure cough • infected may hear");
         }
         public string DryAtHearth(Installation s)
         {

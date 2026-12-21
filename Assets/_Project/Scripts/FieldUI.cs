@@ -193,6 +193,12 @@ namespace Greywood
                 Text(35,warningY+3,266,game.PondLevelLabel+(game.ShoreWading?" • wading":game.ShoreMud?" • slippery mud":""),17,0x96cadd);
                 warningY+=42;
             }
+            if(game.exposureStrain>=45&&warningY<365)
+            {
+                Panel(new Rect(19,warningY,297,38),ink);
+                Text(35,warningY+3,266,Tr(game.ExposureState)+"   "+game.exposureStrain.ToString("0")+"%",17,Gold,localize:false);
+                warningY+=42;
+            }
             if(game.woundLoad>=35)
             {
                 Panel(new Rect(19,warningY,297,38),ink);
