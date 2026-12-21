@@ -45,8 +45,14 @@ namespace Greywood
             new PracticeAction("Repair a damaged settlement facility",1),
             new PracticeAction("Upgrade a settlement facility",2)
         };
+        static readonly PracticeAction[] cooking={
+            new PracticeAction("Cook beans at a powered oven or microwave",1),
+            new PracticeAction("Cook fresh fish at a powered oven or microwave",1),
+            new PracticeAction("Cook fresh venison at a powered oven or microwave",1),
+            new PracticeAction("Cook fresh fish or venison at a lit campfire",1)
+        };
         public static IReadOnlyList<PracticeAction> Actions(PlayerSkill skill)=>skill switch
-        {PlayerSkill.Trailcraft=>trailcraft,PlayerSkill.Care=>care,PlayerSkill.Workshop=>workshop,_=>Array.Empty<PracticeAction>()};
+        {PlayerSkill.Trailcraft=>trailcraft,PlayerSkill.Care=>care,PlayerSkill.Workshop=>workshop,PlayerSkill.Cooking=>cooking,_=>Array.Empty<PracticeAction>()};
         public static PracticeProgress Progress(Expedition game,PlayerSkill skill)
         {
             int xp=Math.Max(0,Math.Min(Expedition.SkillExperienceLimit,game.SkillXP(skill)));
@@ -60,6 +66,7 @@ namespace Greywood
             PlayerSkill.Trailcraft=>"Each practice rank: −6% gathering time and −7% crouched footstep noise.",
             PlayerSkill.Care=>"Each practice rank: bandages remove 2 more wound points; salve and infirmary care remove 3 more.",
             PlayerSkill.Workshop=>"Each practice rank: +8% manual construction speed.",
+            PlayerSkill.Cooking=>"Each practice rank: cook beans, fish and venison one minute faster. No extra servings.",
             _=>""
         };
         public static string MasteryUnlock(PlayerSkill skill)=>skill==PlayerSkill.Workshop?

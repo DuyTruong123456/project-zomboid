@@ -2,7 +2,7 @@ using System;
 
 namespace Greywood
 {
-    // Point-spend paths are distinct from the three skill-by-use XP categories.
+    // Point-spend paths are distinct from the skill-by-use XP categories.
     public enum TalentPath { Trailcraft, Care, Workshop, Endurance, Scavenging, Nutrition, Weatherwise }
     public static class TalentScreenLayout
     {

@@ -184,11 +184,12 @@ namespace Greywood
         }
         void CookVenison(Fitting o)
         {
-            if(!UtilityCookingPower(o,15))return;
-            if(bag.FreshVenisonCount(MealNow+15)<1){Tell("Need venison fresh enough to cook");return;}
+            int duration=CookingMinutes(15);
+            if(!UtilityCookingPower(o,duration))return;
+            if(bag.FreshVenisonCount(MealNow+duration)<1){Tell("Need venison fresh enough to cook");return;}
             var after=bag.Copy();
-            if(!after.TakeFreshVenison(MealNow+15)||!after.AddMeal(MealNow+720+15)){Tell("Need raw venison and pack space");return;}
-            bag.Apply(after);Advance(15);
+            if(!after.TakeFreshVenison(MealNow+duration)||!after.AddMeal(MealNow+720+duration)){Tell("Need raw venison and pack space");return;}
+            bag.Apply(after);Advance(duration);GainCookingPractice();
             Noise(o.X,o.Z,5,"knock");Tell("Cooked venison meal");
         }
         public string ProcessVenison(Installation s)

@@ -21,7 +21,7 @@ public static class SkillPointChecks
     }
     public static void Specializations()
     {
-        Need(Enum.GetValues(typeof(PlayerSkill)).Length==3,"only original XP categories");
+        Need(Enum.GetValues(typeof(PlayerSkill)).Length==4&&(int)PlayerSkill.Cooking==3,"three legacy practice categories and appended cooking");
         Need(Enum.GetValues(typeof(TalentPath)).Length==7,"seven paid talent paths");
         Expedition Discover()
         {
@@ -34,6 +34,7 @@ public static class SkillPointChecks
             return run;
         }
         var runner=Discover();var stock=runner.SkillPointsAvailable;
+        Need(runner.TalentRank(PlayerSkill.Cooking)==0&&runner.SkillPointCost(PlayerSkill.Cooking)==0&&!runner.TrainTalent(PlayerSkill.Cooking),"cooking practice cannot spend talent points");
         int[] oldXP=(int[])runner.skillExperience.Clone(),oldToday=(int[])runner.skillToday.Clone();
         Need(stock>=18&&!runner.TrainTalent((TalentPath)(-1))&&!runner.TrainTalent((TalentPath)7)&&runner.SkillPointCost((TalentPath)7)==0,"invalid specializations cannot spend");
         Need(runner.TrainTalent(TalentPath.Scavenging),"shared currency first search talent");

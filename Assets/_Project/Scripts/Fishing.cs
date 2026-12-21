@@ -62,11 +62,12 @@ namespace Greywood
         }
         void CookCaughtFish(Fitting o)
         {
-            if(!UtilityCookingPower(o,10))return;
-            if(bag.FreshFishCount(MealNow+10)<1){Tell("Need fish fresh enough to cook");return;}
+            int duration=CookingMinutes(10);
+            if(!UtilityCookingPower(o,duration))return;
+            if(bag.FreshFishCount(MealNow+duration)<1){Tell("Need fish fresh enough to cook");return;}
             var after=bag.Copy();
-            if(!after.TakeFreshFish(MealNow+10)||!after.AddMeal(MealNow+730)){Tell("Need raw fish and a free slot");return;}
-            bag.Apply(after);Advance(10);
+            if(!after.TakeFreshFish(MealNow+duration)||!after.AddMeal(MealNow+720+duration)){Tell("Need raw fish and a free slot");return;}
+            bag.Apply(after);Advance(duration);GainCookingPractice();
             Noise(o.X,o.Z,5,"knock");Tell("Cooked fish meal");
         }
         public string ProcessFish(Installation s)

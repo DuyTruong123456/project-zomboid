@@ -732,7 +732,8 @@ namespace Greywood
             if(specializationsOpen)Text(x,645,472,"Point-only talents use the same earned skill points. No additional XP category.",16,Gold,52);
             else
             {
-                if(Button(x,645,472,"Practice guide",false,38,17))practiceGuideOpen=true;
+                if(Button(x,645,230,"Practice guide",false,38,17))practiceGuideOpen=true;
+                if(Button(x+241,645,231,Tr("Cooking")+" • "+game.SkillRank(PlayerSkill.Cooking)+"/3",false,38,17)){practiceGuideSkill=PlayerSkill.Cooking;practiceGuideOpen=true;}
                 Text(x,684,472,"Practice XP and permanent talent points are separate.",14,Green,21);
             }
             if(game.noticeTime>0 && (game.notice.StartsWith("Talent developed",System.StringComparison.Ordinal)||game.notice=="Not enough skill points"))
@@ -740,10 +741,10 @@ namespace Greywood
         }
         void PracticeGuidePanel(float x)
         {
-            for(int i=0;i<3;i++)
+            for(int i=0;i<4;i++)
             {
                 var skill=(PlayerSkill)i;
-                if(Button(x+i*160,222,152,Expedition.SkillName(skill),practiceGuideSkill==skill,34,15))practiceGuideSkill=skill;
+                if(Button(x+i*120,222,112,Expedition.SkillName(skill),practiceGuideSkill==skill,34,15))practiceGuideSkill=skill;
             }
             var p=SkillPracticeGuide.Progress(game,practiceGuideSkill);
             Text(x,262,472,Tr("Rank")+" "+p.Rank+" / 3   •   "+p.XP+" / "+Expedition.SkillExperienceLimit+" XP",20,Gold,34,localize:false);
