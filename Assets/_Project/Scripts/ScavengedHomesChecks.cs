@@ -31,6 +31,29 @@ namespace Greywood
                 Need(a.shelter.items.All(f=>b.shelter.items.Find(o=>o.id==f.id).state.stock==f.state.stock),"shelter unchanged");
                 Need(!b.ChooseStartChallenge(StartChallenge.Standard),"no applying another preset");
             }
+            var classic=new Expedition{scares=false};classic.ChooseOrigin(SurvivorOrigin.Morgan);classic.ChooseStartChallenge(StartChallenge.ScavengedHomes);
+            string Fingerprint(int code,SurvivorOrigin origin)
+            {
+                var g=new Expedition{scares=false};var basis=new Expedition{scares=false};g.ChooseOrigin(origin);basis.ChooseOrigin(origin);
+                Need(g.ChooseStartChallenge(StartChallenge.ScavengedHomes,code)&&g.scavengedLayoutCode==code,"actual saved layout code");
+                var signature=new System.Text.StringBuilder();int count=0;var homes=new System.Collections.Generic.HashSet<int>();
+                foreach(var h in basis.parcels)foreach(var f in h.items)
+                {
+                    var o=g.ByKey(h.id).items.Find(x=>x.id==f.id);int delta=f.state.stock-o.state.stock;
+                    if(delta==0)continue;
+                    Need(Expedition.ScavengedHome(h.id)&&f.Container&&delta==1&&o.state.stock>=1&&f.loot is Item.Food or Item.Bandage or Item.Antiseptic,"seed alters only eligible ordinary stock");
+                    Need(!o.state.searched&&o.state.open==f.state.open&&g.changes.Contains(o.state),"seed writes actual finite unknown inventory");
+                    signature.Append(h.id).Append(':').Append(f.id).Append(';');count++;homes.Add(h.id);
+                }
+                Need(homes.Count==10&&count>=10&&count<=30&&g.bag.Load==basis.bag.Load&&g.Stage==basis.Stage,"bounded safe seeded home changes");
+                return signature.ToString();
+            }
+            string one=Fingerprint(123456,SurvivorOrigin.Morgan);
+            Need(one==Fingerprint(123456,SurvivorOrigin.ClinicAide),"same code yields same real stock across origins");
+            Need(one!=Fingerprint(654321,SurvivorOrigin.Morgan),"different codes vary actual stock");
+            Fingerprint(999999,SurvivorOrigin.Morgan);
+            Need(ChallengeStarts.LayoutCode(-1)==0&&ChallengeStarts.LayoutCode(1000000)==999999,"safe seed bounds");
+            Need(classic.scavengedLayoutCode==0,"legacy classic default");
             Console.WriteLine("Scavenged homes: all six actual origins, ten ordinary homes, no unique/story/starting stocks, durable finite changes passed");
         }
     }

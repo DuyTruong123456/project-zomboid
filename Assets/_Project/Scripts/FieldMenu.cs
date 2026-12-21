@@ -7,7 +7,8 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         int latest,levelIndex,settingsPage;
-        string nameField="Morgan";
+        string nameField="Morgan", scavengedCodeField="0";
+        int SelectedScavengedCode=>int.TryParse(scavengedCodeField,out int code)?ChallengeStarts.LayoutCode(code):0;
         bool scareMode=true;
         StartChallenge selectedStartChallenge=StartChallenge.Standard;
         AmbientPopulation selectedPopulation=AmbientPopulation.Standard;
@@ -27,7 +28,7 @@ namespace Greywood
                 var stamp=File.GetLastWriteTime(path);
                 if(g==null){files[i]=File.Exists(path)?Tr("Ended or unavailable"):Tr("Empty");continue;}
                 if(stamp>last){last=stamp;latest=i;}
-                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.PopulationPreset==AmbientPopulation.Standard?"":Tr(AmbientPopulationRules.Name(g.PopulationPreset))+"   ")}{(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+"   ")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
+                files[i]=$"{g.callsign}    /    {Tr(g.OriginRole)}    /    {TimeStamp(g)}    /    {Tr(g.inside?.name??g.District)}    /    {g.health:0} HP\n{Tr(difficulties[g.difficulty])}   {(g.PopulationPreset==AmbientPopulation.Standard?"":Tr(AmbientPopulationRules.Name(g.PopulationPreset))+"   ")}{(g.StartPreset==StartChallenge.Standard?"":Tr(ChallengeStarts.Name(g.StartPreset))+(g.StartPreset==StartChallenge.ScavengedHomes&&g.scavengedLayoutCode>0?" #"+g.scavengedLayoutCode:"")+"   ")}{(g.hardcore?Tr("One life"):"")}    {(int)g.elapsed/3600}h {(int)g.elapsed/60%60}m    /    {stamp.ToString(prefs.vi?"dd/MM/yyyy  HH:mm":"dd MMM yyyy  HH:mm")}";
             }
         }
         void Menu()
@@ -46,7 +47,7 @@ namespace Greywood
                 {
                     if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
                     if(latest==0)Text(x,350,357,"No living survivors",17,Green);
-                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedPopulation=AmbientPopulation.Standard;slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
+                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedPopulation=AmbientPopulation.Standard;scavengedCodeField="0";slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
                     if(Button(x,459,361,"Load game"))Show(ScreenMode.Load);
                     if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
                     if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
@@ -112,7 +113,16 @@ namespace Greywood
                     var preset=(StartChallenge)i;
                     if(Button(x+i*232,566,218,ChallengeStarts.Name(preset),selectedStartChallenge==preset,37,15))selectedStartChallenge=preset;
                 }
-                Text(x,604,914,ChallengeStarts.Description(selectedStartChallenge),15,Green,42);
+                if(selectedStartChallenge==StartChallenge.ScavengedHomes)
+                {
+                    Text(x,604,615,ChallengeStarts.Description(selectedStartChallenge),15,Green,42);
+                    Text(x+627,603,281,"Layout code (0 = classic)",15,Gold,20);
+                    string raw=GUI.TextField(new Rect(x+627,620,135,28),scavengedCodeField,6,entry);
+                    var digits=new System.Text.StringBuilder(6);foreach(char c in raw)if(c>='0'&&c<='9')digits.Append(c);
+                    scavengedCodeField=digits.ToString();
+                    if(Button(x+771,620,143,"Shuffle",false,25,15))scavengedCodeField=UnityEngine.Random.Range(1,ChallengeStarts.LayoutCodeMax+1).ToString();
+                }
+                else Text(x,604,914,ChallengeStarts.Description(selectedStartChallenge),15,Green,42);
                 if(Button(x,650,914,"Start game",true,53,21)){if(File.Exists(SaveFile))Show(ScreenMode.Replace);else Begin();}
             }
             else if(mode is ScreenMode.Delete or ScreenMode.Replace)

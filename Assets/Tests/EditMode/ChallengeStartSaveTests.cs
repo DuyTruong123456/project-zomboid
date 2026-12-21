@@ -15,6 +15,23 @@ public sealed class ChallengeStartSaveTests
         try{Assert.True(SaveSlots.Write(file,g));var copy=SaveSlots.Read(file);Assert.NotNull(copy);Assert.AreEqual(StartChallenge.ScavengedHomes,copy.StartPreset);Assert.AreEqual(stock,copy.ByKey(19).Find(Fixture.Fridge).state.stock);Assert.False(copy.ChooseStartChallenge(StartChallenge.ScavengedHomes));}
         finally{System.IO.File.Delete(file);}
     }
+    [Test] public void LayoutCodeAndActualStockPersistWithoutReapplying()
+    {
+        var g=new Expedition();Assert.True(g.ChooseOrigin(SurvivorOrigin.Morgan));Assert.True(g.ChooseStartChallenge(StartChallenge.ScavengedHomes,123456));
+        string file=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(file,g));var copy=SaveSlots.Read(file);Assert.NotNull(copy);
+            Assert.AreEqual(123456,copy.scavengedLayoutCode);
+            foreach(var home in g.parcels)foreach(var fixture in home.items)
+                Assert.AreEqual(fixture.state.stock,copy.ByKey(home.id).items.Find(f=>f.id==fixture.id).state.stock);
+            Assert.False(copy.ChooseStartChallenge(StartChallenge.ScavengedHomes,654321));
+            Assert.AreNotEqual("Layout code (0 = classic)",FieldLocalization.Translate("Layout code (0 = classic)",true));
+            Assert.AreNotEqual("Shuffle",FieldLocalization.Translate("Shuffle",true));
+            g.startChallenge=(int)StartChallenge.Standard;g.RestoreStartChallenge();Assert.AreEqual(0,g.scavengedLayoutCode);
+        }
+        finally{File.Delete(file);}
+    }
     [Test] public void ActualSaveReloadPreservesPresetAndConsumedResourcesAndMigratesLegacy()
     {
         string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");

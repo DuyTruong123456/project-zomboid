@@ -271,6 +271,8 @@ namespace Greywood
             ["Lean supplies"]="Thiếu tiếp tế",
             ["Exhausted arrival"]="Kiệt sức khi đến nơi",
             ["Scavenged homes"]="Nhà đã bị lục soát",
+            ["Layout code (0 = classic)"]="Mã bố trí (0 = gốc)",
+            ["Shuffle"]="Đổi ngẫu nhiên",
             ["Some food and medical supplies in ten ordinary homes are already taken. Shelter, starting kit and story supplies are unchanged."]="Một phần thức ăn và vật tư y tế ở mười căn nhà đã bị lấy. Nơi trú, trang bị và vật tư nhiệm vụ không đổi.",
             ["One less food and bandage, up to two fewer loaded rounds. Keep your water and origin extras."]="Bớt một thức ăn và băng gạc, tối đa hai viên đạn đã nạp. Giữ nước và trang bị riêng của nhân vật.",
             ["Start with +18 hunger, +18 thirst, +20 fatigue and 65% stamina. Health and gear are intact."]="Bắt đầu với +18 đói, +18 khát, +20 mệt mỏi và 65% thể lực. Máu và trang bị nguyên vẹn.",
