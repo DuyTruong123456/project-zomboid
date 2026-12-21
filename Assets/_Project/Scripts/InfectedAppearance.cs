@@ -99,6 +99,11 @@ namespace Greywood
         static readonly int[] Inner={0x8a8175,0x596261,0x9c978a,0x77716b,0x525a6b,0x817963,0x6c5f60,0xaaa394};
         static readonly int[] Repair={0x918a76,0x555b59,0x6b6759,0xa29a87,0x786252,0x727d79};
         public static CivilianWear Wear(int id)=>(CivilianWear)Swatch(id,0x3157da29,8);
+        public static int WearIdFor(int kind,string model,CivilianWear wear)
+        {
+            for(int id=100;id<3000;id++)if(Wear(id)==wear&&InfectedModelAppearance.Desired(kind,id)==model)return id;
+            return -1;
+        }
         public static int WearTint(int id)=>Pick(Repair,id,0x467bb95d);
         public static bool IndividualSkin(InfectedAttire attire)=>attire is InfectedAttire.Civilian or InfectedAttire.Academic or InfectedAttire.Detention or InfectedAttire.Retail or InfectedAttire.Officer or InfectedAttire.FireCrew or InfectedAttire.Military;
         static int RoleTop(InfectedAttire attire,int p)=>attire switch {

@@ -53,9 +53,18 @@ namespace Greywood
                 var t=go.transform;
                 t.SetPositionAndRotation(spine.position+offset,Quaternion.Euler(0,0,roll));
                 t.localScale=dimensions;t.SetParent(spine,true);
-                var mesh=go.AddComponent<MeshFilter>();mesh.sharedMesh=Resources.GetBuiltinResource<Mesh>("Cube.fbx");
-                var r=go.AddComponent<MeshRenderer>();r.sharedMaterial=art.BaseFinish;r.shadowCastingMode=ShadowCastingMode.Off;
-                block.SetColor("_BaseColor",ColorOfWear(tint));block.SetFloat("_Smoothness",.08f);r.SetPropertyBlock(block);block.Clear();
+                bool civilian=Attire==InfectedAttire.Civilian;
+                var mesh=go.AddComponent<MeshFilter>();mesh.sharedMesh=civilian?art.CivilianSeam(InfectedAppearance.Wear(id)):Resources.GetBuiltinResource<Mesh>("Cube.fbx");
+                var r=go.AddComponent<MeshRenderer>();r.shadowCastingMode=ShadowCastingMode.Off;
+                if(civilian)r.sharedMaterials=new[]{art.CivilianCloth,art.CivilianCloth};else r.sharedMaterial=art.BaseFinish;
+                Color fabricTint=ColorOfWear(tint);
+                block.SetColor("_BaseColor",fabricTint);block.SetFloat("_Smoothness",.08f);r.SetPropertyBlock(block);
+                if(civilian)
+                {
+                    block.SetColor("_BaseColor",Color.Lerp(fabricTint,ColorOfWear(0xaca48a),.51f));
+                    block.SetFloat("_Smoothness",.04f);r.SetPropertyBlock(block,1);
+                }
+                block.Clear();
                 InfectedTrimCount++;
             }
             switch(Attire)

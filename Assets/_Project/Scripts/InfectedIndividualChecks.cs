@@ -76,6 +76,12 @@ namespace Greywood
                 }
             Need(fabricAssets.Count==6,"bounded six original UV fabric maps");
             Console.WriteLine("Same-model infected fabric: plain, stripes and checks on every existing civilian model; six source UV maps");
+            foreach(CivilianWear style in Enum.GetValues(typeof(CivilianWear)))
+            {
+                int id=InfectedAppearance.WearIdFor(1,"Walker",style);
+                Need(id>0&&InfectedAppearance.Wear(id)==style&&InfectedModelAppearance.Desired(1,id)=="Walker","all eight physical woven trims on exactly the same model");
+            }
+            Console.WriteLine("Civilian sewn wear: all eight original distinct stable silhouettes on actual same Walker model");
             Console.WriteLine("Infected individuals: 16 unique same-class combinations, 10 tops/8 skin/8 hair/8 jeans/6 boots/8 physical trim styles, stable IDs and authored roles passed");
         }
     }

@@ -9,6 +9,9 @@ namespace Greywood
     {
         readonly Material paint;
         public Material BaseFinish=>paint;
+        readonly Mesh[] civilianSeamMeshes=new Mesh[8];
+        public Mesh CivilianSeam(CivilianWear style)=>civilianSeamMeshes[(int)style]??=CivilianWearMesh.Build(style);
+        public Material CivilianCloth=>Surface("Pack",0);
         public Material CollectorHardware=>Surface("Pipe",0);
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
@@ -343,6 +346,7 @@ namespace Greywood
             foreach(var m in finishes.Values) Object.Destroy(m);
             foreach(var m in playerFabricDetails.Values)if(m)Object.Destroy(m);
             playerFabricDetails.Clear();
+            foreach(var mesh in civilianSeamMeshes)if(mesh)Object.Destroy(mesh);
             foreach(var mesh in originAccessoryMeshes.Values)if(mesh)Object.Destroy(mesh);
             foreach(var eye in healthyEyeFinishes.Values)if(eye)Object.Destroy(eye);
             healthyEyeFinishes.Clear();
