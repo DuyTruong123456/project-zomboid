@@ -2,7 +2,7 @@ using System;
 
 namespace Greywood
 {
-    public enum PlayerSkill { Trailcraft, Care, Workshop, Cooking, Fitness, Gardening }
+    public enum PlayerSkill { Trailcraft, Care, Workshop, Cooking, Fitness, Gardening, Mechanics }
     public sealed partial class Expedition
     {
         public int[] skillExperience=new int[3],skillToday=new int[3];
@@ -10,6 +10,7 @@ namespace Greywood
         public int cookingExperience,cookingToday,cookingDay;
         public int fitnessExperience,fitnessToday,fitnessDay;
         public int gardeningExperience,gardeningToday,gardeningDay;
+        public int mechanicsExperience,mechanicsToday,mechanicsDay;
         public float fitnessDistance;
         public const float FitnessMetersPerXP=60;
         public float FitnessPracticeDistance=>fitnessDay==day?fitnessDistance:0;
@@ -17,9 +18,9 @@ namespace Greywood
         public const int SkillDailyLimit=5,SkillExperienceLimit=20;
         public static readonly int[] SkillThresholds={0,4,10,SkillExperienceLimit};
         public static string SkillName(PlayerSkill kind)=>kind switch
-        {PlayerSkill.Trailcraft=>"Trailcraft",PlayerSkill.Care=>"First aid",PlayerSkill.Cooking=>"Cooking",PlayerSkill.Fitness=>"Fitness",PlayerSkill.Gardening=>"Gardening",_=>"Workshop"};
-        public int SkillXP(PlayerSkill kind)=>kind==PlayerSkill.Gardening?gardeningExperience:kind==PlayerSkill.Fitness?fitnessExperience:kind==PlayerSkill.Cooking?cookingExperience:skillExperience!=null&&(uint)kind<skillExperience.Length?skillExperience[(int)kind]:0;
-        public int SkillDaily(PlayerSkill kind)=>kind==PlayerSkill.Gardening?(gardeningDay==day?gardeningToday:0):kind==PlayerSkill.Fitness?(fitnessDay==day?fitnessToday:0):kind==PlayerSkill.Cooking?(cookingDay==day?cookingToday:0):skillDay==day && skillToday!=null && (uint)kind<skillToday.Length?skillToday[(int)kind]:0;
+        {PlayerSkill.Trailcraft=>"Trailcraft",PlayerSkill.Care=>"First aid",PlayerSkill.Cooking=>"Cooking",PlayerSkill.Fitness=>"Fitness",PlayerSkill.Gardening=>"Gardening",PlayerSkill.Mechanics=>"Mechanics",_=>"Workshop"};
+        public int SkillXP(PlayerSkill kind)=>kind==PlayerSkill.Mechanics?mechanicsExperience:kind==PlayerSkill.Gardening?gardeningExperience:kind==PlayerSkill.Fitness?fitnessExperience:kind==PlayerSkill.Cooking?cookingExperience:skillExperience!=null&&(uint)kind<skillExperience.Length?skillExperience[(int)kind]:0;
+        public int SkillDaily(PlayerSkill kind)=>kind==PlayerSkill.Mechanics?(mechanicsDay==day?mechanicsToday:0):kind==PlayerSkill.Gardening?(gardeningDay==day?gardeningToday:0):kind==PlayerSkill.Fitness?(fitnessDay==day?fitnessToday:0):kind==PlayerSkill.Cooking?(cookingDay==day?cookingToday:0):skillDay==day && skillToday!=null && (uint)kind<skillToday.Length?skillToday[(int)kind]:0;
         public int SkillRank(PlayerSkill kind)
         {
             int xp=SkillXP(kind);
@@ -59,6 +60,15 @@ namespace Greywood
             int old=SkillRank(PlayerSkill.Gardening);gardeningExperience++;gardeningToday++;
             if(SkillRank(PlayerSkill.Gardening)>old)Milestone(SkillName(PlayerSkill.Gardening)+" improved • rank "+SkillRank(PlayerSkill.Gardening));
         }
+        public int VehicleRepairMinutes(int minutes)=>Math.Max(1,minutes-SkillRank(PlayerSkill.Mechanics));
+        void GainMechanicsPractice()
+        {
+            if(health<=0||mechanicsExperience>=SkillExperienceLimit)return;
+            if(mechanicsDay!=day){mechanicsDay=day;mechanicsToday=0;}
+            if(mechanicsToday>=SkillDailyLimit)return;
+            int old=SkillRank(PlayerSkill.Mechanics);mechanicsExperience++;mechanicsToday++;
+            if(SkillRank(PlayerSkill.Mechanics)>old)Milestone(SkillName(PlayerSkill.Mechanics)+" improved • rank "+SkillRank(PlayerSkill.Mechanics));
+        }
         void GainCookingPractice()
         {
             if(health<=0||cookingExperience>=SkillExperienceLimit)return;
@@ -80,6 +90,8 @@ namespace Greywood
         }
         internal void RestorePlayerSkills()
         {
+            mechanicsExperience=Math.Max(0,Math.Min(SkillExperienceLimit,mechanicsExperience));mechanicsToday=Math.Max(0,Math.Min(SkillDailyLimit,mechanicsToday));
+            if(mechanicsDay!=day){mechanicsDay=day;mechanicsToday=0;}
             gardeningExperience=Math.Max(0,Math.Min(SkillExperienceLimit,gardeningExperience));gardeningToday=Math.Max(0,Math.Min(SkillDailyLimit,gardeningToday));
             if(gardeningDay!=day){gardeningDay=day;gardeningToday=0;}
             fitnessExperience=Math.Max(0,Math.Min(SkillExperienceLimit,fitnessExperience));fitnessToday=Math.Max(0,Math.Min(SkillDailyLimit,fitnessToday));

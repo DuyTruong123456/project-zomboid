@@ -79,7 +79,7 @@ public sealed class SkillPracticeGuideTests
         var g=Start();
         foreach(PlayerSkill skill in Enum.GetValues(typeof(PlayerSkill)))
         {
-            var actions=SkillPracticeGuide.Actions(skill);if(skill==PlayerSkill.Fitness)Assert.AreEqual(1,actions.Count);else if(skill==PlayerSkill.Gardening)Assert.AreEqual(2,actions.Count);else Assert.That(actions.Count,Is.InRange(4,5));
+            var actions=SkillPracticeGuide.Actions(skill);if(skill==PlayerSkill.Fitness)Assert.AreEqual(1,actions.Count);else if(skill is PlayerSkill.Gardening or PlayerSkill.Mechanics)Assert.AreEqual(2,actions.Count);else Assert.That(actions.Count,Is.InRange(4,5));
             for(int i=0;i<actions.Count;i++)
             {
                 Assert.Less(SkillPracticeGuide.ActionRowY(i)+1+SkillPracticeGuide.ActionRowHeight,SkillPracticeGuide.RequirementY);

@@ -42,7 +42,7 @@ namespace Greywood
             int cost=cell?1:part==0?2:1;
             if(!bag.Take(cell?Item.Cell:Item.Parts,cost))return cell?"Need battery":"Need "+cost+" scrap";
             v.parts[part]=Math.Min(100,v.parts[part]+(cell?100:40));
-            Advance(cell?6:part==0?25:12);Noise(X,Z,17,"repair");return ((CarPart)part)+" serviced";
+            Advance(cell?6:VehicleRepairMinutes(part==0?25:12));if(!cell)GainMechanicsPractice();Noise(X,Z,17,"repair");return ((CarPart)part)+" serviced";
         }
         void MotorTime(float minutesPassed)
         {

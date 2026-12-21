@@ -1,0 +1,3 @@
+# Mechanics practice
+
+Successful real scrap-consuming vehicle repairs teach a separate Mechanics skill. Paid engine and other damaged-part repairs reward one practice XP, five daily and twenty total. Each rank saves one game minute on non-battery service, preserving original hammer/workshop requirements, scrap costs and condition recovery. Fuel, forcing locks, replacing batteries, full-condition, inaccessible or failed service give no practice. The separate saved fields default to zero in old saves and never use paid talent points. English/Vietnamese practice guide and original vehicle panel show actual results.

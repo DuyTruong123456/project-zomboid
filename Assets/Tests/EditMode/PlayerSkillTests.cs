@@ -28,6 +28,13 @@ public sealed class PlayerSkillTests
         try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(2,copy.SkillXP(PlayerSkill.Gardening));Assert.AreEqual(g.SkillDaily(PlayerSkill.Gardening),copy.SkillDaily(PlayerSkill.Gardening));Assert.AreEqual(3,copy.skillExperience.Length);Assert.AreEqual(0,copy.TalentRank(PlayerSkill.Gardening));}
         finally{if(File.Exists(path))File.Delete(path);}
     }
+    [Test] public void MechanicsPracticeRealRepairsAndSeparateSavedRank()
+    {
+        MechanicsPracticeChecks.Run();var g=MechanicsPracticeChecks.Trained(out var car);
+        string path=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(2,copy.SkillXP(PlayerSkill.Mechanics));Assert.AreEqual(3,copy.skillExperience.Length);Assert.AreEqual(0,copy.TalentRank(PlayerSkill.Mechanics));Assert.AreEqual(car.parts[(int)CarPart.Tires],copy.fleet[0].parts[(int)CarPart.Tires]);}
+        finally{if(File.Exists(path))File.Delete(path);}
+    }
     [Test] public void SkillsAndDailyCapsPersistThroughReload()
     {
         var g=new Expedition{day=2};

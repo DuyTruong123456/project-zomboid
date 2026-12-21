@@ -87,4 +87,37 @@ namespace Greywood
         }
     }
 
+    public static class MechanicsPracticeChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Mechanics practice: "+why);}
+        public static Expedition Ready(out Vehicle car)
+        {
+            var g=InventorySortChecks.Home();g.camp.nextRaid=99;g.bag=new Pack{limit=24};
+            Need(g.bag.Add(Item.Hammer)&&g.bag.Add(Item.Parts,6)&&g.bag.Add(Item.Cell)&&g.bag.Add(Item.Fuel),"actual finite service materials");
+            car=InventorySortChecks.AtCar(g);car.running=false;car.parts[(int)CarPart.Tires]=20;car.parts[(int)CarPart.Engine]=40;car.parts[(int)CarPart.Battery]=10;car.parts[(int)CarPart.Windows]=20;return g;
+        }
+        public static Expedition Trained(out Vehicle car)
+        {
+            var g=Ready(out car);float time=g.MealNow;int points=g.SkillPointsEarned,parts=g.bag.Count(Item.Parts);
+            Need(g.Service(car,"Fix",(int)CarPart.Tires)=="Tires serviced"&&car.parts[(int)CarPart.Tires]==60&&g.bag.Count(Item.Parts)==parts-1&&Math.Abs(g.MealNow-time-12)<.01f&&g.SkillXP(PlayerSkill.Mechanics)==1,"actual tire repair paid and timed");
+            time=g.MealNow;Need(g.Service(car,"Fix",(int)CarPart.Engine)=="Engine serviced"&&car.parts[(int)CarPart.Engine]==80&&g.bag.Count(Item.Parts)==parts-3&&Math.Abs(g.MealNow-time-25)<.01f&&g.SkillXP(PlayerSkill.Mechanics)==2&&g.SkillPointsEarned==points,"actual engine paid two parts, original duration and no talent currency");return g;
+        }
+        public static void Run()
+        {
+            var g=Trained(out var car);float time=g.MealNow;int xp=g.SkillXP(PlayerSkill.Mechanics);
+            Need(g.Service(car,"Fix",(int)CarPart.Battery)=="Battery serviced"&&Math.Abs(g.MealNow-time-6)<.01f&&g.SkillXP(PlayerSkill.Mechanics)==xp,"battery replacement retains duration and no scrap repair XP");
+            car.fuel=0;Need(g.Service(car,"Fill")=="Added 4 L"&&g.SkillXP(PlayerSkill.Mechanics)==xp,"fuel is not mechanical practice");
+            g.mechanicsExperience=4;time=g.MealNow;int parts=g.bag.Count(Item.Parts);
+            Need(g.Service(car,"Fix",(int)CarPart.Windows)=="Windows serviced"&&car.parts[(int)CarPart.Windows]==60&&g.bag.Count(Item.Parts)==parts-1&&Math.Abs(g.MealNow-time-11)<.01f&&g.SkillXP(PlayerSkill.Mechanics)==5,"actual rank speeds repair by exactly one minute with original condition/cost");
+            g.mechanicsExperience=9;g.mechanicsToday=4;g.mechanicsDay=g.day;
+            Need(g.Service(car,"Fix",(int)CarPart.Windows)=="Windows serviced"&&g.SkillXP(PlayerSkill.Mechanics)==10&&g.SkillDaily(PlayerSkill.Mechanics)==5,"real paid service earns daily cap and new rank");
+            xp=g.SkillXP(PlayerSkill.Mechanics);time=g.MealNow;
+            Need(g.Service(car,"Fix",(int)CarPart.Windows)=="No repair needed"&&g.SkillXP(PlayerSkill.Mechanics)==xp&&g.MealNow==time,"full condition no practice/time");
+            Need(g.Service(car,"Fix",(int)CarPart.Tires)=="Tires serviced"&&g.SkillXP(PlayerSkill.Mechanics)==xp&&g.SkillDaily(PlayerSkill.Mechanics)==5,"real capped service without extra XP");
+            g.X=80;g.Z=60;g.Refresh(true);g.Travel(0);Need(g.Service(car,"Fix",(int)CarPart.Engine)=="Get close and lose pursuers first"&&g.SkillXP(PlayerSkill.Mechanics)==xp,"remote service refused");
+            g.day++;Need(g.SkillDaily(PlayerSkill.Mechanics)==0,"new day practice display resets");
+            Console.WriteLine("Mechanics practice: actual paid tire/engine/window repair, original cost/condition, bounded time effect, caps and no battery/fuel/remote/failed XP passed");
+        }
+    }
+
 }
