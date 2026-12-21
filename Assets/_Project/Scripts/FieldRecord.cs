@@ -821,12 +821,14 @@ namespace Greywood
             Text(x,132,453,TimeStamp(game)+"   /   "+Tr(game.Locality)+"    /    "+Tr("Kills")+"  "+game.kills,18,Gold);
             Text(x,171,450,Tr(game.OriginRole)+"   /   "+Tr(OriginAppearance.Caption(game.Origin)),15,SurvivorBackground.Accent(game.Origin),30);
             if(portrait)GUI.DrawTexture(new Rect(x+289,203,160,220),portrait);
-            Text(x,428,451,$"{(int)game.elapsed/3600}h {(int)game.elapsed/60%60}m    /    {Tr(game.InHand)}    {game.Condition(game.Drawn)}%",16,Gold);
+            Text(x,428,451,$"{(int)game.elapsed/3600}h {(int)game.elapsed/60%60}m    /    {Tr(game.InHand)}    {game.Condition(game.Drawn)}%",16,Gold,22);
             Meter(x,207,"Health",game.health/100,Red);
             Meter(x,253,"Stamina",game.Energy,Green);
             Meter(x,299,"Hunger",game.hunger/100,Gold);
             Meter(x,345,"Thirst",game.thirst/100,0x96cadd);
             Meter(x,391,"Fatigue",game.fatigue/100,0xcbb5d0);
+            Text(x,451,465,Tr("Stress")+"   "+Tr(game.StressState)+"   "+game.playerStress.ToString("0")+"%"+
+                (game.StressRecovery<.999f?"   /   "+Tr("Stamina recovery")+" −"+((1-game.StressRecovery)*100).ToString("0")+"%":""),15,game.playerStress>=60?Gold:Green,22,localize:false);
             Text(x,475,430,game.bleeding>0?Tr("Bleeding")+"   "+game.bleeding+" / 3":game.health<100?"Wounded • no bleeding":"No wounds",23,game.health<100?Red:Green);
             Text(x,518,450,Tr("Armor")+"   −"+game.Armor+"   /   "+Tr("Pack")+"   "+game.bag.Load+" / "+game.bag.limit+" kg");
             Text(x,552,465,Tr("Wound condition")+"   "+Tr(game.WoundState)+$"   /   {game.woundLoad:0}%",17,game.woundLoad>=55?Red:Gold);

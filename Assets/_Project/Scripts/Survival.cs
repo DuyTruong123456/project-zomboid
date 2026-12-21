@@ -213,6 +213,7 @@ namespace Greywood
         }
         void AdvanceSlice(double delta,bool skipping)
         {
+            float stressHealthAtStart=health;
             double exact=minutes+clockResidual+delta;
             // Round only the midnight boundary, before day-dependent effects run.
             while(exact>=1440-1e-8){exact=Math.Max(0,exact-1440);day++;}
@@ -232,6 +233,7 @@ namespace Greywood
             thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);
             health=Math.Max(0,health-amount*(bleeding*.14f+(hunger>=100?.08f:0)+(thirst>=100?.15f:0)));
+            ThreatStressClock(amount,stressHealthAtStart);
         }
         public float MealNow=>day*1440+minutes;
         public string MealStatus(Pack pack,int slot)

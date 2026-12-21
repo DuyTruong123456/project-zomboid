@@ -102,3 +102,6 @@ Individual nearby infected now sound different through their own pitch, breath c
 
 ### Raw fish freshness
 Raw fish spoil six game-hours after catching them. A mixed stack can contain both fresh and stale fish. Cook or barter eligible fish before they spoil; transfers and picking up an old fish no longer renew the age. Inspect the exact freshness count in your pack.
+
+### Threat stress
+Seeing genuinely dangerous infected or receiving a real injury increases stress. Hidden enemies do not magically raise it; a remembered pursuit only slows calming down. Find safe shelter and rest. High stress modestly slows passive stamina recovery; it will not itself kill you.

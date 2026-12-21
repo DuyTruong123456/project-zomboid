@@ -70,3 +70,6 @@ Our primary gap is **systemic long-term replayability and interlocking consequen
 Player threat stress (Stage 1A), while audio/visual collaborators continue independently. Hook actual perception/time in Expedition.Step and Survival.AdvanceSlice; preserve existing WoundCare and no weapon technical behavior. Add one bounded saved field and localized status; high stress reduces only stamina recovery modestly, no punishment for unseen actors or pause. Focused model tests plus actual EditMode persistence, HUD and native smoke. Follow with one perishable type and small useful crafting ledger; each batch requires independent full model+native verification before promotion.
 
 Do not conflate official PZ planned NPC features with currently released features. Do not copy its assets, UI wording, map, lore, proprietary code or names. Build original Greywood systems that close the actual player-experience gaps.
+
+## Implementation checkpoint: Living Threats
+Priority 1 Stage A (fair visible threat stress) and Priority 2 Stage A (raw fish freshness) now implemented and verified in the signed combined Mac release; also added per-individual status audio. Priority 2 cold storage, Priority 3 crafting catalog, Priority 4 seasons, Priority 5 opt-in challenge starts are subsequent staged features; not a claim of entire benchmark parity.

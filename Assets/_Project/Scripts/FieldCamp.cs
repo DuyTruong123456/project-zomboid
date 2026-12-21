@@ -82,7 +82,7 @@ namespace Greywood
         void CompleteTentRest()
         {
             if(!TentRestSafe || !RestSupplies)return;
-            Advance(55);
+            AdvanceStressRest(55);
             float gain=wetness>=50 || chill>=50?14:25;
             fatigue=Math.Max(0,fatigue-gain);Energy=1;
             Tell("Rested at Foxglove");

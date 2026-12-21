@@ -13,6 +13,7 @@ namespace Greywood
         {
             float amount=22+(source.brute?7:0)+(source.variant==InfectedVariant.Wader?4:0)-armor*1.2f;
             woundLoad=Math.Min(100,woundLoad+Math.Max(10,amount));
+            StressFromActualWound(amount);
             dressing=0;
         }
         void WoundClock(float minutesPassed)

@@ -396,11 +396,11 @@ namespace Greywood
                 case "Rest":
                     if(Combat)return;
                     bool regentRest=RegentRestStart(o);float regentStart=MealNow;
-                    Advance(10);Energy=1;RegentRestFinished(o,regentRest,regentStart);break;
+                    AdvanceStressRest(10);Energy=1;RegentRestFinished(o,regentRest,regentStart);break;
                 case "Sleep":
                     if(o.kind==Fixture.Sofa && h==shelter){Sleep();return;}
                     if(!(h.below??h).Safe || Combat || bleeding>0 || enemies.Exists(e=>e.hp>0 && e.level==level && h.Contains(e.x,e.z))){Tell("Board door and window. Clear threats and bleeding");return;}
-                    Advance(240);Energy=1;fatigue=0;Tell("Rested four hours");break;
+                    AdvanceStressRest(240);Energy=1;fatigue=0;Tell("Rested four hours");break;
                 case "Craft spear":
                     if(bag.Count(Item.Wood)<1 || bag.Count(Item.Parts)<1 || !bag.Add(Item.Spear)){Need("plank, scrap and room");return;}
                     bag.Take(Item.Wood);bag.Take(Item.Parts);Advance(10);GainSkill(PlayerSkill.Workshop,1);break;

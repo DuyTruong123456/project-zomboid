@@ -91,3 +91,6 @@ Actual seven alternate individual infected models in four existing kinds, stable
 
 ### Raw fish freshness (verified source batch)
 Real catch stamps an individual deadline, movement and save preserve age, actual cooking and trade require eligible fish. Existing prepared-meal rules preserved. Bilingual pack and real native save/locker/drop/oven verified.
+
+### Living Threats (combined signed Mac release)
+Fair bounded threat stress from actual sight/injury, calm/rest and mild passive stamina effect, save and bilateral UI. Combined actual 27 infected audio clips, perishable raw fish and stress verified: 444 Unity tests and 146 native cases. Prior build retained, player saves unchanged.

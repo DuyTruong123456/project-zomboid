@@ -194,6 +194,12 @@ namespace Greywood
                 Text(35,warningY+3,266,Tr(game.WoundState)+"   /   "+Tr("Treat wounds"),17,game.woundLoad>=80?Red:Gold);
                 warningY+=42;
             }
+            if(game.playerStress>=40&&warningY<365)
+            {
+                Panel(new Rect(19,warningY,297,38),ink);
+                Text(35,warningY+3,266,Tr("Stress")+"   /   "+Tr(game.StressState)+"   "+game.playerStress.ToString("0")+"%",17,game.playerStress>=80?Red:Gold,localize:false);
+                warningY+=42;
+            }
             int chargeCount=game.bag.Count(Item.SignalCharge);
             if(chargeCount>0 && !context && warningY<365)
             {

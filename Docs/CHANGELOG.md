@@ -274,3 +274,7 @@ Prior verified milestones and backups: [GreywoodRoadmap](GreywoodRoadmap.md).
 
 ## 2026-12-22 — Individual raw fish freshness (verified source batch)
 Actual caught fish have six game-hours of raw freshness, separate saved deadlines retained through inventory, trunk, locker, split, merge and drop. Spoiled or soon-expiring fish cannot become fresh meals; actual field fires, ovens, resident cooks and trade respect expiry. Bilingual mixed freshness and stale cooking refusal verified. Old unknown-age fish remain stale. Combined fully verified Living Threats release below.
+
+## 2026-12-22 — Living Threats (combined signed Mac release)
+- Visible local infected threats or accepted injuries now create bounded player stress. Hidden/other-floor or harmless threats do not manufacture fear. Calm shelter and actual rest recover stress; high stress only reduces positive passive stamina recovery mildly (max 12%). Save-compatible, bilingual player HUD and record.
+- Exact final core: 220 parcels, 219/219 exterior, 5643/5643 fixture interactions, all previous model and frame-rate checks. 401 EditMode + 43 PlayMode = 444 Unity tests, all 146 distinct native cases verified on the exact signed build. See Dec22-LivingThreats/Final-Verification.txt for first attempts/retries; original count-test failure retained. Three source batches committed separately after combined verification. Previous Ashfall County signed rollback and real saves preserved.
