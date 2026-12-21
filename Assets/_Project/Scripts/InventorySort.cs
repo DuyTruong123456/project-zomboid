@@ -59,12 +59,16 @@ namespace Greywood
         {
             if(!Depot||(uint)slot>=12||switching>0)return -1;
             var source=stored?Stores:bag;var target=stored?bag:Stores;
-            return whole?source.TransferStack(target,slot):source.TransferOne(target,slot)?1:0;
+            int before=ColdChainCarriedBeforeMove();
+            int moved=whole?source.TransferStack(target,slot):source.TransferOne(target,slot)?1:0;
+            ColdChainAfterInventoryMove(before);return moved;
         }
         public int MoveCargoStack(Vehicle v,bool unload,int slot)
         {
             if(v==null||NearCar()!=v||v.locked||(uint)slot>=12||switching>0)return -1;
-            return (unload?v.trunk:bag).TransferStack(unload?bag:v.trunk,slot);
+            int before=ColdChainCarriedBeforeMove();
+            int moved=(unload?v.trunk:bag).TransferStack(unload?bag:v.trunk,slot);
+            ColdChainAfterInventoryMove(before);return moved;
         }
         public string SortInventory(bool stored,PackSortMode mode)
         {

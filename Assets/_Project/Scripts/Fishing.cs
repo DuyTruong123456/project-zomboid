@@ -40,9 +40,11 @@ namespace Greywood
             if((uint)slot>=12||from.counts[slot]<=0||!Pack.Perishable((Item)from.ids[slot]))
             {Tell("Select perishable food");return;}
             float meal=from.MealDeadline(slot);
+            int before=ColdChainCarriedBeforeMove();
             if(!from.TransferOne(take?bag:coldStorage,slot))
             {Tell(take?"Pack full":"Refrigerator full");return;}
-            if(meal>0)ObserveColdChainTransfer(take,meal);
+            if(meal>0&&meal==coldChainDeadline)ObserveColdChainTransfer(take,meal);
+            else ColdChainAfterInventoryMove(before);
             Tell(take?"Took chilled food":"Stored chilled food");
         }
         public bool fishingRig;

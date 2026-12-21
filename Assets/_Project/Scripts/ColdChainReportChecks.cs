@@ -90,6 +90,14 @@ namespace Greywood
             // Ordinary placement/drop is not proof that the meal was used.
             int slot=g.bag.OldestMealSlot();g.Drop(slot);
             AdvanceSafely(g,15*1440+1200);Need(g.FileColdChain()=="Meal outcome not verified","unverified dropped serving never credited as used or spoiled in fridge");
+            g=NearCut();FirstCut(g);Need(Take(g),"authentic packed serving before ambiguous duplicate");
+            g.bag.AddMeal(g.coldChainDeadline);g.Consume(Item.Ration);
+            Need(!g.coldChainTook&&!g.ColdChainCanFile,"indistinguishable duplicate serving cannot verify original use");
+            g=NearCut();FirstCut(g);Need(Take(g),"authentic packed serving before physical drop");
+            g.Drop(g.bag.OldestMealSlot());Need(!g.coldChainTook,"actual outgoing ground transfer immediately invalidates receipt");
+            var drop=g.drops.Find(d=>d.state.item==(int)Item.Ration);
+            At(g,drop);g.Act(drop,"Pick up");g.Consume(Item.Ration);
+            Need(!g.ColdChainCanFile,"unverified relocation cannot be silently certified as direct fridge use");
             g=NearCut();FirstCut(g);Need(Take(g),"authentic packed serving before return");f=g.shelter.Find(Fixture.Fridge);
             g.Act(f,"Store chilled food",g.bag.OldestMealSlot());Need(!g.coldChainTook&&!g.ColdChainCanFile,"returning actual serving invalidates carried evidence");
             g=NearCut();f=g.shelter.Find(Fixture.Fridge);g.Act(f,"Open");g.Advance(2);g.Progress();

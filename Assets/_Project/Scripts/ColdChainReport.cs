@@ -83,18 +83,37 @@ namespace Greywood
             coldChainSeen=true;string notice="A power cut interrupted a stored meal";
             LogEntry(notice);if(noticeTime<=.1f)Tell(notice);
         }
+        static int ColdChainCount(Pack pack,float deadline)
+        {
+            int count=0;
+            for(int i=0;i<12;i++)if(pack.ids[i]==(int)Item.Ration)
+                for(int j=0;j<pack.counts[i];j++)if(pack.mealDeadlines[i*4+j]==deadline)count++;
+            return count;
+        }
+        int ColdChainCarriedBeforeMove()=>coldChainResult==ColdChainWatch&&coldChainTook?ColdChainCount(bag,coldChainDeadline):0;
+        void ColdChainAfterInventoryMove(int before)
+        {
+            if(coldChainResult!=ColdChainWatch||!coldChainTook)return;
+            int after=ColdChainCount(bag,coldChainDeadline);
+            // A dropped, transferred, or newly ambiguous matching serving is
+            // no longer an authenticated direct physical fridge receipt.
+            if(before>after||after!=1)coldChainTook=false;
+        }
         void ObserveColdChainTransfer(bool take,float deadline)
         {
             if(coldChainResult!=ColdChainWatch||deadline!=coldChainDeadline||deadline<=MealNow||!ColdChainLocal)return;
             if(take)CheckColdChain();
             // If the candidate is put back, clear the pack receipt. A
             // same-deadline serving already carried is not proof of rescue.
-            coldChainTook=take;
+            coldChainTook=take&&ColdChainCount(bag,coldChainDeadline)==1;
         }
         void RecordColdChainMealUse(float deadline)
         {
             if(coldChainResult!=ColdChainWatch||!coldChainTook||deadline!=coldChainDeadline||
                 deadline<=MealNow||MealNow<coldChainCut)return;
+            // Record only the unique carried serving just consumed. A second
+            // indistinguishable serving in the bag cannot certify use.
+            if(ColdChainCount(bag,coldChainDeadline)!=0){coldChainTook=false;return;}
             coldChainResult=ColdChainUsed;LogEntry("Meal used before spoilage");
         }
         public bool TrackColdChain()
@@ -131,6 +150,7 @@ namespace Greywood
             {
                 if(coldChainResult==ColdChainUsed&&(!coldChainTook||!coldChainSeen))coldChainResult=ColdChainUnverified;
                 if(!coldChainSeen||coldChainResult==ColdChainWatch)coldChainFiled=false;
+                if(coldChainResult==ColdChainWatch&&coldChainTook&&ColdChainCount(bag,coldChainDeadline)!=1)coldChainTook=false;
             }
             if(!ColdChainActive&&tracking==ColdChainTracking)tracking=0;
         }

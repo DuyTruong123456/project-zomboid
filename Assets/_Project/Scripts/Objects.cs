@@ -313,7 +313,9 @@ namespace Greywood
         {
             if(slot<0 || bag.counts[slot]==0) return;
             var c=new Change{id=nextDrop++,level=level,x=X,z=Z,item=bag.ids[slot],condition=100-bag.wear[slot],stock=1,mealDeadline=Pack.Perishable((Item)bag.ids[slot])?(bag.PerishableDeadline(slot)==0?-1:bag.PerishableDeadline(slot)):0};
+            int before=ColdChainCarriedBeforeMove();
             bag.RemoveAt(slot);changes.Add(c);drops.Add(new Fitting{id=c.id,state=c,kind=Fixture.Drop});
+            ColdChainAfterInventoryMove(before);
             revision++;Refresh(true);Tell("Dropped "+Pack.Labels[c.item]);
         }
         public void Act(Fitting o,string action,int slot=-1)
