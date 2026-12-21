@@ -7,6 +7,20 @@ using UnityEngine;
 public sealed class PlayerSkillTests
 {
     [System.Serializable] sealed class OldRecord { public int version=1;public string data;public bool ended=false; }
+    [Test] public void FitnessPracticeActualSprintAndSavedProgress()
+    {
+        FitnessPracticeChecks.Run();var g=FitnessPracticeChecks.Trained();
+        string path=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.AreEqual(g.fitnessExperience,copy.fitnessExperience);Assert.AreEqual(g.fitnessToday,copy.fitnessToday);
+            Assert.AreEqual(g.FitnessPracticeDistance,copy.FitnessPracticeDistance,.001f);
+            Assert.AreEqual(0,copy.TalentRank(PlayerSkill.Fitness));
+            Assert.AreEqual(3,copy.skillExperience.Length);Assert.AreEqual(1,copy.FitnessRecovery,.001f);
+        }
+        finally{File.Delete(path);}
+    }
     [Test] public void SkillsAndDailyCapsPersistThroughReload()
     {
         var g=new Expedition{day=2};

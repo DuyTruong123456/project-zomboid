@@ -1,0 +1,2 @@
+# Fitness practice
+A separate fifth use-based skill earns one experience for each 60 meters of actual physical sprint displacement. Idle input, blocked movement, vehicles, stairs and time skips cannot train; partial distance and XP persist, with the existing five-XP daily and twenty-XP mastery ceilings. Each rank grants +3% passive stamina recovery, independent of the paid Endurance talent. Original three-element skill arrays, prior cooking and saved histories remain unchanged. Survivor practice guide provides the actual progress in English/Vietnamese.

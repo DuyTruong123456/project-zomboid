@@ -2,18 +2,23 @@ using System;
 
 namespace Greywood
 {
-    public enum PlayerSkill { Trailcraft, Care, Workshop, Cooking }
+    public enum PlayerSkill { Trailcraft, Care, Workshop, Cooking, Fitness }
     public sealed partial class Expedition
     {
         public int[] skillExperience=new int[3],skillToday=new int[3];
         public int skillDay;
         public int cookingExperience,cookingToday,cookingDay;
+        public int fitnessExperience,fitnessToday,fitnessDay;
+        public float fitnessDistance;
+        public const float FitnessMetersPerXP=60;
+        public float FitnessPracticeDistance=>fitnessDay==day?fitnessDistance:0;
+        public float FitnessRecovery=>1+.03f*SkillRank(PlayerSkill.Fitness);
         public const int SkillDailyLimit=5,SkillExperienceLimit=20;
         public static readonly int[] SkillThresholds={0,4,10,SkillExperienceLimit};
         public static string SkillName(PlayerSkill kind)=>kind switch
-        {PlayerSkill.Trailcraft=>"Trailcraft",PlayerSkill.Care=>"First aid",PlayerSkill.Cooking=>"Cooking",_=>"Workshop"};
-        public int SkillXP(PlayerSkill kind)=>kind==PlayerSkill.Cooking?cookingExperience:skillExperience!=null&&(uint)kind<skillExperience.Length?skillExperience[(int)kind]:0;
-        public int SkillDaily(PlayerSkill kind)=>kind==PlayerSkill.Cooking?(cookingDay==day?cookingToday:0):skillDay==day && skillToday!=null && (uint)kind<skillToday.Length?skillToday[(int)kind]:0;
+        {PlayerSkill.Trailcraft=>"Trailcraft",PlayerSkill.Care=>"First aid",PlayerSkill.Cooking=>"Cooking",PlayerSkill.Fitness=>"Fitness",_=>"Workshop"};
+        public int SkillXP(PlayerSkill kind)=>kind==PlayerSkill.Fitness?fitnessExperience:kind==PlayerSkill.Cooking?cookingExperience:skillExperience!=null&&(uint)kind<skillExperience.Length?skillExperience[(int)kind]:0;
+        public int SkillDaily(PlayerSkill kind)=>kind==PlayerSkill.Fitness?(fitnessDay==day?fitnessToday:0):kind==PlayerSkill.Cooking?(cookingDay==day?cookingToday:0):skillDay==day && skillToday!=null && (uint)kind<skillToday.Length?skillToday[(int)kind]:0;
         public int SkillRank(PlayerSkill kind)
         {
             int xp=SkillXP(kind);
@@ -24,6 +29,23 @@ namespace Greywood
         public float WorkshopMultiplier=>1+.08f*SkillRank(PlayerSkill.Workshop)+.05f*TalentRank(PlayerSkill.Workshop);
         public int CareBonus=>SkillRank(PlayerSkill.Care)+TalentRank(PlayerSkill.Care);
         public int CookingMinutes(int original)=>Math.Max(1,original-SkillRank(PlayerSkill.Cooking));
+        // Actual sprint distance only, using the same post-displacement
+        // movement branch. No menu, time skip, drive, stair or blocked input
+        // grants practice. One independent level path, no paid talent points.
+        void FitnessPractice(float oldX,float oldZ,bool sprinting)
+        {
+            if(!sprinting||health<=0||fitnessExperience>=SkillExperienceLimit)return;
+            if(fitnessDay!=day){fitnessDay=day;fitnessToday=0;fitnessDistance=0;}
+            if(fitnessToday>=SkillDailyLimit)return;
+            float distance=Distance(oldX,oldZ,X,Z);
+            if(!(distance>.001f&&distance<=.45f))return;
+            fitnessDistance+=distance;
+            if(fitnessDistance<FitnessMetersPerXP)return;
+            fitnessDistance-=FitnessMetersPerXP;
+            int old=SkillRank(PlayerSkill.Fitness);fitnessExperience++;fitnessToday++;
+            if(fitnessToday>=SkillDailyLimit||fitnessExperience>=SkillExperienceLimit)fitnessDistance=0;
+            if(SkillRank(PlayerSkill.Fitness)>old)Milestone(SkillName(PlayerSkill.Fitness)+" improved • rank "+SkillRank(PlayerSkill.Fitness));
+        }
         void GainCookingPractice()
         {
             if(health<=0||cookingExperience>=SkillExperienceLimit)return;
@@ -45,6 +67,9 @@ namespace Greywood
         }
         internal void RestorePlayerSkills()
         {
+            fitnessExperience=Math.Max(0,Math.Min(SkillExperienceLimit,fitnessExperience));fitnessToday=Math.Max(0,Math.Min(SkillDailyLimit,fitnessToday));
+            if(fitnessDay!=day){fitnessDay=day;fitnessToday=0;fitnessDistance=0;}
+            if(!(fitnessDistance>=0&&fitnessDistance<FitnessMetersPerXP)||fitnessToday>=SkillDailyLimit||fitnessExperience>=SkillExperienceLimit)fitnessDistance=0;
             cookingExperience=Math.Max(0,Math.Min(SkillExperienceLimit,cookingExperience));cookingToday=Math.Max(0,Math.Min(SkillDailyLimit,cookingToday));
             if(cookingDay!=day){cookingDay=day;cookingToday=0;}
             if(skillExperience==null)skillExperience=new int[3];else if(skillExperience.Length!=3)Array.Resize(ref skillExperience,3);

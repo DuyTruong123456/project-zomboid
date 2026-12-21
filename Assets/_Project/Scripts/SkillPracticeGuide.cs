@@ -51,8 +51,11 @@ namespace Greywood
             new PracticeAction("Cook fresh venison at a powered oven or microwave",1),
             new PracticeAction("Cook fresh fish or venison at a lit campfire",1)
         };
+        static readonly PracticeAction[] fitness={
+            new PracticeAction("Cover 60 m through actual sprint movement",1)
+        };
         public static IReadOnlyList<PracticeAction> Actions(PlayerSkill skill)=>skill switch
-        {PlayerSkill.Trailcraft=>trailcraft,PlayerSkill.Care=>care,PlayerSkill.Workshop=>workshop,PlayerSkill.Cooking=>cooking,_=>Array.Empty<PracticeAction>()};
+        {PlayerSkill.Trailcraft=>trailcraft,PlayerSkill.Care=>care,PlayerSkill.Workshop=>workshop,PlayerSkill.Cooking=>cooking,PlayerSkill.Fitness=>fitness,_=>Array.Empty<PracticeAction>()};
         public static PracticeProgress Progress(Expedition game,PlayerSkill skill)
         {
             int xp=Math.Max(0,Math.Min(Expedition.SkillExperienceLimit,game.SkillXP(skill)));
@@ -67,11 +70,12 @@ namespace Greywood
             PlayerSkill.Care=>"Each practice rank: bandages remove 2 more wound points; salve and infirmary care remove 3 more.",
             PlayerSkill.Workshop=>"Each practice rank: +8% manual construction speed.",
             PlayerSkill.Cooking=>"Each practice rank: cook beans, fish and venison one minute faster. No extra servings.",
+            PlayerSkill.Fitness=>"Each practice rank: +3% passive stamina recovery.",
             _=>""
         };
         public static string MasteryUnlock(PlayerSkill skill)=>skill==PlayerSkill.Workshop?
             "Expert mending at a safe table or workshop: one cloth, up to 50 condition, eight minutes.":"";
-        public static string Requirement(PlayerSkill skill)=>skill==PlayerSkill.Care?
+        public static string Requirement(PlayerSkill skill)=>skill==PlayerSkill.Fitness?"Real sprint movement only. Vehicles, blocked movement, stairs and time skips give no XP.":skill==PlayerSkill.Care?
             "Meaningful care means bleeding, wound condition at least 12, or health 75 or less.":"Failed or interrupted actions give no XP. Repeatable actions must succeed again.";
     }
 }
