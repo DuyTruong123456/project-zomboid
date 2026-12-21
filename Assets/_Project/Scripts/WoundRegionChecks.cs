@@ -4,9 +4,10 @@ namespace Greywood
     public static class WoundRegionChecks
     {
         static void Need(bool ok,string why){if(!ok)throw new Exception("Wound regions: "+why);}
-        public static Expedition Hit(bool low)
+        public static Expedition Hit(bool low,SurvivorOrigin origin=SurvivorOrigin.Morgan)
         {
             var g=new Expedition{X=0,Z=0,minutes=750,Open=true,scares=false,silence=999};
+            if(origin!=SurvivorOrigin.Morgan)Need(g.ChooseOrigin(origin),"actual initial background");
             g.enemies.Clear();g.obstacles.Clear();
             var e=new Infected(991,.7f,0){crawler=low,injury=low?Affliction.Dragging:Affliction.Normal};
             g.enemies.Add(e);
@@ -42,12 +43,21 @@ namespace Greywood
             float a=Walk(low),b=Walk(upright);Need(a>0&&b>a*1.035f,"actual walking slower with leg wound "+a+"/"+b);
             float lowerStair=StairTravel(Hit(true)),uprightStair=StairTravel(Hit(false));
             Need(uprightStair>lowerStair*1.035f,"actual continuous stair climbing slower with leg wound");
+            Need(PlayerDressingAppearance.Regions(low)==DressingRegion.None&&PlayerDressingAppearance.Regions(upright)==DressingRegion.None,"real untreated contact never renders cloth");
+            upright.Consume(Item.Bandage);
+            Need(PlayerDressingAppearance.Regions(upright)==DressingRegion.Upper,"actual upper-only treatment never marks lower body");
             float before=low.legWound,rate=low.LegMobility;
-            low.Consume(Item.Bandage);Need(low.bleeding==0&&low.legWound<before&&low.LegMobility>rate,"actual paid dressing reduces leg wound");
+            low.Consume(Item.Bandage);Need(low.bleeding==0&&low.legWound<before&&low.LegMobility>rate&&
+                PlayerDressingAppearance.Regions(low)==DressingRegion.Lower,"actual paid dressing reduces and marks only leg wound");
             before=low.legWound;low.X=low.Z=0;low.Refresh(true);low.Advance(60);
             Need(low.legWound<before&&low.LegMobility>rate,"actual dressed recovery improves mobility");
             low.bag.Add(Item.Kit);low.Consume(Item.Kit);Need(low.legWound==0&&low.upperWound==0&&low.LegMobility==1,"actual kit clears wound regions");
-            var legacy=new Expedition{woundLoad=40};legacy.RestoreWounds();Need(legacy.UnlocalizedWound==40&&legacy.LegMobility==1,"legacy wound stays unlocalized");
+            var legacy=new Expedition{woundLoad=40,dressing=100};legacy.RestoreWounds();
+            Need(legacy.UnlocalizedWound==40&&legacy.LegMobility==1&&PlayerDressingAppearance.Regions(legacy)==DressingRegion.None,"active but legacy unlocalized dressing does not invent a location");
+            var clock=new Expedition{woundLoad=68,upperWound=40,legWound=28,dressing=3};
+            Need(PlayerDressingAppearance.Regions(clock)==(DressingRegion.Upper|DressingRegion.Lower),"both actual regions can show");
+            clock.Advance(4);
+            Need(clock.woundLoad>0&&clock.dressing==0&&PlayerDressingAppearance.Regions(clock)==DressingRegion.None,"expired dressing hides remaining old wound");
             var malformed=new Expedition{woundLoad=40,legWound=70,upperWound=50};malformed.RestoreWounds();Need(Math.Abs(malformed.legWound+malformed.upperWound-40)<.001f,"malformed regional sum capped to actual wound");
             Console.WriteLine("Wound regions: real crawling and standing hits, actual walking and finite treatment, legacy wound and normalization passed");
         }

@@ -1,0 +1,12 @@
+# Fitted treatment cloth on the original survivor
+
+Only a live player with active treatment and a recorded upper or lower wound can display dressings. An unlocalized save stays unmarked. These carry no new game state, movement effects, wound laterality or treatment outcomes. Broad upper contact reads as a torso wrap; the known lower region uses matching low-leg cuffs as a general treatment cue, not two individual ankle wounds.
+
+The renderer deliberately avoids both hard cylinders and fixed-space overlays. A filtered surface from the original fitted shirt, jacket, hoodie or jeans keeps the original vertex positions, weights, bind poses, current physique blend keys and exact transform, with a thin outward normal lift and a real layered fabric pattern. A raw FBX audit found the original and readable meshes have identical indexed neutral vertices/polygons for all four garments. The bound strip retained 305 hoodie, 449 jacket, 317 shirt and 213 jeans source triangles before the skin-weight sleeve exclusion, from 1.04–1.24m torso height and 0.21–0.30m lower height before rig scaling. The Unity test checks actual posed positions to validate import and animation rather than treating the source audit as native proof.
+
+Each active region draws one bounded skinned renderer. The current mesh allocation is replaced only on an actual outfit/profile switch. One shared material, one original procedural cloth image; no per-frame geometry, external assets, gameplay notifications, lighting, collision or world loot. Real age and wetness can dull the cloth, and it hides when treatment expires or the wound clears. Preview, death and reset do not display old treatment.
+
+## Verification
+- `Tests/Run.command`: actual confirmed bites, paid dressings, upper/lower selection, expiration, unknown legacy wound and game regressions.
+- `PlayerDressingSceneTests`: all six actual origins, matching actual skin weights and upper/jeans geometry after movement, coat, expiration and new/legacy transition; scoped texture lifecycle. Confirm the common neutral fallback does not drift when sampled in Unity.
+- Native `-playerDressingSmoke`: actual paid dressing for Mara after an upright hit, before and after equipping the coat, followed by actual paid lower-only Morgan after crawler contact. Watches expiry and unknown legacy. Captures `RegionalDressingUpperShirt`, `RegionalDressingUpperCoat`, `RegionalDressingLowerMoving`. Visually check that the wrap does not turn into a sleeve stripe, that silhouette is unaltered and ankle cues remain visible above boots.

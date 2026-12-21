@@ -75,6 +75,7 @@ namespace Greywood
         }
         void OnDestroy()
         {
+            survivor?.Release();
             foreach(var actor in walkers)actor?.Release();
             foreach(var rig in zooRigs.Values)if(rig.root)Destroy(rig.root.gameObject);
             ReleaseCrewPortraitStudio();

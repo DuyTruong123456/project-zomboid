@@ -18,6 +18,7 @@ namespace Greywood
         void CacheOriginOutfit(Dictionary<string,Transform> bones)
         {
             if(originWear==null)return;
+            if(bones.TryGetValue("Cloth_jeans",out var jeans))dressingJeans=jeans.GetComponent<SkinnedMeshRenderer>();
             originGarments=new SkinnedMeshRenderer[3];
             for(int i=0;i<originGarments.Length;i++)
             {

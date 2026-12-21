@@ -2,6 +2,20 @@ using System;
 
 namespace Greywood
 {
+    [Flags] public enum DressingRegion { None=0, Upper=1, Lower=2 }
+    public static class PlayerDressingAppearance
+    {
+        public const int MaxIndices=4800;
+        public static DressingRegion Regions(Expedition game)
+        {
+            if(game==null||!(game.dressing>0)||!(game.woundLoad>0)||game.health<=0)return DressingRegion.None;
+            var regions=DressingRegion.None;
+            if(game.upperWound>.01f)regions|=DressingRegion.Upper;
+            if(game.legWound>.01f)regions|=DressingRegion.Lower;
+            return regions;
+        }
+        public static int Fabric(Expedition game)=>(game.dressing<35?1:0)+(game.wetness>=60?2:0);
+    }
     public sealed partial class Expedition
     {
         // Fictional world balance: wound condition is independent of health or
