@@ -154,3 +154,11 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - At Reedwater, a finite timed shoreline station shares real fish stock with manual fishing. Herbs are seasonally scarcer and regrow slower in winter; original birch foliage changes with the actual calendar.
 - Optional infected cue captions (Settings > Audio) describe accepted nearby sounds in English or Vietnamese, even when effects are muted, without indicating hidden enemy positions.
 - Inez's second story takes you through the cinema's dark service route using an actual charged torch. Police detention/evidence rooms have finer real wall, floor and equipment detail. Safe nearby off-duty rescued residents can provide one finite daily comforting conversation.
+
+### Roads and Roots
+- Wet grass and mud leave actual finite bootprints; indoor tracks gradually disappear, rain accelerates outdoor fading. Rain streaks avoid physical roof footprints and underground rooms. Same-kind infected have additional persistent individual stances, and heavy frost slows ordinary walkers/runners slightly on real exposed grass.
+- Real 60 m sprint movement earns Fitness practice. Daily/mastery caps apply, each rank gives +3% passive stamina recovery, and no blocked, idle, stair or time-skip movement earns XP.
+- Winter Reedwater allows one catch per day across manual and stationed fishing and slower casting, other seasons two. The original hand-drawn Alderbreak paper from the ranger cabin leads to a real marked medical cache with finite supplies.
+- Off-duty healthy neighbors can physically walk to existing shelter in cold winter hours. Working crew, active orders, triage and companions keep their existing priorities.
+- Sedans/SUVs have fitted rain-only windshield wipers when the player occupies a running viable car; quiet/economy or dry conditions park them. Actual damaged residential gutters show bounded rain runoff. The camp rain barrel now has a fitted catchment, spigot and gauge tied to real finite shared raw water.
+- Map pins can be plain, supplies, danger or rest notes with distinct original silhouettes, bilingual categories, unchanged literal names, tracking, and save behavior. Test-only launch settings and save slots are isolated from the player's originals.

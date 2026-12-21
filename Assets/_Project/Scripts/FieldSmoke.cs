@@ -1074,7 +1074,7 @@ namespace Greywood
                     }
                     Require(placed,"actual physical same-model walker position");
                 }
-                Enter(g);zoom=4.5f;g.CameraX=g.X;g.CameraZ=g.Z+3.4f;Present();yield return null;
+                Enter(g);zoom=4.5f;g.CameraX=g.X;g.CameraZ=g.Z+3.4f;Present();g.noticeTime=g.eventTime=0;yield return null;
                 var profiles=new System.Collections.Generic.HashSet<InfectedPosture>();
                 for(int i=0;i<g.enemies.Count;i++)
                 {
@@ -1088,9 +1088,16 @@ namespace Greywood
             if(mudTracksSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Mud tracks smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                var g=FootstepSurfaceChecks.MudTracks();Enter(g);zoom=3.1f;Present();yield return null;
-                Require(g.mudTracks.Count>=2&&mudPrintViews[1]&&mudPrintViews[1].gameObject.activeSelf,"actual indoor physical bootprint rendered");
+                var g=FootstepSurfaceChecks.MudTracks();Enter(g);zoom=2.7f;
+                // Walk off the first footprint so the finite trailing print is
+                // genuinely visible instead of concealed beneath the actor.
+                int initialPrints=g.mudTracks.Count;
+                for(int i=0;i<48&&g.mudTracks.Count<initialPrints+1;i++)g.Step(-1,-1,false,false,false,.05f);
+                Require(g.mudTracks.Count>=initialPrints+1&&g.CurrentFootGround==FootGround.Interior,"actual further physical indoor footstep deposits a visible trail");
+                Present();g.noticeTime=g.eventTime=0;yield return null;
+                Require(g.mudTracks.Count>=3&&mudPrintViews[1]&&mudPrintViews[1].gameObject.activeSelf,"actual indoor physical bootprint rendered");
                 Require(mudPrintViews[1].GetComponent<MeshFilter>().sharedMesh==mudSole&&mudPrintViews[1].GetComponent<Collider>()==null,"actual shared source-shaped render-only sole");
+                Require(this.weather.VisibleDrops>0&&this.weather.CoveredDrops>0&&this.weather.ProjectedDrops>0&&this.weather.RoofsClear(g),"actual outdoor rain retained and both wind-shifted and camera-projected streaks avoid real cutaway roof footprints");
                 yield return Capture("MuddyBootprintsIndoor",.12f);
                 string path=Path.Combine(output,"mud-tracks-smoke-save.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.mudTracks.Count==g.mudTracks.Count&&copy.mudBootSteps==g.mudBootSteps,"actual saved muddy bootprints");}finally{if(File.Exists(path))File.Delete(path);}
                 g.Advance(13);Present();yield return null;Require(g.mudTracks.Count==0&&!mudPrintViews[1].gameObject.activeSelf,"actual fading pool clears");
@@ -1278,7 +1285,8 @@ namespace Greywood
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Fitness practice smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 var g=FitnessPracticeChecks.Trained();Enter(g);zoom=4.8f;
                 Require(g.SkillXP(PlayerSkill.Fitness)==1&&g.SkillDaily(PlayerSkill.Fitness)==1,"actual sixty-meter sprint training before record");
-                yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Fitness;
+                yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Fitness;yield return null;
+                Require(practiceGuideOpen&&practiceGuideSkill==PlayerSkill.Fitness,"actual selected new fitness guide rendered");
                 yield return Capture("FitnessPracticeEN",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("FitnessPracticeVI",.12f);prefs.vi=old;
                 string path=Path.Combine(output,"fitness-practice-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.fitnessExperience==g.fitnessExperience&&Mathf.Abs(copy.FitnessPracticeDistance-g.FitnessPracticeDistance)<.001f,"actual saved fitness progress");}
@@ -2907,7 +2915,11 @@ namespace Greywood
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Collector detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{day=1,minutes=450,scares=false,silence=999};g.Claim();g.Claim();g.locker.Add(Item.Wood,20);g.locker.Add(Item.Parts,10);g.camp.nextRaid=99;Enter(g);
                 var s=new Installation{kind=Facility.Collector,bay=7};Require(g.PlaceSite(s).StartsWith("Materials committed"),"actual paid collector construction");
-                void Frame(){g.CameraX=s.X;g.CameraZ=s.Z;zoom=3.8f;Present();g.noticeTime=0;}
+                // Stand beside the genuine yard fixture, not merely moving
+                // a camera value that the running player immediately restores.
+                g.X=g.CameraX=s.X+1.65f;g.Z=g.CameraZ=s.Z+1.05f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                Require(!g.Indoors&&!g.obstacles.Exists(q=>q.Overlaps(g.X,g.Z))&&g.Range(s.X,s.Z)<2.6f,"actual clear outdoor collector viewpoint");
+                void Frame(){g.CameraX=s.X+.4f;g.CameraZ=s.Z+.3f;zoom=2.85f;Present();g.noticeTime=g.eventTime=0;var screen=view.WorldToViewportPoint(new Vector3(s.X,.55f,s.Z));Require(screen.z>0&&screen.x>.20f&&screen.x<.80f&&screen.y>.20f&&screen.y<.80f,"actual collector centred in visible camera");}
                 Frame();Require(yard[s.bay].name.EndsWith("MaterialsSet")&&yardCollectors[s.bay]==null,"actual unfinished collector has no raw gauge");
                 yield return Capture("CollectorCommitted",.10f);
                 for(int i=0;i<8&&s.work>0;i++)g.Construct(s,"Work");

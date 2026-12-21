@@ -164,7 +164,7 @@ namespace Greywood
                 l.range=9;
             }
             art.LightLamps(1-daylight);ReedwaterScene(daylight);
-            weather.Tick(game,clock,economy);DrawGroundMist();
+            weather.SetViewDirection(view.transform.forward);weather.Tick(game,clock,economy);DrawGroundMist();
             bool lit=game.flashlight && game.battery>0;
             torch.enabled=lit || torch.intensity>.03f;
             float flicker=game.battery<18?(.72f+.28f*Mathf.Abs(Mathf.Sin(clock*17))):1;

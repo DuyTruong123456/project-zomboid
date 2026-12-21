@@ -41,7 +41,9 @@ namespace Greywood
                 t.position=Footing(m.x,m.z)+Vector3.up*.016f;t.rotation=Quaternion.Euler(0,m.yaw,0);
                 float fade=Mathf.Clamp01(m.life/Expedition.MudTrackLifetime)*m.strength;
                 t.localScale=Vector3.one*Mathf.Lerp(.56f,1,fade);
-                mudPrintColor.SetColor("_BaseColor",Color.Lerp(Tint(0x7e705d),Tint(0x4d3c2e),fade));
+                // Wet earthy deposits remain legible against the existing dark
+                // indoor floor and rugs, without enlarging the physical marks.
+                mudPrintColor.SetColor("_BaseColor",m.exposed?Color.Lerp(Tint(0x7e705d),Tint(0x4d3c2e),fade):Color.Lerp(Tint(0x756546),Tint(0xb69a6e),fade));
                 t.GetComponent<MeshRenderer>().SetPropertyBlock(mudPrintColor);
             }
         }

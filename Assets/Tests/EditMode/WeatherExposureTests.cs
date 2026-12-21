@@ -5,6 +5,13 @@ using UnityEngine;
 
 public sealed class WeatherExposureTests
 {
+    [Test] public void RainVisualRoofUsesRealShelterAndOtherParcelFootprints()
+    {
+        var g=new Expedition{X=1,Z=0,scares=false};g.Refresh(true);
+        Assert.True(g.RainVisualCovered(1,0));Assert.False(g.RainVisualCovered(8,10));
+        var house=g.ByKey(19);g.X=house.x;g.Z=house.z;g.Refresh(true);Assert.True(g.RainVisualCovered(house.x,house.z));
+    }
+
     [Test] public void ActualWinterExposureAndCough(){ExposureStrainChecks.Run();}
     [Test] public void ExposureStrainAndCoughClockPersist()
     {

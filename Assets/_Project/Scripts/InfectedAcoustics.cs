@@ -57,6 +57,9 @@ namespace Greywood
             }
             return false;
         }
+        // The visual streaks must use the same actual roof footprints as
+        // weather protection, not an approximation of the road grid.
+        public bool RainVisualCovered(float x,float z)=>SoundRoofed(x,z,0);
         bool MaskedByRain(Infected e,float x,float z)
         {
             if(!Raining)return false;

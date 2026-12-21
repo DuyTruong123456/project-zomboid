@@ -91,3 +91,6 @@ Original weather/utility-linked indoor comfort, inventory management, finite foo
 
 ## Implementation checkpoint: Changing Seasons
 Original reproducible scavenging layouts, optional winter start, actual seasonal vegetation/resource availability, meaningful cold exposure, bounded companion social behavior, accessible audio captions, and all six origin second stories now verified in the native Mac player. These target specific replay, interaction and atmospheric gaps; broader sandbox, free-form construction, modding and multiplayer remain separate engineering work.
+
+## Implementation checkpoint: Roads and Roots
+Original environmental rain and mud geometry, physical fitness progression, season-limited fishing and infected movement, autonomous cold shelter behavior, meaningful paper-map clue, practical map organization, finite utility appearance, and same-model infected posing now verified. This is a concrete ongoing improvement in simulation, environmental detail and replay usability, not an assertion of complete multiplayer/modding/platform parity.

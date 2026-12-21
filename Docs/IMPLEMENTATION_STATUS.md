@@ -112,3 +112,6 @@ Ten independently committed actual systems and art improvements. 487 EditMode +5
 
 ### Changing Seasons
 Eleven independently committed systems and art improvements. 501 EditMode + 61 PlayMode and all200 native gameplay scenarios verified against the same signed Mac player. All six original survivors now have grounded second story chapters. Actual muted infected audio cues support optional bilingual captions, weather-dependent forest appearance and foraging retain physical tree placement and inventory consequences.
+
+### Roads and Roots
+Eleven independently committed original gameplay and visual improvements plus one QA protection. 513 EditMode + 67 PlayMode and 211 native gameplay scenarios verified against the exact signed Mac player, including roof-protected rain geometry, actual collectible paper quest, winter and rain NPC navigation, individual zombie stances, fitted wipers, and finite supply gauge.

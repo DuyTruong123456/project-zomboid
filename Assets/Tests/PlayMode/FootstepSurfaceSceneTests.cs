@@ -28,6 +28,20 @@ public sealed class FootstepSurfaceSceneTests
         finally{field.SetValue(controller,original);}
         yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
     }
+    [UnityTest] public IEnumerator RainStreakMeshRespectsRealRoofFootprintsAndUnderground()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(controller);
+        const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+        var renderer=typeof(GameBootstrapper).GetField("weather",Private).GetValue(controller);var type=renderer.GetType();
+        var g=FootstepSurfaceChecks.MudTracks();Assert.True(g.Raining);Assert.True(g.RainVisualCovered(g.X,g.Z));
+        type.GetMethod("Tick").Invoke(renderer,new object[]{g,1f,false});
+        Assert.Greater((int)type.GetProperty("VisibleDrops").GetValue(renderer),0);Assert.Greater((int)type.GetProperty("CoveredDrops").GetValue(renderer),0);
+        Assert.Greater((int)type.GetProperty("ProjectedDrops").GetValue(renderer),0,"actual visible cutaway projection culled while outside streaks remain");
+        Assert.True((bool)type.GetMethod("RoofsClear").Invoke(renderer,new object[]{g}));
+        g.level=Parcel.Crypt;type.GetMethod("Tick").Invoke(renderer,new object[]{g,1f,false});Assert.Zero((int)type.GetProperty("VisibleDrops").GetValue(renderer));
+        yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualSurfaceSoundsUseExistingSpatialAudio()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
