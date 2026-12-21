@@ -86,7 +86,7 @@ namespace Greywood
             string blocker=MercyClinicBlocker;if(blocker.Length>0)return blocker;
             if(Stock(Item.Cloth)<2||Stock(Item.Herbs)<1||Current.water<1)return "Need 2 cloth, 1 herb and 1 L clean water";
             Pay(Item.Cloth,2);Pay(Item.Herbs,1);Current.water--;
-            mercyClinicPending=true;mercyClinicWork=0;
+            mercyClinicPending=true;mercyClinicWork=0;ObserveMaraWardQueue();
             return "Medical supply batch queued • 60 powered minutes";
         }
         bool MaintainMercyClinic(Resident p,float dt,bool remote)
@@ -129,7 +129,7 @@ namespace Greywood
             if(mercyClinicWork<MercyClinicDuration-.0001f)return;
             mercyClinicWork=MercyClinicDuration;
             if(MercySecurity().Length>0||MercyClinicStation?.Ready!=true||!MercyClinicOutput(source))return;
-            mercyClinicPending=false;mercyClinicWork=0;mercyClinicBatches++;
+            mercyClinicPending=false;mercyClinicWork=0;mercyClinicBatches++;ObserveMaraWardBatch();
             if(MercyMedic() is Resident medic)PracticeDuty(medic,Duty.Medic);
             Milestone("Mercy medical supplies ready • 2 bandages and 1 salve");
         }

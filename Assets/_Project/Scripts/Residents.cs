@@ -113,6 +113,7 @@ namespace Greywood
             CourierIncidentTreatment(p,wasBleeding&&p.bleedRate==0);
             if(item is Item.Bandage or Item.Kit or Item.Antiseptic)MedicalPaidTreatment(p);
             RelationshipPaidSupply(p,item,oldHunger,oldThirst,oldHealth,oldWound,oldBleed);
+            ObserveMaraWardTreatment(p,item,oldHealth,oldWound,oldBleed);
             return p.Name+" • "+Pack.Labels[(int)item];
         }
         void Walk(Resident p,float a,float b,float dt,float stop,bool formation=false)

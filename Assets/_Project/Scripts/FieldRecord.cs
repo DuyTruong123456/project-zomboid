@@ -11,7 +11,7 @@ namespace Greywood
         int objectiveInboxPage;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -67,7 +67,7 @@ namespace Greywood
             Panel(new Rect(x-32,32,1044,732),ink);
             Text(x,68,game.HasPersonalStory?220:267,"FIELD JOURNAL",26,Gold);
             Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green,localize:false);
-            if(chronicleRun!=game)personalPage=game.tracking==Expedition.PersonalStoryTracking&&game.HasPersonalStory;
+            if(chronicleRun!=game){observedMaraWardOpen=false;maraSecondPage=game.tracking==Expedition.MaraWardTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -93,6 +93,8 @@ namespace Greywood
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:newEpilogue?11:newReading?12:newResponse?13:Mathf.Clamp(chapter-5,0,3);
             }
             observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;observedFlightOpen=flight;observedEpilogueOpen=epilogue;observedReadingOpen=reading;observedResponseOpen=responseEngine;observedPondSurveyOpen=pondSurvey;observedPrisonReviewOpen=prisonReview;observedRegentVigilOpen=regentVigil;observedLinhGardenOpen=linhGarden;observedIrisAuditOpen=irisAudit;observedMarcusWatchOpen=marcusWatch;observedFortOpen=fortMission;observedHenReportOpen=henReport;
+            if(game.MaraWardActive&&!observedMaraWardOpen){personalPage=true;maraSecondPage=true;}
+            observedMaraWardOpen=game.MaraWardActive;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -232,8 +234,8 @@ namespace Greywood
             // Reading a page never changes the active tracked objective or its pin.
             if(row.Kind==ObjectiveInboxKind.FieldLead)
             {fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;return;}
-            if(row.Kind==ObjectiveInboxKind.Personal)
-            {personalPage=true;return;}
+            if(row.Kind is ObjectiveInboxKind.Personal or ObjectiveInboxKind.MaraWard)
+            {personalPage=true;maraSecondPage=row.Kind==ObjectiveInboxKind.MaraWard;return;}
             personalPage=false;chroniclePage=ObjectiveInbox.IsChronicle(row,game.CampaignChapter);
             if(chroniclePage)
             {

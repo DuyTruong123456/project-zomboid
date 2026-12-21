@@ -5,7 +5,7 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         SurvivorOrigin selectedOrigin=SurvivorOrigin.Morgan;
-        bool personalPage;
+        bool personalPage,maraSecondPage;
         int characterPage;
         bool characterPreviewOpen,characterPreviewReady,characterPreviewClose;
         SurvivorOrigin previewOrigin;
@@ -102,6 +102,7 @@ namespace Greywood
         }
         void PersonalNotebook(float x)
         {
+            if(maraSecondPage&&game.MaraWardDiscovered){MaraWardNotebook(x);return;}
             Text(x,125,417,game.PersonalStoryTitle,25,Gold,43);
             Text(x,168,417,SurvivorBackground.Context(game.Origin),17,Ivory,108);
             for(int i=0;i<Expedition.PersonalStoryEnd;i++)
@@ -113,7 +114,11 @@ namespace Greywood
                 Text(x+14,y+2,390,state+"   /   "+(step+1),15,done?Green:active?Gold:Ivory,25);
                 Text(x+14,y+25,390,game.PersonalStepLabel(step),17,done?Green:Ivory,37);
             }
-            if(game.PersonalStoryCompleted)Text(x,586,417,"Personal story completed",18,Green,51);
+            if(game.PersonalStoryCompleted)
+            {
+                Text(x,586,417,game.Origin==SurvivorOrigin.ClinicAide&&!game.MaraWardDiscovered?"First report filed. Return to Mercy admissions for a second chapter.":"Personal story completed",17,Green,51);
+                if(game.MaraWardDiscovered&&Button(x,653,198,"Second chapter",true,48,15))maraSecondPage=true;
+            }
             else if(game.PersonalStoryStage==3)
             {
                 Text(x,586,417,game.FieldLeadHome?"The story is ready to record.":"Return home safely to record your story.",17,Gold,51);
@@ -125,6 +130,26 @@ namespace Greywood
                 Text(x,586,417,"This is an optional journey alongside the main county story.",17,Green,51);
                 if(Button(x,653,198,game.tracking==Expedition.PersonalStoryTracking?"Tracked":"Track",true,48,17))game.TrackPersonalStory();
             }
+        }
+        void MaraWardNotebook(float x)
+        {
+            Text(x,125,265,"The living ward",25,Gold,43);
+            if(Button(x+281,130,136,"First chapter",false,35,14)){maraSecondPage=false;return;}
+            Text(x,168,417,game.MaraWardInstruction,17,Ivory,132);
+            Text(x,307,417,game.MaraWardLabel,16,Green,28);
+            Text(x,337,417,game.MaraWardObjective,20,Gold,50);
+            if(game.maraWardBatchAt>0)
+            {
+                int at=(int)game.maraWardBatchAt;
+                Text(x,394,417,Tr("Recorded Mercy batch")+" #"+game.maraWardBatchNumber+"   "+Tr("Day")+" "+at/1440+" "+(at%1440/60).ToString("00")+":"+(at%60).ToString("00"),16,Green,42,localize:false);
+            }
+            if(game.MaraWardNearStation&&game.maraWardStatus==Expedition.MaraWardBatch)
+                Text(x,445,417,Tr("Mercy locker")+"   "+Tr("Bandage")+" ×"+game.MercyClinicSource.stores.Count(Item.Bandage)+"   "+Tr("Antiseptic")+" ×"+game.MercyClinicSource.stores.Count(Item.Antiseptic),15,Green,40,localize:false);
+            if(game.maraWardPatient>=0)
+                Text(x,484,417,Tr("Recorded patient treatment")+"   /   "+Resident.Names[game.maraWardPatient],16,Gold,38,localize:false);
+            if(game.MaraWardCanFileStocked&&Button(x,531,405,"File supplies kept at Mercy",true,47,15))game.Tell(game.FileMaraWard(false));
+            if(game.MaraWardCanFileTreated&&Button(x,582,405,"File paid patient treatment",true,47,15))game.Tell(game.FileMaraWard(true));
+            if(game.MaraWardActive&&Button(x,653,198,"Track",game.tracking==Expedition.MaraWardTracking,48,16))game.TrackMaraWard();
         }
     }
 }
