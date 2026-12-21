@@ -1,0 +1,3 @@
+# Reuse old apples in actual empty garden beds
+
+A nearby player in a safe claimed camp can spend two genuinely stale individual apples (locker and carried stock may combine) and ten in-game minutes to restore up to 18 soil in an empty built garden. The game consumes only known-stale or legacy-unknown stale apple records; fresh fruit is never substituted. No costless fertilizer, no extra gardening practice or quest reward, no animal/meat waste. Remote work, active crops, full soil and unsafe/blocked approaches reject safely. The garden UI shows the explicit finite cost alongside original herb fertilization.

@@ -1895,6 +1895,12 @@ namespace Greywood
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Gardening;yield return null;Require(practiceGuideOpen&&practiceGuideSkill==PlayerSkill.Gardening,"actual selected gardening practice guide rendered");yield return Capture("GardeningPracticeEN",.12f);
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("GardeningPracticeVI",.12f);prefs.vi=old;
                 string path=Path.Combine(output,"gardening-practice-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.SkillXP(PlayerSkill.Gardening)==2&&copy.SkillDaily(PlayerSkill.Gardening)==g.SkillDaily(PlayerSkill.Gardening),"actual independent saved practice");}finally{if(File.Exists(path))File.Delete(path);}
+                var compostPlot=g.camp.At(0);Require(compostPlot!=null&&compostPlot.crop<0&&compostPlot.soil<100,"actual harvested empty bed");
+                g.locker.AddApple(g.MealNow-1);g.bag.AddApple(g.MealNow-10);g.bag.AddApple(g.MealNow+1000);
+                Show(ScreenMode.Camp);section=2;bay=0;yield return Capture("ActualAppleCompostOptionsEN",.12f);prefs.vi=true;yield return Capture("ActualAppleCompostOptionsVI",.12f);prefs.vi=old;
+                float prior=compostPlot.soil,time=g.MealNow;int xp=g.SkillXP(PlayerSkill.Gardening);
+                Require(g.Tend(compostPlot,0,Expedition.CompostAppleAction)=="Old apples composted • soil restored"&&compostPlot.soil==Mathf.Min(100,prior+18)&&g.locker.Count(Item.Apple)==0&&g.bag.FreshAppleCount(g.MealNow)==1&&g.bag.Count(Item.Apple)==1&&g.MealNow==time+10&&g.SkillXP(PlayerSkill.Gardening)==xp,"actual local two stale apple items, fresh kept, soil and time only");
+                yield return Capture("ActualAppleCompostResult",.12f);
                 GardeningPracticeChecks.Run();Debug.Log("Gardening practice smoke PASS: real finite crop, soil conservation and paid seed, actual bilingual practice guide, independent saved XP");inRun=false;Application.Quit();yield break;
             }
             if(fitnessPracticeSmoke)

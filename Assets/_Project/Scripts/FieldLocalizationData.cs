@@ -448,6 +448,13 @@ namespace Greywood
             ["Last sleep"]="Giấc ngủ gần nhất",["Restful sleep"]="Ngủ ngon",["Restless sleep"]="Ngủ không sâu",["Uncomfortable sleep"]="Ngủ không thoải mái",
             ["Rested, but sleep was uncomfortable"]="Đã nghỉ, nhưng giấc ngủ không thoải mái",
             ["Challenge start"]="Thử thách khởi đầu",
+            ["Compost only an empty garden bed"]="Chỉ ủ phân ở luống chưa trồng",
+            ["Soil is already full"]="Đất đã đủ dinh dưỡng",
+            ["Stand beside a safe garden bed"]="Đứng cạnh luống đất an toàn",
+            ["Need 2 stale apples"]="Cần 2 quả táo đã hỏng",
+            ["Old apples composted • soil restored"]="Đã ủ táo hỏng • đất được phục hồi",
+            ["Compost • 2 stale apples • 10 min"]="Ủ phân • 2 táo hỏng • 10 phút",
+
             ["Stale meal • stomach upset"]="Thức ăn để lâu • khó chịu dạ dày",
             ["Stomach upset"]="Khó chịu dạ dày",
             ["Stomach upset risk"]="Có nguy cơ khó chịu dạ dày",

@@ -358,6 +358,8 @@ namespace Greywood
                 if(s.Stage==5 && Button(x,496,466,"Harvest",true))response=game.Tend(s,0,"Harvest");
                 if(Button(x,564,224,"Water • 1 L"))response=game.Tend(s,0,"Water");
                 if(Button(x+236,564,230,"Fertilize • 1 herb"))response=game.Tend(s,0,"Feed");
+                if(Button(x,623,466,"Compost • 2 stale apples • 10 min",game.CheckAppleCompost(s)=="",48,16))response=game.Tend(s,0,Expedition.CompostAppleAction);
+
             }else if(s.kind==Facility.Hearth || s.kind==Facility.Filter){
                 if(s.processing>0)Text(x,291,465,s.processing<.02f?"Free output space":$"Processing    {s.processing:0.#} minutes left",19,Gold);
                 else{

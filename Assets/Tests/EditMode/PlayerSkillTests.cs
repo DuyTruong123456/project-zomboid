@@ -28,6 +28,22 @@ public sealed class PlayerSkillTests
         try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(2,copy.SkillXP(PlayerSkill.Gardening));Assert.AreEqual(g.SkillDaily(PlayerSkill.Gardening),copy.SkillDaily(PlayerSkill.Gardening));Assert.AreEqual(3,copy.skillExperience.Length);Assert.AreEqual(0,copy.TalentRank(PlayerSkill.Gardening));}
         finally{if(File.Exists(path))File.Delete(path);}
     }
+    [Test] public void OldAppleCompostPersistsRealSoilAndPreservesFreshFruit()
+    {
+        GardeningPracticeChecks.Compost();
+        var g=GardeningPracticeChecks.Ready(out var plot);plot.soil=60;
+        g.locker.AddApple(g.MealNow-1);g.bag.AddApple(g.MealNow-10);g.bag.AddApple(g.MealNow+1000);
+        Assert.AreEqual("Old apples composted • soil restored",g.Tend(plot,0,Expedition.CompostAppleAction));
+        string path=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.AreEqual(78,copy.camp.At(0).soil);Assert.AreEqual(0,copy.locker.Count(Item.Apple));
+            Assert.AreEqual(1,copy.bag.Count(Item.Apple));Assert.AreEqual(1,copy.bag.FreshAppleCount(copy.MealNow));
+            Assert.AreEqual(0,copy.SkillXP(PlayerSkill.Gardening));
+        }
+        finally{if(File.Exists(path))File.Delete(path);}
+    }
     [Test] public void MechanicsPracticeRealRepairsAndSeparateSavedRank()
     {
         MechanicsPracticeChecks.Run();var g=MechanicsPracticeChecks.Trained(out var car);

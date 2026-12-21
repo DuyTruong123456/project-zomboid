@@ -234,8 +234,37 @@ namespace Greywood
             }
             s.processing=15f/s.rank;if(meal)ObserveMorganLunchQueue(Current,s);return "Batch started";
         }
+        public const string CompostAppleAction="Compost old apples";
+        public const int CompostApples=2,CompostSoil=18,CompostMinutes=10;
+        int StaleApples(Pack p)=>p.Count(Item.Apple)-p.FreshAppleCount(MealNow);
+        public string CheckAppleCompost(Installation plot,Resident worker=null,bool remote=false)
+        {
+            if(plot==null||plot.kind!=Facility.Garden||!Current.sites.Contains(plot)||!plot.Ready)return "Prepare a garden first";
+            if(plot.crop>=0)return "Compost only an empty garden bed";
+            if(plot.soil>=100)return "Soil is already full";
+            if(!ManualGardenPractice(plot,worker,remote)||HandsBusy||PhysicalRaidActive(Current))return "Stand beside a safe garden bed";
+            // Same reserved footprint as manual construction. Stand outside
+            // it and require an actual clear approach, not a menu-only grant.
+            var b=plot.Bounds;if(b.Overlaps(X,Z))return "Stand beside a safe garden bed";
+            float x=Math.Clamp(X,b.x-b.w*.5f-.12f,b.x+b.w*.5f+.12f),z=Math.Clamp(Z,b.z-b.d*.5f-.12f,b.z+b.d*.5f+.12f);
+            if(!Clear(X,Z,x,z,movement:true))return "Clear the approach to the structure";
+            return StaleApples(Stores)+StaleApples(bag)>=CompostApples?"":"Need 2 stale apples";
+        }
+        public string CompostOldApples(Installation plot,Resident worker=null,bool remote=false)
+        {
+            string why=CheckAppleCompost(plot,worker,remote);if(why!="")return why;
+            int stored=Math.Min(CompostApples,StaleApples(Stores)),carried=CompostApples-stored;
+            // Pack.Take removes individual oldest servings. The stale-count
+            // preflight guarantees that a fresh apple can never be consumed.
+            if(stored>0)Stores.Take(Item.Apple,stored);
+            if(carried>0)bag.Take(Item.Apple,carried);
+            plot.soil=Math.Min(100,plot.soil+CompostSoil);
+            Noise(plot.X,plot.Z,3,"rustle");Advance(CompostMinutes);
+            return "Old apples composted • soil restored";
+        }
         public string Tend(Installation s,int seed,string action,Resident worker=null,bool remote=false)
         {
+            if(action==CompostAppleAction)return CompostOldApples(s,worker,remote);
             if(!Current.sites.Contains(s) || (uint)seed>=Seed.All.Length || s.kind!=Facility.Garden || !s.Ready)return "Prepare a garden first";
             if(action=="Plant" && s.crop<0 && camp.seeds>0 && s.soil>=Seed.All[seed].soil)
             {camp.seeds--;s.crop=seed;s.growth=s.dry=0;LinhGardenPlant(Current,s,seed,worker,remote);if(ManualGardenPractice(s,worker,remote))GainGardeningPractice();return "Planted "+Seed.All[seed].name;}

@@ -69,9 +69,23 @@ namespace Greywood
             Need(g.Tend(plot,3,"Harvest").StartsWith("Stored")&&g.SkillXP(PlayerSkill.Gardening)==2&&plot.soil==88&&g.locker.Count(Item.Herbs)==herbs+2&&g.camp.seeds==seeds+1,"actual original harvest with one practice point");
             Need(!g.Tend(plot,3,"Harvest").StartsWith("Stored")&&g.SkillXP(PlayerSkill.Gardening)==2&&g.SkillPointsEarned==points,"failed repeat and no paid points");return g;
         }
+        public static void Compost()
+        {
+            var g=Ready(out var plot);plot.soil=60;float t=g.MealNow;int xp=g.SkillXP(PlayerSkill.Gardening);
+            g.locker.AddApple(g.MealNow-1);g.bag.AddApple(g.MealNow+1000);
+            Need(g.CompostOldApples(plot)=="Need 2 stale apples"&&g.locker.Count(Item.Apple)==1&&g.bag.Count(Item.Apple)==1&&plot.soil==60&&g.MealNow==t,"fresh apple cannot replace missing old one");
+            g.bag.AddApple(g.MealNow-10);float x=g.X,z=g.Z;
+            g.X=g.CameraX=9;g.Z=g.CameraZ=9;g.Refresh(true);
+            Need(g.CompostOldApples(plot)=="Stand beside a safe garden bed"&&plot.soil==60,"no remote action");
+            g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);
+            plot.crop=2;Need(g.CompostOldApples(plot)=="Compost only an empty garden bed","actual active crop protected");plot.crop=-1;
+            Need(g.CompostOldApples(plot)=="Old apples composted • soil restored"&&plot.soil==78&&g.locker.Count(Item.Apple)==0&&g.bag.Count(Item.Apple)==1&&g.bag.FreshAppleCount(g.MealNow)==1&&g.MealNow==t+10,"exact split stale servings consumed, fresh remaining, finite soil and time");
+            Need(g.SkillXP(PlayerSkill.Gardening)==xp&&g.CompostOldApples(plot)=="Need 2 stale apples","no extra practice or duplicate");
+            Console.WriteLine("Apple compost: actual stored and carried stale produce only, nearby empty soil, no fresh consumption or remote gain");
+        }
         public static void Run()
         {
-            Trained();var g=Ready(out var plot);g.gardeningExperience=4;Grow(g,plot);int herb=g.locker.Count(Item.Herbs);
+            Compost();Trained();var g=Ready(out var plot);g.gardeningExperience=4;Grow(g,plot);int herb=g.locker.Count(Item.Herbs);
             Need(g.GardeningSoilCost==10&&g.Tend(plot,3,"Harvest").StartsWith("Stored")&&plot.soil==90&&g.locker.Count(Item.Herbs)==herb+2,"rank saves exactly two soil, unchanged output");
             // A fresh morning fixture allows the whole second real crop cycle inside one calendar day.
             g.day++;g.minutes=420;g.gardeningExperience=9;g.gardeningDay=g.day;g.gardeningToday=4;Need(g.Tend(plot,3,"Plant").StartsWith("Planted")&&g.SkillXP(PlayerSkill.Gardening)==10&&g.SkillDaily(PlayerSkill.Gardening)==5,"physical planting reaches daily cap and rank");
