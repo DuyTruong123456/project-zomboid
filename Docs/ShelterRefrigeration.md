@@ -1,0 +1,17 @@
+# Starter shelter refrigerator
+
+The real starter house refrigerator (fixture 8001) now has a dedicated, bounded 6 kg compartment for raw fish and cooked meals. Its authored food loot, opening, searching and taking remain independent. The player uses the existing nearby interaction panel to open the appliance, store or take an exact serving from a selected slot, and close its door. Unpowered or open appliances are explicitly normal-temperature storage. Only the starter appliance is supported; other fridges remain their original loot containers.
+
+The refrigerator is supplied by the existing starter-house mains circuit and stops cooling when its real breaker is off, damaged, or missing, or the appliance is opened/broken/removed. The starter house has no authored fuel-generator circuit; this does not invent fuel or imply other powered houses refrigerate. Time follows the existing expedition clock even while away and during skips. Closed and powered cooling halves the current remaining lifetime decay. Continuous cooling at most doubles a given remaining lifetime; it cannot renew an expired or unknown-age item. Power interruption, transfer, reopening and re-cooling do not reset age. Each serving keeps its own absolute deadline and existing normal lifetime cap on save restore. No new food type, temperature/disease simulation, or offline wall-clock spoilage is claimed.
+
+English and Vietnamese labels identify the compartment, precisely eligible items, per-stack freshness and current cold/ambient state. Full fridge/pack or invalid access does not consume or create food. Mixed stacks still transfer their oldest unit first, consistent with other storage; split a stack first if a different serving is wanted.
+
+## Actual native smoke recipe
+
+1. Start a new game and approach the original starter fridge near (-1.84,-3.42). Open the door and verify the contextual actions Store chilled food, Take chilled food coexist with normal Search/Take. Existing original three beans are untouched.
+2. With one stale and one fresh raw fish plus a fresh cooked meal, use actual store picker. Verify 3/6 kg and freshness labels; close. With a fresh fish deadline 60 min away, advance 40 minutes in the real Expedition clock: 40 minutes elapsed, only 20 minutes of its remaining life lost; stale fish unchanged.
+3. At the original starter breaker, switch off through real action. Verify fridge is not cooling and the remaining fish expires after ordinary elapsed time. Switch on and verify a previously spoiled fish remains spoiled. Opening while powered likewise stops the clock benefit.
+4. Fill exactly 6 kg, attempt one more transfer: no change to either inventory. Attempt take with a full backpack: exact same compartment contents remain. Close door, save/load at the same game time; verify all stored individual deadlines exactly and no duplicate food in backpack.
+5. Change English/Vietnamese and capture the actual fridge nearby interaction panel and picker. Verify labels Đang làm lạnh • lâu hỏng hơn / Không làm lạnh • hỏng như thường, plus real contents. Other real household fridge actions remain unchanged.
+
+Pure FishingChecks.RefrigerationChecks exercises physical location, actual open/close and breaker, independent loot, bounded total capacity, normal vs half-rate decay, long skip (finite), transfer, no-power, and old save initialization. FishingTests.RefrigeratorRealDoorPowerAndDeadlinesPersistThroughSaveSlots runs actual Unity save serialization; the isolated draft ran no Unity jobs.

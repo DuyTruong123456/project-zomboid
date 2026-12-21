@@ -73,6 +73,11 @@ namespace Greywood
                 if(Container && s.open && !s.searched) yield return "Search";
                 if(Container && s.open && s.searched && s.stock>0) yield return "Take";
                 if(!s.locked) yield return s.open?"Close":"Open";
+                if(g.HomeFridge(this)&&s.open)
+                {
+                    if(g.bag.Count(Item.Fish)>0||g.bag.Count(Item.Ration)>0)yield return "Store chilled food";
+                    if(g.coldStorage.Load>0)yield return "Take chilled food";
+                }
                 if(Passage && !s.open)
                 {
                     yield return "Board";
@@ -133,6 +138,7 @@ namespace Greywood
             if(fires==null || fires.Count!=5 || fires.Exists(f=>f==null || !(f.age>=0 && f.intensity>=0 && f.intensity<=1)))return false;
             if(!(Math.Abs(clockResidual)<.001 && hungerPerHour>=0 && thirstPerHour>=0 && fatiguePerHour>=0) || !ValidFleet() || !ValidBases() || !ValidCrewCargo())return false;
             bag.RestoreMealDeadlines(MealNow);locker.RestoreMealDeadlines(MealNow);
+            if(!RestoreColdStorage())return false;
             foreach(var b in outposts)b.stores.RestoreMealDeadlines(MealNow);
             foreach(var v in fleet)v.trunk.RestoreMealDeadlines(MealNow);
             if(gear==null || gear.Length!=9 || damage==null || damage.Length!=9 || nextDrop<100000 || changes==null || marks==null || visited==null || explored==null) return false;
@@ -352,6 +358,8 @@ namespace Greywood
                     if(s.stock<=0 || !(loot==Item.Ration?bag.AddMeal(deadline):loot==Item.Fish?bag.AddFish(s.mealDeadline):bag.Insert(loot,100-s.condition))){Tell("Pack full");return;}
                     if(loot==Item.Ration)s.mealDeadline=deadline==0?-1:deadline;
                     s.stock--;IrisAuditTake(o);RainMissionTake(o);PersonalStoryTake(o);if(o.kind==Fixture.FoodTin && s.stock==0)s.removed=true;break;
+                case "Store chilled food":MoveColdFood(o,false,slot);return;
+                case "Take chilled food":MoveColdFood(o,true,slot);return;
                 case "Place":
                     if(slot<0 || bag.counts[slot]==0){Tell("Select an item to place");return;}
                     s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;s.mealDeadline=Pack.Perishable((Item)s.item)?(bag.PerishableDeadline(slot)==0?-1:bag.PerishableDeadline(slot)):0;bag.RemoveAt(slot);break;

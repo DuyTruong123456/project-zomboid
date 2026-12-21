@@ -37,6 +37,8 @@ namespace Greywood
         {
             if(action=="Take" || action=="Pick up"){lootSource=source;Show(ScreenMode.Loot);}
             else if(action=="Place")placeSlot=0;
+            else if(action=="Store chilled food")placeSlot=1;
+            else if(action=="Take chilled food")placeSlot=2;
             else {game.Act(source,action);if(game.searching!=null)context=false;}
         }
         void LootPanel()
@@ -270,16 +272,24 @@ namespace Greywood
                 state=s.stock==0?"Empty":Tr(Pack.Labels[id])+"   × "+s.stock;
             }
             Text(x+72,y+109,280,state,15,Green);
+            if(game.HomeFridge(o))
+                Text(x+16,y+133,335,Tr(game.ColdStorageStatus)+"   "+game.coldStorage.Load+"/"+Expedition.ColdStorageCapacity+" kg",13,game.ColdStorageCooling?Green:Gold);
             int j=0;
             if(placeSlot>=0)
             {
-                for(int i=0;i<12;i++)if(game.bag.counts[i]>0)
+                bool chilled=placeSlot>0,take=placeSlot==2;
+                if(chilled&&(!game.HomeFridge(o)||!s.open)){placeSlot=-1;return;}
+                var source=take?game.coldStorage:game.bag;
+                string action=take?"Take chilled food":chilled?"Store chilled food":"Place";
+                for(int i=0;i<12;i++)if(source.counts[i]>0&&(!chilled||Pack.Perishable((Item)source.ids[i])))
                 {
-                    if(Button(x+14+j%3*113,y+152+j/3*52,107,Pack.Labels[game.bag.ids[i]],false,46,14))
-                    {game.Act(o,"Place",i);placeSlot=-1;break;}
+                    string label=Tr(Pack.Labels[source.ids[i]]);
+                    if(chilled)label+=" ×"+source.counts[i]+"\n"+Tr(game.MealStatus(source,i));
+                    if(Button(x+14+j%3*113,y+152+j/3*52,107,label,false,46,14))
+                    {game.Act(o,action,i);placeSlot=-1;break;}
                     j++;
                 }
-                if(j==0){game.Tell("Pack empty");placeSlot=-1;}
+                if(j==0){game.Tell(chilled?"Select raw fish or a meal":"Pack empty");placeSlot=-1;}
                 return;
             }
             foreach(var action in o.Actions(game))

@@ -62,6 +62,23 @@ namespace Greywood
         }
         void ClearMealSlot(int slot)=>Array.Clear(mealDeadlines,slot*4,4);
         void SortMeals(int slot)=>Array.Sort(mealDeadlines,slot*4,counts[slot]);
+        // Powered cold storage halves the aging rate of unexpired individual units.
+        // Stop extending at the exact time the item would expire if left chilled.
+        // No new life is granted when a stale unit is inserted or power returns.
+        public void ChillPerishables(float start,float elapsed)
+        {
+            if(!(elapsed>0))return;
+            for(int i=0;i<12;i++)
+            {
+                if(!Perishable((Item)ids[i]))continue;
+                for(int j=0;j<counts[i];j++)
+                {
+                    int index=i*4+j;
+                    float remaining=mealDeadlines[index]-start;
+                    if(remaining>0)mealDeadlines[index]+=Math.Min(elapsed*.5f,remaining);
+                }
+            }
+        }
         public Pack Copy()=>new Pack{limit=limit,ids=(int[])ids.Clone(),counts=(int[])counts.Clone(),wear=(int[])wear.Clone(),mealDeadlines=(float[])mealDeadlines.Clone()};
         public void Apply(Pack source){ids=source.ids;counts=source.counts;wear=source.wear;mealDeadlines=source.mealDeadlines;}
         public bool AddMeal(float deadline,int n=1)=>AddCore(Item.Ration,n,ValidMealDeadline(deadline));
@@ -214,6 +231,7 @@ namespace Greywood
         void AdvanceSlice(double delta,bool skipping)
         {
             float stressHealthAtStart=health;
+            ColdStorageClock((float)delta);
             double exact=minutes+clockResidual+delta;
             // Round only the midnight boundary, before day-dependent effects run.
             while(exact>=1440-1e-8){exact=Math.Max(0,exact-1440);day++;}

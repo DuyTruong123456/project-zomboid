@@ -5,6 +5,46 @@ namespace Greywood
     public sealed partial class Expedition
     {
         public const float RawFishLifetime=360;
+        // A single real starter-shelter fridge. Existing sealed search loot is
+        // separate from this bounded player-owned compartment.
+        public const int ColdStorageCapacity=6;
+        public Pack coldStorage=new Pack{limit=ColdStorageCapacity};
+        public bool HomeFridge(Fitting o)=>o!=null&&o.house==shelter&&o.kind==Fixture.Fridge&&o.id==8001;
+        public bool ColdStorageCooling
+        {
+            get
+            {
+                var fridge=shelter?.Find(Fixture.Fridge);
+                var panel=shelter?.Find(Fixture.Panel);
+                // This appliance is on the existing starter-house mains circuit;
+                // that authored house has no fuel-driven generator.
+                return HomeFridge(fridge)&&!fridge.state.open&&!fridge.state.broken&&!fridge.state.removed&&
+                    panel!=null&&panel.state.on&&!panel.state.broken&&!panel.state.removed&&shelter.Power;
+            }
+        }
+        public string ColdStorageStatus=>ColdStorageCooling?"Cooling • slower spoilage":"Not cooling • normal spoilage";
+        void ColdStorageClock(float elapsed)
+        {
+            if(coldStorage!=null&&ColdStorageCooling)coldStorage.ChillPerishables(MealNow,elapsed);
+        }
+        bool RestoreColdStorage()
+        {
+            if(coldStorage==null)coldStorage=new Pack{limit=ColdStorageCapacity};
+            if(coldStorage.limit!=ColdStorageCapacity||!coldStorage.Valid())return false;
+            for(int i=0;i<12;i++)
+                if(coldStorage.counts[i]>0&&!Pack.Perishable((Item)coldStorage.ids[i]))return false;
+            coldStorage.RestoreMealDeadlines(MealNow);return true;
+        }
+        void MoveColdFood(Fitting o,bool take,int slot)
+        {
+            if(!HomeFridge(o)||!o.state.open||o.state.broken||o.state.removed)return;
+            var from=take?coldStorage:bag;
+            if((uint)slot>=12||from.counts[slot]<=0||!Pack.Perishable((Item)from.ids[slot]))
+            {Tell("Select raw fish or a meal");return;}
+            if(!from.TransferOne(take?bag:coldStorage,slot))
+            {Tell(take?"Pack full":"Refrigerator full");return;}
+            Tell(take?"Took chilled food":"Stored chilled food");
+        }
         public bool fishingRig;
         public int fishDay,fishCaught;
         public int FishRemaining=>fishDay==day?Math.Max(0,2-fishCaught):2;

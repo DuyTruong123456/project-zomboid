@@ -41,6 +41,32 @@ public sealed class FishingTests
         }
         finally{File.Delete(file);}
     }
+    [Test] public void RefrigeratorRealDoorPowerAndDeadlinesPersistThroughSaveSlots()
+    {
+        var g=new Expedition{minutes=750,scares=false};g.Refresh(true);
+        var fridge=g.shelter.Find(Fixture.Fridge);
+        g.X=g.CameraX=fridge.X;g.Z=g.CameraZ=fridge.Z+.67f;g.Refresh(true);
+        float now=g.MealNow;
+        Assert.True(g.bag.AddFish(now+60));Assert.True(g.bag.AddMeal(now+120));
+        int fish=System.Array.FindIndex(g.bag.ids,i=>i==(int)Item.Fish);
+        g.Act(fridge,"Open");g.Act(fridge,"Store chilled food",fish);g.Act(fridge,"Store chilled food",g.bag.OldestMealSlot());
+        g.Act(fridge,"Close");g.Advance(40);
+        Assert.True(g.ColdStorageCooling);Assert.AreEqual(2,g.coldStorage.Load);
+        string file=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(file,g));var loaded=SaveSlots.Read(file);Assert.NotNull(loaded);
+            var loadedFridge=loaded.shelter.Find(Fixture.Fridge);
+            Assert.True(loaded.ColdStorageCooling);Assert.False(loadedFridge.state.open);
+            Assert.AreEqual(2,loaded.coldStorage.Load);Assert.AreEqual(now+80,loaded.coldStorage.FishDeadline(System.Array.FindIndex(loaded.coldStorage.ids,i=>i==(int)Item.Fish)));
+            Assert.AreEqual(now+140,loaded.coldStorage.MealDeadline(loaded.coldStorage.OldestMealSlot()));
+            Assert.AreEqual(0,loaded.bag.Count(Item.Fish));Assert.AreEqual(0,loaded.bag.Count(Item.Ration));
+            var panel=loaded.shelter.Find(Fixture.Panel);loaded.X=loaded.CameraX=panel.X+.67f;loaded.Z=loaded.CameraZ=panel.Z;loaded.Refresh(true);
+            loaded.Act(panel,"Switch off");Assert.False(loaded.ColdStorageCooling);loaded.Advance(41);
+            Assert.Zero(loaded.coldStorage.FreshFishCount(loaded.MealNow));Assert.AreEqual(1,loaded.coldStorage.Count(Item.Fish));
+        }
+        finally{File.Delete(file);}
+    }
     [Test] public void FishPreservesOriginalItemIndicesAndHasLocalModelAndIcon()
     {
         Assert.AreEqual(25,(int)Item.Cell);Assert.AreEqual(26,(int)Item.Fish);

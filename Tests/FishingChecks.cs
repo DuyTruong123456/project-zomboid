@@ -49,6 +49,40 @@ public static class FishingChecks
         g.Advance(20);Need(g.locker.Count(Item.Ration)==2&&g.locker.Count(Item.Fish)==2&&g.locker.FreshFishCount(g.MealNow)==0,"cooked only eligible fish");
         Console.WriteLine("Raw fish freshness: individual deadlines, split/swap, transfer failures, legacy, spoilage, ground and mixed cooking verified");
     }
+    static void RefrigerationChecks()
+    {
+        var g=Start();var fridge=g.shelter.Find(Fixture.Fridge);
+        At(g,fridge.X,fridge.Z+.67f);float now=g.MealNow;
+        int loot=fridge.state.stock;
+        Need(g.HomeFridge(fridge)&&g.ColdStorageCooling,"actual starter fridge powered and closed");
+        g.bag.AddFish(now+60);g.bag.AddFish(now-1);g.bag.AddMeal(now+120);
+        int fish=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish),meal=g.bag.OldestMealSlot();
+        g.Act(fridge,"Store chilled food",fish);Need(g.coldStorage.Load==0,"closed door prevents transfer");
+        g.Act(fridge,"Open");Need(!g.ColdStorageCooling,"open door stops cooling");
+        g.Act(fridge,"Store chilled food",fish);g.Act(fridge,"Store chilled food",fish);g.Act(fridge,"Store chilled food",meal);
+        Need(g.coldStorage.Load==3&&g.bag.Count(Item.Fish)==0&&g.bag.Count(Item.Ration)==0&&fridge.state.stock==loot&&!fridge.state.searched,"cold storage separate from searchable loot");
+        int coldFish=Array.FindIndex(g.coldStorage.ids,id=>id==(int)Item.Fish),coldMeal=g.coldStorage.OldestMealSlot();
+        g.Advance(10);Need(g.coldStorage.FishDeadline(coldFish)==now-1&&g.coldStorage.MealDeadline(coldMeal)==now+120,"open fridge ages normally");
+        g.Act(fridge,"Close");g.Advance(40);
+        Need(g.coldStorage.FreshFishCount(g.MealNow)==1&&g.coldStorage.FishDeadline(coldFish)==now-1&&g.coldStorage.MealDeadline(coldMeal)==now+140,"closed powered fridge halves aging without reviving stale food");
+        var panel=g.shelter.Find(Fixture.Panel);At(g,panel.X+.67f,panel.Z);g.Act(panel,"Switch off");
+        Need(!g.ColdStorageCooling,"real breaker switches cooling off");
+        g.Advance(31);Need(g.coldStorage.FreshFishCount(g.MealNow)==0&&g.coldStorage.MealDeadline(coldMeal)==now+140,"power loss resumes normal spoilage");
+        g.Act(panel,"Switch on");Need(g.ColdStorageCooling,"real mains restores cooling");
+        g.Advance(120);Need(g.coldStorage.FreshFishCount(g.MealNow)==0&&g.coldStorage.MealDeadline(coldMeal)==now+199&&!g.coldStorage.MealFresh(coldMeal,g.MealNow),"long cooling cannot create unlimited freshness");
+        g.Advance(5);Need(g.coldStorage.MealDeadline(coldMeal)==now+199,"expired food not revived by sustained cold");
+        At(g,fridge.X,fridge.Z+.67f);g.Act(fridge,"Open");g.Act(fridge,"Take chilled food",coldFish);
+        fish=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
+        Need(g.bag.FishDeadline(fish)==now-1&&g.coldStorage.Count(Item.Fish)==1,"retrieval preserves age and exact count");
+        g.bag.AddFish(g.MealNow+100,6);for(int i=0;i<12;i++)while(g.bag.ids[i]==(int)Item.Fish&&g.bag.counts[i]>0&&g.coldStorage.Load<Expedition.ColdStorageCapacity)g.Act(fridge,"Store chilled food",i);
+        fish=Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish&&g.bag.Count(Item.Fish)>0);
+        int remaining=g.bag.Count(Item.Fish);g.Act(fridge,"Store chilled food",fish);
+        Need(g.coldStorage.Load==Expedition.ColdStorageCapacity&&g.bag.Count(Item.Fish)==remaining,"hard capacity no duplicate or lost food");
+        g.bag.limit=g.bag.Load;int original=g.coldStorage.Load;g.Act(fridge,"Take chilled food",coldMeal);Need(g.coldStorage.Load==original,"full backpack fails atomically");
+        Need(g.parcels.Exists(h=>h!=g.shelter&&h.Find(Fixture.Fridge)!=null&&!g.HomeFridge(h.Find(Fixture.Fridge))),"other refrigerators remain ordinary loot fixtures");
+        var legacy=Start();legacy.coldStorage=null;Need(legacy.RestoreCounty()&&legacy.coldStorage.Load==0&&legacy.coldStorage.limit==Expedition.ColdStorageCapacity,"legacy save creates empty compartment");
+        Console.WriteLine("Home refrigeration: actual fridge, independent loot, hard capacity, physical breaker/door, finite aging and atomic transfers passed");
+    }
     public static void Run()
     {
         var g=Start();g.bag.Add(Item.Wood);g.Craft(3);
@@ -81,7 +115,7 @@ public static class FishingChecks
         var cook=g.camp.people[4];cook.seen=cook.joined=true;cook.level=0;cook.x=5;cook.z=0;cook.job=Duty.Cook;
         g.locker.AddFish(g.MealNow+Expedition.RawFishLifetime);g.locker.Add(Item.Wood);g.camp.water=1;
         g.Advance(25);Need(g.locker.Count(Item.Fish)==0&&g.locker.Count(Item.Ration)==2,"resident cooks actually prepare fish from stores");
-        FreshnessChecks();
+        FreshnessChecks();RefrigerationChecks();
         Console.WriteLine("Pond fishing: actual rig, timed catch, cancellation, full pack, daily stock, raw item and oven/hearth cooking passed");
     }
 }
