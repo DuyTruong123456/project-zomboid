@@ -1,0 +1,3 @@
+# Alternate autumn and spring arrivals
+
+Two optional new start choices begin on genuine 1 September or 1 April of the original fictional calendar, while keeping survival day one, each original character's inventory and health, initial mission state, utility timing and legacy event rain windows unchanged. Seasonal vegetation, crop/forage rates and gradual weather behavior follow the real calendar. Dates and years persist from the existing append-only start preset; winter and standard legacy saves retain their exact established dates. English and Vietnamese menu choices, actual first nights and native forest captures are independently exercised.

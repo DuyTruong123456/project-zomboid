@@ -17,7 +17,7 @@ namespace Greywood
         // fixed 365-day year avoids dependence on device clock/time zone.
         // Existing saves already persist the only source of truth: survival day.
         const int StartDayOfYear=229;
-        public const int WinterStartOffset=136;
+        public const int WinterStartOffset=136,AutumnStartOffset=14,SpringStartOffset=226;
         public static int OffsetDay(int day,int offset)=> (int)Math.Min(int.MaxValue,(long)Math.Max(1,day)+Math.Max(0,Math.Min(364,offset)));
         static readonly int[] MonthDays={31,28,31,30,31,30,31,31,30,31,30,31};
         public static CountyDate Date(int day)
@@ -100,11 +100,11 @@ namespace Greywood
     {
         // Challenge changes only calendar climate; all mission, resource,
         // electricity and survival deadlines continue to use original day.
-        public int CalendarOffset=>StartPreset==StartChallenge.WinterArrival?CountySeasons.WinterStartOffset:0;
+        public int CalendarOffset=>StartPreset switch {StartChallenge.WinterArrival=>CountySeasons.WinterStartOffset,StartChallenge.AutumnArrival=>CountySeasons.AutumnStartOffset,StartChallenge.SpringArrival=>CountySeasons.SpringStartOffset,_=>0};
         public int CalendarDay(int survivalDay)=>CountySeasons.OffsetDay(survivalDay,CalendarOffset);
         public CountyDate CalendarDate
         {
-            get{var d=CountySeasons.Date(CalendarDay(day));return CalendarOffset==0?d:new CountyDate(d.Year-1,d.Month,d.Day,d.DayOfYear);}
+            get{var d=CountySeasons.Date(CalendarDay(day));int initial=CountySeasons.Date(CalendarDay(1)).Year;return initial==1?d:new CountyDate(d.Year-initial+1,d.Month,d.Day,d.DayOfYear);}
         }
         public string CalendarSeason=>CalendarDate.Season.ToString();
         public float InfectedFrostGrip(Infected actor)

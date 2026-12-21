@@ -47,6 +47,16 @@ public sealed class ChallengeStartSaveTests
         }
         finally{File.Delete(path);}
     }
+    [Test] public void SeasonalArrivalAlternatesPersistAndLegacyUnaffected()
+    {
+        CountySeasonChecks.OtherArrivals();
+        foreach(var id in new[]{StartChallenge.AutumnArrival,StartChallenge.SpringArrival})
+        {
+            FirstNight.Play(id);var g=new Expedition();g.ChooseOrigin(SurvivorOrigin.Morgan);Assert.True(g.ChooseStartChallenge(id));string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+            try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(id,copy.StartPreset);Assert.AreEqual(g.CalendarDate.Numeric,copy.CalendarDate.Numeric);Assert.AreEqual(1,copy.CalendarDate.Year);Assert.False(copy.ChooseStartChallenge(StartChallenge.Standard));Assert.AreNotEqual(ChallengeStarts.Name(id),FieldLocalization.Translate(ChallengeStarts.Name(id),true));Assert.AreNotEqual(ChallengeStarts.Description(id),FieldLocalization.Translate(ChallengeStarts.Description(id),true));}
+            finally{File.Delete(path);}
+        }
+    }
     [Test] public void ActualSaveReloadPreservesPresetAndConsumedResourcesAndMigratesLegacy()
     {
         string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");

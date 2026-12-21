@@ -58,6 +58,22 @@ namespace Greywood
             cold.minutes=1439;cold.Advance(2);Need(cold.day==2&&cold.CalendarDate.Numeric=="02/01","actual calendar and original day advance independently");
             Console.WriteLine("Winter arrival: all six original starts, alternate early winter, original mission/utility days, bounded real rainfall, exact outlook and physical crop consequences passed");
         }
+        public static void OtherArrivals()
+        {
+            foreach(var choice in new[]{(StartChallenge.AutumnArrival,CountySeason.Autumn,"01/09", "02/09"),(StartChallenge.SpringArrival,CountySeason.Spring,"01/04","02/04")})
+            {
+                for(int i=0;i<SurvivorBackground.Count;i++)
+                {
+                    var standard=new Expedition();var g=new Expedition();standard.ChooseOrigin((SurvivorOrigin)i);g.ChooseOrigin((SurvivorOrigin)i);standard.ChooseStartChallenge(StartChallenge.Standard);
+                    Need(g.ChooseStartChallenge(choice.Item1)&&g.CalendarDate.Season==choice.Item2&&g.CalendarDate.Numeric==choice.Item3&&g.CalendarDate.Year==1&&g.day==1&&g.Stage==0&&g.PersonalStoryStage==0&&g.Home,"actual alternate calendar and original story day");
+                    Need(g.bag.Load==standard.bag.Load&&g.health==standard.health&&g.rounds==standard.rounds&&g.enemies.Count==standard.enemies.Count&&g.ShelterMainsAvailable==standard.ShelterMainsAvailable,"original gear/health/population/utilities preserved");
+                    foreach(Item item in Enum.GetValues(typeof(Item)))Need(g.bag.Count(item)==standard.bag.Count(item),"all actual origin stock unchanged");
+                    g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.minutes=1439;g.Advance(2);Need(g.day==2&&g.CalendarDate.Numeric==choice.Item4&&g.CalendarDate.Year==1,"actual alternate midnight");
+                    for(int d=1;d<=50;d++)for(int b=0;b<10;b++)Need(!WeatherCalendar.LegacyRainBlock(d,b)||WeatherCalendar.RainBlock(d,b,g.CalendarOffset),"original event rain windows preserved");
+                }
+            }
+            Console.WriteLine("Autumn/spring starts: all six original starts, exact Year1 dates and midnight, original gear/story/utilities and legacy rain windows passed");
+        }
         public static int BonusDay(out int bonus)
         {
             for(int d=50;d<180;d++)
@@ -152,7 +168,7 @@ namespace Greywood
         }
         public static void Run()
         {
-            WinterArrival();
+            WinterArrival();OtherArrivals();
             FrostChecks();
             var date=CountySeasons.Date(1);Need(date.Numeric=="18/08"&&date.Year==1&&date.Season==CountySeason.Summer,"day one late summer calendar");
             date=CountySeasons.Date(15);Need(date.Numeric=="01/09"&&date.Season==CountySeason.Autumn,"actual next month boundary");
