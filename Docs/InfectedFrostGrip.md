@@ -1,0 +1,2 @@
+# Infected traction on heavy frost
+Actual heavy dry dawn frost slightly reduces the physical movement step of upright, ordinary infected on exposed grass: walkers .90, runners .85, brutes .93, crawlers .96. Existing road, roof, stairs, mud, water, light/melted frost, wildlife and specialized water-infected behavior remain unchanged. No new damage, collider, targeting, detection or artificial falls. Direct movement tests compare actual same-route physical steps.

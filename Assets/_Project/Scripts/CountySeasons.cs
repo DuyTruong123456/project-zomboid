@@ -107,6 +107,13 @@ namespace Greywood
             get{var d=CountySeasons.Date(CalendarDay(day));return CalendarOffset==0?d:new CountyDate(d.Year-1,d.Month,d.Day,d.DayOfYear);}
         }
         public string CalendarSeason=>CalendarDate.Season.ToString();
+        public float InfectedFrostGrip(Infected actor)
+        {
+            if(actor==null||actor.level!=0||actor.stair.Active||actor.wildDeer||actor.zooAnimal!=0||actor.variant is InfectedVariant.Wader or InfectedVariant.MireCrawler||
+               CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy||County.StreetDistance(actor.x,actor.z)<3.91f||
+               Reedwater.Pier(actor.x,actor.z)||PondWet(actor.x,actor.z)||PondMud(actor.x,actor.z)||SoundRoofed(actor.x,actor.z,0))return 1;
+            return actor.crawler?.96f:actor.runner?.85f:actor.brute?.93f:.90f;
+        }
         public float GardenForecastHours(Installation site,int seed)
         {
             if(site==null||(uint)seed>=Seed.All.Length)return 0;
