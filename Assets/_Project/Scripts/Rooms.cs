@@ -182,6 +182,8 @@ namespace Greywood
         {
             var destination=stairs.house.above??stairs.house.below;
             var landing=destination?.Find(Fixture.Stairs);
+            if(destination!=null&&OpposingStairFlight(stairs.house.id,destination.id))
+            {if(noticeTime<=.1f)Tell("Wait for the stair flight to clear • step back");return false;}
             if(landing==null || grab>0 || enemies.Exists(e=>e.hp>0 && e.level==destination.Level && Distance(e.x,e.z,landing.X,landing.Z)<1.45f))
             {Tell("The landing is blocked");return false;}
             if(stairs.house.below!=null && WaitingEscort() is Resident waiting)

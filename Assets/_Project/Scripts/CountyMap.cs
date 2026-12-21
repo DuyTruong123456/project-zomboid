@@ -8,7 +8,9 @@ namespace Greywood
         Vector2 pan;
         string note="Rally";
         bool placePin,editingNote;
-        int marker=-1;
+        int marker=-1,mapIndexPage;
+        bool knownPlacesOpen;
+        Expedition mapIndexRun;
         void Minimap()
         {
             float size=148, left=w-size-20, top=164;
@@ -64,6 +66,7 @@ namespace Greywood
         }
         void Map()
         {
+            if(mapIndexRun!=game){mapIndexRun=game;knownPlacesOpen=false;mapIndexPage=0;marker=-1;}
             float left=w/2-529;
             Panel(new Rect(left,24,1058,748),ink);
             Text(left+32,48,700,"GREYWOOD   /   COUNTY SURVEY",24,Gold);
@@ -164,7 +167,7 @@ namespace Greywood
             if(chartScale>6)foreach(var deer in game.enemies)
                 if(deer.wildDeer&&deer.wildSeen&&deer.hp>0&&game.WildlifeNow-deer.wildTrackTime<180&&(recentDeer==null||deer.wildTrackTime>recentDeer.wildTrackTime))recentDeer=deer;
             if(recentDeer!=null)Dot(recentDeer.wildTrackX,recentDeer.wildTrackZ,"Deer tracks",0x775b43);
-            foreach(var courier in game.camp.people)if(courier.courier.Active&&(game.transmitted||game.Range(courier.x,courier.z)<15))
+            foreach(var courier in game.camp.people)if(CountyMapIndex.CourierVisible(game,courier))
             {
                 var run=courier.courier;Vector2 previous=Point(courier.x,courier.z);int dots=0;
                 for(int k=run.index;k>=0&&k<run.route.Length/2&&dots<160;k+=run.returning?-1:1)
@@ -203,7 +206,7 @@ namespace Greywood
             for(int i=0;i<game.marks.Count;i++)
             {
                 var m=game.marks[i];var p=Point(m.x,m.z);Dot(m.x,m.z,m.text,game.explored.Contains(County.Zone(m.x,m.z))?rust:Gold,!m.UserNamed);
-                if(GUI.Button(new Rect(p.x-14,p.y-14,28,28),GUIContent.none,GUIStyle.none)){marker=i;note=m.text;}
+                if(GUI.Button(new Rect(p.x-14,p.y-14,28,28),GUIContent.none,GUIStyle.none)){marker=i;note=m.text;knownPlacesOpen=false;}
             }
             foreach(var b in game.outposts)
             {
@@ -240,20 +243,51 @@ namespace Greywood
             if(Button(a+160,238,138,"Center"))pan=new Vector2(-game.X,game.Z)*chartScale;
             Text(a,302,302,"Drag to pan. North is up.",16);
             Text(a,326,302,Tr("District noise:")+" "+Tr(game.DistrictNoiseLabel(County.Zone(game.X,game.Z))),15,game.districtNoise[County.Zone(game.X,game.Z)]>=18?Gold:Green);
-            Text(a,349,300,"Recovery: "+game.RecoveryLabel(County.Zone(game.X,game.Z)),15,Green);
-            Text(a,373,300,"FIELD NOTE",15,Gold);
-            GUI.SetNextControlName("pinNote");
-            note=GUI.TextField(new Rect(a,392,298,42),note,26,entry);
-            editingNote=GUI.GetNameOfFocusedControl()=="pinNote";
-            if(Button(a,446,298,placePin?"Tap map to pin • cancel":"Pin note on map",placePin))placePin=!placePin;
-            if(marker>=0 && marker<game.marks.Count)
+            Text(a,344,300,"Recovery: "+game.RecoveryLabel(County.Zone(game.X,game.Z)),15,Green,25);
+            if(Button(a,371,145,"FIELD NOTE",!knownPlacesOpen,31,15))knownPlacesOpen=false;
+            if(Button(a+153,371,145,"Known places",knownPlacesOpen,31,15))
             {
-                if(Button(a,504,137,"Update")){game.marks[marker].text=note;game.marks[marker].labelKind=2;}
-                if(Button(a+152,504,146,"Remove")){if(game.pin==marker)game.pin=-1;else if(game.pin>marker)game.pin--;game.marks.RemoveAt(marker);marker=-1;}
+                knownPlacesOpen=true;placePin=editingNote=false;GUI.FocusControl(null);
             }
-            if(marker>=0 && marker<game.marks.Count && Button(a,565,298,game.pin==marker?"Stop tracking":"Track pin",game.pin==marker))game.pin=game.pin==marker?-1:marker;
-            if(game.Destination(out float gx,out float gz) && Button(a,624,298,"Find target")){chartScale=Mathf.Max(chartScale,8);pan=new Vector2(-gx,gz)*chartScale;}
-            Text(a,688,304,"Red ring / target     Green / shelter",15,Green);
+            if(knownPlacesOpen)KnownPlaces(a);
+            else
+            {
+                GUI.SetNextControlName("pinNote");
+                note=GUI.TextField(new Rect(a,409,298,42),note,26,entry);
+                editingNote=GUI.GetNameOfFocusedControl()=="pinNote";
+                if(Button(a,460,298,placePin?"Tap map to pin • cancel":"Pin note on map",placePin))placePin=!placePin;
+                if(marker>=0 && marker<game.marks.Count)
+                {
+                    if(Button(a,515,137,"Update")){game.marks[marker].text=note;game.marks[marker].labelKind=2;}
+                    if(Button(a+152,515,146,"Remove")){if(game.pin==marker)game.pin=-1;else if(game.pin>marker)game.pin--;game.marks.RemoveAt(marker);marker=-1;}
+                }
+                if(marker>=0 && marker<game.marks.Count && Button(a,570,298,game.pin==marker?"Stop tracking":"Track pin",game.pin==marker))game.pin=game.pin==marker?-1:marker;
+            }
+            if(game.Destination(out float gx,out float gz) && Button(a,653,298,"Find target",false,42))CenterMap(gx,gz);
+            Text(a,knownPlacesOpen?717:699,304,"Red ring / target     Green / shelter",15,Green,24);
+
+        }
+        void CenterMap(float x,float z)
+        {chartScale=Mathf.Max(chartScale,8);pan=new Vector2(-x,z)*chartScale;}
+        void KnownPlaces(float a)
+        {
+            var rows=CountyMapIndex.Build(game);
+            mapIndexPage=CountyMapIndex.ClampPage(mapIndexPage,rows.Count);
+            int first=CountyMapIndex.First(mapIndexPage,rows.Count);
+            for(int i=first;i<CountyMapIndex.End(mapIndexPage,rows.Count);i++)
+            {
+                var row=rows[i];float y=408+(i-first)*52;
+                if(Button(a,y,298,"",false,49))CenterMap(row.X,row.Z);
+                int tint=row.Kind==MapFocusKind.Objective?Gold:row.Kind is MapFocusKind.FieldLead or MapFocusKind.Courier?0x8fe2d6:Green;
+                Text(a+12,y,274,Tr(row.Category)+"   •   "+Mathf.RoundToInt(game.Range(row.X,row.Z))+" m",12,tint,13,localize:false);
+                Text(a+12,y+13,274,row.Title,14,Ivory,36,localize:row.Localize);
+            }
+            int pages=CountyMapIndex.PageCount(rows.Count);
+            if(mapIndexPage>0&&Button(a,619,51,"‹",false,30,20))mapIndexPage--;
+            Text(a+59,619,180,(mapIndexPage+1)+" / "+pages,15,Gold,30,TextAnchor.MiddleCenter);
+            if(mapIndexPage+1<pages&&Button(a+247,619,51,"›",false,30,20))mapIndexPage++;
+            // The compact helper is kept above the legend and never occupies the map itself.
+            Text(a,699,298,"Choose a place to center the map.",12,Green,15);
         }
     }
 }

@@ -110,6 +110,7 @@ namespace Greywood
                 case Item.Water:p.thirst=Math.Max(0,p.thirst-55);break;
                 case Item.Food:p.hunger=Math.Max(0,p.hunger-50);break;}
             CourierIncidentTreatment(p,wasBleeding&&p.bleedRate==0);
+            if(item is Item.Bandage or Item.Kit or Item.Antiseptic)MedicalPaidTreatment(p);
             return p.Name+" • "+Pack.Labels[(int)item];
         }
         void Walk(Resident p,float a,float b,float dt,float stop,bool formation=false)

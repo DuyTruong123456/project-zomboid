@@ -191,7 +191,7 @@ namespace Greywood
                     c.fuel=Math.Max(0,c.fuel-used);
                     c.on=c.fuel>0;c.expires=c.on?c.expires+used*180:0;
                 }
-            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);RainMissionTick();
+            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();RecoveryClock(amount);RainMissionTick();
             hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
             thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);

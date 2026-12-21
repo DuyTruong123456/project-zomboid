@@ -105,6 +105,7 @@ namespace Greywood
             if(trauma)patient.woundSeverity=Math.Max(0,patient.woundSeverity-15-5*medic.Skill(Duty.Medic));
             patient.hp=Math.Min(100,patient.hp+20+10*medic.Skill(Duty.Medic));
             patient.activity="Treated by "+medic.Name;
+            MedicalPaidTreatment(patient);
             if(trauma)LogEntry(medic.Name+" treated "+patient.Name+" at "+Current.Name+" aid station.");
             return true;
         }

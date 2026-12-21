@@ -10,6 +10,9 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool medicalAppealSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-medicalAppealSmoke");
+            bool mapIndexSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mapIndexSmoke");
+            bool stairTrafficSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-stairTrafficSmoke");
             bool streamingPerformanceSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-streamingPerformanceSmoke");
             bool specializationsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-specializationsSmoke");
             bool autoReliefSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-autoReliefSmoke");
@@ -92,7 +95,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!medicalAppealSmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             smoke=true;
             string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");
@@ -125,6 +128,70 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(medicalAppealSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Medical appeal smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true,X=80,Z=80,CameraX=80,CameraZ=80};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.camp.nextRaid=99;var p=g.camp.people[0];p.joined=p.seen=true;p.homeId=0;p.level=0;p.x=5.5f;p.z=1;p.hunger=p.thirst=5;
+                // Controlled injured resident uses exactly the real persistent trauma
+                // fields exercised by actual infected-injury tests.
+                p.hp=50;p.woundSeverity=75;p.bleedRate=1.2f;g.Refresh(true);g.Advance(5);
+                Require(!g.MedicalAppealActive,"sustained injury threshold not yet reached");
+                g.Advance(5);g.Progress();Require(g.MedicalAppealActive&&g.MedicalPatient==p,"genuine persistent severe wound calls for help");
+                Enter(g);yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"actual Journal key");chroniclePage=true;chronicleChoice=9;
+                yield return Capture("MedicalAppealCall",.15f);Require(g.TrackMedicalAppeal()&&g.Destination(out float x,out float z)&&x==p.x&&z==p.z,"real wounded resident tracked");
+                Show(ScreenMode.Map);yield return Capture("MedicalAppealMap",.13f);Require(g.TreatMedicalAppeal(Item.Kit)=="Approach the injured resident","no remote healing");
+                string path=Path.Combine(output,"medical-appeal-smoke.json");try{Require(SaveSlots.Write(path,g),"synthetic open appeal");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.MedicalAppealActive&&copy.MedicalPatient.id==p.id&&copy.tracking==Expedition.MedicalAppealTracking,"actual injured target and status persists");}finally{if(File.Exists(path))File.Delete(path);}
+                Show(ScreenMode.Play);g.X=g.CameraX=p.x+.9f;g.Z=g.CameraZ=p.z;g.Refresh(true);g.Travel(0);g.Progress();Present();
+                while(g.bag.Take(Item.Kit)){}while(g.locker.Take(Item.Kit)){}
+                Require(g.TreatMedicalAppeal(Item.Kit)=="Need Med kit"&&p.bleedRate>0,"no phantom medical supplies");yield return Capture("MedicalAppealPatient",.12f);
+                Require(g.bag.Add(Item.Kit),"finite actual kit");float morale=p.morale;int points=g.MissionSkillPoints;
+                Require(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==0&&p.bleedRate==0&&p.woundSeverity==0&&g.medicalAppealStatus==Expedition.MedicalStabilized&&g.medicalAppealCompleted==1&&p.morale>=Mathf.Min(100,morale+3)-.01f&&g.MissionSkillPoints==points,"only actual finite treatment resolves appeal and morale");
+                Show(ScreenMode.Journal);chroniclePage=true;chronicleChoice=9;bool old=prefs.vi;prefs.vi=true;yield return Capture("MedicalAppealStabilizedVI",.15f);prefs.vi=old;
+                Debug.Log("Medical appeal smoke PASS: actual wound threshold, radio, tracked patient, finite supply and treatment, stable status and save");inRun=false;Application.Quit();yield break;
+            }
+            if(mapIndexSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Map index smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();Enter(g);
+                var initial=CountyMapIndex.Build(g);Require(!initial.Exists(q=>q.Kind==MapFocusKind.Landmark)&&initial.Exists(q=>q.Kind==MapFocusKind.Home),"no undiscovered named landmarks leaked");
+                yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual map keyboard shortcut");yield return Capture("MapOriginalNotes",.12f);
+                knownPlacesOpen=true;mapIndexPage=0;yield return Capture("MapKnownOnlyInitial",.12f);
+                Show(ScreenMode.Play);
+                foreach(int id in new[]{Parcel.Mercy,Parcel.Cinema,Parcel.FireStation})
+                {
+                    var site=g.ByKey(id);g.X=g.CameraX=site.x;g.Z=g.CameraZ=site.z-site.d-1.2f;g.Refresh(true);g.Travel(0);g.Progress();
+                }
+                var rows=CountyMapIndex.Build(g);Require(rows.Exists(q=>q.Kind==MapFocusKind.Landmark&&q.Title==g.ByKey(Parcel.Mercy).name)&&rows.Exists(q=>q.Kind==MapFocusKind.Landmark&&q.Title==g.ByKey(Parcel.Cinema).name)&&!rows.Exists(q=>q.Kind==MapFocusKind.Landmark&&q.Title==g.ByKey(Parcel.Prison).name),"actual discovery only");
+                g.marks.Add(new Mark{x=10,z=2,text="Shelter",labelKind=2});g.pin=g.marks.Count-1;int tracking=g.tracking,pin=g.pin,visits=g.visited.Count;
+                Show(ScreenMode.Map);knownPlacesOpen=true;mapIndexPage=0;bool old=prefs.vi;prefs.vi=true;yield return Capture("MapKnownPlacesVI",.15f);
+                rows=CountyMapIndex.Build(g);Require(rows[0].Title=="Shelter"&&!rows[0].Localize,"custom tracked name stays raw");
+                var chosen=rows.Find(q=>q.Kind==MapFocusKind.Landmark&&q.Title==g.ByKey(Parcel.Cinema).name);CenterMap(chosen.X,chosen.Z);
+                Require(g.pin==pin&&g.tracking==tracking&&g.visited.Count==visits&&pan==new Vector2(-chosen.X,chosen.Z)*chartScale,"center selection changes only chart");
+                yield return Capture("MapKnownCentered",.12f);Require(CountyMapIndex.PageCount(rows.Count)>=2,"actual multiple discovered places span pages");mapIndexPage=1;yield return Capture("MapKnownSecondPage",.12f);Require(mapIndexPage==1,"second known-place page rendered");prefs.vi=old;
+                Debug.Log("Map index smoke PASS: actual discovery only, original notes, raw tracked name, center-only selection and bilingual pages");inRun=false;Application.Quit();yield break;
+            }
+            if(stairTrafficSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Stair traffic smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=StairTrafficChecks.MercyOpposed();var e=g.enemies[0];var p=g.camp.people[0];float x=p.x,z=p.z;bool yielded=false,firstArrived=false,secondTraversed=false;
+                for(int i=0;i<750&&(e.stair.Active||p.stair.Active);i++)
+                {
+                    float ex=e.x,ez=e.z,px=p.x,pz=p.z;bool ef=e.stair.InFlight,pf=p.stair.InFlight;
+                    g.Step(0,0,false,false,false,.05f);Require(!(e.stair.InFlight&&p.stair.InFlight),"opposite actors never occupy same physical flight");
+                    if(p.stair.Active&&!p.stair.InFlight&&p.Gap(x,z)>.75f)yielded=true;
+                    if(e.level!=0)firstArrived=true;if(p.stair.InFlight)secondTraversed=true;
+                    if(ef&&e.stair.InFlight)Require(Expedition.Distance(ex,ez,e.x,e.z)<.06f,"real bounded infected flight");
+                    if(!pf&&p.stair.Active&&!p.stair.InFlight)Require(p.Gap(px,pz)<.09f,"real bounded teammate yielding");
+                }
+                Require(yielded&&firstArrived&&secondTraversed&&p.level==0&&!p.stair.Active,"both actual opposite routes completed with yielding");
+                // Render the actual resulting Mercy stair area (the fixture does
+                // not reposition either tested actor for the crossing proof).
+                var h=g.ByKey(Parcel.Mercy);var stair=h.Find(Fixture.Stairs);g.X=g.CameraX=stair.X-.75f;g.Z=g.CameraZ=stair.Z;g.level=0;g.Refresh(true);g.Travel(0);
+                e.stagger=120;p.order=Order.Stay;Enter(g);zoom=5.1f;yield return Capture("MercyStairTrafficClearLower",.15f);
+                var upper=h.above.Find(Fixture.Stairs);g.X=g.CameraX=upper.X-.75f;g.Z=g.CameraZ=upper.Z;g.level=h.above.Level;g.Refresh(true);g.Travel(0);Present();yield return Capture("MercyStairTrafficClearUpper",.15f);
+                Debug.Log("Stair traffic smoke PASS: actual Mercy opposite infected/follower routes, bounded yielding and completed physical flights");inRun=false;Application.Quit();yield break;
             }
             if(streamingPerformanceSmoke)
             {
@@ -1031,6 +1098,13 @@ namespace Greywood
                 g.level=0;g.X=g.CameraX=38;g.Z=g.CameraZ=37;g.Refresh(true);
                 Show(ScreenMode.Camp);section=2;bay=0;yield return Capture("MercyMedicalHubOnline",.15f);
                 Show(ScreenMode.Map);chartScale=8;pan=new Vector2(-hospital.x,hospital.z)*chartScale;yield return Capture("MercyMedicalHubMap",.12f);
+                void Exterior(){Show(ScreenMode.Play);g.level=0;g.X=g.CameraX=hospital.x;g.Z=g.CameraZ=hospital.z-hospital.d-2.8f;g.Refresh(true);g.Travel(0);Present();}
+                Exterior();Require(chunks.TryGetValue(hospital.id,out var markerChunk)&&markerChunk.recoveryMarker!=null,"actual hospital marker");
+                UpdateRecoveryMarker(markerChunk,true);Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.ServiceReady&&markerChunk.recoveryMarker.root.gameObject.activeSelf,"real restored staffed hospital readiness");yield return Capture("MercyServiceMarkerReady",.12f);
+                Use(ward.Find(Fixture.Panel),"Switch off");Exterior();markerChunk=chunks[hospital.id];UpdateRecoveryMarker(markerChunk,true);
+                Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.PoweredWaiting,"actual breaker outage shows waiting state");yield return Capture("MercyServiceMarkerOutage",.12f);
+                source.diesel=0;UpdateRecoveryMarker(markerChunk,true);Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.Claimed,"real empty fuel state dims reclaimed marker");yield return Capture("MercyServiceMarkerUnpowered",.12f);
+
                 Debug.Log("Mercy clinic smoke PASS: actual pharmacy and alarm, claim, live medic, paid ingredients, breaker outage and finite supplies");
                 inRun=false;Application.Quit();yield break;
             }
@@ -1143,6 +1217,10 @@ namespace Greywood
                 Require(g.WaterGridReady,"secured, powered and staffed source");
                 Enter(g);zoom=5.25f;
                 yield return Capture("MunicipalPumpWorker",.16f);
+                void PumpExterior(){Show(ScreenMode.Play);g.X=g.CameraX=lot.x;g.Z=g.CameraZ=lot.z-lot.d-2.8f;g.Refresh(true);g.Travel(0);Present();}
+                PumpExterior();Require(chunks.TryGetValue(lot.id,out var markerChunk)&&markerChunk.recoveryMarker!=null,"real pump indicator");UpdateRecoveryMarker(markerChunk,true);
+                Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.ServiceReady&&markerChunk.recoveryMarker.root.gameObject.activeSelf,"actual powered staffed pump readiness");yield return Capture("PumpServiceMarkerReady",.12f);
+
                 // Disposable test player returns to the receiving settlement.
                 g.selectedCamp=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();
                 g.camp.sites.Add(new Installation{kind=Facility.Collector,bay=0,placed=true,worldX=-6,worldZ=-7});
@@ -1158,6 +1236,10 @@ namespace Greywood
                 int before=g.waterGridDelivered;lot.Find(Fixture.Door).state.open=true;g.Advance(60);
                 Require(!g.WaterGridReady && g.waterGridDelivered==before,"actual unsafe source stops supply");
                 yield return Capture("MunicipalGridOffline",.15f);
+                PumpExterior();markerChunk=chunks[lot.id];UpdateRecoveryMarker(markerChunk,true);
+                Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.PoweredWaiting,"actual unsafe pump emits waiting state");yield return Capture("PumpServiceMarkerOutage",.12f);
+                source.diesel=0;UpdateRecoveryMarker(markerChunk,true);Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.Claimed,"actual empty fuel indicator dark");
+
                 Debug.Log("Municipal water smoke PASS: staffed source, real camp menu, installed link, finite raw delivery, generator fuel, district noise and security outage");
                 inRun=false;Application.Quit();yield break;
             }

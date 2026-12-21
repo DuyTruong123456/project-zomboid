@@ -48,6 +48,7 @@ namespace Greywood
             ["A ripe orchard apple. Eat for nutrients and a little hydration."]="Táo vườn chín. Ăn để giảm đói và khát một chút.",
             ["Mist"]="Sương mù",
             ["Needs bandage"]="Cần băng bó",
+            ["Wait for the stair flight to clear • step back"]="Chờ cầu thang thông thoáng • lùi lại",
             ["We should fall back"]="Ta nên rút lui",
             ["Infected around the corner"]="Có xác sống sau góc khuất",
             ["Needs water"]="Cần nước",

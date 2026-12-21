@@ -8,7 +8,7 @@ namespace Greywood
         Expedition radioRun;
         GUIStyle radioBody;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -49,14 +49,15 @@ namespace Greywood
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
             bool recovery=game.RaidRecoveryActive,newRecovery=recovery&&!observedRaidRecoveryOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery)
+            bool medical=game.MedicalAppealActive,newMedical=medical&&!observedMedicalOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid || newRecovery || newMedical)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery;
-                if(newAid||newRecovery)personalPage=false;
-                chronicleChoice=game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen||recovery||medical;
+                if(newAid||newRecovery||newMedical)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.MedicalAppealTracking||newMedical?9:game.tracking==Expedition.RaidRecoveryTracking||newRecovery?8:game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;observedRaidRecoveryOpen=recovery;observedMedicalOpen=medical;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -172,7 +173,10 @@ namespace Greywood
             rows.Add((aidState,"Community aid"));
             string raidState=game.RaidRecoveryActive?game.tracking==Expedition.RaidRecoveryTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":game.raidRecoveryCompleted>0?"Done":"Unheard";
             rows.Add((raidState,"Raid recovery"));
+            string medicalState=game.MedicalAppealActive&&game.tracking==Expedition.MedicalAppealTracking&&!game.HasPin&&!game.HasGuide?"Tracked":game.MedicalAppealLabel;
+            rows.Add((medicalState,"Medical appeal"));
             DrawChronicleRows(x,rows);
+            if(chronicleChoice==9){MedicalAppealNotebook(x);return;}
             if(chronicleChoice==8){RaidRecoveryNotebook(x);return;}
             if(chronicleChoice==7){CommunityAidNotebook(x);return;}
             if(chronicleChoice==6){PumpBlackoutNotebook(x);return;}
@@ -205,6 +209,21 @@ namespace Greywood
                 Text(x,612,405,Message(game.notice),13,Green,34);
         }
 
+        void MedicalAppealNotebook(float x)
+        {
+            Text(x,402,410,"MEDICAL APPEAL",18,Gold,28);
+            var patient=game.MedicalPatient;
+            if(patient!=null)Text(x,432,410,patient.Name+"   /   "+(game.MedicalAppealBase?.Name??Tr("Settlements")),17,Gold,28,localize:false);
+            Text(x,462,405,game.MedicalAppealInstruction,16,Ivory,103);
+            if(game.MedicalAppealActive&&patient!=null)
+            {
+                Text(x,565,405,Tr("Health")+" "+Mathf.CeilToInt(patient.hp)+"%   •   "+Tr(patient.TraumaLabel),16,Red,30);
+                if(Button(x,599,128,"Track",game.tracking==Expedition.MedicalAppealTracking,42,16))game.TrackMedicalAppeal();
+                if(Button(x+137,599,130,"Bandage",true,42,15))game.Tell(game.TreatMedicalAppeal(Item.Bandage));
+                if(Button(x+276,599,142,"Med kit",true,42,15))game.Tell(game.TreatMedicalAppeal(Item.Kit));
+                if(game.noticeTime>0)Text(x,641,405,Message(game.notice),13,Green,15);
+            }
+        }
         void RaidRecoveryNotebook(float x)
         {
             Text(x,427,410,"RAID RECOVERY",18,Gold,28);

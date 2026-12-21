@@ -16,6 +16,7 @@ namespace Greywood
             InfectedCrowdChecks.Run();
             InfectedFocusChecks.Run();
             CompanionAlertChecks.Run();
+            StairTrafficChecks.Run();
             var tension=new Expedition{X=8};
             tension.enemies.Clear();
             tension.Suspense(4);

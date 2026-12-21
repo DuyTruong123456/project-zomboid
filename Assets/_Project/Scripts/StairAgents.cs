@@ -12,14 +12,14 @@ namespace Greywood
         public int source;
         public float progress=-1,remaining;
         public bool returning;
-        [NonSerialized] public float navX,navZ,repath;
+        [NonSerialized] public float navX,navZ,repath,trafficWait;
         [NonSerialized] public bool hasWaypoint;
         public bool Active=>source!=0;
         public bool InFlight=>Active && progress>=0;
         public void Begin(int id,float lifetime)
-        {source=id;progress=-1;remaining=lifetime;returning=false;repath=0;hasWaypoint=false;}
+        {source=id;progress=-1;remaining=lifetime;returning=false;repath=trafficWait=0;hasWaypoint=false;}
         public void Clear()
-        {source=0;progress=-1;remaining=0;returning=false;repath=0;hasWaypoint=false;}
+        {source=0;progress=-1;remaining=0;returning=false;repath=trafficWait=0;hasWaypoint=false;}
     }
 
     public sealed partial class Infected {public StairTransit stair=new StairTransit();}
@@ -212,6 +212,15 @@ namespace Greywood
             }
             if(!state.InFlight)
             {
+                float gap=Distance(x,z,a.X,a.Z);
+                float waitReach=StairWaitReach(b);
+                if(gap<waitReach&&StairTrafficWait(state,a,b))
+                {
+                    state.trafficWait=Math.Min(60,state.trafficWait+dt);
+                    YieldStairLanding(state,a,b,ref x,ref z,dt,speed);
+                    return 0;
+                }
+                if(gap>=waitReach)state.trafficWait=0;
                 // Don't enter while the player is standing on the source tread.
                 if(Distance(x,z,a.X,a.Z)<.46f && level==a.house.Level && Range(a.X,a.Z)<.72f && !WalkingStairs)return 0;
                 // Keep the entry tread free until the preceding actor has left it.
@@ -220,9 +229,9 @@ namespace Greywood
                     bool occupied=false;
                     foreach(var e in enemies)if(e.hp>0 && e.stair!=state && e.stair.source==state.source && e.stair.InFlight && e.stair.progress<.13f)occupied=true;
                     foreach(var p in camp.people)if(p.hp>0 && p.stair!=state && p.stair.source==state.source && p.stair.InFlight && p.stair.progress<.13f)occupied=true;
-                    if(occupied)return 0;
+                    if(occupied){state.trafficWait=Math.Min(60,state.trafficWait+dt);return 0;}
                 }
-                ApproachStair(state,a,ref x,ref z,dt,speed);return 0;
+                if(ApproachStair(state,a,ref x,ref z,dt,speed))state.trafficWait=0;return 0;
             }
             float dx=b.X-a.X,dz=b.Z-a.Z,dy=b.house.Elevation-a.house.Elevation;
             float length=(float)Math.Sqrt(dx*dx+dz*dz+dy*dy);

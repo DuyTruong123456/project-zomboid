@@ -46,3 +46,6 @@ Verified/promoted Mac: six selectable and fully tested personal origins with dis
 
 ### Specialists & Living Relief — 2026-12-21
 Verified/promoted Mac: five finite point-spend talents while preserving three skill-by-use XP paths, opt-in actual community logistics with real local reserves and courier routes, weather-responsive forest and boardwalk visuals, fair real companion callouts. Core model, 248 Unity and 82 native scenarios passed. Observed hospital and rainy woodland median 16.67 ms over 120 rendered frames each on this Mac. Six Paths rollback retained.
+
+### Reclaimed County & Safe Passage — 2026-12-21
+Verified/promoted Mac: actual medical appeals, service readiness aesthetics for Mercy Hospital and pump, discovered-place map list, fair real opposing staircase traffic with 144 model checks. 263 Unity and 85 distinct native scenarios passed; 84 first attempt, one retried Shade check then three exact-build confirmations. Specialists rollback retained.

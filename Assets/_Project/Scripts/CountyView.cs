@@ -27,6 +27,7 @@ namespace Greywood
             public Mesh tileOpening;
             public DecayDecor decay;
             public FacadeSignRig facadeSign;
+            public RecoveryMarkerRig recoveryMarker;
         }
         sealed class Prop
         {
@@ -71,7 +72,7 @@ namespace Greywood
         }
         void ReleaseChunk(Chunk c)
         {
-            ReleaseDecay(c);
+            ReleaseRecoveryMarker(c);ReleaseDecay(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
@@ -285,7 +286,7 @@ namespace Greywood
             if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
-            DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);return c;
+            DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
         // so tiled landmarks don't visually cover the stairs with a floating floor.
@@ -516,7 +517,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
-                UpdateDecayLighting(c,inside);UpdateFacadeStory(c);
+                UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);
                 foreach(var p in c.props)
                 {
                     var o=p.o;
