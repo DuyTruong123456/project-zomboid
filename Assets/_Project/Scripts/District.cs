@@ -151,7 +151,7 @@ namespace Greywood
             float hours=(minutes<360?360:1800)-minutes;
             if(hours<=0 || hunger+pressure*hours*hungerPerHour/60>=100 || thirst+pressure*hours*thirstPerHour/60>=100)
             { Tell("Eat and drink before sleeping"); return; }
-            AdvanceStressRest(hours); fatigue=0; Energy=1; health=Math.Min(100,health+22);
+            FullSleep(hours,true); health=Math.Min(100,health+22);
             boards--; rested=true; Sound?.Invoke("knock",4,0);
             if(enemies.Count<35) enemies.Add(new Infected(300+day,8,-6));
             Tell("Dawn · Fresh claw marks on the barricade");

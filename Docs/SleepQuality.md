@@ -1,0 +1,3 @@
+# Sleep comfort from actual weather
+
+Full home sleep and four-hour secured bed/sofa sleep measure existing wetness and chill during the real simulated exposure clock, not just a menu label or today's weather. Sustained discomfort can leave at most 28 fatigue; an initially wet survivor who warms up quickly may still sleep normally. The original warm sleep, home dawn story marker, barricade cost, healing, stamina, and unsafe-sleep guards are preserved. Short naps remain independent. The Survivor record shows the last full sleep quality in English/Vietnamese; the saved enum defaults to no record in legacy saves. No new injury, illness, loot, or reward is created.

@@ -2,6 +2,15 @@ using Greywood;
 using NUnit.Framework;
 public sealed class PlayerMoodModelTests
 {
+    [Test] public void FullSleepUsesMeasuredExposureAndOriginalTutorial()
+    {
+        SleepQualityChecks.Run();var g=SleepQualityChecks.ColdSleep();
+        string path=System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(g.lastSleepQuality,copy.lastSleepQuality);Assert.AreEqual(g.fatigue,copy.fatigue,.001f);}
+        finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
+        foreach(string label in new[]{"Last sleep","Restful sleep","Restless sleep","Uncomfortable sleep","Rested, but sleep was uncomfortable"})Assert.AreNotEqual(label,FieldLocalization.Translate(label,true));
+    }
+
     static Expedition Fresh()
     {var g=new Expedition{scares=false,silence=999,minutes=700};g.enemies.Clear();g.camp.nextRaid=99;At(g,0,0,0);return g;}
     static void At(Expedition g,int level,float x,float z)

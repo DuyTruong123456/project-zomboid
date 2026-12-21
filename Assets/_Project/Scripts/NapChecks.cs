@@ -46,6 +46,35 @@ namespace Greywood
             Console.WriteLine("Nap: actual safe bed and sofa, finite clock/metabolism, wetness comfort, guarded unsafe/rested/thirst and unchanged tutorial passed");
         }
     }
+    public static class SleepQualityChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Sleep quality: "+why);}
+        public static Expedition Home(bool cold)
+        {
+            var g=NapChecks.Shelter(cold);g.minutes=240;g.day=cold?137:1;
+            if(cold){g.wetness=g.chill=100;g.shelter.Find(Fixture.Panel).state.on=false;}
+            g.enemies.Clear();return g;
+        }
+        public static Expedition ColdSleep()
+        {
+            var g=Home(true);float time=g.MealNow;g.Sleep();
+            Need(Math.Abs(g.MealNow-time-120)<.01f&&g.lastSleepQuality>=2&&g.fatigue>10&&g.fatigue<=28,"actual sustained cold/wet night gives bounded remaining fatigue "+g.lastSleepQuality+" / "+g.fatigue);
+            Need(g.rested&&g.boards==1&&g.health==100&&g.Energy==1,"same original dawn milestone, healing, stamina and board cost");return g;
+        }
+        public static void Run()
+        {
+            var dry=Home(false);float time=dry.MealNow;dry.Sleep();Need(dry.lastSleepQuality==1&&dry.fatigue==0&&dry.rested&&dry.boards==1&&dry.health==100&&dry.Energy==1&&Math.Abs(dry.MealNow-time-120)<.01f,"ordinary warm original sleep identical");
+            var cold=ColdSleep();int quality=cold.lastSleepQuality;time=cold.MealNow;
+            cold.Open=true;cold.Sleep();Need(cold.lastSleepQuality==quality&&cold.MealNow==time,"unsafe retry cannot overwrite historical sleep");
+            var away=NapChecks.Shelter(true);away.day=137;away.minutes=420;away.wetness=away.chill=100;
+            var house=away.ByKey(19);var bed=house.Find(Fixture.Bed);house.Find(Fixture.Door).state.boarded=true;house.Find(Fixture.Window).state.boarded=true;house.Find(Fixture.Panel).state.on=false;
+            Need(NapChecks.Stand(away,bed),"actual secured ordinary bed");time=away.MealNow;away.Act(bed,"Sleep");
+            Need(Math.Abs(away.MealNow-time-240)<.01f&&away.lastSleepQuality>=2&&away.fatigue>0&&away.fatigue<=28&&!away.rested&&away.health==78&&away.Energy==1,"actual four-hour cold bedroom, no tutorial healing or board bonus");
+            var warm=Home(false);warm.lastSleepQuality=0;warm.TakeNap();Need(warm.lastSleepQuality==0,"short nap remains separate from full sleep history");
+            cold.lastSleepQuality=999;cold.RestorePlayerMood();Need(cold.lastSleepQuality==3,"bounded saved quality");
+            Console.WriteLine("Sleep quality: measured actual full sleep exposure, bounded fatigue, unchanged warm/tutorial sleep, real ordinary bed, guarded unsafe and nap distinction passed");
+        }
+    }
     public static class MoodChatChecks
     {
         static void Need(bool ok,string why){if(!ok)throw new Exception("Mood chat: "+why);}

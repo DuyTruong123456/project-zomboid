@@ -6,7 +6,28 @@ namespace Greywood
         // A separate fictional boredom state, not a diagnosis or threat
         // detector. It never inflicts injury, changes attacks or awards XP.
         public float playerBoredom,boredomIdleMinutes;
-        public int moodReadDay,moodChatDay;
+        public int moodReadDay,moodChatDay,lastSleepQuality;
+        [NonSerialized] bool observingSleep;
+        [NonSerialized] float sleepBurden,sleepObserved;
+        public string LastSleepQuality=>lastSleepQuality switch {1=>"Restful sleep",2=>"Restless sleep",3=>"Uncomfortable sleep",_=>""};
+        void ObserveSleep(float amount,float initialWet,float initialChill)
+        {
+            if(!observingSleep||amount<=0)return;
+            float Burden(float wet,float cold)=>.58f*Math.Max(0,cold-35)/65+.42f*Math.Max(0,wet-30)/70;
+            sleepBurden+=amount*(Burden(initialWet,initialChill)+Burden(wetness,chill))*.5f;sleepObserved+=amount;
+        }
+        // The real existing clock and exposure slices are measured, never a
+        // second simulation or an invented penalty for cold rooms alone.
+        void FullSleep(float amount,bool sofa)
+        {
+            sleepBurden=sleepObserved=0;observingSleep=true;
+            try{AdvanceStressRest(amount);}finally{observingSleep=false;}
+            float discomfort=sleepObserved>0?sleepBurden/sleepObserved:0;
+            if(sofa)discomfort*=1.12f;
+            lastSleepQuality=discomfort<.16f?1:discomfort<.43f?2:3;
+            fatigue=lastSleepQuality==1?0:Math.Min(fatigue,Math.Min(28,8+discomfort*20));
+            Energy=1; // preserve existing stamina, tutorial and healing behavior
+        }
         const float BoredomGrace=60,ReadRelief=35,ReadMinutes=15;
         public string BoredomState=>playerBoredom<20?"Engaged":playerBoredom<50?"Restless":playerBoredom<75?"Bored":"Deeply bored";
         public float BoredomRecovery=>1-.08f*Math.Max(0,Math.Min(50,playerBoredom-50))/50;
@@ -105,6 +126,7 @@ namespace Greywood
         }
         public void RestorePlayerMood()
         {
+            lastSleepQuality=Math.Max(0,Math.Min(3,lastSleepQuality));observingSleep=false;sleepBurden=sleepObserved=0;
             playerBoredom=ValidPercent(playerBoredom);
             boredomIdleMinutes=float.IsNaN(boredomIdleMinutes)?0:Math.Max(0,Math.Min(BoredomGrace,boredomIdleMinutes));
             moodReadDay=Math.Max(0,Math.Min(day,moodReadDay));

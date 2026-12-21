@@ -918,7 +918,8 @@ namespace Greywood
             string coldRoom=game.ColdRoomStatus;
             Text(x,643,465,$"{Tr("Wetness")}  {game.wetness:0}%   /   {Tr(game.ChillState)}"+(coldRoom.Length>0?" • "+Tr(coldRoom):""),coldRoom.Length>0?14:17,0x96cadd);
             if(game.exposureStrain>=1)Text(x,666,465,Tr(game.ExposureState)+" "+game.exposureStrain.ToString("0")+"%"+(game.ExposureRecovery<.999f?" • "+Tr("Stamina recovery")+" −"+((1-game.ExposureRecovery)*100).ToString("0")+"%":""),13,Gold,17,localize:false);
-            Text(x,682,456,game.noticeTime>0?Message(game.notice):"",17,Green);
+            if(game.LastSleepQuality.Length>0)Text(x,684,465,Tr("Last sleep")+" • "+Tr(game.LastSleepQuality),14,game.lastSleepQuality==1?Green:Gold,20,localize:false);
+            Text(x,706,456,game.noticeTime>0?Message(game.notice):"",15,Green,27);
             x+=488;
             if(Button(x,70,224,Tr("Equipment"),!skillsOpen,45,19))skillsOpen=false;
             if(Button(x+237,70,234,Tr("Skills"),skillsOpen,45,19))skillsOpen=true;

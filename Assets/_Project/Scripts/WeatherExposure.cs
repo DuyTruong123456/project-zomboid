@@ -108,6 +108,7 @@ namespace Greywood
                 float coat=GarmentProtection(1),boots=GarmentProtection(3);
                 float ingress=rain?cabin:0;
                 float wetRate=wading?1.28f-.42f*boots:rain&&!cover?.65f-.36f*coat:ingress>0?ingress*(.65f-.36f*coat)-.10f*(1-ingress):hot?-1.2f:cover?-.49f:night?-.095f:-.26f;
+                float beforeWet=wetness,beforeChill=chill;
                 wetness=ValidPercent(wetness+step*wetRate);
                 float effect=.35f+wetness*.011f;
                 float chillRate=hot?-.95f:ingress>0?(wetness>=35?effect*(1-.46f*coat)*ingress:0)-.46f*(1-ingress):cover&&!wading?-.46f:
@@ -122,6 +123,7 @@ namespace Greywood
                     !(switched&&ResidentialMains.Available(climateFeeder,now+1440)))
                     chillRate+=.28f*CountySeasons.ColdLoad(CalendarDay(d))*(1-.4f*coat);
                 chill=ValidPercent(chill+step*chillRate);
+                ObserveSleep(step,beforeWet,beforeChill);
                 if(CountySeasons.ColdLoad(CalendarDay(d))>=.5f&&wetness>=55&&chill>=65&&!hot)
                     exposureStrain=ValidPercent(exposureStrain+step*.17f*(cover?.45f:1));
                 else if(hot||cover&&wetness<30&&chill<45)exposureStrain=ValidPercent(exposureStrain-step*.18f);

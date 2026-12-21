@@ -297,6 +297,8 @@ namespace Greywood
             ["Find a nearby resting survivor in a safe shelter"]="Tìm người đang nghỉ ngơi gần bạn trong nơi trú an toàn",
             ["Conversation interrupted"]="Cuộc trò chuyện bị gián đoạn",
             ["Conversation eased your boredom"]="Trò chuyện giúp giảm buồn chán",
+            ["Last sleep"]="Giấc ngủ gần nhất",["Restful sleep"]="Ngủ ngon",["Restless sleep"]="Ngủ không sâu",["Uncomfortable sleep"]="Ngủ không thoải mái",
+            ["Rested, but sleep was uncomfortable"]="Đã nghỉ, nhưng giấc ngủ không thoải mái",
             ["Challenge start"]="Thử thách khởi đầu",
             ["Standard start"]="Khởi đầu tiêu chuẩn",
             ["Lean supplies"]="Thiếu tiếp tế",
