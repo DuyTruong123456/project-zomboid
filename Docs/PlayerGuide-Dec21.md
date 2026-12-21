@@ -105,3 +105,12 @@ Raw fish spoil six game-hours after catching them. A mixed stack can contain bot
 
 ### Threat stress
 Seeing genuinely dangerous infected or receiving a real injury increases stress. Hidden enemies do not magically raise it; a remembered pursuit only slows calming down. Find safe shelter and rest. High stress modestly slows passive stamina recovery; it will not itself kill you.
+
+### Sustainable County
+- The actual starter refrigerator has a separate compartment for six kilograms of raw fish, venison and prepared meals. Open it and use the nearby actions; close it when done. Closed powered storage slows spoilage; it never revives old food.
+- Starting on day 15, the starter mains can briefly fail at a predictable time and the outages grow later. The real breaker shows when supply returns. Electrical cooking must have time to finish before a scheduled outage; the separate paraffin light is not grid-powered.
+- Under Journal weather outlook, the actual season/date and forecast affect rainfall and gradual outdoor chill. Warm clothes and shelter help. Standard start is unchanged; Lean Supplies and Exhausted Arrival are optional.
+- Open Pack's Crafting Ledger and search ingredients, output, or translated names. Each recipe describes actual place, tool, materials, time and whether it is available. Dressings and boiled travel water use real ingredients.
+- Raw venison's age starts when a deer dies. Harvest before its game deadline and cool/cook before spoilage. A real orchard hen may produce finite eggs with paid apple and water care; eggs cook into real meals at the outside station with one plank.
+- Boredom grows only during extended genuinely idle safe indoor play. Actual outdoor walking gradually relieves it. In a safe shelter carry a real book or approach Maya's shared book after her actual gift, then use Read for comfort in Survivor once daily.
+- The Fort barracks and aid store now have distinct abandoned belongings on actual furniture. Decorative items do not invent loot.

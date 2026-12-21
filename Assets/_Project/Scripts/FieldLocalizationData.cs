@@ -5,6 +5,9 @@ namespace Greywood
     {
         static readonly Dictionary<string,string> supplement=new()
         {
+            ["Mixed ages"]="Lẫn tươi/cũ",
+            ["Clear search"]="Xóa",
+            ["Craft location"]="Nơi chế tạo",
             ["Mains available • next outage"]="Điện lưới ổn định • lần cắt tiếp theo",
             ["Rolling outage • power returns"]="Cắt điện luân phiên • có điện lại",
             ["Rolling mains outage"]="Đang cắt điện luân phiên",

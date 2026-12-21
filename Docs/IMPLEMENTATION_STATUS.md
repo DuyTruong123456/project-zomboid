@@ -94,3 +94,6 @@ Real catch stamps an individual deadline, movement and save preserve age, actual
 
 ### Living Threats (combined signed Mac release)
 Fair bounded threat stress from actual sight/injury, calm/rest and mild passive stamina effect, save and bilateral UI. Combined actual 27 infected audio clips, perishable raw fish and stress verified: 444 Unity tests and 146 native cases. Prior build retained, player saves unchanged.
+
+### Sustainable County (combined signed release)
+Real six-kilogram powered refrigerator, actual scheduled starter power interruption, perishable harvested venison, chronological weather seasons, two opt-in alternate starts, six-recipe searchable actual crafting, finite orchard animal care, safe idle mood and actual reading, grounded military furniture details. Actual bilingual UI inspected and corrected, real timed/cold/save/route workflows verified. Combined core 220 parcels, 219/219 exterior and 5643/5643 fixtures; 472 Unity and 155/155 native gameplay cases. Previously signed Living Threats retained.

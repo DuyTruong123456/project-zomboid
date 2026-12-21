@@ -16,7 +16,7 @@ namespace Greywood
             string query=GUI.TextField(new Rect(x,186,275,32),craftQuery,42,entry);
             craftSearchFocused=GUI.GetNameOfFocusedControl()=="CraftRecipeSearch";
             if(query!=craftQuery){craftQuery=query;craftPage=craftSelected=0;}
-            if(Button(x+282,186,73,"Clear",false,32,14)){craftQuery="";craftPage=craftSelected=0;craftSearchFocused=false;GUI.FocusControl(null);}
+            if(Button(x+282,186,73,"Clear search",false,32,14)){craftQuery="";craftPage=craftSelected=0;craftSearchFocused=false;GUI.FocusControl(null);}
             var rows=CraftingLedger.Search(craftQuery,Tr);
             if(rows.Count==0){Text(x,248,355,"No matching recipes",18,Gold);return;}
             int pages=CraftingLedger.Pages(rows.Count);
@@ -43,7 +43,7 @@ namespace Greywood
             foreach(var i in r.Ingredients)Line(Pack.Labels[(int)i.Item],i.Count,game.bag.Count(i.Item));
             if(r.RawWater>0)Line("Raw jug water",r.RawWater,game.camp.jug);
             Text(x,444,355,Tr("Pack & jug / required")+"  •  "+ingredients,15,Ivory,51,localize:false);
-            Text(x,497,355,Tr("Place")+"  "+Tr(r.Location),15,Green,30,localize:false);
+            Text(x,497,355,Tr("Craft location")+"  "+Tr(r.Location),15,Green,30,localize:false);
             Text(x,528,355,Tr("Tool")+"  "+Tr(r.Tool),15,Green,28,localize:false);
             Text(x,558,355,Tr("Time")+"  "+preview.Minutes+" "+Tr("min"),15,Gold,25,localize:false);
             Text(x,586,355,preview.Ready?"Ready to craft":preview.Reason,15,preview.Ready?Green:Gold,43);

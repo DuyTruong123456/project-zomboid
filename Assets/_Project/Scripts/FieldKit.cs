@@ -264,9 +264,9 @@ namespace Greywood
             }
             Text(x+72,y+109,280,state,15,Green);
             if(game.HomeFridge(o))
-                Text(x+16,y+133,335,Tr(game.ColdStorageStatus)+"   "+game.coldStorage.Load+"/"+Expedition.ColdStorageCapacity+" kg",13,game.ColdStorageCooling?Green:Gold);
+                Text(x+16,y+130,335,Tr(game.ColdStorageStatus)+"   "+game.coldStorage.Load+"/"+Expedition.ColdStorageCapacity+" kg",13,game.ColdStorageCooling?Green:Gold,20);
             else if(game.ShelterUtility(o)&&o.kind==Fixture.Panel)
-                Text(x+16,y+133,335,Tr(game.ShelterMainsStatus)+" "+Tr("Day")+" "+game.ShelterNextMainsDay+" "+game.ShelterNextMainsTime,13,game.ShelterMainsAvailable?Green:Gold);
+                Text(x+16,y+130,335,Tr(game.ShelterMainsStatus)+" "+Tr("Day")+" "+game.ShelterNextMainsDay+" "+game.ShelterNextMainsTime,13,game.ShelterMainsAvailable?Green:Gold,20);
             int j=0;
             if(placeSlot>=0)
             {
@@ -277,7 +277,7 @@ namespace Greywood
                 for(int i=0;i<12;i++)if(source.counts[i]>0&&(!chilled||Pack.Perishable((Item)source.ids[i])))
                 {
                     string label=Tr(Pack.Labels[source.ids[i]]);
-                    if(chilled)label+=" ×"+source.counts[i]+"\n"+Tr(game.MealStatus(source,i));
+                    if(chilled){string freshness=game.MealStatus(source,i);label+=" ×"+source.counts[i]+"\n"+Tr(freshness=="Mixed freshness"?"Mixed ages":freshness);}
                     if(Button(x+14+j%3*113,y+152+j/3*52,107,label,false,46,14))
                     {game.Act(o,action,i);placeSlot=-1;break;}
                     j++;

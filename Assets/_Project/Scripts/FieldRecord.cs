@@ -831,8 +831,8 @@ namespace Greywood
             Meter(x,391,"Fatigue",game.fatigue/100,0xcbb5d0);
             Text(x,451,465,Tr("Stress")+"   "+Tr(game.StressState)+"   "+game.playerStress.ToString("0")+"%"+
                 (game.StressRecovery<.999f?"   /   "+Tr("Stamina recovery")+" −"+((1-game.StressRecovery)*100).ToString("0")+"%":""),15,game.playerStress>=60?Gold:Green,22,localize:false);
-            Text(x,475,277,Tr("Boredom")+"  "+Tr(game.BoredomState)+"  "+game.playerBoredom.ToString("0")+"%"+
-                (game.BoredomRecovery<.999f?"  /  "+Tr("Stamina recovery")+" −"+((1-game.BoredomRecovery)*100).ToString("0")+"%":""),15,game.playerBoredom>=50?Gold:Green,26,localize:false);
+            Text(x,474,277,Tr("Boredom")+"  "+Tr(game.BoredomState)+"  "+game.playerBoredom.ToString("0")+"%"+
+                (game.BoredomRecovery<.999f?"\n"+Tr("Stamina recovery")+" −"+((1-game.BoredomRecovery)*100).ToString("0")+"%":""),12,game.playerBoredom>=50?Gold:Green,28,localize:false);
             if(Button(x+283,474,181,game.moodReadDay==game.day?"Read today":"Read for comfort (15m)",game.playerBoredom>=10&&game.MoodBookInReach&&game.moodReadDay!=game.day,27,14))game.Tell(game.ReadForComfort());
             Text(x,502,430,game.bleeding>0?Tr("Bleeding")+"   "+game.bleeding+" / 3":game.health<100?"Wounded • no bleeding":"No wounds",23,game.health<100?Red:Green,30);
             Text(x,532,450,Tr("Armor")+"   −"+game.Armor+"   /   "+Tr("Pack")+"   "+game.bag.Load+" / "+game.bag.limit+" kg",18,Ivory,28);

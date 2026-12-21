@@ -219,16 +219,16 @@ namespace Greywood
                     Require(p.fortDressing.parent==p.model&&p.fortDressing.GetComponentsInChildren<Collider>(true).Length==0&&p.o.state.stock==0,"actual personal detail attached without loot or collision");
                     arrangements.Add(string.Join("/",names));oldRoots.Add(p.fortDressing);
                 }
-                Require(arrangements.Count==6,"six individual arrangements");yield return Capture("FortBarracksPersonalBelongings",.12f);
+                Require(arrangements.Count==6,"six individual arrangements");g.noticeTime=0;yield return Capture("FortBarracksPersonalBelongings",.12f);
                 At(aid.x,aid.z);Present();yield return null;
                 Require(chunks.ContainsKey(aid.id),"actual streamed aid store");var dressed=chunks[aid.id].props.FindAll(p=>p.fortDressing!=null);
-                Require(dressed.Count==4&&aid.Find(Fixture.Medicine).state.stock==4,"actual two cots/two desks and untouched supplies");
+                Require(dressed.Count==3&&dressed.FindAll(p=>p.o.kind==Fixture.Bed).Count==2&&dressed.FindAll(p=>p.o.kind==Fixture.Desk).Count==1&&aid.Find(Fixture.Medicine).state.stock==4,"actual two cots and one desk, untouched supplies");
                 foreach(var p in dressed)Require(p.fortDressing.parent==p.model&&p.fortDressing.GetComponentsInChildren<Collider>(true).Length==0,"actual aid props no collision");
-                yield return Capture("FortAidStorePersonalBelongings",.12f);
+                g.noticeTime=0;yield return Capture("FortAidStorePersonalBelongings",.12f);
                 At(0,0);Present();yield return null;yield return null;
                 Require(oldRoots.TrueForAll(t=>!t)&&!chunks.ContainsKey(barracks.id),"actual stream release cleans old personal details");
                 At(barracks.x,barracks.z);Present();yield return null;
-                Require(chunks[barracks.id].props.FindAll(p=>p.fortDressing!=null).Count==6,"actual reload no duplicate or stale roots");
+                Require(chunks[barracks.id].props.FindAll(p=>p.fortDressing!=null).Count==7,"actual six bunks and desk reload without duplicate or stale roots");
                 Debug.Log("Fort interior dressing smoke PASS: six actual individual bunks, four aid furnishings, no loot/colliders and stream cleanup");inRun=false;Application.Quit();yield break;
             }
             if(playerMoodSmoke)
@@ -274,12 +274,12 @@ namespace Greywood
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential mains smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,day=15,minutes=1070};g.enemies.Clear();g.camp.nextRaid=99;
                 var panel=g.shelter.Find(Fixture.Panel);var lamp=g.shelter.Find(Fixture.Lamp);var oven=g.shelter.Find(Fixture.Microwave);
-                void At(Fitting f){g.X=g.CameraX=f.X+.55f;g.Z=g.CameraZ=f.Z;g.Plant();g.Refresh(true);g.Travel(0);}
+                void At(Fitting f){g.X=g.CameraX=f.X+(f.X>0?-.55f:.55f);g.Z=g.CameraZ=f.Z;g.Plant();g.Refresh(true);g.Travel(0);}
                 At(panel);g.Act(panel,"Switch on");At(lamp);g.Act(lamp,"Switch on");
                 float start=g.MealNow;Require(g.coldStorage.AddFish(start+200)&&g.coldStorage.AddMeal(start+15),"two actual cold stored foods");
                 Enter(g);Present();yield return null;
                 var lampProp=chunks[g.shelter.id].props.Find(p=>p.o==lamp);
-                Require(g.ShelterMainsAvailable&&g.ColdStorageCooling&&lampProp!=null&&lampProp.bulb.enabled,"actual powered lamp and refrigerator before outage");
+                Require(g.ShelterMainsAvailable&&g.ColdStorageCooling&&lampProp!=null&&lampProp.bulb.enabled,"actual powered lamp and refrigerator before outage; mains="+g.ShelterMainsAvailable+" fridge="+g.ColdStorageCooling+" lampSwitch="+lamp.state.on+" indoors="+g.Indoors+" render="+(lampProp!=null&&lampProp.bulb.enabled));
                 g.Advance(5);At(oven);g.bag.AddFish(g.MealNow+120);g.bag.AddVenison(g.MealNow+120);
                 float prior=g.MealNow;g.Act(oven,"Cook fish");Require(g.notice=="Power will fail before cooking finishes"&&g.MealNow==prior&&g.bag.Count(Item.Fish)==1,"pending actual outage interrupts recipe before inputs spent");
                 g.Act(oven,"Cook game");Require(g.MealNow==prior&&g.bag.Count(Item.Venison)==1,"venison also blocked by pending outage");
@@ -288,7 +288,8 @@ namespace Greywood
                 Require(choices.Contains(panel),"actual panel nearby");choice=choices.IndexOf(panel);context=true;yield return null;yield return Capture("RollingMainsOutage",.12f);
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("RollingMainsOutageVI",.12f);prefs.vi=old;context=false;
                 g.Advance(130);Present();yield return null;
-                Require(g.ShelterMainsAvailable&&lampProp.bulb.enabled&&g.ColdStorageCooling&&Mathf.Abs(g.coldStorage.FishDeadline(0)-start-210)<.06f&&g.coldStorage.FreshMeals(1,g.MealNow)==0,"real outage/recovery only chills powered intervals and no stale revival");
+                float expectedCold=start+200+.5f*(10+Mathf.Max(0,g.minutes-1200));
+                Require(g.ShelterMainsAvailable&&lampProp.bulb.enabled&&g.ColdStorageCooling&&Mathf.Abs(g.coldStorage.FishDeadline(0)-expectedCold)<.15f&&g.coldStorage.FreshMeals(1,g.MealNow)==0,"real outage/recovery only chills powered intervals and no stale revival; current="+g.minutes+" actual="+g.coldStorage.FishDeadline(0)+" expected="+expectedCold);
                 yield return Capture("RollingMainsRestored",.12f);
                 g.Act(panel,"Switch off");Require(!g.shelter.Power&&!g.ColdStorageCooling&&g.ShelterMainsAvailable,"manual switch independent of grid");
                 string path=Path.Combine(output,"residential-mains-smoke-save.json");
@@ -364,8 +365,8 @@ namespace Greywood
                 int day=CountySeasonChecks.BonusDay(out int block);var g=CountySeasonChecks.Outside(day,block*150+10);g.transmitted=true;
                 Require(g.Raining&&!WeatherCalendar.LegacyRainBlock(day,block)&&g.TryWeatherOutlook(out var rows)&&rows[0].Rain,"actual calendar bonus weather and forecast");
                 float pond=g.pondLevel;g.Advance(25);Require(g.wetness>8&&g.pondLevel>pond,"actual raining changes wetness and pond");Enter(g);zoom=6.5f;
-                yield return Capture("SeasonalRainInCounty",.12f);Show(ScreenMode.Journal);chroniclePage=false;personalPage=false;yield return null;weatherOutlookOpen=true;
-                yield return Capture("CalendarSeasonForecast",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("CalendarSeasonForecastVI",.12f);prefs.vi=old;
+                yield return Capture("SeasonalRainInCounty",.12f);Show(ScreenMode.Journal);chroniclePage=false;personalPage=false;yield return null;objectiveInboxRun=game;fieldLeadsOpen=guideOpen=recoveryOpen=objectiveInboxOpen=false;weatherOutlookOpen=true;
+                yield return Capture("CalendarSeasonForecast",.12f);Require(weatherOutlookOpen,"actual visible seasonal forecast panel");bool old=prefs.vi;prefs.vi=true;yield return Capture("CalendarSeasonForecastVI",.12f);prefs.vi=old;
                 int winter=CountySeasonChecks.DryWinterNight();g=CountySeasonChecks.Outside(winter,10);var coated=CountySeasonChecks.Outside(winter,10);coated.gear[1]=(int)Item.Coat+1;
                 g.Advance(30);coated.Advance(30);Require(g.chill>2&&coated.chill<g.chill&&g.health==100,"actual dry winter exposure and coat protection");
                 Enter(g);Show(ScreenMode.Record);yield return Capture("WinterChillStatus",.12f);

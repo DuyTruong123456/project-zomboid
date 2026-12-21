@@ -73,3 +73,6 @@ Do not conflate official PZ planned NPC features with currently released feature
 
 ## Implementation checkpoint: Living Threats
 Priority 1 Stage A (fair visible threat stress) and Priority 2 Stage A (raw fish freshness) now implemented and verified in the signed combined Mac release; also added per-individual status audio. Priority 2 cold storage, Priority 3 crafting catalog, Priority 4 seasons, Priority 5 opt-in challenge starts are subsequent staged features; not a claim of entire benchmark parity.
+
+## Implementation checkpoint: Sustainable County
+The signed combined release implements original perishable venison, starter refrigerator and progressive rolling mains interruptions, a real seasonal calendar, actual animal-care food loop, player boredom and reading; the recipe ledger and opt-in starts provide further replayable depth. These narrow playable systems cover portions of priorities 1–6, not parity with the full Project Zomboid simulation. Wider utility, farming, building, animal species, sandbox controls and networking/mod platform remain staged or separate major product tracks.
