@@ -120,6 +120,15 @@ namespace Greywood
             if(!(Perishable(item)?to.AddPerishable(item,PerishableDeadline(slot)):to.Insert(item,wear[slot])))return false;
             return RemoveAt(slot);
         }
+        public int TransferStack(Pack to,int slot)
+        {
+            if(to==null||to==this||(uint)slot>=12)return 0;
+            int total=counts[slot],moved=0;
+            // Each existing atomic one-unit transfer preserves age and wear.
+            // Capacity failure ends the loop without removing remaining items.
+            while(moved<total&&TransferOne(to,slot))moved++;
+            return moved;
+        }
         // Timed recipe staging validates capacity before any inputs are spent;
         // anchor only the newly staged serving to the actual completion clock.
         public void AnchorPreservedServing(float planned,float finished)

@@ -1,0 +1,3 @@
+# Whole-stack inventory transfer
+
+At an accessible locker, select one inventory stack and choose Take stack or Store stack. At an unlocked nearby vehicle, toggle Move whole stack; the normal one-item transfer remains default. The existing atomic per-unit transfer routine moves as much as fits and stops without removing the remaining units. Individual perish deadlines, stale servings, worn-item condition, weight, and inventory capacity stay intact. Remote/locked storage is blocked, and pending equipment selection is protected. No new items, duplication, extra XP or network behavior is introduced.

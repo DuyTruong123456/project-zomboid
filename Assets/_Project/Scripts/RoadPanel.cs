@@ -5,11 +5,11 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         Vehicle inspecting;
-        int repairPart;bool cargo;
+        int repairPart;bool cargo,cargoWhole;
         string motorNote="";
         void InspectCar(Vehicle v)
         {
-            cargo=false;repairPart=0;inspecting=v;motorNote="";Show(ScreenMode.Vehicle);
+            cargo=cargoWhole=false;repairPart=0;inspecting=v;motorNote="";Show(ScreenMode.Vehicle);
         }
         void SortVisibleVehicleInventory(bool trunk,PackSortMode order)
         {
@@ -34,7 +34,15 @@ namespace Greywood
                         if(pack.counts[k]==0)continue;
                         int id=pack.ids[k];
                         if(Button(a+k%2*211,239+k/2*49,203,$"{Pack.Labels[id]}  ×{pack.counts[k]}   {Pack.Weight[id]*pack.counts[k]} kg",false,43,15))
-                        {motorNote=game.Cargo(v,column==1,k);return;}
+                        {
+                            if(!cargoWhole)motorNote=game.Cargo(v,column==1,k);
+                            else
+                            {
+                                int qty=pack.counts[k],moved=game.MoveCargoStack(v,column==1,k);
+                                motorNote=moved>0?Tr(column==1?"Took stack":"Stored stack")+" • "+moved+"/"+qty+" "+Tr(Pack.Labels[id]):Tr(moved<0&&game.switching>0?"Finish equipping first":moved<0?"No access":"No space");
+                            }
+                            return;
+                        }
                     }
                 }
                 if(Button(x,555,155,"Inspection")){cargo=false;motorNote="";}
@@ -42,7 +50,8 @@ namespace Greywood
                 if(Button(x+346,555,173,"Pack oldest food",false,48,14)){SortVisibleVehicleInventory(false,PackSortMode.OldestFood);return;}
                 if(Button(x+528,555,173,"Cargo category",false,48,14)){SortVisibleVehicleInventory(true,PackSortMode.Category);return;}
                 if(Button(x+710,555,173,"Cargo oldest food",false,48,14)){SortVisibleVehicleInventory(true,PackSortMode.OldestFood);return;}
-                Text(x,636,850,motorNote==""?"Select a stack to move one item":motorNote,17,Green);return;
+                if(Button(x,608,225,cargoWhole?"Move whole stack":"Move one item",cargoWhole,39,15))cargoWhole=!cargoWhole;
+                Text(x+237,608,650,motorNote==""?(cargoWhole?"Select a stack to move as much as fits":"Select a stack to move one item"):motorNote,16,Green,44);return;
             }
             for(int i=0;i<10;i++)
             {

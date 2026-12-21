@@ -6,6 +6,7 @@ namespace Greywood
         public string Cargo(Vehicle v,bool unload,int slot)
         {
             if(v==null || NearCar()!=v || v.locked || (uint)slot>=12)return "No access";
+            if(switching>0)return "Finish equipping first";
             var from=unload?v.trunk:bag;var to=unload?bag:v.trunk;
             if(from.counts[slot]==0)return "Empty";
             var item=(Item)from.ids[slot];

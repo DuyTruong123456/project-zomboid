@@ -1806,6 +1806,8 @@ namespace Greywood
             ["Current objective"]="Mục tiêu hiện tại",
             ["Field lead"]="Manh mối đang làm",
             ["Map note"]="Ghi chú bản đồ",
+            ["Take stack"]="Lấy cả chồng",["Store stack"]="Cất cả chồng",["Took stack"]="Đã lấy chồng",["Stored stack"]="Đã cất chồng",
+            ["Move whole stack"]="Chuyển cả chồng",["Move one item"]="Chuyển từng món",["Select a stack to move as much as fits"]="Chọn chồng để chuyển số lượng vừa chỗ trống",
             ["Supply note"]="Ghi chú vật tư",["Danger note"]="Ghi chú nguy hiểm",["Rest note"]="Ghi chú nghỉ ngơi",
             ["Loot pin"]="Vật tư",["Risk pin"]="Nguy hiểm",["Rest pin"]="Nơi nghỉ",["Plain pin"]="Ghi chú",
             ["Visited landmark"]="Địa điểm đã ghé",

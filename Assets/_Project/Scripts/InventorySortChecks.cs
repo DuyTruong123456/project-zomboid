@@ -36,9 +36,30 @@ namespace Greywood
             Need(g.NearCar()==v&&!v.locked,"actual reachable vehicle side");
             return v;
         }
+        public static Expedition StackHome()
+        {
+            var g=Home();g.bag=new Pack{limit=24};g.locker=new Pack{limit=90};
+            float now=g.MealNow;Need(g.bag.AddMeal(now-10)&&g.bag.AddMeal(now+10)&&g.bag.AddMeal(now+30)&&g.bag.AddMeal(now+50),"four exact individual ration servings");return g;
+        }
+        public static void StackTransfers()
+        {
+            var g=StackHome();float now=g.MealNow;int slot=g.bag.OldestMealSlot();var limited=new Pack{limit=2*Pack.Weight[(int)Item.Ration]};
+            Need(g.bag.TransferStack(limited,slot)==2&&limited.Count(Item.Ration)==2&&g.bag.Count(Item.Ration)==2&&limited.MealDeadline(0)==now-10&&limited.LatestPerishableDeadline(0)==now+10&&g.bag.MealDeadline(slot)==now+30,"actual capacity limited two oldest servings with exact deadlines");
+            Need(g.bag.TransferStack(limited,slot)==0&&g.bag.Count(Item.Ration)==2,"full destination leaves source intact");
+            Need(g.MoveLockerItems(false,slot,true)==2&&g.locker.Count(Item.Ration)==2&&g.bag.Count(Item.Ration)==0,"actual reachable locker full stack deposit");
+            int stored=g.locker.OldestMealSlot();Need(g.MoveLockerItems(true,stored,false)==1&&g.bag.Count(Item.Ration)==1&&g.bag.MealDeadline(g.bag.OldestMealSlot())==now+30,"actual one-item transfer retained");
+            g.switching=.3f;Need(g.MoveLockerItems(true,stored,true)==-1&&g.locker.Count(Item.Ration)==1,"pending equip protection");g.switching=0;
+            Need(g.MoveLockerItems(true,stored,true)==1&&g.bag.Count(Item.Ration)==2&&g.bag.LatestPerishableDeadline(g.bag.OldestMealSlot())==now+50,"actual final stored item retains own deadline");
+            var v=g.fleet[0];v.trunk=new Pack{limit=v.Spec.storage};slot=g.bag.OldestMealSlot();Need(g.MoveCargoStack(v,false,slot)==-1,"remote trunk refused");AtCar(g);v.locked=true;Need(g.MoveCargoStack(v,false,slot)==-1&&g.bag.Count(Item.Ration)==2,"locked trunk refused");v.locked=false;
+            Need(g.MoveCargoStack(v,false,slot)==2&&v.trunk.Count(Item.Ration)==2&&g.bag.Count(Item.Ration)==0,"actual reachable unlocked trunk stack");
+            Need(g.MoveCargoStack(v,true,v.trunk.OldestMealSlot())==2&&g.bag.Count(Item.Ration)==2&&g.bag.MealDeadline(g.bag.OldestMealSlot())==now+30,"actual return preserves oldest deadline");
+            g.X=80;g.Z=60;g.Refresh(true);g.Travel(0);Need(g.MoveLockerItems(false,g.bag.OldestMealSlot(),true)==-1,"remote locker refused");
+            var a=new Pack();var b=new Pack();Need(a.Insert(Item.Hammer,83)&&a.TransferStack(b,0)==1&&b.wear[0]==83&&a.counts[0]==0,"actual worn one-unit tool metadata preserved");
+            Console.WriteLine("Stack transfer: partial capacity, real independent food ages, one-item option, exact wear, locked/distant storage and pending equip protection passed");
+        }
         public static void Run()
         {
-            var g=Home();var p=g.bag;string multiset=Multiset(p),order=Sequence(p),locker=Sequence(g.locker);
+            StackTransfers();var g=Home();var p=g.bag;string multiset=Multiset(p),order=Sequence(p),locker=Sequence(g.locker);
             int weight=p.Load,capacity=p.limit;float time=g.MealNow;
             var tools=Enumerable.Range(0,12).Where(i=>p.counts[i]>0&&p.ids[i]==(int)Item.Hammer).Select(i=>p.wear[i]).ToArray();
             Need(g.SortInventory(false,PackSortMode.Category)=="Inventory sorted"&&Sequence(p)!=order&&Multiset(p)==multiset&&p.Load==weight&&p.limit==capacity&&g.MealNow==time&&Sequence(g.locker)==locker,"category reorder only actual pack slots");

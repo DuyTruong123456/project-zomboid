@@ -4,6 +4,8 @@ using UnityEngine;
 using System.IO;
 public sealed class InventorySortTests
 {
+    [Test] public void WholeStackTransfersRespectActualCapacityAndIndividualMetadata(){InventorySortChecks.StackTransfers();}
+
     [Test] public void ActualContainersAndSlotIdentity(){InventorySortChecks.Run();}
     [Test] public void SortedOrderAndServingDeadlinesPersist()
     {

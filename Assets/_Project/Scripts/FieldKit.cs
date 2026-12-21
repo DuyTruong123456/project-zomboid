@@ -155,18 +155,24 @@ namespace Greywood
             }
             if(ev.type==EventType.MouseUp)drag=-1;
             if(drag>=0 && pack.counts[drag]>0 && ev.type==EventType.Repaint)Icon(pack.ids[drag],ev.mousePosition.x-26,ev.mousePosition.y-26,52);
-            if(selected>=0 && pack.counts[selected]>1 && Button(x,478,112,"Split",split))split=!split;
+            if(selected>=0 && pack.counts[selected]>1 && Button(x,478,depot?88:112,"Split",split,48,14))split=!split;
             if(depot)
             {
-                if(Button(x+121,478,131,storage?"Backpack":"Locker")){storage=!storage;split=false;selected=drag=dropConfirm=-1;return;}
-                if(selected>=0 && Button(x+262,478,144,storage?"Take one":"Store one"))
+                if(Button(x+96,478,113,storage?"Backpack":"Locker",false,48,14)){storage=!storage;split=false;selected=drag=dropConfirm=-1;return;}
+                if(selected>=0&&pack.counts[selected]>0)
                 {
-                    var to=storage?game.bag:game.Stores;
-                    if(pack.TransferOne(to,selected)){game.Tell(Tr(storage?"Pack":"Locker")+"   +1   "+Tr(Pack.Labels[pack.ids[selected]]));}else game.Tell("No room");
-                    selected=-1;
+                    bool one=Button(x+218,478,108,storage?"Take one":"Store one",false,48,14);
+                    bool whole=pack.counts[selected]>1&&Button(x+334,478,113,storage?"Take stack":"Store stack",false,48,14);
+                    if(one||whole)
+                    {
+                        int id=pack.ids[selected],qty=whole?pack.counts[selected]:1,moved=game.MoveLockerItems(storage,selected,whole);
+                        if(moved>0)game.Tell(Tr(storage?"Pack":"Locker")+"   +"+moved+"/"+qty+"   "+Tr(Pack.Labels[id]));
+                        else game.Tell(moved<0&&game.switching>0?"Finish equipping first":moved<0?"No access":"No room");
+                        selected=drag=dropConfirm=-1;split=false;return;
+                    }
                 }
             }
-            if(selected>=0 && !storage && Button(x+420,478,150,dropConfirm==selected?"Confirm drop":"Drop one",dropConfirm==selected)){if(dropConfirm!=selected)dropConfirm=selected;else{game.Drop(selected);selected=dropConfirm=-1;}}
+            if(selected>=0 && !storage && Button(x+(depot?455:420),478,depot?117:150,dropConfirm==selected?"Confirm drop":"Drop one",dropConfirm==selected,48,14)){if(dropConfirm!=selected)dropConfirm=selected;else{game.Drop(selected);selected=dropConfirm=-1;}}
             int detail=selected>=0?selected:hover;
             if(detail>=0 && pack.counts[detail]>0)
             {
