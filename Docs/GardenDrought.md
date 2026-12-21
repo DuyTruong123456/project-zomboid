@@ -1,0 +1,11 @@
+# Before the roots fail / Trước khi rễ khô chết
+
+An optional, single county record from the existing garden simulation. An actual established food crop with ≤15% soil moisture is eligible after safe local discovery, or county radio service can reveal it in another claimed settlement. A healthy bed, herbs, a bare bed, and a seed not yet established cannot create it. This does not modify rain, soil or the schedule: regular rain makes multi-day county drought rare, so the alert describes a real struggling bed, not a new weather event.
+
+Go to the actual marked raised bed and use Camp → Garden → Water. It spends one litre of the existing local raw or treated water before the journal records your action. The crop still has to mature or recover moisture and grow. Crew watering and rainfall still work, but never give the player credit for watering. If the real planting dies or a raid clears it, record the loss instead. Check and file at the safe garden (or entrance if the original bed/crop is no longer there). There is no separate food, seed, skill point, quest XP, stock refill or reward.
+
+## Verification
+
+- Model: Tests/Run.command, GardenDroughtChecks.Run. Actual claim, wood/seed cache, paid build/seed, standpipe, first real rain, live dry-down, map and inbox, paid ordinary rescue and regrowth vs. unassisted actual rain, legacy state, distant/empty-tank guards, explicit actual crop loss near the pre-existing terminal boundary, and no repeat or reward.
+- Unity EditMode: GardenDroughtTests, with actual temporary save/restore during irrigation and after filing, plus English/Vietnamese translation lookup.
+- Native: run the standalone executable with -gardenDroughtSmoke. Captures GardenDroughtChronicleEN, GardenDroughtChronicleVI, GardenDroughtActualPlotMap, GardenDroughtWaterActionVI, GardenDroughtCanFileVI, GardenDroughtFiledVI. Requires actual paid action, measured regrowth, successful JSON reloads and durable report before logging Garden drought smoke PASS. QA initiates the ordinary paid garden action through its existing model command; the Camp screen is also rendered for capture. Native scenario is supplied for the integrated player build, not run by the isolated worker.

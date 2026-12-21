@@ -147,7 +147,7 @@ namespace Greywood
             }
             Stores.Take(Item.Food);
             foreach(var p in camp.people)if(p.homeId==Current.id && p.joined && !p.team && p.hp>0){Injure(p,10*strength,true);break;}
-            foreach(var s in Current.sites)if(s.Ready){s.hp=Math.Max(0,s.hp-25*strength);s.crop=-1;break;}
+            foreach(var s in Current.sites)if(s.Ready){ObserveGardenDroughtRemoval(Current,s);s.hp=Math.Max(0,s.hp-25*strength);s.crop=-1;break;}
             StorageSize();Milestone("Raid damage • "+Current.Name);
         }
         void CampMinutes(float minutesPassed,bool skipping)

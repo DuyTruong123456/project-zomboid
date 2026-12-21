@@ -262,14 +262,14 @@ namespace Greywood
             Noise(plot.X,plot.Z,3,"rustle");Advance(CompostMinutes);
             return "Old apples composted • soil restored";
         }
-        public string Tend(Installation s,int seed,string action,Resident worker=null,bool remote=false)
+        public string Tend(Installation s,int seed,string action,Resident worker=null,bool remote=false,bool automatic=false)
         {
             if(action==CompostAppleAction)return CompostOldApples(s,worker,remote);
             if(!Current.sites.Contains(s) || (uint)seed>=Seed.All.Length || s.kind!=Facility.Garden || !s.Ready)return "Prepare a garden first";
             if(action=="Plant" && s.crop<0 && camp.seeds>0 && s.soil>=Seed.All[seed].soil)
             {camp.seeds--;s.crop=seed;s.growth=s.dry=0;LinhGardenPlant(Current,s,seed,worker,remote);if(ManualGardenPractice(s,worker,remote))GainGardeningPractice();return "Planted "+Seed.All[seed].name;}
             if(action=="Water" && s.wet<100 && (Current.raw>0 || Current.water>0))
-            {if(Current.raw>0)Current.raw--;else Current.water--;s.wet=Math.Min(100,s.wet+65);return "Watered • 1 L";}
+            {if(Current.raw>0)Current.raw--;else Current.water--;s.wet=Math.Min(100,s.wet+65);ObserveGardenDroughtWater(Current,s,worker,remote,automatic);return "Watered • 1 L";}
             if(action=="Feed" && s.soil<100 && Pay(Item.Herbs,1)){s.soil=Math.Min(100,s.soil+45);return "Composted herbs";}
             if(action=="Harvest" && s.Stage==5)
             {
@@ -306,13 +306,16 @@ namespace Greywood
                 if(s.kind!=Facility.Garden || s.crop<0 || s.Stage==5)continue;
                 var seed=Seed.All[s.crop];
                 if(Raining)s.wet=Math.Min(100,s.wet+hours*24);
-                if(s.rank==3 && s.wet<20 && Current.raw>0)Tend(s,0,"Water");
+                if(s.rank==3 && s.wet<20 && Current.raw>0)Tend(s,0,"Water",automatic:true);
                 if(s.wet>0)
                 {
                     s.growth=Math.Min(1,s.growth+hours/seed.hours*(s.soil<seed.soil?.45f:1)*CountySeasons.GardenGrowthRate(CalendarDay(day),s.crop));
                     s.wet=Math.Max(0,s.wet-hours*seed.water*CountySeasons.GardenMoistureRate(CalendarDay(day)));s.dry=0;
+                    ObserveGardenDroughtGrowth(Current,s);
                 }
-                else if((s.dry+=hours)>24){s.crop=-1;s.growth=0;LogEntry("A dry crop died");}
+                else if((s.dry+=hours)>24)
+                {ObserveGardenDroughtDeath(Current,s);s.crop=-1;s.growth=0;LogEntry("A dry crop died");}
+                DiscoverGardenDrought(Current,s);
             }
         }
     }
