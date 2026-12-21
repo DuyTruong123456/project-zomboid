@@ -16,7 +16,15 @@ namespace Greywood
         public float x,z;
         public int item;public float expires;
     }
-    [Serializable] public sealed class Mark { public float x,z;public string text; }
+    [Serializable] public sealed class Mark
+    {
+        public float x,z;public string text;
+        // 0 is a pre-label-kind save; built-in marks were these three exact titles.
+        // A player may intentionally reuse a built-in word or even a full title.
+        public int labelKind;
+        public bool UserNamed=>labelKind==2||labelKind!=1&&text is not (
+            "Memorial list • fire crew trajectory" or "Dispatch • last fire crew call" or "Evacuation flight • Search the grounded cabin");
+    }
     public sealed partial class Parcel
     {
         public int id,zone;

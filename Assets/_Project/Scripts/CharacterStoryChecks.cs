@@ -40,8 +40,23 @@ namespace Greywood
         public static void Run()
         {
             var m=RunWith(SurvivorOrigin.Morgan);
-            Require(!m.HasPersonalStory && !m.TrackPersonalStory() && m.Stage==0 && m.rounds==6 && m.bag.Count(Item.Bandage)==2 && m.SkillRank(PlayerSkill.Care)==0,"original tutorial default");
+            Require(m.ShowClinicTargetLabel,"original clinic label before tracking a personal target");
+            Require(m.HasPersonalStory && m.TrackPersonalStory() && m.Stage==0 && m.rounds==6 && m.bag.Count(Item.Bandage)==2 && m.SkillRank(PlayerSkill.Care)==0,"original tutorial default");
             Require(!m.ChooseOrigin(SurvivorOrigin.ClinicAide),"identity cannot switch in a run");
+            Require(!m.ShowClinicTargetLabel,"personal mission map ring must not be mislabelled clinic");
+            float baseFatigue=m.fatigue,baseThirst=m.thirst,baseHunger=m.hunger;
+            var school=m.ByKey(Parcel.School);var upper=school.above;
+            var key=school.items.Find(o=>o.label==Parcel.ClassFile);
+            var gate=upper.items.Find(o=>o.label=="Class 2B barricade");
+            var desk=upper.items.Find(o=>o.label=="Student desk");
+            Use(m,gate,"Release");Require(gate.state.locked&&m.PersonalStoryStage==0,"Morgan cannot bypass locked classroom");
+            Use(m,key,"Inspect");Require(m.classKey&&m.PersonalStoryStage==1,"Morgan reads actual school key file");
+            Use(m,gate,"Release");Require(!gate.state.locked&&m.PersonalStoryStage==2,"Morgan unlocks actual classroom");
+            At(m,desk.X,desk.Z-.65f,upper.Level);Require(m.PersonalStoryStage==2,"mere arrival does not count search");
+            if(!desk.state.open && System.Linq.Enumerable.Contains(desk.Actions(m),"Open"))Use(m,desk,"Open");
+            Use(m,desk,"Search");Wait(m);Require(desk.state.searched&&m.PersonalStoryStage==3,"actual timed desk search completes Morgan's next objective");
+            Finish(m);
+
             foreach(var origin in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
             {
                 var g=RunWith(origin);
@@ -51,7 +66,7 @@ namespace Greywood
             }
 
             var mara=RunWith(SurvivorOrigin.ClinicAide);mara.TrackPersonalStory();
-            Require(mara.SkillRank(PlayerSkill.Care)==1 && mara.rounds==4 && mara.bag.Count(Item.Antiseptic)==1 && mara.bag.Count(Item.Bandage)==3 && mara.fatigue>m.fatigue,"Mara supply and fatigue tradeoff");
+            Require(mara.SkillRank(PlayerSkill.Care)==1 && mara.rounds==4 && mara.bag.Count(Item.Antiseptic)==1 && mara.bag.Count(Item.Bandage)==3 && mara.fatigue>baseFatigue,"Mara supply and fatigue tradeoff");
             var mercy=mara.ByKey(Parcel.Mercy);var ward=mercy.above;var pharmacy=ward.Find(Fixture.Medicine);
             Use(mara,pharmacy,"Release");Require(mara.PersonalStoryStage==0 && pharmacy.state.locked,"locked pharmacy never skips story");
             Use(mara,mercy.Find(Fixture.Note),"Inspect");Require(mara.PersonalStoryStage==1 && mara.staffPass,"real admissions note read");
@@ -61,7 +76,7 @@ namespace Greywood
             Finish(mara);
 
             var eli=RunWith(SurvivorOrigin.RailTechnician);eli.TrackPersonalStory();
-            Require(eli.SkillRank(PlayerSkill.Workshop)==1 && eli.rounds==3 && eli.bag.Count(Item.Parts)==2 && eli.bag.Count(Item.Wood)==1 && eli.thirst>m.thirst,"Eli supplies and thirst tradeoff");
+            Require(eli.SkillRank(PlayerSkill.Workshop)==1 && eli.rounds==3 && eli.bag.Count(Item.Parts)==2 && eli.bag.Count(Item.Wood)==1 && eli.thirst>baseThirst,"Eli supplies and thirst tradeoff");
             var yard=eli.ByKey(RailYard.Id);var cache=yard.items.Find(o=>o.id==RailYard.Cache);
             Use(eli,eli.RailSignal,"Test freight signal");Require(eli.PersonalStoryStage==0 && !eli.SignalReady,"signal gated by manifest");
             Use(eli,yard.Find(Fixture.Note),"Inspect");Require(eli.PersonalStoryStage==1 && eli.freightManifestRead,"manifest copied");
@@ -71,7 +86,7 @@ namespace Greywood
             Finish(eli);
 
             var noa=RunWith(SurvivorOrigin.ForestSurveyor);noa.TrackPersonalStory();
-            Require(noa.SkillRank(PlayerSkill.Trailcraft)==1 && noa.rounds==2 && noa.Primary==Item.Spear && noa.bag.Count(Item.Water)==2 && noa.hunger>m.hunger,"Noa gear and hunger tradeoff");
+            Require(noa.SkillRank(PlayerSkill.Trailcraft)==1 && noa.rounds==2 && noa.Primary==Item.Spear && noa.bag.Count(Item.Water)==2 && noa.hunger>baseHunger,"Noa gear and hunger tradeoff");
             var ranger=noa.ByKey(Reedwater.Cabin);Use(noa,ranger.Find(Fixture.Note),"Inspect");Require(noa.PersonalStoryStage==1,"ranger notebook copied");
             At(noa,Reedwater.PierStart+.72f,Reedwater.Z);noa.Progress();
             Require(noa.PersonalStoryStage==2,"boardwalk survey on foot");
@@ -87,7 +102,7 @@ namespace Greywood
             At(noa,noa.X,noa.Z);noa.Step(0,0,false,false,true,.016f);Wait(noa);
             Require(noa.PersonalStoryStage==3 && noa.bag.Count(Item.Herbs)==2 && !noa.ForestNodeReady(0),"Noa gathers real herbs");
             Finish(noa);
-            Console.WriteLine("Character stories: Morgan baseline and three actual location-action story chains passed");
+            Console.WriteLine("Character stories: Morgan baseline and four actual location-action story chains passed");
         }
     }
 }

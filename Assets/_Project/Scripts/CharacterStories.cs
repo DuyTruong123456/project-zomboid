@@ -15,7 +15,7 @@ namespace Greywood
             SurvivorOrigin.ClinicAide=>"Mara helped patients through Mercy's first crowded nights. The ward staff vanished after lockdown. She needs to know whether any of their work can be salvaged.",
             SurvivorOrigin.RailTechnician=>"Eli maintained the Sawtooth freight signal before the evacuation train never came. His last shift ended with an unfinished delivery and a dark signal.",
             SurvivorOrigin.ForestSurveyor=>"Noa mapped the Alderbreak trails and kept the ranger notebook. The flood cut the old routes. A safe crossing and useful plants may be all that's left of the last expedition.",
-            _=>"Morgan survived the first dark night in a modest shelter. Start with the original county story and discover Greywood at your own pace."
+            _=>"Morgan survived the first dark night in a modest shelter. Before the outbreak, Willow Academy was a familiar landmark. A final roll call may reveal what happened to the neighborhood."
         };
         public static string StartKit(SurvivorOrigin id)=>id switch
         {
@@ -37,7 +37,7 @@ namespace Greywood
         public const int PersonalStoryEnd=4;
         public SurvivorOrigin Origin=>(SurvivorOrigin)origin;
         public string OriginRole=>SurvivorBackground.Role(Origin);
-        public bool HasPersonalStory=>origin>0 && origin<SurvivorBackground.Count;
+        public bool HasPersonalStory=>originChosen && origin>=0 && origin<SurvivorBackground.Count;
         public int PersonalStoryStage=>personalStoryStage;
         public bool PersonalStoryCompleted=>HasPersonalStory && personalStoryStage==PersonalStoryEnd;
         public bool PersonalStoryActive=>HasPersonalStory&&!PersonalStoryCompleted;
@@ -46,7 +46,7 @@ namespace Greywood
             SurvivorOrigin.ClinicAide=>"The last ward",
             SurvivorOrigin.RailTechnician=>"The unfinished delivery",
             SurvivorOrigin.ForestSurveyor=>"The trail notebook",
-            _=>"Original county story"
+            _=>"The final roll call"
         };
 
         // Only called on construction from the New game menu; never reapplies on load.
@@ -80,7 +80,7 @@ namespace Greywood
                 {0=>"Read the Sawtooth freight manifest",1=>"Restore workshop power and test the freight signal",2=>"Recover fuel from the unlocked sealed reserve",_=>""},
                 SurvivorOrigin.ForestSurveyor=>stage switch
                 {0=>"Read the ranger cabin notebook",1=>"Survey the far end of the Reedwater boardwalk on foot",2=>"Gather forest herbs from an available trail node",_=>""},
-                _=>""
+                _=>stage switch{0=>"Read the principal’s key file at Willow Academy",1=>"Release the barricaded classroom upstairs",2=>"Search a student desk inside Class 2B",_=>""}
             };
         }
         public string PersonalStoryObjective=>PersonalStoryCompleted?"Personal story completed":PersonalStepLabel(personalStoryStage);
@@ -98,12 +98,25 @@ namespace Greywood
                 SurvivorOrigin.ClinicAide=>o.house.id==Parcel.Mercy && o==o.house.Find(Fixture.Note),
                 SurvivorOrigin.RailTechnician=>o.house.id==RailYard.Id && o.label==RailYard.Manifest,
                 SurvivorOrigin.ForestSurveyor=>o.house.id==Reedwater.Cabin && o==o.house.Find(Fixture.Note),
-                _=>false};
+                _=>o.house.id==Parcel.School && o.label==Parcel.ClassFile};
             if(match)PersonalAdvance(0);
         }
         public void PersonalStoryProgress()
         {
-            if(!PersonalStoryActive || personalStoryStage!=1 || health<=0)return;
+            if(!PersonalStoryActive || health<=0)return;
+            if(Origin==SurvivorOrigin.Morgan)
+            {
+                var upper=ByKey(Parcel.School)?.above;
+                var gate=upper?.items.Find(o=>o.label=="Class 2B barricade");
+                if(gate==null)return;
+                if(personalStoryStage==1&&classKey&&!gate.state.locked)PersonalAdvance(1);
+                else if(personalStoryStage==2&&level==upper.Level&&driver==0&&boarding==0&&
+                    upper.Contains(X,Z)&&upper.Room(X,Z)==1&&
+                    upper.items.Exists(o=>o.label=="Student desk"&&o.state.searched))
+                    PersonalAdvance(2);
+                return;
+            }
+            if(personalStoryStage!=1)return;
             if(Origin==SurvivorOrigin.ClinicAide && staffPass && pharmacyOpened)
                 PersonalAdvance(1);
             else if(Origin==SurvivorOrigin.RailTechnician && freightManifestRead && SignalLive)
@@ -142,7 +155,8 @@ namespace Greywood
             {
                 SurvivorOrigin.ClinicAide=>"Mara's ward report: Mercy's work survives in every life we keep safe.",
                 SurvivorOrigin.RailTechnician=>"Eli's manifest is closed: the freight line can serve people again, not an absent evacuation train.",
-                _=>"Noa's notebook is updated: the trails are more than an escape route; they can feed a home."
+                SurvivorOrigin.ForestSurveyor=>"Noa's notebook is updated: the trails are more than an escape route; they can feed a home.",
+                _=>"Morgan’s roll call: the classroom is open. The old names belong to a neighborhood worth rebuilding."
             });
             return true;
         }
@@ -164,6 +178,14 @@ namespace Greywood
             {
                 var yard=ByKey(RailYard.Id);
                 target=personalStoryStage==0?yard?.Find(Fixture.Note):personalStoryStage==1?(yard?.Power==true?RailSignal:yard?.Find(Fixture.Panel)):yard?.items.Find(o=>o.id==RailYard.Cache);
+            }
+            else if(Origin==SurvivorOrigin.Morgan)
+            {
+                var school=ByKey(Parcel.School);var upper=school?.above;
+                if(personalStoryStage==0)target=school?.items.Find(o=>o.label==Parcel.ClassFile);
+                else if(personalStoryStage==1)target=upper?.items.Find(o=>o.label=="Class 2B barricade");
+                else target=upper?.items.Find(o=>o.label=="Student desk"&&!o.state.searched)
+                    ??upper?.items.Find(o=>o.label=="Student desk");
             }
             else
             {
@@ -192,7 +214,7 @@ namespace Greywood
         bool RestorePersonalStory()
         {
             if(origin<0||origin>=SurvivorBackground.Count||personalStoryStage<0||personalStoryStage>PersonalStoryEnd||
-                origin==0&&personalStoryStage!=0||origin!=0&&!originChosen)return false;
+                !originChosen&&(origin!=0||personalStoryStage!=0))return false;
             if(tracking==PersonalStoryTracking&&!PersonalStoryActive)tracking=0;
             return true;
         }

@@ -92,7 +92,7 @@ namespace Greywood
             if(!dispatchBroadcast)
             {
                 dispatchBroadcast=true;
-                if(marks.Count<64)marks.Add(new Mark{x=16,z=-14,text="Dispatch • last fire crew call"});
+                if(marks.Count<64)marks.Add(new Mark{labelKind=1,x=16,z=-14,text="Dispatch • last fire crew call"});
                 Noise(o.X,o.Z,21,"interference");
             }
             Tell("Dispatch • Last fire crew call came from E 16, N −14.");

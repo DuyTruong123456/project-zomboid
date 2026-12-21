@@ -34,8 +34,10 @@ namespace Greywood
             if(gap>radius)return;
             float limit=radius;
             if(e.level!=level)limit=Math.Min(limit,radius*.4f);
-            if(!Clear(x,z,e.x,e.z))limit=Math.Min(limit,radius*.52f);
-            if(e.FieldSearch && Raining && !Indoors && radius<8)limit*=.77f;
+            float nearWall=float.PositiveInfinity;
+            int layers=e.FieldSearch && e.level==level?SoundLayers(e,x,z,out nearWall):Clear(x,z,e.x,e.z)?0:1;
+            if(layers>0)limit=Math.Min(limit,radius*(layers==2?.31f:.52f));
+            if(e.FieldSearch && radius<8 && MaskedByRain(e,x,z))limit*=.77f;
             if(gap>limit)return;
             if(passageNoise&&struckPassage?.id==e.breachTarget&&e.breachInterest>0)return;
             e.breachTarget=0;e.breachInterest=0;
@@ -47,7 +49,8 @@ namespace Greywood
             float weight=Math.Min(80,limit/(1+.43f*gap));
             if((e.intent==Intent.Investigate || e.intent==Intent.Search) && weight<e.heardWeight*.82f)return;
             e.heardWeight=weight;e.ResetSweep();e.FaceCue(x-e.x,z-e.z);
-            e.tx=x;e.tz=z;
+            if(layers==2 && radius<16 && e.level==level)MuffledCueTarget(e,x,z,nearWall,out e.tx,out e.tz);
+            else {e.tx=x;e.tz=z;}
             e.memory=Math.Max(3.8f,Math.Min(8.8f,3.7f+gap*.18f+radius*.09f));
             e.intent=Intent.Investigate;e.pathDelay=0;
         }

@@ -164,6 +164,7 @@ namespace Greywood
                 foreach(var b in outposts)TickBase(b,minutesPassed,skipping);
             }
             finally{simulation=null;}
+            CommunityRequestCheck();
         }
         void TickBase(Settlement b,float minutesPassed,bool skipping)
         {
@@ -179,7 +180,7 @@ namespace Greywood
                     Needs(p,hours,remote);
                     if(p.hp>0 && p.joined && !p.team && p.Gap(Current.X,Current.Z)<18 && (skipping || level!=0 || Range(p.x,p.z)>33))DutyStep(p,5,true);
                 }
-                ScanGuardWatch(b,remote);ThreatClock(remote);
+                ScanGuardWatch(b,remote);ThreatClock(remote);CommunityShortageTick(b,5);
             }
         }
     }

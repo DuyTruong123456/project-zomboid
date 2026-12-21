@@ -108,7 +108,7 @@ namespace Greywood
                         airportBroadcast=true;
                         var cabin=ByKey(Parcel.AirportCabin);
                         if(cabin!=null && marks.Count<64)
-                            marks.Add(new Mark{x=cabin.x,z=cabin.z,text="Evacuation flight • Search the grounded cabin"});
+                            marks.Add(new Mark{labelKind=1,x=cabin.x,z=cabin.z,text="Evacuation flight • Search the grounded cabin"});
                         Noise(o.X,o.Z,24,"interference");
                     }
                     Tell("Evacuation call • No aircraft are responding. The grounded relief flight is on the north apron at E 184, N 68.");

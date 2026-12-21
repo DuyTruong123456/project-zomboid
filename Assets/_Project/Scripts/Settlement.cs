@@ -62,6 +62,7 @@ namespace Greywood
         public float carry,heat,diesel,warning;
         public int watchCount,watchDirection=-1;
         public int courierDeliveries,courierDeliveryDay;
+        public int communityTrust,communityFoodShort,communityWaterShort,communityCooldownUntil,communityLastAidDay;
         public bool physicalRaid;
         public float waveStarted,raidGateDamage;
         public int raidBreachTicks;

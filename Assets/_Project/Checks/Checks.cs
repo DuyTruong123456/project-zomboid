@@ -12,6 +12,7 @@ namespace Greywood
             FirstNight.Play();
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();
+            InfectedAcousticsChecks.Run();
             var tension=new Expedition{X=8};
             tension.enemies.Clear();
             tension.Suspense(4);

@@ -19,6 +19,7 @@ namespace Greywood
             foreach(var pair in supplement)result.TryAdd(pair.Key,pair.Value);
             foreach(var pair in personalVi)result.TryAdd(pair.Key,pair.Value);
             foreach(var pair in blackoutVi)result.TryAdd(pair.Key,pair.Value);
+            foreach(var pair in polishVi)result.TryAdd(pair.Key,pair.Value);
             return result;
         });
         static readonly Regex slot=new(@"\{(\d+)\}",RegexOptions.CultureInvariant);
@@ -32,7 +33,7 @@ namespace Greywood
         }
         static bool Exact(string value,out string translated)
         {
-            if(vi.TryGetValue(value,out translated)||supplement.TryGetValue(value,out translated)||personalVi.TryGetValue(value,out translated)||blackoutVi.TryGetValue(value,out translated))return true;
+            if(vi.TryGetValue(value,out translated)||supplement.TryGetValue(value,out translated)||personalVi.TryGetValue(value,out translated)||blackoutVi.TryGetValue(value,out translated)||polishVi.TryGetValue(value,out translated))return true;
             if(!folded.Value.TryGetValue(value,out translated))return false;
             if(value.Equals(value.ToUpperInvariant(),StringComparison.Ordinal))translated=translated.ToUpperInvariant();
             return true;
@@ -68,6 +69,7 @@ namespace Greywood
                 int start=value.IndexOf(trimmed,StringComparison.Ordinal);
                 return value.Substring(0,start)+Resolve(trimmed,depth+1)+value.Substring(start+trimmed.Length);
             }
+            if(TryDistanceHud(value,depth,out string distance))return distance;
             foreach(var template in templates.Value)
             {
                 if(template.TryMatch(value,depth,out string translated))return translated;
@@ -122,6 +124,6 @@ namespace Greywood
             }
         }
         // Regex creation is deferred until needed. No pattern or cache participates in a save game.
-        static readonly Lazy<Phrase[]> templates=new(()=>patternPairs.Select(pair=>new Phrase(pair.source,pair.target)).ToArray());
+        static readonly Lazy<Phrase[]> templates=new(()=>polishPatterns.Concat(patternPairs.Where(pair=>pair.source!="{0}  {1} m{2}")).Select(pair=>new Phrase(pair.source,pair.target)).ToArray());
     }
 }

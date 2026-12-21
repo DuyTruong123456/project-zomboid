@@ -34,3 +34,6 @@ Verified/promoted Mac: four starting origins with three genuine personal story c
 
 ### Survivor Depth — 2026-12-21
 Verified/promoted Mac: realistic roster-based companion movement and critical wounded retreat, three distinct origin accessory sets, actual municipal pump fuel blackout/restoration mission, building foliage clearance, searched/empty/damaged fixture appearance. Full core suite, 203 Unity tests, 67 unique native scenarios; all native scenarios passed first attempt. Living County build retained. Next batch corrects stale map Clinic label on other tracked quests and adds Morgan's own story, local shortage relief, improved infected hearing, rendered facade damage, and additional Vietnamese strings.
+
+### Mutual Aid & Final Roll Call — 2026-12-21
+Verified/promoted Mac: four personal stories (Morgan has a distinct Willow Academy arc), finite real settlement relief with trust and pledge consequences, realistic multi-wall acoustic search, facade and true passage-condition detail, 604 added Vietnamese exact phrases and 39 templates, preserved raw personal names/notes, fixed incorrect map label. 220 Unity tests + all 70 native scenarios passed; complete core model and signed Mac candidate. Prior verified Survivor Depth rollback retained; user saves unchanged.

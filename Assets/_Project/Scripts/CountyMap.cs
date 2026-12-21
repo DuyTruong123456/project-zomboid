@@ -67,7 +67,7 @@ namespace Greywood
             float left=w/2-529;
             Panel(new Rect(left,24,1058,748),ink);
             Text(left+32,48,700,"GREYWOOD   /   COUNTY SURVEY",24,Gold);
-            Text(left+741,49,300,Message(game.Objective)+Bearing(),17,Green);
+            Text(left+741,49,300,(game.HasCustomPin?game.Objective:Message(game.Objective))+Bearing(),17,Green,localize:!game.HasCustomPin);
             var bounds=new Rect(left+24,106,682,637);
             GUI.BeginGroup(bounds);
             Panel(new Rect(0,0,682,637),Tint(0x111f23));
@@ -82,15 +82,15 @@ namespace Greywood
                 var p=(ev.mousePosition-center)/chartScale;
                 if(Mathf.Abs(p.x)<=County.Edge && Mathf.Abs(p.y)<=County.Edge && game.marks.Count<64)
                 {
-                    game.marks.Add(new Mark{x=p.x,z=-p.y,text=note});marker=game.marks.Count-1;
+                    game.marks.Add(new Mark{x=p.x,z=-p.y,text=note,labelKind=2});marker=game.marks.Count-1;
                 }
                 placePin=false;ev.Use();
             }
-            void Dot(float a,float b,string title,int color)
+            void Dot(float a,float b,string title,int color,bool localize=true)
             {
                 var p=Point(a,b);
                 Panel(new Rect(p.x-4,p.y-4,9,9),Tint(color));
-                Text(p.x-69,p.y+(title=="YOU"?-26:3),138,title,13,color,22,TextAnchor.MiddleCenter);
+                Text(p.x-69,p.y+(localize&&title=="YOU"?-26:3),138,title,13,color,22,TextAnchor.MiddleCenter,localize);
             }
             const int pencil=0x433a29,moss=0x315438,rust=0x983824;
             for(int n=0;n<9;n++)
@@ -192,7 +192,7 @@ namespace Greywood
             Dot(0,-4,game.WatchRecent(game.camp)&&game.camp.watchCount>0?"Home • watch "+game.camp.watchCount:"Home",game.WatchRecent(game.camp)&&game.camp.watchCount>0?rust:moss);
             
             if(game.Destination(out float tx,out float tz)){
-                var p=Point(tx,tz);if(!game.HasPin && !game.HasGuide && game.Stage==0 && !game.visited.Contains(-1))Text(p.x-39,p.y+12,80,"Clinic",15,rust,26,TextAnchor.MiddleCenter);Circle(new Rect(p.x-10,p.y-10,20,20),Tint(rust));Circle(new Rect(p.x-6,p.y-6,12,12),Tint(Gold));}
+                var p=Point(tx,tz);if(game.ShowClinicTargetLabel)Text(p.x-39,p.y+12,80,"Clinic",15,rust,26,TextAnchor.MiddleCenter);Circle(new Rect(p.x-10,p.y-10,20,20),Tint(rust));Circle(new Rect(p.x-6,p.y-6,12,12),Tint(Gold));}
             if(game.FieldLeadDestination(out float sx,out float sz))
             {
                 var p=Point(sx,sz);
@@ -202,7 +202,7 @@ namespace Greywood
             }
             for(int i=0;i<game.marks.Count;i++)
             {
-                var m=game.marks[i];var p=Point(m.x,m.z);Dot(m.x,m.z,m.text,game.explored.Contains(County.Zone(m.x,m.z))?rust:Gold);
+                var m=game.marks[i];var p=Point(m.x,m.z);Dot(m.x,m.z,m.text,game.explored.Contains(County.Zone(m.x,m.z))?rust:Gold,!m.UserNamed);
                 if(GUI.Button(new Rect(p.x-14,p.y-14,28,28),GUIContent.none,GUIStyle.none)){marker=i;note=m.text;}
             }
             foreach(var b in game.outposts)
@@ -248,7 +248,7 @@ namespace Greywood
             if(Button(a,446,298,placePin?"Tap map to pin • cancel":"Pin note on map",placePin))placePin=!placePin;
             if(marker>=0 && marker<game.marks.Count)
             {
-                if(Button(a,504,137,"Update"))game.marks[marker].text=note;
+                if(Button(a,504,137,"Update")){game.marks[marker].text=note;game.marks[marker].labelKind=2;}
                 if(Button(a+152,504,146,"Remove")){if(game.pin==marker)game.pin=-1;else if(game.pin>marker)game.pin--;game.marks.RemoveAt(marker);marker=-1;}
             }
             if(marker>=0 && marker<game.marks.Count && Button(a,565,298,game.pin==marker?"Stop tracking":"Track pin",game.pin==marker))game.pin=game.pin==marker?-1:marker;

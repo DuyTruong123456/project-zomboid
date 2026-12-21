@@ -11,10 +11,12 @@ namespace Greywood
         public List<string> entries=new();
         public int Stage=>!Kit?0:!Done?1:!rested?2:!transmitted?3:!pump?4:5;
         public bool HasPin=>pin>=0 && pin<marks.Count;
+        public bool HasCustomPin=>HasPin&&marks[pin].UserNamed;
+        public bool ShowClinicTargetLabel=>tracking==0&&!HasPin&&!HasGuide&&Stage==0&&!visited.Contains(-1);
         public string Objective=>HasPin?marks[pin].text:HasGuide?TrailGuide.Name(guideTracking):StoryObjective;
         string StoryObjective=>tracking switch {
             1=>"Scout the county   "+explored.Count+" / 9",2=>"Clear walkers   "+Math.Min(kills,5)+" / 5",
-            RainMissionTracking=>RainMissionObjective,CourierMissionTracking=>CourierMissionObjective,PersonalStoryTracking=>PersonalStoryObjective,BlackoutMissionTracking=>PumpBlackoutObjective,
+            RainMissionTracking=>RainMissionObjective,CourierMissionTracking=>CourierMissionObjective,PersonalStoryTracking=>PersonalStoryObjective,BlackoutMissionTracking=>PumpBlackoutObjective,CommunityAidTracking=>CommunityAidObjective,
             _=>Stage>=5?CampaignObjective:Stage==2 && boards==0 && bag.Count(Item.Wood)==0?"Find planks at the timber yard":Stage==3 && bag.Count(Item.Radio)==0?"Find a radio at West relay":Stage==3 && bag.Count(Item.Parts)<2?"Collect scrap for the radio":Goal.Split('·')[0].Trim()};
         public bool Destination(out float x,out float z)
         {
@@ -25,6 +27,7 @@ namespace Greywood
             if(tracking==CourierMissionTracking)return CourierMissionDestination(out x,out z);
             if(tracking==PersonalStoryTracking)return PersonalStoryDestination(out x,out z);
             if(tracking==BlackoutMissionTracking)return PumpBlackoutDestination(out x,out z);
+            if(tracking==CommunityAidTracking)return CommunityAidDestination(out x,out z);
             if(tracking!=0)return false;
             switch(Stage)
             {
@@ -57,7 +60,7 @@ namespace Greywood
                 if(lastAreas<9 && explored.Count==9){Milestone("All sectors surveyed");if(tracking==1)tracking=0;}
                 if(Stage!=lastStage)Milestone(Stage==5?"Water restored":StoryObjective);
             }
-            CheckFieldLeadPosition();MissionProgress();PersonalStoryProgress();ObservePumpBlackout();ObserveMissionSkillPoints();
+            CheckFieldLeadPosition();MissionProgress();PersonalStoryProgress();ObservePumpBlackout();CommunityRequestCheck();ObserveMissionSkillPoints();
             lastStage=Stage;lastKills=kills;lastAreas=explored.Count;
         }
     }

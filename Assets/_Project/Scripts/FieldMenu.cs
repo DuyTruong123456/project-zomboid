@@ -77,7 +77,7 @@ namespace Greywood
                 for(int i=1;i<=3;i++){
                     float y=177+(i-1)*160;
                     Text(x,y,584,"0"+i,19,Gold);
-                    Text(x,y+32,585,files[i],18,Ivory,79);
+                    Text(x,y+32,585,files[i],18,Ivory,79,localize:false);
                     if(living[i] && Button(x+602,y+31,139,"Load",true,59)){slot=i;Continue();return;}
                     if(File.Exists(SaveSlots.PathFor(i)) && Button(x+751,y+31,163,"Delete",false,59)){slot=i;Show(ScreenMode.Delete);return;}
                     Panel(new Rect(x,y+133,914,1),Tint(0x494d42));
@@ -91,7 +91,7 @@ namespace Greywood
                 nameField=GUI.TextField(new Rect(x,218,438,51),nameField,22,entry);
                 Text(x+491,179,366,"Save slot",18,Gold);
                 for(int i=1;i<=3;i++)if(Button(x+491+(i-1)*144,218,135,"0"+i,slot==i,51))slot=i;
-                Text(x,294,896,files[slot],17,Green,55);
+                Text(x,294,896,files[slot],17,Green,55,localize:false);
                 for(int i=0;i<4;i++)if(Button(x+i*232,366,218,difficulties[i],levelIndex==i,56))levelIndex=i;
                 Text(x,439,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
                 if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,451,339,33),custom,.6f,1.8f);
@@ -102,7 +102,7 @@ namespace Greywood
             else if(mode is ScreenMode.Delete or ScreenMode.Replace)
             {
                 Text(x,209,876,Tr("Save slot")+"   0"+slot,23,Gold);
-                Text(x,266,856,files[slot],22,Ivory,99);
+                Text(x,266,856,files[slot],22,Ivory,99,localize:false);
                 Text(x,409,820,"This cannot be undone.",21,Red);
                 if(Button(x,519,439,"Cancel",true))Back();
                 if(Button(x+470,519,444,title))

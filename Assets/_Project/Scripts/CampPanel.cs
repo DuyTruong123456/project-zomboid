@@ -55,7 +55,37 @@ namespace Greywood
                 if(Button(x+835,y+14,126,"Map",false,52,16))
                 {Show(ScreenMode.Map);chartScale=8;pan=new Vector2(-b.X,b.Z)*chartScale;return;}
             }
-            if(Button(x,659,961,"Supply courier routes",true,34,15)){section=6;response="";}
+            if(Button(x,659,476,"Supply courier routes",true,34,15)){section=6;response="";}
+            if(Button(x+485,659,476,"Community aid",false,34,15)){section=7;response="";}
+        }
+        void CommunityAidPanel(float x)
+        {
+            Text(x,119,960,"MUTUAL AID NETWORK",25,Gold,43);
+            Text(x,169,463,"Only real relief for an actual shortage improves settlement trust.",17,Ivory,66);
+            int line=0;
+            foreach(var b in game.outposts)
+            {
+                float y=243+line++*80;
+                Panel(new Rect(x,y,461,1),Tint(0x636854));
+                Text(x,y+8,456,b.Name+"   /   "+Tr(game.CommunityTrustLabel(b)),18,Gold,28);
+                Text(x,y+39,456,Tr("Trust")+"   "+b.communityTrust+" / 3   •   "+Tr("People")+" "+game.BedsUsed(b),15,Green,26);
+            }
+            if(line==0)Text(x,263,463,"Settle residents at another claimed property to establish a network.",17,Green,93);
+            float a=x+488;var target=game.CommunityAidBase;
+            Text(a,168,470,(target?.Name??Tr("Settlements"))+"   /   "+Tr(game.CommunityAidLabel),20,Gold,59);
+            Text(a,230,470,game.CommunityAidInstruction,18,Ivory,128);
+            if(game.CommunityAidActive)
+            {
+                Text(a,368,469,Tr(Pack.Labels[(int)game.CommunityAidItem])+"   "+game.CommunityAidRemaining+" / "+game.communityRequested+"   •   "+Tr("Hours remaining")+" "+game.CommunityAidHours,17,Green,54);
+                Text(a,424,469,game.communityPledged?"A missed pledge strains trust if the shortage remains.":"Pledge only if you intend to deliver before the deadline.",16,Gold,62);
+                if(Button(a,493,227,"Track",game.tracking==Expedition.CommunityAidTracking,49,16))game.TrackCommunityAid();
+                if(!game.communityPledged&&Button(a+240,493,229,"Pledge relief",false,49,16))game.PledgeCommunityAid();
+                if(Button(a,550,469,"Deliver relief",true,49,17))response=game.DeliverCommunityAid();
+            }
+            if(!game.communityAidEverFulfilled)Text(a,606,469,"First successful relief • 2 skill points",16,Green,32);
+            else Text(a,606,469,"First relief reward earned • 2 skill points",16,Green,32);
+            if(Button(x,659,476,"Supply courier routes",false,34,15)){section=6;response="";}
+            if(Button(a,659,469,"Settlements",false,34,15)){section=5;response="";}
         }
         void CourierPanel(float x)
         {
@@ -147,7 +177,8 @@ namespace Greywood
             if(!build)Panel(new Rect(x,96,1028,601),ink);
             else Panel(new Rect(x+510,96,518,601),ink);
             Panel(new Rect(x,709,1028,59),ink);
-            if(section==6)CourierPanel(x+28);
+            if(section==7)CommunityAidPanel(x+28);
+            else if(section==6)CourierPanel(x+28);
             else if(section==5)Settlements(x+28);
             else if(section==0)Overview(x+28);
             else if(section==3 || section==4)Roster(x+28);

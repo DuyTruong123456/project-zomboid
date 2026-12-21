@@ -84,6 +84,8 @@ static class CampusRoute
         foreach(int id in new[]{Parcel.School,Parcel.Prison,Parcel.Mall,Parcel.Police,Parcel.FireStation})
         {
             var g=new Expedition{scares=activeInfected,silence=1000,minutes=710,fate=61426};
+            bool morgan=id==Parcel.School&&!activeInfected;
+            if(morgan){Check(g.ChooseOrigin(SurvivorOrigin.Morgan),"Morgan original start");Check(g.TrackPersonalStory(),"Morgan tracks personal story");}
             g.enemies.Clear();for(int n=0;n<9;n++)g.explored.Add(n);
             g.Claim();g.Claim();g.Open=true;
             Check(g.camp.claimed,"Claimed shelter");
@@ -193,8 +195,17 @@ static class CampusRoute
                 Check(!g.Revealed(wing,sleeper.x,sleeper.z),label+" ambush visible before release");
             }
             Use(gate,"Release");Check(!gate.Solid,label+" gated room");
+            if(morgan)
+            {
+                g.Progress();Check(g.PersonalStoryStage==2,"Morgan has reached the actual key and released the classroom");
+                var desk=upper.items.Find(o=>o.label=="Student desk");
+                To(desk.X,desk.Z,(x,z)=>upper.Room(x,z)==1&&upper.Contains(x,z),1.5f);
+                if(!desk.state.open&&System.Linq.Enumerable.Contains(desk.Actions(g),"Open"))Use(desk,"Open");
+                Use(desk,"Search");Idle(220);g.Progress();
+                Check(desk.state.searched&&g.PersonalStoryStage==3,"Morgan walked to and searched the physical student desk");
+            }
             var p=g.camp.people[id==Parcel.FireStation?8:id==Parcel.Police?7:id-57];
-            To(p.x,p.z,(x,z)=>wing.Contains(x,z)&&wing.Sight(x,z,p.x,p.z)&&ClearWalls(wing,x,z,p.x,p.z),1.9f);
+            To(p.x,p.z,(x,z)=>wing.Contains(x,z)&&wing.Sight(x,z,p.x,p.z)&&ClearWalls(wing,x,z,p.x,p.z)&&(!morgan||g.Clear(x,z,p.x,p.z)),1.9f);
             Check(g.TalkNear()==p,label+" converse");
             Check(g.bag.Add(Resident.Gifts[p.id]),label+" pack");
             g.Recruit(p,"Talk");g.Recruit(p,"Help");
@@ -210,6 +221,13 @@ static class CampusRoute
             Walk(g,outside.Find(g.X,g.Z,(x,z)=>Expedition.Distance(x,z,home.GateX,home.GateZ)<.35f,label+" to shelter"),label+" to shelter",p,CombatStep);
             Idle(140);
             Check(p.joined && !p.escort,label+" rescue arrived");
+            if(morgan)
+            {
+                To(0,0,(x,z)=>true,.3f,"Morgan returns inside the shelter");
+                int points=g.MissionSkillPoints;
+                Check(g.FilePersonalStory()&&g.PersonalStoryCompleted&&g.MissionSkillPoints==points+3&&!g.FilePersonalStory(),"Morgan walked back and filed the actual school report once");
+                Console.WriteLine("Morgan personal story: full physical campus route, real search and home report passed");
+            }
             if(activeInfected)
             {
                 int authored=g.enemies.FindAll(e=>id==Parcel.FireStation?e.id==Parcel.BurnedFirefighter:id==Parcel.Police?e.id is Parcel.PoliceOfficer or Parcel.PolicePrisoner:e.id/10==900+id || e.id/10==1300+id).Count;

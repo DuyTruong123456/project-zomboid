@@ -16,7 +16,7 @@ namespace Greywood
         // save, so neither is credited. These are the actual map POI visit IDs,
         // not a new proximity trigger or reward for revealing a UI marker.
         const int DistrictRewardMask=511^(1<<4);
-        const int MissionRewardCount=19,LeadRewardCount=6;
+        const int MissionRewardCount=20,LeadRewardCount=6;
         static readonly int[] SkillLandmarks=
         {
             -1,Parcel.Mercy,Parcel.Police,Parcel.FireStation,Parcel.School,Parcel.Prison,Parcel.Mall,
@@ -112,6 +112,7 @@ namespace Greywood
             // Only the first genuinely assisted courier return or cargo recovery earns credit.
             if(camp?.people?.Exists(p=>p.courierIncident==CourierReturned||p.courierIncident==CourierCargoRecovered)==true)skillPointMissions|=1<<17;
             if(PumpBlackoutCompleted)skillPointMissions|=1<<18;
+            if(communityAidEverFulfilled)skillPointMissions|=1<<19;
             for(int id=RangerLead;id<=ReconLead;id++)
                 if(FieldLeadPaidDay(id)>0)skillPointLeads|=1<<(id-RangerLead);
             ReportSkillPoints(before,notify);

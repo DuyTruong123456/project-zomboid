@@ -165,7 +165,7 @@ namespace Greywood
             {graveKey=true;text="Maintenance key recovered • The disturbed vault is below the mausoleum.";}
             else if(action=="Inspect" && o.label==Parcel.CryptRecord)
             {
-                if(!cryptDocument && marks.Count<64)marks.Add(new Mark{x=16,z=-14,text="Memorial list • fire crew trajectory"});
+                if(!cryptDocument && marks.Count<64)marks.Add(new Mark{labelKind=1,x=16,z=-14,text="Memorial list • fire crew trajectory"});
                 cryptDocument=true;text="Memorial report recovered • One family took shelter with the fire crew.";
             }
             else if(action=="Inspect" && o.label==Parcel.TestLog)

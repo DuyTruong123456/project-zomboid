@@ -25,6 +25,7 @@ namespace Greywood
             public Transform tiles,details,grounds,deck,stairDetails;
             public Mesh tileOpening;
             public DecayDecor decay;
+            public FacadeSignRig facadeSign;
         }
         sealed class Prop
         {
@@ -34,6 +35,7 @@ namespace Greywood
             public Light bulb;
             public int shown=-1;
             public FixtureWearRig wear;
+            public PassageConditionRig passageCondition;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -77,7 +79,7 @@ namespace Greywood
             foreach(var t in c.models) Return(t);
             foreach(var p in c.props)
             {
-                ReleaseFixtureWear(p);
+                ReleasePassageCondition(p);ReleaseFixtureWear(p);
                 if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -95,7 +97,7 @@ namespace Greywood
             if(h==game.shelter || h.id==88)
             {
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
-                DressFixtureWear(c);return c;
+                DressFixtureWear(c);DressPassageCondition(c);return c;
             }
             int v=h.zone+2+h.id%3;
             float baseY=h.Elevation;
@@ -232,7 +234,7 @@ namespace Greywood
             if(h.below!=null)
             {
                 foreach(var o in h.items)if(o.kind!=Fixture.Stairs)c.props.Add(MakeProp(o));
-                DressApocalypse(c);DressFixtureWear(c);return c;
+                DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);return c;
             }
             int firstTrim=c.models.Count;
             Add("Jamb",h.x,h.z-h.d);
@@ -282,7 +284,7 @@ namespace Greywood
             if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
-            DressApocalypse(c);DressFixtureWear(c);return c;
+            DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
         // so tiled landmarks don't visually cover the stairs with a floating floor.
@@ -431,7 +433,7 @@ namespace Greywood
                 CaptureWearContent(p);
             }
             if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):new Vector3(0,.42f,.45f));
-            AnimateFixtureWear(p);
+            AnimateFixtureWear(p);AnimatePassageCondition(p);
         }
         void StreamCounty(float dt)
         {
@@ -513,7 +515,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
-                UpdateDecayLighting(c,inside);
+                UpdateDecayLighting(c,inside);UpdateFacadeStory(c);
                 foreach(var p in c.props)
                 {
                     var o=p.o;
@@ -522,6 +524,7 @@ namespace Greywood
                     if(show && !occluded){Animate(p,dt);if(p.moving)p.moving.gameObject.SetActive(!o.state.removed);if(p.content)p.content.gameObject.SetActive(true);}
                     else
                     {
+                        HidePassageCondition(p);
                         if(p.gate)p.gate.gameObject.SetActive(false);p.model.gameObject.SetActive(false);
                         if(p.moving)p.moving.gameObject.SetActive(false);
                         if(p.content)p.content.gameObject.SetActive(false);

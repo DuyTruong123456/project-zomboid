@@ -240,6 +240,7 @@ namespace Greywood
             if(right>=0)WallDecay(c,right,true,terraces&&h.below==null&&h.id%3==0);
             if(!LandmarkTraces(c))IndoorTraces(c);
             if(h.below!=null)return;
+            DressFacadeStory(c,front);
             if(front>=0 && (terraces || h.zone==5 || h.id%4==1))DamagedPorchLamp(c,front);
             // A distinct abandoned doorstep cluster, low against the wall and off
             // the doorway. Thin rubbish decals and small objects are non-interactive.
@@ -283,7 +284,7 @@ namespace Greywood
         }
         void FreeApocalypse()
         {
-            FreeFixtureWear();FreeStreetTraces();
+            FreePassageConditions();FreeFixtureWear();FreeStreetTraces();
             foreach(var c in chunks.Values)ReleaseDecay(c);
             foreach(var m in decayFinishes.Values)if(m)Destroy(m);
             decayFinishes.Clear();

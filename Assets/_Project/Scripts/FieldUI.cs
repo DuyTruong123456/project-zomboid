@@ -46,10 +46,10 @@ namespace Greywood
         {
             var old=GUI.color;GUI.color=old*color;GUI.DrawTexture(rect,disc);GUI.color=old;
         }
-        void Text(float x,float y,float width,string text,int size=18,int color=Ivory,float height=32,TextAnchor anchor=TextAnchor.MiddleLeft)
+        void Text(float x,float y,float width,string text,int size=18,int color=Ivory,float height=32,TextAnchor anchor=TextAnchor.MiddleLeft,bool localize=true)
         {
             if(Event.current.type!=EventType.Repaint || string.IsNullOrEmpty(text))return;
-            text=Tr(text);
+            if(localize)text=Tr(text);
             label.fontSize=Mathf.RoundToInt(size*prefs.type);label.alignment=anchor;
             label.normal.textColor=prefs.contrast && color==Ivory?Color.white:Tint(color);
             label.wordWrap=false;
@@ -150,7 +150,7 @@ namespace Greywood
             float box=Mathf.Min(465,x-340),cx=(316+x-box)/2;
             Panel(new Rect(cx,18,box,81),ink);
             Text(cx+12,25,box-24,TimeStamp(game)+"    /    "+Tr(game.Locality)+"    "+(Tr(game.Phase)+(game.Raining?" • "+Tr("Rain"):"")+(game.Mist>.18f?" • "+Tr("Mist"):"")),15,Green);
-            Text(cx+12,57,box-24,Message(game.Objective)+Bearing(),18,Gold);
+            Text(cx+12,57,box-24,(game.HasCustomPin?game.Objective:Message(game.Objective))+Bearing(),18,Gold,localize:!game.HasCustomPin);
             if(!context && !prefs.compact)Minimap();
             if(Mobile && !context)
             {

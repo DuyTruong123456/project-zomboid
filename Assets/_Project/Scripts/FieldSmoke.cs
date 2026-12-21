@@ -10,6 +10,9 @@ namespace Greywood
     {
         IEnumerator Start()
         {
+            bool communityAidSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-communityAidSmoke");
+            bool infectedAcousticsSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-infectedAcousticsSmoke");
+            bool facadeConditionSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-facadeConditionSmoke");
             bool fixtureWearSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-fixtureWearSmoke");
             bool sceneryClearanceSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-sceneryClearanceSmoke");
             bool originAccessoriesSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-originAccessoriesSmoke");
@@ -77,7 +80,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             smoke=true;
             string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");
@@ -110,6 +113,81 @@ namespace Greywood
                 var frame=ScreenCapture.CaptureScreenshotAsTexture();
                 File.WriteAllBytes(Path.Combine(output,name+".png"),frame.EncodeToPNG());Destroy(frame);
                 Debug.Log("Field check "+name+" "+mode+" "+game.Drawn+" magazine "+game.rounds);
+            }
+            if(communityAidSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Community aid smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true};g.enemies.Clear();
+                for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+                g.camp.claimed=true;g.camp.nextRaid=99;
+                var house=g.ByKey(87);g.X=g.CameraX=house.x;g.Z=g.CameraZ=house.z;g.Refresh(true);g.Establish();var b=g.Current;
+                Require(b.id==87&&b.claimed,"actual outpost established");b.nextRaid=99;
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Progress();Present();}
+                g.selectedCamp=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);
+                var p=g.camp.people[0];p.joined=p.seen=p.armed=true;p.homeId=b.id;p.level=0;p.x=b.GateX;p.z=b.GateZ;p.hunger=70;p.thirst=0;
+                g.Progress();g.Advance(115);Require(!g.CommunityAidActive,"no fake early request");g.Advance(5);g.Progress();
+                Require(g.CommunityAidActive&&g.CommunityAidItem==Item.Food&&g.communityRequested==1,"actual sustained food shortage");
+                Enter(g);yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"real Journal key");chroniclePage=true;chronicleChoice=7;yield return Capture("CommunityAidCall",.14f);
+                Require(g.TrackCommunityAid()&&g.PledgeCommunityAid()&&g.Destination(out float x,out float z)&&x==b.GateX&&z==b.GateZ&&!g.ShowClinicTargetLabel,"real gate target and explicit pledge");
+                int food=g.bag.Count(Item.Food);Require(g.DeliverCommunityAid()=="Bring supplies to the marked gate"&&g.bag.Count(Item.Food)==food,"remote relief rejected");
+                Show(ScreenMode.Map);yield return Capture("CommunityAidMap",.14f);
+                Show(ScreenMode.Play);Stand(b.GateX,b.GateZ-.7f);g.enemies.Clear();float hunger=p.hunger;int points=g.MissionSkillPoints;
+                Require(g.DeliverCommunityAid()=="Relief delivered"&&g.communityStatus==Expedition.AidFulfilled&&g.bag.Count(Item.Food)==food-1&&p.hunger<hunger-39&&b.communityTrust==1,"finite player relief consumed and real resident served");
+                g.Progress();Require(g.MissionSkillPoints==points+2&&g.tracking==0&&g.DeliverCommunityAid()=="No active community appeal","one finite mission award");
+                Show(ScreenMode.Camp);section=7;yield return Capture("CommunityAidNetwork",.15f);
+                bool lan=prefs.vi;prefs.vi=true;yield return Capture("CommunityAidVietnamese",.13f);prefs.vi=lan;
+                string path=Path.Combine(output,"community-aid-smoke-save.json");
+                try{Require(SaveSlots.Write(path,g),"synthetic save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.communityStatus==Expedition.AidFulfilled&&copy.Base(b.id).communityTrust==1&&copy.communityAidEverFulfilled,"persistent local relief relationship");}finally{if(File.Exists(path))File.Delete(path);}
+                Debug.Log("Community aid smoke PASS: real sustained shortage, Journal and map, explicit pledge, physical finite relief, local relationship, VI and save");inRun=false;Application.Quit();yield break;
+            }
+            if(infectedAcousticsSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected acoustics smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=InfectedAcousticsChecks.ActualPoliceScene(out var e);g.CameraX=g.X;g.CameraZ=g.Z;g.silence=999;
+                Require(e.intent==Intent.Investigate&&!g.Clear(e.x,e.z,g.X,g.Z)&&Expedition.Distance(e.tx,e.tz,-13.347084f,-76.64072f)<.025f,"actual police walls cause an approximate cue");
+                float sourceX=g.X,sourceZ=g.Z;int count=g.enemies.Count;
+                // Native simulation ticks without variable render-frame time. The actual
+                // authored obstruction can be rounded, after which direct sight is legal.
+                for(int i=0;i<8;i++)
+                {
+                    float oldX=e.x,oldZ=e.z;g.Think(.05f,true);
+                    Require(g.enemies.Count==count&&Expedition.Distance(oldX,oldZ,e.x,e.z)<.35f,"bounded physical acoustic search step");
+                    if(!g.Clear(e.x,e.z,sourceX,sourceZ))Require(Expedition.Distance(e.tx,e.tz,sourceX,sourceZ)>.025f,"no exact hidden source through authored walls");
+                }
+                g=InfectedAcousticsChecks.ActualPoliceScene(out e);g.CameraX=g.X;g.CameraZ=g.Z;g.silence=999;
+                Enter(g);zoom=5.1f;g.noticeTime=0;yield return Capture("PoliceMuffledCue",.05f);
+                // Recreate the same real floor and cue before the strong alarm, rather
+                // than testing elapsed variable native frame count or ambient spawns.
+                g=InfectedAcousticsChecks.ActualPoliceScene(out e);g.CameraX=g.X;g.CameraZ=g.Z;g.silence=999;
+                g.Noise(sourceX,sourceZ,24,"alarm");
+                Require(e.intent==Intent.Investigate&&Expedition.Distance(e.tx,e.tz,sourceX,sourceZ)<.025f,"audible strong alarm replaces approximate cue");
+                Enter(g);zoom=5.1f;yield return Capture("PoliceAlarmCue",.10f);
+                Debug.Log("Infected acoustics smoke PASS: actual police detention walls, approximate weak sound, physical movement, real louder alarm, no extra actors");inRun=false;Application.Quit();yield break;
+            }
+            if(facadeConditionSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Facade condition smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=new Expedition{scares=false,silence=999,minutes=850};g.enemies.Clear();
+                var h=g.ByKey(19);var w=h.Find(Fixture.Window);g.X=g.CameraX=h.x;g.Z=g.CameraZ=h.z-h.d-1.15f;g.Refresh(true);g.Travel(0);Enter(g);zoom=4.8f;
+                void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Present();}
+                yield return Capture("AshFacadeNotice",.12f);
+                Require(chunks.TryGetValue(19,out var c)&&c.decay!=null&&c.decay.roots.Exists(t=>t&&t.name=="Facade story / torn evacuation notice"),"actual rendered Ash facade notice");Stand(w.X,w.Z-1.02f);yield return Capture("FacadePaneHealthy",.12f);var prop=c.props.Find(q=>q.o==w);var rig=prop?.passageCondition;Require(rig!=null,"actual supported window exterior");
+                Require(rig.panelTier==0&&rig.remnant==null&&!prop.board.gameObject.activeSelf,"healthy passage state");
+                w.state.condition=55;Present();yield return Capture("FacadePaneDamage",.12f);Require(rig.panelTier==2,"controlled real state tier");
+                g.bag.Add(Item.Wood,2);g.Act(w,"Board");w.state.barricadeIntegrity=20;Present();yield return Capture("FacadeBoardDamaged",.12f);
+                Require(w.state.boarded&&prop.board.gameObject.activeSelf&&rig.boardTier==3&&rig.panelTier==2,"real board independent wear");
+                g.Act(w,"Unboard");Present();yield return null;Require(!w.state.boarded&&!prop.board.gameObject.activeSelf,"real unboard clears board");
+                g.Act(w,"Break");Present();yield return Capture("FacadeWindowBroken",.12f);Require(w.state.broken&&!w.Solid&&!prop.model.gameObject.activeSelf&&rig.remnant!=null&&rig.remnant.root.gameObject.activeSelf&&!rig.remnant.root.GetComponent<Collider>(),"real broken frame visible and nonblocking");
+                var remnant=rig.remnant.root;g.bag.Add(Item.Parts);int scrap=g.bag.Count(Item.Parts);g.Act(w,"Repair");Present();yield return Capture("FacadeWindowRepaired",.12f);
+                Require(!w.state.broken&&w.state.condition==100&&g.bag.Count(Item.Parts)==scrap-1&&!remnant.gameObject.activeSelf&&rig.panelTier==0,"actual repair restores view and consumes scrap");
+                var shop=g.ByKey(33);var panel=shop.Find(Fixture.Panel);Stand(shop.x,shop.z-shop.d-1.15f);yield return Capture("FacadeStoreDay",.14f);
+                Require(prop.passageCondition==null&&(!remnant||!remnant.gameObject.activeSelf),"stream cleanup releases old aperture");
+                Require(chunks.TryGetValue(shop.id,out var store)&&store.facadeSign!=null&&!store.facadeSign.lit,"actual store day sign");var sign=store.facadeSign;
+                Require(!sign.root.GetComponent<Collider>()&&!sign.root.GetComponent<Light>(),"sign render-only");
+                g.minutes=1220;Stand(panel.X-.70f,panel.Z);if(!panel.state.on)g.Act(panel,"Switch on");Stand(shop.x,shop.z-shop.d-1.15f);yield return Capture("FacadeStorePoweredNight",.15f);
+                Require(shop.Power&&sign.lit,"power and night light original sign");
+                Stand(panel.X-.70f,panel.Z);g.Act(panel,"Switch off");Stand(shop.x,shop.z-shop.d-1.15f);yield return Capture("FacadeStoreUnpowered",.15f);Require(!shop.Power&&!sign.lit,"actual off switch dims sign");
+                Debug.Log("Facade condition smoke PASS: actual board, break, repair, streaming cleanup, daylight and powered/unpowered storefront");inRun=false;Application.Quit();yield break;
             }
             if(fixtureWearSmoke)
             {
@@ -197,11 +275,11 @@ namespace Greywood
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Character origins smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);yield return Capture("CharacterSelection",.15f);bool oldLanguage=prefs.vi;prefs.vi=true;yield return Capture("CharacterSelectionVietnamese",.15f);prefs.vi=oldLanguage;scareMode=false;
-                foreach(var origin in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
+                foreach(var origin in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
                 {
                     selectedOrigin=origin;nameField=SurvivorBackground.Name(origin);Show(ScreenMode.New);Begin();var characterRun=game;characterRun.enemies.Clear();characterRun.silence=999;
                     Require(characterRun.Origin==origin&&characterRun.callsign==SurvivorBackground.Name(origin)&&characterRun.Stage==0&&characterRun.HasPersonalStory,"actual new game identity "+origin);
-                    Require(characterRun.TrackPersonalStory()&&characterRun.Destination(out _,out _),"personal story uses real map destination "+origin);yield return Capture("Character_"+origin,.12f);
+                    Require(characterRun.TrackPersonalStory()&&characterRun.Destination(out _,out _)&&!characterRun.ShowClinicTargetLabel,"personal story uses correctly labelled real map destination "+origin);yield return Capture("Character_"+origin,.12f);
                     yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"real personal notebook shortcut "+origin);personalPage=true;yield return Capture("CharacterStory_"+origin,.12f);Show(ScreenMode.Menu);
                 }
                 selectedOrigin=SurvivorOrigin.ClinicAide;nameField=SurvivorBackground.Name(selectedOrigin);Show(ScreenMode.New);Begin();var g=game;g.enemies.Clear();g.silence=999;g.TrackPersonalStory();
@@ -236,7 +314,20 @@ namespace Greywood
                 Require(reachable,"Noa reaches actual herb patch");g.Step(0,0,false,false,true,.016f);Require(g.ForestBusy,"real timed gathering starts");g.Step(1,0,false,false,false,.05f);Require(g.PersonalStoryStage==2&&g.bag.Count(Item.Herbs)==0,"cancelled gathering does not advance");
                 At(g.X,g.Z);g.Step(0,0,false,false,true,.016f);for(int i=0;i<80;i++){g.Step(0,0,false,false,false,.05f);g.Progress();}Require(g.PersonalStoryStage==3&&g.bag.Count(Item.Herbs)==2&&!g.ForestNodeReady(0),"Noa harvests finite actual herbs");FinishOrigin("Noa");
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"Noa completed journal");personalPage=true;yield return Capture("NoaStoryCompleted",.12f);
-                Debug.Log("Character origins smoke PASS: four-option menu, three distinct native survivors and all three location-action story chains, finite rewards and save");inRun=false;Application.Quit();yield break;
+                BeginOrigin(SurvivorOrigin.Morgan);var school=g.ByKey(Parcel.School);var upper=school.above;
+                var schoolKey=school.items.Find(o=>o.label==Parcel.ClassFile);
+                var classGate=upper.items.Find(o=>o.label=="Class 2B barricade");var studentDesk=upper.items.Find(o=>o.label=="Student desk");
+                Use(classGate,"Release");Require(classGate.state.locked&&g.PersonalStoryStage==0,"Morgan locked classroom cannot skip key");
+                Use(schoolKey,"Inspect");Require(g.classKey&&g.PersonalStoryStage==1,"Morgan reads real key file");
+                Use(classGate,"Release");Require(!classGate.state.locked&&g.PersonalStoryStage==2,"Morgan releases actual classroom");
+                At(studentDesk.X,studentDesk.Z-.65f,upper.Level);Require(g.PersonalStoryStage==2,"Morgan mere arrival does not advance");
+                if(!studentDesk.state.open && System.Linq.Enumerable.Contains(studentDesk.Actions(g),"Open"))Use(studentDesk,"Open");
+                Use(studentDesk,"Search");for(int i=0;i<80;i++){g.Step(0,0,false,false,false,.05f);g.Progress();}
+                Require(studentDesk.state.searched&&g.PersonalStoryStage==3&&!g.FilePersonalStory(),"Morgan searches actual classroom desk, no remote report");
+                yield return Capture("MorganClassroomSearch",.12f);FinishOrigin("Morgan");
+                yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"Morgan completed journal");personalPage=true;yield return Capture("MorganStoryCompleted",.12f);
+                try{Require(SaveSlots.Write(path,g),"synthetic Morgan save");var loaded=SaveSlots.Read(path);Require(loaded!=null&&loaded.Origin==SurvivorOrigin.Morgan&&loaded.PersonalStoryCompleted&&loaded.skillPersonalStoryRewarded&&!loaded.FilePersonalStory(),"Morgan personal rewards persist without duplicate");}finally{if(File.Exists(path))File.Delete(path);}
+                Debug.Log("Character origins smoke PASS: four-option menu and all four actual location-action story chains, finite rewards and save");inRun=false;Application.Quit();yield break;
             }
             if(courierDistressSmoke)
             {
@@ -298,8 +389,14 @@ namespace Greywood
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"actual journal shortcut");chroniclePage=true;chronicleChoice=0;
                 Require(Tr(Expedition.CampaignTitle(5))!=Expedition.CampaignTitle(5),"new campaign localization");yield return Capture("LanguageVietnameseJournal",.15f);Show(ScreenMode.Play);
                 yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual map shortcut");yield return Capture("LanguageVietnameseMap",.15f);Show(ScreenMode.Play);
-                ToggleLanguage();Require(!prefs.vi&&Tr("New game")=="New game","switch back to English without changing game state");prefs.vi=original;
-                Debug.Log("Vietnamese localization smoke PASS: direct menu toggle, embedded accented glyphs, native pack/journal/map, unchanged English");inRun=false;Application.Quit();yield break;
+                var school=g.ByKey(Parcel.School+400);Require(Tr(school.name)!=school.name&&Tr(school.Wing(1))!=school.Wing(1)&&Tr(school.clue)!=school.clue,"actual school floor, room, clue translations");
+                g.callsign="Clinic";g.marks.Add(new Mark{x=5,z=5,text="Shelter",labelKind=2});g.pin=g.marks.Count-1;
+                Require(g.HasCustomPin&&g.Objective=="Shelter"&&Tr("Shelter")!="Shelter","custom name is raw while game label translates");
+                Show(ScreenMode.Map);yield return Capture("LanguageVietnameseCustomPin",.15f);
+                Show(ScreenMode.Record);yield return Capture("LanguageVietnameseCallsign",.15f);
+                Show(ScreenMode.Journal);fieldLeadsOpen=true;yield return Capture("LanguageVietnameseFieldLeads",.15f);
+                g.pin=-1;Show(ScreenMode.Play);ToggleLanguage();Require(!prefs.vi&&Tr("New game")=="New game","switch back to English without changing game state");prefs.vi=original;
+                Debug.Log("Vietnamese localization smoke PASS: real menu toggle, embedded accented glyphs, native pack/journal/map, actual world labels and raw user names, unchanged English");inRun=false;Application.Quit();yield break;
             }
             if(fieldArsenalSmoke)
             {

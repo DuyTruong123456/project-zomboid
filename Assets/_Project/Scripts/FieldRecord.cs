@@ -5,7 +5,7 @@ namespace Greywood
     {
         int leaf,taskIndex;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -40,17 +40,19 @@ namespace Greywood
             float x=w/2-490;
             Panel(new Rect(x-32,32,1044,732),ink);
             Text(x,68,game.HasPersonalStory?220:267,"FIELD JOURNAL",26,Gold);
-            Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green);
+            Text(x+488,68,490,TimeStamp(game)+"   /   "+game.callsign,19,Green,localize:false);
             if(chronicleRun!=game)personalPage=game.tracking==Expedition.PersonalStoryTracking&&game.HasPersonalStory;
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
-            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout)
+            bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
+            if(chronicleRun!=game || observedCampaign<5&&chapter>=5 || observedRainMission==0&&game.RainMissionActive || newCourier || newBlackout || newAid)
             {
-                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen;
-                chronicleChoice=game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
+                chronicleRun=game;chroniclePage=chapter>=5||game.RainMissionActive||courierOpen||blackoutOpen||aidOpen;
+                if(newAid)personalPage=false;
+                chronicleChoice=game.tracking==Expedition.CommunityAidTracking||newAid?7:game.tracking==Expedition.BlackoutMissionTracking||newBlackout?6:game.tracking==Expedition.CourierMissionTracking||newCourier?5:
                     game.tracking==Expedition.RainMissionTracking || chapter<5&&game.RainMissionActive?4:Mathf.Clamp(chapter-5,0,3);
             }
-            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;
+            observedCampaign=chapter;observedRainMission=game.rainMission;observedCourierOpen=courierOpen;observedBlackoutOpen=blackoutOpen;observedAidOpen=aidOpen;
             if(game.HasPersonalStory)
             {
                 if(Button(x+228,65,112,chroniclePage&&!personalPage?"Earlier pages":"Chronicle",false,38,14)){chroniclePage=personalPage||!chroniclePage;personalPage=false;}
@@ -103,16 +105,20 @@ namespace Greywood
                 int current=i+5;
                 string state=chapter>current?"Done":chapter<current?"Locked":
                     game.tracking==0&&!game.HasPin&&!game.HasGuide?"Tracked":"Active";
-                if(Button(x,127+i*37,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,34,16))chronicleChoice=i;
+                if(Button(x,127+i*33,418,Tr(state)+"    /    "+Tr(Expedition.CampaignTitle(current)),chronicleChoice==i,30,15))chronicleChoice=i;
             }
             string eventState=game.rainMission switch{1=>game.tracking==Expedition.RainMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active",2=>"RETURN",3=>"FILED",4=>"Expired",_=>"Unheard"};
-            if(Button(x,275,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,34,16))chronicleChoice=4;
+            if(Button(x,259,418,Tr(eventState)+"    /    "+Tr("The storm aid call"),chronicleChoice==4,30,15))chronicleChoice=4;
             var courier=game.CourierIncidentSelected;
             string courierState=game.CourierIncidentOpen(courier)&&game.tracking==Expedition.CourierMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":
                 courier==null?"Unheard":game.HasOpenCourierIncident?"Active":"Done";
-            if(Button(x,312,418,Tr(courierState)+"    /    "+Tr("Roadside distress"),chronicleChoice==5,34,16))chronicleChoice=5;
+            if(Button(x,292,418,Tr(courierState)+"    /    "+Tr("Roadside distress"),chronicleChoice==5,30,15))chronicleChoice=5;
             string blackoutState=game.PumpBlackoutCompleted?"Done":game.PumpBlackoutActive?game.tracking==Expedition.BlackoutMissionTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":"Unheard";
-            if(Button(x,349,418,Tr(blackoutState)+"    /    "+Tr("Pump blackout relief"),chronicleChoice==6,34,16))chronicleChoice=6;
+            if(Button(x,325,418,Tr(blackoutState)+"    /    "+Tr("Pump blackout relief"),chronicleChoice==6,30,15))chronicleChoice=6;
+            string aidState=game.CommunityAidActive?game.tracking==Expedition.CommunityAidTracking&&!game.HasPin&&!game.HasGuide?"Tracked":"Active":
+                game.communityStatus==Expedition.AidFulfilled?"Done":game.CommunityAidLabel;
+            if(Button(x,358,418,Tr(aidState)+"    /    "+Tr("Community aid"),chronicleChoice==7,30,15))chronicleChoice=7;
+            if(chronicleChoice==7){CommunityAidNotebook(x);return;}
             if(chronicleChoice==6){PumpBlackoutNotebook(x);return;}
             if(chronicleChoice==5){CourierNotebook(x,courier);return;}
             bool world=chronicleChoice==4;int selection=chronicleChoice+5;
@@ -141,6 +147,25 @@ namespace Greywood
             }
             if(game.noticeTime>0 && (world&&game.rainMission==2||!world&&chapter==8))
                 Text(x,612,405,Message(game.notice),13,Green,34);
+        }
+
+        void CommunityAidNotebook(float x)
+        {
+            var b=game.CommunityAidBase;
+            Text(x,402,410,"COMMUNITY AID",18,Gold,28);
+            Text(x,432,410,(b?.Name??Tr("Settlements"))+"   /   "+Tr(game.CommunityAidLabel),17,Gold,28);
+            Text(x,462,405,game.CommunityAidInstruction,17,Ivory,106);
+            if(game.CommunityAidActive)
+            {
+                string goods=Tr(Pack.Labels[(int)game.CommunityAidItem]);
+                Text(x,568,405,goods+"   "+game.CommunityAidRemaining+" / "+game.communityRequested+"   •   "+Tr("Hours remaining")+" "+game.CommunityAidHours,14,Green,27);
+                if(Button(x,598,128,"Track",game.tracking==Expedition.CommunityAidTracking,40,15))game.TrackCommunityAid();
+                if(!game.communityPledged&&Button(x+137,598,130,"Pledge relief",false,40,15))game.PledgeCommunityAid();
+                if(Button(x+276,598,142,"Deliver relief",true,40,15))game.Tell(game.DeliverCommunityAid());
+                if(game.noticeTime>0)Text(x,638,405,Message(game.notice),13,Green,15);
+            }
+            else if(game.communityAidEverFulfilled)Text(x,577,405,"First relief reward earned • 2 skill points",16,Green,54);
+            if(Button(x,653,198,"Aid network",false,48,16)){Show(ScreenMode.Camp);section=7;response="";}
         }
 
         void PumpBlackoutNotebook(float x)
@@ -268,7 +293,7 @@ namespace Greywood
         {
             float x=w/2-482;
             Panel(new Rect(x-36,32,1036,732),ink);
-            Text(x,70,450,game.callsign,36,Ivory,53);
+            Text(x,70,450,game.callsign,36,Ivory,53,localize:false);
             Text(x,132,453,TimeStamp(game)+"   /   "+Tr(game.Locality)+"    /    "+Tr("Kills")+"  "+game.kills,18,Gold);
             Text(x,171,450,Tr(game.OriginRole)+"   /   "+Tr(OriginAppearance.Caption(game.Origin)),15,SurvivorBackground.Accent(game.Origin),30);
             if(portrait)GUI.DrawTexture(new Rect(x+289,203,160,220),portrait);

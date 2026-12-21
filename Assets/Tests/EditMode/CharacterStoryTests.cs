@@ -7,7 +7,7 @@ using UnityEngine;
 public sealed class CharacterStoryTests
 {
     [Serializable] sealed class Envelope { public int version; public string data; public bool ended; }
-    [Test] public void FourStartsAndThreeActualMissionChains()=>CharacterStoryChecks.Run();
+    [Test] public void FourStartsAndFourActualMissionChains()=>CharacterStoryChecks.Run();
     [Test] public void SelectedOriginAndProgressRoundTripWithoutRegrant()
     {
         var g=new Expedition{callsign="Mara Bell",scares=false};Assert.True(g.ChooseOrigin(SurvivorOrigin.ClinicAide));
@@ -35,7 +35,7 @@ public sealed class CharacterStoryTests
     }
     [Test] public void NewCharacterStoryVietnameseStringsAreTranslated()
     {
-        foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
+        foreach(var id in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor})
         {
             var g=new Expedition();g.ChooseOrigin(id);
             Assert.AreEqual(SurvivorBackground.Name(id),FieldLocalization.Translate(SurvivorBackground.Name(id),true));
