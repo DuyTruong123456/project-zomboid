@@ -18,9 +18,14 @@ public sealed class CountyFrostSceneTests
         var terrain=(Transform)t.GetField("terrainRoot",Private).GetValue(c);
         var grass=terrain.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).First(m=>m&&m.name=="leafy_grass");
         var dry=grass.GetTexture("_BaseMap");var normal=grass.GetTexture("_BumpMap");Color tint=grass.GetColor("_BaseColor");
+        // Age the world once before taking the geometry baseline. Roadside
+        // vegetation now legitimately grows with elapsed survival days, so
+        // frost alone must be compared at the same actual winter day.
+        g.day=CountySeasonChecks.FrostDay();g.minutes=740;t.GetMethod("Present",Private).Invoke(c,null);
+        Assert.AreSame(dry,grass.GetTexture("_BaseMap"));
         var meshes=terrain.GetComponentsInChildren<MeshFilter>(true).Select(m=>m.sharedMesh).ToArray();
         int colliderCount=terrain.GetComponentsInChildren<Collider>(true).Length;
-        g.day=CountySeasonChecks.FrostDay();g.minutes=325;t.GetMethod("Present",Private).Invoke(c,null);
+        g.minutes=325;t.GetMethod("Present",Private).Invoke(c,null);
         Assert.AreSame(Resources.Load<Texture2D>("Art/Maps/leafy_grass_frost_heavy"),grass.GetTexture("_BaseMap"));Assert.AreSame(normal,grass.GetTexture("_BumpMap"));Assert.AreNotEqual(tint,grass.GetColor("_BaseColor"));
         g.minutes=390;t.GetMethod("Present",Private).Invoke(c,null);
         Assert.AreSame(Resources.Load<Texture2D>("Art/Maps/leafy_grass_frost_light"),grass.GetTexture("_BaseMap"));
