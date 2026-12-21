@@ -45,7 +45,9 @@ namespace Greywood
         }
         public bool fishingRig;
         public int fishDay,fishCaught;
-        public int FishRemaining=>fishDay==day?Math.Max(0,2-fishCaught):2;
+        public int FishDailyLimit(int survivalDay)=>CountySeasons.Date(CalendarDay(survivalDay)).Season==CountySeason.Winter?1:2;
+        public float SeasonalFishingTime=>CalendarDate.Season==CountySeason.Winter?1.20f:1;
+        public int FishRemaining=>Math.Max(0,FishDailyLimit(day)-(fishDay==day?fishCaught:0));
         public bool ForestFishingWork=>ForestBusy && forestTask==ForestGoods.FishTask;
         void RestoreFishing()
         {

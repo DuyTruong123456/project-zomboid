@@ -90,7 +90,7 @@ namespace Greywood
                 if(i==WildHarvestTask)return WildHarvestPrompt;
                 if(AppleTask(i))return AppleAvailable(i-OrchardFruit.Task)?"E   Gather ripe apples":"Picked clean • check later";
                 if(i==ForestGoods.RestTask||i==ForestGoods.RestTask+1)return TentRestPrompt;
-                if(i==ForestGoods.FishTask)return !fishingRig?"Fishing rig needed":FishRemaining<=0?"Fish scarce • try tomorrow":pondLevel>=75?"E   Cast line • high water":"E   Cast line";
+                if(i==ForestGoods.FishTask)return !fishingRig?"Fishing rig needed":FishRemaining<=0?"Fish scarce • try tomorrow":pondLevel>=75?"E   Cast line • high water":CalendarDate.Season==CountySeason.Winter?"E   Cast line • cold water":"E   Cast line";
                 if(i==ForestGoods.WaterTask)return camp.jug<4?"E   Fill jug (raw water)":"Jug full";
                 var f=ForestGoods.All[i-1];
                 if(!ForestNodeReady(i-1))return f.regrowth>0?"Picked clean • check later":"Boards recovered";
@@ -117,7 +117,7 @@ namespace Greywood
             {
                 if(!fishingRig){Tell("Craft a fishing rig at the shelter");return;}
                 if(FishRemaining<=0){Tell("Fish scarce • try tomorrow");return;}
-                forestTotal=(Dusk?4.8f:Raining?5.5f:6.2f)*PondFishingMultiplier;
+                forestTotal=(Dusk?4.8f:Raining?5.5f:6.2f)*PondFishingMultiplier*SeasonalFishingTime;
             }
             else if(i==ForestGoods.WaterTask)
             {

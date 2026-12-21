@@ -72,10 +72,10 @@ namespace Greywood
             {
                 // Resolve once on the historical due day, not on the day a
                 // player happens to collect or the end of a long time skip.
-                // Manual casting and this station share these exact same two
+                // Manual casting and this station share these exact same seasonal
                 // fish count fields; no replacement or extra pool exists.
                 int dueDay=(int)Math.Floor(shorelineStationDue/1440d);
-                if(dueDay<1||dueDay>day||fishDay>dueDay||fishDay==dueDay&&fishCaught>=2)
+                if(dueDay<1||dueDay>day||fishDay>dueDay||fishDay==dueDay&&fishCaught>=FishDailyLimit(dueDay))
                 {shorelineStationState=ShorelineStation.Empty;return;}
                 if(fishDay!=dueDay){fishDay=dueDay;fishCaught=0;}
                 fishCaught++;shorelineStationState=ShorelineStation.Caught;

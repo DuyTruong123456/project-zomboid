@@ -33,8 +33,26 @@ namespace Greywood
             Need(g.ForestPrompt.Contains("Cast"),"original manual cast remains reachable");
             Use(g);
         }
+        public static void Seasonal()
+        {
+            var g=Built();g.day=137;g.minutes=740;g.pondLevel=50;
+            Need(g.FishRemaining==1&&Math.Abs(g.SeasonalFishingTime-1.2f)<.001f,"actual winter quota and colder slower manual cast");
+            Set(g);Manual(g);Need(g.FishRemaining==0&&g.bag.Count(Item.Fish)==1,"manual catch exhausts one real winter fish");
+            Due(g);Need(g.shorelineStationState==ShorelineStation.Empty&&g.bag.Count(Item.Fish)==1,"station cannot duplicate exhausted winter stock");
+            g=Built();g.day=137;g.minutes=740;Set(g);Due(g);
+            Need(g.shorelineStationState==ShorelineStation.Caught&&g.FishRemaining==0,"unattended actual catch uses same winter stock");
+            At(g,ForestGoods.FishX,ForestGoods.FishZ);Need(g.ForestPrompt=="Fish scarce • try tomorrow","manual cast blocked after station catches only fish");
+            g.day++;Need(g.FishRemaining==1,"one fish returns next winter day");
+            g.day=196;Need(g.FishRemaining==2&&g.SeasonalFishingTime==1,"spring ordinary finite supply returns");
+            g=Built();g.day=105;g.minutes=1380;Set(g);int originalDay=g.day;Due(g);
+            Need(g.day==originalDay+1&&g.CalendarDate.Season==CountySeason.Winter&&g.FishRemaining==0&&g.shorelineStationState==ShorelineStation.Caught,"historical due day uses winter stock rather than autumn set day");
+            var winter=new Expedition{scares=false};winter.ChooseOrigin(SurvivorOrigin.Morgan);winter.ChooseStartChallenge(StartChallenge.WinterArrival);
+            Need(winter.day==1&&winter.FishRemaining==1&&winter.SeasonalFishingTime>1,"actual alternate winter climate on first survival day");
+            Console.WriteLine("Seasonal pond: real winter one-fish quota and slower casts, shared station stock, historical season-boundary debit and alternate winter start passed");
+        }
         public static void Run()
         {
+            Seasonal();
             var g=Starter();Use(g);Need(!g.shorelineStationBuilt,"missing materials no build");
             g.bag.Add(Item.Wood);g.bag.Add(Item.Parts);Begin(g);Need(g.ShorelineStationWork,"actual timed build");
             g.Step(1,0,false,false,false,.05f);Need(!g.ForestBusy&&!g.shorelineStationBuilt&&g.bag.Count(Item.Wood)==1&&g.bag.Count(Item.Parts)==1,"movement cancellation before payment");

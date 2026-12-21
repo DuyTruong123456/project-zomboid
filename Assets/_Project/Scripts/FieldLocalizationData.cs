@@ -285,6 +285,8 @@ namespace Greywood
             ["Each practice rank: +3% passive stamina recovery."]="Mỗi bậc luyện tập: hồi thể lực thụ động +3%.",
             ["Real sprint movement only. Vehicles, blocked movement, stairs and time skips give no XP."]="Chỉ tính quãng đường chạy thực tế. Xe, chạy bị cản, cầu thang và tua thời gian không cộng XP.",
             ["Gather sparse forest herbs"]="Hái thảo mộc thưa",
+            ["E   Cast line • cold water"]="E   Thả câu • nước lạnh",
+            ["Cast line • cold water"]="Thả câu • nước lạnh",
             ["E   Gather sparse forest herbs"]="E   Hái thảo mộc thưa",
             ["Begin on 01/01 with winter cold, frost and seasonal rain. Survival day, starter gear, story and power schedules are unchanged."]="Bắt đầu ngày 01/01 với rét, sương giá và mưa mùa đông. Ngày sinh tồn, trang bị, cốt truyện và lịch điện không đổi.",
             ["Layout code (0 = classic)"]="Mã bố trí (0 = gốc)",

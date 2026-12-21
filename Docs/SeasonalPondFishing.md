@@ -1,0 +1,2 @@
+# Seasonal pond fish
+Reedwater has one available fish per winter survival day, two in the other seasons; real winter manual casting takes 20% longer. The same finite stock is shared with the shoreline station, which resolves against the historical due day's actual climate, including the autumn-to-winter boundary. Neither manual nor unattended fishing can spawn an extra catch. Older saved caught counts are not refunded. The optional day-one winter start uses the same rule; the original spring/summer/autumn catch and pond-level/dusk effects remain unchanged.
