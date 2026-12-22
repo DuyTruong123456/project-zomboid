@@ -47,6 +47,10 @@ namespace Greywood
             Install(Fixture.Box,-.72f,d-.61f,0,Item.Parts,2).label="Hose fittings";
         }
     }
+    public static class FireStationAppearance
+    {
+        public static bool TurnoutLocker(Fitting f)=>f?.house?.id==Parcel.FireTower&&f.kind==Fixture.Wardrobe&&f.label=="Turnout locker";
+    }
     public sealed partial class Expedition
     {
         public bool fireCrewCall,fireWaterOnline;

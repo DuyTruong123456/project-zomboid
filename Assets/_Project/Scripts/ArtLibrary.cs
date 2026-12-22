@@ -140,6 +140,10 @@ namespace Greywood
                 case "PolicePlinth":map="cracked_concrete_02";color=0x6a7271;gloss=.15f;break;
                 case "PoliceWallPaint":map="plastered_wall_02";color=0xd3d0c3;gloss=.16f;break;
                 case "PoliceGlass":map=null;color=0x526d7b;gloss=.74f;break;
+                case "FireRedPaint":map="rusty_painted_metal";color=0x9a4738;gloss=.27f;metal=.18f;break;
+                case "FirePowderSteel":map=null;color=0x8b9293;gloss=.42f;metal=.63f;break;
+                case "FireDarkRubber":map=null;color=0x3a3d3a;gloss=.12f;break;
+                case "FireFadedLabel":map=null;color=0xc6bea1;gloss=.09f;break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;

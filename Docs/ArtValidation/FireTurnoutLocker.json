@@ -1,0 +1,173 @@
+{
+  "asset": "FireTurnoutLocker",
+  "units": "metres",
+  "dims": [
+    0.8799999952316284,
+    0.625,
+    1.8899999856948853
+  ],
+  "minimum": [
+    -0.4399999976158142,
+    -0.3125,
+    0.0
+  ],
+  "maximum": [
+    0.4399999976158142,
+    0.3125,
+    1.8899999856948853
+  ],
+  "triangles": 2160,
+  "triangle_budget": 3500,
+  "materials": [
+    "FireDarkRubber",
+    "FireFadedLabel",
+    "FirePowderSteel",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Vented metal cabinet side",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Raised side frame",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Vented metal cabinet side.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Raised side frame.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Rear storage panel",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Removable empty shelf",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Removable empty shelf.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Removable empty shelf.002",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Removable empty shelf.003",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Empty equipment hanger",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Hanger tip",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Empty equipment hanger.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Hanger tip.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Empty equipment hanger.002",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Hanger tip.002",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Raised rubber shoe support",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Raised rubber shoe support.001",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Top identity strip",
+      "triangles": 108,
+      "materials": [
+        "FireFadedLabel"
+      ]
+    },
+    {
+      "name": "Base foot",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Base foot.001",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3575acbbe34f3f3e1a5763d5b764b067d2ee16457cf6b85c482d934c14489729",
+  "fbx_bytes": 55484
+}

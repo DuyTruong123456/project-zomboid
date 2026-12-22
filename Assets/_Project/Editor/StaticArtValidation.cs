@@ -42,7 +42,7 @@ public static class StaticArtValidation
         {"MedicalLinen","medical_linen"},{"MedicalWallPaint","blue_plaster_weathered"},
         {"MedicalWallGuard","plastered_wall_02"},{"MedicalExteriorPanel","plastered_wall_02"},
         {"MedicalExteriorBase","cracked_concrete_02"},{"MedicalRoofSurface","worn_asphalt"},
-        {"MedicalWorktop","plastered_wall_02"},{"PoliceStone","plastered_wall_02"},{"PoliceMasonry","painted_brick"},{"PolicePlinth","cracked_concrete_02"},{"PoliceWallPaint","plastered_wall_02"}
+        {"MedicalWorktop","plastered_wall_02"},{"PoliceStone","plastered_wall_02"},{"PoliceMasonry","painted_brick"},{"PolicePlinth","cracked_concrete_02"},{"PoliceWallPaint","plastered_wall_02"},{"FireRedPaint","rusty_painted_metal"}
     };
     static string Sha(string path)
     {
@@ -183,7 +183,7 @@ public static class StaticArtValidation
         foreach(var f in Directory.GetFiles(Models,"*.fbx"))
         {
             var name=Path.GetFileNameWithoutExtension(f);
-            if((name.StartsWith("Medical",StringComparison.Ordinal)||name.StartsWith("Police",StringComparison.Ordinal)||name is "DrawerMedicalReception" or "DrawerPoliceReception")&&!declared.Contains(name))
+            if((name.StartsWith("Medical",StringComparison.Ordinal)||name.StartsWith("Police",StringComparison.Ordinal)||name.StartsWith("FireTurnout",StringComparison.Ordinal)||name is "DrawerMedicalReception" or "DrawerPoliceReception")&&!declared.Contains(name))
                 globals.Add("Clinical asset missing pre-export manifest: "+name);
         }
         int passed=assets.Count(x=>x.validation=="PASS");

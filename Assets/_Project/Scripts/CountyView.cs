@@ -419,6 +419,7 @@ namespace Greywood
                 MedicalCampusAppearance.LabBench(o)?"MedicalLabBench":
                 MedicalCampusAppearance.BedsideCabinet(o)?"MedicalBedsideCabinet":
                 PoliceInteriorAppearance.PublicReception(o)?"PoliceReceptionDesk":
+                FireStationAppearance.TurnoutLocker(o)?"FireTurnoutLocker":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
                 medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
@@ -431,6 +432,7 @@ namespace Greywood
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
+            if(name=="FireTurnoutLocker")p.moving=Rent("FireTurnoutDoor",Vector3.zero);
             if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
             if(o.Passage)p.board=Rent("Boards",Vector3.zero);
             if(o.kind is Fixture.Lamp or Fixture.TV or Fixture.Radio or Fixture.Generator or Fixture.Sink)
@@ -499,7 +501,7 @@ namespace Greywood
             if(p.moving)
             {
                 bool drawer=p.moving.name.StartsWith("Drawer");
-                float width=m.name.StartsWith("MedicalCabinet.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
+                float width=m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
                 Vector3 offset=drawer?new Vector3(0,.42f,.16f+t*.39f):
                     new Vector3(-width,0,.345f)+hinge*Vector3.right*width;
                 p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);

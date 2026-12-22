@@ -45,6 +45,9 @@ namespace Greywood
             var reception=medicalCounty.ByKey(Parcel.Police).Find(Fixture.Desk);
             Require(PoliceInteriorAppearance.PublicReception(reception)&&reception.Container&&reception.Solid&&reception.label=="Public reception"&&reception.Bounds.w==.72f&&reception.Bounds.d==1.60f,"actual expanded police public reception footprint");
             Console.WriteLine("Police public reception: dedicated counter footprint and original searchable fixture");
+            var turnout=medicalCounty.ByKey(Parcel.FireTower).Find(Fixture.Wardrobe);
+            Require(FireStationAppearance.TurnoutLocker(turnout)&&turnout.Container&&turnout.Solid&&turnout.loot==Item.Coat&&turnout.state.stock==1&&turnout.Bounds.w==.65f&&turnout.Bounds.d==.88f,"actual turnout locker original single coat and untouched footprint");
+            Console.WriteLine("Firehouse turnout storage: original physical rack, original single coat, unchanged mission fixture");
 
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();

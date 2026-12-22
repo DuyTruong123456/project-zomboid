@@ -1,0 +1,194 @@
+{
+  "asset": "FireTurnoutDoor",
+  "units": "metres",
+  "dims": [
+    0.8799999952316284,
+    0.15399999916553497,
+    1.8700000047683716
+  ],
+  "minimum": [
+    -0.4399999976158142,
+    -0.07699999958276749,
+    0.0
+  ],
+  "maximum": [
+    0.4399999976158142,
+    0.07699999958276749,
+    1.8700000047683716
+  ],
+  "triangles": 1140,
+  "triangle_budget": 2200,
+  "materials": [
+    "FireDarkRubber",
+    "FireFadedLabel",
+    "FirePowderSteel",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Lower leaf enclosure",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Upper leaf enclosure",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Vertical frame",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Vertical frame.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Horizontal frame",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Horizontal frame.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 0",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 1",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 2",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 3",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 4",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 5",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 6",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 7",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 8",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 9",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 10",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 11",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 12",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Ventilated leaf bar 13",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Faded blank service label",
+      "triangles": 108,
+      "materials": [
+        "FireFadedLabel"
+      ]
+    },
+    {
+      "name": "Recessed pull",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Recessed pull.001",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "ce4ffabb73afcb823a5790e13a59b02ec3c407a2324725c42a1b27ffc70e16f9",
+  "fbx_bytes": 37724
+}
