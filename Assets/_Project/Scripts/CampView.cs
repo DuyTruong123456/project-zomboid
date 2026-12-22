@@ -164,7 +164,7 @@ namespace Greywood
                 var feet=p.stair.InFlight?new Vector3(p.x,game.AgentStairHeight(p.stair)+.054f,p.z):Footing(p.x,p.z);
                 feet.y+=game.RideLift(p);
                 var heading=p.stair.Active?game.StairAgentHeading(p.stair,p.x,p.z):(p.faceX,p.faceZ);
-                actor.Tick(feet,dt,p.ride.stage is RideStage.Entering or RideStage.Exiting || p.id==HikerRescue.Index&&!p.aided&&!p.joined&&p.hp>0||game.FieldRestSafe(p)&&p.fatigue>=20||work && (p.job==Duty.Farmer || p.job==Duty.Scavenger),p.hp<=0,p.hurt,work?1-Mathf.Repeat(p.task*.81f,1):p.swing/.42f,p.pistol && !work,work,
+                actor.Tick(feet,dt,game.QuietCompanion(p)||p.ride.stage is RideStage.Entering or RideStage.Exiting || p.id==HikerRescue.Index&&!p.aided&&!p.joined&&p.hp>0||game.FieldRestSafe(p)&&p.fatigue>=20||work && (p.job==Duty.Farmer || p.job==Duty.Scavenger),p.hp<=0,p.hurt,work?1-Mathf.Repeat(p.task*.81f,1):p.swing/.42f,p.pistol && !work,work,
                     new Vector3(heading.Item1,0,heading.Item2),0,game,p.reload,ZoneHit.Torso,p);
                 actor.UpdateNeighborGrime(p.clothingGrime);
                 if(!faces[i] && crewPhotoRequests[i]!=crewPhotoGeneration && p.seen && p.hp>0)StartCoroutine(FacePhoto(i,actor));

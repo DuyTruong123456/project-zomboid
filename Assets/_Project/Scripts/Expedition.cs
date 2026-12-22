@@ -58,6 +58,7 @@ namespace Greywood
         public void Plant(){vx=vz=0;}
         public void Step(float right,float up,bool sprint,bool crouch,bool interact,float dt)
         {
+            formationQuietInput=crouch&&!sprint&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0;
             if(health<=0){ResetIrisExitWalk();ResetNoaWinterWalk();CancelInezWalk();ResetWatch();return;}
             if(driver!=0 || boarding!=0){ResetIrisExitWalk();ResetNoaWinterWalk();CancelInezWalk();ResetFormationNavigation();ResetWatch();CancelForestWork();Drive(up,right,false,dt);return;}
             float moodSeconds=dt;TickClock(dt);

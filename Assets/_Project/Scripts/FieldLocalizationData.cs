@@ -1069,6 +1069,7 @@ namespace Greywood
             ["Following single file"]="Đang đi theo hàng dọc",
             ["Keeping back • needs aid"]="Giữ phía sau • cần sơ cứu",
             ["Keeping formation"]="Giữ đội hình",
+            ["Moving quietly"]="Di chuyển im lặng",
             ["Retreating to protect wound"]="Rút lui để bảo vệ vết thương",
             ["Roadside distress"]="Tín hiệu cấp cứu ven đường",
             ["COURIER DISTRESS"]="CẤP CỨU NGƯỜI VẬN CHUYỂN",

@@ -384,6 +384,7 @@ namespace Greywood
             a.rotation=Quaternion.FromToRotation(elbow-a.position,goal)*a.rotation;
             b.rotation=Quaternion.FromToRotation(c.position-b.position,a.position+dir*d-b.position)*b.rotation;
         }
+        public float CrouchBlend=>duck;
         public InfectedPosture VisualPosture=>InfectedPostureAppearance.Profile(Identity);
         public InfectedPosturePose AppliedPosture{get;private set;}
         public bool TryCombatContact(ZoneHit zone,Vector3 direction,out Vector3 at,out Transform anchor)

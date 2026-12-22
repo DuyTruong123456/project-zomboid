@@ -43,8 +43,39 @@ namespace Greywood
             g=CareScene();g.enemies.Add(new Infected(9922,5.8f,3.2f));Tick(g);Need(!Care(g),"actual combat/threat takes precedence");
             Console.WriteLine("Companion advice: actual bonded nearby follower responds to player needs without free aid, occlusion/floor/orders, group priority and real meal upset");
         }
+        public static Expedition QuietScene(out Resident follower,out Infected enemy,bool front=false)
+        {
+            var g=new Expedition{X=8,Z=10,CameraX=8,CameraZ=10,Open=true,minutes=780,scares=false,silence=999};
+            g.camp.claimed=true;g.camp.nextRaid=99;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            follower=g.camp.people[0];follower.joined=follower.seen=follower.team=true;follower.x=8;follower.z=13;
+            follower.level=0;follower.armed=false;follower.order=Order.Avoid;
+            enemy=new Infected(9938,8,front?16:18){gazeX=0,gazeZ=front?-1:1};g.enemies.Add(enemy);
+            var resident=follower;var infected=enemy;
+            Need(g.Clear(resident.x,resident.z,infected.x,infected.z)&&!g.obstacles.Exists(b=>b.Overlaps(resident.x,resident.z)||b.Overlaps(infected.x,infected.z)),
+                "real exposed road and ordinary infected direct sightline");
+            return g;
+        }
+        public static void QuietChecks()
+        {
+            var g=QuietScene(out var p,out var e);
+            g.Step(0,0,false,true,false,.05f);
+            Need(g.QuietCompanion(p)&&e.intent!=Intent.Hunt&&p.order==Order.Avoid&&p.activity=="Moving quietly",
+                "actual crouching Avoid follower outside close detection is quiet without changing explicit order");
+            g.Step(0,0,false,false,false,.05f);
+            Need(!g.QuietCompanion(p)&&e.intent==Intent.Hunt&&e.quarry==p.id+1,"standing player restores original follower perception");
+            g.Step(0,0,false,true,false,.05f);
+            Need(e.intent==Intent.Hunt&&e.quarry==p.id+1,"already acquired real hunter is not magically forgotten");
+            g=QuietScene(out p,out e,true);g.Step(0,0,false,true,false,.05f);
+            Need(e.intent==Intent.Hunt&&e.quarry==p.id+1,"actual nearby frontal danger detects quiet companion");
+            g=QuietScene(out p,out e);p.order=Order.Follow;g.Step(0,0,false,true,false,.05f);
+            Need(!g.QuietCompanion(p)&&e.intent==Intent.Hunt,"explicit Follow retains original AI visibility");
+            g=QuietScene(out p,out e);p.order=Order.Attack;g.Step(0,0,false,true,false,.05f);
+            Need(!g.QuietCompanion(p),"explicit attack never reduced to quiet stealth");
+            Console.WriteLine("Quiet companion: actual Avoid formation/crouch, rear/distance perception, real front and existing hunt, Follow/Attack preservation passed");
+        }
         public static void Run()
         {
+            QuietChecks();
             var g=CornerScene();var p=g.camp.people[0];var e=g.enemies[0];
             Need(g.Clear(g.X,g.Z,p.x,p.z)&&g.Clear(p.x,p.z,e.x,e.z)&&!g.Clear(g.X,g.Z,e.x,e.z),"authored open-door corner creates asymmetric direct sight");
             float x=p.x,z=p.z;Tick(g);

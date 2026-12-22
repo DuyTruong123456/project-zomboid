@@ -16,6 +16,7 @@ namespace Greywood
         const float FormationClearance=.90f;
         [NonSerialized] readonly List<(float x,float z)> formationTrail=new();
         [NonSerialized] bool formationReady;
+        [NonSerialized] bool formationQuietInput;
         [NonSerialized] int formationLevel;
         [NonSerialized] float formationLastX,formationLastZ,formationHeadingX=1,formationHeadingZ,formationNarrowTime;
         public bool CompanionSingleFile=>formationNarrowTime>0;
@@ -23,6 +24,12 @@ namespace Greywood
         bool FormationFollower(Resident p)=>p!=null&&p.hp>0&&p.joined&&p.team&&!p.escort&&!p.courier.Active&&
             p.order is Order.Follow or Order.Avoid or Order.Regroup or Order.Attack;
         bool FormationPresent(Resident p)=>FormationFollower(p)&&p.level==level&&!p.stair.Active&&!p.ride.Active;
+        // Explicit Avoid + actual player crouch permits a nearby teammate
+        // to move quietly; this is not blanket invisibility or an attack order.
+        public bool QuietCompanion(Resident p)=>formationQuietInput&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&
+            FormationPresent(p)&&p.order==Order.Avoid&&p.hp>=45&&p.bleedRate<=0&&
+            p.Gap(X,Z)<=7.5f&&p.swing<=0&&p.reload<=0&&
+            p.activity is not ("Retreating" or "Retreating to protect wound" or "Defending" or "Reloading" or "Changing firing lane");
         public bool CriticalFollower(Resident p)=>FormationFollower(p)&&(p.hp<35||p.bleedRate>=1.2f||p.woundSeverity>=75);
 
         // Stable order is the actual roster, not id parity or proximity on a frame.
@@ -282,7 +289,7 @@ namespace Greywood
                     }
                 }
             }
-            p.activity=CompanionSingleFile?"Following single file":CriticalFollower(p)?"Keeping back • needs aid":"Keeping formation";
+            p.activity=QuietCompanion(p)?"Moving quietly":CompanionSingleFile?"Following single file":CriticalFollower(p)?"Keeping back • needs aid":"Keeping formation";
             Walk(p,x,z,dt,.23f,true);
         }
         bool FormationStepFree(Resident p,float x,float z)

@@ -5180,7 +5180,20 @@ namespace Greywood
                 g=CompanionAlertChecks.CareScene();Enter(g);g.noticeTime=0;g.Step(0,0,false,false,false,.05f);
                 Require(g.notice=="Linh • You should drink some water"&&g.camp.people[0].order==Order.Follow,"actual bonded follower reacts to real nearby player thirst");
                 yield return Capture("CompanionActualCareAdviceEN",.12f);prefs.vi=true;yield return Capture("CompanionActualCareAdviceVI",.12f);prefs.vi=old;
-                Debug.Log("Companion alert smoke PASS: actual occluded-threat communication, bilingual alert, frightened request and preserved orders");inRun=false;RequestOrderlyExit();yield break;
+                g=CompanionAlertChecks.QuietScene(out p,out e);
+                // Enter's initial zero-dt presentation is standing. Start
+                // this disposable real AI encounter only after the supported
+                // crouch input has been selected, with the original scene actor.
+                g.enemies.Clear();Enter(g);g.enemies.Clear();g.enemies.Add(e);touchCrouch=true;
+                for(int i=0;i<12;i++){g.Step(0,0,false,true,false,.05f);Present();yield return null;}
+                Require(g.QuietCompanion(p)&&p.order==Order.Avoid&&e.intent!=Intent.Hunt&&neighbors[p.id]!=null&&
+                    neighbors[p.id].CrouchBlend>.25f,"actual crouched Avoid teammate rendered quiet formation without rear-distance acquisition");
+                yield return Capture("CompanionActualQuietFormation",.12f);
+                touchCrouch=false;g.Step(0,0,false,false,false,.05f);Present();yield return null;
+                Require(!g.QuietCompanion(p)&&e.intent==Intent.Hunt&&e.quarry==p.id+1,
+                    "actual standing player restores original follower detection");
+                yield return Capture("CompanionActualQuietEnds",.12f);
+                Debug.Log("Companion alert smoke PASS: actual occluded-threat warning, care, quiet Avoid formation and preserved orders");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mealFreshnessSmoke)
             {

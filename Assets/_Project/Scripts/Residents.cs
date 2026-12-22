@@ -143,6 +143,7 @@ namespace Greywood
             guide.x=p.x;guide.z=p.z;guide.tx=a;guide.tz=b;
             float speed=(p.Following?(distance>4?6.35f:4.65f):2.25f)*(p.hp<40?.62f:1)*(p.salvageLoad>0?.85f:p.courier.HasCargo?.90f:1)*((p.team||p.escort)?p.FieldEndurance:1);
             if(p.level==0){if(PondWet(p.x,p.z))speed*=.59f;else if(PondMud(p.x,p.z))speed*=.82f;else speed*=ResidentFrostGrip(p);}
+            if(formation&&QuietCompanion(p))speed=Math.Min(speed,2.25f);
             float k=Math.Min(dt*speed,distance-stop);
             float dx=(a-p.x)/distance*k,dz=(b-p.z)/distance*k;
             p.waitRoute-=dt;
@@ -267,6 +268,11 @@ namespace Greywood
             {
                 if(!(camp.claimed&&p.Active || p.id==HikerRescue.Index&&HikerExposed) || p.level!=e.level || p.stair.InFlight || p.ride.Seated)continue;
                 float d=p.Gap(e.x,e.z);if(d>=7 || e.QuarryScore(p.id+1,d)>=score || !VisualClear(e.x,e.z,p.x,p.z))continue;
+                // Quiet Avoid following uses the same existing crouched
+                // acquisition radius and actual facing arc as the player.
+                // Already alerted hunters, close frontal contacts, guards,
+                // ordinary Follow/Attack and forced retreat remain unchanged.
+                if(QuietCompanion(p)&&e.intent!=Intent.Hunt&&(d>=3.5f||!e.SeesQuietApproach(p.x-e.x,p.z-e.z,d)))continue;
                 best=d;score=e.QuarryScore(p.id+1,d);chosen=p;
             }
             bool merchant=false;
