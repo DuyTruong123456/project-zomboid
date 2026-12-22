@@ -124,3 +124,6 @@ Eleven independently committed original gameplay and visual improvements plus on
 
 ### County Memories
 Fourteen independently committed original feature changes plus a real upstairs streaming correction and exact headwear geometry validation, followed by a native shared-floor verifier correction. Unity 565 EditMode + 81 PlayMode = 646 PASS Native 242/242 verified, 242 first-pass scenarios. Failed final attempts retained: 0  Exact verified source and initial/final test evidence are retained in Builds/Reports/Dec22-CountyMemories. Previous signed Mac app preserved.
+
+### County Signals
+Exact matching signed candidate and source verified against all 653 Unity and 243 native cases. Original individual early patches were committed separately; remaining verified source recovered as one batch because the temporary checkout and individual later patches were unavailable. All exact source and native evidence retained in Builds/Reports/Dec22-CountySignals.
