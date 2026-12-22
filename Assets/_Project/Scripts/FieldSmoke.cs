@@ -4119,6 +4119,17 @@ namespace Greywood
                 Require(upgraded.TakeShower(shower)=="No running water in this house"&&upgraded.playerGrime==80&&upgraded.MealNow==washStart,
                     "actual optional dry household does not permit free washing");
                 upgraded.finiteResidentialTaps=false;
+                // Move outside all front-door peek distances while keeping
+                // this actual building streamed, then re-enter the same fixture.
+                upgraded.X=upgraded.CameraX=showerHouse.x;upgraded.Z=upgraded.CameraZ=showerHouse.z-showerHouse.d-3.4f;
+                upgraded.Refresh(true);upgraded.Travel(0);upgraded.Plant();Present();yield return null;
+                Require(chunks.TryGetValue(showerHouse.id,out var cachedHome)&&cachedHome.props.Contains(showerProp)&&showerProp.presentationHidden&&
+                    !showerProp.model.gameObject.activeSelf,"actual same streamed fixture hidden outside");
+                Present();yield return null;
+                Require(hiddenFixtureSkips>0&&!showerProp.model.gameObject.activeSelf,"already hidden actual fixture stays hidden without duplicate hide operations");
+                BathWaterChecks.Stand(upgraded,shower);upgraded.enemies.Clear();Present();yield return null;
+                Require(chunks[showerHouse.id].props.Contains(showerProp)&&!showerProp.presentationHidden&&showerProp.model.gameObject.activeSelf,
+                    "same cached actual shower revealed immediately on real interior return");
                 prefs.vi=oldLanguage;economy=originalEconomy;
                 Require(examples==6,"all ordinary plan archetypes and upper floor captured");
                 Debug.Log("Residential floor wear smoke PASS: legacy real movement and dismantle; actual versioned floor/fixture variation, supported clutter and stair opening");inRun=false;RequestOrderlyExit();yield break;
@@ -4935,8 +4946,19 @@ namespace Greywood
                     // Actual rendered frames, not a simulated FPS number. Keep as
                     // observational evidence because laptop load can vary.
                     for(int i=0;i<30;i++)yield return null;
-                    var samples=new float[120];
-                    for(int i=0;i<samples.Length;i++){yield return null;samples[i]=Time.unscaledDeltaTime*1000;}
+                    var samples=new float[120];long hiddenTransitions=0,hiddenSkips=0;
+                    for(int i=0;i<samples.Length;i++)
+                    {
+                        yield return null;samples[i]=Time.unscaledDeltaTime*1000;
+                        hiddenTransitions+=hiddenFixtureTransitions;hiddenSkips+=hiddenFixtureSkips;
+                    }
+                    bool Off(Transform t)=>!t||!t.gameObject.activeSelf;
+                    foreach(var chunk in chunks.Values)foreach(var prop in chunk.props)
+                        if(prop.presentationHidden)Require(Off(prop.model)&&Off(prop.moving)&&Off(prop.content)&&Off(prop.board)&&Off(prop.gate)&&
+                            Off(prop.alderPaper)&&(!prop.bulb||!prop.bulb.enabled),"actual hidden cached fixture cannot leak a model, content or light");
+                    if(label=="HospitalRenderSample"||label=="CrowdedPassiveRenderSample")
+                        Require(hiddenSkips>0,"actual hidden fixture repeat work avoided: "+label);
+                    Debug.Log($"Hidden fixture presentation {label}: {hiddenTransitions} actual hide transitions, {hiddenSkips} repeat hidden updates avoided");
                     System.Array.Sort(samples);float med=(samples[59]+samples[60])*.5f,p95=samples[113];
                     Require(mode==ScreenMode.Play&&g.health>0&&med>0&&p95>=med&&!float.IsNaN(p95),$"actual live gameplay rendered timing {label}: mode={mode}, health={g.health}, median={med}, p95={p95}");
                     Debug.Log($"Render sample {label}: median {med:F2} ms; p95 {p95:F2} ms; {samples.Length} actual frames; streamed {chunks.Count} chunks, {g.enemies.Count} current actors");

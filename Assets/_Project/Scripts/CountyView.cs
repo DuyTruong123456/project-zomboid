@@ -83,6 +83,9 @@ namespace Greywood
             public Fitting o;
             public Transform model,moving,board,content,gate,alarmLens;
             public float progress;
+            // Per borrowed Prop (not the pooled Transform): hidden fixtures
+            // have already relinquished their visual and light presentation.
+            public bool presentationHidden;
             public Light bulb;
             public int shown=-1;
             public FixtureWearRig wear;
@@ -687,8 +690,10 @@ namespace Greywood
                 UpdateGeneratorService(p.generatorService,GeneratorServiceAppearance.FixtureLook(o),true);
             }
         }
+        int hiddenFixtureTransitions,hiddenFixtureSkips;
         void StreamCounty(float dt)
         {
+            hiddenFixtureTransitions=hiddenFixtureSkips=0;
             UpdateMilitaryPerimeter();
             var here=new Vector3(game.X,0,game.Z);
             if((here-streamingCenter).sqrMagnitude>2.25f || seenRevision!=game.revision)
@@ -775,9 +780,17 @@ namespace Greywood
                     var o=p.o;
                     bool show=o.kind is Fixture.Door or Fixture.Window || o.kind==Fixture.InnerDoor && inside ||
                         (inside || peek) && game.Revealed(h,o.X,o.Z);
-                    if(show && !occluded){Animate(p,dt);if(p.moving)p.moving.gameObject.SetActive(!o.state.removed);if(p.content)p.content.gameObject.SetActive(true);}
-                    else
+                    if(show && !occluded)
                     {
+                        p.presentationHidden=false;
+                        Animate(p,dt);if(p.moving)p.moving.gameObject.SetActive(!o.state.removed);if(p.content)p.content.gameObject.SetActive(true);
+                    }
+                    else if(!p.presentationHidden)
+                    {
+                        // The same hidden fixture can remain behind a roof
+                        // for hundreds of frames. Hide exactly on transition;
+                        // its actual state is still animated immediately on reveal.
+                        p.presentationHidden=true;hiddenFixtureTransitions++;
                         HideInteriorLamp(p);HidePassageCondition(p);
                         if(p.alderPaper)p.alderPaper.gameObject.SetActive(false);if(p.gate)p.gate.gameObject.SetActive(false);p.model.gameObject.SetActive(false);
                         if(p.moving)p.moving.gameObject.SetActive(false);
@@ -785,6 +798,7 @@ namespace Greywood
                         if(p.board)p.board.gameObject.SetActive(false);
                         if(p.bulb)p.bulb.enabled=false;
                     }
+                    else hiddenFixtureSkips++;
                 }
             }
             UpdateGutterRunoff();
