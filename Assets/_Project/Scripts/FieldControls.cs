@@ -28,7 +28,7 @@ namespace Greywood
         void Measure()
         {
             Rect safe=Application.isMobilePlatform?Screen.safeArea:new Rect(0,0,Screen.width,Screen.height);
-            scale=Mathf.Max(.01f,Mathf.Min(safe.height/800f,safe.width/1100f)*prefs.ui);
+            scale=Mathf.Max(.01f,Mathf.Min(safe.height/800f,safe.width/1100f)*(float.IsNaN(prefs.ui)?1:Mathf.Clamp(prefs.ui,.85f,1)));
             w=safe.width/scale;inset=safe.xMin;topInset=Screen.height-safe.yMax+(safe.height-800*scale)*.5f;
             controls.Center=new Vector2(prefs.leftHand?w-prefs.stickX:prefs.stickX,prefs.stickY);
             controls.Radius=prefs.stick;
