@@ -1,0 +1,588 @@
+{
+  "asset": "MedicalBedICU",
+  "units": "metres",
+  "dims": [
+    2.062000036239624,
+    0.9210000038146973,
+    0.9350000035643933
+  ],
+  "minimum": [
+    -1.031000018119812,
+    -0.46050000190734863,
+    -1.1802074872946378e-09
+  ],
+  "maximum": [
+    1.031000018119812,
+    0.46050000190734863,
+    0.9350000023841858
+  ],
+  "triangles": 8256,
+  "triangle_budget": 22000,
+  "materials": [
+    "MedicalControl",
+    "MedicalLinen",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalVinyl"
+  ],
+  "parts": [
+    {
+      "name": "Caster -1 -1 tread",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Caster -1 -1 hub",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster -1 -1 swivel",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster -1 -1 fork",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Caster -1 -1 lock pedal",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Caster -1 1 tread",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Caster -1 1 hub",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster -1 1 swivel",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster -1 1 fork",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Caster -1 1 lock pedal",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Caster 1 -1 tread",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Caster 1 -1 hub",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster 1 -1 swivel",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster 1 -1 fork",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Caster 1 -1 lock pedal",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Caster 1 1 tread",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Caster 1 1 hub",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster 1 1 swivel",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster 1 1 fork",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Caster 1 1 lock pedal",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Base longitudinal rail -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Deck longitudinal rail -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Base longitudinal rail 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Deck longitudinal rail 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Base crossmember -0.68",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Base crossmember 0.68",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Lift tower -0.43",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Lift hydraulic -0.43",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Lift tower 0.43",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Lift hydraulic 0.43",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Central undercarriage",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Head support deck",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Head wipe-clean mattress",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Head stitched top seam",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Seat support deck",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Seat wipe-clean mattress",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Seat stitched top seam",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Leg support deck",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Leg wipe-clean mattress",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Leg stitched top seam",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Worn folded linen",
+      "triangles": 464,
+      "materials": [
+        "MedicalLinen"
+      ]
+    },
+    {
+      "name": "Linen fold edge",
+      "triangles": 464,
+      "materials": [
+        "MedicalLinen"
+      ]
+    },
+    {
+      "name": "Pillow",
+      "triangles": 464,
+      "materials": [
+        "MedicalLinen"
+      ]
+    },
+    {
+      "name": "End board -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "End board inset -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "End post -1 -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End post -1 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End handle -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "End board 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "End board inset 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "End post 1 -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End post 1 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End handle 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Guard pivot -1 -0.72",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Guard pivot -1 -0.25",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Guard pivot -1 0.4",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Guard pivot -1 0.78",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Split molded ICU side panel -1 -0.48",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Recessed side panel grip -1 -0.48",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Split molded ICU side panel -1 0.52",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Recessed side panel grip -1 0.52",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Control casing -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Control display -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Control key -1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Control key -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Control key -1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Guard pivot 1 -0.72",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Guard pivot 1 -0.25",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Guard pivot 1 0.4",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Guard pivot 1 0.78",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Split molded ICU side panel 1 -0.48",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Recessed side panel grip 1 -0.48",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Split molded ICU side panel 1 0.52",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Recessed side panel grip 1 0.52",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Control casing 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Control display 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Control key 1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Control key 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Control key 1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "1ba4f0657c412a17c043df4e6df3d513d9a8f390527065fed4ae72164d39952e",
+  "fbx_bytes": 166972
+}

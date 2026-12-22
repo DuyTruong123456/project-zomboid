@@ -152,6 +152,13 @@ namespace Greywood
                 case "Grip": map="brown_leather"; color=0x604438;break;
                 case "Pack": map="denim_fabric"; color=0x997c56;break;
                 case "Pipe":map="rusty_painted_metal";color=0x53838c;break;
+                // Medical surfaces share six purposeful physical finishes.
+                case "MedicalSteel":map=null;color=0x9ba6ab;gloss=.48f;metal=.72f;break;
+                case "MedicalPlastic":map=null;color=0xc6c9be;gloss=.54f;break;
+                case "MedicalVinyl":map=null;color=0x577d83;gloss=.42f;break;
+                case "MedicalLinen":map="medical_linen";color=0xe1ded0;gloss=.13f;break;
+                case "MedicalRubber":map=null;color=0x30363b;gloss=.15f;break;
+                case "MedicalControl":map=null;color=0x39494e;gloss=.38f;break;
                 case "HospitalRail":map="rusty_painted_metal";color=0xb0b6af;gloss=.19f;metal=.13f;break;
                 case "HospitalPleat":map="denim_fabric";color=0x91aaa3;gloss=.05f;break;
                 case "Steel":map=null;color=0x91a1aa;gloss=.48f;metal=.48f;break;
@@ -233,7 +240,7 @@ namespace Greywood
                 return tex;
             }
             var baseMap=Load(map);
-            var normal=map==null||key=="RoadVerges"?null:Load(key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
+            var normal=map==null||key=="RoadVerges"?null:Load(key=="MedicalLinen"?"denim_fabric_N":key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
             if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
             int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
             if(!templates.TryGetValue(flags,out var template))
@@ -248,7 +255,7 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
             if(key=="WillowYard"&&variant==0)
             {

@@ -868,6 +868,20 @@ namespace Greywood
                         var mesh=root.GetComponent<MeshFilter>().sharedMesh;Require(mesh&&mesh.subMeshCount==2&&mesh.vertexCount<=320&&root.GetComponent<Collider>()==null&&c.indoor.Contains(root),"actual bounded two-material bed curtain mesh");
                     }
                     Require(cubicles.Count==layout.Count&&visible>0&&h.items.Count==count,"actual visible retracted fabric and no interaction changes");
+                    int bedCount=0;string model=id==Parcel.Mercy?"MedicalBed.0":"MedicalBedICU.0";
+                    foreach(var prop in c.props)
+                    {
+                        if(prop.o.kind!=Fixture.Bed)continue;bedCount++;
+                        Require(prop.model&&prop.model.name==model&&prop.o.Bounds.w==2.1f&&prop.o.Bounds.d==.93f&&prop.o.Solid&&System.Linq.Enumerable.Contains(prop.o.Actions(g),"Sleep"),"actual correctly selected fitted clinical bed, original interaction/footprint");
+                        var render=prop.model.GetComponentsInChildren<MeshRenderer>(true);
+                        Require(render.Length>0&&prop.model.GetComponentsInChildren<Collider>(true).Length==0,"actual imported renders with no new physics collision");
+                        var bounds=render[0].bounds;
+                        var materialNames=new System.Collections.Generic.HashSet<string>();
+                        foreach(var rr in render){bounds.Encapsulate(rr.bounds);foreach(var mat in rr.sharedMaterials)materialNames.Add(mat.name);}
+                        Require(bounds.size.x>2&&bounds.size.x<=2.1f&&bounds.size.z>.83f&&bounds.size.z<=.93f&&materialNames.Contains("MedicalSteel")&&materialNames.Contains("MedicalLinen")&&materialNames.Count==6,"actual visible new bed dimensions and six materials");
+                    }
+                    Require(bedCount==layout.Count,"actual bed fixtures preserved on this floor");
+
                     yield return Capture(id==Parcel.Mercy?"MercyEmergencyCubicle":"MercyICUCubicles",.18f);
                 }
                 g.level=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;

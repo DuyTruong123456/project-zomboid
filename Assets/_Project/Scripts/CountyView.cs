@@ -369,7 +369,10 @@ namespace Greywood
             Fixture.Note=>"Journal",Fixture.FoodTin=>"Beans",Fixture.Box=>"old_military_crate",_=>"Chest"};
         Prop MakeProp(Fitting o)
         {
-            string name=Model(o.kind);
+            // Only real Mercy bed fixtures use the clinical variants. Their
+            // stable IDs, interaction, collision and original room remain intact.
+            string name=o.kind==Fixture.Bed&&o.house.id==Parcel.Mercy?"MedicalBed":
+                o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire") p.moving=Rent(name+"Door",Vector3.zero);

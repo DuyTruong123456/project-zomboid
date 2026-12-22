@@ -1,0 +1,45 @@
+using System.Collections.Generic;
+using System.Linq;
+using Greywood;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEditor;
+public sealed class MedicalBedAssetTests
+{
+    [TestCase("MedicalBed",.869f)]
+    [TestCase("MedicalBedICU",.935f)]
+    public void ImportedClinicalBedRespectsOriginalFixtureAndMaterialBudget(string name,float height)
+    {
+        var path="Assets/_Project/Resources/Art/Models/"+name+".fbx";
+        var asset=AssetDatabase.LoadAssetAtPath<GameObject>(path);Assert.NotNull(asset);
+        var importer=(ModelImporter)AssetImporter.GetAtPath(path);
+        Assert.False(importer.importAnimation);Assert.False(importer.addCollider);Assert.AreEqual(1,importer.globalScale);
+        var obj=Object.Instantiate(asset);
+        try
+        {
+            var render=obj.GetComponentsInChildren<MeshRenderer>(true);Assert.Greater(render.Length,0);
+            var bounds=render[0].bounds;var materials=new HashSet<string>();int triangles=0;
+            foreach(var r in render){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);materials.Add(m.name);}}
+            foreach(var filter in obj.GetComponentsInChildren<MeshFilter>(true))
+                for(int i=0;i<filter.sharedMesh.subMeshCount;i++)triangles+=(int)filter.sharedMesh.GetIndexCount(i)/3;
+            Assert.That(bounds.size.x,Is.InRange(2.00f,2.10f));
+            Assert.That(bounds.size.z,Is.InRange(.83f,.93f));
+            Assert.That(bounds.size.y,Is.EqualTo(height).Within(.025f));
+            Assert.That(bounds.min.y,Is.EqualTo(0).Within(.025f));
+            Assert.That(triangles,Is.InRange(5000,10000));
+            CollectionAssert.AreEquivalent(new[]{"MedicalSteel","MedicalPlastic","MedicalVinyl","MedicalLinen","MedicalRubber","MedicalControl"},materials);
+            Assert.IsEmpty(obj.GetComponentsInChildren<Collider>(true));
+        }
+        finally{Object.DestroyImmediate(obj);}
+        Assert.NotNull(Resources.Load<Texture2D>("Art/Maps/medical_linen"));
+        Assert.NotNull(Resources.Load<Texture2D>("Art/Maps/denim_fabric_N"));
+        var g=new Expedition();
+        foreach(int id in new[]{Parcel.Mercy,Parcel.WardFloor})
+        {
+            var beds=g.ByKey(id).items.Where(f=>f.kind==Fixture.Bed).ToArray();
+            Assert.AreEqual(id==Parcel.Mercy?1:2,beds.Length);
+            foreach(var bed in beds)
+            {Assert.AreEqual(2.1f,bed.Bounds.w);Assert.AreEqual(.93f,bed.Bounds.d);Assert.True(bed.Solid);CollectionAssert.Contains(bed.Actions(g).ToArray(),"Sleep");}
+        }
+    }
+}
