@@ -7,6 +7,7 @@ public static class AndroidBuild
     public static void Build()
     {
         MacBuild.Test();
+        PlayerSettings.productName="Greywood Silent County";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android,"com.greywood.afterthefall");
         GameIcon.Apply(NamedBuildTarget.Android);
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android,ScriptingImplementation.IL2CPP);

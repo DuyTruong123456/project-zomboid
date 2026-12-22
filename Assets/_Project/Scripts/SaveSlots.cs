@@ -12,7 +12,49 @@ namespace Greywood
             public string data;
             public bool ended;
         }
-        public static string PathFor(int slot)=>Path.Combine(Application.persistentDataPath,"greywood-"+slot+".json");
+        const string LegacyMacProduct="After the Fall";
+        public static string ResolveSaveRoot(string current,string legacy)
+        {
+            // Never overwrite or combine independent slot directories. Existing
+            // migrated users continue writing the original actual save files.
+            bool HasSlots(string root)
+            {
+                if(string.IsNullOrEmpty(root)||!Directory.Exists(root))return false;
+                for(int i=1;i<=3;i++)if(File.Exists(Path.Combine(root,"greywood-"+i+".json")))return true;
+                return false;
+            }
+            return HasSlots(current)||!HasSlots(legacy)?current:legacy;
+        }
+        public static string SaveRoot()
+        {
+            string current=Application.persistentDataPath;
+            if(Application.platform is RuntimePlatform.OSXPlayer or RuntimePlatform.OSXEditor)
+            {
+                string parent=Path.GetDirectoryName(current);
+                if(!string.IsNullOrEmpty(parent)&&Path.GetFileName(parent)=="Greywood")
+                    return ResolveSaveRoot(current,Path.Combine(parent,LegacyMacProduct));
+            }
+            return current;
+        }
+        public static string PathFor(int slot)=>Path.Combine(SaveRoot(),"greywood-"+slot+".json");
+        public static string LegacyMacPreferences()
+        {
+            if(Application.platform!=RuntimePlatform.OSXPlayer||Application.productName==LegacyMacProduct)return null;
+            try
+            {
+                // Read ONLY the original game's one known preference key,
+                // never change the old domain or any other user's data.
+                using var process=new System.Diagnostics.Process();
+                process.StartInfo=new System.Diagnostics.ProcessStartInfo("/usr/bin/defaults","read \"unity.Greywood.After the Fall\" field-ui"){
+                    UseShellExecute=false,RedirectStandardOutput=true,RedirectStandardError=true,CreateNoWindow=true};
+                if(!process.Start())return null;
+                string value=process.StandardOutput.ReadToEnd();
+                if(!process.WaitForExit(1500)||process.ExitCode!=0)return null;
+                value=value.Trim();
+                return value.StartsWith("{",StringComparison.Ordinal)&&value.EndsWith("}",StringComparison.Ordinal)?value:null;
+            }
+            catch(Exception){return null;}
+        }
         public static bool Write(string path,Expedition run)
         {
             try

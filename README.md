@@ -1,6 +1,6 @@
-# After the Fall · Greywood County
+# Greywood: Silent County
 
-Open **Builds/After the Fall.app** in Finder and choose **New game**, then select a slot. The highlighted slot is the destination. Checkpoints mode allows you to load a checkpoint after death. One life ends that survivor’s run on death. An occupied slot prompts before replacement.
+Open **Builds/Greywood Silent County.app** in Finder and choose **New game**, then select a slot. The highlighted slot is the destination. Checkpoints mode allows you to load a checkpoint after death. One life ends that survivor’s run on death. An occupied slot prompts before replacement.
 
 [Field interface, controls and test evidence](Docs/FieldInterface.md) · [Updated player guide: six backgrounds, skills, missions and survival](Docs/PlayerGuide-Dec21.md)
 
@@ -104,7 +104,7 @@ On mobile, use the left pad, toggle Sprint or Crouch and tap the right controls.
 
 ## Saves
 
-The player saves a new game immediately, at dawn, every 35 seconds outside combat and on normal quit. In the pause menu, use **Save and return** to switch slots. On this Mac the files live in `~/Library/Application Support/Greywood/After the Fall`. The standalone build and editor may share save files. Tests use temporary files.
+The player saves a new game immediately, at dawn, every 35 seconds outside combat and on normal quit. In the pause menu, use **Save and return** to switch slots. Existing Mac saves continue to use `~/Library/Application Support/Greywood/After the Fall` if old slots are present; clean installs use the new name. No original slots are overwritten or copied across conflicting directories. The standalone build and editor may share save files. Tests use temporary files.
 
 ## Development
 
