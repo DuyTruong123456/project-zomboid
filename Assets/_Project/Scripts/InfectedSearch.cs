@@ -33,7 +33,7 @@ namespace Greywood
     {
         void HearCue(Infected e,float x,float z,float radius)
         {
-            if(HearWildlife(e,x,z,radius)||e.hp<=0 || e.intent==Intent.Hunt)return;
+            if(HearWildlife(e,x,z,radius)||BabyPassive(e)||e.hp<=0 || e.intent==Intent.Hunt)return;
             if(MireInWater(e)&&PondWet(x,z))radius=Math.Min(34,radius*1.20f);
             if(e.variant==InfectedVariant.Listener && e.level==level)radius=Math.Min(34,radius*1.55f);
             float gap=Distance(x,z,e.x,e.z);
