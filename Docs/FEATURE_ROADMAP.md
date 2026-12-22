@@ -33,3 +33,9 @@ The first six origin wardrobe previews revealed excessive visual similarity and 
 
 ### Dec 22 — Shifting County verified
 Seasonal growing, finite brace improvements, individual ordinary infected attention, two grounded stories, individual apple spoilage, staggered homes and distinct terrain footsteps are implemented. 494 Unity and 163 actual native cases verified. Continue original survival and visual variety, deeper personal chapters and skills; broad networking/mod platform is a separate track.
+
+### Owner addition — Dec 22, physical combat feedback
+- Combat feedback must originate from the actual accepted melee, projectile or infected-bite event, not a timed animation or a miss. Preserve collision-correct knockback, directional living recoil, existing articulated falls and injury states.
+- Show contact-timed blood droplets using the actual animated contact region. Droplets fall and stop at the modeled physical floor/wall; bounded contact stains and temporary body marks are cosmetic, not loot, extra damage or tracking clues.
+- Player bites (including stair bites) use the same actual-contact path and directional reaction. The existing bleeding, garment wear, localized injury and finite treatment rules remain authoritative.
+- Keep world/actor pools bounded, same-floor visibility, quiet/economy support, rain and expired stains, save migration and all previous gameplay intact. Verify real melee, shot, bite, blocked/missed contact, crowded displacement, corpse falls and injury save in actual native play before promotion.
