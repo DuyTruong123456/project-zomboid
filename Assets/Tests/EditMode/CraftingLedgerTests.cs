@@ -15,7 +15,7 @@ public sealed class CraftingLedgerTests
     {g.level=level;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);}
     [Test] public void EnglishAndAccentInsensitiveVietnameseSearchUseActualIngredientsAndOutputs()
     {
-        Assert.AreEqual(10,CraftingLedger.Search("").Count);Assert.AreEqual(4,CraftingLedger.Pages(10));
+        Assert.AreEqual(12,CraftingLedger.Search("").Count);Assert.AreEqual(4,CraftingLedger.Pages(12));
         Assert.True(CraftingLedger.Search("cloth").Exists(r=>r.Id==CraftRecipeId.FishingRig));
         Assert.AreEqual(CraftRecipeId.Dressing,CraftingLedger.Search("bandage").Single().Id);
         Assert.AreEqual(CraftRecipeId.TravelWater,CraftingLedger.Search("raw jug").Single().Id);
@@ -34,6 +34,16 @@ public sealed class CraftingLedgerTests
         FoodPreservationChecks.MixedForestPreserve();
         Assert.True(CraftingLedger.Search("campfire").Count>=2);
         Assert.True(CraftingLedger.Search("ca",Vi).Count>=1); // single-word partial searches still supported
+    }
+    [Test] public void SpareGarmentReclamationUsesMostWornAndNeverEquipped()
+    {
+        var g=Fresh();g.bag=new Pack();g.gear[1]=(int)Item.Coat+1;g.damage[1]=41;
+        Assert.AreEqual("Need a spare garment in pack",g.ExecuteCraft(CraftRecipeId.SalvageCoat));
+        Assert.True(g.bag.Insert(Item.Coat,14));Assert.True(g.bag.Insert(Item.Coat,91));
+        float start=g.MealNow;Assert.AreEqual("Spare garment reclaimed as cloth",g.ExecuteCraft(CraftRecipeId.SalvageCoat));
+        Assert.AreEqual(1,g.bag.Count(Item.Coat));Assert.AreEqual(1,g.bag.Count(Item.Cloth));Assert.AreEqual(14,g.bag.wear[Array.FindIndex(g.bag.ids,i=>i==(int)Item.Coat)]);
+        Assert.AreEqual(41,g.damage[1]);Assert.AreEqual(12,g.MealNow-start,.01f);
+        Assert.AreEqual(CraftRecipeId.SalvageCoat,CraftingLedger.Search("thu hoi vai tu ao khoac du phong",s=>FieldLocalization.Translate(s,true)).Single().Id);
     }
     [Test] public void AtomicLegacyAndUsefulNewRecipeOutputsPersist()
     {

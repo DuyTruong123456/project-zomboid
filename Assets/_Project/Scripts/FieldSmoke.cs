@@ -3258,6 +3258,14 @@ namespace Greywood
                 Show(ScreenMode.Play);var breaker=oven.house.Find(Fixture.Panel);At(breaker.X-.7f,breaker.Z,breaker.house.Level);g.Act(breaker,"Switch off");At(oven.X+1.1f,oven.Z,oven.house.Level);
                 Show(ScreenMode.Pack);work=true;craftQuery="raw jug";craftSelected=craftPage=0;Require(!g.PreviewCraft(CraftRecipeId.TravelWater).Ready,"actual power loss blocks water recipe");
                 yield return Capture("CraftingTravelWaterBlocked",.12f);
+                var spare=new Expedition{scares=false,silence=999,minutes=750};spare.enemies.Clear();spare.bag=new Pack();
+                spare.gear[1]=(int)Item.Coat+1;spare.damage[1]=41;spare.bag.Insert(Item.Coat,14);spare.bag.Insert(Item.Coat,91);
+                Enter(spare);Show(ScreenMode.Pack);work=true;craftQuery="salvage spare coat";craftSelected=craftPage=0;
+                Require(spare.PreviewCraft(CraftRecipeId.SalvageCoat).Ready,"actual spare garments and reachable shelter");yield return Capture("SpareGarmentReclaimEN",.12f);
+                prefs.vi=true;craftQuery="thu hoi vai tu ao khoac du phong";yield return Capture("SpareGarmentReclaimVI",.12f);
+                Require(CraftingLedger.Search(craftQuery,Tr).Count==1&&spare.ExecuteCraft(CraftRecipeId.SalvageCoat)=="Spare garment reclaimed as cloth"&&
+                    spare.bag.Count(Item.Cloth)==1&&spare.bag.Count(Item.Coat)==1&&spare.bag.wear[System.Array.FindIndex(spare.bag.ids,i=>i==(int)Item.Coat)]==14&&spare.damage[1]==41,
+                    "real most-worn spare reclaimed and equipped coat untouched");prefs.vi=old;
                 Debug.Log("Crafting ledger smoke PASS: actual searchable bilingual recipe UI, finite dressing and travel-water outputs, real power blockage");inRun=false;Application.Quit();yield break;
             }
             if(challengeStartsSmoke)

@@ -56,15 +56,29 @@ public static class CraftingLedgerChecks
         water=g.bag.Count(Item.Water);start=g.MealNow;
         Need(g.PreviewCraft(CraftRecipeId.TravelWater).Ready&&g.ExecuteCraft(CraftRecipeId.TravelWater)=="Travel water boiled"&&g.fieldFireFuel<120&&g.camp.jug==3&&g.bag.Count(Item.Water)==water+1&&Math.Abs(g.MealNow-start-10)<.01f,"actual finite campfire fuel elapsed");
     }
+    static void GarmentSalvage()
+    {
+        var g=Fresh();g.bag=new Pack();g.gear[1]=(int)Item.Coat+1;g.damage[1]=37;
+        Need(g.ExecuteCraft(CraftRecipeId.SalvageCoat)=="Need a spare garment in pack"&&g.damage[1]==37,"equipped garment never consumed");
+        Need(g.bag.Insert(Item.Coat,17)&&g.bag.Insert(Item.Coat,88)&&g.bag.Insert(Item.Jeans,65),"real distinct spare garments");
+        float start=g.MealNow;var before=InventorySortChecks.Sequence(g.bag);int xp=g.SkillXP(PlayerSkill.Workshop);
+        Need(g.PreviewCraft(CraftRecipeId.SalvageCoat).Ready&&InventorySortChecks.Sequence(g.bag)==before,"read-only reclamation preview");
+        Need(g.ExecuteCraft(CraftRecipeId.SalvageCoat)=="Spare garment reclaimed as cloth"&&g.bag.Count(Item.Coat)==1&&g.bag.Count(Item.Cloth)==1&&
+            g.bag.wear[Array.FindIndex(g.bag.ids,i=>i==(int)Item.Coat)]==17&&g.damage[1]==37&&g.SkillXP(PlayerSkill.Workshop)==xp&&Math.Abs(g.MealNow-start-12)<.01f,"actual most worn spare coat reclaimed, good spare/equipped preserved");
+        start=g.MealNow;Need(g.ExecuteCraft(CraftRecipeId.SalvageJeans)=="Spare garment reclaimed as cloth"&&g.bag.Count(Item.Jeans)==0&&g.bag.Count(Item.Cloth)==2&&Math.Abs(g.MealNow-start-10)<.01f,"finite worn jeans output");
+        At(g,-90,50,0);before=InventorySortChecks.Sequence(g.bag);start=g.MealNow;
+        Need(!g.PreviewCraft(CraftRecipeId.SalvageCoat).Ready&&InventorySortChecks.Sequence(g.bag)==before&&start==g.MealNow,"remote reclamation refused with stock and time intact");
+        Console.WriteLine("Spare garment reclamation: finite worst-wear-first pack-only coat and jeans, actual workshop/time, no equipped damage or free output passed");
+    }
     public static void Run()
     {
         var results=CraftingLedger.Search("cloth");Need(results.Exists(r=>r.Id==CraftRecipeId.Salve)&&results.Exists(r=>r.Id==CraftRecipeId.Dressing)&&results.Exists(r=>r.Id==CraftRecipeId.FishingRig),"search actual ingredient");
         Need(CraftingLedger.Search("bandage").Single().Id==CraftRecipeId.Dressing&&CraftingLedger.Search("raw jug").Single().Id==CraftRecipeId.TravelWater,"search output and special raw input");
-        Need(CraftingLedger.Search("   ").Count==10&&CraftingLedger.Pages(10)==4&&CraftingLedger.Search("not a recipe at all").Count==0,"browse and empty filter");
+        Need(CraftingLedger.Search("   ").Count==12&&CraftingLedger.Pages(12)==4&&CraftingLedger.Search("not a recipe at all").Count==0,"browse and empty filter");
         Need(CraftingLedger.Normalize("BĂNG GẠC")=="bang gac","accent independent search");
         string TranslatePreservation(string t)=>t switch {"Preserved fish meal"=>"Suất cá bảo quản","Preserved venison meal"=>"Suất thịt nai bảo quản",_=>t};
         Need(CraftingLedger.Search("suat ca bao quan",TranslatePreservation).Single().Id==CraftRecipeId.PreserveFish&&CraftingLedger.Search("suat thit nai bao quan",TranslatePreservation).Single().Id==CraftRecipeId.PreserveVenison,"short Vietnamese noun must not match unrelated English campfire tag");
-        Legacy();NewRecipes();
+        Legacy();NewRecipes();GarmentSalvage();
         Console.WriteLine("Craft ledger: real metadata search, legacy signal/frame/rig/salve, atomic full-pack checks, reachable workbench dressing and actual powered oven/campfire water passed");
     }
 }
