@@ -16,7 +16,7 @@ namespace Greywood
             if(site.hp<=0)return CampBuildLook.Wreck;
             if(site.kind is not (Facility.Fence or Facility.Collector))return CampBuildLook.Original;
             float condition=site.hp/site.MaxHealth;
-            return condition<.36f?CampBuildLook.Battered:condition<.76f?CampBuildLook.Worn:CampBuildLook.Original;
+            return condition<.36f?CampBuildLook.Battered:condition<.76f||site.kind==Facility.Fence&&site.weatherDamage>=8?CampBuildLook.Worn:CampBuildLook.Original;
         }
         public static bool Construction(CampBuildLook look)=>look is CampBuildLook.MaterialsSet or CampBuildLook.Framework or CampBuildLook.FinalFit or CampBuildLook.Wreck;
         public static int Cap(bool economy)=>economy?EconomyCap:FullCap;

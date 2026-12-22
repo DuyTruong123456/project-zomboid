@@ -2017,6 +2017,7 @@ namespace Greywood
             ["Wildlife record already filed"]="Ghi chép động vật đã được nộp",
             ["Distinct physical observations"]="Số dấu vết quan sát thực tế",
             ["File wildlife record"]="Nộp ghi chép động vật",
+            ["Rain wear"]="Hao mòn do mưa",
             ["Hen has feed"]="Gà đã có thức ăn",["Hen has water"]="Gà đã có nước",
             ["E   Feed hen (1 apple)"]="E   Cho gà ăn (1 quả táo)",
             ["E   Water hen (1 bottle)"]="E   Cho gà uống (1 chai nước)",

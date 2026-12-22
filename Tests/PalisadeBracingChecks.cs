@@ -70,5 +70,6 @@ public static class PalisadeBracingChecks
         wood=g.locker.Count(Item.Wood);time=g.MealNow;Need(g.ReclaimStructure(bed)=="Wreck cleared • no reusable wood"&&!g.camp.sites.Contains(bed)&&g.locker.Count(Item.Wood)==wood&&g.MealNow==time+10,"real damaged structure clears with no free plank");
         Console.WriteLine("Reclaim: actual finite construction refund, freed bay, crop/crew/raid/remote/full locker exclusions, no duplicate payout");
     }
-    public static void Run(){Paid();Wave();Reclaim();Console.WriteLine("Palisade bracing: actual valid construction and approach, atomic resources, one-time +40 structural health, unchanged route and original upgrade/real wave damage/repair passed");}
+    public static void Weather()=>PalisadeWeatherChecks.Run();
+    public static void Run(){Paid();Wave();Reclaim();Weather();Console.WriteLine("Palisade bracing: actual valid construction and approach, atomic resources, one-time +40 structural health, unchanged route and original upgrade/real wave damage/repair passed");}
 }

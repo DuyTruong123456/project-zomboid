@@ -290,6 +290,7 @@ namespace Greywood
             Text(x+321,409,156,"Assigned   "+workers,16,Green);
             Text(x,409,311,$"Level {s.rank}    /    {s.hp:0} of {s.MaxHealth:0} HP",20,Gold);
             Text(x,452,466,s.Plan.use,16);
+            if(s.kind==Facility.Fence&&s.weatherDamage>0)Text(x,479,466,Tr("Rain wear")+" "+s.weatherDamage.ToString("0.0")+" HP",13,Gold,21,localize:false);
             if(s.work>0){
                 Text(x,496,466,$"{s.work:0} work min left   /   Cancel recovers up to half the wood",16,Green);
                 if(Button(x,566,269,"Work 15 min",true,56))response=game.Construct(s,"Work");

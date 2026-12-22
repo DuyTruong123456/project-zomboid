@@ -14,6 +14,20 @@ public sealed class PalisadeBracingTests
         Assert.AreEqual("",g.CheckSite(fence));Assert.True(g.PlaceSite(fence).StartsWith("Materials committed"));
         g.Construct(fence,"Work");g.Construct(fence,"Work");Assert.True(fence.Ready);At(g,-4.6f,-7);return g;
     }
+    [Test] public void GenuineWeatherWearAndPaidMaintenacePersist()
+    {
+        PalisadeWeatherChecks.Run();var g=PalisadeWeatherChecks.Aged(out var fence);
+        string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.AreEqual(fence.weatherDamage,copy.camp.At(0).weatherDamage,.001f);
+            Assert.AreEqual(fence.weatherMinutes,copy.camp.At(0).weatherMinutes,.001f);
+            Assert.AreEqual(fence.hp,copy.camp.At(0).hp,.001f);
+        }finally{if(File.Exists(path))File.Delete(path);}
+        Assert.AreNotEqual("Rain wear",FieldLocalization.Translate("Rain wear",true));
+        var worn=new Installation{kind=Facility.Fence,hp=92,weatherDamage=8};Assert.AreEqual(CampBuildLook.Worn,CampConstructionAppearance.Look(worn));
+    }
     [Test] public void ActualPhysicalApproachAndFiniteMaterialsAreRequired()
     {
         var g=Build(out var fence);

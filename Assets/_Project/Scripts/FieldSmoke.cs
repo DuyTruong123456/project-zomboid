@@ -2713,6 +2713,13 @@ namespace Greywood
                 yield return Capture("ActualReclaimedPalisadeSpace",.12f);
                 At(-2,-6);var garden=new Installation{kind=Facility.Garden,bay=0};
                 Require(g.CheckSite(garden)=="","real new garden placement now available");
+                var weathered=PalisadeWeatherChecks.Aged(out var worn);weathered.Advance(7*1440);Enter(weathered);zoom=4.25f;
+                Require(CampConstructionAppearance.Look(worn)==CampBuildLook.Worn,"actual elapsed rain wear changes physical wood finish");
+                yield return Capture("PalisadeActualWeatheredTimber",.12f);
+                Require(worn.weatherDamage>0&&worn.hp<worn.MaxHealth,"actual sustained rain caused bounded physical wear");
+                Show(ScreenMode.Camp);section=1;bay=worn.bay;yield return null;
+                yield return Capture("PalisadeActualWeatherWearEN",.12f);prefs.vi=true;yield return Capture("PalisadeActualWeatherWearVI",.12f);prefs.vi=old;
+                PalisadeWeatherChecks.Run();
                 Debug.Log("Palisade bracing smoke PASS: actual viable placement, bilingual cost, finite improvement, actual wood beams, unchanged footprint and save");inRun=false;Application.Quit();yield break;
             }
             if(seasonalGardenSmoke)

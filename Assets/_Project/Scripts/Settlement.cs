@@ -37,6 +37,7 @@ namespace Greywood
         public int bay,turn,rank=1,crop=-1,recipe;
         public Facility kind;
         public float hp=100,work,wet,soil=55,growth,dry,processing;
+        public float weatherMinutes,weatherDamage;
         public PlanCost Plan=>PlanCost.All[(int)kind];
         public bool placed,raidRecoveryPending,raidRecoveryPaid,braced;
         public float worldX,worldZ;
@@ -188,7 +189,7 @@ namespace Greywood
             {
                 if(!Pay(Item.Parts,1))return "Need scrap";
                 bool restoredBunk=s.kind==Facility.Bunk&&s.hp<=0&&s.work<=0;
-                s.hp=s.MaxHealth;if(restoredBunk)ObserveMorganRefugeBunk(Current,s);RaidRecoveryPaidRepair(Current,s);StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
+                s.hp=s.MaxHealth;s.weatherMinutes=s.weatherDamage=0;if(restoredBunk)ObserveMorganRefugeBunk(Current,s);RaidRecoveryPaidRepair(Current,s);StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
             }
             if(action=="Upgrade" && s.Ready && s.rank<3)
             {
@@ -290,6 +291,7 @@ namespace Greywood
             foreach(var s in Current.sites)
             {
                 if(!s.Ready)continue;
+                WeatherPalisade(s,hours);
                 if(s.kind==Facility.Collector && Raining || s.kind==Facility.Pump && power && Current.Levels(Facility.Well)>0)
                 {
                     s.growth+=hours*s.rank*(s.kind==Facility.Pump?4:2);

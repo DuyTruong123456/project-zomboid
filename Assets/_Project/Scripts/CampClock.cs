@@ -8,8 +8,8 @@ namespace Greywood
             if(camp.people.Exists(v=>v!=p && v.hp>0 && !v.team && v.target==s && v.task>0))return false;
             if(p.bay>=0 && p.bay!=s.bay)return false;
             return p.job switch {
-                Duty.Builder=>s.work>0 || s.hp<s.MaxHealth && Stores.Count(Item.Parts)>0,
-                Duty.Mechanic=>s.hp<s.MaxHealth && Stores.Count(Item.Parts)>0,
+                Duty.Builder=>s.work>0 || CrewRepairNeeded(s) && Stores.Count(Item.Parts)>0,
+                Duty.Mechanic=>CrewRepairNeeded(s) && Stores.Count(Item.Parts)>0,
                 Duty.Farmer=>s.Ready && s.kind==Facility.Garden && (s.Stage==5 || s.crop<0 && camp.seeds>0 || s.wet<28 && Current.raw>0),
                 Duty.Water=>s.Ready && s.processing<=0 && Current.raw>=2 && Current.water+2<=Current.Tank && (s.kind==Facility.Filter || s.kind==Facility.Hearth && Stores.Count(Item.Wood)>0),
                 Duty.Cook=>s.Ready && s.kind==Facility.Hearth && s.processing<=0 && Current.water>0 && (Stores.Count(Item.Food)>0 || Stores.FreshFishCount(MealNow+15f/s.rank)>0 || Stores.FreshVenisonCount(MealNow+20f/s.rank)>0) && Stores.Count(Item.Wood)>0,
@@ -65,7 +65,7 @@ namespace Greywood
             {
                 case Duty.Builder:case Duty.Mechanic:
                     if(s.work>0){float before=s.work;Work(s,4+p.Skill(Duty.Builder));worked=s.work<before;}
-                    else if(Stores.Take(Item.Parts)){s.hp=Math.Min(s.MaxHealth,s.hp+35+p.Skill(p.job)*15);RaidRecoveryPaidRepair(Current,s);StorageSize();worked=true;}
+                    else if(Stores.Take(Item.Parts)){float previousStructureHp=s.hp;s.hp=Math.Min(s.MaxHealth,s.hp+35+p.Skill(p.job)*15);s.weatherMinutes=0;s.weatherDamage=Math.Max(0,s.weatherDamage-(s.hp-previousStructureHp));RaidRecoveryPaidRepair(Current,s);StorageSize();worked=true;}
                     break;
                 case Duty.Farmer:
                     string result=s.soil<Seed.All[p.seed].soil && s.crop<0 && Stores.Count(Item.Herbs)>0?
