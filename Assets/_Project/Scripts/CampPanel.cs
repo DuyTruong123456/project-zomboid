@@ -362,7 +362,9 @@ namespace Greywood
                     13,s.HarvestLoss>0?Gold:Green,17,localize:false);
                 if(Button(x,564,224,"Water • 1 L"))response=game.Tend(s,0,"Water");
                 if(Button(x+236,564,230,"Fertilize • 1 herb"))response=game.Tend(s,0,"Feed");
-                if(Button(x,623,466,"Compost • 2 stale apples • 10 min",game.CheckAppleCompost(s)=="",48,16))response=game.Tend(s,0,Expedition.CompostAppleAction);
+                if(Button(x,623,224,"Compost • 2 stale apples",game.CheckAppleCompost(s)=="",48,15))response=game.Tend(s,0,Expedition.CompostAppleAction);
+                if(Button(x+236,623,230,"Mulch • 2 herbs",game.CheckGardenMulch(s)=="",48,15))response=game.Tend(s,0,Expedition.GardenMulchAction);
+                if(s.Mulched)Text(x,680,466,Tr("Mulch • moisture protected")+" • "+(s.mulchMinutes/60).ToString("0.#")+" "+Tr("hours"),14,Green,24,localize:false);
 
             }else if(s.kind==Facility.Hearth || s.kind==Facility.Filter){
                 if(s.processing>0)Text(x,291,465,s.processing<.02f?"Free output space":$"Processing    {s.processing:0.#} minutes left",19,Gold);

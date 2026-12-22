@@ -24,6 +24,21 @@ public sealed class GardenAppearanceTests
         Assert.AreNotEqual(ripe,GardenAppearance.Key(s,false));
         s.hp=0;Assert.AreEqual(0,GardenAppearance.Key(s,false));Assert.AreEqual(0,GardenAppearance.Look(s).Stage);
     }
+    [Test] public void FiniteMulchPersistsAndDoesNotDuplicateResources()
+    {
+        var g=GardeningPracticeChecks.Ready(out var plot);g.locker.Add(Item.Herbs,2);
+        int stock=g.Stock(Item.Herbs);Assert.AreEqual("Mulched • slower moisture loss",g.ApplyGardenMulch(plot));
+        string path=System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            var restored=copy.camp.At(plot.bay);Assert.True(restored.Mulched);
+            Assert.AreEqual(plot.mulchMinutes,restored.mulchMinutes,.001f);
+            Assert.AreEqual(stock-2,copy.Stock(Item.Herbs));Assert.AreEqual("Mulch is still effective",copy.ApplyGardenMulch(restored));
+            copy.Advance(30);Assert.AreEqual(plot.mulchMinutes-30,restored.mulchMinutes,.001f);
+        }
+        finally{System.IO.File.Delete(path);}
+    }
     [Test] public void ActualLateHarvestChangesPhysicalPlantLookAndKey()
     {
         var g=CountySeasonChecks.RipeGarden(out var plot);var fresh=GardenAppearance.Look(plot);int key=GardenAppearance.Key(plot,false);

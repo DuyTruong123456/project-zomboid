@@ -37,7 +37,7 @@ namespace Greywood
         public int bay,turn,rank=1,crop=-1,recipe;
         public Facility kind;
         public float hp=100,work,wet,soil=55,growth,dry,processing;
-        public float weatherMinutes,weatherDamage,ripeMinutes;
+        public float weatherMinutes,weatherDamage,ripeMinutes,mulchMinutes;
         public PlanCost Plan=>PlanCost.All[(int)kind];
         public bool placed,raidRecoveryPending,raidRecoveryPaid,braced;
         public float worldX,worldZ;
@@ -46,6 +46,7 @@ namespace Greywood
         public bool Ready=>work<=0 && hp>0;
         public float MaxHealth=>100+50*(rank-1)+(braced&&kind==Facility.Fence?Expedition.BraceIntegrity:0);
         public int Stage=>crop<0?0:growth>=1?5:1+(int)(growth*4);
+        public bool Mulched=>kind==Facility.Garden&&mulchMinutes>0;
         public const float HarvestGrace=2880,HarvestLate=5760,HarvestAgeCap=5765;
         public int HarvestLoss=>kind!=Facility.Garden||crop<0||crop==3||Stage!=5?0:ripeMinutes>=HarvestLate-.01f?2:ripeMinutes>=HarvestGrace-.01f?1:0;
         public int ProjectedYield(int selected)=>Math.Max(1,Seed.All[selected].yield+rank-1-HarvestLoss);
@@ -89,6 +90,7 @@ namespace Greywood
             {
                 if(s==null || s.turn<0 || s.turn>3 || !(Math.Abs(s.X-X)<=12 && Math.Abs(s.Z-Z)<=12) || s.bay<0 || s.bay>=18 || (seen&(1<<s.bay))!=0 || s.rank<1 || s.rank>3 || (uint)s.kind>=PlanCost.All.Length || s.crop< -1 || s.crop>=Seed.All.Length)return false;
                 if(s.braced&&(s.kind!=Facility.Fence||s.work>0||!(s.hp>=0&&s.hp<=s.MaxHealth)))return false;
+                if(!(s.mulchMinutes>=0&&s.mulchMinutes<=Expedition.GardenMulchLifetime)||s.kind!=Facility.Garden&&s.mulchMinutes>0)return false;
                 seen|=1<<s.bay;
             }
             for(int i=0;i<people.Count;i++)if(people[i]==null || people[i].id!=i || (uint)people[i].job>8 || (uint)people[i].order>7 || (uint)people[i].seed>=Seed.All.Length || people[i].level<0 || !(Math.Abs(people[i].x)<=County.Edge && Math.Abs(people[i].z)<=County.Edge))return false;
@@ -266,9 +268,39 @@ namespace Greywood
             Noise(plot.X,plot.Z,3,"rustle");Advance(CompostMinutes);
             return "Old apples composted • soil restored";
         }
+        public const string GardenMulchAction="Apply garden mulch";
+        public const int GardenMulchCost=2,GardenMulchLifetime=2880,GardenMulchMinutes=8;
+        public string CheckGardenMulch(Installation plot,Resident worker=null,bool remote=false)
+        {
+            if(plot==null||plot.kind!=Facility.Garden||!Current.sites.Contains(plot)||!plot.Ready)return "Prepare a garden first";
+            if(plot.Mulched)return "Mulch is still effective";
+            if(!ManualGardenPractice(plot,worker,remote)||HandsBusy||PhysicalRaidActive(Current))return "Stand beside a safe garden bed";
+            var b=plot.Bounds;if(b.Overlaps(X,Z))return "Stand beside a safe garden bed";
+            float x=Math.Clamp(X,b.x-b.w*.5f-.12f,b.x+b.w*.5f+.12f),z=Math.Clamp(Z,b.z-b.d*.5f-.12f,b.z+b.d*.5f+.12f);
+            if(!Clear(X,Z,x,z,movement:true))return "Clear the approach to the structure";
+            return Stock(Item.Herbs)>=GardenMulchCost?"":"Need 2 herbs for mulch";
+        }
+        public string ApplyGardenMulch(Installation plot,Resident worker=null,bool remote=false)
+        {
+            string why=CheckGardenMulch(plot,worker,remote);if(why!="")return why;
+            if(!Pay(Item.Herbs,GardenMulchCost))return "Need 2 herbs for mulch";
+            Noise(plot.X,plot.Z,3,"rustle");Advance(GardenMulchMinutes);
+            plot.mulchMinutes=GardenMulchLifetime;
+            return "Mulched • slower moisture loss";
+        }
+        // Age even empty/damaged beds, and prorate the reduction if the mulch
+        // expires during a production period. Water uptake and crop yield are untouched.
+        internal static float AgeGardenMulch(Installation plot,float hours)
+        {
+            if(!plot.Mulched||hours<=0)return 1;
+            float elapsed=hours*60,protectedMinutes=Math.Min(elapsed,plot.mulchMinutes);
+            plot.mulchMinutes=Math.Max(0,plot.mulchMinutes-elapsed);
+            return 1-.30f*protectedMinutes/elapsed;
+        }
         public string Tend(Installation s,int seed,string action,Resident worker=null,bool remote=false,bool automatic=false)
         {
             if(action==CompostAppleAction)return CompostOldApples(s,worker,remote);
+            if(action==GardenMulchAction)return ApplyGardenMulch(s,worker,remote);
             if(!Current.sites.Contains(s) || (uint)seed>=Seed.All.Length || s.kind!=Facility.Garden || !s.Ready)return "Prepare a garden first";
             if(action=="Plant" && s.crop<0 && camp.seeds>0 && s.soil>=Seed.All[seed].soil)
             {camp.seeds--;s.crop=seed;s.growth=s.dry=s.ripeMinutes=0;LinhGardenPlant(Current,s,seed,worker,remote);if(ManualGardenPractice(s,worker,remote))GainGardeningPractice();return "Planted "+Seed.All[seed].name;}
@@ -293,6 +325,7 @@ namespace Greywood
             if(power){Current.diesel=Math.Max(0,Current.diesel-hours*60);Current.heat+=hours*2;}
             foreach(var s in Current.sites)
             {
+                float moistureFactor=AgeGardenMulch(s,hours);
                 if(!s.Ready)continue;
                 WeatherPalisade(s,hours);
                 if(s.kind==Facility.Collector && Raining || s.kind==Facility.Pump && power && Current.Levels(Facility.Well)>0)
@@ -323,7 +356,7 @@ namespace Greywood
                 if(s.wet>0)
                 {
                     s.growth=Math.Min(1,s.growth+hours/seed.hours*(s.soil<seed.soil?.45f:1)*CountySeasons.GardenGrowthRate(CalendarDay(day),s.crop));
-                    s.wet=Math.Max(0,s.wet-hours*seed.water*CountySeasons.GardenMoistureRate(CalendarDay(day)));s.dry=0;
+                    s.wet=Math.Max(0,s.wet-hours*seed.water*CountySeasons.GardenMoistureRate(CalendarDay(day))*moistureFactor);s.dry=0;
                     ObserveGardenDroughtGrowth(Current,s);
                 }
                 else if((s.dry+=hours)>24)

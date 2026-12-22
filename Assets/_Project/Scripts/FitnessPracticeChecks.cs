@@ -88,6 +88,25 @@ namespace Greywood
             Need(g.Tend(plot,3,"Harvest").StartsWith("Stored")&&g.SkillXP(PlayerSkill.Gardening)==2&&plot.soil==88&&g.locker.Count(Item.Herbs)==herbs+2&&g.camp.seeds==seeds+1,"actual original harvest with one practice point");
             Need(!g.Tend(plot,3,"Harvest").StartsWith("Stored")&&g.SkillXP(PlayerSkill.Gardening)==2&&g.SkillPointsEarned==points,"failed repeat and no paid points");return g;
         }
+        public static void Mulch()
+        {
+            var g=Ready(out var plot);g.locker.Add(Item.Herbs,1);g.bag.Add(Item.Herbs,1);
+            int total=g.Stock(Item.Herbs),xp=g.SkillXP(PlayerSkill.Gardening);float now=g.MealNow;
+            float x=g.X,z=g.Z;g.X=g.CameraX=9;g.Z=g.CameraZ=9;g.Refresh(true);
+            Need(g.ApplyGardenMulch(plot)=="Stand beside a safe garden bed"&&g.Stock(Item.Herbs)==total,"no remote mulch consumption");
+            g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);
+            Need(g.ApplyGardenMulch(plot)=="Mulched • slower moisture loss"&&plot.Mulched&&plot.mulchMinutes==Expedition.GardenMulchLifetime&&g.Stock(Item.Herbs)==total-2&&g.MealNow==now+8&&g.SkillXP(PlayerSkill.Gardening)==xp,"finite two herbs, eight minutes, no XP or water");
+            Need(g.ApplyGardenMulch(plot)=="Mulch is still effective"&&g.Stock(Item.Herbs)==total-2,"no stacking paid cover");
+            var copy=new Installation{kind=Facility.Garden,mulchMinutes=30};
+            Need(Math.Abs(Expedition.AgeGardenMulch(copy,1)-.85f)<.001f&&!copy.Mulched&&Expedition.AgeGardenMulch(copy,1)==1,"precise partial expiry; no immortal moisture benefit");
+            g.Advance(120);Need(Math.Abs(plot.mulchMinutes-(Expedition.GardenMulchLifetime-120))<.01f,"empty actual garden mulch decays with simulation time");
+            var dry=Ready(out var unprotected);var wet=Ready(out var protectedPlot);
+            foreach(var p in new[]{unprotected,protectedPlot}){p.crop=1;p.wet=75;p.soil=100;}
+            protectedPlot.mulchMinutes=Expedition.GardenMulchLifetime;
+            dry.Advance(60);wet.Advance(60);
+            Need(protectedPlot.wet>unprotected.wet&&Math.Abs(protectedPlot.growth-unprotected.growth)<.001f,"actual moisture retention without faster growth");
+            Console.WriteLine("Garden mulch: finite paid nearby action, correct expiry, ordinary rain/growth and moisture retention");
+        }
         public static void Compost()
         {
             var g=Ready(out var plot);plot.soil=60;float t=g.MealNow;int xp=g.SkillXP(PlayerSkill.Gardening);
@@ -104,7 +123,7 @@ namespace Greywood
         }
         public static void Run()
         {
-            Compost();Trained();var g=Ready(out var plot);g.gardeningExperience=4;Grow(g,plot);int herb=g.locker.Count(Item.Herbs);
+            Compost();Mulch();Trained();var g=Ready(out var plot);g.gardeningExperience=4;Grow(g,plot);int herb=g.locker.Count(Item.Herbs);
             Need(g.GardeningSoilCost==10&&g.Tend(plot,3,"Harvest").StartsWith("Stored")&&plot.soil==90&&g.locker.Count(Item.Herbs)==herb+2,"rank saves exactly two soil, unchanged output");
             // A fresh morning fixture allows the whole second real crop cycle inside one calendar day.
             g.day++;g.minutes=420;g.gardeningExperience=9;g.gardeningDay=g.day;g.gardeningToday=4;Need(g.Tend(plot,3,"Plant").StartsWith("Planted")&&g.SkillXP(PlayerSkill.Gardening)==10&&g.SkillDaily(PlayerSkill.Gardening)==5,"physical planting reaches daily cap and rank");

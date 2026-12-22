@@ -50,6 +50,19 @@ namespace Greywood
                     YardProp(root,"Plank",0,0,.53f*side,1.6f,.08f,.2f);
                     YardProp(root,"Plank",.77f*side,0,0,.08f,1,.2f);}
                 GardenDetail(root,site);
+                if(site.Mulched&&!preview)
+                {
+                    for(int i=0;i<(economy?2:4);i++)
+                    {
+                        var piece=YardProp(root,"fern_02",(i%2==0?-.39f:.39f),.185f,i<2?-.40f:.40f,.57f,.20f,.025f,i*31);
+                        piece.name="Actual garden mulch";
+                        foreach(var rend in piece.GetComponentsInChildren<MeshRenderer>(true))
+                        {
+                            var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",Tint(0x9a8157));rend.SetPropertyBlock(block);
+                            rend.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                        }
+                    }
+                }
             }
             else if(site.kind==Facility.Collector)
             {
@@ -126,7 +139,7 @@ namespace Greywood
                 if(s==null){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;yardCollectors[i]=null;if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
                 int key=(int)s.kind*10000+s.rank*1000+(s.Ready?100:0)+(s.kind==Facility.Collector?0:s.Stage*10+s.crop);
                 key+=CampConstructionAppearance.VisualKey(s,economy);
-                if(s.kind==Facility.Garden)key=900000000+s.rank*50000+(s.Ready?25000:0)+GardenAppearance.Key(s,economy);
+                if(s.kind==Facility.Garden)key=900000000+s.rank*100000+(s.Ready?40000:0)+GardenAppearance.Key(s,economy);
                 if(s==game.MercyClinicStation)key+=1000000+(game.mercyClinicPending?1000000:0)+(owner.stores.Count(Item.Bandage)>0?2000000:0)+(owner.stores.Count(Item.Antiseptic)>0?4000000:0);
                 if(nearby && (!yard[i] || yardShape[i]!=key))
                 {

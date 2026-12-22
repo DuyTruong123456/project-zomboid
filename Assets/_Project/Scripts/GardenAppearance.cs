@@ -21,7 +21,7 @@ namespace Greywood
         public static int Key(Installation s,bool economy)
         {
             if(s.kind!=Facility.Garden||!s.Ready)return 0;
-            return 1+(s.crop+1)*5+Math.Max(0,Math.Min(5,s.Stage))*50+Moisture(s)*350+(Fertile(s)?1050:0)+(economy?2100:0)+s.HarvestLoss*4200;
+            return 1+(s.crop+1)*5+Math.Max(0,Math.Min(5,s.Stage))*50+Moisture(s)*350+(Fertile(s)?1050:0)+(economy?2100:0)+s.HarvestLoss*4200+(s.Mulched?14000:0);
         }
         public static GardenPlantLook Look(Installation s)
         {

@@ -498,6 +498,13 @@ namespace Greywood
             ["Need 2 stale apples"]="Cần 2 quả táo đã hỏng",
             ["Old apples composted • soil restored"]="Đã ủ táo hỏng • đất được phục hồi",
             ["Compost • 2 stale apples • 10 min"]="Ủ phân • 2 táo hỏng • 10 phút",
+            ["Compost • 2 stale apples"]="Ủ phân • 2 táo hỏng",
+            ["Mulch • 2 herbs"]="Phủ gốc • 2 thảo mộc",
+            ["Mulch • moisture protected"]="Phủ gốc • giữ ẩm",
+            ["Apply garden mulch"]="Phủ gốc giữ ẩm",
+            ["Mulch is still effective"]="Lớp phủ vẫn còn tác dụng",
+            ["Need 2 herbs for mulch"]="Cần 2 thảo mộc để phủ gốc",
+            ["Mulched • slower moisture loss"]="Đã phủ gốc • giảm mất nước",
 
             ["Stale meal • stomach upset"]="Thức ăn để lâu • khó chịu dạ dày",
             ["Stomach upset"]="Khó chịu dạ dày",

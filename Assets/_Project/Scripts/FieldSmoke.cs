@@ -3686,6 +3686,13 @@ namespace Greywood
                 Present();yield return Capture("GardenActualOverripeTomatoes",.12f);
                 int food=g.locker.Count(Item.Food);Require(g.Tend(bed,0,"Harvest").StartsWith("Stored"),"actual finite harvest");DrawCommunity(0);
                 Require(Count("Ripe crop")==0&&Count("Worked soil")>0&&g.locker.Count(Item.Food)>food,"actual crop removal and retained worked soil");Present();yield return Capture("GardenHarvestedSoil",.12f);
+                var mulchedGame=GardeningPracticeChecks.Ready(out var mulchedBed);
+                mulchedGame.locker.Add(Item.Herbs,2);Enter(mulchedGame);DrawCommunity(0);
+                int herbs=mulchedGame.Stock(Item.Herbs);Require(mulchedGame.ApplyGardenMulch(mulchedBed)=="Mulched • slower moisture loss"&&mulchedGame.Stock(Item.Herbs)==herbs-2,"actual paid nearby mulch action");
+                DrawCommunity(0);Require(yard[0].GetComponentsInChildren<Transform>(true).Length>0&&System.Array.Exists(yard[0].GetComponentsInChildren<Transform>(true),t=>t.name=="Actual garden mulch"),"actual bounded mulched bed mesh");
+                zoom=3.6f;Present();yield return Capture("GardenActualMulch",.12f);
+                mulchedBed.mulchMinutes=1;mulchedGame.Advance(2);DrawCommunity(0);
+                Require(!mulchedBed.Mulched&&!System.Array.Exists(yard[0].GetComponentsInChildren<Transform>(true),t=>t.name=="Actual garden mulch"),"actual mulch depletion retires visible layer");
                 Debug.Log("Garden detail smoke PASS: real planted, grown and harvested bed reflect actual crop state");inRun=false;Application.Quit();yield break;
             }
             if(vehicleRouteSmoke)
