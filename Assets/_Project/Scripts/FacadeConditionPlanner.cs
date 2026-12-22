@@ -36,6 +36,26 @@ namespace Greywood
             FacadeStory.WorkshopStencil=>h.plan==Plan.Depot?"FREIGHT":"WORKS",
             _=>""
         };
+        // Stable fictional address; mounted only on an actual front wall beside
+        // an existing exterior residential door. No new fixture or collision.
+        public static bool TryResidenceHardware(Parcel h,out int wallIndex,out float x,out int address)
+        {
+            wallIndex=-1;x=0;address=0;
+            if(h==null || h.plan>Plan.Flat&&h.plan!=Plan.Cabin ||
+                Story(h) is not (FacadeStory.EvacuationNotice or FacadeStory.ResidenceNotice or FacadeStory.RuralNotice))return false;
+            var door=h.Find(Fixture.Door);if(door==null || Math.Abs(door.z-(h.z-h.d))>.25f)return false;
+            float nearest=float.MaxValue;
+            for(int i=0;i<h.walls.Count;i++)
+            {
+                var b=h.walls[i];if(Math.Abs(b.z-door.z)>.22f || b.w<1.05f || b.w<=b.d)continue;
+                float position=b.x+(b.x<door.x?1:-1)*(b.w*.5f-.30f);
+                float distance=Math.Abs(position-door.x);
+                if(distance<.76f||distance>=nearest)continue;
+                nearest=distance;wallIndex=i;x=position;
+            }
+            if(wallIndex<0)return false;
+            address=100+h.id;return true;
+        }
         public static bool Lit(Parcel h,bool dark)=>Story(h)==FacadeStory.Storefront && dark && h.Power;
         public static bool Passage(Fitting f)
         {

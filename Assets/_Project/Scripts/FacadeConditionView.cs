@@ -122,12 +122,53 @@ namespace Greywood
                     _=>"Facade story / old residence notice"};
             }
             var t=DecayPatch(c,mesh,title,anchor,wall,a,bColor,d);
+            DressResidenceHardware(c);
             if(style==FacadeStory.Storefront)
             {
                 var renderer=t.GetComponent<Renderer>();
                 c.facadeSign=new FacadeSignRig{root=t,renderer=renderer,mats=renderer.sharedMaterials,
                     panel=h.Find(Fixture.Panel),generator=h.Find(Fixture.Generator)};
             }
+        }
+        void DressResidenceHardware(Chunk c)
+        {
+            if(!FacadeConditionPlanner.TryResidenceHardware(c.parcel,out int index,out float x,out int number))return;
+            var wall=c.walls[index];var renderers=wall.GetComponentsInChildren<Renderer>();
+            if(renderers.Length==0)return;
+            Bounds bounds=renderers[0].bounds;for(int i=1;i<renderers.Length;i++)bounds.Encapsulate(renderers[i].bounds);
+            var mesh=new DecayMesh();
+            void Rect(float x0,float y0,float x1,float y1,int material,float depth)
+                =>mesh.Quad(new Vector3(x0,y0,-depth),new Vector3(x1,y0,-depth),
+                    new Vector3(x1,y1,-depth),new Vector3(x0,y1,-depth),material);
+            // Number plate, weathered metal edging, exposed screws, letter slot
+            // and inert old doorbell; one bounded render-only wall patch.
+            Rect(-.235f,.01f,.235f,.22f,0,.002f);
+            Rect(-.218f,.027f,.218f,.204f,1,.005f);
+            Rect(-.205f,.035f,-.186f,.054f,2,.008f);Rect(.186f,.177f,.205f,.196f,2,.008f);
+            string Digits(char d)=>d switch {
+                '0'=>"111101101101111",'1'=>"010110010010111",'2'=>"110001111100111",
+                '3'=>"111001111001111",'4'=>"101101111001001",'5'=>"111100111001111",
+                '6'=>"111100111101111",'7'=>"111001010010010",'8'=>"111101111101111",
+                '9'=>"111101111001111",_=>"000000000000000"};
+            string text=number.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            const float cell=.029f;float start=-(text.Length*4-1)*cell*.5f;
+            for(int i=0;i<text.Length;i++)
+            {
+                string bits=Digits(text[i]);
+                for(int row=0;row<5;row++)for(int col=0;col<3;col++)if(bits[row*3+col]=='1')
+                {
+                    float px=start+(i*4+col)*cell,py=.17f-row*.027f;
+                    Rect(px,py-.023f,px+cell*.86f,py,0,.009f);
+                }
+            }
+            Rect(-.17f,-.16f,.17f,-.065f,0,.002f);
+            Rect(-.144f,-.143f,.144f,-.084f,2,.006f);
+            Rect(-.132f,-.113f,.132f,-.093f,0,.010f);
+            Rect(.172f,-.25f,.231f,-.159f,2,.002f);
+            Rect(.183f,-.224f,.220f,-.185f,1,.007f);
+            int palette=c.parcel.id%3;
+            DecayPatch(c,mesh,"Residence / address and door hardware",new Vector3(x,c.parcel.Elevation+1.38f,bounds.min.z-.018f),wall,
+                0x353a35,palette==0?0xc1bb99:palette==1?0xadaf9b:0xbba27d,0x766c59);
         }
         void UpdateFacadeStory(Chunk c)
         {

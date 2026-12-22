@@ -3,6 +3,21 @@ using Greywood;
 using NUnit.Framework;
 public sealed class FacadeConditionTests
 {
+    [Test] public void AddressesUseUniqueStableRealResidentialFrontWallPositions()
+    {
+        var numberSet=new HashSet<int>();int count=0;
+        foreach(var h in County.Generate())
+        {
+            if(!FacadeConditionPlanner.TryResidenceHardware(h,out int index,out float x,out int number))continue;
+            count++;Assert.True(numberSet.Add(number));Assert.AreEqual(100+h.id,number);
+            Assert.True(h.plan<=Plan.Flat||h.plan==Plan.Cabin);Assert.IsNull(h.below);
+            var b=h.walls[index];var door=h.Find(Fixture.Door);
+            Assert.That(System.Math.Abs(x-b.x)+.24f,Is.LessThanOrEqualTo(b.w*.5f));
+            Assert.That(System.Math.Abs(x-door.x),Is.GreaterThanOrEqualTo(.76f));
+            Assert.That(System.Math.Abs(b.z-door.z),Is.LessThanOrEqualTo(.22f));
+        }
+        Assert.Greater(count,40);
+    }
     [Test] public void ActualExteriorPaneFrostRequiresClosedIntactGlassAndRealWeather()
     {
         var g=new Expedition{day=CountySeasonChecks.FrostDay(),minutes=325};var w=g.ByKey(19).Find(Fixture.Window);

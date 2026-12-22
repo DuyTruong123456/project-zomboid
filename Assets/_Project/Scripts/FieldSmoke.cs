@@ -5093,7 +5093,13 @@ namespace Greywood
                 var h=g.ByKey(19);var w=h.Find(Fixture.Window);g.X=g.CameraX=h.x;g.Z=g.CameraZ=h.z-h.d-1.15f;g.Refresh(true);g.Travel(0);Enter(g);zoom=4.8f;
                 void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Present();}
                 yield return Capture("AshFacadeNotice",.12f);
-                Require(chunks.TryGetValue(19,out var c)&&c.decay!=null&&c.decay.roots.Exists(t=>t&&t.name=="Facade story / torn evacuation notice"),"actual rendered Ash facade notice");Stand(w.X,w.Z-1.02f);yield return Capture("FacadePaneHealthy",.12f);var prop=c.props.Find(q=>q.o==w);var rig=prop?.passageCondition;Require(rig!=null,"actual supported window exterior");
+                Require(chunks.TryGetValue(19,out var c)&&c.decay!=null&&c.decay.roots.Exists(t=>t&&t.name=="Facade story / torn evacuation notice"),"actual rendered Ash facade notice");
+                var hardware=c.decay.roots.Find(t=>t&&t.name=="Residence / address and door hardware");
+                bool hardwareMapped=FacadeConditionPlanner.TryResidenceHardware(h,out _,out float hardwareX,out var address);
+                Require(hardware&&hardware.GetComponent<MeshFilter>().sharedMesh.vertexCount>20&&!hardware.GetComponent<Collider>()&&
+                    hardwareMapped&&address==119,"actual unique grounded exterior address and inert door hardware");
+                Stand(hardwareX,h.z-h.d-1.2f);zoom=3.3f;yield return Capture("ResidenceAddressHardware",.12f);zoom=4.8f;
+                Stand(w.X,w.Z-1.02f);yield return Capture("FacadePaneHealthy",.12f);var prop=c.props.Find(q=>q.o==w);var rig=prop?.passageCondition;Require(rig!=null,"actual supported window exterior");
                 Require(rig.panelTier==0&&rig.remnant==null&&!prop.board.gameObject.activeSelf,"healthy passage state");
                 w.state.condition=55;Present();yield return Capture("FacadePaneDamage",.12f);Require(rig.panelTier==2,"controlled real state tier");
                 g.bag.Add(Item.Wood,2);g.Act(w,"Board");w.state.barricadeIntegrity=20;Present();yield return Capture("FacadeBoardDamaged",.12f);
