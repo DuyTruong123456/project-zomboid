@@ -88,6 +88,7 @@ namespace Greywood
         }
         void OnGUI()
         {
+            if(quitInProgress)return;
             label??=new GUIStyle(GUI.skin.label){fontStyle=FontStyle.Bold,padding=new RectOffset(),richText=false,clipping=TextClipping.Clip};
             entry??=new GUIStyle(GUI.skin.textField){fontSize=21,alignment=TextAnchor.MiddleLeft};
             if(prefs.vi && !vietnameseFont)vietnameseFont=Resources.Load<Font>("Fonts/Inter-Regular");

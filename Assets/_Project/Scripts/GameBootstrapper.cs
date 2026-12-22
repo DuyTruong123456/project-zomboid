@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.InputSystem;
@@ -46,6 +47,7 @@ namespace Greywood
             InitUI();
             if(!Application.isEditor)game.minutes=1100;
             Present();
+            if(Application.platform==RuntimePlatform.OSXPlayer)Application.wantsToQuit+=AllowMacQuit;
         }
 
         void Present()
@@ -123,8 +125,83 @@ namespace Greywood
                 ScreenMode.New or ScreenMode.Load or ScreenMode.Death=>ScreenMode.Menu,
                 ScreenMode.Play=>ScreenMode.Pause,_=>ScreenMode.Play});
         }
-        void OnApplicationPause(bool paused) { if(paused){ResetInput();if(mode==ScreenMode.Settings)ApplyPreferences();if(Running)Save();} }
-        void OnApplicationQuit() { if(mode==ScreenMode.Settings)ApplyPreferences();if(Running) Save(); }
+        bool quitInProgress,finalQuitAllowed,quitPersisted,graphicsDrained;
+        int requestedExitCode;
+        void PersistExitState()
+        {
+            if(quitPersisted)return;
+            if(mode==ScreenMode.Settings)ApplyPreferences();
+            if(Running)Save();
+            quitPersisted=true;
+        }
+        void OnApplicationPause(bool paused) { if(paused&&!quitInProgress){ResetInput();if(mode==ScreenMode.Settings)ApplyPreferences();if(Running)Save();} }
+        void OnApplicationQuit()=>PersistExitState();
+        bool AllowMacQuit()
+        {
+            if(finalQuitAllowed)return true;
+            RequestOrderlyExit();return false;
+        }
+        void RequestOrderlyExit(int exitCode=0)
+        {
+            if(Application.platform!=RuntimePlatform.OSXPlayer){Application.Quit(exitCode);return;}
+            if(quitInProgress){if(exitCode!=0)requestedExitCode=exitCode;return;}
+            quitInProgress=true;requestedExitCode=exitCode;
+            // A final screenshot may have just queued destruction of its
+            // texture. Stop inputs, new renders and portrait coroutines;
+            // let actual queued GPU work finish before releasing world assets.
+            StopAllCoroutines();
+            StartCoroutine(OrderlyMacExit());
+        }
+        IEnumerator DrainGraphics(string phase)
+        {
+            graphicsDrained=false;
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            if(SystemInfo.supportsGraphicsFence)
+            {
+                GraphicsFence fence=default;bool created=false;
+                try
+                {
+                    fence=Graphics.CreateGraphicsFence(GraphicsFenceType.AsyncQueueSynchronisation,SynchronisationStageFlags.AllGPUOperations);
+                    created=true;
+                }
+                catch(System.Exception e){Debug.LogWarning("Greywood graphics fence "+phase+": "+e.Message);}
+                if(created)
+                {
+                    float deadline=Time.realtimeSinceStartup+1.25f;
+                    while(Time.realtimeSinceStartup<deadline)
+                    {
+                        try{graphicsDrained=fence.passed;}
+                        catch(System.Exception e){Debug.LogWarning("Greywood graphics fence read "+phase+": "+e.Message);break;}
+                        if(graphicsDrained)break;
+                        yield return null;
+                    }
+                }
+            }
+            if(!graphicsDrained)Debug.LogWarning("Greywood render drain not confirmed: "+phase);
+            // Always leave a few actual frames for deferred Unity destruction.
+            yield return null;yield return null;
+        }
+        IEnumerator OrderlyMacExit()
+        {
+            // The ordinary save/settings behavior remains exactly once and
+            // happens while world and UI resources are still available.
+            PersistExitState();
+            // Do not render another camera or IMGUI frame once quitting.
+            foreach(var camera in Camera.allCameras)if(camera)camera.enabled=false;
+            yield return DrainGraphics("before resource release");
+            bool releasedEarly=graphicsDrained;
+            if(releasedEarly)
+            {
+                ReleaseWorldResources();
+                yield return DrainGraphics("after resource release");
+            }
+            // Avoid forcing or suppressing crash reporting; the normal Unity
+            // process shutdown still runs and its real exit code is checked.
+            yield return new WaitForSecondsRealtime(.18f);
+            Debug.Log("Greywood orderly exit code="+requestedExitCode+" earlyRelease="+releasedEarly+" finalGpuDrain="+graphicsDrained);
+            finalQuitAllowed=true;Application.Quit(requestedExitCode);
+        }
         bool swingPending;
         float cycleLength=.38f;
         float Swing=>attackTime/Mathf.Max(.001f,cycleLength);
@@ -203,6 +280,7 @@ namespace Greywood
         }
         void Update()
         {
+            if(quitInProgress)return;
             Measure();var keys=smokeKeyboard??Keyboard.current;controls.Read(keys);
             sounds.Tick(inRun && mode!=ScreenMode.Play,inRun);
             if(!Running){clock+=Time.deltaTime;Present();}
