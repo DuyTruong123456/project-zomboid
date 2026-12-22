@@ -5648,6 +5648,7 @@ namespace Greywood
             if(forestWildlifeSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Forest wildlife smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
+                try{FootstepSurfaceChecks.DeerHerdRegroupChecks();}catch(System.Exception ex){Require(false,ex.Message);}
                 var g=new Expedition{scares=true,silence=999,minutes=740,X=-124,Z=73,CameraX=-124,CameraZ=73};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.Refresh(true);g.Travel(0);
                 g.enemies.RemoveAll(e=>!e.wildDeer);Require(g.enemies.Count==3&&g.surveyed.Contains(Expedition.WildlifeEncounter),"three finite forest deer");

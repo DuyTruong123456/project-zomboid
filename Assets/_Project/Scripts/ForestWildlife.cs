@@ -53,8 +53,34 @@ namespace Greywood
                 StartWildFear(e,x,z,radius>=14?9:4.5f);
             return true;
         }
+        // A calm separated animal can rejoin a visible, living herd member.
+        // Never override fear, pull toward a corpse, or cross the physical map.
+        bool WildRegroupGoal(Infected e)
+        {
+            Infected peer=null;float nearest=18;
+            foreach(var other in enemies)
+            {
+                if(other==e||!other.wildDeer||other.hp<=0||other.wildFear>0||other.level!=e.level)continue;
+                float gap=Distance(e.x,e.z,other.x,other.z);
+                if(gap>=nearest||!Clear(e.x,e.z,other.x,other.z))continue;
+                nearest=gap;peer=other;
+            }
+            if(peer==null||nearest<=6.5f)return false;
+            double toward=Math.Atan2(peer.z-e.z,peer.x-e.x);
+            for(int i=0;i<9;i++)
+            {
+                int turn=i==0?0:(i%2==0?-1:1)*((i+1)/2);
+                double a=toward+turn*.24;
+                float x=e.x+2.7f*(float)Math.Cos(a),z=e.z+2.7f*(float)Math.Sin(a);
+                if(Distance(x,z,peer.x,peer.z)>nearest-1f||!WildSafe(x,z)||
+                    !Clear(e.x,e.z,x,z,movement:true,padding:.22f))continue;
+                e.wildGoalX=x;e.wildGoalZ=z;return true;
+            }
+            return false;
+        }
         void WildGoal(Infected e,bool flee)
         {
+            if(!flee&&WildRegroupGoal(e))return;
             float dx=e.x-e.wildFearX,dz=e.z-e.wildFearZ;
             double baseAngle=flee?Math.Atan2(dz,dx):e.id*2.399963+WildlifeNow*.023+e.phase;
             for(int i=0;i<13;i++)

@@ -120,6 +120,46 @@ namespace Greywood
             Need(g.deerTracks.Count==0,"dry ordinary earth does not fabricate visible trail");
             Console.WriteLine("Wild deer hoof trails: actual accepted wet forest locomotion, bounded separate physical marks, rain fading, expiration and dry ground exclusion passed");
         }
+        public static void DeerHerdRegroupChecks()
+        {
+            var g=new Expedition{scares=true,silence=999,minutes=740,X=-124,Z=73,CameraX=-124,CameraZ=73};
+            g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
+            g.Refresh(true);g.Travel(0);g.enemies.RemoveAll(e=>!e.wildDeer);
+            Need(g.enemies.Count==3,"actual resident forest herd");
+            var a=g.enemies[0];var b=g.enemies[1];var c=g.enemies[2];
+            // Isolate a quiet pair in the actual forest; the third remains a
+            // real but deceased herd member, never a regroup target.
+            c.hp=0;c.wildDeathTime=g.WildlifeNow;
+            // Find a real separated, visible approach on the authored woodland.
+            bool found=false;
+            for(float x=-139;x<=-129&&!found;x+=.5f)for(float z=73;z<=84&&!found;z+=.5f)
+            {
+                if(g.Range(x,z)<8||!g.Clear(x,z,x,z,movement:true)||g.PondWet(x,z)||g.PondMud(x,z)||
+                   Foxglove.HutZone(x,z)||g.ByKey(Reedwater.Cabin)?.Contains(x,z)==true)continue;
+                for(int i=0;i<16&&!found;i++)
+                {
+                    double angle=i*Math.PI/8;
+                    float px=x+8*(float)Math.Cos(angle),pz=z+8*(float)Math.Sin(angle);
+                    if(px< -145||px> -118||pz<70||pz>87||g.Range(px,pz)<8||g.Range(px,pz)>22||
+                       !g.Clear(px,pz,px,pz,movement:true)||g.PondWet(px,pz)||g.PondMud(px,pz)||Foxglove.HutZone(px,pz)||
+                       g.ByKey(Reedwater.Cabin)?.Contains(px,pz)==true||!g.Clear(x,z,px,pz)||
+                       !g.Clear(x,z,x+2.7f*(float)Math.Cos(angle),z+2.7f*(float)Math.Sin(angle),movement:true,padding:.22f))continue;
+                    a.x=a.wildGoalX=x;a.z=a.wildGoalZ=z;b.x=b.wildGoalX=px;b.z=b.wildGoalZ=pz;
+                    found=true;
+                }
+            }
+            Need(found,"real forest line of approach for separated deer");
+            a.wildPause=0;b.wildPause=10;c.x=a.x-1;c.z=a.z;
+            float before=Expedition.Distance(a.x,a.z,b.x,b.z);
+            for(int i=0;i<64;i++)g.Think(.05f,true);
+            Need(a.wildFear==0&&Expedition.Distance(a.x,a.z,b.x,b.z)<before-1.7f&&g.Clear(a.x,a.z,a.x,a.z,movement:true),
+                "calm deer physically closes the herd gap through actual terrain");
+            Need(c.hp==0&&g.enemies.Count==3&&g.kills==0,"no revival, new animal or combat reward");
+            // Real noise must still interrupt the social behavior immediately.
+            g.Noise(a.x,a.z,28,"rustle");g.Think(.05f,true);
+            Need(a.wildFear>0&&b.wildFear>0,"real audible fear overrides calm regrouping");
+            Console.WriteLine("Forest herd: real separated deer regroup movement, corpse exclusion, unchanged actor counts, and noise interruption passed");
+        }
         public static Expedition InfectedTrail()
         {
             var g=At(-90,49,450);var e=new Infected(9934,g.X+4,g.Z){intent=Intent.Hunt,memory=30,tx=g.X,tz=g.Z};
@@ -162,7 +202,7 @@ namespace Greywood
         public static void Run()
         {
             GrimeChecks();
-            FrostChecks();FrostPrintChecks();MudChecks();DeerTrackChecks();InfectedTrackChecks();
+            FrostChecks();FrostPrintChecks();MudChecks();DeerTrackChecks();DeerHerdRegroupChecks();InfectedTrackChecks();
             var g=At(8,10);Need(g.CurrentFootGround==FootGround.Pavement&&OneStep(g)=="step","actual dry road keeps base cue");
             g=At(-90,49);Need(g.CurrentFootGround==FootGround.Grass&&OneStep(g)=="stepGrass","actual soft outdoor ground");
             g=At(8,10,450);Need(g.CurrentFootGround==FootGround.WetPavement&&OneStep(g)=="stepWet","actual rain on roadway");

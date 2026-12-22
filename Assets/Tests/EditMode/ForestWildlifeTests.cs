@@ -23,6 +23,7 @@ public class ForestWildlifeTests
         try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(n,copy.deerTracks.Count);Assert.AreEqual(g.deerTracks[0].x,copy.deerTracks[0].x,.001f);}
         finally{if(File.Exists(path))File.Delete(path);}
     }
+    [Test] public void CalmSeparatedDeerRegroupThroughRealWoodland(){FootstepSurfaceChecks.DeerHerdRegroupChecks();}
     [Test] public void HerdSpawnsOnceAndRealMovementRespondsToNoiseWithoutHuntingPlayer()
     {
         var g=Setup();var deer=g.enemies[0];float x=deer.x,z=deer.z;
