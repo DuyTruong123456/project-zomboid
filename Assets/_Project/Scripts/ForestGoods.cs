@@ -156,7 +156,7 @@ namespace Greywood
                 return f.Herb?(ForestGoods.Yield(f,CalendarDate.Season)==1?"E   Gather sparse forest herbs":"E   Gather forest herbs"):"E   Recover trail boards";
             }
         }
-        void StartForestUse(int i)
+        void StartForestUse(int i,bool bait=false)
         {
             if(Combat || grab>0 || searching!=null){Tell("Lose pursuers first");return;}
             if(i==AlderbreakPaperMap.Task){StartAlderCache();return;}
@@ -177,7 +177,7 @@ namespace Greywood
             {
                 if(!fishingRig){Tell("Craft a fishing rig at the shelter");return;}
                 if(FishRemaining<=0){Tell("Fish scarce • try tomorrow");return;}
-                forestTotal=(Dusk?4.8f:Raining?5.5f:6.2f)*PondFishingMultiplier*SeasonalFishingTime;
+                forestTotal=(Dusk?4.8f:Raining?5.5f:6.2f)*PondFishingMultiplier*SeasonalFishingTime*(bait?.78f:1);
             }
             else if(i==ForestGoods.WaterTask)
             {

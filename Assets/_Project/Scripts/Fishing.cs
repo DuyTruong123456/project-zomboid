@@ -58,6 +58,13 @@ namespace Greywood
             if(fishDay!=day){fishDay=day;fishCaught=0;}
             fishCaught=Math.Max(0,Math.Min(2,fishCaught));
         }
+        public bool CanBaitFish=>!ForestBusy&&ForestNear()==ForestGoods.FishTask&&fishingRig&&FishRemaining>0&&!Combat&&grab==0&&searching==null&&health>0&&bag.Count(Item.Apple)>bag.FreshAppleCount(MealNow);
+        public string CastBaitedLine()
+        {
+            if(ForestBusy||ForestNear()!=ForestGoods.FishTask||!fishingRig||FishRemaining<=0||Combat||grab>0||searching!=null||health<=0)return "Approach the fishing spot with a rig and remaining quota";
+            if(!CanBaitFish||!bag.Take(Item.Apple))return "Need one stale apple for bait";
+            StartForestUse(ForestGoods.FishTask,true);return "Baited cast started";
+        }
         void LandFish()
         {
             if(FishRemaining<=0){Tell("Fish scarce • try tomorrow");return;}

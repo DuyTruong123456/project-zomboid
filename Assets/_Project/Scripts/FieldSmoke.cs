@@ -6092,7 +6092,12 @@ namespace Greywood
                 var oven=g.shelter.Find(Fixture.Microwave);Stand(oven.X,oven.Z+.67f);g.Act(oven,"Cook fish");
                 Require(g.bag.Count(Item.Ration)==1&&g.bag.Count(Item.Fish)==0,"powered oven cooked actual catch");
                 yield return Capture("FishCooked",.18f);
-                Debug.Log("Fishing smoke PASS: actual E cast, rod and float, raw fish icon and prefab, cooking");
+                var bait=new Expedition{scares=false,silence=999,minutes=750,fishingRig=true};bait.enemies.Clear();bait.X=bait.CameraX=ForestGoods.FishX;bait.Z=bait.CameraZ=ForestGoods.FishZ;bait.Refresh(true);bait.Travel(0);bait.Plant();bait.bag.AddApple(bait.MealNow-1);bait.bag.AddApple(bait.MealNow+100);Enter(bait);
+                Require(bait.CanBaitFish,"actual local bait option");yield return Capture("FishingStaleBaitOption",.12f);
+                Require(bait.CastBaitedLine()=="Baited cast started"&&bait.bag.Count(Item.Apple)==1&&bait.bag.FreshAppleCount(bait.MealNow)==1,"actual stale bait paid");
+                for(int i=0;i<135&&bait.ForestFishingWork;i++)bait.Step(0,0,false,false,false,.05f);
+                Require(bait.bag.Count(Item.Fish)==1&&bait.FishRemaining==1,"same actual fish quota with bait");
+                Debug.Log("Fishing smoke PASS: actual E cast, rod and float, raw fish icon and prefab, cooking and finite stale bait");
                 inRun=false;Application.Quit();yield break;
             }
             if(railYard)

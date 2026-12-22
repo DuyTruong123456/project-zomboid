@@ -266,6 +266,7 @@ namespace Greywood
                 Panel(new Rect(w/2-143,560,286,44),ink);
                 Text(w/2-140,560,280,hint,18,Gold,44,TextAnchor.MiddleCenter);
                 if(game.ForestBusy)Panel(new Rect(w/2-142,601,284*game.ForestProgress,3),Tint(Green));
+                else if(game.CanBaitFish&&Button(w/2-143,610,286,"Bait cast • 1 stale apple",false,35,14))game.Tell(game.CastBaitedLine());
             }
             if(Mobile && !context)Pads();
             if(!Mobile && prefs.help && !game.camp.people.Exists(p=>p.team || p.escort))

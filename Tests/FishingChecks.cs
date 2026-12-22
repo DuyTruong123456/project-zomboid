@@ -132,8 +132,21 @@ public static class FishingChecks
         g.Advance(25);Need(g.locker.Count(Item.Venison)==1&&g.locker.Count(Item.Ration)==2&&g.locker.FreshVenisonCount(g.MealNow)==0,"hearth leaves stale and prepares two meals");
         Console.WriteLine("Venison freshness: true carcass age, late harvest refusal, exact transfer, cold storage and oven/hearth passed");
     }
+    public static void BaitChecks()
+    {
+        var g=Start();g.fishingRig=true;At(g,ForestGoods.FishX,ForestGoods.FishZ);
+        g.bag.AddApple(g.MealNow+100);Need(!g.CanBaitFish&&g.CastBaitedLine()=="Need one stale apple for bait","fresh fruit cannot be used as waste bait");
+        g.bag.AddApple(g.MealNow-1);Need(g.CanBaitFish&&g.CastBaitedLine()=="Baited cast started"&&g.bag.Count(Item.Apple)==1&&g.bag.FreshAppleCount(g.MealNow)==1,"actual oldest stale portion consumed");
+        Need(g.ForestFishingWork&&g.FishRemaining==2,"casting does not increase quota");
+        g.Step(1,0,false,false,false,.05f);Need(!g.ForestBusy&&g.FishRemaining==2&&g.bag.Count(Item.Apple)==1,"cancelled bait is spent and no quota used");
+        At(g,0,0);g.bag.AddApple(g.MealNow-1);Need(g.CastBaitedLine()=="Approach the fishing spot with a rig and remaining quota"&&g.bag.Count(Item.Apple)==2,"remote cast blocked");
+        At(g,ForestGoods.FishX,ForestGoods.FishZ);Need(g.CastBaitedLine()=="Baited cast started","actual fresh cast");Wait(g);
+        Need(g.FishRemaining==1&&g.bag.Count(Item.Fish)==1&&g.bag.FreshAppleCount(g.MealNow)==1,"finite bait cast lands one actual fish");
+        Console.WriteLine("Fishing bait: actual stale-only finite cast, cancellation, remote guards and unchanged shared quota passed");
+    }
     public static void Run()
     {
+        BaitChecks();
         var g=Start();g.bag.Add(Item.Wood);g.Craft(3);
         Need(!g.fishingRig&&g.bag.Count(Item.Wood)==1,"incomplete crafting doesn't charge");
         g.bag.Add(Item.Cloth);g.bag.Add(Item.Parts);g.Craft(3);
