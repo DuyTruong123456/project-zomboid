@@ -40,6 +40,43 @@ public sealed class InfectedWearSceneTests
         }
         LogAssert.NoUnexpectedReceived();
     }
+    [UnityTest] public IEnumerator SameModelEyewearFollowsRealSkinnedEyesWithoutColliders()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();
+        var art=typeof(GameBootstrapper).GetField("art",Private).GetValue(controller);
+        var type=typeof(GameBootstrapper).GetField("survivor",Private).GetValue(controller).GetType();
+        foreach(string model in new[]{"Walker","WalkerCivilianA","WalkerCivilianB","WalkerCivilianC","Runner","RunnerCivilianA","RunnerCivilianB"})
+        foreach(CivilianEyewear style in Enum.GetValues(typeof(CivilianEyewear)))
+        {
+            int kind=model.StartsWith("Runner")?2:1;
+            int id=InfectedAppearance.EyewearIdFor(kind,model,style);Assert.Greater(id,0);
+            var actor=Activator.CreateInstance(type,new object[]{art,kind,id,false,false,InfectedVariant.Classic});
+            Assert.AreEqual(model,type.GetProperty("VisualModel").GetValue(actor));Assert.AreEqual(style,type.GetProperty("EyewearStyle").GetValue(actor),model);
+            var root=(Transform)type.GetField("root",Private).GetValue(actor);
+            var frame=root.GetComponentsInChildren<MeshFilter>(true).SingleOrDefault(m=>m.name.StartsWith("Civilian eyewear / "));
+            if(style==CivilianEyewear.None)Assert.IsTrue(frame==null);
+            else
+            {
+                Assert.NotNull(frame);Assert.AreEqual("head",frame.transform.parent.name);Assert.IsNull(frame.GetComponent<Collider>());
+                var mesh=frame.sharedMesh;
+                Assert.That(mesh.vertexCount,Is.InRange(184,224));
+                var points=mesh.vertices.Select(v=>frame.transform.TransformPoint(v)).ToArray();
+                var r=root.GetComponentsInChildren<SkinnedMeshRenderer>(true).Single(v=>v.name=="Eyes");
+                var baked=new Mesh();r.BakeMesh(baked);var eyes=baked.vertices.Select(v=>r.transform.TransformPoint(v)).ToArray();Object.Destroy(baked);
+                float width=points.Max(v=>v.x)-points.Min(v=>v.x);
+                Assert.That(width,Is.InRange(.06f,.27f),model);
+                float eyeY=(eyes.Min(v=>v.y)+eyes.Max(v=>v.y))*.5f;
+                Assert.That(Mathf.Abs((points.Min(v=>v.y)+points.Max(v=>v.y))*.5f-eyeY),Is.LessThan(.02f),model);
+                Assert.Greater(points.Max(v=>v.z),eyes.Max(v=>v.z),model);
+                var pre=frame.transform.localPosition;
+                frame.transform.parent.Rotate(0,30,0,Space.Self);
+                Assert.AreEqual(pre,frame.transform.localPosition);
+            }
+            type.GetMethod("Release").Invoke(actor,null);yield return null;Assert.True(root==null);
+        }
+        LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualRigsHaveBoundedRenderOnlyTrimAndIndividualMaterialBlocks()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

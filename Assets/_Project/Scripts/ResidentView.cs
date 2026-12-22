@@ -175,7 +175,7 @@ namespace Greywood
             }
             if(variant!=InfectedVariant.Classic)
                 wildHat=WildOutfit(art,id,variant);
-            if(type!=0){DressInfected(art,id,armored,firefighter,variant);DressCivilianHead(art,id);}
+            if(type!=0){DressInfected(art,id,armored,firefighter,variant);DressCivilianHead(art,id);DressCivilianEyes(art,id);}
             restHead=Quaternion.Inverse(root.rotation)*head.rotation;
             restSpine=Quaternion.Inverse(root.rotation)*spine.rotation;
             if(armored || firefighter)
@@ -386,7 +386,7 @@ namespace Greywood
         public InfectedPosture VisualPosture=>InfectedPostureAppearance.Profile(Identity);
         public InfectedPosturePose AppliedPosture{get;private set;}
         public int Type=>kind;
-        public void Release(){ReleasePlayerDressing();ClearTrauma();if(civilianHeadwearMesh)Object.Destroy(civilianHeadwearMesh);if(root)Object.Destroy(root.gameObject);}
+        public void Release(){ReleasePlayerDressing();ClearTrauma();if(civilianHeadwearMesh)Object.Destroy(civilianHeadwearMesh);if(civilianEyewearMesh)Object.Destroy(civilianEyewearMesh);if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
         public void Cull(float dt){Hide();AdvanceTrauma(dt,false);}
         public void Reset() { AppliedShelterPose=default;ShelterPoseWeight=0;PlayerExhaustionWeight=PlayerLegLimpWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);ClearPlayerDressing();ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
@@ -401,6 +401,7 @@ namespace Greywood
             if(officerHelmet && infected!=null)officerHelmet.gameObject.SetActive((infected.missing&16)==0);
             if(wildHat && infected!=null)wildHat.gameObject.SetActive((infected.missing&16)==0);
             if(civilianHeadwear&&infected!=null)civilianHeadwear.gameObject.SetActive((infected.missing&16)==0);
+            if(civilianEyewear&&infected!=null)civilianEyewear.gameObject.SetActive((infected.missing&16)==0);
             if(infected!=null && Trauma(infected,pos,world,dt))return;
             var delta=initialized?pos-previous:Vector3.zero;
             previous=pos; initialized=true;

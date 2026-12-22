@@ -578,6 +578,29 @@ namespace Greywood
                     Require(mesh&&mesh.transform.parent.name=="head"&&mesh.GetComponent<Collider>()==null&&mesh.GetComponent<Renderer>().bounds.size.x>.16f,"real fitted headwear has actual bounded visible render geometry");
                 }
                 yield return Capture("SameWalkerFittedHeadwear",.18f);
+                g.enemies.Clear();
+                foreach(CivilianEyewear style in System.Enum.GetValues(typeof(CivilianEyewear)))
+                {
+                    int id=InfectedAppearance.EyewearIdFor(1,"Walker",style);bool placed=false;
+                    for(int i=0;i<48&&!placed;i++)
+                    {
+                        float x=g.X+(i%4-1.5f)*1.25f,z=g.Z+1.6f+(i/4)*1.3f;
+                        if(g.Range(x,z)<1.2f||g.obstacles.Exists(q=>q.Overlaps(x,z))||!g.Clear(g.X,g.Z,x,z)||g.enemies.Exists(q=>Expedition.Distance(x,z,q.x,q.z)<1.0f))continue;
+                        g.enemies.Add(new Infected(id,x,z){stagger=120,intent=Intent.Investigate,tx=g.X,tz=g.Z});placed=true;
+                    }
+                    Require(id>0&&placed,"real clear road for fitted eyewear "+style);
+                }
+                Enter(g);zoom=2.85f;g.CameraX=g.X;g.CameraZ=g.Z+1.65f;Present();g.noticeTime=g.eventTime=0;
+                foreach(var e in g.enemies)
+                {
+                    var actor=walkers[g.enemies.IndexOf(e)];var style=InfectedAppearance.Eyewear(InfectedAttire.Civilian,e.id,1);
+                    Require(actor!=null&&actor.VisualModel=="Walker"&&actor.EyewearStyle==style&&e.hp==65,"actual same-model fitted eyewear");
+                    var go=GameObject.Find("Infected "+e.id);
+                    var mesh=System.Array.Find(go.GetComponentsInChildren<MeshFilter>(true),m=>m.name.StartsWith("Civilian eyewear / "));
+                    Require(style==CivilianEyewear.None?mesh==null:mesh&&mesh.transform.parent.name=="head"&&mesh.GetComponent<Collider>()==null&&mesh.sharedMesh.vertexCount<=224,"bounded physical frame geometry");
+                }
+                yield return Capture("SameWalkerFittedEyewear",.18f);
+
 
                 Debug.Log("Civilian seam smoke PASS: all eight real sewn shapes on same actual Walker body, original stats and one trim");inRun=false;Application.Quit();yield break;
             }

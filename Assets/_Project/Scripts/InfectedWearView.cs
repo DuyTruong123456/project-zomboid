@@ -219,6 +219,98 @@ namespace Greywood
             block.SetColor("_BaseColor",color);block.SetFloat("_Smoothness",.05f);draw.SetPropertyBlock(block,0);
             block.SetColor("_BaseColor",Color.Lerp(color,ColorOfWear(0x383d35),.25f));draw.SetPropertyBlock(block,1);
         }
+        Mesh civilianEyewearMesh;
+        Transform civilianEyewear;
+        public CivilianEyewear EyewearStyle {get;private set;}
+        void DressCivilianEyes(ArtLibrary art,int id)
+        {
+            EyewearStyle=InfectedAppearance.Eyewear(Attire,id,kind);
+            if(EyewearStyle==CivilianEyewear.None)return;
+            // Fit real active skinned eye geometry in the source rest pose.
+            var points=new List<Vector3>();var sample=new Mesh();
+            foreach(var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!r.enabled||!r.gameObject.activeInHierarchy||r.name!="Eyes")continue;
+                r.BakeMesh(sample);
+                foreach(var v in sample.vertices)points.Add(r.transform.TransformPoint(v));
+            }
+            if(points.Count==0){Object.Destroy(sample);EyewearStyle=CivilianEyewear.None;return;}
+            float minX=float.PositiveInfinity,maxX=float.NegativeInfinity;
+            foreach(var v in points){minX=Mathf.Min(minX,v.x);maxX=Mathf.Max(maxX,v.x);}
+            float mid=(minX+maxX)*.5f;var bounds=new Bounds[2];var ready=new bool[2];
+            foreach(var v in points)
+            {
+                int i=v.x<mid?0:1;
+                if(!ready[i]){bounds[i]=new Bounds(v,Vector3.zero);ready[i]=true;}else bounds[i].Encapsulate(v);
+            }
+            if(!ready[0]||!ready[1]){Object.Destroy(sample);EyewearStyle=CivilianEyewear.None;return;}
+            float gap=bounds[1].center.x-bounds[0].center.x;
+            if(gap<.035f*size||gap>.13f*size){Object.Destroy(sample);EyewearStyle=CivilianEyewear.None;return;}
+            float y=(bounds[0].center.y+bounds[1].center.y)*.5f;
+            float front=Mathf.Max(bounds[0].max.z,bounds[1].max.z)+.009f*size;
+            // Bridge clears the real facial surface in the eye-height band.
+            float bridgeY=y+.005f*size,bridgeZ=front;
+            foreach(var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!r.enabled||!r.gameObject.activeInHierarchy||r.name!="Body")continue;
+                r.BakeMesh(sample);
+                foreach(var raw in sample.vertices)
+                {
+                    var v=r.transform.TransformPoint(raw);
+                    if(Mathf.Abs(v.x-mid)<gap*.20f&&Mathf.Abs(v.y-bridgeY)<.007f*size)
+                        bridgeZ=Mathf.Max(bridgeZ,v.z+.004f*size);
+                }
+            }
+            Object.Destroy(sample);
+            var verts=new List<Vector3>();var uv=new List<Vector2>();var tris=new List<int>();
+            void Segment(Vector3 a,Vector3 b,float thick)
+            {
+                Vector3 d=b-a;if(d.sqrMagnitude<.00000001f)return;
+                Vector3 side=Vector3.Cross(d.normalized,Vector3.forward);
+                if(side.sqrMagnitude<.01f)side=Vector3.right;else side.Normalize();
+                Vector3 normal=Vector3.Cross(d.normalized,side).normalized;
+                side*=thick*.5f;normal*=thick*.5f;
+                int start=verts.Count;
+                foreach(var p in new[]{a,b})foreach(var v in new[]{p-side-normal,p+side-normal,p+side+normal,p-side+normal})
+                {verts.Add(head.InverseTransformPoint(v));uv.Add(Vector2.zero);}
+                int[] ix={0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,1,2,6,1,6,5,2,3,7,2,7,6,3,0,4,3,4,7};
+                foreach(int i in ix)tris.Add(start+i);
+            }
+            float width=gap*.43f,height=gap*.29f,thick=.0045f*size;
+            for(int i=0;i<2;i++)
+            {
+                const int sides=12;
+                Vector3 At(int n)
+                {
+                    float angle=n*2*Mathf.PI/sides;
+                    float c=Mathf.Cos(angle),s=Mathf.Sin(angle);
+                    if(EyewearStyle==CivilianEyewear.Rectangular)
+                    {c=Mathf.Sign(c)*Mathf.Pow(Mathf.Abs(c),.48f);s=Mathf.Sign(s)*Mathf.Pow(Mathf.Abs(s),.48f);}
+                    return new Vector3(bounds[i].center.x+width*c,y+height*s,front);
+                }
+                for(int n=0;n<sides;n++)
+                {
+                    if(EyewearStyle==CivilianEyewear.Broken&&i==1&&n is 0 or 1 or 2)continue;
+                    Segment(At(n),At(n+1),thick);
+                }
+                if(EyewearStyle!=CivilianEyewear.Broken||i==0)
+                {
+                    Vector3 a=At(i==0?6:0);
+                    Segment(a,a+new Vector3((i==0?-1:1)*.004f*size,0,-.058f*size),thick);
+                }
+            }
+            var nose=new Vector3(mid,bridgeY,bridgeZ);
+            Segment(new Vector3(bounds[0].center.x+width,y,front),nose,thick);
+            Segment(nose,new Vector3(bounds[1].center.x-width,y,front),thick);
+            civilianEyewearMesh=new Mesh{name="Fitted individual civilian "+EyewearStyle};
+            civilianEyewearMesh.SetVertices(verts);civilianEyewearMesh.SetUVs(0,uv);civilianEyewearMesh.SetTriangles(tris,0);
+            civilianEyewearMesh.RecalculateNormals();civilianEyewearMesh.RecalculateBounds();
+            var obj=new GameObject("Civilian eyewear / "+EyewearStyle);civilianEyewear=obj.transform;civilianEyewear.SetParent(head,false);
+            obj.AddComponent<MeshFilter>().sharedMesh=civilianEyewearMesh;
+            var draw=obj.AddComponent<MeshRenderer>();draw.sharedMaterial=art.BaseFinish;draw.shadowCastingMode=ShadowCastingMode.Off;
+            var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",ColorOfWear(InfectedAppearance.EyewearTint(id)));
+            block.SetFloat("_Smoothness",.20f);draw.SetPropertyBlock(block);
+        }
         static Color ColorOfWear(int hex)=>new Color32((byte)(hex>>16),(byte)(hex>>8),(byte)hex,255);
     }
 }

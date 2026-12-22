@@ -80,6 +80,20 @@ namespace Greywood
                 int id=InfectedAppearance.HeadwearIdFor(1,"Walker",style);
                 Need(id>0&&InfectedModelAppearance.Desired(1,id)=="Walker"&&InfectedAppearance.Headwear(InfectedAttire.Civilian,id,1)==style,"exact same model across actual headwear variants");
             }
+            var frames=new HashSet<CivilianEyewear>();int glasses=0;
+            for(int id=100;id<1100;id++)
+            {
+                var style=InfectedAppearance.Eyewear(InfectedAttire.Civilian,id,1);
+                if(style!=CivilianEyewear.None){glasses++;frames.Add(style);}
+                Need(InfectedAppearance.Eyewear(InfectedAttire.Military,id,1)==CivilianEyewear.None&&
+                    InfectedAppearance.Eyewear(InfectedAttire.Civilian,id,4)==CivilianEyewear.None,"special and crawling exclusion");
+            }
+            Need(glasses>150&&glasses<250&&frames.Count==3,"bounded independently varied three eyewear styles");
+            foreach(CivilianEyewear style in Enum.GetValues(typeof(CivilianEyewear)))
+            {
+                int id=InfectedAppearance.EyewearIdFor(1,"Walker",style);
+                Need(id>0&&InfectedModelAppearance.Desired(1,id)=="Walker"&&InfectedAppearance.Eyewear(InfectedAttire.Civilian,id,1)==style,"actual same model across eyewear");
+            }
             foreach(int id in new[]{16550,16552,16553,16555})
                 Need(InfectedAppearance.Attire(id,false,false,InfectedVariant.Classic)==InfectedAttire.Military,"actual authored former service role");
             Need(InfectedAppearance.Attire(16551,false,false,InfectedVariant.Listener)==InfectedAttire.Listener&&
