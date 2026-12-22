@@ -6,6 +6,18 @@ using UnityEngine;
 public sealed class BloodTraceTests
 {
     [Test] public void ActualShortLivedBleedingTraces()=>BloodTraceChecks.Run();
+    [Test] public void CombatContactEventsAreNotPersistedOrReplayed()
+    {
+        var g=BloodTraceChecks.ImpactScene(out var victim);g.Attack(false,0,1,ZoneHit.Torso);Assert.AreEqual(1,g.combatImpacts.Count);
+        int hp=victim.hp;string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.Zero(copy.combatImpacts.Count);Assert.AreEqual(0,copy.combatImpactSerial);
+            Assert.AreEqual(hp,copy.enemies.Find(e=>e.id==victim.id).hp);
+        }
+        finally{File.Delete(path);}
+    }
     [Test] public void SaveRetainsFiniteTraceAndPreviouslyExaminedId()
     {
         var g=BloodTraceChecks.NearbyClue(out var e);g.Think(.05f,true);

@@ -3957,7 +3957,32 @@ namespace Greywood
                 int serial=g.bloodTraceSerial;g.enemies.Clear();int bandages=g.bag.Count(Item.Bandage);g.Consume(Item.Bandage);for(int i=0;i<30;i++)g.Step(1,1,false,false,false,.05f);
                 Require(g.bleeding==0&&g.bag.Count(Item.Bandage)==bandages-1&&g.bloodTraceSerial==serial,"real bandage stops new visible traces");
                 g.Advance(20);Require(g.bloodTraces.Count==0,"real short-lived cues expire");Present();yield return Capture("ExpiredTraceAfterCare",.12f);
-                Debug.Log("Blood trace smoke PASS: actual bleeding footsteps, fair bounded approximate infected investigation, finite care and expiry");inRun=false;Application.Quit();yield break;
+                var hitRun=BloodTraceChecks.ImpactScene(out var target);Enter(hitRun);zoom=2.9f;Present();yield return null;
+                int beforeHealth=target.hp;float startZ=target.z;
+                hitRun.Attack(false,0,1,ZoneHit.Torso);Present();
+                Require(target.hp<beforeHealth&&target.z>startZ&&target.stagger>0&&lastVisibleImpactKind==CombatImpactKind.Melee&&ActiveCombatDrops>0&&
+                    lastVisibleImpactPoint.y>Footing(hitRun.X,hitRun.Z).y+.30f,"actual directional melee contact and blood droplets anchored at animated actor");
+                yield return Capture("ActualMeleeContactBlood",.04f);
+                target.stagger=99;yield return new WaitForSecondsRealtime(.68f);Present();
+                Require(ActiveCombatStains>0&&ActiveCombatStains<=CombatStainCapacity&&hitRun.bloodTraces.Count==0,"actual droplets land on visible free floor, no artificial player scent marks");
+                yield return Capture("ActualMeleeGroundStain",.08f);
+                hitRun.weaponDelay=0;target.stagger=0;beforeHealth=target.hp;int shots=hitRun.rounds;
+                hitRun.Attack(true,0,1,ZoneHit.Torso);Present();
+                Require(target.hp<beforeHealth&&hitRun.rounds==shots-1&&lastVisibleImpactKind==CombatImpactKind.Shot&&ActiveCombatDrops>0,"actual accepted fictional shot and contact blood");
+                yield return Capture("ActualShotContactBlood",.04f);
+                var bitRun=BloodTraceChecks.BiteScene(out var attacker);Enter(bitRun);zoom=2.9f;Present();yield return null;
+                for(int i=0;i<60&&bitRun.combatImpacts.Count==0;i++)bitRun.Think(.05f,false);
+                Present();Require(bitRun.health<100&&bitRun.bleeding>0&&bitRun.damageFlash>0&&lastVisibleImpactKind==CombatImpactKind.PlayerBite&&ActiveCombatDrops>0,
+                    "actual accepted player bite, visible blood and injury feedback");
+                yield return Capture("ActualBiteContactBlood",.04f);
+                attacker.stagger=99;yield return new WaitForSecondsRealtime(.68f);Present();
+                Require(ActiveCombatStains>0,"actual bite blood reaches physical floor");
+                yield return Capture("ActualBiteGroundStain",.08f);
+                string impactPath=Path.Combine(output,"combat-contact-smoke-save.json");
+                try{Require(SaveSlots.Write(impactPath,bitRun),"actual synthetic injury save");var copy=SaveSlots.Read(impactPath);Require(copy!=null&&copy.combatImpacts.Count==0&&copy.bleeding==bitRun.bleeding&&Mathf.Abs(copy.health-bitRun.health)<.01f,"actual injury retained without stale transient effects replay");}
+                finally{if(File.Exists(impactPath))File.Delete(impactPath);}
+                bitRun.Consume(Item.Bandage);bitRun.Advance(60);Present();Require(ActiveCombatStains==0,"actual visual contact stains expire through game time");
+                Debug.Log("Blood trace smoke PASS: actual bleeding footsteps, fair old clues, accepted melee/shot/bite contact, bone-based blood, bounded floor stains, finite care and expiry");inRun=false;Application.Quit();yield break;
             }
             if(prisonReviewSmoke)
             {
