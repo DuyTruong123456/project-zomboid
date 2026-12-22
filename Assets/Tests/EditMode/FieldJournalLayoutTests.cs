@@ -47,4 +47,9 @@ public sealed class FieldJournalLayoutTests
         Assert.Less(4*FieldJournalLayout.RadioRowHeight(23f),444);
         Assert.Greater(4*FieldJournalLayout.RadioRowHeight(139.3f),444);
     }
+    [Test] public void MissionActionRowIsSeparatedFromMapFooter()
+    {
+        Assert.Less(FieldJournalLayout.FullActionTop+FieldJournalLayout.FullActionHeight,FieldJournalLayout.FooterTop);
+        Assert.GreaterOrEqual(FieldJournalLayout.FooterTop-FieldJournalLayout.FullActionTop-FieldJournalLayout.FullActionHeight,4);
+    }
 }

@@ -5292,10 +5292,16 @@ namespace Greywood
                 bool original=prefs.vi;prefs.vi=false;Show(ScreenMode.Menu);yield return null;yield return Capture("LanguageEnglishMenu",.1f);
                 Require(Tr("New game")=="New game","untouched English menu string");ToggleLanguage();Require(prefs.vi&&Tr("New game")!="New game","real menu toggle and translation");
                 yield return Capture("LanguageVietnameseMenu",.15f);Require(vietnameseFont!=null&&vietnameseFont.HasCharacter('ệ')&&vietnameseFont.HasCharacter('ứ'),"embedded Vietnamese accented font available");
+                float previousType=prefs.type;prefs.type=1.18f;
+                var shortFit=FitLabel("Nhiệm vụ đã hoàn thành • Lưu bản ghi và kiểm tra khu vực còn lại",22,92,20);
+                Require(shortFit.Shortened&&shortFit.Value.EndsWith("…")&&FitsLabel(shortFit.Value,shortFit.Size,shortFit.Wrap,92,20),"actual measured Vietnamese long label fits both narrow axes");
+                var paragraph=FitLabel("Đã mở cửa trước.\nKiểm tra những người sống sót và ghi lại câu chuyện.",18,330,90);
+                Require(!paragraph.Shortened&&FitsLabel(paragraph.Value,paragraph.Size,paragraph.Wrap,330,90),"actual multiline text fits without losing content");
+                Require(FieldJournalLayout.FullActionTop+FieldJournalLayout.FullActionHeight<FieldJournalLayout.FooterTop,"journal full-width action and map footer never overlap");
                 var g=new Expedition{Kit=true,Done=true,rested=true,transmitted=true,pump=true,scares=false,silence=999};g.enemies.Clear();g.bag.Add(Item.RifleAmmo,4);Enter(g);
                 yield return KeyUntil(Key.Tab,()=>mode==ScreenMode.Pack);Require(mode==ScreenMode.Pack,"actual pack shortcut");yield return Capture("LanguageVietnamesePack",.15f);Show(ScreenMode.Play);
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"actual journal shortcut");chroniclePage=true;chronicleChoice=0;
-                Require(Tr(Expedition.CampaignTitle(5))!=Expedition.CampaignTitle(5),"new campaign localization");yield return Capture("LanguageVietnameseJournal",.15f);Show(ScreenMode.Play);
+                Require(Tr(Expedition.CampaignTitle(5))!=Expedition.CampaignTitle(5),"new campaign localization");yield return Capture("LanguageVietnameseJournal",.15f);prefs.type=previousType;Show(ScreenMode.Play);
                 yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual map shortcut");yield return Capture("LanguageVietnameseMap",.15f);Show(ScreenMode.Play);
                 var school=g.ByKey(Parcel.School+400);Require(Tr(school.name)!=school.name&&Tr(school.Wing(1))!=school.Wing(1)&&Tr(school.clue)!=school.clue,"actual school floor, room, clue translations");
                 g.callsign="Clinic";g.marks.Add(new Mark{x=5,z=5,text="Shelter",labelKind=2});g.pin=g.marks.Count-1;
