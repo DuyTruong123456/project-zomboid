@@ -39,11 +39,13 @@ namespace Greywood
             return (key*13+((int)h.plan)*7+h.zone*3)%PaletteCount;
         }
         public static int WallVariant(Parcel h)=>PaletteBase+Palette(h);
-        public static int FurnitureVariant(Fitting f)=>ArtEligible(f.house)&&f.kind is
+        public static bool DetailedRange(Fitting f)=>f?.house!=null&&f.kind==Fixture.Oven&&f.label==null&&LayoutEligible(f.house);
+        public static int FurnitureVariant(Fitting f)=>DetailedRange(f)?WallVariant(f.house):ArtEligible(f.house)&&f.kind is
             Fixture.Bed or Fixture.Sofa or Fixture.Table or Fixture.Chair or Fixture.Desk or Fixture.Drawer or Fixture.Cupboard or Fixture.Microwave or Fixture.Wardrobe or Fixture.Curtain or Fixture.Bookcase
             ? WallVariant(f.house):0;
         public static string FurnitureModel(Fitting f,string original)
         {
+            if(original=="Range"&&DetailedRange(f))return "ResidenceRange";
             if(!ArtEligible(f.house))return original;
             // These existing two authored dining-chair variants were validated
             // in the .52m x .65m game chair envelope. Do not use armchairs or

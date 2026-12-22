@@ -255,6 +255,10 @@ namespace Greywood
                 case "WoodlandTrail":map="woodland_packed_trail";color=0xc6b49a;gloss=.06f;break;
                 case "WoodlandDuff":map="leafy_grass";color=0x8d8064;gloss=.04f;break;
                 case "Panel": map="wood_plank_wall"; color=variant==0?0x617871:0x747366;break;
+                case "ResidenceApplianceEnamel":map=null;color=0xcac6b4;gloss=.30f;metal=.12f;break;
+                case "ResidenceApplianceSteel":map=null;color=0x858b89;gloss=.32f;metal=.51f;break;
+                case "ResidenceApplianceTrim":map=null;color=0x303434;gloss=.12f;break;
+                case "ResidenceApplianceGlass":map=null;color=0x26363a;gloss=.57f;break;
                 case "Enamel": map="plastered_wall_02"; color=0xe6deca;break;
                 case "Door": map="wood_plank_wall"; color=0xe49257;break;
                 case "Trim": map="wood_planks_dirt"; color=0x584438;break;
@@ -364,7 +368,8 @@ namespace Greywood
             if(variant>=ResidentialIdentity.PaletteBase&&variant<ResidentialIdentity.PaletteBase+ResidentialIdentity.PaletteCount)
             {
                 int style=variant-ResidentialIdentity.PaletteBase;
-                if(key=="Plaster")
+                if(key=="ResidenceApplianceEnamel")color=style switch {0=>0xc9c4b0,1=>0x8e9f95,2=>0xbab5ac,3=>0xb1b7bd,4=>0xb6ad91,_=>0x9baca6};
+                else if(key=="Plaster")
                 {
                     map=style switch {0=>"plastered_wall_02",1=>"blue_plaster_weathered",2=>"peeling_painted_wall",3=>"plastered_wall_02",4=>"rough_plaster_brick",_=>"wood_plank_wall"};
                     color=style switch {0=>0xe2d3b6,1=>0xb9c9c6,2=>0xcab7a1,3=>0xbbb7cd,4=>0xd0c5b8,_=>0xc3a58d};

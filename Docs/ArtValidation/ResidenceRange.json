@@ -1,0 +1,347 @@
+{
+  "asset": "ResidenceRange",
+  "units": "metres",
+  "dims": [
+    0.8400000333786011,
+    0.6840000152587891,
+    0.9470000267028809
+  ],
+  "minimum": [
+    -0.42000001668930054,
+    -0.34200000762939453,
+    0.0
+  ],
+  "maximum": [
+    0.42000001668930054,
+    0.34200000762939453,
+    0.9470000267028809
+  ],
+  "triangles": 4236,
+  "triangle_budget": 6500,
+  "materials": [
+    "ResidenceApplianceEnamel",
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim"
+  ],
+  "parts": [
+    {
+      "name": "Rounded enamel side",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Rounded enamel side.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Worn back panel",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Lower enamel plinth",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Upper hob deck",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Dark oven cavity back",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Oven cavity floor",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven cavity ceiling",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Pressed rack runner",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Pressed rack runner.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.005",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Pressed rack runner.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Pressed rack runner.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.006",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.007",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.008",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.009",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.010",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Oven tray rail.011",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Front control fascia",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Worn dial",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dial pointer",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Worn dial.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dial pointer.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Worn dial.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dial pointer.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Worn dial.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dial pointer.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Worn dial.004",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dial pointer.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Dark hob ring",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Scraped hob cap",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dark hob ring.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Scraped hob cap.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dark hob ring.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Scraped hob cap.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dark hob ring.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Scraped hob cap.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Lower toe kick",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Lower toe kick.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "d0330385a7a11139e14f3ea8df9264107439fc3cb3bab5c7633b3824b79bdb2a",
+  "fbx_bytes": 83180
+}

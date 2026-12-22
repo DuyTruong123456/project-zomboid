@@ -505,7 +505,7 @@ namespace Greywood
                     for(int j=0;j<mats.Length;j++)
                         if(mats[j].name=="CinemaLens"){p.cinemaLens=rr;p.cinemaLensIndex=j;}
                 }
-            if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
+            if(name is "Cupboard" or "Chiller" or "Range" or "ResidenceRange" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
@@ -606,7 +606,14 @@ namespace Greywood
             if(s.searched && o.Container && !p.moving && !MedicalCampusAppearance.DispensingRack(o) && !SchoolAppearance.Library(o) && !FireStationAppearance.HoseRack(o)) q*=Quaternion.Euler(0,12,0);
             if(o.Container && !p.moving && f!=Fixture.Bookcase && !FireStationAppearance.HoseRack(o))pos.y+=t*.077f;
             m.SetPositionAndRotation(pos,q);
-            if(p.moving&&MallAppearance.Receiving(o))
+            if(p.moving&&m.name.StartsWith("ResidenceRange."))
+            {
+                // Actual downward hinge on the original oven's persisted
+                // open flag; the fixed control panel and racks do not move.
+                p.moving.SetPositionAndRotation(pos+q*new Vector3(0,.10f,.345f),q*Quaternion.Euler(95f*t,0,0));
+                p.moving.localScale=m.localScale;
+            }
+            else if(p.moving&&MallAppearance.Receiving(o))
             {
                 var lift=Quaternion.Euler(-100*t,0,0);
                 p.moving.SetPositionAndRotation(pos+q*(new Vector3(0,.438f,-.30f)+lift*Vector3.forward*.30f),q*lift);

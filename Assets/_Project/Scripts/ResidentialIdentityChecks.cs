@@ -15,7 +15,7 @@ namespace Greywood
             Need(fresh.EnableResidentialIdentity()&&repeated.EnableResidentialIdentity(),"new games opt into current version");
             Need(!fresh.EnableResidentialIdentity(),"do not apply twice");
             var variants=new HashSet<int>();var plans=new HashSet<Plan>();var finishes=new HashSet<ResidenceFinish>();
-            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0;
+            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0;
             foreach(var root in legacy.parcels)foreach(var old in new[]{root,root.above})
             {
                 if(old==null)continue;var a=fresh.ByKey(old.id);var b=repeated.ByKey(old.id);
@@ -25,6 +25,15 @@ namespace Greywood
                 {
                     var f=a.items[i];var prev=old.items[i];var same=b.items[i];
                     Need(Same(f,prev)&&Same(f,same)&&Close(f.x,same.x)&&Close(f.z,same.z)&&f.yaw==same.yaw,"stable items, stock and deterministic transforms "+f.id);
+                    if(f.kind==Fixture.Oven)
+                    {
+                        if(ResidentialIdentity.DetailedRange(f))
+                        {
+                            cookers++;
+                            Need(f.label==null&&ResidentialIdentity.LayoutEligible(a)&&ResidentialIdentity.FurnitureModel(f,"Range")=="ResidenceRange"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a),"actual ordinary cooker uses unique finish and same fixture "+f.id);
+                        }
+                        else Need(ResidentialIdentity.FurnitureModel(f,"Range")=="Range","protected cooker art unchanged");
+                    }
                     if(!Close(f.x,prev.x)||!Close(f.z,prev.z)||f.yaw!=prev.yaw)changed=true;
                 }
                 if(a.residentialLayout==0)
@@ -85,6 +94,8 @@ namespace Greywood
             }
             Need(updated>=45&&mirrored>=12&&rearranged>=20&&changedGroups>=25&&plans.Count==5,"meaningful diversity across all five residence types");
             Need(art>=70&&variants.Count==6&&finishes.Count==8,"complete county floor/palette variation");
+            Need(cookers>=20,"actual ordinary cooker coverage");
+            Console.WriteLine("Detailed residence cookers: "+cookers+" existing fixtures, original stock and geometry unchanged");
             // Mirror the exact native capture approach selection in pure
             // model checks so all six screenshot cases are navigably valid.
             foreach(int id in new[]{23,21,46,19,172,593})

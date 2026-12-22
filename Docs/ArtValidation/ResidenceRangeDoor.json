@@ -1,0 +1,96 @@
+{
+  "asset": "ResidenceRangeDoor",
+  "units": "metres",
+  "dims": [
+    0.8100000023841858,
+    0.18050000816583633,
+    0.6700000166893005
+  ],
+  "minimum": [
+    -0.4050000011920929,
+    -0.09025000035762787,
+    0.0
+  ],
+  "maximum": [
+    0.4050000011920929,
+    0.09025000780820847,
+    0.6700000166893005
+  ],
+  "triangles": 972,
+  "triangle_budget": 3500,
+  "materials": [
+    "ResidenceApplianceEnamel",
+    "ResidenceApplianceGlass",
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim"
+  ],
+  "parts": [
+    {
+      "name": "Enamel door",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Oven viewing surround",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Dark recessed glass",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceGlass"
+      ]
+    },
+    {
+      "name": "Handle ends",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle ends.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Full-width worn handle",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Internal door skin",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Hinge shoe",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Hinge shoe.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9826a254ae19007d643d847b498d6d9e106202392b86c384dd08e79eb1ccd389",
+  "fbx_bytes": 35340
+}

@@ -4027,6 +4027,22 @@ namespace Greywood
                     }
                     yield return Capture("Residence_"+id+"_Interior",.12f);
                     zoom=2.65f;Present();yield return Capture("Residence_"+id+"_Detail",.12f);
+                    if(id==21)
+                    {
+                        var range=h.Find(Fixture.Oven);
+                        Require(range!=null&&ResidentialIdentity.DetailedRange(range),"actual ordinary Oak cooker");
+                        BathWaterChecks.Stand(upgraded,range);upgraded.enemies.Clear();Present();yield return null;
+                        var cooker=chunks[h.id].props.Find(p=>p.o==range);
+                        Require(cooker!=null&&cooker.model.name.StartsWith("ResidenceRange.")&&cooker.moving&&cooker.moving.name.StartsWith("ResidenceRangeDoor.")&&
+                            cooker.model.GetComponentsInChildren<Collider>(true).Length==0,"actual imported detailed cooker and original collision unchanged");
+                        if(range.state.open)upgraded.Act(range,"Close");
+                        yield return WaitObserved(()=>Quaternion.Angle(cooker.model.rotation,cooker.moving.rotation)<2,8,"actual cooker closed door");
+                        yield return Capture("ResidenceDetailedCookerClosed",.12f);
+                        upgraded.Act(range,"Open");
+                        yield return WaitObserved(()=>Quaternion.Angle(cooker.model.rotation,cooker.moving.rotation)>90,8,"actual bottom-hinged open oven");
+                        Require(range.state.open&&Quaternion.Angle(cooker.model.rotation,cooker.moving.rotation)>90,"actual accepted oven state and physical downward door");
+                        yield return Capture("ResidenceDetailedCookerOpen",.12f);
+                    }
                     examples++;
                 }
                 prefs.vi=oldLanguage;economy=originalEconomy;
