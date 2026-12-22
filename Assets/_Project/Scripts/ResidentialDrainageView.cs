@@ -61,10 +61,27 @@ namespace Greywood
             bounds=rr[0].bounds;for(int i=1;i<rr.Length;i++)bounds.Encapsulate(rr[i].bounds);
             return true;
         }
+        // A decorated wall's aggregate renderer bounds also include the
+        // new address plate, paper and paint decals. The drainage interface
+        // is the actual imported wall plane, not the protruding face of
+        // these independent non-structural patches. Use the same source
+        // geometry both before dressing and in native/scene audits.
+        static bool DrainWallSurfaceBounds(Chunk c,int wallIndex,out Bounds bounds)
+        {
+            bounds=default;
+            if(c==null||wallIndex<0||wallIndex>=c.walls.Count||!c.walls[wallIndex])return false;
+            bool found=false;
+            foreach(var r in c.walls[wallIndex].GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if(c.decay!=null&&c.decay.roots.Exists(t=>t&&(r.transform==t||r.transform.IsChildOf(t))))continue;
+                if(!found){bounds=r.bounds;found=true;}else bounds.Encapsulate(r.bounds);
+            }
+            return found;
+        }
         void DressResidentialDrainage(Chunk c)
         {
             if(!c.detailed||c.roofFinish==null||!ResidentialDrainAppearance.TryLayout(c.parcel,out var layout)||
-                !RenderBounds(c.roof,out var roofBounds)||!RenderBounds(c.walls[layout.Wall],out var wallBounds))return;
+                !RenderBounds(c.roof,out var roofBounds)||!DrainWallSurfaceBounds(c,layout.Wall,out var wallBounds))return;
             // Verify actual physical imported eave projection before building.
             // An unsupported or differently oriented roof remains unchanged.
             float wallZ=wallBounds.min.z,baseY=c.parcel.Elevation;

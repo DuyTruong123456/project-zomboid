@@ -2548,7 +2548,7 @@ namespace Greywood
                     var real=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(roof.GetComponentsInChildren<MeshRenderer>(true),r=>r!=rr));
                     Require(real.Length>0,"real original roof geometry "+h.id);
                     var bounds=real[0].bounds;for(int i=1;i<real.Length;i++)bounds.Encapsulate(real[i].bounds);
-                    Require(RenderBounds(c.walls[rig.layout.Wall],out var wall),"actual front wall renderer");
+                    Require(DrainWallSurfaceBounds(c,rig.layout.Wall,out var wall),"actual front wall surface excluding independent facade patches");
                     var d=rr.bounds;
                     Require(d.min.x>=bounds.min.x-.01f&&d.max.x<=bounds.max.x+.01f&&d.min.z>=bounds.min.z-.25f&&d.max.z<=wall.min.z+.04f&&d.max.y<=bounds.min.y+.14f&&d.min.y>=h.Elevation+.17f,"actual eave and wall placement geometry "+h.id+" detail min="+d.min.ToString("F3")+" max="+d.max.ToString("F3")+" roof min="+bounds.min.ToString("F3")+" max="+bounds.max.ToString("F3")+" wall min="+wall.min.ToString("F3"));
                     Require(rr.sharedMaterials[0]==art.ResidentialRoofFinish(ResidentialRoofAppearance.Key(h),true)&&rr.sharedMaterials[0].GetTexture("_BaseMap")&&rr.sharedMaterials[0].GetTexture("_BumpMap"),"actual shared textured roof metal "+h.id);
