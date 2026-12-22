@@ -121,3 +121,6 @@ Eleven independently committed original gameplay and visual improvements plus on
 
 ### County Choices
 14 original feature changes and three verification/import/visual corrections, individually committed. All 554 EditMode + 78 PlayMode and 241 native Mac scenarios verified before installation. Original failed test and exact correction evidence retained in Builds/Reports/Dec22-CountyChoices; previous signed app preserved.
+
+### County Memories
+Fourteen independently committed original feature changes plus a real upstairs streaming correction and exact headwear geometry validation, followed by a native shared-floor verifier correction. Unity 565 EditMode + 81 PlayMode = 646 PASS Native 242/242 verified, 242 first-pass scenarios. Failed final attempts retained: 0  Exact verified source and initial/final test evidence are retained in Builds/Reports/Dec22-CountyMemories. Previous signed Mac app preserved.

@@ -175,3 +175,9 @@ Seeing genuinely dangerous infected or receiving a real injury increases stress.
 - Nearby bonded companions warn about your urgent needs but do not provide free care. Known long-expired meals can cause a temporary mild thirst/fatigue burden. Residents adjust their walking on heavy frost.
 - A real household refrigerator outage can start a cold-chain report about a real short-lived meal. Keep track of the actual carried item; restoring cooling is an alternate outcome, not a free resource.
 - Original roads, the Willow playground and Market Row station now show aging and physical detail.
+
+### County Memories
+- Fourth story chapters appear only after genuine preceding reports and qualifying local events: actual hoof impressions, regional feeder panels, paid timber repair, Maya's shared book, hands-on outdoor aid or a witnessed local courier arrival. No free quest materials or duplicate rewards are granted.
+- The orchards' real hen shelters from rain and nearby infected. Winter egg laying is slower; paid fresh apples and water earn separate husbandry practice. Actual hoof marks on wet or frosted forest ground fade with rain and time.
+- After the early survival period, exposed constructed palisades slowly weather from real rain. Cross-bracing helps and actual paid repair restores damage; weather alone cannot destroy an intact standing wall.
+- Individual ordinary walkers may have different fitted headwear. Actual lower-body wounds have a subtle walking pose, without new movement or combat rules. Willow desks and lunch tables carry original abandoned personal and classroom articles without adding loot.

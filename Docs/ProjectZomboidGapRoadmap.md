@@ -100,3 +100,6 @@ Original interconnected skill practice, physical season starts and environmental
 
 ## Implementation checkpoint: County Choices
 Independent calendar and hardship choices, reproducible bounded roaming layouts, more interconnected gardening, real spoilage consequences, contextual companions, world-event cold-chain and drought reports, and elapsed roadside growth now advance original sandbox replayability. Broader free-form construction and network/mod platforms remain distinct work; this is not mature reference-game feature parity.
+
+## Implementation checkpoint: County Memories
+Further original interlocking survival and presentation: local environmental evidence, actual distinct fourth character stories, bounded animal care/behavior, real long-term structure maintenance, injury animation and individualized infected appearance. This is a playable and tested original increment, not a claim of parity with a mature reference game's sandbox, co-op or mod ecosystem.
