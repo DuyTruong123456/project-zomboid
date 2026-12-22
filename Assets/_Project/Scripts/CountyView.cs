@@ -405,6 +405,7 @@ namespace Greywood
                 o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(o.house.id)?"MedicalBed":
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
                 medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
+                MedicalCampusAppearance.DispensingRack(o)?"MedicalDispensingRack":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
                 medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
                 medical&&o.kind==Fixture.Sink?"MedicalWashBasin":
@@ -477,7 +478,7 @@ namespace Greywood
             if(f==Fixture.Freezer)m.localScale=new Vector3(1,.6f,1);
             if(f==Fixture.Clock)m.localScale=Vector3.one*.85f;
 
-            if(s.searched && o.Container && !p.moving) q*=Quaternion.Euler(0,12,0);
+            if(s.searched && o.Container && !p.moving && !MedicalCampusAppearance.DispensingRack(o)) q*=Quaternion.Euler(0,12,0);
             if(o.Container && !p.moving && f!=Fixture.Bookcase)pos.y+=t*.077f;
             m.SetPositionAndRotation(pos,q);
             if(p.moving)

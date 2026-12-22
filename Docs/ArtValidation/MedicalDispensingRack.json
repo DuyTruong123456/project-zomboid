@@ -1,0 +1,608 @@
+{
+  "asset": "MedicalDispensingRack",
+  "units": "metres",
+  "dims": [
+    0.8779999613761902,
+    0.6424999833106995,
+    1.6875
+  ],
+  "minimum": [
+    -0.4389999806880951,
+    -0.32124999165534973,
+    0.0
+  ],
+  "maximum": [
+    0.4389999806880951,
+    0.32124999165534973,
+    1.6875
+  ],
+  "triangles": 5304,
+  "triangle_budget": 7500,
+  "materials": [
+    "MedicalPaper",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalTray"
+  ],
+  "parts": [
+    {
+      "name": "Upright",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Upright.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Side tie",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side tie.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side tie.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Upright.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Upright.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Side tie.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side tie.004",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side tie.005",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Wipe-clean rear panel",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Adjustable shelf 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Integrated label channel 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Faded label 0 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 0 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 0 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Adjustable shelf 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Integrated label channel 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Faded label 1 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 1 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 1 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Tray floor 1 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 1 0 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 1 0 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray rear 1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray low front 1 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray floor 1 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 1 2 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 1 2 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray rear 1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray low front 1 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Adjustable shelf 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Integrated label channel 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Faded label 2 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 2 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 2 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Tray floor 2 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 2 0 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 2 0 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray rear 2 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray low front 2 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Abandoned index card 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Abandoned index card 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Abandoned index card 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Tray floor 2 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 2 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 2 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray rear 2 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray low front 2 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray floor 2 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 2 2 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 2 2 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray rear 2 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray low front 2 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Adjustable shelf 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Integrated label channel 3",
+      "triangles": 12,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Faded label 3 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 3 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 3 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Tray floor 3 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 3 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 3 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray rear 3 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray low front 3 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray floor 3 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 3 2 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray side 3 2 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray rear 3 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Tray low front 3 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Adjustable shelf 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Integrated label channel 4",
+      "triangles": 12,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Faded label 4 0",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 4 1",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Faded label 4 2",
+      "triangles": 12,
+      "materials": [
+        "MedicalPaper"
+      ]
+    },
+    {
+      "name": "Top document cradle floor",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Cradle upright",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Cradle upright.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    },
+    {
+      "name": "Cradle backing",
+      "triangles": 108,
+      "materials": [
+        "MedicalTray"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "1add08d978d93b3357c6c9b63625ea7479d580de01e78ca2a91605ebcd155126",
+  "fbx_bytes": 104364
+}

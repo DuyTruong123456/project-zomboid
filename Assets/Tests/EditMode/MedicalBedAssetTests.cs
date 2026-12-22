@@ -17,6 +17,7 @@ public sealed class MedicalBedAssetTests
     [TestCase("MedicalCanopy",4.426f,.419f,1.593f)]
     [TestCase("MedicalRoofPlant",1.48f,.86f,.996f)]
     [TestCase("MedicalFluorescent",.92f,.126f,.178f)]
+    [TestCase("MedicalDispensingRack",.878f,1.6875f,.6425f)]
     [TestCase("MedicalCabinet",.88f,1.08f,.64f)]
     [TestCase("MedicalCabinetDoor",.88f,1.08f,.151f)]
     [TestCase("MedicalHeadwall",1.14f,.28f,.178f)]

@@ -18,6 +18,15 @@ namespace Greywood
             InventorySortChecks.Run();
             ResidentHydrationHabitChecks.Run();
             ResidentWaterBreakChecks.Hygiene();
+            var medicalCounty=new Expedition();
+            foreach(int id in new[]{MedicalCampusAppearance.Dispensary,MedicalCampusAppearance.Pharmacy})
+            {
+                var rack=medicalCounty.ByKey(id).Find(Fixture.Bookcase);
+                Require(MedicalCampusAppearance.DispensingRack(rack)&&rack.Container&&rack.Solid&&rack.state.stock==3&&rack.loot==Item.Journal&&rack.Title=="Dispensing records rack","original dispensing records rack, loot and collision");
+                Require(Math.Abs(rack.Bounds.w-.65f)<.001f&&Math.Abs(rack.Bounds.d-.88f)<.001f,"dispensing rack footprint");
+            }
+            Require(!MedicalCampusAppearance.DispensingRack(medicalCounty.ByKey(Parcel.Mercy).Find(Fixture.Bookcase)),"unrelated ward bookshelf unchanged");
+            Console.WriteLine("Dispensing fixtures: exact two original journal racks, stock, search and footprint preserved");
 
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();

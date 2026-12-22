@@ -158,6 +158,7 @@ namespace Greywood
         public static bool Clinical(int id)=>id is Parcel.Mercy or Parcel.WardFloor or Dispensary or WestClinic or Pharmacy or EmergencyWard;
         public static bool PatientBay(int id)=>id is Parcel.Mercy or Parcel.WardFloor or WestClinic or EmergencyWard;
         public static bool StaffFinish(int id)=>id is Dispensary or Pharmacy;
+        public static bool DispensingRack(Fitting f)=>f?.house!=null&&StaffFinish(f.house.id)&&f.kind==Fixture.Bookcase;
         public static string ExteriorName(int id)=>id switch {
             Parcel.Mercy=>"MERCY HOSPITAL",Dispensary=>"MERCY DISPENSARY",WestClinic=>"WEST CLINIC",
             Pharmacy=>"MERCY PHARMACY",EmergencyWard=>"EMERGENCY WARD",MedicalStores=>"MEDICAL STORES",_=>null};

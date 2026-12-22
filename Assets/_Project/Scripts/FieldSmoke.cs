@@ -963,7 +963,18 @@ namespace Greywood
                     var actualBed=clinicalChunk.props.Find(p=>p.o==bed);
                     Require(actualBed!=null&&actualBed.model.name.StartsWith(patient?"MedicalBed.":"vintage_day_bed.")&&clinicalChunk.clinicalDisplays.Count==(patient?1:0),"actual treatment bay vs staff cot separation");
                     Require(clinicalChunk.props.Exists(p=>p.o==med&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"),"actual medicine stock cabinet");
-                    if(MedicalCampusAppearance.StaffFinish(site))Require(clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="MedicalDispensingFloor","actual distinct dispensary flooring");
+                    if(MedicalCampusAppearance.StaffFinish(site))
+                    {
+                        Require(clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="MedicalDispensingFloor","actual distinct dispensary flooring");
+                        var shelf=h.Find(Fixture.Bookcase);var rack=clinicalChunk.props.Find(p=>p.o==shelf);
+                        Require(MedicalCampusAppearance.DispensingRack(shelf)&&shelf.Container&&rack!=null&&rack.model.name=="MedicalDispensingRack.0"&&shelf.Title=="Dispensing records rack","actual dedicated dispensing records rack and original searchable fixture");
+                        var stock=shelf.state.stock;var bounds=shelf.Bounds;var previous=shelf.state.searched;
+                        shelf.state.searched=true;Present();yield return null;
+                        Require(shelf.state.stock==stock&&shelf.Bounds.w==bounds.w&&shelf.Bounds.d==bounds.d&&Quaternion.Angle(rack.model.rotation,Quaternion.Euler(0,shelf.yaw,0))<.1f,"searched shelf preserves stock, footprint and real rack orientation");
+                        shelf.state.searched=previous;
+                        g.X=g.CameraX=shelf.X-1.35f;g.Z=g.CameraZ=shelf.Z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=4.8f;g.noticeTime=0;Present();yield return null;
+                        yield return Capture("MercyDispensing"+site+"Rack",.12f);
+                    }
                     yield return Capture("MercyCampus"+site+"Interior",.12f);
                 }
                 g.level=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
