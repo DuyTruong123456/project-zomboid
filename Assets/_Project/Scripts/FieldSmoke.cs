@@ -6964,7 +6964,9 @@ namespace Greywood
                 Use(site.Find(Fixture.Door),"Open");Use(site.Find(Fixture.Note),"Inspect");
                 var fire=g.fires.Find(f=>f.building==Parcel.FireStation);
                 Require(fire!=null && fire.Active,"garage hazard");
-                Stand(16.15f,-14.3f);yield return Capture("FireGarage");
+                Stand(16.15f,-14.3f);Present();yield return null;
+                Require(chunks.TryGetValue(Parcel.FireStation,out var serviceFloor)&&serviceFloor.tiles&&serviceFloor.tiles.GetComponent<Renderer>().sharedMaterial.name=="FireServiceFloor"&&serviceFloor.tiles.GetComponent<Renderer>().sharedMaterial.GetTexture("_BaseMap").name=="concrete_pavement_02","actual distinct industrial service floor");
+                yield return Capture("FireGarage");
                 Use(site.Find(Fixture.Panel),"Switch on");
                 Use(site.items.Find(o=>o.label==Parcel.WaterManifold),"Charge water main");
                 Require(!fire.Active && g.fireWaterOnline,"suppression");
@@ -6988,7 +6990,7 @@ namespace Greywood
                 yield return Capture("FireTower");
                 Require(GameObject.Find("Firefighter helmet")!=null,"firefighter model");
                 var turnout=site.above.Find(Fixture.Wardrobe);g.enemies.Clear();g.scares=false;Stand(turnout.X-1.35f,turnout.Z);Present();yield return null;
-                Require(chunks.TryGetValue(Parcel.FireStation,out var fireChunk)&&fireChunk.parcel==site.above&&FireStationAppearance.TurnoutLocker(turnout)&&turnout.Container&&turnout.state.stock==1&&fireChunk.props.Exists(p=>p.o==turnout&&p.model.name=="FireTurnoutLocker.0"&&p.moving.name=="FireTurnoutDoor.0"),"actual turnout storage and original single coat stock");
+                Require(chunks.TryGetValue(Parcel.FireStation,out var fireChunk)&&fireChunk.parcel==site.above&&fireChunk.tiles&&fireChunk.tileOpening&&fireChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="FireTrainingFloor"&&FireStationAppearance.TurnoutLocker(turnout)&&turnout.Container&&turnout.state.stock==1&&fireChunk.props.Exists(p=>p.o==turnout&&p.model.name=="FireTurnoutLocker.0"&&p.moving.name=="FireTurnoutDoor.0"),"actual turnout storage and original single coat stock");
                 yield return Capture("FireTurnoutStorage",.15f);
                 g.level=0;g.climb=0;g.scares=false;
                 var engine=g.fleet.Find(v=>v.id==Expedition.FireEngineId);

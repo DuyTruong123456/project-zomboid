@@ -16,6 +16,7 @@ namespace Greywood
         public Material CivilianCloth=>Surface("Pack",0);
         public Material CollectorHardware=>Surface("Pipe",0);
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
+        public Material FireFloorFinish(bool upper)=>Surface(upper?"FireTrainingFloor":"FireServiceFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material ClinicalDispensingFloor=>Surface("MedicalDispensingFloor",0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
@@ -148,6 +149,8 @@ namespace Greywood
                 case "FireConcrete":map="cracked_concrete_02";color=0xa7aaa0;gloss=.12f;break;
                 case "FireGlass":map=null;color=0x536b70;gloss=.70f;break;
                 case "FireInteriorPaint":map="plastered_wall_02";color=0xcac7b8;gloss=.17f;break;
+                case "FireServiceFloor":map="concrete_pavement_02";color=0x898e85;gloss=.14f;break;
+                case "FireTrainingFloor":map="medical_vinyl_sheet";color=0xd3cdb8;gloss=.27f;break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;
@@ -287,9 +290,9 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key=="MedicalDispensingFloor"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "MedicalDispensingFloor" or "FireTrainingFloor"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
-            if(key=="MedicalDispensingFloor")
+            if(key is "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor")
             {
                 var repeat=Vector2.one*4f;mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }

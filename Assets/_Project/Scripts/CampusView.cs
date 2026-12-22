@@ -102,6 +102,11 @@ namespace Greywood
             var h=c.parcel;bool upper=h.below!=null;
             var root=c.details=new GameObject("Fire station fittings").transform;
             root.position=new Vector3(h.x,upper?2.864f:.064f,h.z);
+            var floor=VisualMesh("Quad");floor.name=upper?"Fire training floor":"Fire concrete service floor";
+            c.tiles=floor.transform;c.tiles.SetParent(root,false);
+            c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));
+            c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
+            floor.GetComponent<Renderer>().sharedMaterial=art.FireFloorFinish(upper);
             var group=upper?c.indoor:c.facade;
             float z=upper?h.Divider-h.z-.15f:-h.d-.16f;
             group.Add(Structure(root,new Vector3(0,upper?2.45f:3.22f,z),new Vector3(4.32f,.51f,.12f),0x7b342a));
