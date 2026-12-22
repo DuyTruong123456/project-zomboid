@@ -171,11 +171,30 @@ public static class SkillPointChecks
         priorSix.skillPointTalents[6]=99;
         Need(priorSix.RestoreCounty()&&priorSix.SkillPointsSpent<=priorSix.SkillPointsEarned,"invalid newest rank trimmed");
         for(int i=0;i<6;i++)Need(priorSix.TalentRank((TalentPath)i)==1,"new overspend never erases valid old purchase");
-        Need(Expedition.MaximumSkillPoints==80,"no new points or earned sources");
+        Need(Expedition.MaximumSkillPoints==81,"one additional authored school study claim and no other new points");
         Console.WriteLine("Specializations: actual sprint stamina, finite timed search, cooked meal nutrition, real warm/dry time, shared currency, caps and old three/five/six-slot migration passed.");
+    }
+    static void SchoolTraining()
+    {
+        var g=Start();var school=g.ByKey(Parcel.School+400);var note=school.items.Find(o=>o.label==Expedition.SchoolTrainingNote);
+        Need(note!=null,"actual stable upper school note");bool reached=false;
+        for(int i=0;i<24&&!reached;i++)
+        {
+            float a=i*.2617994f,x=note.X+1.15f*(float)Math.Cos(a),z=note.Z+1.15f*(float)Math.Sin(a);
+            if(!school.Contains(x,z)||!school.Sight(x,z,note.X,note.Z))continue;
+            At(g,x,z,school.Level);reached=g.inside==school&&!g.obstacles.Exists(b=>b.Overlaps(x,z));
+        }
+        Need(reached&&g.TrainingNoteAvailable(note),"actual reachable school preparedness note");
+        int before=g.SkillPointsEarned;float clock=g.MealNow;g.Act(note,"Inspect");
+        Need(g.notice==school.clue&&g.SkillPointsEarned==before,"original hint and no inspect reward");
+        g.Act(note,"Study training notes");Need(g.TrainingSkillPoints==1&&g.SkillPointsEarned==before+1&&Math.Abs(g.MealNow-clock-8)<.01f,"finite one-point school study");
+        clock=g.MealNow;g.Act(note,"Study training notes");Need(g.MealNow==clock&&g.SkillPointsEarned==before+1&&!g.TrainingNoteAvailable(note),"no repeat study credit");
+        Need(g.RestoreCounty()&&g.TrainingSkillPoints==1&&g.SkillPointsEarned==before+1,"school study restoration");
+        Console.WriteLine("Willow preparedness: one actual reachable authored note, original clue, exact eight minutes, one point, no duplicate and restore passed");
     }
     public static void Run()
     {
+        SchoolTraining();
         var g=Start();
         g.Progress();Need(g.SkillPointsAvailable==0&&g.ExplorationSkillPoints==0,"starting district is not a free discovery");
         g.tracking=1;g.Progress();Need(g.SkillPointsEarned==0,"tracking grants nothing");

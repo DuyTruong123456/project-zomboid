@@ -4026,7 +4026,7 @@ namespace Greywood
             if(trainingNotesSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Training notes smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
-                var g=new Expedition{scares=false,silence=999,minutes=740};var notes=new[]{g.ByKey(Parcel.Market).items.Find(o=>o.label==Expedition.ColdStoreTrainingNote),g.ByKey(Parcel.Mall+400).items.Find(o=>o.label==Expedition.MaintenanceTrainingNote),g.ByKey(Parcel.ObservationPost).items.Find(o=>o.label=="Observation log")};
+                var g=new Expedition{scares=false,silence=999,minutes=740};var notes=new[]{g.ByKey(Parcel.Market).items.Find(o=>o.label==Expedition.ColdStoreTrainingNote),g.ByKey(Parcel.Mall+400).items.Find(o=>o.label==Expedition.MaintenanceTrainingNote),g.ByKey(Parcel.ObservationPost).items.Find(o=>o.label=="Observation log"),g.ByKey(Parcel.School+400).items.Find(o=>o.label==Expedition.SchoolTrainingNote)};
                 void At(float x,float z,int l){g.level=l;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.Progress();}
                 void Reach(Fitting n){foreach(float radius in new[]{.55f,.88f,1.15f,1.45f,1.75f,1.95f})for(int i=0;i<24;i++){float a=i*.2617994f,x=n.X+radius*Mathf.Cos(a),z=n.Z+radius*Mathf.Sin(a);if(!n.house.Contains(x,z)||!n.house.Sight(x,z,n.X,n.Z))continue;At(x,z,n.house.Level);if(g.inside==n.house&&!g.obstacles.Exists(b=>b.Overlaps(x,z)))return;}Require(false,"real note reachable");}
                 for(int i=0;i<notes.Length;i++)
@@ -4038,8 +4038,8 @@ namespace Greywood
                     Enter(g);yield return Capture("TrainingNote_"+i,.12f);
                 }
                 Show(ScreenMode.Record);skillsOpen=true;yield return null;pointLedgerOpen=true;ledgerSpentOpen=false;bool old=prefs.vi;prefs.vi=true;yield return Capture("TrainingNoteLedgerVI",.12f);prefs.vi=old;
-                Require(g.TrainingSkillPoints==3,"all three genuine location points");
-                Debug.Log("Training notes smoke PASS: three original map fixtures, exact paid time and persistent once-only point ledger");inRun=false;Application.Quit();yield break;
+                Require(g.TrainingSkillPoints==4,"all four genuine location points");
+                Debug.Log("Training notes smoke PASS: four original map fixtures, exact paid time and persistent once-only point ledger");inRun=false;Application.Quit();yield break;
             }
             if(roleWardrobeSmoke)
             {

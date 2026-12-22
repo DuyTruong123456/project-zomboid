@@ -8,7 +8,8 @@ public sealed class SkillTrainingNoteTests
     internal static Fitting[] Notes(Expedition g)=>new[]{
         g.ByKey(Parcel.Market).items.Find(o=>o.label==Expedition.ColdStoreTrainingNote),
         g.ByKey(Parcel.Mall+400).items.Find(o=>o.label==Expedition.MaintenanceTrainingNote),
-        g.ByKey(Parcel.ObservationPost).items.Find(o=>o.label=="Observation log")};
+        g.ByKey(Parcel.ObservationPost).items.Find(o=>o.label=="Observation log"),
+        g.ByKey(Parcel.School+400).items.Find(o=>o.label==Expedition.SchoolTrainingNote)};
     static void At(Expedition g,float x,float z,int level)
     {g.level=level;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.Progress();}
     internal static void Reach(Expedition g,Fitting note)
@@ -25,7 +26,7 @@ public sealed class SkillTrainingNoteTests
         Assert.Fail("No actual reachable position at "+note.Title);
     }
 
-    [Test] public void ExistingThreeAuthoredNotesAwardOnePointOnExplicitSafeStudyOnlyOnce()
+    [Test] public void FourAuthoredNotesAwardOnePointOnExplicitSafeStudyOnlyOnce()
     {
         var g=Start();
         foreach(var note in Notes(g))
@@ -46,10 +47,10 @@ public sealed class SkillTrainingNoteTests
             minute=g.minutes;g.Act(note,"Study training notes");
             Assert.AreEqual(minute,g.minutes);Assert.AreEqual(before+1,g.TrainingSkillPoints);
         }
-        Assert.AreEqual(3,g.TrainingSkillPoints);
-        Assert.AreEqual(80,Expedition.MaximumSkillPoints);
+        Assert.AreEqual(4,g.TrainingSkillPoints);
+        Assert.AreEqual(81,Expedition.MaximumSkillPoints);
         Assert.AreEqual(g.SkillPointsEarned,g.EarnedSkillLedger().Sum(r=>r.Points));
-        Assert.AreEqual(3,g.EarnedSkillLedger().Count(r=>r.Kind==SkillLedgerKind.Training));
+        Assert.AreEqual(4,g.EarnedSkillLedger().Count(r=>r.Kind==SkillLedgerKind.Training));
     }
 
     [Test] public void WrongFloorDangerRemoteFakeAndSchoolLibraryDoNotAwardOrSpendTime()
@@ -86,7 +87,8 @@ public sealed class SkillTrainingNoteTests
     {
         var g=Start();g.skillPointDistricts=511;g.skillPointLandmarks=(1<<20)-1;g.skillPointMissions=(1<<20)-1;
         g.skillPointLeads=(1<<6)-1;g.skillPersonalStoryRewarded=true;g.skillPointTraining=7;
-        Assert.AreEqual(80,g.SkillPointsEarned);Assert.AreEqual(80,g.EarnedSkillLedger().Sum(r=>r.Points));
+        Assert.AreEqual(80,g.SkillPointsEarned,"old three claims retain their exact point total");
+        g.skillPointTraining=15;Assert.AreEqual(81,g.SkillPointsEarned);Assert.AreEqual(81,g.EarnedSkillLedger().Sum(r=>r.Points));
         Assert.True(g.EarnedSkillLedger().Where(r=>r.Kind==SkillLedgerKind.Training).All(r=>r.Title=="Previously recorded training"));
         foreach(var note in Notes(g))Reach(g,note);
         foreach(var row in g.EarnedSkillLedger().Where(r=>r.Kind==SkillLedgerKind.Training))
@@ -97,7 +99,7 @@ public sealed class SkillTrainingNoteTests
             Assert.AreNotEqual(row.Category,FieldLocalization.Translate(row.Category,true));
         }
         foreach(string text in new[]{"Study training notes","Training","Previously recorded training","Approach the training notes","Clear threats before studying","Unique training notes earn one point each.",
-            "Training notes studied • Cold-store training notes","Training notes studied • Maintenance training log","Training notes studied • Observation training notes"})
+            "Training notes studied • Cold-store training notes","Training notes studied • Maintenance training log","Training notes studied • Observation training notes","Training notes studied • Willow preparedness notes"})
         {Assert.AreNotEqual(text,FieldLocalization.Translate(text,true));Assert.AreEqual(text,FieldLocalization.Translate(text,false));}
     }
 }

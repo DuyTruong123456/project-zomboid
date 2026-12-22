@@ -6,15 +6,17 @@ namespace Greywood
         // Stable append-only authored claim IDs, independent of arbitrary book
         // inventory or generic notes. Old saves have no claim until a real study.
         public int skillPointTraining;
-        public const int TrainingNoteCount=3,TrainingStudyMinutes=8;
-        public const string ColdStoreTrainingNote="Cold-store training notes",MaintenanceTrainingNote="Maintenance training log";
+        public const int TrainingNoteCount=4,TrainingStudyMinutes=8;
+        public const string ColdStoreTrainingNote="Cold-store training notes",MaintenanceTrainingNote="Maintenance training log",SchoolTrainingNote="Willow preparedness notes";
         static readonly (int parcel,string label,string title,string lesson)[] TrainingNotes={
             (Parcel.Market,ColdStoreTrainingNote,ColdStoreTrainingNote,
                 "Separate fresh and stale servings. Fresh prepared meals satisfy more hunger; moving food between bags and lockers does not reset freshness."),
             (Parcel.Mall+400,MaintenanceTrainingNote,MaintenanceTrainingNote,
                 "A powered alarm goes quiet when its breaker is cut. Repair damaged gear at a workbench using scrap; a repair of sound gear gives no practice."),
             (Parcel.ObservationPost,"Observation log","Observation training notes",
-                "The county weather changes on a regular calendar. Listen through a working radio for its six-hour outlook and seek cover when rain starts.")
+                "The county weather changes on a regular calendar. Listen through a working radio for its six-hour outlook and seek cover when rain starts."),
+            (Parcel.School+400,SchoolTrainingNote,SchoolTrainingNote,
+                "Willow staff kept supplies for evacuation groups. Search actual containers before taking supplies. Bring a real library book to Maya only once she is safely settled.")
         };
         public int TrainingSkillPoints=>Bits(skillPointTraining&Mask(TrainingNoteCount));
         int TrainingNoteIndex(Fitting o)

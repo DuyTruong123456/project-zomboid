@@ -93,6 +93,6 @@ public sealed class ExpertMendingTests
             Assert.AreNotEqual(text,FieldLocalization.Translate(text,true),text);
             Assert.AreEqual(text,FieldLocalization.Translate(text,false));
         }
-        Assert.AreEqual(80,Expedition.MaximumSkillPoints);
+        Assert.AreEqual(81,Expedition.MaximumSkillPoints);
     }
 }

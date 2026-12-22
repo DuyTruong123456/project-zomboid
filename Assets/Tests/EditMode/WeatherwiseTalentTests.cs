@@ -51,7 +51,7 @@ public sealed class WeatherwiseTalentTests
             g.enemies.Clear();
         }
         Assert.AreEqual(15,g.TalentSpent(TalentPath.Weatherwise));Assert.AreEqual(0,g.SkillPointCost(TalentPath.Weatherwise));
-        Assert.False(g.TrainTalent(TalentPath.Weatherwise));Assert.AreEqual(80,Expedition.MaximumSkillPoints);
+        Assert.False(g.TrainTalent(TalentPath.Weatherwise));Assert.AreEqual(81,Expedition.MaximumSkillPoints);
     }
 
     [Test] public void SixLegacyRanksAndNewPurchasePreserveCurrencyAndDoNotAlterOtherTalents()
