@@ -1114,6 +1114,9 @@ namespace Greywood
                 yield return Capture("PoliceCivicExterior",.15f);
                 var desk=ground.Find(Fixture.Desk);At(ground,desk.X+1.55f,desk.Z+.7f);Enter(g);g.noticeTime=0;zoom=4.8f;Present();yield return null;yield return null;
                 Require(chunks.TryGetValue(Parcel.Police,out var c)&&c.parcel==ground&&c.tiles&&c.tiles.gameObject.activeSelf&&c.tiles.GetComponent<MeshRenderer>().sharedMaterial.name=="PoliceReceptionFloor","actual reception floor");
+                var civicFloor=c.tiles.GetComponent<MeshRenderer>().sharedMaterial;
+                Require(civicFloor.GetTexture("_BaseMap").name=="civic_terrazzo"&&civicFloor.GetTexture("_BumpMap").name=="civic_terrazzo_N",
+                    "actual custom matching civic terrazzo albedo and tangent-space normal");
                 Require(c.walls.Count==ground.walls.Count&&c.walls.TrueForAll(w=>w.name.StartsWith("PoliceExteriorWall.")||w.name.StartsWith("PoliceInteriorWall.")),"actual civic wall modules retain exact authored wall count");
                 var reception=c.props.Find(p=>p.o==desk);
                 Require(PoliceInteriorAppearance.PublicReception(desk)&&desk.Container&&desk.Solid&&desk.Bounds.w==.72f&&desk.Bounds.d==1.60f&&reception!=null&&reception.model.name=="PoliceReceptionDesk.0"&&reception.moving.name=="DrawerPoliceReception.0","actual public reception counter with physical footprint and independent searchable drawer");

@@ -4,6 +4,17 @@ using UnityEditor;
 using UnityEngine;
 public sealed class PoliceReceptionAssetTests
 {
+    [Test] public void OriginalTerrazzoColourAndNormalImportMatch()
+    {
+        foreach(string suffix in new[]{"","_N"})
+        {
+            string name="civic_terrazzo"+suffix;var texture=Resources.Load<Texture2D>("Art/Maps/"+name);
+            Assert.NotNull(texture);Assert.AreEqual(512,texture.width);Assert.AreEqual(512,texture.height);
+            var importer=(TextureImporter)AssetImporter.GetAtPath("Assets/_Project/Resources/Art/Maps/"+name+".png");
+            Assert.AreEqual(suffix=="_N"?TextureImporterType.NormalMap:TextureImporterType.Default,importer.textureType);
+            Assert.AreEqual(suffix=="",importer.sRGBTexture);
+        }
+    }
     [TestCase("PoliceReceptionDesk",1.59f,1.033f,.70f)]
     [TestCase("PoliceExteriorWall",8f,2.7f,.276f)]
     [TestCase("PoliceExteriorWindow",8f,2.7f,.337f)]

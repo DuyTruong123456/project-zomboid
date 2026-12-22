@@ -135,7 +135,7 @@ namespace Greywood
                     gloss=variant is 1 or 2 or 3 or 8?.23f:.10f;
                     metal=variant is 1 or 2 or 3 or 8?.11f:0;
                     break;
-                case "PoliceReceptionFloor":map="old_linoleum_flooring_01";color=0x9caba9;gloss=.15f;break;
+                case "PoliceReceptionFloor":map="civic_terrazzo";color=0xd5d9d6;gloss=.29f;break;
                 case "PoliceLaminate":map=null;color=0x465963;gloss=.32f;break;
                 case "PoliceStone":map="plastered_wall_02";color=0x9daba8;gloss=.42f;break;
                 case "PoliceSteel":map=null;color=0x747e83;gloss=.43f;metal=.66f;break;
@@ -323,7 +323,7 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
             if(key is "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {
