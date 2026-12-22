@@ -4882,12 +4882,18 @@ namespace Greywood
                 // Keep the four original comparative samples unchanged and
                 // add a real expanded-world sample rather than benchmarking
                 // only legacy populations.
-                g=new Expedition{ambientPopulation=AmbientPopulation.Crowded,scares=false,silence=999,minutes=800};
+                // Use the actual supported Baby preset for this fifth
+                // rendering-only stress sample. A player surrounded by the
+                // genuine active crowd can die during 150 measured frames,
+                // particularly on slow hardware; that is not a render fault.
+                // The separate normal-mode ambient population smoke still
+                // independently captures this genuine active crowd encounter.
+                g=new Expedition{ambientPopulation=AmbientPopulation.Crowded,difficulty=Expedition.BabyDifficulty,scares=false,silence=999,minutes=800};
                 g.EnablePopulationRenewal();AmbientPopulationChecks.Discover(g,2);g.PopulateSupplementalDistrict(2);
                 int visibleCrowd=AmbientPopulationChecks.CrowdView(g,2);
-                Require(visibleCrowd>=3&&g.ConfiguredExpandedPopulation==210,"actual crowded populated scene for render measure");
-                Enter(g);zoom=10;yield return Measure("CrowdedPopulationRenderSample");
-                Debug.Log("Streaming performance smoke PASS: actual hospital, rainy woodland, fitted-role and expanded crowd render-frame measurements; no hardware-dependent pass threshold");inRun=false;RequestOrderlyExit();yield break;
+                Require(g.BabyMode&&visibleCrowd>=3&&g.ConfiguredExpandedPopulation==210,"actual passive expanded crowd for render measure");
+                Enter(g);zoom=10;yield return Measure("CrowdedPassiveRenderSample");
+                Debug.Log("Streaming performance smoke PASS: actual hospital, rainy woodland, fitted-role and expanded passive-crowd render samples; active encounter separately exercised; no hardware-dependent pass threshold");inRun=false;RequestOrderlyExit();yield break;
             }
             if(specializationsSmoke)
             {
