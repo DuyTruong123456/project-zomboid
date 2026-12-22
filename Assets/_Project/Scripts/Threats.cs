@@ -150,6 +150,8 @@ namespace Greywood
             victim.hp-=finish?200:zone==ZoneHit.Head?hit*5/4:zone==ZoneHit.Leg?hit*2/3:hit;
             float inv=1/Math.Max(.1f,nearest);
             victim.impulseX=(victim.x-X)*inv;victim.impulseZ=(victim.z-Z)*inv;
+            if(victim.zooAnimal==0&&!victim.wildDeer)
+                RecordCombatImpact(victim.id,victim.level,victim.x,victim.z,victim.impulseX,victim.impulseZ,zone,gun?CombatImpactKind.Shot:CombatImpactKind.Melee);
             if(victim.zooAnimal==0 && (gun || Primary==Item.Axe))
             {
                 int side=victim.id&1;

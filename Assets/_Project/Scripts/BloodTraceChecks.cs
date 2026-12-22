@@ -41,8 +41,46 @@ namespace Greywood
             Need(g.bloodTraces.Count>0&&!g.bloodTraces[0].exposed,"actual sheltered floor trace");
             return g;
         }
+        public static Expedition ImpactScene(out Infected victim)
+        {
+            var g=Start(8,16);g.obstacles.Clear();g.Energy=1;
+            victim=new Infected(9956,g.X,g.Z+1.1f){hp=250,stagger=0};g.enemies.Add(victim);
+            return g;
+        }
+        public static Expedition BiteScene(out Infected biter)
+        {
+            var g=Start(8,16);g.obstacles.Clear();biter=new Infected(9957,g.X,g.Z+.76f){intent=Intent.Hunt,aimZ=-1};g.enemies.Add(biter);
+            return g;
+        }
+        public static void CombatImpactEvents()
+        {
+            var g=ImpactScene(out var victim);float x=victim.x,z=victim.z;int hp=victim.hp;
+            g.Attack(false,0,1,ZoneHit.Torso);
+            Need(victim.hp<hp&&g.combatImpacts.Count==1&&g.combatImpacts[0].TargetId==victim.id&&g.combatImpacts[0].Kind==CombatImpactKind.Melee&&
+                g.combatImpacts[0].X==x&&g.combatImpacts[0].Z==z&&g.combatImpacts[0].DirZ>.99f&&victim.z>z&&victim.stagger>0,"actual accepted melee contact emitted before physical displacement");
+            Need(g.bloodTraceSerial==0&&g.bloodTraces.Count==0,"actual impact does not invent player scent trails");
+            g.Attack(false,0,1);Need(g.combatImpacts.Count==1,"cooldown cannot emit duplicate impact");
+            g.weaponDelay=0;victim.stagger=0;hp=victim.hp;int rounds=g.rounds;
+            g.Attack(true,0,1,ZoneHit.Torso);
+            Need(g.rounds==rounds-1&&victim.hp<hp&&g.combatImpacts.Count==2&&g.combatImpacts[1].Kind==CombatImpactKind.Shot,"actual successful fictional shot emits contact once");
+            g=ImpactScene(out victim);g.obstacles.Add(new Block(g.X,g.Z+.5f,2,.16f));hp=victim.hp;
+            g.Attack(false,0,1);Need(victim.hp==hp&&g.combatImpacts.Count==0,"wall-blocked attack never invents blood");
+            g=ImpactScene(out victim);victim.level=Parcel.WardFloor;g.Attack(true,0,1);Need(g.combatImpacts.Count==0,"different floor never emits false hit");
+            g=BiteScene(out var biter);
+            for(int i=0;i<60&&g.combatImpacts.Count==0;i++)g.Think(.05f,false);
+            Need(g.health<100&&g.bleeding>0&&g.combatImpacts.Count==1&&g.combatImpacts[0].Kind==CombatImpactKind.PlayerBite&&
+                g.combatImpacts[0].TargetId==-1&&g.combatImpacts[0].DirZ<-.5f,"actual accepted bite and direction emits player impact");
+            g=ImpactScene(out victim);
+            for(int i=0;i<35;i++)
+            {
+                g.weaponDelay=0;g.Energy=1;g.clubWear=0;victim.hp=250;victim.stagger=0;victim.x=g.X;victim.z=g.Z+1.1f;g.Attack(false,0,1);
+            }
+            Need(g.combatImpactSerial==35&&g.combatImpacts.Count==Expedition.MaxCombatImpacts&&g.combatImpacts[0].Id==12&&g.combatImpacts[23].Id==35,"strict bounded sequential accepted-contact event buffer");
+            Console.WriteLine("Combat contact stream: actual accepted melee/shot/bite, pre-displacement source point, floor and wall exclusion, cooldown and bounded events passed.");
+        }
         public static void Run()
         {
+            CombatImpactEvents();
             var g=RoadTrail();int serial=g.bloodTraceSerial;float last=float.NegativeInfinity;
             Need(g.bloodTraces.Count<=Expedition.MaxBloodTraces,"maximum bounded trace list");
             foreach(var mark in g.bloodTraces)

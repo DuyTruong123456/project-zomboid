@@ -73,6 +73,7 @@ namespace Greywood
             health=Math.Max(0,health-pressure*((e.brute?22:12)-armor));bleeding=Math.Min(3,bleeding+1);MarkWound(e,armor);GarmentBiteWear(e);
             if(e.variant==InfectedVariant.MireCrawler&&ShoreWading)Energy=Math.Max(0,Energy-.16f);
             damageFlash=.32f;injuryX=dx;injuryZ=dz;
+            RecordCombatImpact(-1,level,X,Z,dx,dz,e.crawler?ZoneHit.Leg:ZoneHit.Torso,CombatImpactKind.PlayerBite);
             if((e.missing&3)!=0){Sound?.Invoke("bite",X,Z);return;}
             if(e.armored && !e.crawler)
             {

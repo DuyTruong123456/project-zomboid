@@ -2,6 +2,19 @@ using System;
 using System.Collections.Generic;
 namespace Greywood
 {
+    // Short-lived presentation events come only from accepted simulated
+    // contact. They never alter health, navigation, loot, scent or saves.
+    public enum CombatImpactKind { Melee, Shot, PlayerBite }
+    public readonly struct CombatImpact
+    {
+        public readonly int Id,TargetId,Floor;
+        public readonly float X,Z,DirX,DirZ;
+        public readonly ZoneHit Zone;
+        public readonly CombatImpactKind Kind;
+        public readonly bool OnStairs;
+        public CombatImpact(int id,int target,int floor,float x,float z,float dx,float dz,ZoneHit zone,CombatImpactKind kind,bool stairs)
+        {Id=id;TargetId=target;Floor=floor;X=x;Z=z;DirX=dx;DirZ=dz;Zone=zone;Kind=kind;OnStairs=stairs;}
+    }
     [Serializable]
     public sealed class BloodTrace
     {
@@ -17,6 +30,17 @@ namespace Greywood
     }
     public sealed partial class Expedition
     {
+        public const int MaxCombatImpacts=24;
+        [NonSerialized] public readonly List<CombatImpact> combatImpacts=new();
+        [NonSerialized] public int combatImpactSerial;
+        void RecordCombatImpact(int target,int floor,float x,float z,float dx,float dz,ZoneHit zone,CombatImpactKind kind,bool stairs=false)
+        {
+            float length=Distance(0,0,dx,dz);
+            if(length>.001f){dx/=length;dz/=length;}else{dx=0;dz=1;}
+            if(combatImpactSerial>=int.MaxValue-1){combatImpactSerial=0;combatImpacts.Clear();}
+            if(combatImpacts.Count>=MaxCombatImpacts)combatImpacts.RemoveAt(0);
+            combatImpacts.Add(new CombatImpact(++combatImpactSerial,target,floor,x,z,dx,dz,zone,kind,stairs));
+        }
         public const int MaxBloodTraces=12;
         public const float BloodTraceLifetime=18; // existing world-clock minutes
         const float TraceSpacing=.90f,TraceSenseRange=2.8f;
