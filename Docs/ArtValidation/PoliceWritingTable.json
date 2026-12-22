@@ -1,0 +1,131 @@
+{
+  "asset": "PoliceWritingTable",
+  "units": "metres",
+  "dims": [
+    1.1399999856948853,
+    0.6449999809265137,
+    0.8100000023841858
+  ],
+  "minimum": [
+    -0.5699999928474426,
+    -0.32249999046325684,
+    0.0
+  ],
+  "maximum": [
+    0.5699999928474426,
+    0.32249999046325684,
+    0.8100000023841858
+  ],
+  "triangles": 1512,
+  "triangle_budget": 1900,
+  "materials": [
+    "PoliceLaminate",
+    "PoliceRubber",
+    "PoliceSteel",
+    "PoliceStone"
+  ],
+  "parts": [
+    {
+      "name": "Formica writing top",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Durable wiped-down writing surface",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Square tubular table leg",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Floor protective shroud",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Square tubular table leg.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Floor protective shroud.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "End frame cross rail",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Square tubular table leg.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Floor protective shroud.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Square tubular table leg.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Floor protective shroud.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "End frame cross rail.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Public modesty screen",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Undertop stiffener",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3bc341593a22a23377206a1c117dad930723e40cbdec48b27038d121ff1fd60f",
+  "fbx_bytes": 43148
+}

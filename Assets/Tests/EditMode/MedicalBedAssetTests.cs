@@ -19,6 +19,7 @@ public sealed class MedicalBedAssetTests
         Assert.AreEqual(TextureImporterType.NormalMap,ni.textureType);
         Assert.True(ci.mipmapEnabled&&ni.mipmapEnabled);
     }
+    [TestCase("MedicalStaffCot",1.974f,0.749f,0.808f)]
     [TestCase("MedicalOperatingTable",1.95f,.814f,.646f)]
     [TestCase("MedicalOperatingLight",1.12f,.57f,.68f)]
     [TestCase("MedicalReceptionDesk",.881f,.8405f,.64f)]

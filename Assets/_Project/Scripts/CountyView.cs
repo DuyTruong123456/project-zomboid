@@ -430,6 +430,10 @@ namespace Greywood
             bool medical=MedicalCampusAppearance.Clinical(o.house.id);
             string name=o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":
                 o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(o.house.id)?"MedicalBed":
+                o.kind==Fixture.Bed&&MedicalCampusAppearance.StaffFinish(o.house.id)?"MedicalStaffCot":
+                o.kind==Fixture.Bed&&o.house.id==Parcel.PoliceFloor?"PoliceRestCot":
+                o.kind==Fixture.Table&&o.house.id==Parcel.Police?"PoliceWritingTable":
+                o.kind==Fixture.Chair&&o.house.id==Parcel.Police?"PolicePublicChair":
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
                 medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
                 MedicalCampusAppearance.DispensingRack(o)?"MedicalDispensingRack":

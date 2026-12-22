@@ -963,7 +963,7 @@ namespace Greywood
                     g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=4.8f;g.noticeTime=0;Present();yield return null;
                     Require(chunks.TryGetValue(site,out clinicalChunk)&&clinicalChunk.parcel==h&&h.items.Count==count&&clinicalChunk.indoor.Exists(t=>t&&t.name==MedicalCampusAppearance.RearLabel(site)),"actual distinct real interior role and no new inventory");
                     var actualBed=clinicalChunk.props.Find(p=>p.o==bed);
-                    Require(actualBed!=null&&actualBed.model.name.StartsWith(patient?"MedicalBed.":"vintage_day_bed.")&&clinicalChunk.clinicalDisplays.Count==(patient||site==MedicalCampusAppearance.OxygenLab?1:0),"actual treatment bay vs staff cot separation");
+                    Require(actualBed!=null&&actualBed.model.name.StartsWith(patient?"MedicalBed.":"MedicalStaffCot.")&&clinicalChunk.clinicalDisplays.Count==(patient||site==MedicalCampusAppearance.OxygenLab?1:0),"actual treatment bay vs staff cot separation");
                     Require(clinicalChunk.props.Exists(p=>p.o==med&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"&&Quaternion.Angle(p.model.rotation,Quaternion.Euler(0,180,0))<.2f),"actual medicine stock cabinet faces room instead of wall");
                     Require(clinicalChunk.props.FindAll(p=>MedicalCampusAppearance.BedsideCabinet(p.o)).TrueForAll(p=>p.model.name=="MedicalBedsideCabinet.0"&&p.moving.name=="DrawerMedicalReception.0"),"actual clinical cabinet and real drawers");
                     if(site is MedicalCampusAppearance.Dispensary or MedicalCampusAppearance.Pharmacy)
@@ -1120,6 +1120,9 @@ namespace Greywood
                 Require(c.walls.Count==ground.walls.Count&&c.walls.TrueForAll(w=>w.name.StartsWith("PoliceExteriorWall.")||w.name.StartsWith("PoliceInteriorWall.")),"actual civic wall modules retain exact authored wall count");
                 var reception=c.props.Find(p=>p.o==desk);
                 Require(PoliceInteriorAppearance.PublicReception(desk)&&desk.Container&&desk.Solid&&desk.Bounds.w==.72f&&desk.Bounds.d==1.60f&&reception!=null&&reception.model.name=="PoliceReceptionDesk.0"&&reception.moving.name=="DrawerPoliceReception.0","actual public reception counter with physical footprint and independent searchable drawer");
+                Require(c.props.Exists(p=>p.o.kind==Fixture.Chair&&p.model.name=="PolicePublicChair.0")&&
+                    c.props.Exists(p=>p.o.kind==Fixture.Table&&p.model.name=="PoliceWritingTable.0"),
+                    "actual matching civic seat and writing table on existing physical fixtures");
                 yield return Capture("PoliceWeatheredReception",.18f);
                 int itemCount=upper.items.Count;var plans=PoliceInteriorAppearance.Layout(upper);Require(plans.Count==2,"actual holding/evidence placements");
                 foreach(var plan in plans)
@@ -1132,6 +1135,7 @@ namespace Greywood
                     var opposite=c.decay.roots.Find(t=>t&&t.name.StartsWith("Detention • ")&&t!=wall);
                     Require(opposite&&!opposite.gameObject.activeInHierarchy,"unrevealed opposite real room");
                     Require(upper.items.Count==itemCount&&upper.items.FindAll(f=>f.kind==Fixture.InnerDoor).TrueForAll(f=>f.state.locked&&!f.state.open),"real locked gates unchanged");
+                    Require(c.props.Exists(p=>p.o.kind==Fixture.Bed&&p.model.name=="PoliceRestCot.0"),"actual ordinary institutional rest furniture preserving bed interaction");
                     yield return Capture(plan.Kind==PoliceWallDetailKind.BookingScale?"PoliceHoldingBookingChart":"PoliceEvidenceCatalog",.18f);
                 }
                 At(g.shelter,0,0);Present();yield return null;Require(!chunks.ContainsKey(Parcel.Police),"actual retired police surfaces");

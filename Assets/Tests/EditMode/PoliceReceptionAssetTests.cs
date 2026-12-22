@@ -15,6 +15,9 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("PoliceWritingTable",1.14f,0.81f,0.645f)]
+    [TestCase("PolicePublicChair",0.482f,0.87f,0.5375f)]
+    [TestCase("PoliceRestCot",1.95f,0.665f,0.8f)]
     [TestCase("PoliceReceptionDesk",1.59f,1.033f,.70f)]
     [TestCase("PoliceExteriorWall",8f,2.7f,.276f)]
     [TestCase("PoliceExteriorWindow",8f,2.7f,.337f)]

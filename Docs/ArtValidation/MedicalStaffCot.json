@@ -1,0 +1,181 @@
+{
+  "asset": "MedicalStaffCot",
+  "units": "metres",
+  "dims": [
+    1.9740000367164612,
+    0.8079999685287476,
+    0.7489999532699585
+  ],
+  "minimum": [
+    -0.9990000128746033,
+    -0.4039999842643738,
+    0.0
+  ],
+  "maximum": [
+    0.9750000238418579,
+    0.4039999842643738,
+    0.7489999532699585
+  ],
+  "triangles": 2980,
+  "triangle_budget": 3100,
+  "materials": [
+    "MedicalLinen",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalVinyl"
+  ],
+  "parts": [
+    {
+      "name": "Painted tubular cot leg",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber cot foot",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Painted tubular cot leg.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber cot foot.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Cot frame stretcher",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Painted tubular cot leg.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber cot foot.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Painted tubular cot leg.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber cot foot.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Cot frame stretcher.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Long cot support",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Long cot support.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End support",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End support.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Wipe-clean mattress support",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Simple sealed vinyl rest mattress",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Loose pillow",
+      "triangles": 464,
+      "materials": [
+        "MedicalLinen"
+      ]
+    },
+    {
+      "name": "Folded staff blanket",
+      "triangles": 464,
+      "materials": [
+        "MedicalLinen"
+      ]
+    },
+    {
+      "name": "Low head support",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Low head support.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Head end rail",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e8402a857f7ab2391cb336f64ba68f6d4438df36f0656f32e497f0542135479b",
+  "fbx_bytes": 75452
+}

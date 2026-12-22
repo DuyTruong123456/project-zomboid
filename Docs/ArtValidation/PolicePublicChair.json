@@ -1,0 +1,144 @@
+{
+  "asset": "PolicePublicChair",
+  "units": "metres",
+  "dims": [
+    0.4819999933242798,
+    0.5375000238418579,
+    0.8700000047683716
+  ],
+  "minimum": [
+    -0.2409999966621399,
+    -0.26875001192092896,
+    0.0
+  ],
+  "maximum": [
+    0.2409999966621399,
+    0.26875001192092896,
+    0.8700000047683716
+  ],
+  "triangles": 1728,
+  "triangle_budget": 2100,
+  "materials": [
+    "PoliceLaminate",
+    "PoliceRubber",
+    "PoliceSteel"
+  ],
+  "parts": [
+    {
+      "name": "Tubular chair leg",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Tubular chair leg.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Seat frame",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Exposed back support",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Tubular chair leg.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Tubular chair leg.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Seat frame.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Exposed back support.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Molded seat shell",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Charcoal vinyl seat panel",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Molded back shell",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Textured back inset",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "493da1b6c8f208f33a9a529be09304d537a5eee441fb8171b1c7d3e59275eb35",
+  "fbx_bytes": 45548
+}

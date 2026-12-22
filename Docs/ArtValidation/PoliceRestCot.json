@@ -1,0 +1,151 @@
+{
+  "asset": "PoliceRestCot",
+  "units": "metres",
+  "dims": [
+    1.9500000476837158,
+    0.800000011920929,
+    0.6649999618530273
+  ],
+  "minimum": [
+    -0.9750000238418579,
+    -0.4000000059604645,
+    0.0
+  ],
+  "maximum": [
+    0.9750000238418579,
+    0.4000000059604645,
+    0.6649999618530273
+  ],
+  "triangles": 1836,
+  "triangle_budget": 2100,
+  "materials": [
+    "PoliceLaminate",
+    "PoliceRubber",
+    "PoliceSteel"
+  ],
+  "parts": [
+    {
+      "name": "Cot support",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Foot cap",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Cot support.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Foot cap.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "End strut",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Cot support.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Foot cap.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Cot support.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Foot cap.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "End strut.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Long support rail",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Long support rail.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Rest deck",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Dark wipe-clean mattress",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Raised pillow pad",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Low end metal return",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Low end metal return.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4c00935fcf22d74efe8379e25ba552c6566d70ee39e8267c46e40129ee1ea577",
+  "fbx_bytes": 47084
+}
