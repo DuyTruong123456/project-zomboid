@@ -24,6 +24,14 @@ public sealed class ResidentialDrainageSceneTests
         var controller=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(controller);
         var g=controller.Current;var type=typeof(GameBootstrapper);
         var load=type.GetMethod("LoadChunk",Private);var release=type.GetMethod("ReleaseChunk",Private);
+        var surfaceBounds=type.GetMethod("DrainWallSurfaceBounds",BindingFlags.Static|BindingFlags.NonPublic);
+        Assert.NotNull(surfaceBounds);
+        Bounds ActualWallSurface(object c,int wallIndex)
+        {
+            object[] args={c,wallIndex,new Bounds()};
+            Assert.True((bool)surfaceBounds.Invoke(null,args),"actual imported wall surface present after dressing");
+            return (Bounds)args[2];
+        }
         var house=g.ByKey(130);Assert.True(ResidentialDrainAppearance.TryLayout(house,out var plan));
         var economy=type.GetField("economy",Private);bool old=(bool)economy.GetValue(controller);
         economy.SetValue(controller,false);
@@ -37,7 +45,7 @@ public sealed class ResidentialDrainageSceneTests
         var roofRenderers=roof.GetComponentsInChildren<MeshRenderer>(true).Where(r=>r!=renderer).Cast<Renderer>().ToArray();
         Bounds actualRoof=BoundsOf(roofRenderers);
         var walls=(IList)Field(chunk,"walls");
-        Bounds actualWall=BoundsOf(((Transform)walls[plan.Wall]).GetComponentsInChildren<MeshRenderer>(true).Cast<Renderer>().ToArray());
+        Bounds actualWall=ActualWallSurface(chunk,plan.Wall);
         Assert.True(ResidentialDrainAppearance.Clear(house,plan.Wall,plan.X));
         Bounds detail=renderer.bounds;
         Assert.GreaterOrEqual(detail.min.x,actualRoof.min.x-.01f);Assert.LessOrEqual(detail.max.x,actualRoof.max.x+.01f);
@@ -57,7 +65,11 @@ public sealed class ResidentialDrainageSceneTests
         chunk=load.Invoke(controller,new object[]{bell,true});rig=Field(chunk,"roofDrain");Assert.NotNull(rig);
         root=(Transform)Field(rig,"root");renderer=root.GetComponent<MeshRenderer>();roof=(Transform)Field(chunk,"roof");
         actualRoof=BoundsOf(roof.GetComponentsInChildren<MeshRenderer>(true).Where(r=>r!=renderer).Cast<Renderer>().ToArray());
-        walls=(IList)Field(chunk,"walls");actualWall=BoundsOf(((Transform)walls[bellPlan.Wall]).GetComponentsInChildren<MeshRenderer>(true).Cast<Renderer>().ToArray());
+        walls=(IList)Field(chunk,"walls");actualWall=ActualWallSurface(chunk,bellPlan.Wall);
+        Bounds decoratedWall=BoundsOf(((Transform)walls[bellPlan.Wall]).GetComponentsInChildren<MeshRenderer>(true).Cast<Renderer>().ToArray());
+        Assert.GreaterOrEqual(actualWall.min.z,decoratedWall.min.z-.001f,"actual facade plane excludes only registered cosmetic patches");
+        if(FacadeConditionPlanner.TryResidenceHardware(bell,out int addressWall,out float hardwareX,out _)&&addressWall==bellPlan.Wall)
+            Assert.Greater(Mathf.Abs(hardwareX-bellPlan.X),.34f,"actual pipe and address hardware retain separate wall locations");
         detail=renderer.bounds;string geometry=" Bell detail min="+detail.min.ToString("F3")+" max="+detail.max.ToString("F3")+" roof min="+actualRoof.min.ToString("F3")+" max="+actualRoof.max.ToString("F3")+" wall min="+actualWall.min.ToString("F3");
         Assert.GreaterOrEqual(detail.min.x,actualRoof.min.x-.01f,geometry);Assert.LessOrEqual(detail.max.x,actualRoof.max.x+.01f,geometry);
         Assert.GreaterOrEqual(detail.min.z,actualRoof.min.z-.25f,geometry);Assert.LessOrEqual(detail.max.z,actualWall.min.z+.04f,geometry);
