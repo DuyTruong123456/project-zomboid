@@ -4846,7 +4846,7 @@ namespace Greywood
                     var samples=new float[120];
                     for(int i=0;i<samples.Length;i++){yield return null;samples[i]=Time.unscaledDeltaTime*1000;}
                     System.Array.Sort(samples);float med=(samples[59]+samples[60])*.5f,p95=samples[113];
-                    Require(mode==ScreenMode.Play&&g.health>0&&med>0&&p95>=med&&!float.IsNaN(p95),"actual live gameplay rendered timing "+label);
+                    Require(mode==ScreenMode.Play&&g.health>0&&med>0&&p95>=med&&!float.IsNaN(p95),$"actual live gameplay rendered timing {label}: mode={mode}, health={g.health}, median={med}, p95={p95}");
                     Debug.Log($"Render sample {label}: median {med:F2} ms; p95 {p95:F2} ms; {samples.Length} actual frames; streamed {chunks.Count} chunks, {g.enemies.Count} current actors");
                     yield return Capture(label,.10f);
                 }
