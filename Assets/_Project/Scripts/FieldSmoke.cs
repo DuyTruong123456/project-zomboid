@@ -2864,6 +2864,7 @@ namespace Greywood
                 var steady=InfectedTemperamentChecks.CueRoad(1,out var normal);steady.Noise(11,21,3.5f,"step");Require(normal.tz==16,"steady old threshold preserved");
                 int longSearch=InfectedTemperamentChecks.LostSight(3),normalSearch=InfectedTemperamentChecks.LostSight(1),shortSearch=InfectedTemperamentChecks.LostSight(6);
                 Require(longSearch>normalSearch&&normalSearch>shortSearch&&longSearch<=111&&shortSearch>=89,"actual last seen search time different, bounded and no hidden target");
+                InfectedTemperamentChecks.WalkingPaces();
                 Debug.Log("Infected temperament smoke PASS: actual same-kind competing sound commitments and bounded real last-sight memory "+longSearch+"/"+normalSearch+"/"+shortSearch);inRun=false;Application.Quit();yield break;
             }
             if(palisadeBracingSmoke)

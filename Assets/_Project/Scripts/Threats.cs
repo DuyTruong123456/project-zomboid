@@ -376,7 +376,7 @@ namespace Greywood
                 if(Clear(e.x,e.z,e.tx,e.tz,movement:true)) { e.nx=e.tx; e.nz=e.tz; }
                 else if(e.pathDelay<=0) Route(e);
                 float dx=e.nx-e.x,dz=e.nz-e.z;
-                float step=Math.Min(1,dt*(e.zooAnimal==3?4.18f:e.zooAnimal==4?2.56f:e.zooAnimal==5?3.21f:e.zooAnimal==7?1.63f:e.armored && !e.crawler?.91f:e.runner?3.55f:e.crawler?((e.missing&12)==12?.46f:e.variant==InfectedVariant.MireCrawler?MireWaterSpeed(e):.97f):e.brute?1.14f:e.WildSpeed)/Math.Max(.01f,Distance(dx,dz,0,0)));
+                float step=Math.Min(1,dt*(e.zooAnimal==3?4.18f:e.zooAnimal==4?2.56f:e.zooAnimal==5?3.21f:e.zooAnimal==7?1.63f:e.armored && !e.crawler?.91f:e.runner?3.55f:e.crawler?((e.missing&12)==12?.46f:e.variant==InfectedVariant.MireCrawler?MireWaterSpeed(e):.97f):e.brute?1.14f:e.WildSpeed*e.LocalWalkingPace)/Math.Max(.01f,Distance(dx,dz,0,0)));
                 if(e.injury==Affliction.Pinned)continue;
                 if(e.level==0&&e.variant!=InfectedVariant.MireCrawler&&e.variant!=InfectedVariant.Wader){if(PondWet(e.x,e.z))step*=.62f;else if(PondMud(e.x,e.z))step*=.86f;else step*=InfectedFrostGrip(e); }
                 if(e.injury==Affliction.Dragging)step*=.48f;

@@ -29,8 +29,42 @@ namespace Greywood
             }
             Need(e.intent==Intent.Idle,"finite memory expires");return frames;
         }
+        public static void WalkingPaces()
+        {
+            var samples=new Dictionary<float,int>();
+            for(int id=1000;id<1180;id++)
+                if(InfectedTemperament.OrdinaryIdentity(id)&&AmbientPopulationRules.OrdinarySlot((id-1000)/20,(id-1000)%20))
+                    samples[InfectedTemperament.WalkingPace(id)]=id;
+            Need(samples.Count==3,"all three paces in the actual ordinary county population");
+            var travelled=new Dictionary<float,float>();
+            foreach(var pair in samples)
+            {
+                var g=InfectedVoiceChecks.Road(out var e,16);e.id=pair.Value;
+                float start=e.z;
+                for(int i=0;i<20;i++)g.Think(.05f,false);
+                float distance=start-e.z;
+                Need(e.intent==Intent.Hunt&&g.enemies.Count==1&&distance>1&&distance<1.6f&&
+                    Math.Abs(distance-1.43f*pair.Key)<.015f,"actual road pursuit uses bounded individual movement: "+distance);
+                travelled[pair.Key]=distance;
+                Need(e.LocalWalkingPace==pair.Key,"stable identity while moving");
+                e.injury=Affliction.Limping;Need(e.LocalWalkingPace==1,"limp remains original");
+                e.injury=Affliction.Normal;e.limp=.25f;Need(e.LocalWalkingPace==1,"acute injury overrides pace");
+                e.limp=0;e.regional.Begin(new[]{8f,24f},4);Need(e.LocalWalkingPace==1,"regional route remains original");e.regional.Clear();
+                e.stair.Begin(Parcel.Mercy,20);Need(e.LocalWalkingPace==1,"stair route remains original");
+            }
+            Need(travelled[.92f]<travelled[1f]&&travelled[1f]<travelled[1.08f],"three distinct real movements");
+            int fast=samples[1.08f];
+            foreach(var special in new[]{new Infected(fast,8,16,true),new Infected(fast,8,16){brute=true},
+                new Infected(fast,8,16){crawler=true},new Infected(fast,8,16){armored=true},
+                new Infected(fast,8,16){firefighter=true},Infected.Wild(fast,8,16,InfectedVariant.Listener),
+                new Infected(fast,8,16){raidAssignment=1},new Infected(fast,8,16){procession=true},
+                new Infected(1,8,16),new Infected(16550,8,16),new Infected(fast,8,16){injury=Affliction.Pinned}})
+                Need(special.LocalWalkingPace==1,"special, authored and pinned movement unchanged");
+            Console.WriteLine("Ordinary infected local walking paces: 3 actual physical pursuit distances, bounded +/-8%, all protected routes and actors unchanged");
+        }
         public static void Run()
         {
+            WalkingPaces();
             Need(InfectedTemperament.Disposition(1)==SearchDisposition.Steady&&
                 InfectedTemperament.Disposition(3)==SearchDisposition.Persistent&&
                 InfectedTemperament.Disposition(6)==SearchDisposition.Distractible,"three stable original ordinary town identities");
