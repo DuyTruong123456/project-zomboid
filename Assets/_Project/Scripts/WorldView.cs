@@ -86,6 +86,7 @@ namespace Greywood
             survivor?.Release();
             foreach(var actor in walkers)actor?.Release();
             foreach(var rig in zooRigs.Values)if(rig.root)Destroy(rig.root.gameObject);
+            FreeWildlifeDetail();
             ReleaseCrewPortraitStudio();
             ReleasePortraitStudio();
             if(portraitCamera)Destroy(portraitCamera.gameObject);if(portrait)Destroy(portrait);

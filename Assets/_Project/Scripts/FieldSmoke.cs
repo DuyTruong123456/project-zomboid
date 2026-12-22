@@ -1,6 +1,7 @@
 #if UNITY_STANDALONE_OSX && !UNITY_EDITOR
 using System.Collections;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -5666,6 +5667,15 @@ namespace Greywood
                 Enter(g);zoom=8.2f;
                 yield return Capture("AlderbreakWildDeer",.1f);
                 Require(GameObject.Find("Woodland deer")!=null&&GameObject.Find("Wild deer articulated neck")!=null,"actual articulated animal rigs");
+                Require(zooRigs.TryGetValue(deer,out var deerRig)&&deerRig.detailedDeer&&deerRig.deerBindings.Count>=19,"actual fitted deer anatomy in forest");
+                Require(deerRig.deerBindings.All(b=>b.renderer!=null&&b.renderer.GetComponent<MeshFilter>().sharedMesh==b.asset.Mesh&&
+                    b.asset.Mesh.name.StartsWith("Original anatomically fitted deer")&&b.renderer.GetComponent<Collider>()==null),
+                    "actual original bounded mesh sections instead of primitives");
+                Require(deerRig.hoof.All(h=>h!=null&&h.GetChild(0).GetComponent<MeshFilter>().sharedMesh.name.EndsWith("Hoof")),"four fitted split hooves");
+                float priorCameraX=g.CameraX,priorCameraZ=g.CameraZ;g.CameraX=(g.X+deer.x)*.5f;g.CameraZ=(g.Z+deer.z)*.5f;
+                zoom=4.4f;Present();yield return Capture("AlderbreakDeerAnatomy",.1f);
+                g.CameraX=priorCameraX;g.CameraZ=priorCameraZ;zoom=8.2f;
+
                 int roundsBefore=g.rounds;g.Attack(true,g.X-deer.x,g.Z-deer.z);Require(g.rounds==roundsBefore-1,"actual deliberately missed gunshot");
                 for(int i=0;i<28;i++){g.Think(.05f,false);yield return null;}
                 Require(deer.wildFear>0&&Expedition.Distance(deerStartX,deerStartZ,deer.x,deer.z)>1.5f,"deer physically flees noise");
@@ -7234,7 +7244,18 @@ namespace Greywood
                 Require(lion!=null && g.enemies.Exists(x=>x.zooHealthy),"additional zoo species");
                 Stand(habitats,lion.x,lion.z-1.05f);yield return Capture("ZooPredatorHouse");
                 Require(GameObject.Find("Habitat lion")!=null,"lion rig");
-
+                var parkDeer=g.enemies.Find(x=>x.id==Parcel.ZooHealthyDeer);
+                Require(parkDeer!=null&&parkDeer.zooAnimal==3&&!parkDeer.wildDeer,"actual existing park deer");
+                bool deerView=false;
+                for(int a=0;a<24;a++)
+                {
+                    float ang=a*Mathf.PI/12;Stand(habitats,parkDeer.x+Mathf.Cos(ang)*1.6f,parkDeer.z+Mathf.Sin(ang)*1.6f);
+                    if(g.VisibleAt(parkDeer.x,parkDeer.z)&&g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.25f)){deerView=true;break;}
+                }
+                Require(deerView,"actual park deer habitat sightline");Present();
+                Require(zooRigs.TryGetValue(parkDeer,out var parkRig)&&parkRig.detailedDeer&&parkRig.deerBindings.Count>=19,
+                    "actual zoo deer uses the same anatomical fitted mesh rig");
+                yield return Capture("ZooActualDetailedDeer",.08f);
                 var cordon=g.ByKey(Parcel.TestZone);var annex=cordon.above;
                 Stand(cordon,cordon.x+7.6f,cordon.z-.9f);
                 g.Advance(6);Require(g.CordonHot && g.cordonDose>3,"fictional cordon exposure");
