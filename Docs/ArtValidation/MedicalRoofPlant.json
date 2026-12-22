@@ -1,0 +1,264 @@
+{
+  "asset": "MedicalRoofPlant",
+  "units": "metres",
+  "dims": [
+    1.4800000190734863,
+    0.9959999918937683,
+    0.8600000143051147
+  ],
+  "minimum": [
+    -0.7400000095367432,
+    -0.49799999594688416,
+    0.0
+  ],
+  "maximum": [
+    0.7400000095367432,
+    0.49799999594688416,
+    0.8600000143051147
+  ],
+  "triangles": 3276,
+  "triangle_budget": 3500,
+  "materials": [
+    "MedicalControl",
+    "MedicalExteriorBase",
+    "MedicalExteriorPanel",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Equipment skid -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Equipment skid 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Service equipment casing",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Removable maintenance cover",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Recessed intake grille",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Intake louver 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Intake louver 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Intake louver 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Intake louver 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Intake louver 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Intake louver 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Intake louver 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Intake louver 7",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Access door",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Access latch",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Rear exhaust service panel",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Rear raised vent rib 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rear raised vent rib 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rear raised vent rib 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Fan rim -0.36",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Recessed fan -0.36",
+      "triangles": 60,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Protective grille -0.36 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Protective grille -0.36 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Protective grille -0.36 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Protective grille -0.36 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Fan grille center -0.36",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Fan rim 0.36",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Recessed fan 0.36",
+      "triangles": 60,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Protective grille 0.36 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Protective grille 0.36 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Protective grille 0.36 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Protective grille 0.36 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Fan grille center 0.36",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "73d819e6a0bd5d0f7a0c4e9f6508c8b98afb5f016467608a987dbb33b1a2a636",
+  "fbx_bytes": 71484
+}

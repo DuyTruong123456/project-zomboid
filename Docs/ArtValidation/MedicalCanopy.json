@@ -1,0 +1,180 @@
+{
+  "asset": "MedicalCanopy",
+  "units": "metres",
+  "dims": [
+    4.426000118255615,
+    1.593000054359436,
+    0.4189999997615814
+  ],
+  "minimum": [
+    -2.2130000591278076,
+    -0.796500027179718,
+    0.0
+  ],
+  "maximum": [
+    2.2130000591278076,
+    0.796500027179718,
+    0.4189999997615814
+  ],
+  "triangles": 2172,
+  "triangle_budget": 3500,
+  "materials": [
+    "MedicalExteriorPanel",
+    "MedicalRoofSeam",
+    "MedicalRoofSurface",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Structural entrance canopy",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Metal roof sheet",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Raised roof seam 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Raised roof seam 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Raised roof seam 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Raised roof seam 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Raised roof seam 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Raised roof seam 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Raised roof seam 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Long edge fascia -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "End fascia -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "End mounting plate -1 -0.67",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End mounting plate -1 0.67",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End brace -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Under edge stiffener -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Long edge fascia 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "End fascia 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "End mounting plate 1 -0.67",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End mounting plate 1 0.67",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End brace 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Under edge stiffener 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4127f68182a7c1bbb802d92d0c2fc7bb97d641f2c93baa266dd19e72e740578c",
+  "fbx_bytes": 53980
+}

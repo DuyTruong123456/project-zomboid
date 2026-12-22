@@ -158,6 +158,8 @@ namespace Greywood
                 case "MedicalWallPaint":map="blue_plaster_weathered";color=0xd2d8cc;gloss=.18f;break;
                 case "MedicalWallGuard":map="plastered_wall_02";color=0xa1b7af;gloss=.30f;break;
                 case "MedicalWallRail":map=null;color=0x587f7e;gloss=.34f;break;
+                case "MedicalRoofSurface":map="worn_asphalt";color=0x62696a;gloss=.13f;break;
+                case "MedicalRoofSeam":map=null;color=0x40494a;gloss=.16f;break;
                 case "MedicalExteriorPanel":map="plastered_wall_02";color=0xb5b7af;gloss=.14f;break;
                 case "MedicalExteriorBase":map="cracked_concrete_02";color=0x878c89;gloss=.08f;break;
                 case "MedicalWindowGlass":map=null;color=0x53737a;gloss=.69f;break;

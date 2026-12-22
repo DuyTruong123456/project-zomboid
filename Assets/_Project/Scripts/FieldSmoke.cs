@@ -861,6 +861,14 @@ namespace Greywood
                 Require(chunks.TryGetValue(Parcel.Mercy,out var exterior)&&exterior.facade.Exists(t=>t&&t.name=="MERCY HOSPITAL")&&
                     exterior.facade.Exists(t=>t&&t.name.StartsWith("MedicalExteriorWindow.")),"actual recognizable hospital exterior and upper clinical glazing");
                 yield return Capture("MercyPilotExterior",.18f);
+
+                Require(exterior.roof&&exterior.roof.name.StartsWith("MedicalRoof.")&&
+                    exterior.facade.FindAll(t=>t&&t.name.StartsWith("MedicalParapet.")).Count==4&&
+                    exterior.facade.FindAll(t=>t&&t.name.StartsWith("MedicalRoofPlant.")).Count==2&&
+                    exterior.facade.Exists(t=>t&&t.name.StartsWith("MedicalCanopy.")),"actual full institutional roof, coping, plant and supported canopy replace domestic tile and barrel props");
+                Require(!exterior.facade.Exists(t=>t&&(t.name.StartsWith("Shipping.")||t.name.StartsWith("Barrel_01."))),"no generic shipping box/barrel on actual hospital roof");
+                g.CameraX=mercy.x;g.CameraZ=mercy.z;zoom=12.5f;Present();
+                yield return Capture("MercyPilotRoofOverview",.18f);
                 foreach(int id in new[]{Parcel.Mercy,Parcel.WardFloor})
                 {
                     var h=g.ByKey(id);var layout=HospitalCubicleAppearance.Layout(h,false);

@@ -1,0 +1,95 @@
+{
+  "asset": "MedicalParapet",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3100000023841858,
+    0.4169999957084656
+  ],
+  "minimum": [
+    -4.0,
+    -0.1550000011920929,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1550000011920929,
+    0.4169999957084656
+  ],
+  "triangles": 972,
+  "triangle_budget": 1800,
+  "materials": [
+    "MedicalExteriorPanel",
+    "MedicalRoofSeam",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Parapet masonry",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Standing seam metal coping",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Coping seam 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Coping seam 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Coping seam 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Coping seam 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Coping seam 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Coping seam 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Coping seam 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "1e0f5dd25bce9f125a4d6798c6361de008eb3269bf8a282bf42ab6cf2c97df46",
+  "fbx_bytes": 32124
+}

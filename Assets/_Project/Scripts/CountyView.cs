@@ -198,20 +198,33 @@ namespace Greywood
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             bool parapet=h.plan is Plan.Flat or Plan.Ward or Plan.Office;
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
-            c.roof=parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
+            c.roof=medical?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
             if(parapet)
             {
                 foreach(int sign in new[]{-1,1})
                 {
-                    var ledge=Add("Sill",h.x,h.z+sign*h.d,cornice,0,1,v);
+                    var ledge=Add(medical?"MedicalParapet":"Sill",h.x,h.z+sign*h.d,cornice,0,1,medical?0:v);
                     ledge.localScale=new Vector3(h.w/4,1,1);c.facade.Add(ledge);
-                    ledge=Add("Sill",h.x+sign*h.w,h.z,cornice,90,1,v);
+                    ledge=Add(medical?"MedicalParapet":"Sill",h.x+sign*h.w,h.z,cornice,90,1,medical?0:v);
                     ledge.localScale=new Vector3(h.d/4,1,1);c.facade.Add(ledge);
                 }
-                c.facade.Add(Add("Shipping",h.x-h.w*.52f,h.z+1.4f,cornice+.05f,0,1.35f));
-                c.facade.Add(Add("Barrel_01",h.x-h.w*.52f+1.15f,h.z+1.4f,cornice+.05f));
+                if(medical)
+                {
+                    c.facade.Add(Add("MedicalRoofPlant",h.x-h.w*.45f,h.z+1.2f,cornice+.075f));
+                    if(h.id is Parcel.Mercy or Parcel.WardFloor)c.facade.Add(Add("MedicalRoofPlant",h.x+h.w*.41f,h.z+1.4f,cornice+.075f,90,1.10f));
+                }
+                else
+                {
+                    c.facade.Add(Add("Shipping",h.x-h.w*.52f,h.z+1.4f,cornice+.05f,0,1.35f));
+                    c.facade.Add(Add("Barrel_01",h.x-h.w*.52f+1.15f,h.z+1.4f,cornice+.05f));
+                }
             }
-            if(h.below==null && h.plan is Plan.Diner or Plan.Shop or Plan.Ward)
+            if(medical&&h.below==null)
+            {
+                var canopy=Add("MedicalCanopy",h.x,h.z-h.d-.75f,2.16f);
+                c.facade.Add(canopy);
+            }
+            else if(h.below==null && h.plan is Plan.Diner or Plan.Shop or Plan.Ward)
             {
                 var canopy=Add("Foundation",h.x,h.z-h.d-.68f,2.46f,0,1,1);
                 canopy.localScale=new Vector3(.73f,.63f,.19f);c.facade.Add(canopy);

@@ -1,0 +1,313 @@
+{
+  "asset": "MedicalRoof",
+  "units": "metres",
+  "dims": [
+    8.0,
+    8.0,
+    0.19099999964237213
+  ],
+  "minimum": [
+    -4.0,
+    -4.0,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    4.0,
+    0.19099999964237213
+  ],
+  "triangles": 4320,
+  "triangle_budget": 6500,
+  "materials": [
+    "MedicalExteriorBase",
+    "MedicalRoofSeam",
+    "MedicalRoofSurface",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Structural deck",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Sealed membrane seam 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Sealed membrane seam 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Sealed membrane seam 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Sealed membrane seam 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Sealed membrane seam 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Sealed membrane seam 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Sealed membrane seam 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Roof membrane strip 7",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Flashing drain -2.8 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 -1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 -1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 -1 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 -1 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Flashing drain 2.8 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 -1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 -1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 -1 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 -1 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Flashing drain -2.8 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 1 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille -2.8 1 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Flashing drain 2.8 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 1 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Drain grille 2.8 1 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9f460c8f1e92b55a10d2bc3640ea1b68c3af5a74fd418f394b649073aff367af",
+  "fbx_bytes": 85388
+}
