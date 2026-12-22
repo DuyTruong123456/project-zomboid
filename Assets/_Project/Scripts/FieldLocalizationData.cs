@@ -2161,6 +2161,7 @@ namespace Greywood
             ["Finish equipping first"]="Hoàn tất trang bị trước",
             ["Inventory sorted"]="Đã sắp xếp vật phẩm",
             ["Inventory already sorted"]="Vật phẩm đã được sắp xếp",
+            ["Dried orchard meal"]="Suất táo sấy bảo quản",
             ["Preserved fish meal"]="Suất cá bảo quản",
             ["Preserved venison meal"]="Suất thịt nai bảo quản",
             ["Preservation"]="Bảo quản thực phẩm",

@@ -801,6 +801,11 @@ namespace Greywood
                     Require(copy.bag.Count(Item.Ration)==2&&copy.bag.MealDeadline(copy.bag.OldestMealSlot())==expiry&&InventorySortChecks.Sequence(copy.bag)==InventorySortChecks.Sequence(g.bag),"actual individual longer expiry survives reload");
                 }
                 finally{if(File.Exists(path))File.Delete(path);}
+                var orchard=FoodPreservationChecks.OrchardMeal();Enter(orchard);Show(ScreenMode.Pack);work=true;
+                prefs.vi=false;craftQuery="dried orchard meal";yield return Capture("PreservedOrchardRecipeEN",.12f);prefs.vi=true;craftQuery="suat tao say bao quan";yield return Capture("PreservedOrchardRecipeVI",.12f);
+                Require(CraftingLedger.Search(craftQuery,Tr).Count==1&&CraftingLedger.Search(craftQuery,Tr)[0].Id==CraftRecipeId.PreserveApple,"actual searchable bilingual orchard recipe");
+                Require(orchard.ExecuteCraft(CraftRecipeId.PreserveApple)=="Preserved meal ready"&&orchard.bag.Count(Item.Apple)==1&&orchard.bag.Count(Item.Ration)==1,"actual four fresh apple preservation transaction");
+                FoodPreservationChecks.OrchardPreserve();
                 prefs.vi=old;Debug.Log("Food preservation smoke PASS: actual Foxglove fire, bilingual searchable recipes, finite timed fish and venison rations, exact freshness and disposable save");inRun=false;Application.Quit();yield break;
             }
             if(blackridgeServiceSmoke)

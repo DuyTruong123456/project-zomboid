@@ -16,8 +16,25 @@ namespace Greywood
         }
         static void PayFish(Expedition g)
         {Need(g.bag.AddFish(g.MealNow+120)&&g.bag.Add(Item.Cloth),"real preservation input");}
+        public static Expedition OrchardMeal()
+        {
+            var g=Fire();Need(g.bag.AddApple(g.MealNow+140,4)&&g.bag.AddApple(g.MealNow-1)&&g.bag.Add(Item.Cloth),"finite fresh and old apples plus cloth");
+            Need(g.PreviewCraft(CraftRecipeId.PreserveApple).Ready,"four actual fresh apples through drying time");
+            return g;
+        }
+        public static void OrchardPreserve()
+        {
+            var g=OrchardMeal();float now=g.MealNow,fuel=g.fieldFireFuel;
+            Need(g.ExecuteCraft(CraftRecipeId.PreserveApple)=="Preserved meal ready"&&g.bag.Count(Item.Apple)==1&&g.bag.FreshAppleCount(g.MealNow)==0&&g.bag.Count(Item.Cloth)==0&&g.bag.Count(Item.Ration)==1&&g.MealNow==now+32&&g.fieldFireFuel<fuel,"actual four fresh servings and real fire become one preserved orchard meal");
+            Need(g.bag.MealDeadline(g.bag.OldestMealSlot())==g.MealNow+Pack.PreservedMealLifetime,"actual individual preserved deadline");
+            g=Fire();g.bag.AddApple(g.MealNow+120,3);g.bag.AddApple(g.MealNow+12);g.bag.Add(Item.Cloth);
+            string before=InventorySortChecks.Sequence(g.bag);now=g.MealNow;fuel=g.fieldFireFuel;
+            Need(g.ExecuteCraft(CraftRecipeId.PreserveApple)=="Need raw food fresh through preservation"&&InventorySortChecks.Sequence(g.bag)==before&&g.MealNow==now&&g.fieldFireFuel==fuel,"soon spoiled fourth apple cannot be laundered into fresh food");
+            Console.WriteLine("Orchard preservation: actual four fresh apples, finite cloth/fuel, old fruit retained, exact new expiry and failed-recipe atomicity passed");
+        }
         public static void Run()
         {
+            OrchardPreserve();
             var g=Fire();PayFish(g);Need(g.bag.AddFish(g.MealNow-1),"old stale serving beside fresh one");
             int xp=g.SkillXP(PlayerSkill.Cooking),points=g.SkillPointsEarned;float start=g.MealNow;
             string before=InventorySortChecks.Sequence(g.bag);float fuel=g.fieldFireFuel;
