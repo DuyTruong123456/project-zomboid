@@ -301,7 +301,7 @@ namespace Greywood
             }
             if(cookingPracticeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Cooking practice smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Cooking practice smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=CookingPracticeChecks.OakOven(out var oven);bool old=prefs.vi;prefs.vi=false;Enter(g);zoom=4.3f;
                 bool Approach()
                 {
@@ -336,11 +336,11 @@ namespace Greywood
                 string path=Path.Combine(output,"cooking-practice-smoke.json");
                 try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.SkillXP(PlayerSkill.Cooking)==5&&copy.SkillDaily(PlayerSkill.Cooking)==5&&copy.CookingMinutes(10)==9&&copy.skillExperience.Length==3,"persist actual rank and legacy arrays");}
                 finally{if(File.Exists(path))File.Delete(path);}
-                prefs.vi=old;Debug.Log("Cooking practice smoke PASS: visible oven action, paid timed meals, rank and cap, bilingual guide, disposable save");inRun=false;Application.Quit();yield break;
+                prefs.vi=old;Debug.Log("Cooking practice smoke PASS: visible oven action, paid timed meals, rank and cap, bilingual guide, disposable save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(morganRefugeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan refuge smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan refuge smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.Morgan;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;g.enemies.Clear();g.silence=999;
                 Require(g.Origin==SurvivorOrigin.Morgan&&g.callsign=="Morgan","actual chosen Morgan and callsign");
@@ -398,11 +398,11 @@ namespace Greywood
                     Require(SaveSlots.Write(path,g),"actual historical save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.callsign=="Morgan"&&copy.PersonalStoryCompleted&&copy.morganRefugeStatus==Expedition.MorganRefugeOccupied&&copy.morganRefugeResident==maya.id&&copy.FileMorganRefuge(true)=="Willow refuge report already filed","actual resident report survives, no repeat");
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Morgan refuge smoke PASS: actual original roll call, real claim/salvage and paid reachable bunk, EN/VI automatic Journal/map, real Maya escort, both historical reports and disposable saves");inRun=false;Application.Quit();yield break;
+                Debug.Log("Morgan refuge smoke PASS: actual original roll call, real claim/salvage and paid reachable bunk, EN/VI automatic Journal/map, real Maya escort, both historical reports and disposable saves");inRun=false;RequestOrderlyExit();yield break;
             }
             if(originFabricDetailSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Origin fabric detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Origin fabric detail smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 SkinnedMeshRenderer Part(string name)
                 {
                     var actual=GameObject.Find("Survivor");
@@ -457,11 +457,11 @@ namespace Greywood
                 Show(ScreenMode.Record);yield return Capture("RefinedNoaActualWetRecord",.12f);
                 noaRun.wetness=0;Present();hoodie.GetPropertyBlock(wet,0);Require(survivor.PlayerWetLook==FabricWetLook.Dry&&wet.GetColor("_BaseColor")==dry.GetColor("_BaseColor"),"actual drying restores exact detailed fabric");
                 Debug.Log("Origin fabric detail smoke PASS: actual Mara/Inez shirts and Noa hoodie derived source normals, independent full and chest renders, matte actual skin/hair, original geometry and actual wet/dry");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentHydrationHabitSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident hydration habit smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident hydration habit smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentHydrationHabitChecks.Worksite(out var early,out var late);bool old=prefs.vi;prefs.vi=false;Enter(g);
                 g.Step(0,0,false,false,false,.05f);
                 Require(early.waterBreakState==1&&late.waterBreakState==0&&g.camp.water==2,"same thirst, different actual local travel plans");
@@ -473,11 +473,11 @@ namespace Greywood
                 late.thirst=55;g.camp.carry=4.99f;g.Step(0,0,false,false,false,.05f);Require(late.waterBreakState==1&&g.camp.water==1,"later threshold actually queues");
                 for(int i=0;i<360&&late.waterBreakState!=2;i++)g.Step(0,0,false,false,false,.05f);
                 Require(late.waterBreakState==2&&g.camp.water==0&&late.thirst<12,"late Daniel consumes last real litre");Present();yield return Capture("LaterHydrationWorksite",.12f);
-                prefs.vi=old;Debug.Log("Resident hydration habit smoke PASS: individual physical breaks, finite water, English/Vietnamese roster");inRun=false;Application.Quit();yield break;
+                prefs.vi=old;Debug.Log("Resident hydration habit smoke PASS: individual physical breaks, finite water, English/Vietnamese roster");inRun=false;RequestOrderlyExit();yield break;
             }
             if(irisDeliverySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Iris delivery smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Iris delivery smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.Morgan;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;
@@ -538,11 +538,11 @@ namespace Greywood
                     Require(SaveSlots.Write(path,g),"actual historical relief save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.irisDispatchStatus==Expedition.IrisDispatchRelief&&copy.irisDeliveryItem==(int)Item.Water&&copy.irisDeliveryAmount==1&&copy.irisAuditStatus==Expedition.IrisAuditReserved&&copy.FileIrisDispatch(true)=="Iris delivery report already filed","historical receipt and first audit persist, no repeat");
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Iris delivery ledger smoke PASS: actual original reserve audit and rescued Iris, automatic second Chronicle EN/VI, actual finite courier routes/return, both real historical reports and disposable save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Iris delivery ledger smoke PASS: actual original reserve audit and rescued Iris, automatic second Chronicle EN/VI, actual finite courier routes/return, both real historical reports and disposable save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(civilianSeamSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Civilian seam smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Civilian seam smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-180,Z=-110,CameraX=-180,CameraZ=-107.2f,minutes=820,scares=false,silence=999};g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 foreach(CivilianWear style in System.Enum.GetValues(typeof(CivilianWear)))
                 {
@@ -611,11 +611,11 @@ namespace Greywood
                 yield return Capture("SameWalkerFittedEyewear",.18f);
 
 
-                Debug.Log("Civilian seam smoke PASS: all eight real sewn shapes on same actual Walker body, original stats and one trim");inRun=false;Application.Quit();yield break;
+                Debug.Log("Civilian seam smoke PASS: all eight real sewn shapes on same actual Walker body, original stats and one trim");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedFabricPatternSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected fabric smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected fabric smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-180,Z=-110,CameraX=-180,CameraZ=-107.2f,minutes=820,scares=false,silence=999};g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 void Place(int kind,string model,string material)
                 {
@@ -648,11 +648,11 @@ namespace Greywood
                 Place(1,"Walker","Cloth_shirt");Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameModelWalkerFabrics",.16f);Check(1,"Walker","Cloth_shirt");
                 Place(2,"Runner","Cloth_hoodie");Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameModelRunnerFabrics",.16f);Check(2,"Runner","Cloth_hoodie");
                 Place(3,"Brute","Cloth_tshirt");Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameModelBruteFabrics",.16f);Check(3,"Brute","Cloth_tshirt");
-                Debug.Log("Infected fabric smoke PASS: actual same-model source UV cloth plain/striped/checked texture variations, original kind and health");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected fabric smoke PASS: actual same-model source UV cloth plain/striped/checked texture variations, original kind and health");inRun=false;RequestOrderlyExit();yield break;
             }
             if(stackTransferSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Stack transfer smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Stack transfer smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=InventorySortChecks.StackHome();Enter(g);Show(ScreenMode.Pack);selected=g.bag.OldestMealSlot();bool old=prefs.vi;prefs.vi=true;
                 yield return Capture("PackStoreStackVI",.12f);int selection=selected;float now=g.MealNow;
                 Require(g.MoveLockerItems(false,selection,true)==4&&g.bag.Count(Item.Ration)==0&&g.locker.Count(Item.Ration)==4,"actual full stack locker movement");
@@ -661,11 +661,11 @@ namespace Greywood
                 var v=InventorySortChecks.AtCar(g);v.trunk=new Pack{limit=v.Spec.storage};InspectCar(v);cargo=true;cargoWhole=true;yield return Capture("VehicleMoveStackVI",.12f);
                 Require(g.MoveCargoStack(v,false,g.bag.OldestMealSlot())==4&&v.trunk.Count(Item.Ration)==4,"actual unlocked trunk whole stack");
                 prefs.vi=old;yield return Capture("VehicleStackStoredEN",.12f);InventorySortChecks.StackTransfers();
-                Debug.Log("Stack transfer smoke PASS: actual bilingual pack, locker and cargo stack controls, finite capacity, exact per-item deadlines, safe access");inRun=false;Application.Quit();yield break;
+                Debug.Log("Stack transfer smoke PASS: actual bilingual pack, locker and cargo stack controls, finite capacity, exact per-item deadlines, safe access");inRun=false;RequestOrderlyExit();yield break;
             }
             if(inventorySortSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Inventory sort smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Inventory sort smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=InventorySortChecks.Home();bool old=prefs.vi;prefs.vi=false;Enter(g);
                 yield return KeyUntil(Key.Tab,()=>mode==ScreenMode.Pack);Require(mode==ScreenMode.Pack&&g.Depot,"actual pack keyboard and nearby locker");
                 string bag=InventorySortChecks.Multiset(g.bag),locker=InventorySortChecks.Multiset(g.locker);
@@ -695,11 +695,11 @@ namespace Greywood
                     Require(copy!=null&&InventorySortChecks.Sequence(copy.bag)==InventorySortChecks.Sequence(g.bag)&&InventorySortChecks.Sequence(copy.locker)==InventorySortChecks.Sequence(g.locker)&&InventorySortChecks.Sequence(copy.fleet[0].trunk)==InventorySortChecks.Sequence(v.trunk),"pack, locker and cargo exact sorted slot order persists");
                 }
                 finally{if(File.Exists(path))File.Delete(path);}
-                prefs.vi=old;Debug.Log("Inventory sort smoke PASS: actual keyboard and visible sort handlers, pack/locker/cargo, finite slot identities, English/Vietnamese, disposable save");inRun=false;Application.Quit();yield break;
+                prefs.vi=old;Debug.Log("Inventory sort smoke PASS: actual keyboard and visible sort handlers, pack/locker/cargo, finite slot identities, English/Vietnamese, disposable save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(noaWaystationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Noa waystation smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Noa waystation smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.ForestSurveyor;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;g.minutes=700;g.clockResidual=0;
@@ -761,11 +761,11 @@ namespace Greywood
                     Require(SaveSlots.Write(path,g),"actual historical disposable save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.callsign=="Noa Vale"&&copy.PersonalStoryCompleted&&copy.noaWaystationStatus==Expedition.NoaWaystationRest&&copy.NoaRestEvidence&&copy.FileNoaWaystation(false)=="Trail waystation report already filed","actual historical report persists no repeat");
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Noa trail waystation smoke PASS: actual first notebook and correct callsign, automatic second Journal/map, real plank/campfire water recipe, timed safe tent rest, EN/VI and both disposable historical reports");inRun=false;Application.Quit();yield break;
+                Debug.Log("Noa trail waystation smoke PASS: actual first notebook and correct callsign, automatic second Journal/map, real plank/campfire water recipe, timed safe tent rest, EN/VI and both disposable historical reports");inRun=false;RequestOrderlyExit();yield break;
             }
             if(morganLiningSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan lining smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan lining smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Require(MorganMaterialAppearance.JacketLining,"actual localized source-derived lining texture");
                 Show(ScreenMode.Character);OpenCharacterPreview(SurvivorOrigin.Morgan);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
                 Require(characterPreviewReady&&survivor.VisibleUpperGarments==1&&survivor.ActiveUpperGarment==OriginUpperGarment.Jacket,"actual original single fitted travel jacket");
@@ -779,11 +779,11 @@ namespace Greywood
                 ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
                 Require(characterPreviewReady&&portraitStudioLights[1].transform.localPosition.y==PortraitLightBalance.CloseFillY,"other actual survivor retains original fill");
                 CloseCharacterPreview();var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();Require(g.ChooseOrigin(SurvivorOrigin.Morgan),"actual Morgan origin");Enter(g);zoom=4.5f;Show(ScreenMode.Record);yield return Capture("MorganLiningActualRecord",.12f);
-                Debug.Log("Morgan lining smoke PASS: genuine source UV finish, original one-garment silhouette, scoped neck fill and other role restoration");inRun=false;Application.Quit();yield break;
+                Debug.Log("Morgan lining smoke PASS: genuine source UV finish, original one-garment silhouette, scoped neck fill and other role restoration");inRun=false;RequestOrderlyExit();yield break;
             }
             if(woodlandDayAudioSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Woodland day audio smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Woodland day audio smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=WoodlandAmbienceChecks.Forest();Enter(g);sounds.Volume=sounds.Ambient=1;zoom=6.8f;
                 var voices=Object.FindObjectsByType<AudioSource>(FindObjectsSortMode.None);
                 var matching=System.Array.FindAll(voices,v=>v.loop&&v.clip&&v.clip.name=="woodlandDay");
@@ -799,11 +799,11 @@ namespace Greywood
                 g.day=1;g.minutes=450;sounds.Tick(false);Require(sounds.Ambience.DayLife==0&&sounds.Ambience.Rain>0,"actual rain silence");
                 g.minutes=1200;sounds.Tick(false);Require(sounds.Ambience.DayLife==0&&sounds.Ambience.NightLife>0,"actual insect night transition");
                 sounds.Tick(true);Require(voice.volume==0&&sounds.Ambience.NightLife==0,"actual pause mutes all");
-                WoodlandAmbienceChecks.Run();Debug.Log("Woodland day audio smoke PASS: actual original bounded PCM loop, local seasonal day/night/rain ambience and pause");inRun=false;Application.Quit();yield break;
+                WoodlandAmbienceChecks.Run();Debug.Log("Woodland day audio smoke PASS: actual original bounded PCM loop, local seasonal day/night/rain ambience and pause");inRun=false;RequestOrderlyExit();yield break;
             }
             if(foodPreservationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Food preservation smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Food preservation smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FoodPreservationChecks.Fire();bool old=prefs.vi;prefs.vi=false;Enter(g);zoom=4.3f;
                 Require(g.AtFieldFire&&g.CanUseFieldFire&&g.FieldFireLit,"actual Foxglove field fire with paid fuel");Present();yield return Capture("PreservationActualFire",.12f);
                 Require(g.bag.AddFish(g.MealNow+120)&&g.bag.Add(Item.Cloth),"finite raw and wrapping fixture");
@@ -846,11 +846,11 @@ namespace Greywood
                     forestMeal.ExecuteCraft(CraftRecipeId.PreserveMixedFruit)=="Preserved meal ready"&&forestMeal.bag.Count(Item.Ration)==1&&
                     forestMeal.bag.Count(Item.Berries)==1&&forestMeal.bag.Count(Item.Apple)==0,"actual bilingual mixed forest fruit preservation");
                 FoodPreservationChecks.MixedForestPreserve();
-                prefs.vi=old;Debug.Log("Food preservation smoke PASS: actual Foxglove fire, bilingual searchable recipes, finite timed fish and venison rations, exact freshness and disposable save");inRun=false;Application.Quit();yield break;
+                prefs.vi=old;Debug.Log("Food preservation smoke PASS: actual Foxglove fire, bilingual searchable recipes, finite timed fish and venison rations, exact freshness and disposable save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(blackridgeServiceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Blackridge service smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Blackridge service smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=815};g.enemies.Clear();bool old=economy;economy=false;
                 var floor=g.ByKey(Parcel.Prison).above;var toilets=floor.items.FindAll(o=>o.kind==Fixture.Toilet);
                 int count=floor.items.Count;Require(toilets.Count==2,"actual two existing cell toilets");
@@ -865,11 +865,11 @@ namespace Greywood
                     yield return Capture(toilet.X<floor.x?"BlackridgeWestCellService":"BlackridgeEastCellService",.16f);
                 }
                 g.level=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;Require(!chunks.ContainsKey(Parcel.Prison),"actual stream-out");
-                economy=old;Debug.Log("Blackridge service smoke PASS: two actual porcelain locations, separate cell reveal, bounded wall details and stream retirement");inRun=false;Application.Quit();yield break;
+                economy=old;Debug.Log("Blackridge service smoke PASS: two actual porcelain locations, separate cell reveal, bounded wall details and stream retirement");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mercyCubicleSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mercy cubicle smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mercy cubicle smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();bool oldEconomy=economy;economy=false;
                 var mercy=g.ByKey(Parcel.Mercy);
                 g.X=g.CameraX=mercy.x;g.Z=g.CameraZ=mercy.z-mercy.d-2.15f;
@@ -1011,11 +1011,11 @@ namespace Greywood
                 }
                 g.level=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
                 Require(!chunks.ContainsKey(Parcel.Mercy),"actual retired Mercy detail");
-                economy=oldEconomy;Debug.Log("Mercy cubicle smoke PASS: actual original bed footprints, revealed ground/ICU textile and bounded streamed retirement");inRun=false;Application.Quit();yield break;
+                economy=oldEconomy;Debug.Log("Mercy cubicle smoke PASS: actual original bed footprints, revealed ground/ICU textile and bounded streamed retirement");inRun=false;RequestOrderlyExit();yield break;
             }
             if(calderStationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Calder station smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Calder station smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.FireResponder;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;g.minutes=700;g.clockResidual=0;
@@ -1077,11 +1077,11 @@ namespace Greywood
                     Require(SaveSlots.Write(path,g),"actual final disposable save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.callsign=="Calder Reed"&&copy.PersonalStoryCompleted&&copy.calderStationStatus==Expedition.CalderStationAccess&&copy.FileCalderStation(true)=="Station readiness report already filed","historical save and no repeat");
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Calder station readiness smoke PASS: first actual dispatch, training ledger, finite window timber, real bay shutter positions, bilingual map and both historical saved choices");inRun=false;Application.Quit();yield break;
+                Debug.Log("Calder station readiness smoke PASS: first actual dispatch, training ledger, finite window timber, real bay shutter positions, bilingual map and both historical saved choices");inRun=false;RequestOrderlyExit();yield break;
             }
             if(shorelineStationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Shoreline station smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Shoreline station smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ShorelineStationChecks.Starter();bool old=prefs.vi;prefs.vi=false;g.bag.Add(Item.Wood);g.bag.Add(Item.Parts);Enter(g);zoom=4.3f;
                 Require(GameObject.Find("Shoreline station marker")!=null&&g.ForestPrompt=="E   Prepare station (plank + scrap)"&&!shorelineBuiltView.activeSelf,"actual authored unprepared marker on reachable boardwalk");
                 yield return Capture("ShorelineStationUnpreparedEN",.12f);
@@ -1113,11 +1113,11 @@ namespace Greywood
                 int slot=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
                 Require(g.shorelineStationState==ShorelineStation.Idle&&g.bag.Count(Item.Fish)==2&&g.bag.LatestPerishableDeadline(slot)==expiry&&g.FishRemaining==0&&shorelineFlag.sharedMaterial==shorelineFlagColors[0],"actual one retrieved serving, exact deadline and idle flag");
                 yield return Capture("ShorelineStationRetrievedVI",.12f);
-                prefs.vi=old;Debug.Log("Shoreline station smoke PASS: real visible marker and state, actual E preparation, set, manual fishing and retrieval, shared finite pool and bilingual saved deadline");inRun=false;Application.Quit();yield break;
+                prefs.vi=old;Debug.Log("Shoreline station smoke PASS: real visible marker and state, actual E preparation, set, manual fishing and retrieval, shared finite pool and bilingual saved deadline");inRun=false;RequestOrderlyExit();yield break;
             }
             if(policeInteriorDetailSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Police interior smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Police interior smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=815};g.enemies.Clear();bool oldEconomy=economy;economy=false;
                 var ground=g.ByKey(Parcel.Police);var upper=ground.above;
                 void At(Parcel h,float x,float z)
@@ -1155,11 +1155,11 @@ namespace Greywood
                     yield return Capture(plan.Kind==PoliceWallDetailKind.BookingScale?"PoliceHoldingBookingChart":"PoliceEvidenceCatalog",.18f);
                 }
                 At(g.shelter,0,0);Present();yield return null;Require(!chunks.ContainsKey(Parcel.Police),"actual retired police surfaces");
-                economy=oldEconomy;Debug.Log("Police interior smoke PASS: actual distinct source floors, physical stair opening, room-scoped wall details and unchanged gate access");inRun=false;Application.Quit();yield break;
+                economy=oldEconomy;Debug.Log("Police interior smoke PASS: actual distinct source floors, physical stair opening, room-scoped wall details and unchanged gate access");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentShelterPoseSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident shelter pose failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident shelter pose failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 foreach(bool cold in new[]{true,false})
                 {
                     var g=cold?ResidentRainRestChecks.ExposedColdBunk():ResidentRainRestChecks.ExposedBunk();
@@ -1174,11 +1174,11 @@ namespace Greywood
                     g.minutes=cold?ResidentRainRestChecks.DryWarmInterval(g):740;g.Step(0,0,false,false,false,.05f);Present();
                     Require(neighbors[p.id].AppliedShelterPose==ResidentShelterPose.Standing,"actual dry return immediately removes overlay");
                 }
-                Debug.Log("Resident shelter pose smoke PASS: actual arrived cold and rain resident upper-body presentation, no action/gait changes");inRun=false;Application.Quit();yield break;
+                Debug.Log("Resident shelter pose smoke PASS: actual arrived cold and rain resident upper-body presentation, no action/gait changes");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentColdRestSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident cold rest smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident cold rest smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentRainRestChecks.ExposedColdBunk();var p=g.camp.people[0];Enter(g);zoom=6.2f;
                 yield return Capture("ColdRestOutdoorStart",.12f);
                 for(int i=0;i<450;i++){float x=p.x,z=p.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"actual safe physical roof route");}
@@ -1187,11 +1187,11 @@ namespace Greywood
                 g.minutes=ResidentRainRestChecks.DryWarmInterval(g);for(int i=0;i<450;i++)g.Step(0,0,false,false,false,.05f);
                 Require(!g.ColdRestWeather&&!g.Raining&&!g.shelter.Contains(p.x,p.z)&&p.Gap(g.camp.sites[0].X,g.camp.sites[0].Z)<1.51f,"actual dry daytime bunk return");
                 Present();yield return Capture("ColdRestDaytimeBunk",.12f);
-                ResidentRainRestChecks.ColdRestChecks();Debug.Log("Resident cold rest smoke PASS: actual physical winter shelter, dry daytime return, real duties and closed door priority");inRun=false;Application.Quit();yield break;
+                ResidentRainRestChecks.ColdRestChecks();Debug.Log("Resident cold rest smoke PASS: actual physical winter shelter, dry daytime return, real duties and closed door priority");inRun=false;RequestOrderlyExit();yield break;
             }
             if(schoolPersonalSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("School personal detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("School personal detail smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();var school=g.ByKey(Parcel.School);
                 var stock=new System.Collections.Generic.Dictionary<int,int>();
                 foreach(var h in new[]{school,school.above})foreach(var o in h.items)stock[o.id]=o.state.stock;
@@ -1239,11 +1239,11 @@ namespace Greywood
                     yield return Capture(h.id==school.id?"WillowAbandonedLunchTables":"WillowAbandonedStudentDesks",.12f);
                 }
                 economy=old;
-                Debug.Log("School personal detail smoke PASS: original ground lunch tables and six actual student desks, fitted original render-only belongings and unchanged stock");inRun=false;Application.Quit();yield break;
+                Debug.Log("School personal detail smoke PASS: original ground lunch tables and six actual student desks, fitted original render-only belongings and unchanged stock");inRun=false;RequestOrderlyExit();yield break;
             }
             if(vergeGrowthSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Verge growth smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Verge growth smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=755,hungerPerHour=0,thirstPerHour=0,fatiguePerHour=0};g.enemies.Clear();
                 Require(VergeGrowthAppearance.CaptureSite(g,out var curb)&&curb.Vertical,"actual sidewalk location on an authored town road");
                 bool old=economy;var angle=view.transform.rotation;economy=false;
@@ -1268,11 +1268,11 @@ namespace Greywood
                 int full=vergeMesh.vertexCount;economy=true;Present();
                 Require(vergeMesh==actual&&vergeMesh.vertexCount<full&&vergePlan.Count<=VergeGrowthAppearance.EconomyCap,"bounded same mesh economy");
                 economy=old;view.transform.rotation=angle;
-                Debug.Log("Verge growth smoke PASS: actual same authored town curb across survival days one, five, thirty and lower draw density");inRun=false;Application.Quit();yield break;
+                Debug.Log("Verge growth smoke PASS: actual same authored town curb across survival days one, five, thirty and lower draw density");inRun=false;RequestOrderlyExit();yield break;
             }
             if(gasStationFrontSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Gas station frontage smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Gas station frontage smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,day=2,minutes=760};g.enemies.Clear();
                 var lot=g.ByKey(GasStopAppearance.ParcelId);
                 Require(GasStopAppearance.TryFront(lot,out var door,out _,out _),"actual frontage and existing door");
@@ -1297,11 +1297,11 @@ namespace Greywood
                 At(lot.x,lot.z);Require(!outside.gameObject.activeInHierarchy,"actual inside cutaway hides outdoor facade");
                 At(8,10);yield return null;Require(!outside&&mesh,"actual station retirement preserves reusable geometry");
                 economy=old;view.transform.rotation=angle;
-                Debug.Log("Gas station frontage smoke PASS: actual Market Row location, physically clear original roadside access, unchanged finite indoor fuel, exterior cutaway and streaming");inRun=false;Application.Quit();yield break;
+                Debug.Log("Gas station frontage smoke PASS: actual Market Row location, physically clear original roadside access, unchanged finite indoor fuel, exterior cutaway and streaming");inRun=false;RequestOrderlyExit();yield break;
             }
             if(willowPlaygroundSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Willow playground smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Willow playground smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,day=2,minutes=730};g.enemies.Clear();var school=g.ByKey(Parcel.School);
                 Require(WillowPlaygroundAppearance.TrySwing(school,out var physical),"original school swing block");
                 bool old=economy;var angle=view.transform.rotation;economy=false;
@@ -1330,11 +1330,11 @@ namespace Greywood
                 Approach(8,10);yield return null;
                 Require(!swing&&!chunks.ContainsKey(school.id)&&shared,"retire yard GameObjects while keeping reusable shared finish geometry");
                 economy=old;view.transform.rotation=angle;
-                Debug.Log("Willow playground smoke PASS: original outdoor route and collision, weathered yard, joined fitted swings, economy and stream retirement");inRun=false;Application.Quit();yield break;
+                Debug.Log("Willow playground smoke PASS: original outdoor route and collision, weathered yard, joined fitted swings, economy and stream retirement");inRun=false;RequestOrderlyExit();yield break;
             }
             if(coldChainReportSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Cold-chain report smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Cold-chain report smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ColdChainReportChecks.NearCut();Enter(g);bool old=prefs.vi;prefs.vi=false;
                 var chainFridge=g.shelter.Find(Fixture.Fridge);
                 ColdChainReportChecks.FirstCut(g);Require(g.ColdChainUrgent&&g.TrackColdChain(),"actual powered cold storage followed by scheduled interruption");
@@ -1365,11 +1365,11 @@ namespace Greywood
                 }
                 finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Cold-chain report smoke PASS: actual cooked meal, scheduled outage, physical fridge, paid-food use, bilingual notebook, save and historical result");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(gardenDroughtSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Garden drought smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Garden drought smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=GardenDroughtChecks.Prepare();GardenDroughtChecks.NaturallyAlert(g);
                 var dryingBed=g.camp.At(0);Require(g.GardenDroughtUrgent&&g.TrackGardenDrought(),"actual threatened physical crop");
                 Enter(g);bool old=prefs.vi;prefs.vi=false;
@@ -1403,11 +1403,11 @@ namespace Greywood
                 }
                 finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Garden drought smoke PASS: actual rain and low moisture, map/inbox, paid local irrigation with real regrowth, bilingual Chronicle and disposable saves");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(morganLunchSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan lunch smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan lunch smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.Morgan;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;g.enemies.Clear();g.silence=999;
                 Require(g.Origin==SurvivorOrigin.Morgan&&g.callsign=="Morgan","actual chosen Morgan and callsign");
@@ -1511,11 +1511,11 @@ namespace Greywood
                     Require(copy!=null&&copy.MorganGardenDiscovered&&!copy.MorganGardenActive,"durable fifth school harvest");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Morgan Willow lunch smoke PASS: real first and second report, paid Willow batch and normal physical Maya meal, bilingual Chronicle/map and saves");inRun=false;Application.Quit();yield break;
+                Debug.Log("Morgan Willow lunch smoke PASS: real first and second report, paid Willow batch and normal physical Maya meal, bilingual Chronicle/map and saves");inRun=false;RequestOrderlyExit();yield break;
             }
             if(maraFollowSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mara follow-up smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mara follow-up smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=700,hunger=0,thirst=0};g.enemies.Clear();
                 void At(float x,float z,int level=0){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.level=level;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();}
                 void Use(Fitting o,string action){float x=o.X,z=o.Z+(SecurityAlarms.Is(o)?.72f:-.65f);if(!o.house.Contains(x,z)){x=o.X+(o.X>o.house.x?-.65f:.65f);z=o.Z;}At(x,z,o.house.Level);g.Act(o,action);g.Progress();}
@@ -1617,11 +1617,11 @@ namespace Greywood
                     Require(copy!=null&&copy.MaraSupplyDiscovered&&!copy.MaraSupplyActive,"durable fifth medical shipment");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Mara follow-up smoke PASS: actual Living Ward report then third, real staffed local infirmary, resident injury and paid physical treatment, safe delayed followup, bilingual history and saves");inRun=false;Application.Quit();yield break;
+                Debug.Log("Mara follow-up smoke PASS: actual Living Ward report then third, real staffed local infirmary, resident injury and paid physical treatment, safe delayed followup, bilingual history and saves");inRun=false;RequestOrderlyExit();yield break;
             }
             if(irisExitSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Iris exit smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Iris exit smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.Morgan;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;
@@ -1704,11 +1704,11 @@ namespace Greywood
                     Require(copy!=null&&copy.IrisReturnDiscovered&&!copy.IrisReturnActive,"durable fifth personal round trip");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Iris exit smoke PASS: original rescue/audit, actual delivered cargo and returned Iris, genuine follow footsteps through both original doors, safe report and durable bilingual history");inRun=false;Application.Quit();yield break;
+                Debug.Log("Iris exit smoke PASS: original rescue/audit, actual delivered cargo and returned Iris, genuine follow footsteps through both original doors, safe report and durable bilingual history");inRun=false;RequestOrderlyExit();yield break;
             }
             if(calderMillSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Calder mill smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Calder mill smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.FireResponder;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;g.minutes=700;g.clockResidual=0;
@@ -1779,11 +1779,11 @@ namespace Greywood
                     Require(SaveSlots.Write(path,g),"actual fifth final save");copy=SaveSlots.Read(path);Require(copy!=null&&copy.CalderRoadDiscovered&&!copy.CalderRoadActive,"durable fifth local report");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Calder cold mill smoke PASS: first and second authentic reports, original fire and spread/burnout, local aftermath, real cloth/workbench, bilingual journal and saved history");inRun=false;Application.Quit();yield break;
+                Debug.Log("Calder cold mill smoke PASS: first and second authentic reports, original fire and spread/burnout, local aftermath, real cloth/workbench, bilingual journal and saved history");inRun=false;RequestOrderlyExit();yield break;
             }
             if(eliWeatherSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Eli weather smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Eli weather smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.RailTechnician;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;g.minutes=700;g.clockResidual=0;Require(g.callsign=="Eli Mercer","actual origin and callsign");
@@ -1853,11 +1853,11 @@ namespace Greywood
                     Require(copy!=null&&copy.EliBackupDiscovered&&!copy.EliBackupActive,"durable fifth independent backup");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Eli weather smoke PASS: true second backup, original observation post, real finite battery and weather boundary, bilingual map and two exterior readings with mid/final saves");inRun=false;Application.Quit();yield break;
+                Debug.Log("Eli weather smoke PASS: true second backup, original observation post, real finite battery and weather boundary, bilingual map and two exterior readings with mid/final saves");inRun=false;RequestOrderlyExit();yield break;
             }
             if(noaWinterSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Noa winter smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Noa winter smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.WinterArrival;
                 selectedOrigin=SurvivorOrigin.ForestSurveyor;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;g.minutes=700;g.clockResidual=0;
@@ -1935,11 +1935,11 @@ namespace Greywood
                     Require(copy!=null&&copy.NoaTraceDiscovered&&!copy.NoaTraceActive,"durable fifth trace report");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Noa winter trail smoke PASS: genuine second report then third, finite world cloth, frost and continuous eastern approaches, EN/VI map/Chronicle, mid-route and final saves");inRun=false;Application.Quit();yield break;
+                Debug.Log("Noa winter trail smoke PASS: genuine second report then third, finite world cloth, frost and continuous eastern approaches, EN/VI map/Chronicle, mid-route and final saves");inRun=false;RequestOrderlyExit();yield break;
             }
             if(alderPaperMapSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Alder paper map smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Alder paper map smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.Morgan;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;g.minutes=700;g.clockResidual=0;
@@ -2002,11 +2002,11 @@ namespace Greywood
                     Require(SaveSlots.Write(path,g),"actual final save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.AlderMapCollected&&copy.bag.Count(Item.Bandage)==bandages+2&&!copy.TrackAlderMap(),"actual depleted cache saved, no duplicate");
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Alderbreak paper map smoke PASS: actual separate hand-annotated cabin paper, bilingual sketch and rough waypoint, real foot navigation, nighttime flashlight and finite actual tin, mid-clue/final save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Alderbreak paper map smoke PASS: actual separate hand-annotated cabin paper, bilingual sketch and rough waypoint, real foot navigation, nighttime flashlight and finite actual tin, mid-clue/final save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(inezRouteSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Inez route smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Inez route smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.Projectionist;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;g.minutes=700;g.clockResidual=0;
@@ -2067,11 +2067,11 @@ namespace Greywood
                     Require(SaveSlots.Write(path,g),"actual final save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.callsign=="Inez Shaw"&&copy.inezRouteStatus==Expedition.InezRouteFiled&&copy.InezRouteEvidence&&copy.FileInezRoute()=="Dark route report already filed","actual historical save no repeat");
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Inez dark route smoke PASS: original actual torch, paid Pack battery, ground breaker, real walking through shutter, bilingual journal and durable report");inRun=false;Application.Quit();yield break;
+                Debug.Log("Inez dark route smoke PASS: original actual torch, paid Pack battery, ground breaker, real walking through shutter, bilingual journal and durable report");inRun=false;RequestOrderlyExit();yield break;
             }
             if(exposureStrainSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Exposure strain smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Exposure strain smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ExposureStrainChecks.Outside();g.Advance(120);Require(g.exposureStrain>10&&g.health==100,"actual persistent accumulated winter exposure");
                 g.exposureStrain=70;g.exposureCoughAt=0;Enter(g);sounds.Volume=sounds.Effects=1;zoom=5.7f;string cue=null;float sx=0,sz=0;var oldSound=g.Sound;g.Sound=(key,x,z)=>{oldSound?.Invoke(key,x,z);if(key=="coldCough"){cue=key;sx=x;sz=z;}};
                 g.Step(0,0,false,false,false,.05f);
@@ -2080,22 +2080,22 @@ namespace Greywood
                 Require(actual.Length>0&&actual[0].spatialBlend>0,"actual reused positional cough source");
                 Present();yield return Capture("ActualColdExposureHUD",.12f);Show(ScreenMode.Record);bool old=prefs.vi;prefs.vi=true;yield return Capture("ExposureRecordVI",.12f);prefs.vi=old;
                 string path=Path.Combine(output,"exposure-strain-smoke-save.json");try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&Mathf.Abs(copy.exposureStrain-g.exposureStrain)<.001f&&Mathf.Abs(copy.exposureCoughAt-g.exposureCoughAt)<.01f,"actual saved persistent exposure and cooldown");}finally{if(File.Exists(path))File.Delete(path);}
-                ExposureStrainChecks.Run();Debug.Log("Exposure strain smoke PASS: actual accumulated wet winter exposure, physical cough and cooldown, original bounded stamina, bilingual and save");inRun=false;Application.Quit();yield break;
+                ExposureStrainChecks.Run();Debug.Log("Exposure strain smoke PASS: actual accumulated wet winter exposure, physical cough and cooldown, original bounded stamina, bilingual and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(frostGripSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Frost grip smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Frost grip smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FrostGripChecks.Car(true);var warm=FrostGripChecks.Car(false);Enter(g);zoom=5.8f;
                 Require(g.Car!=null&&g.VehicleFrostLabel=="Frosted ground • reduced grip","actual boarded car on actual frosted grass");
                 bool old=prefs.vi;prefs.vi=true;Require(Tr(g.VehicleFrostLabel)=="Đất đóng sương • giảm độ bám","actual Vietnamese driving warning");yield return Capture("ActualFrostDrivingVI",.12f);prefs.vi=old;
                 g.Car.speed=6;float w=FrostGripChecks.Brake(g),a=FrostGripChecks.Brake(warm);
                 Require(w>a+.12f&&w<6,"actual finite physical braking difference on frosted grass");Present();yield return Capture("FrostBrakingActual",.12f);
                 g.minutes=390;Present();Require(g.VehicleFrostLabel==null&&g.VehicleFrostGrip(g.Car)==1,"actual lighter frost restores original handling");
-                FrostGripChecks.Run();Debug.Log("Frost grip smoke PASS: actual boarded vehicle and physical braking, real heavy frost warning, paved/light return");inRun=false;Application.Quit();yield break;
+                FrostGripChecks.Run();Debug.Log("Frost grip smoke PASS: actual boarded vehicle and physical braking, real heavy frost warning, paved/light return");inRun=false;RequestOrderlyExit();yield break;
             }
             if(frostFootstepsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Frost footsteps smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Frost footsteps smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FootstepSurfaceChecks.Frost();Enter(g);zoom=5.2f;sounds.Volume=sounds.Effects=1;
                 string cue=null;float sx=0,sz=0;var old=g.Sound;g.Sound=(key,x,z)=>{old?.Invoke(key,x,z);if(key=="stepFrost"){cue=key;sx=x;sz=z;}};
                 g.Step(1,1,false,false,false,.05f);
@@ -2104,11 +2104,11 @@ namespace Greywood
                 Require(actual.Length>=1&&actual[0].spatialBlend>0&&Expedition.Distance(actual[0].transform.position.x,actual[0].transform.position.z,sx,sz)<.001f,"actual original positional audio source");
                 Present();yield return Capture("ActualFrostFootsteps",.12f);
                 g.minutes=390;Present();Require(g.CurrentFootGround==FootGround.Grass,"actual light frost fades to ordinary footstep surface");
-                FootstepSurfaceChecks.FrostChecks();Debug.Log("Frost footsteps smoke PASS: actual frosted grass moves, distinct positional crunch, bounded acoustics, ordinary dry return");inRun=false;Application.Quit();yield break;
+                FootstepSurfaceChecks.FrostChecks();Debug.Log("Frost footsteps smoke PASS: actual frosted grass moves, distinct positional crunch, bounded acoustics, ordinary dry return");inRun=false;RequestOrderlyExit();yield break;
             }
             if(coldRoomsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Cold rooms smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Cold rooms smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ColdRoomChecks.Home(137,1070);Enter(g);zoom=4.8f;
                 Require(g.ShelterMainsAvailable&&g.ColdRoomStatus=="","actual live sealed winter room");
                 Show(ScreenMode.Record);yield return Capture("WinterPoweredRoom",.12f);
@@ -2118,11 +2118,11 @@ namespace Greywood
                 Require(g.ColdRoomStatus=="","actual other separate winter residential circuit available");g.Advance(20);Require(g.ColdRoomStatus=="Unheated room","actual staggered Willow feeder timed cold room");
                 Show(ScreenMode.Record);yield return Capture("WillowUnheatedRoom",.12f);
                 h.Find(Fixture.Door).state.open=true;Require(g.ColdRoomStatus=="Drafty room","real open front door thermal consequence");yield return Capture("WillowDraftyRoom",.12f);
-                ColdRoomChecks.Run();Debug.Log("Cold rooms smoke PASS: real winter power and separate outage, draft/warmth states, bilingual record, bounded actual time and no extra damage");inRun=false;Application.Quit();yield break;
+                ColdRoomChecks.Run();Debug.Log("Cold rooms smoke PASS: real winter power and separate outage, draft/warmth states, bilingual record, bounded actual time and no extra damage");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedPostureSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected posture smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected posture smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-180,Z=-110,CameraX=-180,CameraZ=-107.2f,minutes=820,scares=false,silence=999};g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 foreach(InfectedPosture profile in System.Enum.GetValues(typeof(InfectedPosture)))
                 {
@@ -2145,11 +2145,11 @@ namespace Greywood
                 Require(profiles.Count==4,"all four same-model actual individual postures");yield return Capture("SameModelInfectedPostures",.1f);
                 g.enemies[0].injury=Affliction.Limping;Present();yield return null;
                 Require(walkers[0].AppliedPosture.SpinePitch==0,"actual injured gait remains primary");yield return Capture("InfectedPostureInjuryPriority",.08f);
-                InfectedIndividualChecks.Postures();Debug.Log("Infected posture smoke PASS: actual same-model upper-body variation, real health/type retained and injury gait priority");inRun=false;Application.Quit();yield break;
+                InfectedIndividualChecks.Postures();Debug.Log("Infected posture smoke PASS: actual same-model upper-body variation, real health/type retained and injury gait priority");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedTrackSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected track smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected track smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FootstepSurfaceChecks.InfectedTrail();Enter(g);zoom=2.7f;
                 var mark=g.infectedTracks[0];g.CameraX=(g.X+mark.x)*.5f;g.CameraZ=(g.Z+mark.z)*.5f;Present();g.noticeTime=g.eventTime=0;yield return null;
                 Require(infectedPrintViews[0]&&infectedPrintViews[0].gameObject.activeSelf&&infectedPrintViews[1].gameObject.activeSelf&&infectedPrintViews[0].GetComponent<Collider>()==null,"actual multiple render-only walker tracks");
@@ -2160,11 +2160,11 @@ namespace Greywood
                 g.enemies.Clear();g.Advance(12);Present();yield return null;
                 Require(g.infectedTracks.Count==0&&!infectedPrintViews[0].gameObject.activeSelf,"actual expired render pool");
                 yield return Capture("ActualInfectedTracksFaded",.12f);
-                FootstepSurfaceChecks.InfectedTrackChecks();Debug.Log("Infected track smoke PASS: actual accepted walker movement, separate local impressions, save, weather and decay");inRun=false;Application.Quit();yield break;
+                FootstepSurfaceChecks.InfectedTrackChecks();Debug.Log("Infected track smoke PASS: actual accepted walker movement, separate local impressions, save, weather and decay");inRun=false;RequestOrderlyExit();yield break;
             }
             if(frostPrintSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Frost print smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Frost print smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FootstepSurfaceChecks.FrostTrail();Enter(g);zoom=2.9f;
                 var first=g.mudTracks[0];
                 Require(g.mudTracks.Count>=3&&g.CurrentFootGround==FootGround.FrostGrass&&g.Range(first.x,first.z)>1.35f,"actual frost trail behind moving player");
@@ -2176,11 +2176,11 @@ namespace Greywood
                 int savedPrints=g.mudTracks.Count;
                 string path=Path.Combine(output,"frost-print-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.mudTracks.Count==savedPrints&&copy.mudTracks[0].frost&&copy.mudBootSteps==0,"actual saved cold marks without mud carry");}finally{if(File.Exists(path))File.Delete(path);}
                 g.minutes=329;g.Advance(2);Present();yield return null;Require(g.mudTracks.Count==0&&!mudPrintViews[0].gameObject.activeSelf,"actual warming clears real frost mark");yield return Capture("ActualFrostPrintMelted",.12f);
-                FootstepSurfaceChecks.FrostPrintChecks();Debug.Log("Frost print smoke PASS: actual heavy grass footstep, shared bounded physical mark, saved frost state, melt and no muddy carry");inRun=false;Application.Quit();yield break;
+                FootstepSurfaceChecks.FrostPrintChecks();Debug.Log("Frost print smoke PASS: actual heavy grass footstep, shared bounded physical mark, saved frost state, melt and no muddy carry");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mudTracksSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mud tracks smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mud tracks smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FootstepSurfaceChecks.MudTracks();Enter(g);zoom=2.7f;
                 // Walk off the first footprint so the finite trailing print is
                 // genuinely visible instead of concealed beneath the actor.
@@ -2195,11 +2195,11 @@ namespace Greywood
                 string path=Path.Combine(output,"mud-tracks-smoke-save.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.mudTracks.Count==g.mudTracks.Count&&copy.mudBootSteps==g.mudBootSteps,"actual saved muddy bootprints");}finally{if(File.Exists(path))File.Delete(path);}
                 g.Advance(13);Present();yield return null;Require(g.mudTracks.Count==0&&!mudPrintViews[1].gameObject.activeSelf,"actual fading pool clears");
                 yield return Capture("MuddyBootprintsFaded",.12f);
-                FootstepSurfaceChecks.MudChecks();Debug.Log("Mud tracks smoke PASS: actual footsteps from wet terrain, render-only indoor marks, saved progress and fading");inRun=false;Application.Quit();yield break;
+                FootstepSurfaceChecks.MudChecks();Debug.Log("Mud tracks smoke PASS: actual footsteps from wet terrain, render-only indoor marks, saved progress and fading");inRun=false;RequestOrderlyExit();yield break;
             }
             if(seasonalForageSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal forage smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal forage smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=CountySeasonChecks.Outside(1,740);
                 g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=4.3f;Present();yield return null;
                 Require(ForestGoods.HerbLeaves(g.CalendarDate.Season)==5&&forestLeafPlants[0,4].activeSelf&&forestHerbSprigs[0,8].activeSelf,"actual summer source plant rosettes and flower cluster");
@@ -2213,11 +2213,11 @@ namespace Greywood
                 Present();yield return Capture("ForageWinterHarvested",.12f);
                 g.day+=3;Present();yield return null;Require(g.ForestNodeReady(0)&&forestHarvest[0].activeSelf,"actual renewed herb node");
                 yield return Capture("ForageRegrowth",.12f);
-                Debug.Log("Seasonal forage smoke PASS: genuine source plants, seasonal sprigs, actual timed one-herb harvest and recovery");inRun=false;Application.Quit();yield break;
+                Debug.Log("Seasonal forage smoke PASS: genuine source plants, seasonal sprigs, actual timed one-herb harvest and recovery");inRun=false;RequestOrderlyExit();yield break;
             }
             if(birchGroundLitterSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Birch litter smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Birch litter smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,740);
                 g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();
                 var plan=BirchLitterAppearance.Layout(g.parcels);Require(plan.Count>160,"actual authored leaf plan");
@@ -2245,11 +2245,11 @@ namespace Greywood
                 Require(g.CalendarDate.Season==CountySeason.Winter&&birchLitterFilter.sharedMesh.vertexCount<plan.Count*2,"actual sparse residual winter ground leaf mesh");
                 yield return Capture("AlderbreakWinterGroundLeaves",.14f);
                 g.day=1;Present();Require(!birchLitter.gameObject.activeSelf,"original summer ground restored");
-                economy=oldEconomy;Debug.Log("Birch litter smoke PASS: actual calendar, original source cutout leaf ground mesh, visual density and restored original summer");inRun=false;Application.Quit();yield break;
+                economy=oldEconomy;Debug.Log("Birch litter smoke PASS: actual calendar, original source cutout leaf ground mesh, visual density and restored original summer");inRun=false;RequestOrderlyExit();yield break;
             }
             if(seasonalBirchSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal birch smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal birch smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,740);
                 g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 Require(g.WoodlandName=="Alderbreak Forest","actual forest photography position");Enter(g);zoom=6.5f;Present();yield return null;
@@ -2271,11 +2271,11 @@ namespace Greywood
                     Require(visible>0,"actual visible birch canopy in captured camera");
                     yield return Capture(pair.Item3,.18f);
                 }
-                economy=oldEconomy;Debug.Log("Seasonal birch smoke PASS: actual original branch geometry, same calendar-driven source leaf subsets and restored summer");inRun=false;Application.Quit();yield break;
+                economy=oldEconomy;Debug.Log("Seasonal birch smoke PASS: actual original branch geometry, same calendar-driven source leaf subsets and restored summer");inRun=false;RequestOrderlyExit();yield break;
             }
             if(naturalForestSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Natural forest smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Natural forest smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 bool oldEconomy=economy;economy=false;var g=CountySeasonChecks.Outside(1,325);
                 g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 Require(g.WoodlandName=="Alderbreak Forest","real Alderbreak forest viewpoint");Enter(g);zoom=6.5f;Present();yield return null;yield return null;
@@ -2292,11 +2292,11 @@ namespace Greywood
                 economy=true;Present();yield return null;
                 foreach(var pair in woodlandPineLods)Require(pair.filter.sharedMesh==pineEconomy,"actual economy geometry cap");
                 yield return Capture("NaturalForestEconomy",.18f);economy=oldEconomy;
-                Debug.Log("Natural forest smoke PASS: actual original pine foliage LOD, source leaves/bark/trail, same weather/frost view and economy budget");inRun=false;Application.Quit();yield break;
+                Debug.Log("Natural forest smoke PASS: actual original pine foliage LOD, source leaves/bark/trail, same weather/frost view and economy budget");inRun=false;RequestOrderlyExit();yield break;
             }
             if(winterFrostSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Winter frost smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Winter frost smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=CountySeasonChecks.Outside(1,325);g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 Require(g.WoodlandName=="Alderbreak Forest","actual Alderbreak forest capture rather than industrial roadside");Enter(g);zoom=6.5f;
                 var mats=System.Linq.Enumerable.SelectMany(terrainRoot.GetComponentsInChildren<Renderer>(true),r=>r.sharedMaterials);
@@ -2314,19 +2314,19 @@ namespace Greywood
                 Require(grass.GetTexture("_BaseMap")==dry&&grass.GetTexture("_BumpMap")==normal&&grass.GetColor("_BaseColor")==tint,"actual midday restores original texture, normal and color");
                 Require(System.Linq.Enumerable.SequenceEqual(meshes,LandMeshes()),"all 49 exact actual land meshes unchanged while unrelated streamed scenery may vary");
                 yield return Capture("WinterForestMelted",.12f);
-                CountySeasonChecks.FrostChecks();Debug.Log("Winter frost smoke PASS: actual shared grass seasonal textures, dry winter frost/melt timing, original geometry and bilingual outdoor label");inRun=false;Application.Quit();yield break;
+                CountySeasonChecks.FrostChecks();Debug.Log("Winter frost smoke PASS: actual shared grass seasonal textures, dry winter frost/melt timing, original geometry and bilingual outdoor label");inRun=false;RequestOrderlyExit();yield break;
             }
             if(sleepQualitySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Sleep quality smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Sleep quality smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=SleepQualityChecks.Home(true);Enter(g);g.Sleep();Present();Require(g.lastSleepQuality>=2&&g.fatigue>10&&g.rested,"actual cold game sleep with historical quality");
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=false;yield return Capture("ColdSleepRecordEN",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("ColdSleepRecordVI",.12f);prefs.vi=old;
                 string path=Path.Combine(output,"sleep-quality-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.lastSleepQuality==g.lastSleepQuality&&Mathf.Abs(copy.fatigue-g.fatigue)<.001f,"actual saved sleep history");}finally{if(File.Exists(path))File.Delete(path);}
-                SleepQualityChecks.Run();Debug.Log("Sleep quality smoke PASS: actual real timed wet/cold sleep, original dawn and safe warm sleep, localized record and persistent status");inRun=false;Application.Quit();yield break;
+                SleepQualityChecks.Run();Debug.Log("Sleep quality smoke PASS: actual real timed wet/cold sleep, original dawn and safe warm sleep, localized record and persistent status");inRun=false;RequestOrderlyExit();yield break;
             }
             if(napSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Nap smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Nap smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=NapChecks.Shelter();g.camp.claimed=true;Enter(g);Show(ScreenMode.Camp);section=0;
                 yield return Capture("StarterNapOption",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("StarterNapOptionVI",.12f);prefs.vi=old;
                 Require(g.AtBed&&!g.Open&&g.boards==2,"actual reachable secured starter sleeping spot");
@@ -2345,11 +2345,11 @@ namespace Greywood
                 Require(actualCot.state.padded&&cotGame.bag.Count(Item.Cloth)==0&&cotProp.cotPadding&&cotProp.cotPadding.parent==cotProp.model&&
                     cotProp.cotPadding.GetComponentsInChildren<Collider>(true).Length==0&&Expedition.NapBaseRelief(actualCot)==32,"actual visible pad attached, finite cost, no collision");
                 yield return Capture("ReliefCotAfterPadding",.12f);
-                NapChecks.Run();Debug.Log("Nap smoke PASS: actual starter UI, original dawn behavior preserved, actual ordinary secured bed, bilingual and finite fatigue/metabolism");inRun=false;Application.Quit();yield break;
+                NapChecks.Run();Debug.Log("Nap smoke PASS: actual starter UI, original dawn behavior preserved, actual ordinary secured bed, bilingual and finite fatigue/metabolism");inRun=false;RequestOrderlyExit();yield break;
             }
             if(eliBackupShiftSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Eli backup shift smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Eli backup shift smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Standard;selectedStartChallenge=StartChallenge.Standard;
                 selectedOrigin=SurvivorOrigin.RailTechnician;nameField=SurvivorBackground.Name(selectedOrigin);Begin();var g=game;
                 g.enemies.Clear();g.silence=999;
@@ -2400,11 +2400,11 @@ namespace Greywood
                     Require(copy!=null&&copy.callsign=="Eli Mercer"&&copy.PersonalStoryCompleted&&copy.eliShiftStatus==Expedition.EliShiftMains&&!copy.EliShiftActive&&copy.FileEliShift(false)=="Backup shift report already filed","actual historical report and no repeat persist");
                 }
                 finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Eli backup shift smoke PASS: actual original story and correct callsign, automatic second Journal, real paid generator 15-minute trial, both switch-state reports, EN/VI, disposable saves");inRun=false;Application.Quit();yield break;
+                Debug.Log("Eli backup shift smoke PASS: actual original story and correct callsign, automatic second Journal, real paid generator 15-minute trial, both switch-state reports, EN/VI, disposable saves");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentFrostGripSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident frost grip smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident frost grip smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var cold=FrostGripChecks.ResidentRoad(true,out var p);var warm=FrostGripChecks.ResidentRoad(false,out var q);
                 Enter(cold);zoom=4.25f;float x=p.x,z=p.z;
                 // Compare equal explicit simulation time without yielding to Update,
@@ -2415,19 +2415,19 @@ namespace Greywood
                 Present();
                 yield return Capture("CompanionFrostWalk",.12f);
                 FrostGripChecks.ResidentGrip();
-                Debug.Log("Resident frost grip smoke PASS: real same-route companion cautious motion, frost only, no path or role change");inRun=false;Application.Quit();yield break;
+                Debug.Log("Resident frost grip smoke PASS: real same-route companion cautious motion, frost only, no path or role change");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedFrostGripSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected frost grip smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected frost grip smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FrostGripChecks.InfectedRoad(true,true,out var actor);Enter(g);zoom=5.2f;Present();
                 Require(g.InfectedFrostGrip(actor)==.85f&&CountyFrostAppearance.Condition(g)==GroundFrost.Heavy,"actual runner on heavy frosted grass");
                 yield return Capture("FrostRunnerActualApproach",.12f);
-                FrostGripChecks.InfectedGrip();Debug.Log("Infected frost grip smoke PASS: actual ordinary and runner locomotion comparison on heavy frost, other surfaces unchanged");inRun=false;Application.Quit();yield break;
+                FrostGripChecks.InfectedGrip();Debug.Log("Infected frost grip smoke PASS: actual ordinary and runner locomotion comparison on heavy frost, other surfaces unchanged");inRun=false;RequestOrderlyExit();yield break;
             }
             if(seasonalPondSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal pond smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal pond smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ShorelineStationChecks.Built();g.day=137;g.minutes=740;g.pondLevel=50;ShorelineStationChecks.Set(g);
                 ShorelineStationChecks.At(g,ForestGoods.FishX,ForestGoods.FishZ);Enter(g);zoom=4.7f;
                 Require(g.FishRemaining==1&&g.ForestPrompt.Contains("cold water"),"actual winter fishing prompt and quota");
@@ -2435,21 +2435,21 @@ namespace Greywood
                 ShorelineStationChecks.Use(g);Require(g.FishRemaining==0&&g.bag.Count(Item.Fish)==1,"actual timed winter catch consumes only stock");
                 yield return Capture("WinterFishingScarce",.12f);g.Advance(Mathf.Max(.02f,g.shorelineStationDue-g.MealNow+.03f));
                 Require(g.shorelineStationState==ShorelineStation.Empty,"actual winter station cannot duplicate manual catch");
-                ShorelineStationChecks.Seasonal();Debug.Log("Seasonal pond smoke PASS: real cold-water cast, single finite shared catch and historical due season");inRun=false;Application.Quit();yield break;
+                ShorelineStationChecks.Seasonal();Debug.Log("Seasonal pond smoke PASS: real cold-water cast, single finite shared catch and historical due season");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mechanicsPracticeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mechanics practice smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mechanics practice smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=MechanicsPracticeChecks.Trained(out var car);Enter(g);InspectCar(car);yield return Capture("ActualMechanicsRepairedCar",.12f);
                 Require(g.SkillXP(PlayerSkill.Mechanics)==2,"actual paid tire and engine practice");Show(ScreenMode.Play);
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Mechanics;yield return null;Require(practiceGuideOpen&&practiceGuideSkill==PlayerSkill.Mechanics,"actual selected mechanics practice guide rendered");yield return Capture("MechanicsPracticeEN",.12f);
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("MechanicsPracticeVI",.12f);prefs.vi=old;
                 string path=Path.Combine(output,"mechanics-practice-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.SkillXP(PlayerSkill.Mechanics)==2&&copy.fleet[0].parts[(int)CarPart.Tires]==60,"actual separate saved practice and vehicle condition");}finally{if(File.Exists(path))File.Delete(path);}
-                MechanicsPracticeChecks.Run();Debug.Log("Mechanics practice smoke PASS: actual paid service, original condition/cost, bilingual guide, bounded skill time and saved XP");inRun=false;Application.Quit();yield break;
+                MechanicsPracticeChecks.Run();Debug.Log("Mechanics practice smoke PASS: actual paid service, original condition/cost, bilingual guide, bounded skill time and saved XP");inRun=false;RequestOrderlyExit();yield break;
             }
             if(gardeningPracticeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Gardening practice smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Gardening practice smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=GardeningPracticeChecks.Trained();Enter(g);zoom=4.8f;Present();yield return Capture("GardeningActualHarvest",.12f);
                 Require(g.SkillXP(PlayerSkill.Gardening)==2,"actual planting and harvested crop practice");
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Gardening;yield return null;Require(practiceGuideOpen&&practiceGuideSkill==PlayerSkill.Gardening,"actual selected gardening practice guide rendered");yield return Capture("GardeningPracticeEN",.12f);
@@ -2461,11 +2461,11 @@ namespace Greywood
                 float prior=compostPlot.soil,time=g.MealNow;int xp=g.SkillXP(PlayerSkill.Gardening);
                 Require(g.Tend(compostPlot,0,Expedition.CompostAppleAction)=="Old apples composted • soil restored"&&compostPlot.soil==Mathf.Min(100,prior+18)&&g.locker.Count(Item.Apple)==0&&g.bag.FreshAppleCount(g.MealNow)==1&&g.bag.Count(Item.Apple)==1&&g.MealNow==time+10&&g.SkillXP(PlayerSkill.Gardening)==xp,"actual local two stale apple items, fresh kept, soil and time only");
                 yield return Capture("ActualAppleCompostResult",.12f);
-                GardeningPracticeChecks.Run();Debug.Log("Gardening practice smoke PASS: real finite crop, soil conservation and paid seed, actual bilingual practice guide, independent saved XP");inRun=false;Application.Quit();yield break;
+                GardeningPracticeChecks.Run();Debug.Log("Gardening practice smoke PASS: real finite crop, soil conservation and paid seed, actual bilingual practice guide, independent saved XP");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fatiguePoseSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fatigue pose smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fatigue pose smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FatiguePoseChecks.ActualTired();g.enemies.Clear();Enter(g);zoom=2.3f;g.noticeTime=g.eventTime=0;
                 for(int i=0;i<20;i++){Present();yield return null;}
                 Require(survivor.PlayerExhaustionWeight>.2f&&g.fatigue>=80,"actual elapsed long-day fatigue and idle pose");
@@ -2473,11 +2473,11 @@ namespace Greywood
                 for(int i=0;i<8;i++){g.Step(1,1,false,false,false,.05f);Present();yield return null;}
                 Require(survivor.PlayerExhaustionWeight==0,"actual walking immediately suppresses idle pose");
                 yield return Capture("ActualTiredPlayerWalking",.12f);
-                FatiguePoseChecks.Run();Debug.Log("Fatigue pose smoke PASS: actual elapsed fatigue, idle fitted posture and ordinary moving priority");inRun=false;Application.Quit();yield break;
+                FatiguePoseChecks.Run();Debug.Log("Fatigue pose smoke PASS: actual elapsed fatigue, idle fitted posture and ordinary moving priority");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fitnessPracticeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fitness practice smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fitness practice smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FitnessPracticeChecks.Trained();Enter(g);zoom=4.8f;
                 Require(g.SkillXP(PlayerSkill.Fitness)==1&&g.SkillDaily(PlayerSkill.Fitness)==1,"actual sixty-meter sprint training before record");
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Fitness;yield return null;
@@ -2486,11 +2486,11 @@ namespace Greywood
                 string path=Path.Combine(output,"fitness-practice-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.fitnessExperience==g.fitnessExperience&&Mathf.Abs(copy.FitnessPracticeDistance-g.FitnessPracticeDistance)<.001f,"actual saved fitness progress");}
                 finally{if(File.Exists(path))File.Delete(path);}
-                FitnessPracticeChecks.Run();Debug.Log("Fitness practice smoke PASS: actual sprint distance, bilingual record, no phantom training, daily cap and saved progress");inRun=false;Application.Quit();yield break;
+                FitnessPracticeChecks.Run();Debug.Log("Fitness practice smoke PASS: actual sprint distance, bilingual record, no phantom training, daily cap and saved progress");inRun=false;RequestOrderlyExit();yield break;
             }
             if(gutterRunoffSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Gutter runoff smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Gutter runoff smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=450};bool old=economy;economy=false;
                 void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();}
                 var hazel=g.ByKey(130);var bell=g.ByKey(131);
@@ -2511,11 +2511,11 @@ namespace Greywood
                 Stand(hazel.x,hazel.z);Present();yield return null;
                 Require(!chunks[hazel.id].roof.gameObject.activeSelf&&!System.Array.Exists(gutterFlow,q=>q.source==chunks[hazel.id].roofDrain),"actual cutaway immediately stops");
                 Stand(0,0);Present();Require(!chunks.ContainsKey(hazel.id)&&gutterFlowRoot==pool,"actual stream-out retires owner but reuses pool");
-                economy=old;Debug.Log("Gutter runoff smoke PASS: real eave gap and intact outlet, actual rain, dry/cutaway/stream-out cleanup");inRun=false;Application.Quit();yield break;
+                economy=old;Debug.Log("Gutter runoff smoke PASS: real eave gap and intact outlet, actual rain, dry/cutaway/stream-out cleanup");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentialDrainageSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential drainage smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential drainage smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();g.camp.nextRaid=99;
                 bool oldEconomy=economy,oldQuiet=prefs.quietCamera;economy=false;prefs.quietCamera=false;
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();}
@@ -2570,11 +2570,11 @@ namespace Greywood
                 yield return Capture("HazelDrainageEconomy",.06f);
                 economy=oldEconomy;prefs.quietCamera=oldQuiet;
                 Debug.Log("Residential drainage smoke PASS: actual Hazel partial and Bell intact textured eaves, real geometry/clear facade, rain/dry, original cutaway, destroyed streamed mesh, economy and actual captures");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(bathWaterSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Bath water smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Bath water smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=BathWaterChecks.OakBath(out var bath);bool old=prefs.vi;
                 prefs.vi=false;Enter(g);zoom=4.3f;
                 // Search actual unobstructed floor positions and require the
@@ -2656,11 +2656,11 @@ namespace Greywood
                 }
                 finally{if(File.Exists(path))File.Delete(path);}
                 prefs.vi=old;
-                Debug.Log("Bath water smoke PASS: actual Q/E bath interaction, finite raw retrieval and residue, English/Vietnamese context and treatment ledger, disposable save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Bath water smoke PASS: actual Q/E bath interaction, finite raw retrieval and residue, English/Vietnamese context and treatment ledger, disposable save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mixedArrivalSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mixed arrival smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mixed arrival smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedOrigin=SurvivorOrigin.ClinicAide;nameField=SurvivorBackground.Name(selectedOrigin);
                 selectedStartChallenge=StartChallenge.ScavengedHomes;selectedClimate=ArrivalClimate.Winter;selectedPopulation=AmbientPopulation.Crowded;scavengedCodeField="123456";
                 bool old=prefs.vi;prefs.vi=false;yield return Capture("MixedWinterScavengedMenuEN",.12f);
@@ -2677,11 +2677,11 @@ namespace Greywood
                 Begin();g=game;
                 Require(g.StartPreset==StartChallenge.LeanSupplies&&g.CalendarDate.Numeric=="01/04"&&g.bag.Count(Item.Food)==baseline.bag.Count(Item.Food)&&g.bag.Count(Item.Bandage)==baseline.bag.Count(Item.Bandage)&&g.rounds==baseline.rounds,"actual lean finite gear costs with separate spring");
                 CountySeasonChecks.MixedStarts();
-                Debug.Log("Mixed arrival smoke PASS: bilingual actual independent menu, winter scavenged crowded save, lean spring with unchanged stock costs");inRun=false;Application.Quit();yield break;
+                Debug.Log("Mixed arrival smoke PASS: bilingual actual independent menu, winter scavenged crowded save, lean spring with unchanged stock costs");inRun=false;RequestOrderlyExit();yield break;
             }
             if(seasonalArrivalSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal arrival smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal arrival smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 bool old=prefs.vi;
                 foreach(var pair in new[]{(StartChallenge.AutumnArrival,CountySeason.Autumn,"01/09","Autumn"),(StartChallenge.SpringArrival,CountySeason.Spring,"01/04","Spring")})
                 {
@@ -2690,11 +2690,11 @@ namespace Greywood
                     g.X=g.CameraX=-120;g.Z=g.CameraZ=68;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.minutes=740;Present();yield return Capture(pair.Item4+"ArrivalActualForest",.12f);
                     string path=Path.Combine(output,"seasonal-arrival-smoke.json");try{Require(SaveSlots.Write(path,g),"actual alternate disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.StartPreset==pair.Item1&&copy.CalendarDate.Numeric==pair.Item3,"actual alternate saved date");}finally{if(File.Exists(path))File.Delete(path);}
                 }
-                prefs.vi=old;CountySeasonChecks.OtherArrivals();FirstNight.Play(StartChallenge.AutumnArrival);FirstNight.Play(StartChallenge.SpringArrival);Debug.Log("Seasonal arrival smoke PASS: actual autumn and spring game menu, original survival day, real forest, first night and saved climate");inRun=false;Application.Quit();yield break;
+                prefs.vi=old;CountySeasonChecks.OtherArrivals();FirstNight.Play(StartChallenge.AutumnArrival);FirstNight.Play(StartChallenge.SpringArrival);Debug.Log("Seasonal arrival smoke PASS: actual autumn and spring game menu, original survival day, real forest, first night and saved climate");inRun=false;RequestOrderlyExit();yield break;
             }
             if(winterArrivalSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Winter arrival smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Winter arrival smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedStartChallenge=StartChallenge.WinterArrival;selectedPopulation=AmbientPopulation.Standard;
                 yield return Capture("WinterArrivalNewGame",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("WinterArrivalNewGameVI",.12f);prefs.vi=old;
                 Begin();var g=game;Require(g.day==1&&g.Stage==0&&g.Home&&g.CalendarDate.Numeric=="01/01"&&g.CalendarDate.Year==1&&g.CalendarDate.Season==CountySeason.Winter,"actual winter challenge through new game without changing original survival day");
@@ -2706,11 +2706,11 @@ namespace Greywood
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.day==1&&copy.CalendarDate.Numeric=="01/01"&&copy.StartPreset==StartChallenge.WinterArrival,"actual save preserves winter climate");}
                 finally{if(File.Exists(path))File.Delete(path);}
                 CountySeasonChecks.WinterArrival();FirstNight.Play(StartChallenge.WinterArrival);
-                Debug.Log("Winter arrival smoke PASS: actual New Game, bilingual preset, day-one climate and save, physical first night and seasonal consequences");inRun=false;Application.Quit();yield break;
+                Debug.Log("Winter arrival smoke PASS: actual New Game, bilingual preset, day-one climate and save, physical first night and seasonal consequences");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedCaptionSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected caption smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected caption smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=InfectedVoiceChecks.Road(out var actor);Enter(g);zoom=5.5f;
                 prefs.infectedCaptions=true;sounds.InfectedCaptions=true;sounds.Effects=0;sounds.Volume=0;
                 float until=Time.unscaledTime+4;
@@ -2721,11 +2721,11 @@ namespace Greywood
                 yield return Capture("InfectedSoundCaptionEN",.04f);bool old=prefs.vi;prefs.vi=true;
                 yield return Capture("InfectedSoundCaptionVI",.04f);prefs.vi=old;
                 Show(ScreenMode.Pause);yield return null;yield return null;Require(sounds.InfectedCaption=="","pause clears actual caption");
-                InfectedVoiceChecks.Captions();Debug.Log("Infected caption smoke PASS: actual audible-state captions with mute, bilingual HUD, no precise enemy detection and pause clear");inRun=false;Application.Quit();yield break;
+                InfectedVoiceChecks.Captions();Debug.Log("Infected caption smoke PASS: actual audible-state captions with mute, bilingual HUD, no precise enemy detection and pause clear");inRun=false;RequestOrderlyExit();yield break;
             }
             if(moodConversationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mood conversation smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mood conversation smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=MoodChatChecks.Rescued();var p=g.camp.people[0];Enter(g);
                 Show(ScreenMode.Camp);section=4;member=0;
                 yield return Capture("MoodConversationBefore",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("MoodConversationBeforeVI",.12f);prefs.vi=old;
@@ -2734,11 +2734,11 @@ namespace Greywood
                 string path=Path.Combine(output,"mood-chat-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.moodChatDay==g.day&&copy.ChatForComfort(copy.camp.people[0])=="Already chatted for comfort today","actual saved limit");}
                 finally{if(File.Exists(path))File.Delete(path);}
-                MoodChatChecks.Run();Debug.Log("Mood conversation smoke PASS: actual recruited resident, safe availability, bilingual roster, finite comfort and saved daily limit");inRun=false;Application.Quit();yield break;
+                MoodChatChecks.Run();Debug.Log("Mood conversation smoke PASS: actual recruited resident, safe availability, bilingual roster, finite comfort and saved daily limit");inRun=false;RequestOrderlyExit();yield break;
             }
             if(seededScavengingSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seeded scavenging smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seeded scavenging smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedStartChallenge=StartChallenge.ScavengedHomes;selectedPopulation=AmbientPopulation.Standard;scavengedCodeField="123456";
                 yield return Capture("SeededScavengingNewGame",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("SeededScavengingNewGameVI",.12f);prefs.vi=old;
                 Begin();var g=game;Require(g.scavengedLayoutCode==123456&&g.StartPreset==StartChallenge.ScavengedHomes&&g.Stage==0&&g.Home,"actual New Game layout code applied");
@@ -2750,11 +2750,11 @@ namespace Greywood
                     foreach(var house in g.parcels)foreach(var fixture in house.items)Require(fixture.state.stock==copy.ByKey(house.id).items.Find(f=>f.id==fixture.id).state.stock,"exact saved fixture stock");
                 }
                 finally{if(File.Exists(path))File.Delete(path);}
-                ScavengedHomesChecks.Run();Debug.Log("Seeded scavenging smoke PASS: actual creation, bounded stock variation, bilingual menu, exact saved fixture stocks");inRun=false;Application.Quit();yield break;
+                ScavengedHomesChecks.Run();Debug.Log("Seeded scavenging smoke PASS: actual creation, bounded stock variation, bilingual menu, exact saved fixture stocks");inRun=false;RequestOrderlyExit();yield break;
             }
             if(scavengedHomesSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Scavenged homes smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Scavenged homes smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedStartChallenge=StartChallenge.ScavengedHomes;selectedPopulation=AmbientPopulation.Standard;scavengedCodeField="0";
                 yield return Capture("ScavengedHomesNewGame",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("ScavengedHomesNewGameVI",.12f);prefs.vi=old;
                 Begin();var g=game;Require(g.StartPreset==StartChallenge.ScavengedHomes&&g.Stage==0&&g.Home,"actual New Game opt-in and original start");
@@ -2776,11 +2776,11 @@ namespace Greywood
                 int food=g.bag.Count(Item.Food),stock=fridge.state.stock;g.Act(fridge,"Take");
                 Require(fridge.state.stock<stock&&g.bag.Count(Item.Food)>food,"actual finite available food taken");
                 string path=Path.Combine(output,"scavenged-homes-smoke-save.json");try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.StartPreset==StartChallenge.ScavengedHomes&&copy.ByKey(19).Find(Fixture.Fridge).state.stock==fridge.state.stock,"actual reduced and collected stock persisted");}finally{if(File.Exists(path))File.Delete(path);}
-                ScavengedHomesChecks.Run();Debug.Log("Scavenged homes smoke PASS: actual new game option, reachable timed search and finite collected stock, save");inRun=false;Application.Quit();yield break;
+                ScavengedHomesChecks.Run();Debug.Log("Scavenged homes smoke PASS: actual new game option, reachable timed search and finite collected stock, save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(playerDressingSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player dressing smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player dressing smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 void Approach(Expedition g)
                 {
                     g.X=g.CameraX=-180;g.Z=g.CameraZ=-110;g.grab=g.pushTime=0;g.damageFlash=0;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);
@@ -2804,11 +2804,11 @@ namespace Greywood
                 Require(lower.dressing==0&&survivor.PlayerDressingRegions==0,"real elapsed treatment disappears");
                 Approach(new Expedition{woundLoad=45,dressing=80,scares=false,silence=999});yield return null;
                 Require(survivor.PlayerDressingRegions==0,"real unknown legacy region never marks a new character");
-                Debug.Log("Player dressing smoke PASS: real paid upper/lower treatment, active shirt and coat fit, moving lower cuffs, expiration and unknown legacy");inRun=false;Application.Quit();yield break;
+                Debug.Log("Player dressing smoke PASS: real paid upper/lower treatment, active shirt and coat fit, moving lower cuffs, expiration and unknown legacy");inRun=false;RequestOrderlyExit();yield break;
             }
             if(woundRegionsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Wound regions smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Wound regions smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var low=WoundRegionChecks.Hit(true);var upper=WoundRegionChecks.Hit(false);
                 Require(low.legWound>0&&low.upperWound==0&&upper.legWound==0&&upper.upperWound>0,"actual confirmed crawling and upright contacts");
                 float a=WoundRegionChecks.Walk(low),b=WoundRegionChecks.Walk(upper);
@@ -2829,11 +2829,11 @@ namespace Greywood
                 Require(survivor.PlayerLegLimpWeight==0,"actual upright wound does not invent lower injury gait");
                 InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;Show(ScreenMode.Record);yield return Capture("RegionalUpperInjury",.12f);
                 WoundRegionChecks.Run();
-                Debug.Log("Wound regions smoke PASS: actual crawler and upright hits, walking, bilingual record, paid treatment and saved region");inRun=false;Application.Quit();yield break;
+                Debug.Log("Wound regions smoke PASS: actual crawler and upright hits, walking, bilingual record, paid treatment and saved region");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentialRoofSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential roof smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential roof smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=600};g.enemies.Clear();g.camp.nextRaid=99;
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();}
                 At(15,48);Enter(g);zoom=12.0f;Present();yield return null;g.noticeTime=0;
@@ -2853,11 +2853,11 @@ namespace Greywood
                 var h=g.ByKey(43);At(h.x,h.z);Present();yield return null;
                 Require(chunks[h.id].roof&&!chunks[h.id].roof.gameObject.activeSelf,"actual interior cutaway hides changed roof exactly as before");
                 yield return Capture("ResidentialRoofCutaway",.12f);
-                Debug.Log("Residential roof smoke PASS: actual existing roofs with multiple textures and shared materials, rain/economy and original cutaway");inRun=false;Application.Quit();yield break;
+                Debug.Log("Residential roof smoke PASS: actual existing roofs with multiple textures and shared materials, rain/economy and original cutaway");inRun=false;RequestOrderlyExit();yield break;
             }
             if(roamingCodeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Roaming code smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Roaming code smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Crowded;selectedStartChallenge=StartChallenge.Standard;roamingCodeField="123456";
                 bool old=prefs.vi;prefs.vi=false;yield return Capture("RoamingCodeSetupEN",.12f);prefs.vi=true;yield return Capture("RoamingCodeSetupVI",.12f);prefs.vi=old;
                 Begin();var g=game;Require(g.RoamingLayoutCode==123456&&g.PopulationPreset==AmbientPopulation.Crowded,"actual selected creation code");
@@ -2878,11 +2878,11 @@ namespace Greywood
                 try{Require(SaveSlots.Write(path,g),"actual disposable seed save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.RoamingLayoutCode==123456&&AmbientPopulationChecks.DistrictCount(copy,2)==count&&copy.DistrictReserveRemaining(2)==0,"actual code and finite materialized actor save");}
                 finally{if(File.Exists(path))File.Delete(path);}
                 AmbientPopulationChecks.RoamingCodes();
-                Debug.Log("Roaming code smoke PASS: actual new game seed, real finite ordinary layout, existing special identities and save retained");inRun=false;Application.Quit();yield break;
+                Debug.Log("Roaming code smoke PASS: actual new game seed, real finite ordinary layout, existing special identities and save retained");inRun=false;RequestOrderlyExit();yield break;
             }
             if(ambientPopulationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Ambient population smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Ambient population smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Crowded;selectedOrigin=SurvivorOrigin.ClinicAide;nameField=SurvivorBackground.Name(selectedOrigin);selectedStartChallenge=StartChallenge.LeanSupplies;
                 yield return Capture("NewGameCrowdedPopulation",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("NewGameCrowdedPopulationVI",.12f);prefs.vi=old;
                 Begin();var g=game;Require(g.PopulationPreset==AmbientPopulation.Crowded&&g.Origin==SurvivorOrigin.ClinicAide&&g.callsign==SurvivorBackground.Name(SurvivorOrigin.ClinicAide)&&g.StartPreset==StartChallenge.LeanSupplies,"actual independent origin, callsign, challenge and population");
@@ -2893,11 +2893,11 @@ namespace Greywood
                 string path=Path.Combine(output,"ambient-population-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.PopulationPreset==AmbientPopulation.Crowded&&AmbientPopulationChecks.DistrictCount(copy,2)==12&&copy.DistrictReserveRemaining(2)==0,"actual population and spent reserve save");}finally{if(File.Exists(path))File.Delete(path);}
                 var sparse=AmbientPopulationChecks.Start(AmbientPopulation.Sparse);AmbientPopulationChecks.Discover(sparse,2);Require(AmbientPopulationChecks.DistrictCount(sparse,2)==7,"actual sparse configured district");AmbientPopulationChecks.Run();
-                Debug.Log("Ambient population smoke PASS: actual independent New Game option, real finite district actors, no replacement and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Ambient population smoke PASS: actual independent New Game option, real finite district actors, no replacement and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(morganSurfaceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan surface smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Morgan surface smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);OpenCharacterPreview(SurvivorOrigin.Morgan);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
                 Require(characterPreviewReady&&survivor.ActiveFace.Equals(OriginFaceGeometry.Profile(SurvivorOrigin.Morgan))&&OriginHeadAppearance.Skin(SurvivorOrigin.Morgan)==MorganMaterialAppearance.SkinTone,"actual Morgan full wardrobe rig and revised skin tone");
                 yield return Capture("MorganRefinedFullOutfit",.12f);
@@ -2909,11 +2909,11 @@ namespace Greywood
                 CloseCharacterPreview();OpenCharacterPreview(SurvivorOrigin.ClinicAide);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;Require(characterPreviewReady&&survivor.ActiveFace.Equals(OriginFaceGeometry.Profile(SurvivorOrigin.ClinicAide)),"other actual survivor still independent");
                 CloseCharacterPreview();OpenCharacterPreview(SurvivorOrigin.Morgan);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;Require(characterPreviewReady&&survivor.ActiveFace.Equals(OriginFaceGeometry.Profile(SurvivorOrigin.Morgan)),"actual Morgan restore across roles");
                 CloseCharacterPreview();var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();Require(g.ChooseOrigin(SurvivorOrigin.Morgan),"actual original Morgan");Enter(g);zoom=4.5f;Show(ScreenMode.Record);yield return Capture("MorganRefinedActualRecord",.15f);
-                Debug.Log("Morgan surface smoke PASS: actual revised Morgan full and close render, alternate angles, all original role switching and actual record");inRun=false;Application.Quit();yield break;
+                Debug.Log("Morgan surface smoke PASS: actual revised Morgan full and close render, alternate angles, all original role switching and actual record");inRun=false;RequestOrderlyExit();yield break;
             }
             if(maraLivingWardSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mara living ward smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mara living ward smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=700,hunger=0,thirst=0};g.enemies.Clear();
                 void At(float x,float z,int level=0){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.level=level;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();}
                 void Use(Fitting o,string action){float x=o.X,z=o.Z+(SecurityAlarms.Is(o)?.72f:-.65f);if(!o.house.Contains(x,z)){x=o.X+(o.X>o.house.x?-.65f:.65f);z=o.Z;}At(x,z,o.house.Level);g.Act(o,action);g.Progress();}
@@ -2943,11 +2943,11 @@ namespace Greywood
                 int pts=g.SkillPointsEarned;Require(g.FileMaraWard(false)=="Ward supplies recorded"&&g.maraWardStatus==Expedition.MaraWardStocked&&g.SkillPointsEarned==pts&&source.stores.Count(Item.Bandage)==2,"historical report no duplicate reward or supplies");
                 Show(ScreenMode.Journal);yield return null;personalPage=true;maraSecondPage=true;yield return Capture("MaraWorkingWardHistoricalReport",.12f);
                 string path=Path.Combine(output,"mara-living-ward-smoke-save.json");try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.maraWardStatus==Expedition.MaraWardStocked&&copy.PersonalStoryCompleted&&copy.FileMaraWard(false)=="Living ward report already filed","actual historical second chapter persists and no repeat");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Mara living ward smoke PASS: actual original personal arc, genuine second chapter, paid powered medical output, physical stocked report and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Mara living ward smoke PASS: actual original personal arc, genuine second chapter, paid powered medical output, physical stocked report and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(footstepSurfaceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Footstep surface smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Footstep surface smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var samples=new[]{(8f,10f,600f,"step","DryPavement"),(-90f,49f,600f,"stepGrass","DryGrass"),(8f,10f,450f,"stepWet","WetPavement"),(-90f,49f,450f,"stepMud","WetGrass"),(1f,0f,600f,"stepIndoor","InteriorFloor"),(Reedwater.PierStart+.55f,Reedwater.Z,600f,"stepBoardwalk","ActualBoardwalk"),(Reedwater.X+8.7f,Reedwater.Z+1.64f,600f,"splash","WaterFootstep")};
                 foreach(var (x,z,m,expected,tag) in samples)
                 {
@@ -2962,11 +2962,11 @@ namespace Greywood
                     if(tag=="DryGrass"||tag=="ActualBoardwalk"||tag=="WetPavement")yield return Capture("Surface"+tag,.08f);
                 }
                 FootstepSurfaceChecks.Run();
-                Debug.Log("Footstep surface smoke PASS: seven actual ground cues and real spatial sources, fair hearing contrast, blocked movement and frame cadence");inRun=false;Application.Quit();yield break;
+                Debug.Log("Footstep surface smoke PASS: seven actual ground cues and real spatial sources, fair hearing contrast, blocked movement and frame cadence");inRun=false;RequestOrderlyExit();yield break;
             }
             if(staggeredFeederSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Staggered feeder smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Staggered feeder smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{day=31,minutes=415,scares=false,silence=999};g.enemies.Clear();g.camp.nextRaid=999;
                 var ash=g.ByKey(19);var willow=g.ByKey(43);var oven=ash.Find(Fixture.Oven);var panel=ash.Find(Fixture.Panel);
                 void At(Fitting f){g.X=g.CameraX=f.X+1.1f;g.Z=g.CameraZ=f.Z;g.level=f.house.Level;g.Plant();g.Refresh(true);g.Travel(0);}
@@ -2997,11 +2997,11 @@ namespace Greywood
                 g.minutes=780;g.clockResidual=0;Require(ash.Power&&!willow.Power&&willow.Find(Fixture.Panel).state.on,"different actual homes stagger independent grids");Require(ApproachPanel(willow.Find(Fixture.Panel)),"actual reachable Willow breaker");choice=choices.IndexOf(willow.Find(Fixture.Panel));context=true;yield return null;yield return Capture("WillowFeederLaterOutage",.12f);context=false;
                 string path=Path.Combine(output,"staggered-feeder-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.ByKey(19).Power&&!copy.ByKey(43).Power,"actual clock derives independent local feeder after save");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Staggered feeder smoke PASS: actual ordinary residential powers and cooking boundary, bilingual local panel, manual switch and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Staggered feeder smoke PASS: actual ordinary residential powers and cooking boundary, bilingual local panel, manual switch and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(appleFreshnessSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Apple freshness smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Apple freshness smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();g.camp.nextRaid=99;
                 var fridge=g.shelter.Find(Fixture.Fridge);var panel=g.shelter.Find(Fixture.Panel);
                 void At(Fitting f){g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z+.65f;g.Plant();g.Refresh(true);g.Travel(0);}
@@ -3023,11 +3023,11 @@ namespace Greywood
                 float until=Time.realtimeSinceStartup+5;while(hen.HenActionBusy&&Time.realtimeSinceStartup<until)yield return null;
                 Require(hen.HenCaredFor&&hen.henReportStatus==Expedition.HenReportCaring&&hen.bag.Count(Item.Apple)==1&&hen.bag.FreshAppleCount(hen.MealNow)==0,"actual paid fresh fruit triggers Rowan, stale remains");
                 yield return Capture("FreshAppleRealHenCare",.12f);
-                Debug.Log("Apple freshness smoke PASS: actual selective consumption, bilingual mixed fruit, powered fridge, save and genuine hen care");inRun=false;Application.Quit();yield break;
+                Debug.Log("Apple freshness smoke PASS: actual selective consumption, bilingual mixed fruit, powered fridge, save and genuine hen care");inRun=false;RequestOrderlyExit();yield break;
             }
             if(orchardHenReportSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Orchard hen report smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Orchard hen report smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=OrchardHenChecks.At();g.camp.nextRaid=99;g.bag.AddApple(g.MealNow+Expedition.AppleLifetime);g.bag.Add(Item.Water);g.bag.Add(Item.Wood);Enter(g);zoom=5.0f;
                 void Use(){g.Step(0,0,false,false,true,.05f);Require(g.HenActionBusy,"real timed action");for(int i=0;i<150&&g.HenActionBusy;i++)g.Step(0,0,false,false,false,.05f);Require(!g.HenActionBusy,"real timed action completed");}
                 Use();Require(g.henReportStatus==0,"paid feed alone does not trigger report");
@@ -3051,11 +3051,11 @@ namespace Greywood
                 Show(ScreenMode.Journal);yield return null;chroniclePage=true;chronicleChoice=21;yield return Capture("OrchardMealHistoricalFiled",.12f);
                 string path=Path.Combine(output,"rowan-orchard-report-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.henReportStatus==Expedition.HenReportFiled&&copy.FileHenReport()=="Orchard meal report already filed","actual file and timestamp survives, no repeat");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Orchard hen report smoke PASS: real paid trigger and new egg/cook, actual bilingual Chronicle and explicit map, physical Rowan report and no fake reward");inRun=false;Application.Quit();yield break;
+                Debug.Log("Orchard hen report smoke PASS: real paid trigger and new egg/cook, actual bilingual Chronicle and explicit map, physical Rowan report and no fake reward");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedTemperamentSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected temperament smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected temperament smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var persistent=InfectedTemperamentChecks.CueRoad(3,out var patient);persistent.Noise(11,21,3.5f,"step");
                 Require(patient.tx==8&&patient.tz==16&&patient.variant==InfectedVariant.Classic,"actual ordinary persistent actor keeps stronger accepted cue");
                 persistent.CameraX=patient.x;persistent.CameraZ=patient.z;Enter(persistent);zoom=4.5f;yield return Capture("PersistentInfectedActualCue",.12f);
@@ -3066,11 +3066,11 @@ namespace Greywood
                 int longSearch=InfectedTemperamentChecks.LostSight(3),normalSearch=InfectedTemperamentChecks.LostSight(1),shortSearch=InfectedTemperamentChecks.LostSight(6);
                 Require(longSearch>normalSearch&&normalSearch>shortSearch&&longSearch<=111&&shortSearch>=89,"actual last seen search time different, bounded and no hidden target");
                 InfectedTemperamentChecks.WalkingPaces();
-                Debug.Log("Infected temperament smoke PASS: actual same-kind competing sound commitments and bounded real last-sight memory "+longSearch+"/"+normalSearch+"/"+shortSearch);inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected temperament smoke PASS: actual same-kind competing sound commitments and bounded real last-sight memory "+longSearch+"/"+normalSearch+"/"+shortSearch);inRun=false;RequestOrderlyExit();yield break;
             }
             if(palisadeBracingSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Palisade bracing smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Palisade bracing smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=450};g.enemies.Clear();g.Refresh(true);g.Claim();g.Claim();g.camp.nextRaid=99;g.locker.Add(Item.Wood,6);g.locker.Add(Item.Parts,3);
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.level=0;g.Refresh(true);g.Plant();}
                 At(-2,-6);var fence=new Installation{kind=Facility.Fence,bay=0};Require(g.CheckSite(fence)==""&&g.PlaceSite(fence).StartsWith("Materials committed"),"actual viable financed placement");
@@ -3104,11 +3104,11 @@ namespace Greywood
                 Show(ScreenMode.Camp);section=1;bay=worn.bay;yield return null;
                 yield return Capture("PalisadeActualWeatherWearEN",.12f);prefs.vi=true;yield return Capture("PalisadeActualWeatherWearVI",.12f);prefs.vi=old;
                 PalisadeWeatherChecks.Run();
-                Debug.Log("Palisade bracing smoke PASS: actual viable placement, bilingual cost, finite improvement, actual wood beams, unchanged footprint and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Palisade bracing smoke PASS: actual viable placement, bilingual cost, finite improvement, actual wood beams, unchanged footprint and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(seasonalGardenSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal garden smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Seasonal garden smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{day=137,minutes=740,scares=false,silence=999};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=int.MaxValue;g.camp.seeds=4;
                 var corn=new Installation{kind=Facility.Garden,bay=0,soil=100};var cabbage=new Installation{kind=Facility.Garden,bay=1,soil=100};g.camp.sites.Add(corn);g.camp.sites.Add(cabbage);
                 Require(g.Tend(corn,4,"Plant").StartsWith("Planted")&&g.Tend(cabbage,5,"Plant").StartsWith("Planted")&&g.camp.seeds==2,"actual two seedlings cost finite seeds");
@@ -3123,11 +3123,11 @@ namespace Greywood
                 Require(ripe.HarvestLoss==1&&ripe.ProjectedYield(1)==Seed.All[1].yield-1,"actual overlooked ripe crop reduces the harvest");
                 Show(ScreenMode.Camp);section=2;bay=ripe.bay;prefs.vi=false;yield return Capture("ActualLateHarvestEN",.12f);prefs.vi=true;yield return Capture("ActualLateHarvestVI",.12f);prefs.vi=old;
                 int oldFood=late.locker.Count(Item.Food);Require(late.Tend(ripe,1,"Harvest").StartsWith("Stored")&&late.locker.Count(Item.Food)==oldFood+Seed.All[1].yield-1,"actual usable diminished crop");
-                Debug.Log("Seasonal garden smoke PASS: actual finite planting, real winter growth differences, bilingual crop forecast and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Seasonal garden smoke PASS: actual finite planting, real winter growth differences, bilingual crop forecast and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fortInteriorDressingSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fort interior dressing smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fort interior dressing smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();g.camp.nextRaid=99;
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();}
                 var barracks=g.ByKey(Parcel.MilitaryBarracks);var aid=g.ByKey(Parcel.MilitaryAidStore);At(barracks.x,barracks.z);Enter(g);zoom=7.4f;Present();yield return null;
@@ -3159,11 +3159,11 @@ namespace Greywood
                 Require(oldRoots.TrueForAll(t=>!t)&&!chunks.ContainsKey(barracks.id),"actual stream release cleans old personal details");
                 At(barracks.x,barracks.z);Present();yield return null;
                 Require(chunks[barracks.id].props.FindAll(p=>p.fortDressing!=null).Count==7,"actual six bunks and desk reload without duplicate or stale roots");
-                Debug.Log("Fort interior dressing smoke PASS: six actual individual bunks, four aid furnishings, no loot/colliders and stream cleanup");inRun=false;Application.Quit();yield break;
+                Debug.Log("Fort interior dressing smoke PASS: six actual individual bunks, four aid furnishings, no loot/colliders and stream cleanup");inRun=false;RequestOrderlyExit();yield break;
             }
             if(playerMoodSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player mood smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player mood smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750,playerBoredom=78};g.enemies.Clear();g.camp.nextRaid=99;g.bag.Add(Item.Journal);
                 Enter(g);Show(ScreenMode.Record);skillsOpen=false;float before=g.MealNow,bored=g.playerBoredom;
                 yield return Capture("PlayerMoodBeforeReading",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("PlayerMoodBeforeReadingVI",.12f);prefs.vi=old;
@@ -3173,11 +3173,11 @@ namespace Greywood
                 yield return Capture("PlayerMoodAfterReading",.12f);
                 string path=Path.Combine(output,"player-mood-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.moodReadDay==g.day&&Mathf.Abs(copy.playerBoredom-g.playerBoredom)<.001f&&copy.ReadForComfort()=="Already read for comfort today","actual save preserves mood and cooldown");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Player mood smoke PASS: actual bilingual Survivor mood, no paused clock, finite held reading and daily save guard");inRun=false;Application.Quit();yield break;
+                Debug.Log("Player mood smoke PASS: actual bilingual Survivor mood, no paused clock, finite held reading and daily save guard");inRun=false;RequestOrderlyExit();yield break;
             }
             if(orchardHenSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Orchard hen smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Orchard hen smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=OrchardHenChecks.At();g.camp.nextRaid=99;int apples=g.bag.Count(Item.Apple),water=g.bag.Count(Item.Water),wood=g.bag.Count(Item.Wood);
                 g.bag.AddApple(g.MealNow+Expedition.AppleLifetime);g.bag.Add(Item.Water);g.bag.Add(Item.Wood);Enter(g);zoom=4.35f;
                 Require(GameObject.Find("Living orchard hen")!=null&&g.henEggs==0,"actual living physical hen, no free eggs");
@@ -3208,11 +3208,11 @@ namespace Greywood
                 Show(ScreenMode.Play);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;
                 practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Husbandry;yield return null;yield return Capture("HusbandryPracticeEN",.12f);
                 prefs.vi=true;yield return Capture("HusbandryPracticeVI",.12f);prefs.vi=old;
-                Debug.Log("Orchard hen smoke PASS: actual physical animal, real timed E care and visible resources, finite dated egg and cooking");inRun=false;Application.Quit();yield break;
+                Debug.Log("Orchard hen smoke PASS: actual physical animal, real timed E care and visible resources, finite dated egg and cooking");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentialMainsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential mains smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential mains smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,day=15,minutes=1070};g.enemies.Clear();g.camp.nextRaid=99;
                 var panel=g.shelter.Find(Fixture.Panel);var lamp=g.shelter.Find(Fixture.Lamp);var oven=g.shelter.Find(Fixture.Microwave);
                 void At(Fitting f){g.X=g.CameraX=f.X+(f.X>0?-.55f:.55f);g.Z=g.CameraZ=f.Z;g.Plant();g.Refresh(true);g.Travel(0);}
@@ -3235,11 +3235,11 @@ namespace Greywood
                 g.Act(panel,"Switch off");Require(!g.shelter.Power&&!g.ColdStorageCooling&&g.ShelterMainsAvailable,"manual switch independent of grid");
                 string path=Path.Combine(output,"residential-mains-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.ShelterMainsAvailable&&!copy.shelter.Power&&!copy.ColdStorageCooling,"actual restore time derived and manual breaker preserved");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Residential mains smoke PASS: clock-based outage, real lamp/oven/fridge, exact cold aging, bilingual breaker and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Residential mains smoke PASS: clock-based outage, real lamp/oven/fridge, exact cold aging, bilingual breaker and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(venisonFreshnessSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Venison freshness smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Venison freshness smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();g.camp.nextRaid=99;
                 var fridge=g.shelter.Find(Fixture.Fridge);var panel=g.shelter.Find(Fixture.Panel);var oven=g.shelter.Find(Fixture.Microwave);
                 void At(Fitting f){g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z+.65f;g.Plant();g.Refresh(true);g.Travel(0);}
@@ -3259,11 +3259,11 @@ namespace Greywood
                 Require(g.bag.Count(Item.Ration)==meals+1&&g.bag.Count(Item.Venison)==1&&g.bag.FreshVenisonCount(g.MealNow)==0,"actual oven cooks oldest eligible fresh portion only");
                 g.Act(oven,"Cook game");Require(g.notice=="Need venison fresh enough to cook"&&g.bag.Count(Item.Ration)==meals+1,"stale meat cannot freshen");
                 yield return Capture("StaleVenisonRefused",.12f);
-                Debug.Log("Venison freshness smoke PASS: actual mixed ages, bilingual UI, cold storage, save and finite fresh cooking");inRun=false;Application.Quit();yield break;
+                Debug.Log("Venison freshness smoke PASS: actual mixed ages, bilingual UI, cold storage, save and finite fresh cooking");inRun=false;RequestOrderlyExit();yield break;
             }
             if(craftingLedgerSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Crafting ledger smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Crafting ledger smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();g.camp.nextRaid=99;
                 void At(float x,float z,int level=0){g.level=level;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);}
                 At(0,0);g.bag.Add(Item.Cloth);Enter(g);Show(ScreenMode.Pack);work=true;
@@ -3291,11 +3291,11 @@ namespace Greywood
                 Require(CraftingLedger.Search(craftQuery,Tr).Count==1&&spare.ExecuteCraft(CraftRecipeId.SalvageCoat)=="Spare garment reclaimed as cloth"&&
                     spare.bag.Count(Item.Cloth)==1&&spare.bag.Count(Item.Coat)==1&&spare.bag.wear[System.Array.FindIndex(spare.bag.ids,i=>i==(int)Item.Coat)]==14&&spare.damage[1]==41,
                     "real most-worn spare reclaimed and equipped coat untouched");prefs.vi=old;
-                Debug.Log("Crafting ledger smoke PASS: actual searchable bilingual recipe UI, finite dressing and travel-water outputs, real power blockage");inRun=false;Application.Quit();yield break;
+                Debug.Log("Crafting ledger smoke PASS: actual searchable bilingual recipe UI, finite dressing and travel-water outputs, real power blockage");inRun=false;RequestOrderlyExit();yield break;
             }
             if(challengeStartsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Challenge starts smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Challenge starts smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Require(smoke&&latest==0&&!living[1]&&!living[2]&&!living[3]&&SlotPath(1).Contains("FieldSmokeSlots")&&!File.Exists(SlotPath(1)),"QA menu uses its own empty slot namespace before reading any real save");
                 Show(ScreenMode.New);selectedStartChallenge=StartChallenge.LeanSupplies;selectedOrigin=SurvivorOrigin.FireResponder;
                 yield return Capture("NewGameLeanSuppliesOption",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("NewGameLeanSuppliesVI",.12f);prefs.vi=old;
@@ -3307,11 +3307,11 @@ namespace Greywood
                 yield return Capture("ActualExhaustedArrival",.08f);
                 string path=Path.Combine(output,"challenge-start-smoke-save.json");float hunger=g.hunger;
                 try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.StartPreset==StartChallenge.ExhaustedArrival&&Mathf.Abs(copy.hunger-hunger)<.001f&&!copy.ChooseStartChallenge(StartChallenge.LeanSupplies),"save persists identity without reapplying");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Challenge starts smoke PASS: real menu and bilingual option, actual creation of both presets, origin/mission and save intact");inRun=false;Application.Quit();yield break;
+                Debug.Log("Challenge starts smoke PASS: real menu and bilingual option, actual creation of both presets, origin/mission and save intact");inRun=false;RequestOrderlyExit();yield break;
             }
             if(countySeasonSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("County season smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("County season smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 int day=CountySeasonChecks.BonusDay(out int block);var g=CountySeasonChecks.Outside(day,block*150+10);g.transmitted=true;
                 Require(g.Raining&&!WeatherCalendar.LegacyRainBlock(day,block)&&g.TryWeatherOutlook(out var rows)&&rows[0].Rain,"actual calendar bonus weather and forecast");
                 float pond=g.pondLevel;g.Advance(25);Require(g.wetness>8&&g.pondLevel>pond,"actual raining changes wetness and pond");Enter(g);zoom=6.5f;
@@ -3321,11 +3321,11 @@ namespace Greywood
                 g.Advance(30);coated.Advance(30);Require(g.chill>2&&coated.chill<g.chill&&g.health==100,"actual dry winter exposure and coat protection");
                 Enter(g);Show(ScreenMode.Record);yield return Capture("WinterChillStatus",.12f);
                 var crossing=CountySeasonChecks.Outside(14,1438);crossing.Advance(3);Require(crossing.day==15&&crossing.CalendarDate.Numeric=="01/09"&&crossing.CalendarSeason=="Autumn","actual month and season boundary");
-                Debug.Log("County season smoke PASS: actual seasonal rain, pond/wetness, bilingual forecast, coat protection and clock boundary");inRun=false;Application.Quit();yield break;
+                Debug.Log("County season smoke PASS: actual seasonal rain, pond/wetness, bilingual forecast, coat protection and clock boundary");inRun=false;RequestOrderlyExit();yield break;
             }
             if(shelterRefrigerationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Shelter refrigeration smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Shelter refrigeration smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();g.camp.nextRaid=99;
                 var fridge=g.shelter.Find(Fixture.Fridge);var panel=g.shelter.Find(Fixture.Panel);
                 void At(Fitting f){g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z+.65f;g.Plant();g.Refresh(true);g.Travel(0);}
@@ -3350,11 +3350,11 @@ namespace Greywood
                 At(panel);g.Act(panel,"Switch on");At(fridge);g.Act(fridge,"Open");g.Act(fridge,"Take chilled food",cs);
                 Require(g.bag.FreshFishCount(g.MealNow)==0&&g.coldStorage.Count(Item.Fish)==1,"restored power does not revive and take preserves age");
                 Present();yield return Capture("FridgeOutageRecovered",.12f);
-                Debug.Log("Shelter refrigeration smoke PASS: actual physical fridge, bilingual picker, finite real food, cold clock, save and outage");inRun=false;Application.Quit();yield break;
+                Debug.Log("Shelter refrigeration smoke PASS: actual physical fridge, bilingual picker, finite real food, cold clock, save and outage");inRun=false;RequestOrderlyExit();yield break;
             }
             if(playerThreatStressSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player threat stress smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player threat stress smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();g.camp.nextRaid=99;
                 void At(float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);}
                 At(5.2f,-1);var e=new Infected(9910,11,-1){intent=Intent.Hunt,quarry=-1,tx=g.X,tz=g.Z};g.enemies.Add(e);
@@ -3375,11 +3375,11 @@ namespace Greywood
                 float hidden=g.playerStress;g.Advance(30);Require(g.playerStress<hidden-8&&g.stressPursuitMinutes==0,"calm safe shelter recovery");
                 e.hp=0;var chair=g.shelter.Find(Fixture.Chair);At(chair.X,chair.Z-.8f);float before=g.playerStress;g.Act(chair,"Rest");
                 Require(g.playerStress<before&&g.Energy==1,"actual safe chair rest recovery");Show(ScreenMode.Record);yield return Capture("RecoveredStressStatus",.15f);
-                Debug.Log("Player threat stress smoke PASS: visible actual threat, bilingual HUD/status, hidden-wall recovery, save and physical chair rest");inRun=false;Application.Quit();yield break;
+                Debug.Log("Player threat stress smoke PASS: visible actual threat, bilingual HUD/status, hidden-wall recovery, save and physical chair rest");inRun=false;RequestOrderlyExit();yield break;
             }
             if(rawFishFreshnessSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Raw fish freshness smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Raw fish freshness smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();g.camp.nextRaid=99;
                 var oven=g.shelter.Find(Fixture.Microwave);g.X=g.CameraX=oven.X;g.Z=g.CameraZ=oven.Z+.67f;g.Refresh(true);g.Travel(0);Enter(g);
                 float oldDeadline=g.MealNow+2;Require(g.bag.AddFish(oldDeadline),"first raw fish");
@@ -3403,11 +3403,11 @@ namespace Greywood
                 Require(g.bag.Count(Item.Ration)==meals+1&&g.bag.Count(Item.Fish)==1&&g.bag.FreshFishCount(g.MealNow)==0,"actual oven cooks only fresh fish");
                 g.Act(oven,"Cook fish");Require(g.bag.Count(Item.Ration)==meals+1&&g.bag.Count(Item.Fish)==1&&g.notice=="Need fish fresh enough to cook","stale fish cannot produce a new meal");
                 yield return Capture("RawFishStaleCookingRefused",.12f);
-                Debug.Log("Raw fish freshness smoke PASS: mixed age and Vietnamese, actual save/locker/drop, fresh cooking and stale refusal");inRun=false;Application.Quit();yield break;
+                Debug.Log("Raw fish freshness smoke PASS: mixed age and Vietnamese, actual save/locker/drop, fresh cooking and stale refusal");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedVocalSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected vocal smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected vocal smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 // Imported streaming player assets, not just test-assembly availability.
                 foreach(InfectedVocal cue in System.Enum.GetValues(typeof(InfectedVocal)))
                 for(int take=1;take<=3;take++)
@@ -3459,11 +3459,11 @@ namespace Greywood
                 Show(ScreenMode.Pause);yield return null;yield return null;
                 for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
                     Require(GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>().clip==null,"pause clears real positional voices");
-                Debug.Log("Infected vocal smoke PASS: all 27 real imported clips, actual approach/chase/attack state sources, positional pitch/gain and pause clear");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected vocal smoke PASS: all 27 real imported clips, actual approach/chase/attack state sources, positional pitch/gain and pause clear");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fortAshfallSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fort Ashfall smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fort Ashfall smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=true,silence=999,minutes=740};g.enemies.Clear();g.camp.nextRaid=99;
                 void At(float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
                 void Walk(float x,float z)
@@ -3489,11 +3489,11 @@ namespace Greywood
                 int points=g.MissionSkillPoints;Require(g.FortMissionReady&&g.FortCanFile(true)&&g.FileFortMission(true)=="Compound report filed"&&g.fortMissionStatus==Expedition.FortMissionCleared&&g.MissionSkillPoints==points,"actual physical records and honest clear-at-time report");
                 Show(ScreenMode.Journal);yield return null;chroniclePage=true;personalPage=false;chronicleChoice=20;bool old=prefs.vi;prefs.vi=true;yield return Capture("FortEvacuationReportVI",.12f);prefs.vi=old;
                 Show(ScreenMode.Map);yield return null;CenterMap(-180,-70);yield return Capture("FortActualCountyMap",.12f);
-                Debug.Log("Fort Ashfall smoke PASS: six finite authored occupants, actual three-building walk, finite aid supplies, real terminal and map report");inRun=false;Application.Quit();yield break;
+                Debug.Log("Fort Ashfall smoke PASS: six finite authored occupants, actual three-building walk, finite aid supplies, real terminal and map report");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedModelDiversitySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected model diversity smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected model diversity smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-180,Z=-110,CameraX=-180,CameraZ=-107.2f,minutes=820,scares=false,silence=999};g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 void PlaceGroup(int kind,string[] assets)
                 {
@@ -3532,11 +3532,11 @@ namespace Greywood
                 PlaceGroup(2,runnerModels);Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameKindRunnerIndividuals",.16f);CheckGroup(2,runnerModels);
                 var bruteModels=new[]{"Brute","BruteCivilianA"};PlaceGroup(3,bruteModels);Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameKindBruteIndividuals",.16f);CheckGroup(3,bruteModels);
                 var crawlerModels=new[]{"Crawler","CrawlerCivilianA"};PlaceGroup(4,crawlerModels);Enter(g);zoom=4.25f;g.CameraX=g.X;g.CameraZ=g.Z+2.8f;Present();g.noticeTime=0;yield return Capture("SameKindCrawlerIndividuals",.16f);CheckGroup(4,crawlerModels);
-                Debug.Log("Infected model diversity smoke PASS: real same-kind fitted individual geometry and unchanged enemy kind/health");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected model diversity smoke PASS: real same-kind fitted individual geometry and unchanged enemy kind/health");inRun=false;RequestOrderlyExit();yield break;
             }
             if(marcusWatchSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Marcus watch smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Marcus watch smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
                 At(0,0);g.Claim();g.Claim();g.camp.nextRaid=99;var p=g.WatchMarcus;At(p.x,p.z-.9f);Require(g.TalkNear()==p,"actual original Marcus");
@@ -3549,22 +3549,22 @@ namespace Greywood
                 Show(ScreenMode.Play);At(8.2f,-1);Require(g.MarcusSurveyReady&&g.SurveyMarcusWatch()=="Infected seen in route survey"&&g.marcusWatchSurveyCount==2,"actual local vantage sees two");Present();yield return Capture("MarcusActualRouteSurvey",.08f);
                 At(p.x-.4f,p.z);int points=g.MissionSkillPoints;Require(g.MarcusWatchReady&&g.FileMarcusWatch(true)=="Caution report filed"&&g.marcusWatchStatus==Expedition.MarcusWatchCaution&&g.MissionSkillPoints==points&&g.enemies.Count==3,"actual matching local historical report, no rewards");
                 Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=19;bool old=prefs.vi;prefs.vi=true;yield return Capture("MarcusWatchFiledVI",.10f);prefs.vi=old;
-                Debug.Log("Marcus watch smoke PASS: actual local guard sighting, physical vantage, real historical caution and no reward");inRun=false;Application.Quit();yield break;
+                Debug.Log("Marcus watch smoke PASS: actual local guard sighting, physical vantage, real historical caution and no reward");inRun=false;RequestOrderlyExit();yield break;
             }
             if(callerRelaySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Caller relay smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Caller relay smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=CallerRelayChecks.ResidentRoad(out var caller,out var ally);var p=g.camp.people[0];g.Think(.05f,true);
                 Require(caller.intent==Intent.Hunt&&caller.quarry==p.id+1&&caller.Calling&&ally.intent==Intent.Investigate&&ally.tx==8&&ally.tz==16&&ally.tz!=p.z,"real sighted resident and actual source relay");
                 g.CameraZ=19;Enter(g);zoom=9;yield return Capture("CallerResidentRoad",.04f);
                 g=CallerRelayChecks.PoliceCall(out caller,out ally);g.Think(.05f,false);
                 Require(caller.Calling&&ally.heardWeight>0&&Expedition.Distance(ally.tx,ally.tz,-13.347084f,-76.64072f)<.025f&&Expedition.Distance(ally.tx,ally.tz,caller.x,caller.z)>.7f,"actual two-wall approximate acoustic relay");
                 Enter(g);yield return Capture("CallerMuffledDetention",.04f);
-                Debug.Log("Caller relay smoke PASS: actual survivor sight, source-local call and muffled approximate acoustic investigation");inRun=false;Application.Quit();yield break;
+                Debug.Log("Caller relay smoke PASS: actual survivor sight, source-local call and muffled approximate acoustic investigation");inRun=false;RequestOrderlyExit();yield break;
             }
             if(basinFlowSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Basin flow smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Basin flow smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
                 var lot=g.parcels.Find(p=>p.Find(Fixture.Sink)!=null&&p.Find(Fixture.Sink).state.stock>0);var basin=lot.Find(Fixture.Sink);
                 g.level=lot.Level;g.X=g.CameraX=basin.X;g.Z=g.CameraZ=basin.Z-.75f;g.Refresh(true);g.Travel(0);g.Plant();Enter(g);zoom=3.1f;Present();yield return null;
@@ -3585,11 +3585,11 @@ namespace Greywood
                 yield return Capture("MedicalBasinActualWaterFlow",.12f);
                 g.Act(basin,"Fill");Require(basin.state.stock==medicalStock-1&&g.bag.Count(Item.Water)==medicalWater+1,"original real paid finite water");
                 g.Act(basin,"Switch off");Present();yield return null;Require(!prop.basinFlow.root.gameObject.activeSelf,"actual new basin switch off");
-                Debug.Log("Basin flow smoke PASS: real cistern Fill, exhausted state, restored pump state and switch-off visibility");inRun=false;Application.Quit();yield break;
+                Debug.Log("Basin flow smoke PASS: real cistern Fill, exhausted state, restored pump state and switch-off visibility");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fittedWheelSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fitted wheel smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fitted wheel smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 bool old=economy;var rotation=view.transform.rotation;economy=false;
                 var g=new Expedition{scares=false,silence=999,minutes=760};g.enemies.Clear();Enter(g);zoom=2.28f;
                 void Frame(Vehicle car)
@@ -3629,11 +3629,11 @@ namespace Greywood
                 Frame(burn);Require(rigs[burn].fittedWheel==null&&rigs[burn].wheel[1].childCount==0,"authored burnt missing wheel retained");
                 g.level=Parcel.WardFloor;RoadScene(0);Require(rigs.Count==0&&full,"actual axle stream retirement with shared mesh preserved");
                 economy=old;view.transform.rotation=rotation;
-                Debug.Log("Fitted wheel smoke PASS: actual fitted sedan/SUV, live economy switch, original burnt wheel loss and shared cache retirement");inRun=false;Application.Quit();yield break;
+                Debug.Log("Fitted wheel smoke PASS: actual fitted sedan/SUV, live economy switch, original burnt wheel loss and shared cache retirement");inRun=false;RequestOrderlyExit();yield break;
             }
             if(windshieldWiperSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Windshield wiper smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Windshield wiper smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=VehicleRainChecks.Cabin(100);var car=g.Car;bool old=economy,quiet=prefs.quietCamera;economy=false;prefs.quietCamera=false;
                 Enter(g);zoom=3.2f;Present();yield return null;
                 var rig=rigs[car];Require(rig.wipers!=null&&rig.wipers.root.parent==rig.glass&&rig.wipers.angle==WindshieldWiperAppearance.Park,"actual glass-mounted parked wipers");
@@ -3646,11 +3646,11 @@ namespace Greywood
                 g.minutes=740;Present();Require(!g.Raining&&rig.wipers.angle==WindshieldWiperAppearance.Park,"actual dry running park");
                 yield return Capture("WipersDryRunningParked",.05f);
                 car.parts[(int)CarPart.Windows]=0;Present();Require(!rig.wipers.root.gameObject.activeInHierarchy,"actual missing glass hides arms");
-                economy=old;prefs.quietCamera=quiet;Debug.Log("Windshield wiper smoke PASS: actual fitted glass arms, engine/rain sweep, quiet/dry/missing response");inRun=false;Application.Quit();yield break;
+                economy=old;prefs.quietCamera=quiet;Debug.Log("Windshield wiper smoke PASS: actual fitted glass arms, engine/rain sweep, quiet/dry/missing response");inRun=false;RequestOrderlyExit();yield break;
             }
             if(vehicleRainSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle rain smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle rain smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=VehicleRainChecks.Cabin(0);var wetCar=g.Car;Enter(g);
                 Require(g.Raining&&g.RainCover&&g.VehicleRainIngress>.6f&&g.VehicleRainLabel=="Rain enters broken glazing","actual boarded broken glass exposure");
                 g.Advance(85);Require(g.wetness>25&&g.health==100,"real partial rain soaking, no invented direct damage");Present();bool old=prefs.vi;prefs.vi=true;yield return Capture("BrokenVehicleRainVI",.12f);prefs.vi=old;
@@ -3666,11 +3666,11 @@ namespace Greywood
                 Require(icedCar.windshieldFrost==0&&block.isEmpty&&!rigs[icedCar].frostPattern.gameObject.activeSelf,"actual running engine cleared original glass and edge");
                 yield return Capture("WinterActualDefrostedGlass",.12f);
                 VehicleRainChecks.GlassFrostChecks();
-                Debug.Log("Vehicle rain smoke PASS: actual broken glazing weather, paid repair, renewed shelter and bilingual driver HUD");inRun=false;Application.Quit();yield break;
+                Debug.Log("Vehicle rain smoke PASS: actual broken glazing weather, paid repair, renewed shelter and bilingual driver HUD");inRun=false;RequestOrderlyExit();yield break;
             }
             if(openBobSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Open bob smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Open bob smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);OpenCharacterPreview(SurvivorOrigin.Projectionist);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
                 Require(characterPreviewReady&&survivor.ActiveHair==OriginHairStyle.OpenBob&&survivor.VisibleHairCount==1,"actual Inez separate healthy open bob");
                 yield return Capture("InezOpenBobOutfit",.12f);ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;yield return Capture("InezOpenBobFront",.12f);
@@ -3680,11 +3680,11 @@ namespace Greywood
                 touchCrouch=true;for(int i=0;i<10;i++){g.Step(.2f,0,false,true,false,.05f);Present();yield return null;}yield return Capture("InezOpenBobCoat",.12f);touchCrouch=false;
                 g.gear[0]=(int)Item.Helmet+1;Present();yield return null;Require(survivor.VisibleHairCount==0,"actual helmet hides hair");
                 g.gear[0]=0;Present();yield return null;Require(survivor.VisibleHairCount==1&&survivor.ActiveHair==OriginHairStyle.OpenBob,"actual helmet removal restores new bob");
-                Debug.Log("Open bob smoke PASS: actual fitted separate Inez bob, preview, coat/crouch and helmet");inRun=false;Application.Quit();yield break;
+                Debug.Log("Open bob smoke PASS: actual fitted separate Inez bob, preview, coat/crouch and helmet");inRun=false;RequestOrderlyExit();yield break;
             }
             if(healthyBlinkSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Healthy blink smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Healthy blink smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
 
                 Show(ScreenMode.Character);
                 foreach(var id in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide})
@@ -3705,11 +3705,11 @@ namespace Greywood
                     open|=survivor.HealthyBlinkWeight<.01f;closed|=survivor.HealthyBlinkWeight>.95f;
                 }
                 Require(open&&closed,"actual natural timed motion on gameplay rig");
-                Debug.Log("Healthy blink smoke PASS: real open and closed source eyelid shape, natural gameplay blink timing");inRun=false;Application.Quit();yield break;
+                Debug.Log("Healthy blink smoke PASS: real open and closed source eyelid shape, natural gameplay blink timing");inRun=false;RequestOrderlyExit();yield break;
             }
             if(irisAuditSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Iris audit smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Iris audit smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(int l,float x,float z){g.level=l;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
                 void Use(Fitting f,string action){At(f.house.Level,f.X,f.Z-.7f);g.Act(f,action);g.Progress();}
@@ -3725,11 +3725,11 @@ namespace Greywood
                 Use(security,"Inspect");Require(g.IrisAuditCanFile(true)&&!g.IrisAuditCanFile(false)&&g.FileIrisAudit(true)=="Mall audit filed"&&g.IrisAuditRemaining==3&&g.MissionSkillPoints==points,"actual closed reserve and matching powered console report");
                 Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=18;bool old=prefs.vi;prefs.vi=true;yield return Capture("IrisAuditFiledVI",.12f);prefs.vi=old;
                 Require(g.FileIrisAudit(false)=="Mall audit already filed"&&supplies.state.stock==3,"historical one-time record without duplication");
-                Debug.Log("Iris audit smoke PASS: actual rescued resident, inspected finite cache, partial pickup, reserved remaining supplies and powered filing");inRun=false;Application.Quit();yield break;
+                Debug.Log("Iris audit smoke PASS: actual rescued resident, inspected finite cache, partial pickup, reserved remaining supplies and powered filing");inRun=false;RequestOrderlyExit();yield break;
             }
             if(followerBreakSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Follower break smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Follower break smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FollowerBreakChecks.ShelterPause();var p=g.camp.people[0];float x0=p.x,z0=p.z;Enter(g);
                 for(int i=0;i<160&&!g.FieldRestSafe(p);i++)
                 {
@@ -3740,11 +3740,11 @@ namespace Greywood
                 for(int i=0;i<80;i++)g.Step(0,0,false,false,false,.05f);
                 Require(g.FieldRestSafe(p)&&p.fatigue<tired&&g.bag.Load==stock,"existing fatigue recovery, no free supplies");
                 g.Step(1,0,false,false,false,.05f);Require(p.fieldPause==0&&p.order==Order.Follow&&!g.FieldRestSafe(p),"actual leader movement resumes following");Present();yield return Capture("FollowerResumed",.05f);
-                Debug.Log("Follower break smoke PASS: physical covered rest and real fatigue recovery, actual leader movement interruption");inRun=false;Application.Quit();yield break;
+                Debug.Log("Follower break smoke PASS: physical covered rest and real fatigue recovery, actual leader movement interruption");inRun=false;RequestOrderlyExit();yield break;
             }
             if(gardenDetailSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Garden detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Garden detail smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;g.camp.seeds=2;g.camp.raw=4;
                 var bed=new Installation{kind=Facility.Garden,bay=0,soil=100};g.camp.sites.Add(bed);g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Enter(g);DrawCommunity(0);
                 int Count(string name)=>System.Array.FindAll(yard[0].GetComponentsInChildren<Renderer>(),r=>r.name.StartsWith("Garden detail / ")&&r.name.EndsWith(name)).Length;
@@ -3763,20 +3763,20 @@ namespace Greywood
                 zoom=3.6f;Present();yield return Capture("GardenActualMulch",.12f);
                 mulchedBed.mulchMinutes=1;mulchedGame.Advance(2);DrawCommunity(0);
                 Require(!mulchedBed.Mulched&&!System.Array.Exists(yard[0].GetComponentsInChildren<Transform>(true),t=>t.name=="Actual garden mulch"),"actual mulch depletion retires visible layer");
-                Debug.Log("Garden detail smoke PASS: real planted, grown and harvested bed reflect actual crop state");inRun=false;Application.Quit();yield break;
+                Debug.Log("Garden detail smoke PASS: real planted, grown and harvested bed reflect actual crop state");inRun=false;RequestOrderlyExit();yield break;
             }
             if(vehicleRouteSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle route smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle route smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=MapRoadPlanChecks.DriveFixture();Enter(g);Require(g.Car!=null&&g.boarding==0,"actual stationary occupied vehicle");
                 yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual stationary driver can open map without disembarking");
                 mapRouteShown=true;mapRouteDirty=true;yield return null;Require(mapRoute!=null&&mapRoute.Ready&&mapRoute.Status=="Estimated road route to approach","actual map displays conservative vehicle road estimate");
                 CenterMap(8,15);yield return Capture("VehicleSurveyedRouteEN",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("VehicleSurveyedRouteVI",.12f);prefs.vi=old;
-                Require(g.Car!=null&&g.pin>=0&&g.Car.speed<=.35f,"view retained driver and existing tracking");MapRoadPlanChecks.DriveChecks();Debug.Log("Vehicle route smoke PASS: actual stopped driver map, surveyed road graph and exterior approach, bilingual route and no travel or fuel mutation");inRun=false;Application.Quit();yield break;
+                Require(g.Car!=null&&g.pin>=0&&g.Car.speed<=.35f,"view retained driver and existing tracking");MapRoadPlanChecks.DriveChecks();Debug.Log("Vehicle route smoke PASS: actual stopped driver map, surveyed road graph and exterior approach, bilingual route and no travel or fuel mutation");inRun=false;RequestOrderlyExit();yield break;
             }
             if(surveyedRouteSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Surveyed route smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Surveyed route smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=MapRoadPlanChecks.KnownHomeDetour();Enter(g);yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);
                 Require(mode==ScreenMode.Map,"actual map screen");yield return null;mapRouteShown=true;mapRouteDirty=true;
                 yield return new WaitForSecondsRealtime(.20f);
@@ -3786,11 +3786,11 @@ namespace Greywood
                 g.marks[0].x=60;g.marks[0].z=95;mapRouteDirty=true;bool old=prefs.vi;prefs.vi=true;yield return new WaitForSecondsRealtime(.20f);
                 Require(mapRoute!=null&&!mapRoute.Ready&&mapRoute.Status=="Destination is not surveyed","actual UI refuses unsurveyed route");
                 yield return Capture("SurveyedRouteUnknownVI",.10f);prefs.vi=old;
-                Debug.Log("Surveyed route smoke PASS: actual drawn map route around shelter, read-only tracking, unexplored refusal and bilingual display");inRun=false;Application.Quit();yield break;
+                Debug.Log("Surveyed route smoke PASS: actual drawn map route around shelter, read-only tracking, unexplored refusal and bilingual display");inRun=false;RequestOrderlyExit();yield break;
             }
             if(generatorServiceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Generator service smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Generator service smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};var home=g.parcels.Find(q=>q.Find(Fixture.Generator)!=null&&!q.Find(Fixture.Generator).state.broken);var generator=home.Find(Fixture.Generator);
                 g.level=home.Level;g.X=g.CameraX=generator.X;g.Z=g.CameraZ=generator.Z-.5f;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();generator.state.on=false;generator.state.fuel=0;Enter(g);Present();zoom=3.4f;yield return null;
                 var prop=chunks[home.id].props.Find(v=>v.o==generator);
@@ -3804,11 +3804,11 @@ namespace Greywood
                 Require(g.Construct(generatorSite,"Work")=="Construction complete","actual final construction");DrawCommunity(0);Require(yardGeneratorDetails[0]!=null&&!yardGeneratorDetails[0].exhaust.enabled,"completed site off");
                 g.bag.Add(Item.Fuel);Require(g.WaterAction("Fuel")=="Generator fueled","paid diesel");DrawCommunity(0);Require(yardGeneratorDetails[0].state==GeneratorServiceLook.Running&&yardGeneratorDetails[0].exhaust.enabled,"actual powered site");Present();yield return Capture("CampGeneratorRunning",.12f);
                 g.Advance(305);DrawCommunity(0);Require(yardGeneratorDetails[0].state==GeneratorServiceLook.LowFuel,"actual low diesel");g.Advance(65);DrawCommunity(0);Require(yardGeneratorDetails[0].state==GeneratorServiceLook.Off&&!yardGeneratorDetails[0].exhaust.enabled,"actual depleted diesel");
-                Debug.Log("Generator service smoke PASS: actual fixture and camp generator art follow paid fuel and depletion");inRun=false;Application.Quit();yield break;
+                Debug.Log("Generator service smoke PASS: actual fixture and camp generator art follow paid fuel and depletion");inRun=false;RequestOrderlyExit();yield break;
             }
             if(adultFaceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Adult face smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Adult face smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);
                 foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.Projectionist,SurvivorOrigin.Morgan,SurvivorOrigin.RailTechnician})
                 {
@@ -3820,22 +3820,22 @@ namespace Greywood
                     ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;yield return Capture(id+"AdultFaceFront",.12f);
                     TurnCharacterFace();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;yield return Capture(id+"AdultFaceSide",.12f);CloseCharacterPreview();
                 }
-                Debug.Log("Adult face smoke PASS: real synchronized adult geometry and true living eye cornea with actual portraits");inRun=false;Application.Quit();yield break;
+                Debug.Log("Adult face smoke PASS: real synchronized adult geometry and true living eye cornea with actual portraits");inRun=false;RequestOrderlyExit();yield break;
             }
             if(civilianCoverSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Civilian cover smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Civilian cover smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=CivilianCoverChecks.Worksite();var p=g.camp.people[0];var e=g.enemies[0];float load=g.locker.Load;Enter(g);
                 g.Step(0,0,false,false,false,.05f);Require(p.civilianCover&&p.activity=="Moving behind cover"&&p.job==Duty.Farmer,"actual visible encounter interrupts ordinary task");
                 for(int i=0;i<60&&p.activity!="Waiting behind cover";i++){float x=p.x,z=p.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"physical cover route");}
                 Require(p.activity=="Waiting behind cover"&&!g.VisualClear(p.x,p.z,e.x,e.z)&&p.Gap(-8,-8)>.9f&&g.locker.Load==load,"reached genuine occluded cover without reward");Present();yield return Capture("CivilianBehindCover",.04f);
                 g.enemies.Clear();for(int i=0;i<160;i++)g.Step(0,0,false,false,false,.05f);
                 Require(!p.civilianCover&&p.job==Duty.Farmer&&p.activity=="Waiting for supplies or task","bounded response resumes real role");
-                Debug.Log("Civilian cover smoke PASS: actual visible cue, physical reachable cover, finite wait, original duty");inRun=false;Application.Quit();yield break;
+                Debug.Log("Civilian cover smoke PASS: actual visible cue, physical reachable cover, finite wait, original duty");inRun=false;RequestOrderlyExit();yield break;
             }
             if(linhGardenSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Linh garden smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Linh garden smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=700};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
                 At(0,0);g.Claim();g.Claim();Require(g.camp.claimed,"actual claim");g.camp.nextRaid=99;
@@ -3850,11 +3850,11 @@ namespace Greywood
                 int food=g.locker.Count(Item.Food),seeds=g.camp.seeds;Require(g.Tend(linhPlot,0,"Harvest").StartsWith("Stored")&&g.linhGardenStatus==Expedition.LinhGardenHarvested&&g.locker.Count(Item.Food)==food+Seed.All[1].yield&&g.camp.seeds==seeds+2,"finite real harvest");
                 Require(g.Tend(linhPlot,0,"Plant")=="Planted Potatoes"&&g.camp.seeds==seeds+1,"real optional replant");At(p.x+.7f,p.z);int points=g.MissionSkillPoints;Require(g.LinhGardenReady&&g.FileLinhGarden()=="Harvest and sowing filed"&&g.linhGardenStatus==Expedition.LinhGardenReplanted&&g.MissionSkillPoints==points,"actual local report without repeat currency");
                 Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=17;bool old=prefs.vi;prefs.vi=true;yield return Capture("LinhGardenFiledVI",.12f);prefs.vi=old;
-                Debug.Log("Linh garden smoke PASS: actual rescue, paid garden, growth, finite harvest and optional real replant report");inRun=false;Application.Quit();yield break;
+                Debug.Log("Linh garden smoke PASS: actual rescue, paid garden, growth, finite harvest and optional real replant report");inRun=false;RequestOrderlyExit();yield break;
             }
             if(neighborAppearanceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Neighbor appearance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Neighbor appearance smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentSocialChecks.SocialHome();economy=false;Enter(g);zoom=4.7f;
                 yield return new WaitForSecondsRealtime(.35f);
                 DrawCommunity(0);
@@ -3869,11 +3869,11 @@ namespace Greywood
                 Show(ScreenMode.Camp);section=3;member=0;yield return Capture("LinhPortrait",.15f);
                 member=1;yield return Capture("MarcusPortrait",.15f);
                 Require(g.camp.people[0].Name=="Linh"&&g.camp.people[1].Name=="Marcus","unchanged game identities");
-                Debug.Log("Neighbor appearance smoke PASS: actual distinct neighbor hair, fitted garments, helmet and higher-resolution crew portraits");inRun=false;Application.Quit();yield break;
+                Debug.Log("Neighbor appearance smoke PASS: actual distinct neighbor hair, fitted garments, helmet and higher-resolution crew portraits");inRun=false;RequestOrderlyExit();yield break;
             }
             if(strapRouteSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Strap route smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Strap route smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.Projectionist})
                 {
                     OpenCharacterPreview(id);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
@@ -3882,11 +3882,11 @@ namespace Greywood
                 }
                 var g=new Expedition{scares=false,silence=999};g.ChooseOrigin(SurvivorOrigin.ClinicAide);g.enemies.Clear();Enter(g);zoom=3.1f;g.bag.Add(Item.Coat);g.Equip(System.Array.IndexOf(g.bag.ids,(int)Item.Coat));Present();yield return null;
                 Require(survivor.ActiveUpperGarment==OriginUpperGarment.Jacket&&survivor.OriginAccessoriesMatch(g.Origin),"actual coat keeps same fitted strap");touchCrouch=true;for(int i=0;i<12;i++){g.Step(.2f,0,false,true,false,.05f);Present();yield return null;}yield return Capture("StrapRouteCoatCrouch",.12f);touchCrouch=false;
-                Debug.Log("Strap route smoke PASS: actual role cloth collar-to-pouch and badge routing, coat and crouch");inRun=false;Application.Quit();yield break;
+                Debug.Log("Strap route smoke PASS: actual role cloth collar-to-pouch and badge routing, coat and crouch");inRun=false;RequestOrderlyExit();yield break;
             }
             if(listenerOrientSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Listener orientation smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Listener orientation smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ListenerOrientChecks.RoadListener(out var e);float x=e.x,z=e.z,initial=e.listenerOrientTime,life=e.memory;
                 Require(e.ListeningForCue&&e.intent==Intent.Investigate&&initial>.35f,"actual weak accepted cue initiates bounded pause");
                 for(int i=0;i<3;i++){g.Think(.05f,true);Require(e.x==x&&e.z==z&&e.ListeningForCue,"actual planted orientation");}
@@ -3896,11 +3896,11 @@ namespace Greywood
                 Require(!e.ListeningForCue&&Expedition.Distance(e.x,e.z,x,z)>.35f,"real movement resumes toward retained cue");Present();yield return Capture("ListenerFollowsOldSound",.12f);
                 g=ListenerOrientChecks.PoliceListener(out var muffled);Require(muffled.ListeningForCue&&muffled.listenerOrientTime>.5f,"actual obstructed acoustic cue");
                 Enter(g);yield return Capture("ListenerMuffledPoliceCue",.04f);
-                Debug.Log("Listener orientation smoke PASS: actual distant and muffled acoustic cues, bounded pause and real movement");inRun=false;Application.Quit();yield break;
+                Debug.Log("Listener orientation smoke PASS: actual distant and muffled acoustic cues, bounded pause and real movement");inRun=false;RequestOrderlyExit();yield break;
             }
             if(expertMendingSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Expert mending smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Expert mending smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.camp.claimed=true;g.camp.nextRaid=99;g.X=g.CameraX=-2;g.Z=g.CameraZ=-6;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.locker.Add(Item.Wood);g.locker.Add(Item.Parts,22);
                 var stove=new Installation{bay=1,kind=Facility.Hearth};Require(g.PlaceSite(stove)=="Materials committed • work here or assign a builder","actual paid construction");while(!stove.Ready)g.Construct(stove,"Work");
                 Require(g.SkillXP(PlayerSkill.Workshop)==2&&!g.ExpertMendingUnlocked,"actual early rank before mastery");Enter(g);Show(ScreenMode.Record);skillsOpen=true;yield return null;specializationsOpen=false;pointLedgerOpen=false;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Workshop;yield return Capture("ExpertMendingLocked",.12f);Show(ScreenMode.Play);
@@ -3909,22 +3909,22 @@ namespace Greywood
                 var table=g.shelter.Find(Fixture.Table);g.X=g.CameraX=table.X;g.Z=g.CameraZ=table.Z-.85f;g.Refresh(true);g.Travel(0);g.gear[1]=(int)Item.Coat+1;g.damage[1]=80;g.locker.Add(Item.Cloth);
                 int earned=g.SkillPointsEarned,cloth=g.locker.Count(Item.Cloth);float minute=g.minutes;Require(g.ExpertMendWornGarment(1)=="Expert mending complete"&&g.damage[1]==30&&g.locker.Count(Item.Cloth)==cloth-1&&Mathf.Abs(g.minutes-minute-8)<.01f&&g.SkillPointsEarned==earned,"actual one-cloth eight-minute mastery action");
                 Show(ScreenMode.Record);skillsOpen=true;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Workshop;bool old=prefs.vi;prefs.vi=true;yield return Capture("ExpertMendingUnlockedVI",.12f);prefs.vi=old;
-                Debug.Log("Expert mending smoke PASS: genuine paid practice mastery, usable skill action, finite cloth and unchanged points");inRun=false;Application.Quit();yield break;
+                Debug.Log("Expert mending smoke PASS: genuine paid practice mastery, usable skill action, finite cloth and unchanged points");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentialFloorWearSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential floor wear smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Residential floor wear smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=850};g.enemies.Clear();var house=g.ByKey(2);var chair=house.Find(Fixture.Chair);g.X=g.CameraX=chair.X+1;g.Z=g.CameraZ=chair.Z+.6f;g.Refresh(true);g.Travel(0);g.Plant();Enter(g);Present();yield return null;
                 var trace=chunks[house.id].residentialFloor.Find(q=>q.fixture==chair);Require(trace!=null&&trace.rim.gameObject.activeSelf&&!trace.shadow.gameObject.activeSelf,"actual original occupied footprint");var at=trace.shadow.position;int objects=house.items.Count,drop=g.drops.Count;
                 yield return Capture("ResidentialChairBefore",.12f);g.Act(chair,"Move");Present();yield return null;
                 Require(ResidentialFloorWear.Exposed(chair)&&trace.shadow.gameObject.activeSelf&&trace.shadow.position==at&&house.items.Count==objects&&g.drops.Count==drop,"actual moved chair exposes dust without fake item");yield return Capture("ResidentialChairMoved",.12f);
                 g.X=g.CameraX=chair.X+1;g.Z=g.CameraZ=chair.Z;g.Refresh(true);g.Act(chair,"Dismantle");Present();yield return null;
                 Require(chair.state.removed&&trace.shadow.gameObject.activeSelf&&trace.shadow.position==at,"actual dismantling retains historical floor wear");yield return Capture("ResidentialChairDismantled",.12f);
-                Debug.Log("Residential floor wear smoke PASS: actual occupied footprint, real move and dismantle, no invented objects");inRun=false;Application.Quit();yield break;
+                Debug.Log("Residential floor wear smoke PASS: actual occupied footprint, real move and dismantle, no invented objects");inRun=false;RequestOrderlyExit();yield break;
             }
             if(regentVigilSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Regent vigil smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Regent vigil smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999};g.enemies.Clear();g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(int l,float x,float z){g.level=l;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
                 void Use(Fitting o,string action){At(o.house.Level,o.X,o.Z-.7f);g.Act(o,action);g.Progress();}
@@ -3935,11 +3935,11 @@ namespace Greywood
                 var seat=cinema.items.Find(o=>o.label=="Auditorium seat");float start=g.MealNow;Use(seat,"Rest");Require(g.regentVigilChecks==3&&g.MealNow-start>=9.99f,"actual paid-in-time vigil in cleared auditorium");Present();yield return Capture("RegentLastAudience",.12f);
                 int points=g.SkillPointsEarned;Use(register,"Inspect");Require(g.RegentVigilCanFile(true)&&g.FileRegentVigil(true)=="Vigil filed"&&g.regentVigilStatus==Expedition.RegentVigilLit&&g.SkillPointsEarned==points&&cinema.Power&&booth.Power,"one-time actual lights-left-on choice no rewards");
                 Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=16;bool old=prefs.vi;prefs.vi=true;yield return Capture("RegentVigilReportVI",.12f);prefs.vi=old;
-                Debug.Log("Regent vigil smoke PASS: actual projection, authored note, finite ten-minute seat vigil and actual power choice");inRun=false;Application.Quit();yield break;
+                Debug.Log("Regent vigil smoke PASS: actual projection, authored note, finite ten-minute seat vigil and actual power choice");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fittedAdultSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fitted adult smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fitted adult smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.Projectionist})
                 {
                     OpenCharacterPreview(id);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
@@ -3954,11 +3954,11 @@ namespace Greywood
                     g.bag.Add(Item.Coat);g.Equip(System.Array.IndexOf(g.bag.ids,(int)Item.Coat));Present();yield return null;Require(survivor.ActiveUpperGarment==OriginUpperGarment.Jacket&&survivor.ActivePhysique.fittedAdult>0,"actual coat fits same physique");yield return Capture("FittedAdultCoat_"+id,.12f);
                     g.Unequip(1);g.wetness=75;Present();yield return null;Require(survivor.ActiveUpperGarment==OriginUpperGarment.Shirt&&survivor.PlayerWetLook==FabricWetLook.Soaked&&survivor.OriginAccessoriesMatch(id),"actual fitted wet shirt and accessories");
                 }
-                Debug.Log("Fitted adult smoke PASS: two actual distinct body/face profile fits, real shirt/coat/crouch and wetness");inRun=false;Application.Quit();yield break;
+                Debug.Log("Fitted adult smoke PASS: two actual distinct body/face profile fits, real shirt/coat/crouch and wetness");inRun=false;RequestOrderlyExit();yield break;
             }
             if(bloodTraceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Blood trace smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Blood trace smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=BloodTraceChecks.NearbyClue(out var walker);float wx=walker.x,wz=walker.z;
                 Require(g.bloodTraces.Count>=6&&g.bloodTraces.Count<=Expedition.MaxBloodTraces&&g.Range(wx,wz)>4.5f,"real bleeding player's actual earlier footprints and remote idle walker");
                 g.Think(.05f,true);var mark=g.bloodTraces.Find(m=>m.id==walker.lastBloodTrace);Require(mark!=null&&walker.intent==Intent.Investigate&&walker.heardWeight==0&&Expedition.Distance(wx,wz,mark.x,mark.z)<2.8f&&Expedition.Distance(walker.tx,walker.tz,mark.x,mark.z)>.3f&&Expedition.Distance(walker.tx,walker.tz,mark.x,mark.z)<.7f,"actual approximate old clue, not current player location");
@@ -3991,11 +3991,11 @@ namespace Greywood
                 try{Require(SaveSlots.Write(impactPath,bitRun),"actual synthetic injury save");var copy=SaveSlots.Read(impactPath);Require(copy!=null&&copy.combatImpacts.Count==0&&copy.bleeding==bitRun.bleeding&&Mathf.Abs(copy.health-bitRun.health)<.01f,"actual injury retained without stale transient effects replay");}
                 finally{if(File.Exists(impactPath))File.Delete(impactPath);}
                 bitRun.Consume(Item.Bandage);bitRun.Advance(60);Present();Require(ActiveCombatStains==0&&ActiveCombatSurfaceMarks==0,"actual visual floor and body contact stains expire through game time");
-                Debug.Log("Blood trace smoke PASS: actual bleeding footsteps, fair old clues, accepted melee/shot/bite contact, bone-based blood, bounded floor stains, finite care and expiry");inRun=false;Application.Quit();yield break;
+                Debug.Log("Blood trace smoke PASS: actual bleeding footsteps, fair old clues, accepted melee/shot/bite contact, bone-based blood, bounded floor stains, finite care and expiry");inRun=false;RequestOrderlyExit();yield break;
             }
             if(prisonReviewSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Prison review smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Prison review smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(int l,float x,float z){g.level=l;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
                 void Use(Fitting o,string action){At(o.house.Level,o.X,o.Z-.7f);g.Act(o,action);}
@@ -4007,11 +4007,11 @@ namespace Greywood
                 Require(g.prisonReviewChecks==7&&g.PrisonReviewCanFile(true)&&!g.PrisonReviewCanFile(false),"actual camera and gate state choice");Present();yield return Capture("OwenPrisonChecked",.12f);
                 int points=g.SkillPointsEarned;Require(g.FilePrisonReview(true)=="Prison review filed"&&g.prisonReviewStatus==Expedition.PrisonReviewExit&&g.SkillPointsEarned==points,"actual historical open-gate choice no invented rewards");
                 Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=15;bool old=prefs.vi;prefs.vi=true;yield return Capture("OwenPrisonReviewVI",.12f);prefs.vi=old;
-                Debug.Log("Prison review smoke PASS: actual Owen rescue and real empty cell inspections, powered camera, explicit gate choice");inRun=false;Application.Quit();yield break;
+                Debug.Log("Prison review smoke PASS: actual Owen rescue and real empty cell inspections, powered camera, explicit gate choice");inRun=false;RequestOrderlyExit();yield break;
             }
             if(weatherwiseTalentSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Weatherwise talent smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Weatherwise talent smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};
                 void At(float x,float z){g.level=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.Progress();}
                 for(int i=0;i<6;i++)At((i%3-1)*60,(i/3-1)*60);int available=g.SkillPointsAvailable;Require(available>=3&&g.TrainTalent(TalentPath.Weatherwise)&&g.SkillPointsAvailable==available-3&&g.WeatherCareMinutes==13,"actual purchased finite recovery skill");
@@ -4021,11 +4021,11 @@ namespace Greywood
                 At(Foxglove.RingX,Foxglove.RingZ+1.2f);g.minutes=750;g.fieldFireFuel=0;g.bag.Add(Item.Wood);Require(g.TendFieldFire("Add fuel")=="Campfire lit","actual lit campfire");g.wetness=70;g.chill=75;minute=g.minutes;
                 Require(g.TendFieldFire("Warm up")=="Warmed by campfire"&&Mathf.Abs(g.minutes-minute-13)<.01f&&Mathf.Abs(g.fieldFireFuel-107)<.01f,"actual 13 minute warming and fuel consumed");
                 Enter(g);Show(ScreenMode.Record);skillsOpen=true;yield return null;specializationsOpen=true;pointLedgerOpen=false;specializationPage=1;bool old=prefs.vi;prefs.vi=true;yield return Capture("WeatherwiseSpecializationVI",.12f);pointLedgerOpen=true;ledgerSpentOpen=true;yield return Capture("WeatherwiseLedgerVI",.12f);prefs.vi=old;
-                Require(g.SpentSkillLedger().Count==Expedition.TalentPathCount,"all real talent paths");Debug.Log("Weatherwise talent smoke PASS: actual finite purchase and timed paid stove/campfire recovery");inRun=false;Application.Quit();yield break;
+                Require(g.SpentSkillLedger().Count==Expedition.TalentPathCount,"all real talent paths");Debug.Log("Weatherwise talent smoke PASS: actual finite purchase and timed paid stove/campfire recovery");inRun=false;RequestOrderlyExit();yield break;
             }
             if(openFringeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Open fringe smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Open fringe smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);OpenCharacterPreview(SurvivorOrigin.ClinicAide);for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;
                 Require(characterPreviewReady&&survivor.ActiveHair==OriginHairStyle.TiedBack&&survivor.VisibleHairCount==1&&survivor.OriginAccessoriesMatch(SurvivorOrigin.ClinicAide),"actual tied-back healthy wardrobe style");
                 ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;yield return Capture("MaraTiedFront",.12f);TurnCharacterFace();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;yield return Capture("MaraTiedSide",.12f);CloseCharacterPreview();
@@ -4033,11 +4033,11 @@ namespace Greywood
                 Require(survivor.ActiveUpperGarment==OriginUpperGarment.Jacket&&survivor.ActiveHair==OriginHairStyle.TiedBack,"actual equipped coat preserves hairstyle");
                 touchCrouch=true;for(int i=0;i<10;i++){g.Step(.2f,0,false,true,false,.05f);Present();yield return null;}yield return Capture("MaraCoatBack",.12f);touchCrouch=false;
                 g.gear[0]=(int)Item.Helmet+1;Present();yield return null;Require(survivor.VisibleHairCount==0,"actual helmet hides ponytail");g.gear[0]=0;Present();yield return null;Require(survivor.VisibleHairCount==1&&survivor.ActiveHair==OriginHairStyle.TiedBack,"actual helmet removal restores hair");
-                Debug.Log("Open fringe smoke PASS: real Mara healthy tied-back mesh, wardrobe/coat/animation/helmet");inRun=false;Application.Quit();yield break;
+                Debug.Log("Open fringe smoke PASS: real Mara healthy tied-back mesh, wardrobe/coat/animation/helmet");inRun=false;RequestOrderlyExit();yield break;
             }
             if(vehicleBodyDetailSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle body detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle body detail smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999};var engine=g.fleet.Find(v=>v.id==Expedition.FireEngineId);g.X=g.CameraX=engine.x+1.83f;g.Z=g.CameraZ=engine.z+.22f;g.Refresh(true);g.Travel(0);g.enemies.Clear();Enter(g);Present();yield return null;
                 var rig=rigs[engine];Require(rig.bodyLook==VehicleBodyLook.Weathered&&rig.bodyWeather[0].gameObject.activeSelf&&!rig.bodyWeather[1].gameObject.activeSelf,"actual body condition72 weathered engine");
                 Require(Mathf.Abs(rig.shell.localPosition.y-VehicleBodyAppearance.BaseLift(engine.type)-engine.heave)<.01f&&Mathf.Abs(rig.wheel[0].localPosition.y-VehicleBodyAppearance.WheelRadius(engine.type)-engine.rise[0])<.01f,"authored type2 visual wheel alignment");zoom=4.4f;yield return Capture("FireEngineCoachwork",.12f);
@@ -4053,11 +4053,11 @@ namespace Greywood
                 yield return Capture("ActualLeakingTankWetPatch",.12f);InspectCar(leaking);repairPart=(int)CarPart.Tank;prefs.vi=false;yield return Capture("ActualTankLeakEN",.12f);prefs.vi=true;yield return Capture("ActualTankLeakVI",.12f);prefs.vi=old;
                 leak.bag.Add(Item.Hammer);leak.bag.Add(Item.Parts);Require(leak.Service(leaking,"Fix",(int)CarPart.Tank)=="Tank serviced"&&leaking.FuelLeakPerHour==0,"actual paid tank service stops leak");
                 Show(ScreenMode.Play);Present();yield return null;Require(!leakRig.leakDetail.gameObject.activeSelf,"active wet patch ends after actual repair");
-                Debug.Log("Vehicle body detail smoke PASS: real authored engine detail, condition-dependent marks, paid restoration and aligned wheels");inRun=false;Application.Quit();yield break;
+                Debug.Log("Vehicle body detail smoke PASS: real authored engine detail, condition-dependent marks, paid restoration and aligned wheels");inRun=false;RequestOrderlyExit();yield break;
             }
             if(pondSurveySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pond survey smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pond survey smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999};g.enemies.Clear();g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.Progress();}
                 void Walk(float x,float z){for(int i=0;i<1800;i++){float dx=x-g.X,dz=z-g.Z,mag=g.Range(x,z);if(mag<.09f){g.Plant();return;}g.Step((dx+dz)*.7071f/mag,(dz-dx)*.7071f/mag,false,false,false,1f/60);}Require(false,"physical path stalled");}
@@ -4069,21 +4069,21 @@ namespace Greywood
                 Require(g.PondSurveyReady,"real path to ranger cabin");int points=g.SkillPointsEarned,stock=g.ByKey(Reedwater.Cabin).items.Find(o=>o.label=="Ranger emergency cache").state.stock;
                 Require(g.FilePondSurvey()=="Survey filed"&&g.FilePondSurvey()=="Survey already filed"&&g.pondSurveyReading==measurement&&g.SkillPointsEarned==points&&g.ByKey(Reedwater.Cabin).items.Find(o=>o.label=="Ranger emergency cache").state.stock==stock,"genuine one-time report without free loot or points");
                 Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=14;bool old=prefs.vi;prefs.vi=true;yield return Capture("PondSurveyReportVI",.12f);prefs.vi=old;
-                Debug.Log("Pond survey smoke PASS: actual rain trigger, continuous outward and return boardwalk, actual cabin route, historical reading");inRun=false;Application.Quit();yield break;
+                Debug.Log("Pond survey smoke PASS: actual rain trigger, continuous outward and return boardwalk, actual cabin route, historical reading");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentMealBreakSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident meal break smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident meal break smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentMealBreakChecks.MealWorksite(true);var p=g.camp.people[0];var q=g.camp.people[1];Enter(g);
                 for(int i=0;i<280&&!(p.activity=="Eating together"&&q.activity=="Eating together");i++){float x=p.x,z=p.z,xx=q.x,zz=q.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.28f&&q.Gap(xx,zz)<.28f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)||b.Overlaps(q.x,q.z)),"actual separate physical meal paths");}
                 Require(p.activity=="Eating together"&&q.activity=="Eating together"&&p.Gap(q.x,q.z)>=.95f&&p.Gap(q.x,q.z)<=2.7f&&g.locker.Count(Item.Ration)==0&&p.hunger<15&&q.hunger<15,"two actual nearby diners consume two real servings");Present();yield return Capture("WorkersEatingTogether",.12f);
                 Show(ScreenMode.Camp);section=3;member=0;bool old=prefs.vi;prefs.vi=true;yield return Capture("SharedMealRosterVI",.12f);prefs.vi=old;Show(ScreenMode.Play);
                 for(int i=0;i<180;i++)g.Step(0,0,false,false,false,.05f);Require(p.waterBreakState==0&&q.waterBreakState==0&&p.job==Duty.Farmer&&q.job==Duty.Builder,"actual work resumes");
-                Debug.Log("Resident meal break smoke PASS: actual two physical workers, exact finite shared meal and duty return");inRun=false;Application.Quit();yield break;
+                Debug.Log("Resident meal break smoke PASS: actual two physical workers, exact finite shared meal and duty return");inRun=false;RequestOrderlyExit();yield break;
             }
             if(trainingNotesSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Training notes smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Training notes smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};var notes=new[]{g.ByKey(Parcel.Market).items.Find(o=>o.label==Expedition.ColdStoreTrainingNote),g.ByKey(Parcel.Mall+400).items.Find(o=>o.label==Expedition.MaintenanceTrainingNote),g.ByKey(Parcel.ObservationPost).items.Find(o=>o.label=="Observation log"),g.ByKey(Parcel.School+400).items.Find(o=>o.label==Expedition.SchoolTrainingNote)};
                 void At(float x,float z,int l){g.level=l;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.Progress();}
                 void Reach(Fitting n){foreach(float radius in new[]{.55f,.88f,1.15f,1.45f,1.75f,1.95f})for(int i=0;i<24;i++){float a=i*.2617994f,x=n.X+radius*Mathf.Cos(a),z=n.Z+radius*Mathf.Sin(a);if(!n.house.Contains(x,z)||!n.house.Sight(x,z,n.X,n.Z))continue;At(x,z,n.house.Level);if(g.inside==n.house&&!g.obstacles.Exists(b=>b.Overlaps(x,z)))return;}Require(false,"real note reachable");}
@@ -4097,11 +4097,11 @@ namespace Greywood
                 }
                 Show(ScreenMode.Record);skillsOpen=true;yield return null;pointLedgerOpen=true;ledgerSpentOpen=false;bool old=prefs.vi;prefs.vi=true;yield return Capture("TrainingNoteLedgerVI",.12f);prefs.vi=old;
                 Require(g.TrainingSkillPoints==4,"all four genuine location points");
-                Debug.Log("Training notes smoke PASS: four original map fixtures, exact paid time and persistent once-only point ledger");inRun=false;Application.Quit();yield break;
+                Debug.Log("Training notes smoke PASS: four original map fixtures, exact paid time and persistent once-only point ledger");inRun=false;RequestOrderlyExit();yield break;
             }
             if(roleWardrobeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Role wardrobe smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Role wardrobe smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.Projectionist,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.RailTechnician})
                 {
                     var g=new Expedition{scares=false,silence=999,callsign=SurvivorBackground.Name(id)};g.enemies.Clear();g.ChooseOrigin(id);Enter(g);zoom=3.15f;var expected=OriginOutfitAppearance.Base(id);
@@ -4112,11 +4112,11 @@ namespace Greywood
                     g.Unequip(1);g.wetness=70;Present();yield return null;Require(g.gear[1]==0&&survivor.ActiveUpperGarment==expected&&survivor.PlayerWetLook==FabricWetLook.Soaked,"actual unequip restores wet role garment");
                     touchCrouch=true;for(int i=0;i<10;i++){g.Step(.2f,0,false,true,false,.05f);Present();yield return null;}Require(survivor.ActiveUpperGarment==expected&&survivor.OriginAccessoriesMatch(id),"actual crouched fitted clothing");yield return Capture("RoleWetCrouch_"+id,.12f);touchCrouch=false;
                 }
-                Debug.Log("Role wardrobe smoke PASS: actual distinct fitted shirt/hood/jacket, gear toggle, wetness and animation");inRun=false;Application.Quit();yield break;
+                Debug.Log("Role wardrobe smoke PASS: actual distinct fitted shirt/hood/jacket, gear toggle, wetness and animation");inRun=false;RequestOrderlyExit();yield break;
             }
             if(responseEngineSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Response engine smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Response engine smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(int l,float x,float z){g.level=l;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Progress();}
                 void Use(Fitting o,string a){At(o.house.Level,o.X,o.Z-.65f);g.Act(o,a);}
@@ -4137,11 +4137,11 @@ namespace Greywood
                 Require(g.Disembark(),"actual parked disembark");for(int i=0;i<30&&g.boarding!=0;i++)g.Step(0,0,false,false,false,.0333f);
                 Require(g.ResponseEngineReady,"actual parked at claimed responder gate");Present();yield return Capture("MateoRoadTestParked",.12f);
                 At(0,p.x+.7f,p.z);float morale=p.morale;int points=g.SkillPointsEarned,bond=p.RelationshipLevel;Require(g.FileResponseEngine()=="Engine report filed"&&g.responseEngineStatus==Expedition.ResponseFiled&&truck.owned&&p.morale==Mathf.Min(100,morale+3)&&g.SkillPointsEarned==points&&p.RelationshipLevel==bond,"real report no extra loot/skills");Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=13;bool old=prefs.vi;prefs.vi=true;yield return Capture("MateoEngineReportVI",.13f);prefs.vi=old;
-                Debug.Log("Response engine smoke PASS: real Mateo request, finite repair, actual physical driving and safe report");inRun=false;Application.Quit();yield break;
+                Debug.Log("Response engine smoke PASS: real Mateo request, finite repair, actual physical driving and safe report");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentWaterBreakSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident water break smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident water break smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentWaterBreakChecks.Worksite();var p=g.camp.people[0];var chest=g.camp.sites[0];Enter(g);g.Step(0,0,false,false,false,.05f);
                 Require(p.waterBreakState==1&&g.camp.water==2,"clock queues real movement, no early consumption");
                 for(int i=0;i<260&&p.waterBreakState!=2;i++){float x=p.x,z=p.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"physical path");}
@@ -4160,11 +4160,11 @@ namespace Greywood
                 Require(p.washState==0&&p.clothingGrime<20&&g.camp.water==3,"actual one surplus litre cleans resident without duplicate");
                 Present();yield return null;Require(neighbors[0].NeighborGrimeLook==0&&!neighbors[0].ResidentWashingPose,"actual original clothing palette returns");
                 yield return Capture("ResidentWashedClothes",.12f);
-                Debug.Log("Resident water break smoke PASS: actual path to chest, one finite litre, original job resumed");inRun=false;Application.Quit();yield break;
+                Debug.Log("Resident water break smoke PASS: actual path to chest, one finite litre, original job resumed");inRun=false;RequestOrderlyExit();yield break;
             }
             if(nutritionTalentSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Nutrition talent smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Nutrition talent smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();g.Progress();}
                 for(int i=0;i<6;i++)At((i%3-1)*60,(i/3-1)*60);int avail=g.SkillPointsAvailable;Require(avail>=3&&g.TrainTalent(TalentPath.Nutrition)&&g.SkillPointsAvailable==avail-3&&g.FreshMealHungerRelief==71,"actual earned finite rank purchase");
@@ -4173,11 +4173,11 @@ namespace Greywood
                 g.bag.AddMeal(g.MealNow+1);g.Advance(2);g.hunger=95;g.Consume(Item.Ration);Require(g.hunger==76,"stale unchanged");g.hunger=24;
                 Enter(g);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record key");skillsOpen=true;yield return null;specializationsOpen=true;pointLedgerOpen=false;bool old=prefs.vi;prefs.vi=true;yield return Capture("NutritionSpecializationVI",.12f);pointLedgerOpen=true;ledgerSpentOpen=true;yield return Capture("NutritionSpentLedgerVI",.12f);prefs.vi=old;
                 Require(g.SpentSkillLedger().Count==Expedition.TalentPathCount,"all exact talent paths");
-                Debug.Log("Nutrition talent smoke PASS: actual finite earned points, purchased rank, real fresh/stale meal consumption and bilingual ledger");inRun=false;Application.Quit();yield break;
+                Debug.Log("Nutrition talent smoke PASS: actual finite earned points, purchased rank, real fresh/stale meal consumption and bilingual ledger");inRun=false;RequestOrderlyExit();yield break;
             }
             if(craftedAccessoriesSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Crafted accessories smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Crafted accessories smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);var original=game;var initial=selectedOrigin;
                 foreach(var id in new[]{SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist})
                 {
@@ -4186,11 +4186,11 @@ namespace Greywood
                     ToggleCharacterPreviewDetail();for(int i=0;i<60&&!characterPreviewReady;i++)yield return null;Require(characterPreviewReady&&survivor.OriginAccessoriesMatch(id),"actual close render intact");yield return Capture("AccessoryClose_"+id,.12f);CloseCharacterPreview();
                 }
                 var g=new Expedition{scares=false,silence=999};g.ChooseOrigin(SurvivorOrigin.ForestSurveyor);g.enemies.Clear();Enter(g);zoom=3.0f;touchCrouch=true;for(int i=0;i<8;i++){g.Step(.2f,0,false,true,false,.05f);Present();yield return null;}Require(survivor.OriginAccessoriesMatch(g.Origin),"actual animated attachment fit");yield return Capture("AccessoryFieldCrouch",.12f);
-                Debug.Log("Crafted accessories smoke PASS: actual four role outfit renders, close inspection and physical crouch");inRun=false;Application.Quit();yield break;
+                Debug.Log("Crafted accessories smoke PASS: actual four role outfit renders, close inspection and physical crouch");inRun=false;RequestOrderlyExit();yield break;
             }
             if(characterPhysiqueSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character physique smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character physique smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 foreach(var id in new[]{SurvivorOrigin.Projectionist,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Morgan})
                 {
                     var g=new Expedition{scares=false,silence=999,minutes=740,callsign=SurvivorBackground.Name(id)};g.ChooseOrigin(id);g.enemies.Clear();Enter(g);zoom=3.1f;
@@ -4204,11 +4204,11 @@ namespace Greywood
                     g.gear[0]=0;g.wetness=80;Present();yield return null;Require(survivor.PlayerWetLook==FabricWetLook.Soaked&&survivor.ActivePhysique.Equals(OriginPhysiqueAppearance.Profile(id)),"wet garment follows actual selected physique");
                     yield return Capture("PhysiqueWet_"+id,.12f);
                 }
-                Debug.Log("Character physique smoke PASS: actual matched garments and source body profiles, live animation, helmet and wetness");inRun=false;Application.Quit();yield break;
+                Debug.Log("Character physique smoke PASS: actual matched garments and source body profiles, live animation, helmet and wetness");inRun=false;RequestOrderlyExit();yield break;
             }
             if(readingCornerSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Reading corner smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Reading corner smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(int l,float x,float z){g.level=l;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Progress();}
@@ -4222,31 +4222,31 @@ namespace Greywood
                 Require(shelf.state.stock==1&&g.bag.Count(Item.Journal)==1&&g.ReadingCornerReady&&g.GiveReadingCornerBook()=="Meet Maya safely at her settlement","actual finite library book and remote refusal");Present();yield return Capture("MayaLibraryRecovery",.12f);
                 At(0,p.x+.7f,p.z);float morale=p.morale;int bond=p.RelationshipLevel,points=g.SkillPointsEarned;Require(g.GiveReadingCornerBook()=="Book shared with Maya"&&g.bag.Count(Item.Journal)==0&&shelf.state.stock==1&&p.morale==Mathf.Min(100,morale+3)&&p.RelationshipLevel==bond&&g.SkillPointsEarned==points,"actual paid book gift only");
                 Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=12;bool old=prefs.vi;prefs.vi=true;yield return Capture("MayaReadingCompletedVI",.15f);prefs.vi=old;
-                Require(g.GiveReadingCornerBook()=="Maya already received her book","once only");Debug.Log("Reading corner smoke PASS: real rescue entry, actual school library evidence, finite gift and no duplicated reward");inRun=false;Application.Quit();yield break;
+                Require(g.GiveReadingCornerBook()=="Maya already received her book","once only");Debug.Log("Reading corner smoke PASS: real rescue entry, actual school library evidence, finite gift and no duplicated reward");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentSocialSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident social smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident social smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentSocialChecks.SocialHome();var p=g.camp.people[0];var q=g.camp.people[1];float start=p.Gap(q.x,q.z);int points=g.MissionSkillPoints;Enter(g);
                 for(int i=0;i<200&&!p.socialTalking;i++){float x=p.x,z=p.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)||b.Overlaps(q.x,q.z)),"actual physical chat approach");}
                 Require(p.socialTalking&&q.socialTalking&&p.Gap(q.x,q.z)<start&&p.Gap(q.x,q.z)<=2.15f&&g.MissionSkillPoints==points,"actual social pairing no invented rewards");Present();yield return Capture("ResidentsChatting",.12f);Show(ScreenMode.Camp);section=3;member=0;bool old=prefs.vi;prefs.vi=true;yield return Capture("ResidentChatRosterVI",.12f);prefs.vi=old;
                 Show(ScreenMode.Play);g.Command(p,Order.Stay);g.Step(0,0,false,false,false,.05f);Require(p.socialBuddy==0&&q.socialBuddy==0&&p.team&&p.order==Order.Stay,"explicit order interrupts both");
-                Debug.Log("Resident social smoke PASS: actual physical off-duty discussion and immediate player command");inRun=false;Application.Quit();yield break;
+                Debug.Log("Resident social smoke PASS: actual physical off-duty discussion and immediate player command");inRun=false;RequestOrderlyExit();yield break;
             }
             if(blazeAftermathSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Blaze aftermath smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Blaze aftermath smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999};g.enemies.Clear();var blaze=g.fires[1];g.X=g.CameraX=blaze.x;g.Z=g.CameraZ=blaze.z;g.Refresh(true);g.Travel(0);Enter(g);DrawBlazeAftermath();
                 var trace=blazeTraces[1];Require(trace!=null&&trace.root.gameObject.activeSelf&&trace.mesh.subMeshCount==3&&!trace.root.GetComponent<Collider>(),"actual active fire soot mesh without collision");yield return Capture("TimberFireBefore",.12f);
                 g.camp.jug=2;g.Douse();g.Douse();DrawBlazeAftermath();Require(blaze.charred&&g.camp.jug==0&&blazeTraces[1]==trace&&trace.root.gameObject.activeSelf,"actual paid douse leaves original soot mesh");
                 Present();yield return Capture("CharredTimberFloor",.15f);
                 g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);DrawBlazeAftermath();Require(!trace.root.gameObject.activeSelf,"indoor scar hidden outside");
                 g.X=g.CameraX=60;g.Z=g.CameraZ=60;g.Refresh(true);g.Travel(0);DrawBlazeAftermath();Require(blazeTraces[1]==null,"actual mesh retired");
-                Debug.Log("Blaze aftermath smoke PASS: actual active fire, two finite water uses, persistent char and streaming cleanup");inRun=false;Application.Quit();yield break;
+                Debug.Log("Blaze aftermath smoke PASS: actual active fire, two finite water uses, persistent char and streaming cleanup");inRun=false;RequestOrderlyExit();yield break;
             }
             if(practiceGuideSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Practice guide smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Practice guide smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.level=0;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();}
                 for(int i=0;i<6;i++)At((i%3-1)*60,(i/3-1)*60);
@@ -4255,11 +4255,11 @@ namespace Greywood
                 Enter(g);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record key");skillsOpen=true;yield return null;practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Trailcraft;int earned=g.SkillPointsEarned,xp=g.SkillXP(PlayerSkill.Trailcraft);yield return Capture("TrailcraftPracticeCap",.12f);
                 practiceGuideSkill=PlayerSkill.Care;bool old=prefs.vi;prefs.vi=true;yield return Capture("CarePracticeVI",.15f);practiceGuideSkill=PlayerSkill.Workshop;yield return Capture("WorkshopPracticeVI",.15f);prefs.vi=old;
                 Require(g.SkillPointsEarned==earned&&g.SkillXP(PlayerSkill.Trailcraft)==xp,"read only");
-                Debug.Log("Practice guide smoke PASS: actual exploration and treatment XP, daily cap, bilingual read-only action guidance");inRun=false;Application.Quit();yield break;
+                Debug.Log("Practice guide smoke PASS: actual exploration and treatment XP, daily cap, bilingual read-only action guidance");inRun=false;RequestOrderlyExit();yield break;
             }
             if(characterHairSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character hair smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character hair smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 foreach(var id in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
                 {
                     var g=new Expedition{scares=false,silence=999,minutes=740,callsign=SurvivorBackground.Name(id)};g.ChooseOrigin(id);g.enemies.Clear();Enter(g);zoom=3.2f;
@@ -4272,11 +4272,11 @@ namespace Greywood
                     g.gear[0]=0;Present();yield return null;Require(survivor.VisibleHairCount==1&&survivor.ActiveHair==OriginHeadAppearance.Hair(id),"actual helmet removal restores correct hairstyle");
                     g.Step(.2f,0,false,false,false,.05f);Present();yield return null;Require(survivor.VisibleHairCount==1,"actual locomotion preserves hairstyle");
                 }
-                Debug.Log("Character hair smoke PASS: six actual rigs with distinct face geometry, three skinned hairstyles, portrait detail, helmet and locomotion");inRun=false;Application.Quit();yield break;
+                Debug.Log("Character hair smoke PASS: six actual rigs with distinct face geometry, three skinned hairstyles, portrait detail, helmet and locomotion");inRun=false;RequestOrderlyExit();yield break;
             }
             if(personalBondsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Personal bonds smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Personal bonds smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);}
@@ -4289,21 +4289,21 @@ namespace Greywood
                 g.Advance(720);At(p.x+.5f,p.z);p.thirst=80;g.bag.Add(Item.Water);g.Supply(p,Item.Water);
                 Require(p.RelationshipLevel==3&&g.MissionSkillPoints==points,"later genuine aid without bonus mission currency");Enter(g);
                 Show(ScreenMode.Camp);section=3;member=0;yield return Capture("ResidentBondEvidence",.16f);bool old=prefs.vi;prefs.vi=true;yield return Capture("ResidentBondEvidenceVI",.16f);prefs.vi=old;
-                Debug.Log("Personal bonds smoke PASS: real rescue arrival, meaningful supplies, cooldown and individual evidence");inRun=false;Application.Quit();yield break;
+                Debug.Log("Personal bonds smoke PASS: real rescue arrival, meaningful supplies, cooldown and individual evidence");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentRainRestSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident rain rest smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident rain rest smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentRainRestChecks.ExposedBunk();var p=g.camp.people[0];Enter(g);yield return Capture("RainRestOutdoorStart",.12f);
                 void Walk(){for(int i=0;i<450;i++){float x=p.x,z=p.z;g.Step(0,0,false,false,false,.05f);Require(p.Gap(x,z)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"actual physical route");}}
                 Walk();Require(g.Raining&&g.shelter.Contains(p.x,p.z)&&p.activity=="Sheltering from rain","real resident under cover");Present();yield return Capture("RainRestShelterArrival",.12f);
                 g.minutes=600;Walk();Require(!g.Raining&&!g.shelter.Contains(p.x,p.z)&&p.Gap(g.camp.sites[0].X,g.camp.sites[0].Z)<1.51f,"actual dry return");
                 Present();yield return Capture("RainRestDryBunk",.12f);
-                Debug.Log("Resident rain rest smoke PASS: actual exposed bunk, physical sheltered rest and dry return");inRun=false;Application.Quit();yield break;
+                Debug.Log("Resident rain rest smoke PASS: actual exposed bunk, physical sheltered rest and dry return");inRun=false;RequestOrderlyExit();yield break;
             }
             if(interiorLampSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Interior lamp smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Interior lamp smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();var h=g.ByKey(19);var lamp=h.Find(Fixture.Lamp);var panel=h.Find(Fixture.Panel);
                 void Use(Fitting f,string action){g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z-.5f;g.Refresh(true);g.Travel(0);g.Act(f,action);}
                 Use(panel,"Switch on");Use(lamp,"Switch on");Enter(g);Present();yield return null;
@@ -4313,11 +4313,11 @@ namespace Greywood
                 lamp.state.condition=100;lamp.state.broken=true;Present();yield return null;Require(!prop.bulb.enabled,"real broken state");
                 g.bag.Add(Item.Parts);Use(lamp,"Repair");Present();yield return null;Require(!lamp.state.broken&&prop.bulb.enabled,"ordinary paid repair restores actual healthy light");
                 yield return Capture("RoomLampRepaired",.12f);Use(panel,"Switch off");Present();yield return null;Require(!prop.bulb.enabled,"actual breaker disables light");
-                Debug.Log("Interior lamp smoke PASS: real house lamp fixture, switch, condition, broken and paid repair, breaker");inRun=false;Application.Quit();yield break;
+                Debug.Log("Interior lamp smoke PASS: real house lamp fixture, switch, condition, broken and paid repair, breaker");inRun=false;RequestOrderlyExit();yield break;
             }
             if(weatherOutlookSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Weather outlook smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Weather outlook smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=1345};g.enemies.Clear();Enter(g);Show(ScreenMode.Journal);chroniclePage=false;personalPage=false;yield return null;weatherOutlookOpen=true;yield return Capture("WeatherOutlookUnavailable",.12f);
                 Require(!g.TryWeatherOutlook(out _),"no radio unavailable");Show(ScreenMode.Play);var site=g.ByKey(Parcel.ObservationPost);var receiver=site.items.Find(o=>o.label=="Weather receiver");
                 void At(Fitting f){g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z-.5f;g.level=f.house.Level;g.Refresh(true);g.Travel(0);g.enemies.Clear();g.Plant();}
@@ -4327,11 +4327,11 @@ namespace Greywood
                 Require(g.SkillPointsEarned==points&&g.tracking==track&&g.minutes==minutes&&g.pondLevel==water,"outlook read only");
                 Present();Show(ScreenMode.Journal);chroniclePage=false;personalPage=false;weatherOutlookOpen=true;bool old=prefs.vi;prefs.vi=true;yield return Capture("WeatherOutlookPoweredVI",.15f);prefs.vi=old;
                 Show(ScreenMode.Play);At(receiver);g.Act(receiver,"Switch off");Require(!g.TryWeatherOutlook(out _),"real switched off receiver unavailable");
-                Debug.Log("Weather outlook smoke PASS: genuine powered receiver, six-hour calendar across midnight and actual read-only state");inRun=false;Application.Quit();yield break;
+                Debug.Log("Weather outlook smoke PASS: genuine powered receiver, six-hour calendar across midnight and actual read-only state");inRun=false;RequestOrderlyExit();yield break;
             }
             if(recoveryEpilogueSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Recovery epilogue smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Recovery epilogue smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,callsign="Mara"};g.enemies.Clear();Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual chosen identity");
                 g.camp.claimed=true;g.boards=2;g.Open=false;g.Kit=g.Done=g.rested=g.transmitted=g.pump=true;
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
@@ -4359,11 +4359,11 @@ namespace Greywood
                 Show(ScreenMode.Journal);chroniclePage=true;chronicleChoice=11;bool old=prefs.vi;prefs.vi=true;yield return Capture("RecoveryCharterRecordedVI",.15f);prefs.vi=old;Show(ScreenMode.Play);
                 var gate=policeSite.Find(Fixture.Door);At(gate.X,gate.Z-.7f);g.Act(gate,"Open");g.Advance(20);
                 Require(g.StabilizedDistricts<3&&g.RecoveryEpilogueRecorded.stable==3&&g.RecoveryEpilogueFiled,"ongoing real state may reverse, recorded epilogue remains honest");g.Advance(10);Require(g.RecoveryEpilogueFiled,"free play continues");
-                Debug.Log("Recovery epilogue smoke PASS: genuine three-district recovery milestone, safe home choice, immutable actual summary and continuing world");inRun=false;Application.Quit();yield break;
+                Debug.Log("Recovery epilogue smoke PASS: genuine three-district recovery milestone, safe home choice, immutable actual summary and continuing world");inRun=false;RequestOrderlyExit();yield break;
             }
             if(characterPreviewSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character preview smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character preview smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);nameField="Mirai preview test";var original=game;var selectedBefore=selectedOrigin;string originalName=nameField;
                 foreach(var id in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
                 {
@@ -4390,11 +4390,11 @@ namespace Greywood
                 ChooseCharacter(SurvivorOrigin.FireResponder);Require(mode==ScreenMode.New&&selectedOrigin==SurvivorOrigin.FireResponder&&nameField==originalName&&survivor.OriginAccessoriesMatch(SurvivorOrigin.Morgan),"explicit choose retains custom name and restores menu baseline");
                 Begin();Require(game.Origin==SurvivorOrigin.FireResponder&&game.callsign==originalName&&survivor.OriginAccessoriesMatch(game.Origin),"actual new game uses chosen appearance only after explicit select");
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);yield return Capture("PreviewThenActualRecord",.18f);
-                Debug.Log("Character preview smoke PASS: actual six render rigs, no preselection/save mutation, closing/race/new game/Record and custom names");inRun=false;Application.Quit();yield break;
+                Debug.Log("Character preview smoke PASS: actual six render rigs, no preselection/save mutation, closing/race/new game/Record and custom names");inRun=false;RequestOrderlyExit();yield break;
             }
             if(collectorDetailSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Collector detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Collector detail smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{day=1,minutes=450,scares=false,silence=999};g.Claim();g.Claim();g.locker.Add(Item.Wood,20);g.locker.Add(Item.Parts,10);g.camp.nextRaid=99;Enter(g);
                 var s=new Installation{kind=Facility.Collector,bay=7};Require(g.PlaceSite(s).StartsWith("Materials committed"),"actual paid collector construction");
                 // Stand beside the genuine yard fixture, not merely moving
@@ -4414,11 +4414,11 @@ namespace Greywood
                 yield return Capture("CollectorDestroyed",.10f);
                 Require(g.Construct(s,"Repair")=="Repaired","actual paid repair");Frame();
                 Require(yardCollectors[s.bay]!=null&&s.Ready,"actual repaired collector reinstates real gauge");yield return Capture("CollectorRepaired",.10f);
-                Debug.Log("Collector detail smoke PASS: genuine source barrel, actual paid work, finite real rain gauge, damage and repair");inRun=false;Application.Quit();yield break;
+                Debug.Log("Collector detail smoke PASS: genuine source barrel, actual paid work, finite real rain gauge, damage and repair");inRun=false;RequestOrderlyExit();yield break;
             }
             if(campConstructionSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Camp construction smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Camp construction smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999};g.enemies.Clear();g.Claim();g.Claim();g.locker.Add(Item.Wood,20);g.locker.Add(Item.Parts,10);g.camp.nextRaid=99;Enter(g);zoom=8.2f;
                 var workshop=new Installation{kind=Facility.Workshop,bay=7};Require(g.PlaceSite(workshop).StartsWith("Materials committed"),"actual finite materials committed");Present();yield return Capture("CampMaterialsCommitted",.14f);
                 Require(CampConstructionAppearance.Look(workshop)==CampBuildLook.MaterialsSet&&yard[7]&&yard[7].name.EndsWith("MaterialsSet"),"real committed stage visible");
@@ -4429,11 +4429,11 @@ namespace Greywood
                 fence.hp=20;Present();yield return Capture("PalisadeBattered",.14f);Require(CampConstructionAppearance.Look(fence)==CampBuildLook.Battered&&System.Array.Exists(yard[10].GetComponentsInChildren<Transform>(),q=>q.name=="Palisade / battered wood and metal"),"actual damage appearance");
                 fence.hp=0;int parts=g.Stock(Item.Parts);Require(g.Construct(fence,"Repair")=="Repaired"&&g.Stock(Item.Parts)==parts-1,"real paid repair");Present();yield return Capture("PalisadeRepaired",.14f);
                 Require(CampConstructionAppearance.Look(fence)==CampBuildLook.Original&&!System.Array.Exists(yard[10].GetComponentsInChildren<Transform>(),q=>q.name.StartsWith("Palisade / ")),"actual repair restores original view");
-                Debug.Log("Camp construction smoke PASS: actual committed materials, timed staged construction, real battered fence and finite paid repair");inRun=false;Application.Quit();yield break;
+                Debug.Log("Camp construction smoke PASS: actual committed materials, timed staged construction, real battered fence and finite paid repair");inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentHeatSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident heat smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident heat smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=ResidentHeatChecks.WreckDetour();var p=g.camp.people[0];var blaze=g.fires[0];float min=99f;
                 for(int i=0;i<480&&p.Gap(13.76f,-9)>.45f;i++)
                 {
@@ -4442,11 +4442,11 @@ namespace Greywood
                 }
                 Require(p.Gap(13.76f,-9)<.45f&&p.order==Order.Move&&p.aimX==13.76f&&p.aimZ==-9,"original actual move completed via safe route");
                 g.CameraX=(blaze.x+p.x)*.5f;g.CameraZ=blaze.z;Enter(g);zoom=8.6f;yield return Capture("ResidentFireDetour",.15f);
-                Debug.Log("Resident heat smoke PASS: actual authored burning wreck, real physical safe detour, preserved Move order and no spurious emergency");inRun=false;Application.Quit();yield break;
+                Debug.Log("Resident heat smoke PASS: actual authored burning wreck, real physical safe detour, preserved Move order and no spurious emergency");inRun=false;RequestOrderlyExit();yield break;
             }
             if(garmentConditionSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Garment condition smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Garment condition smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=450,scares=false,silence=999};g.enemies.Clear();g.Refresh(true);
                 g.gear[1]=(int)Item.Coat+1;g.damage[1]=80;g.bag.Add(Item.Cloth);
                 Require(g.MendWornGarment(1)=="Return to a safe shelter table or camp workshop"&&g.bag.Count(Item.Cloth)==1&&g.damage[1]==80,"actual remote mend refused");
@@ -4462,11 +4462,11 @@ namespace Greywood
                 var hit=new Expedition{X=0,Z=0,Open=true,minutes=750,scares=false};hit.enemies.Clear();hit.obstacles.Clear();hit.gear[1]=(int)Item.Coat+1;hit.gear[2]=(int)Item.Jeans+1;hit.gear[3]=(int)Item.Boots+1;hit.enemies.Add(new Infected(991,.7f,0));
                 for(int i=0;i<30;i++)hit.Think(.02f,false);
                 Require(hit.bleeding==1&&hit.damage[1]==6&&hit.damage[2]==2&&hit.health==92,"actual accepted bite preserves intact armor and wears clothing");
-                Debug.Log("Garment condition smoke PASS: real remote refusal, finite local cloth repairs, equipment transfers, actual bite wear and native VI");inRun=false;Application.Quit();yield break;
+                Debug.Log("Garment condition smoke PASS: real remote refusal, finite local cloth repairs, equipment transfers, actual bite wear and native VI");inRun=false;RequestOrderlyExit();yield break;
             }
             if(muddyBootLookSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Muddy boot look smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Muddy boot look smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=FootstepSurfaceChecks.MudTracks();Enter(g);zoom=2.25f;Present();g.noticeTime=g.eventTime=0;yield return null;
                 Require(survivor.PlayerMudLook==3&&g.mudBootSteps>0,"actual walked wet ground leaves visible original boot material state");
                 yield return Capture("ActualMuddyBoots",.12f);
@@ -4478,11 +4478,11 @@ namespace Greywood
                 yield return Capture("ActualDaylightMuddyBoots",.12f);
                 g.Advance(35);Present();g.noticeTime=g.eventTime=0;yield return null;Require(g.mudBootSteps==0&&survivor.PlayerMudLook==0,"actual existing finite carry expires and restores boot material");
                 yield return Capture("ActualBootsAfterCarry",.12f);
-                Debug.Log("Muddy boot look smoke PASS: actual finite footstep carry, original boot material tint, real restoration and no extra gameplay state");inRun=false;Application.Quit();yield break;
+                Debug.Log("Muddy boot look smoke PASS: actual finite footstep carry, original boot material tint, real restoration and no extra gameplay state");inRun=false;RequestOrderlyExit();yield break;
             }
             if(playerWetLookSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player wet look smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Player wet look smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=455};Require(g.ChooseOrigin(SurvivorOrigin.ForestSurveyor),"actual Noa initial origin");
                 if(g.gear[1]>0)g.Unequip(1);g.X=g.CameraX=-90;g.Z=g.CameraZ=49;g.Refresh(true);g.Travel(0);g.enemies.Clear();Enter(g);zoom=4.65f;
                 Require(g.Raining&&!g.RainCover&&survivor.PlayerFabricSlots>0,"actual exposed forest and player fabric slots");yield return Capture("NoaDryFabric",.15f);Require(survivor.PlayerWetLook==FabricWetLook.Dry,"actual dry");
@@ -4497,11 +4497,11 @@ namespace Greywood
                 var sink=g.shelter.Find(Fixture.Sink);g.X=g.CameraX=sink.X;g.Z=g.CameraZ=sink.Z+.7f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.bag.Add(Item.Water);
                 Require(g.CleanClothes(sink)=="Clothes cleaned"&&g.playerGrime<20,"actual nearby paid clothes wash");Present();yield return null;
                 Require(survivor.PlayerGrimeLook==0,"actual original fabric palette restored");yield return Capture("PlayerClothesWashed",.12f);
-                Debug.Log("Player wet look smoke PASS: actual forest rain dry/damp/soaked, real shelter drying and preserved personal rig, persistent grime and actual paid wash");inRun=false;Application.Quit();yield break;
+                Debug.Log("Player wet look smoke PASS: actual forest rain dry/damp/soaked, real shelter drying and preserved personal rig, persistent grime and actual paid wash");inRun=false;RequestOrderlyExit();yield break;
             }
             if(curtainSightSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Curtain sight smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Curtain sight smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=CurtainSightChecks.WindowScene(out var window,out var curtain,out var e);
                 Require(window.state.open&&!curtain.state.open&&g.Clear(g.X,g.Z,e.x,e.z,movement:true)&&!g.VisualClear(g.X,g.Z,e.x,e.z)&&!g.VisibleAt(e.x,e.z),"real open window with closed curtain blocks vision not movement");
                 g.Think(.05f,false);Require(e.intent==Intent.Idle,"actual visible acquisition refused");g.Noise(g.X,g.Z,4,"step");Require(e.intent==Intent.Investigate&&e.tx==g.X&&e.tz==g.Z,"normal hearing still works");
@@ -4509,11 +4509,11 @@ namespace Greywood
                 g.Act(curtain,"Open");Require(curtain.state.open&&g.VisualClear(g.X,g.Z,e.x,e.z),"actual open curtain restores vision");g.Think(.05f,false);Require(e.intent==Intent.Hunt,"actual open drape permits pursuit");Present();yield return Capture("CurtainOpenedExposure",.12f);
                 g.Act(curtain,"Close");Require(!curtain.state.open&&g.Clear(g.X,g.Z,e.x,e.z)&&!g.VisualClear(g.X,g.Z,e.x,e.z),"normal close restores visual screen, physical aperture unchanged");
                 string path=Path.Combine(output,"curtain-smoke-save.json");try{Require(SaveSlots.Write(path,g),"synthetic closed curtain save");var copy=SaveSlots.Read(path);Require(copy!=null&&!copy.ByKey(curtain.house.id).Find(Fixture.Curtain).state.open,"actual curtain state survives save");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Curtain sight smoke PASS: physical open window, reciprocal visual cover, hearing, real open/close/pursuit and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Curtain sight smoke PASS: physical open window, reciprocal visual cover, hearing, real open/close/pursuit and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(pointLedgerSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Point ledger smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Point ledger smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,Open=true,X=14,Z=0,CameraX=14,CameraZ=0};g.enemies.Clear();g.Refresh(true);g.Travel(0);Enter(g);
                 yield return KeyUntil(Key.E,()=>g.Kit);Require(g.Kit&&g.SkillPointsAvailable==4,"actual clinic and exploration award four points");
                 Require(g.TrainTalent(TalentPath.Endurance)&&g.SkillPointsAvailable==1,"actual three point spend");
@@ -4522,11 +4522,11 @@ namespace Greywood
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"actual Record short cut");skillsOpen=true;yield return null;pointLedgerOpen=true;ledgerSpentOpen=false;skillLedgerPage=0;
                 yield return Capture("PointLedgerEarned",.15f);bool old=prefs.vi;prefs.vi=true;yield return Capture("PointLedgerEarnedVI",.15f);
                 ledgerSpentOpen=true;yield return Capture("PointLedgerSpentVI",.15f);prefs.vi=old;Require(g.SkillPointsEarned==earned&&g.SkillPointsSpent==spent&&g.SkillPointsAvailable==1,"ledger reading never changes earned balance");
-                Debug.Log("Point ledger smoke PASS: real earned discovery/mission points, all actual spent rank paths, native bilingual ledger and unchanged balance");inRun=false;Application.Quit();yield break;
+                Debug.Log("Point ledger smoke PASS: real earned discovery/mission points, all actual spent rank paths, native bilingual ledger and unchanged balance");inRun=false;RequestOrderlyExit();yield break;
             }
             if(flightReliefSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Flight relief smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Flight relief smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=720};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.camp.claimed=true;g.camp.nextRaid=99;
                 var term=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
                 var radio=term.items.Find(o=>o.label==Parcel.AirportDispatch);var manifest=cabin.items.Find(o=>o.label==Parcel.CabinManifest);var pouch=cabin.items.Find(o=>o.label=="Cabin first-aid pouch");var bulkhead=cabin.items.Find(o=>o.label==Parcel.CockpitDoor);var notes=cabin.items.Find(o=>o.label==Parcel.PilotLog);var kit=cabin.items.Find(o=>o.label=="Cockpit emergency kit");
@@ -4550,11 +4550,11 @@ namespace Greywood
                 At(0,0);g.selectedCamp=0;int locker=g.locker.Count(Item.Bandage),pack=g.bag.Count(Item.Bandage),skill=g.MissionSkillPoints;
                 Require(g.FileFlightRelief(true)=="Flight report filed • Bandage donated"&&g.bag.Count(Item.Bandage)==pack-1&&g.locker.Count(Item.Bandage)==locker+1&&g.MissionSkillPoints==skill&&!g.FlightReliefActive&&g.FileFlightRelief(true)=="Flight report already filed","real donation choice, no duplicate reward");Require(!ObjectiveInbox.Build(g).Exists(q=>q.Kind==ObjectiveInboxKind.Flight),"closed flight removed from index");
                 Show(ScreenMode.Journal);chroniclePage=true;chronicleChoice=10;bool old=prefs.vi;prefs.vi=true;yield return Capture("FlightReliefDonatedVietnamese",.15f);prefs.vi=old;
-                Debug.Log("Flight relief smoke PASS: actual powered broadcast, original cockpit, finite cabin/cockpit evidence, explicit tracking, real depot donation, once-only closure");inRun=false;Application.Quit();yield break;
+                Debug.Log("Flight relief smoke PASS: actual powered broadcast, original cockpit, finite cabin/cockpit evidence, explicit tracking, real depot donation, once-only closure");inRun=false;RequestOrderlyExit();yield break;
             }
             if(radioLureSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Radio lure smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Radio lure smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=RadioLureChecks.MercyReceiver(out var radio);int battery=g.bag.Count(Item.Cell);int pulses=0;float px=0,pz=0;
                 g.Sound=(name,x,z)=>{if(name=="interference"){pulses++;px=x;pz=z;}};
                 var walker=new Infected(9941,radio.X+2.3f,radio.Z+.25f){level=g.level};g.enemies.Add(walker);int hp=walker.hp;
@@ -4565,11 +4565,11 @@ namespace Greywood
                 yield return Capture("MercyBatteryLure",.12f);Require(g.RadioLureActive(radio)&&g.bag.Count(Item.Cell)==battery-1,"actual active upper radio");Require(chunks.TryGetValue(radio.house.below.id,out var c),"actual upper radio streamed");
                 var prop=c.props.Find(q=>q.o==radio);Require(prop?.bulb!=null&&prop.bulb.enabled,"actual receiver light indicates active lure");bool old=prefs.vi;prefs.vi=true;yield return Capture("MercyBatteryLureVI",.15f);prefs.vi=old;
                 g.Act(radio,"Stop battery lure");Present();yield return null;Require(!g.RadioLureActive(radio)&&g.bag.Count(Item.Cell)==battery-1&&!prop.bulb.enabled,"stopped radio no refund and light off");
-                Debug.Log("Radio lure smoke PASS: one real cell, delayed actual radio sound and fair AI priority, existing ward renderer and finite stop");inRun=false;Application.Quit();yield break;
+                Debug.Log("Radio lure smoke PASS: one real cell, delayed actual radio sound and fair AI priority, existing ward renderer and finite stop");inRun=false;RequestOrderlyExit();yield break;
             }
             if(streetWeatherSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Street weather smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Street weather smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,day=1,minutes=450,X=8,Z=6,CameraX=8,CameraZ=6};g.enemies.Clear();g.Refresh(true);Enter(g);zoom=6.4f;
                 bool oldEco=economy,oldQuiet=prefs.quietCamera;economy=false;prefs.quietCamera=false;Present();
                 var mats=System.Linq.Enumerable.SelectMany(terrainRoot.GetComponentsInChildren<Renderer>(true),r=>r.sharedMaterials);
@@ -4582,11 +4582,11 @@ namespace Greywood
                 yield return Capture("DampGreywoodStreet",.15f);
                 g.minutes=650;Present();Require(StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Dry&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.28f)<.001f&&stripe.GetColor("_BaseColor")==color&&asphalt.mainTexture==asphaltMap,"dry restored, marking and texture unchanged");
                 yield return Capture("DryGreywoodStreet",.15f);economy=oldEco;prefs.quietCamera=oldQuiet;
-                Debug.Log("Street weather smoke PASS: real Greywood shared asphalt/pavement rain, damp and dry visual materials, reduced motion and unchanged markings");inRun=false;Application.Quit();yield break;
+                Debug.Log("Street weather smoke PASS: real Greywood shared asphalt/pavement rain, damp and dry visual materials, reduced motion and unchanged markings");inRun=false;RequestOrderlyExit();yield break;
             }
             if(objectiveFilterSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Objective filter smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Objective filter smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=true};Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual chosen story");g.Kit=g.Done=true;Require(g.StartFieldLead(Expedition.RangerLead),"actual accepted field report");g.X=g.CameraX=-90;g.Z=g.CameraZ=49;g.minutes=450;g.explored.Add(6);g.Refresh(true);g.Travel(0);Require(g.RainMissionActive,"actual rain-triggered relief call");g.enemies.Clear();Enter(g);
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);yield return null;objectiveInboxOpen=true;
                 var all=ObjectiveInbox.Build(g);int track=g.tracking,pin=g.pin,guide=g.guideTracking,known=g.visited.Count;
@@ -4598,11 +4598,11 @@ namespace Greywood
                 Require(ObjectiveInbox.Filter(all,ObjectiveInboxFilter.Calls).Exists(r=>r.Kind==ObjectiveInboxKind.Storm)&&ObjectiveInbox.Filter(all,ObjectiveInboxFilter.Story).Exists(r=>r.Kind==ObjectiveInboxKind.Personal)&&ObjectiveInbox.Filter(all,ObjectiveInboxFilter.Reports).Exists(r=>r.Kind==ObjectiveInboxKind.FieldLead),"actual known categories only");
                 bool old=prefs.vi;prefs.vi=true;objectiveInboxFilter=ObjectiveInboxFilter.Calls;yield return Capture("ReliefCallsVI",.12f);prefs.vi=old;
                 Require(g.tracking==track&&g.pin==pin&&g.guideTracking==guide&&g.visited.Count==known,"actual read-only view without mission changes");
-                Debug.Log("Objective filter smoke PASS: actual story, rain relief and accepted field lead, four visible categories, bilingual counts and no tracking mutation");inRun=false;Application.Quit();yield break;
+                Debug.Log("Objective filter smoke PASS: actual story, rain relief and accepted field lead, four visible categories, bilingual counts and no tracking mutation");inRun=false;RequestOrderlyExit();yield break;
             }
             if(objectiveInboxSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Objective inbox smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Objective inbox smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};Require(g.ChooseOrigin(SurvivorOrigin.ClinicAide),"actual survivor selection");g.enemies.Clear();g.Kit=true;g.Done=true;g.camp.claimed=true;g.camp.nextRaid=99;
                 Require(g.StartFieldLead(Expedition.RangerLead),"actual accepted field lead");g.tracking=0;
                 Enter(g);yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"native Journal keyboard");yield return Capture("ObjectiveInboxRadioLog",.12f);
@@ -4610,11 +4610,11 @@ namespace Greywood
                 objectiveInboxOpen=true;int tracked=g.tracking,pin=g.pin,guide=g.guideTracking;var personal=rows.Find(q=>q.Kind==ObjectiveInboxKind.Personal);OpenObjectiveInboxEntry(personal);
                 Require(personalPage&&g.tracking==tracked&&g.pin==pin&&g.guideTracking==guide,"open actual personal notebook without changing target");
                 yield return Capture("ObjectiveInboxPersonal",.15f);Require(g.TrackPersonalStory(),"explicit actual track");bool old=prefs.vi;prefs.vi=true;yield return Capture("ObjectiveInboxTrackedVI",.15f);prefs.vi=old;
-                Debug.Log("Objective inbox smoke PASS: actual discovered/accepted personal and field objectives, hidden events absent, read-only navigation, explicit tracking, EN/VI");inRun=false;Application.Quit();yield break;
+                Debug.Log("Objective inbox smoke PASS: actual discovered/accepted personal and field objectives, hidden events absent, read-only navigation, explicit tracking, EN/VI");inRun=false;RequestOrderlyExit();yield break;
             }
             if(medicalAppealSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Medical appeal smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Medical appeal smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true,X=80,Z=80,CameraX=80,CameraZ=80};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.camp.nextRaid=99;var p=g.camp.people[0];p.joined=p.seen=true;p.homeId=0;p.level=0;p.x=5.5f;p.z=1;p.hunger=p.thirst=5;
                 // Controlled injured resident uses exactly the real persistent trauma
@@ -4632,11 +4632,11 @@ namespace Greywood
                 Require(g.bag.Add(Item.Kit),"finite actual kit");float morale=p.morale;int points=g.MissionSkillPoints;
                 Require(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==0&&p.bleedRate==0&&p.woundSeverity==0&&g.medicalAppealStatus==Expedition.MedicalStabilized&&g.medicalAppealCompleted==1&&p.morale>=Mathf.Min(100,morale+3)-.01f&&g.MissionSkillPoints==points,"only actual finite treatment resolves appeal and morale");
                 Show(ScreenMode.Journal);chroniclePage=true;chronicleChoice=9;bool old=prefs.vi;prefs.vi=true;yield return Capture("MedicalAppealStabilizedVI",.15f);prefs.vi=old;
-                Debug.Log("Medical appeal smoke PASS: actual wound threshold, radio, tracked patient, finite supply and treatment, stable status and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Medical appeal smoke PASS: actual wound threshold, radio, tracked patient, finite supply and treatment, stable status and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mapNoteCategorySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Map note categories smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Map note categories smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 MapRoadPlanChecks.NoteCategories();var g=new Expedition{scares=false,silence=999};g.enemies.Clear();Enter(g);
                 yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual map keyboard opening");yield return null;
                 int loot=g.AddMapNote(-17,8,"Clinic",MapNoteKind.Supplies),risk=g.AddMapNote(20,13,"Crowd",MapNoteKind.Risk),rest=g.AddMapNote(9,-18,"Shelter",MapNoteKind.Rest);
@@ -4648,11 +4648,11 @@ namespace Greywood
                 try{Require(SaveSlots.Write(path,g),"actual disposable typed note save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.pin==risk&&copy.marks[loot].Category==MapNoteKind.Supplies&&copy.marks[risk].Category==MapNoteKind.Risk&&copy.marks[rest].Category==MapNoteKind.Rest&&copy.Objective=="Crowd","actual all categories and tracking preserved on load");}
                 finally{if(File.Exists(path))File.Delete(path);}
                 Require(g.UpdateMapNote(rest,"Rest here",MapNoteKind.Rest)&&g.RemoveMapNote(loot)&&g.marks[g.pin].text=="Crowd","actual edit removal preserves selected note identity");
-                Debug.Log("Map note categories smoke PASS: actual map, distinct original symbols, bilingual categories, finite note editing and exact saved tracking");inRun=false;Application.Quit();yield break;
+                Debug.Log("Map note categories smoke PASS: actual map, distinct original symbols, bilingual categories, finite note editing and exact saved tracking");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mapIndexSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Map index smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Map index smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();Enter(g);
                 var initial=CountyMapIndex.Build(g);Require(!initial.Exists(q=>q.Kind==MapFocusKind.Landmark)&&initial.Exists(q=>q.Kind==MapFocusKind.Home),"no undiscovered named landmarks leaked");
                 yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual map keyboard shortcut");yield return Capture("MapOriginalNotes",.12f);
@@ -4669,11 +4669,11 @@ namespace Greywood
                 var chosen=rows.Find(q=>q.Kind==MapFocusKind.Landmark&&q.Title==g.ByKey(Parcel.Cinema).name);CenterMap(chosen.X,chosen.Z);
                 Require(g.pin==pin&&g.tracking==tracking&&g.visited.Count==visits&&pan==new Vector2(-chosen.X,chosen.Z)*chartScale,"center selection changes only chart");
                 yield return Capture("MapKnownCentered",.12f);Require(CountyMapIndex.PageCount(rows.Count)>=2,"actual multiple discovered places span pages");mapIndexPage=1;yield return Capture("MapKnownSecondPage",.12f);Require(mapIndexPage==1,"second known-place page rendered");prefs.vi=old;
-                Debug.Log("Map index smoke PASS: actual discovery only, original notes, raw tracked name, center-only selection and bilingual pages");inRun=false;Application.Quit();yield break;
+                Debug.Log("Map index smoke PASS: actual discovery only, original notes, raw tracked name, center-only selection and bilingual pages");inRun=false;RequestOrderlyExit();yield break;
             }
             if(stairTrafficSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Stair traffic smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Stair traffic smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=StairTrafficChecks.MercyOpposed();var e=g.enemies[0];var p=g.camp.people[0];float x=p.x,z=p.z;bool yielded=false,firstArrived=false,secondTraversed=false;
                 for(int i=0;i<750&&(e.stair.Active||p.stair.Active);i++)
                 {
@@ -4690,11 +4690,11 @@ namespace Greywood
                 var h=g.ByKey(Parcel.Mercy);var stair=h.Find(Fixture.Stairs);g.X=g.CameraX=stair.X-.75f;g.Z=g.CameraZ=stair.Z;g.level=0;g.Refresh(true);g.Travel(0);
                 e.stagger=120;p.order=Order.Stay;Enter(g);zoom=5.1f;yield return Capture("MercyStairTrafficClearLower",.15f);
                 var upper=h.above.Find(Fixture.Stairs);g.X=g.CameraX=upper.X-.75f;g.Z=g.CameraZ=upper.Z;g.level=h.above.Level;g.Refresh(true);g.Travel(0);Present();yield return Capture("MercyStairTrafficClearUpper",.15f);
-                Debug.Log("Stair traffic smoke PASS: actual Mercy opposite infected/follower routes, bounded yielding and completed physical flights");inRun=false;Application.Quit();yield break;
+                Debug.Log("Stair traffic smoke PASS: actual Mercy opposite infected/follower routes, bounded yielding and completed physical flights");inRun=false;RequestOrderlyExit();yield break;
             }
             if(streamingPerformanceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Streaming performance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Streaming performance smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};var hospital=g.ByKey(Parcel.Mercy);g.X=g.CameraX=hospital.x;g.Z=g.CameraZ=hospital.z-hospital.d-3;g.Refresh(true);g.Travel(0);Enter(g);zoom=8.2f;
                 IEnumerator Measure(string label)
                 {
@@ -4719,11 +4719,11 @@ namespace Greywood
                     var site=g.ByKey(Parcel.Mercy);g.X=g.CameraX=site.x;g.Z=g.CameraZ=site.z-site.d-3;g.Refresh(true);g.Travel(0);Enter(g);zoom=8.2f;
                     yield return Measure("FittedRoleRenderSample_"+id);
                 }
-                Debug.Log("Streaming performance smoke PASS: actual hospital, rainy woodland and fitted-role render-frame measurements; no hardware-dependent pass threshold");inRun=false;Application.Quit();yield break;
+                Debug.Log("Streaming performance smoke PASS: actual hospital, rainy woodland and fitted-role render-frame measurements; no hardware-dependent pass threshold");inRun=false;RequestOrderlyExit();yield break;
             }
             if(specializationsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Specializations smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Specializations smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();
                 void At(Expedition run,float x,float z,int level=0){run.level=level;run.X=run.CameraX=x;run.Z=run.CameraZ=z;run.Refresh(true);run.Travel(0);run.enemies.Clear();run.Plant();run.Progress();}
                 for(int district=0;district<9;district++)At(g,(district%3-1)*60,(district/3-1)*60);
@@ -4745,11 +4745,11 @@ namespace Greywood
                 }
                 float basicSearch=Search(baseline),trainedSearch=Search(g);Require(Mathf.Abs(trainedSearch/basicSearch-.93f)<.005f,"actual scavenging search timer reduced seven percent");
                 string path=Path.Combine(output,"specializations-smoke-save.json");try{Require(SaveSlots.Write(path,g),"synthetic talent save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.TalentRank(TalentPath.Endurance)==1&&copy.TalentRank(TalentPath.Scavenging)==1&&copy.SkillPointsSpent==6,"new ranks and spent points saved");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Specializations smoke PASS: actual exploration points, two permanent talents, native EN/VI UI, real sprint and timed search, save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Specializations smoke PASS: actual exploration points, two permanent talents, native EN/VI UI, real sprint and timed search, save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(autoReliefSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Automatic relief smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Automatic relief smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.camp.claimed=true;g.camp.nextRaid=99;
                 var house=g.ByKey(87);g.X=g.CameraX=house.x;g.Z=g.CameraZ=house.z;g.Refresh(true);g.Establish();var target=g.Current;target.nextRaid=99;
                 Require(target.id==87&&target.claimed,"actual recipient outpost");
@@ -4767,11 +4767,11 @@ namespace Greywood
                 target.stores.limit=0;g.Advance(90);Require(courier.courier.Active&&courier.courier.amount==2&&g.communityServed==0,"full destination cannot receive or duplicate");target.stores.limit=90;g.Advance(15);g.Progress();
                 Require(g.communityStatus==Expedition.AidFulfilled&&g.communityServed==2&&target.communityTrust==1&&g.locker.Count(Item.Food)==5,"actual courier arrival consumes only finite servings, relationship follows delivery");
                 yield return Capture("AutoReliefArrived",.15f);
-                Debug.Log("Automatic relief smoke PASS: default off, explicit opt-in, reserve, real courier and locker debit, save, full-destination wait, actual delivery");inRun=false;Application.Quit();yield break;
+                Debug.Log("Automatic relief smoke PASS: default off, explicit opt-in, reserve, real courier and locker debit, save, full-destination wait, actual delivery");inRun=false;RequestOrderlyExit();yield break;
             }
             if(woodlandWeatherSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Woodland weather smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Woodland weather smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=Reedwater.X+8,Z=Reedwater.Z,CameraX=Reedwater.X+8,CameraZ=Reedwater.Z,day=1,minutes=600,pondLevel=50,scares=false,silence=999};g.enemies.Clear();g.Refresh(true);Enter(g);zoom=8.5f;
                 bool oldEco=economy,oldQuiet=prefs.quietCamera;economy=false;prefs.quietCamera=false;Present();yield return Capture("WoodlandDry",.15f);
                 Require(!g.Raining&&boardwalkLook==BoardwalkFinish.Dry&&Mathf.Abs(boardwalkFinishes[0].GetFloat("_Smoothness"))<.001f,"actual dry boardwalk");
@@ -4782,11 +4782,11 @@ namespace Greywood
                 Require(woodlandTreeSway.TrueForAll(t=>!t.moved&&Quaternion.Angle(t.node.localRotation,t.rest)<.001f)&&woodlandRushSway.TrueForAll(t=>!t.moved&&Quaternion.Angle(t.node.localRotation,t.rest)<.001f),"reduced-motion exact resting geometry");
                 g.minutes=600;g.pondLevel=80;Present();Require(!g.Raining&&boardwalkLook==BoardwalkFinish.Damp,"actual residual pond level keeps boardwalk damp");yield return Capture("WoodlandDamp",.15f);
                 g.pondLevel=50;prefs.quietCamera=oldQuiet;economy=oldEco;Present();Require(boardwalkLook==BoardwalkFinish.Dry,"dry state returns");
-                Debug.Log("Woodland weather smoke PASS: actual dry/rain/damp boardwalk, bounded canopy and reeds, reduced-motion and reversible finish");inRun=false;Application.Quit();yield break;
+                Debug.Log("Woodland weather smoke PASS: actual dry/rain/damp boardwalk, bounded canopy and reeds, reduced-motion and reversible finish");inRun=false;RequestOrderlyExit();yield break;
             }
             if(companionAlertSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Companion alert smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Companion alert smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=CompanionAlertChecks.CornerScene();var p=g.camp.people[0];var e=g.enemies[0];
                 Require(g.Clear(g.X,g.Z,p.x,p.z)&&g.Clear(p.x,p.z,e.x,e.z)&&!g.Clear(g.X,g.Z,e.x,e.z),"real physical corner creates asymmetric sight");
                 g.Step(0,0,false,false,false,.05f);Require(g.notice=="Linh • Infected around the corner"&&p.order==Order.Follow,"real spoken warning with order preserved");
@@ -4796,11 +4796,11 @@ namespace Greywood
                 g=CompanionAlertChecks.CareScene();Enter(g);g.noticeTime=0;g.Step(0,0,false,false,false,.05f);
                 Require(g.notice=="Linh • You should drink some water"&&g.camp.people[0].order==Order.Follow,"actual bonded follower reacts to real nearby player thirst");
                 yield return Capture("CompanionActualCareAdviceEN",.12f);prefs.vi=true;yield return Capture("CompanionActualCareAdviceVI",.12f);prefs.vi=old;
-                Debug.Log("Companion alert smoke PASS: actual occluded-threat communication, bilingual alert, frightened request and preserved orders");inRun=false;Application.Quit();yield break;
+                Debug.Log("Companion alert smoke PASS: actual occluded-threat communication, bilingual alert, frightened request and preserved orders");inRun=false;RequestOrderlyExit();yield break;
             }
             if(mealFreshnessSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Meal freshness smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Meal freshness smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.bag.AddMeal(g.MealNow+5);g.bag.AddFish(g.MealNow+Expedition.RawFishLifetime);var oven=g.shelter.Find(Fixture.Microwave);
                 g.X=g.CameraX=oven.X;g.Z=g.CameraZ=oven.Z+.67f;g.Refresh(true);g.Travel(0);Enter(g);
@@ -4827,11 +4827,11 @@ namespace Greywood
                 Show(ScreenMode.Record);yield return Capture("TemporaryMealUpsetRecordEN",.12f);prefs.vi=true;yield return Capture("TemporaryMealUpsetRecordVI",.12f);prefs.vi=old;
                 g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.thirst=20;g.Advance(60);Require(Mathf.Abs(g.mealUpset-23)<.01f&&g.thirst>20,"actual elapsed need effects");
                 g.Advance(200);Require(g.mealUpset<.01f,"actual recovery");
-                Debug.Log("Meal freshness smoke PASS: actual cooking, mixed UI and Vietnamese, save, split, locker, drop, pickup, exact old/new nutrition");inRun=false;Application.Quit();yield break;
+                Debug.Log("Meal freshness smoke PASS: actual cooking, mixed UI and Vietnamese, save, split, locker, drop, pickup, exact old/new nutrition");inRun=false;RequestOrderlyExit();yield break;
             }
             if(vehicleConditionSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle condition smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vehicle condition smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=5.1f,Z=6,CameraX=5.1f,CameraZ=6,minutes=820,scares=false,silence=999};g.enemies.Clear();g.Refresh(true);
                 var v=g.fleet[0];v.locked=true;g.bag.Add(Item.Parts,3);g.bag.Add(Item.Hammer);g.bag.Add(Item.Cell);Enter(g);zoom=3.9f;
                 Require(g.Service(v,"Force")=="Lock forced • alarm triggered"&&v.parts[(int)CarPart.Windows]==0,"actual finite forced lock changes windows");Present();yield return Capture("VehicleBrokenGlass",.15f);
@@ -4847,11 +4847,11 @@ namespace Greywood
                 Require(rig.front[0].sharedMaterial.IsKeywordEnabled("_EMISSION"),"real powered lamp returns");
                 g.X=g.CameraX=v.x+40;g.Z=g.CameraZ=v.z;g.Refresh(true);g.Travel(0);Present();yield return null;
                 Require(!rigs.ContainsKey(v)&&!rig.root,"actual distant rig cleanup");
-                Debug.Log("Vehicle condition smoke PASS: actual force/repair, three real glass stages, battery-driven light and streaming cleanup");inRun=false;Application.Quit();yield break;
+                Debug.Log("Vehicle condition smoke PASS: actual force/repair, three real glass stages, battery-driven light and streaming cleanup");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedFocusSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected focus smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected focus smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=InfectedFocusChecks.Scene();var e=g.enemies[0];var p=g.camp.people[0];g.Think(.05f,false);
                 Require(e.quarry==-1&&e.x>10,"actual visible closest player begins pursuit");
                 for(int i=0;i<10;i++)
@@ -4863,11 +4863,11 @@ namespace Greywood
                 p.x=e.x;p.z=e.z+1.35f;g.Think(.05f,false);Require(e.quarry==1&&e.tz==p.z,"meaningfully nearer visible resident becomes target");
                 // Capture genuine target positions reached by native simulation.
                 e.stagger=120;g.CameraX=g.X;g.CameraZ=g.Z;Enter(g);zoom=5.2f;yield return Capture("InfectedVisibleTargetCommitment",.13f);
-                Debug.Log("Infected focus smoke PASS: actual physical pursuit, bounded target commitment and genuinely nearer resident switch");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected focus smoke PASS: actual physical pursuit, bounded target commitment and genuinely nearer resident switch");inRun=false;RequestOrderlyExit();yield break;
             }
             if(raidRecoverySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Raid recovery smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Raid recovery smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=true,silence=999,day=2,minutes=750,X=80,Z=80,CameraX=80,CameraZ=80,transmitted=true};
                 g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.camp.claimed=true;g.camp.heat=35;g.camp.nextRaid=2;
                 var fence=new Installation{kind=Facility.Fence,bay=0};g.camp.sites.Add(fence);
@@ -4887,11 +4887,11 @@ namespace Greywood
                 Require(fence.hp==fence.MaxHealth&&g.locker.Count(Item.Parts)==0&&!g.RaidRecoveryActive&&g.raidRecoveryCompleted==1&&g.tracking==0&&g.MissionSkillPoints==points,"actual paid full repair once, no farming");
                 yield return Capture("RaidRecoveryRepairedFence",.14f);
                 string path=Path.Combine(output,"raid-recovery-smoke.json");try{Require(SaveSlots.Write(path,g),"synthetic save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.raidRecoveryCompleted==1&&!copy.RaidRecoveryActive&&copy.camp.At(0).hp==fence.MaxHealth,"completed defense survives save");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Raid recovery smoke PASS: physical wave damage, radio, paginated Journal, actual map target and finite repair, save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Raid recovery smoke PASS: physical wave damage, radio, paginated Journal, actual map target and finite repair, save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedCrowdSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected crowd smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected crowd smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=InfectedCrowdChecks.ShelterCrowd();int count=g.enemies.Count;
                 var xs=new float[count];var zs=new float[count];
                 for(int i=0;i<110;i++)
@@ -4905,11 +4905,11 @@ namespace Greywood
                 // an unobstructed rendered evidence frame, not the actual path test.
                 foreach(var e in g.enemies)e.stagger=120;
                 g.X=g.CameraX=5.5f;g.Z=g.CameraZ=-1.8f;g.Refresh(true);g.silence=999;Enter(g);zoom=5.6f;yield return Capture("InfectedCrowdDoorway",.15f);
-                Debug.Log("Infected crowd smoke PASS: six overlapping real actors, bounded movement, genuine open doorway, no clipping or added actors");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected crowd smoke PASS: six overlapping real actors, bounded movement, genuine open doorway, no clipping or added actors");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedAppearanceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected appearance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected appearance smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=8,Z=5,CameraX=8,CameraZ=5,minutes=820,scares=false,silence=999};g.Refresh(true);g.enemies.Clear();
                 var selected=new System.Collections.Generic.List<int>(InfectedIndividualChecks.GroupIds());
                 selected.Add(9000+Parcel.School*10);selected.Add(9000+Parcel.Prison*10);selected.Add(9000+Parcel.Mall*10);selected.Add(Parcel.PoliceOfficer);selected.Add(Parcel.BurnedFirefighter);selected.Add(16550);
@@ -4956,11 +4956,11 @@ namespace Greywood
                     Require(actor!=null&&actor.Identity==e.id&&actor.VisualModel=="Walker"&&actor.GarmentTintMatches("Cloth_shirt",InfectedAppearance.Tint(InfectedAttire.Civilian,e.id,"Cloth_shirt")),"same actual Walker renderer accent "+i);
                 }
                 yield return Capture("SameWalkerFadedClothingColors",.15f);
-                Debug.Log("Infected appearance smoke PASS: real renderer identities, sixteen distinct civilian combinations, institutional/military roles, bounded trim and pool replacement");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected appearance smoke PASS: real renderer identities, sixteen distinct civilian combinations, institutional/military roles, bounded trim and pool replacement");inRun=false;RequestOrderlyExit();yield break;
             }
             if(journalLayoutSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Journal layout smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Journal layout smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{Kit=true,Done=true,rested=true,transmitted=true,pump=true,scares=false,silence=999};g.enemies.Clear();Enter(g);
                 bool oldVi=prefs.vi;float oldType=prefs.type;prefs.vi=true;prefs.type=1.18f;
                 Require(FieldJournalLayout.Pages(9)==3&&FieldJournalLayout.First(2,9)==8&&FieldJournalLayout.End(2,9)==9,"nine actual campaign/world rows fit three pages");
@@ -4979,11 +4979,11 @@ namespace Greywood
                 leaf=1;radioScroll=Vector2.zero;yield return Capture("JournalRadioOlderVI",.15f);
                 leaf=2;radioScroll=Vector2.zero;yield return Capture("JournalRadioOldestVI",.15f);
                 prefs.vi=oldVi;prefs.type=oldType;yield return Capture("JournalRadioEnglish",.12f);
-                Debug.Log("Journal layout smoke PASS: three Chronicle pages, nine real log entries, actual wrapped view and accessibility text size in VI/EN");inRun=false;Application.Quit();yield break;
+                Debug.Log("Journal layout smoke PASS: three Chronicle pages, nine real log entries, actual wrapped view and accessibility text size in VI/EN");inRun=false;RequestOrderlyExit();yield break;
             }
             if(communityAidSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Community aid smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Community aid smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.camp.nextRaid=99;
@@ -5005,11 +5005,11 @@ namespace Greywood
                 bool lan=prefs.vi;prefs.vi=true;yield return Capture("CommunityAidVietnamese",.13f);prefs.vi=lan;
                 string path=Path.Combine(output,"community-aid-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"synthetic save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.communityStatus==Expedition.AidFulfilled&&copy.Base(b.id).communityTrust==1&&copy.communityAidEverFulfilled,"persistent local relief relationship");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Community aid smoke PASS: real sustained shortage, Journal and map, explicit pledge, physical finite relief, local relationship, VI and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Community aid smoke PASS: real sustained shortage, Journal and map, explicit pledge, physical finite relief, local relationship, VI and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(infectedAcousticsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected acoustics smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected acoustics smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=InfectedAcousticsChecks.ActualPoliceScene(out var e);g.CameraX=g.X;g.CameraZ=g.Z;g.silence=999;
                 Require(e.intent==Intent.Investigate&&!g.Clear(e.x,e.z,g.X,g.Z)&&Expedition.Distance(e.tx,e.tz,-13.347084f,-76.64072f)<.025f,"actual police walls cause an approximate cue");
                 float sourceX=g.X,sourceZ=g.Z;int count=g.enemies.Count;
@@ -5029,11 +5029,11 @@ namespace Greywood
                 g.Noise(sourceX,sourceZ,24,"alarm");
                 Require(e.intent==Intent.Investigate&&Expedition.Distance(e.tx,e.tz,sourceX,sourceZ)<.025f,"audible strong alarm replaces approximate cue");
                 Enter(g);zoom=5.1f;yield return Capture("PoliceAlarmCue",.10f);
-                Debug.Log("Infected acoustics smoke PASS: actual police detention walls, approximate weak sound, physical movement, real louder alarm, no extra actors");inRun=false;Application.Quit();yield break;
+                Debug.Log("Infected acoustics smoke PASS: actual police detention walls, approximate weak sound, physical movement, real louder alarm, no extra actors");inRun=false;RequestOrderlyExit();yield break;
             }
             if(facadeConditionSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Facade condition smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Facade condition smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=850};g.enemies.Clear();
                 var h=g.ByKey(19);var w=h.Find(Fixture.Window);g.X=g.CameraX=h.x;g.Z=g.CameraZ=h.z-h.d-1.15f;g.Refresh(true);g.Travel(0);Enter(g);zoom=4.8f;
                 void Stand(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Present();}
@@ -5060,11 +5060,11 @@ namespace Greywood
                 g.minutes=1220;Stand(panel.X-.70f,panel.Z);if(!panel.state.on)g.Act(panel,"Switch on");Stand(shop.x,shop.z-shop.d-1.15f);yield return Capture("FacadeStorePoweredNight",.15f);
                 Require(shop.Power&&sign.lit,"power and night light original sign");
                 Stand(panel.X-.70f,panel.Z);g.Act(panel,"Switch off");Stand(shop.x,shop.z-shop.d-1.15f);yield return Capture("FacadeStoreUnpowered",.15f);Require(!shop.Power&&!sign.lit,"actual off switch dims sign");
-                Debug.Log("Facade condition smoke PASS: actual board, break, repair, streaming cleanup, daylight and powered/unpowered storefront");inRun=false;Application.Quit();yield break;
+                Debug.Log("Facade condition smoke PASS: actual board, break, repair, streaming cleanup, daylight and powered/unpowered storefront");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fixtureWearSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fixture wear smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Fixture wear smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();var h=g.ByKey(19);var fridge=h.Find(Fixture.Fridge);Require(fridge!=null&&fridge.state.stock==3,"real preexisting stocked fridge");
                 g.X=g.CameraX=fridge.X+1.02f;g.Z=g.CameraZ=fridge.Z;g.Refresh(true);g.Travel(0);Enter(g);g.noticeTime=0;zoom=4.2f;yield return null;
                 Require(chunks.TryGetValue(19,out var c),"Ash household chunk");var p=c.props.Find(prop=>prop.o==fridge);Require(p!=null&&p.wear!=null&&p.wear.exterior!=null&&p.wear.empty!=null,"selected physical surface and empty rub marks");
@@ -5078,20 +5078,20 @@ namespace Greywood
                 g.Act(fridge,"Close");Present();yield return Capture("FixtureSearchedClosed",.25f);Require(p.wear.state==FixtureWearState.SearchedClosed&&!p.wear.empty.root.gameObject.activeSelf,"closed door hides empty cavity");
                 var exterior=p.wear.exterior.root;var empty=p.wear.empty.root;g.X=g.CameraX=h.x+46;g.Z=g.CameraZ=h.z;g.Refresh(true);g.Travel(0);Present();yield return null;Require(p.wear==null&&(!exterior||!exterior.gameObject.activeSelf)&&(!empty||!empty.gameObject.activeSelf),"unload detaches marks before pooled fixture return");
                 g.X=g.CameraX=fridge.X+1.02f;g.Z=g.CameraZ=fridge.Z;g.Refresh(true);g.Travel(0);Present();yield return null;Require(chunks.TryGetValue(19,out var revisit),"actual chunk revisited");var again=revisit.props.Find(prop=>prop.o==fridge);Require(again?.wear!=null&&again.wear.state==FixtureWearState.SearchedClosed&&fridge.state.stock==0,"deterministic detail on revisit with actual retained search state");
-                Debug.Log("Fixture wear smoke PASS: actual weathered, unsearched, searched stocked, emptied, closed and pooled revisit states");inRun=false;Application.Quit();yield break;
+                Debug.Log("Fixture wear smoke PASS: actual weathered, unsearched, searched stocked, emptied, closed and pooled revisit states");inRun=false;RequestOrderlyExit();yield break;
             }
             if(sceneryClearanceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Scenery clearance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Scenery clearance smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 Require(foliage.Count>50,"real decorative plants retained");foreach(var t in foliage)Require(t&&SceneryClearance.BuildingFree(g.parcels,t.position.x,t.position.z,.04f),"no decorative plant anchor in any building: "+t.position);
                 var floor=g.ByKey(Parcel.Mall+400);Require(floor!=null,"Galleria upper gallery exists");var trace=LandmarkTracePlanner.Layout(floor,false)[0];g.level=floor.Level;g.X=g.CameraX=trace.x+.28f;g.Z=g.CameraZ=trace.z+.24f;g.Refresh(true);g.Travel(0);Enter(g);g.noticeTime=0;zoom=4.8f;yield return Capture("SceneryCleanMallGallery",.2f);
                 Require(chunks.TryGetValue(Parcel.Mall,out var c)&&c.parcel.id==floor.id,"actual gallery streamed");Require(reedwaterCanopies.Count>0,"authored woodland canopy retained");
-                Debug.Log("Scenery clearance smoke PASS: no county-building foliage anchors, real clean Mall gallery and forest retained");inRun=false;Application.Quit();yield break;
+                Debug.Log("Scenery clearance smoke PASS: no county-building foliage anchors, real clean Mall gallery and forest retained");inRun=false;RequestOrderlyExit();yield break;
             }
             if(originAccessoriesSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Origin accessories smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Origin accessories smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);yield return Capture("OriginOutfitsSelection",.12f);scareMode=false;
                 foreach(var origin in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
                 {
@@ -5101,11 +5101,11 @@ namespace Greywood
                     zoom=3.6f;yield return Capture("OriginOutfit_"+origin,.15f);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"native survivor portrait "+origin);skillsOpen=false;yield return Capture("OriginPortrait_"+origin,.25f);
                     Show(ScreenMode.Menu);Require(survivor.OriginAccessoriesMatch(SurvivorOrigin.Morgan)&&survivor.OriginAccessoryCount==0,"menu resets original appearance cleanly");
                 }
-                Debug.Log("Origin accessories smoke PASS: four character rigs, origin-specific visual accessories, idempotent switches and native portraits");inRun=false;Application.Quit();yield break;
+                Debug.Log("Origin accessories smoke PASS: four character rigs, origin-specific visual accessories, idempotent switches and native portraits");inRun=false;RequestOrderlyExit();yield break;
             }
             if(companionFormationSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Companion formation smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Companion formation smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=2.8f,Z=0,CameraX=2.8f,Open=false,FaceX=1,scares=false,silence=999,minutes=746};g.enemies.Clear();g.camp.claimed=true;g.camp.nextRaid=99;g.Refresh(true);
                 Resident Ally(int id,float x,float z,Order order=Order.Follow){var p=g.camp.people[id];p.joined=p.seen=p.armed=p.team=true;p.escort=false;p.homeId=0;p.level=0;p.x=x;p.z=z;p.order=order;p.hunger=p.thirst=5;return p;}
                 var p=Ally(0,1.32f,0);var q=Ally(2,.10f,0);Enter(g);for(int i=0;i<3;i++)g.Step(0,0,false,false,false,.05f);
@@ -5117,11 +5117,11 @@ namespace Greywood
                 field.enemies.Add(new Infected(7991,8,25));int bandages=field.bag.Count(Item.Bandage);for(int i=0;i<8;i++)field.Step(0,0,false,false,false,.05f);
                 Require(wounded.ammo==5&&wounded.order==Order.Attack&&field.CriticalFollower(wounded)&&field.bag.Count(Item.Bandage)==bandages,"critical ally declines pursuit without invented treatment");field.enemies.Clear();var threat=new Infected(7992,wounded.x+1.4f,wounded.z);field.enemies.Add(threat);float before=wounded.Gap(threat.x,threat.z);field.Step(0,0,false,false,false,.05f);
                 Require(wounded.activity=="Retreating to protect wound"&&wounded.ammo==5&&wounded.Gap(threat.x,threat.z)>before,"physical wounded retreat");Present();yield return Capture("CompanionWoundedRetreat",.12f);
-                Debug.Log("Companion formation smoke PASS: actual shelter single-file route, physical teammates, self-preserving wounded follower without free treatment");inRun=false;Application.Quit();yield break;
+                Debug.Log("Companion formation smoke PASS: actual shelter single-file route, physical teammates, self-preserving wounded follower without free treatment");inRun=false;RequestOrderlyExit();yield break;
             }
             if(pumpBlackoutSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pump blackout smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pump blackout smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=PumpBlackoutChecks.Setup(out var source,out var worker);g.CameraX=g.X;g.CameraZ=g.Z;Require(g.WaterGridReady,"actual working water grid");g.Advance(60);Require(g.waterGridIntroduced&&g.waterGridDelivered>0&&source.diesel>0,"real prior flow");g.Advance(5);Require(source.diesel<=.01f&&g.pumpBlackoutState==Expedition.BlackoutNeedsFuel,"real natural outage");Enter(g);
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"actual blackout Chronicle");chroniclePage=true;chronicleChoice=6;yield return Capture("PumpBlackoutCall",.15f);Require(g.TrackPumpBlackout()&&g.Destination(out var x,out var z)&&Expedition.Distance(x,z,source.At(0).X,source.At(0).Z)<.02f,"map directs to actual generator");Show(ScreenMode.Play);
                 yield return KeyUntil(Key.M,()=>mode==ScreenMode.Map);Require(mode==ScreenMode.Map,"actual pump map");yield return Capture("PumpBlackoutMap",.12f);Show(ScreenMode.Play);
@@ -5130,11 +5130,11 @@ namespace Greywood
                 int delivered=g.waterGridDelivered;worker.job=Duty.Rest;g.Advance(60);Require(g.waterGridDelivered==delivered,"absent operator prevents fake completion");var sink=source.house.Find(Fixture.Sink);worker.x=sink.X+1.25f;worker.z=sink.Z;worker.level=0;worker.job=Duty.Water;source.raw=source.Tank;source.water=0;g.Advance(60);Require(g.waterGridDelivered==delivered,"full raw tank prevents fake completion");
                 var filter=new Installation{kind=Facility.Filter,bay=1,placed=true,worldX=source.X+6,worldZ=source.Z+4};source.sites.Add(filter);Require(g.Process(filter)=="Batch started","normal finite filter batch");g.Advance(60);Require(g.waterGridDelivered>delivered&&g.PumpBlackoutCompleted&&g.MissionSkillPoints==points+2&&!g.TrackPumpBlackout(),"real recovered water and single reward");
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"completed relief journal");chroniclePage=true;chronicleChoice=6;yield return Capture("PumpBlackoutRestored",.15f);
-                Debug.Log("Pump blackout smoke PASS: real working pump, natural outage, journal/map, physical fuel and finite restored water reward");inRun=false;Application.Quit();yield break;
+                Debug.Log("Pump blackout smoke PASS: real working pump, natural outage, journal/map, physical fuel and finite restored water reward");inRun=false;RequestOrderlyExit();yield break;
             }
             if(skillPointsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Skill points smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Skill points smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,Open=true,X=14,Z=0,CameraX=14,CameraZ=0};g.enemies.Clear();g.Refresh(true);g.Travel(0);Enter(g);
                 yield return KeyUntil(Key.E,()=>g.Kit);Require(g.Kit&&g.SkillPointsAvailable==4,"actual clinic recovery and real map discoveries earn four points: "+g.SkillPointsAvailable);
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);Require(mode==ScreenMode.Record,"native survivor key");skillsOpen=true;yield return Capture("SkillPointsBefore",.15f);
@@ -5142,11 +5142,11 @@ namespace Greywood
                 Require(Mathf.Abs(g.GatherMultiplier-.96f)<.001f&&Mathf.Abs(g.QuietFootMultiplier-.96f)<.001f&&!g.TrainTalent(PlayerSkill.Trailcraft),"bounded meaningful talent and no overspending");yield return Capture("SkillPointsDeveloped",.15f);
                 bool oldLanguage=prefs.vi;prefs.vi=true;yield return Capture("SkillPointsVietnamese",.15f);prefs.vi=oldLanguage;
                 string path=Path.Combine(output,"skillpoints-smoke-save.json");try{Require(SaveSlots.Write(path,g),"synthetic skill save");var loaded=SaveSlots.Read(path);Require(loaded!=null&&loaded.SkillPointsAvailable==1&&loaded.TalentRank(PlayerSkill.Trailcraft)==1,"points and spend persist");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Skill points smoke PASS: actual clinic/map awards, survivor panel, bounded talent purchase, Vietnamese UI and save persistence");inRun=false;Application.Quit();yield break;
+                Debug.Log("Skill points smoke PASS: actual clinic/map awards, survivor panel, bounded talent purchase, Vietnamese UI and save persistence");inRun=false;RequestOrderlyExit();yield break;
             }
             if(characterOriginsSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character origins smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Character origins smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 Show(ScreenMode.Character);characterPage=0;yield return Capture("CharacterSelection",.15f);characterPage=1;yield return Capture("CharacterSelectionPageTwo",.15f);bool oldLanguage=prefs.vi;prefs.vi=true;yield return Capture("CharacterSelectionPageTwoVietnamese",.15f);characterPage=0;yield return Capture("CharacterSelectionVietnamese",.15f);prefs.vi=oldLanguage;scareMode=false;
                 foreach(var origin in new[]{SurvivorOrigin.Morgan,SurvivorOrigin.ClinicAide,SurvivorOrigin.RailTechnician,SurvivorOrigin.ForestSurveyor,SurvivorOrigin.Projectionist,SurvivorOrigin.FireResponder})
                 {
@@ -5221,11 +5221,11 @@ namespace Greywood
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"Calder completed journal");personalPage=true;
                 prefs.vi=true;yield return Capture("CalderStoryCompletedVietnamese",.12f);prefs.vi=oldLanguage;
                 try{Require(SaveSlots.Write(path,g),"synthetic Calder save");var loaded=SaveSlots.Read(path);Require(loaded!=null&&loaded.Origin==SurvivorOrigin.FireResponder&&loaded.PersonalStoryCompleted&&loaded.skillPersonalStoryRewarded&&!loaded.FilePersonalStory(),"new origin and reward persist");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Character origins smoke PASS: six-option paginated menu and all six actual location-action story chains, finite rewards and save");inRun=false;Application.Quit();yield break;
+                Debug.Log("Character origins smoke PASS: six-option paginated menu and all six actual location-action story chains, finite rewards and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(courierDistressSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Courier distress smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Courier distress smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,transmitted=true};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.camp.claimed=true;g.camp.nextRaid=99;
                 var h=g.ByKey(87);g.X=h.x;g.Z=h.z;g.Refresh(true);g.Establish();var dest=g.Current;Require(dest.id==87,"real second property");dest.nextRaid=99;
                 g.selectedCamp=0;g.X=6;g.Z=0;g.Refresh(true);g.Travel(0);var p=g.camp.people[0];p.joined=p.seen=true;p.homeId=0;p.x=5.65f;p.z=0;p.hunger=p.thirst=5;
@@ -5237,11 +5237,11 @@ namespace Greywood
                 Require(g.TreatCourierMission()=="Approach the wounded courier","no remote treatment");g.enemies.Clear();g.X=g.CameraX=p.x+.65f;g.Z=g.CameraZ=p.z;g.Refresh(true);g.Travel(0);Present();int before=g.bag.Count(Item.Bandage);Require(before>0&&g.TreatCourierMission()=="Courier stabilized"&&g.bag.Count(Item.Bandage)==before-1&&p.bleedRate==0,"actual local treatment consumed one bandage");
                 yield return Capture("CourierDistressTreated",.15f);g.locker.limit=0;g.Advance(105);Require(p.courier.Active&&p.courier.amount==2,"full origin retains original cargo");g.locker.limit=90;g.Advance(35);Require(!p.courier.Active&&p.courierIncident==Expedition.CourierReturned&&g.locker.Count(Item.Water)==2&&dest.stores.Count(Item.Water)==0,"physical safe return exact original cargo");
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"native completed journal");chroniclePage=true;chronicleChoice=5;yield return Capture("CourierDistressReturned",.12f);
-                Debug.Log("Courier distress smoke PASS: real dispatch/injury, map/journal, treatment and finite return cargo");inRun=false;Application.Quit();yield break;
+                Debug.Log("Courier distress smoke PASS: real dispatch/injury, map/journal, treatment and finite return cargo");inRun=false;RequestOrderlyExit();yield break;
             }
             if(landmarkTracesSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Landmark traces smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Landmark traces smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);bool oldEconomy=economy;economy=false;
                 int[] ids={Parcel.Police,Parcel.PoliceFloor,Parcel.Mercy,Parcel.WardFloor,Parcel.School,Parcel.School+400,Parcel.Mall,Parcel.Mall+400};
                 foreach(int id in ids)
@@ -5257,11 +5257,11 @@ namespace Greywood
                     }
                     Require(all==3&&visible>0&&h.items.Count==fixtureCount,"room-visible traces with unchanged fixtures "+id+" all="+all+" visible="+visible);yield return Capture("LandmarkTrace_"+id,.16f);
                 }
-                economy=oldEconomy;Debug.Log("Landmark traces smoke PASS: eight real floors, bounded distinct visual traces and unchanged interactions");inRun=false;Application.Quit();yield break;
+                economy=oldEconomy;Debug.Log("Landmark traces smoke PASS: eight real floors, bounded distinct visual traces and unchanged interactions");inRun=false;RequestOrderlyExit();yield break;
             }
             if(streetTracesSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Street traces smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Street traces smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-60,Z=0,CameraX=-60,CameraZ=0,scares=false,silence=999,minutes=800};g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);bool oldEconomy=economy;economy=false;g.Refresh(true);Enter(g);g.noticeTime=0;RefreshStreetTraces();yield return null;
                 Require(streetTraces.Count>0&&streetTraces.Count<=StreetTracePlanner.FullCap,"nearby bounded Ash street debris");foreach(var t in streetTraces.Values)Require(t.root&&t.root.GetComponent<Collider>()==null&&t.mesh,"visual-only street mesh");
                 if(streetTraces.TryGetValue(104056,out var tape)&&tape.root){g.X=g.CameraX=tape.root.position.x+.8f;g.Z=g.CameraZ=tape.root.position.z;zoom=4.4f;g.Refresh(true);g.Travel(0);Present();RefreshStreetTraces();}
@@ -5270,11 +5270,11 @@ namespace Greywood
                 var first=new System.Collections.Generic.HashSet<int>(streetTraces.Keys);economy=true;RefreshStreetTraces();Require(streetTraces.Count<=StreetTracePlanner.EconomyCap,"economy cap and retirement");economy=false;RefreshStreetTraces();Require(first.SetEquals(streetTraces.Keys),"quality restoration same deterministic identities");
                 g.X=g.CameraX=-20;g.Z=g.CameraZ=145;g.Refresh(true);g.Travel(0);Present();RefreshStreetTraces();Require(!first.Overlaps(streetTraces.Keys),"far detail retired");
                 g.X=g.CameraX=-100;g.Z=g.CameraZ=218;g.Refresh(true);g.Travel(0);Present();RefreshStreetTraces();Require(first.SetEquals(streetTraces.Keys),"revisit exact original identities");yield return Capture("StreetTracesRevisit",.15f);
-                economy=oldEconomy;Debug.Log("Street traces smoke PASS: bounded streamed environmental debris, quality toggle, retirement and deterministic return");inRun=false;Application.Quit();yield break;
+                economy=oldEconomy;Debug.Log("Street traces smoke PASS: bounded streamed environmental debris, quality toggle, retirement and deterministic return");inRun=false;RequestOrderlyExit();yield break;
             }
             if(vietnameseSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vietnamese smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Vietnamese smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 bool original=prefs.vi;prefs.vi=false;Show(ScreenMode.Menu);yield return null;yield return Capture("LanguageEnglishMenu",.1f);
                 Require(Tr("New game")=="New game","untouched English menu string");ToggleLanguage();Require(prefs.vi&&Tr("New game")!="New game","real menu toggle and translation");
                 yield return Capture("LanguageVietnameseMenu",.15f);Require(vietnameseFont!=null&&vietnameseFont.HasCharacter('ệ')&&vietnameseFont.HasCharacter('ứ'),"embedded Vietnamese accented font available");
@@ -5290,11 +5290,11 @@ namespace Greywood
                 Show(ScreenMode.Record);yield return Capture("LanguageVietnameseCallsign",.15f);
                 Show(ScreenMode.Journal);fieldLeadsOpen=true;yield return Capture("LanguageVietnameseFieldLeads",.15f);
                 g.pin=-1;Show(ScreenMode.Play);ToggleLanguage();Require(!prefs.vi&&Tr("New game")=="New game","switch back to English without changing game state");prefs.vi=original;
-                Debug.Log("Vietnamese localization smoke PASS: real menu toggle, embedded accented glyphs, native pack/journal/map, actual world labels and raw user names, unchanged English");inRun=false;Application.Quit();yield break;
+                Debug.Log("Vietnamese localization smoke PASS: real menu toggle, embedded accented glyphs, native pack/journal/map, actual world labels and raw user names, unchanged English");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fieldArsenalSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Field arsenal smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Field arsenal smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-96,Z=60,CameraX=-96,CameraZ=60,minutes=760,scares=false,silence=999};g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
                 Require(g.bag.Add(Item.Rifle)&&g.bag.Add(Item.RifleAmmo,7)&&g.bag.Add(Item.SignalCharge,2),"finite inventory fixture");g.Refresh(true);Enter(g);
                 yield return KeyUntil(Key.Tab,()=>mode==ScreenMode.Pack);Require(mode==ScreenMode.Pack,"actual pack key");yield return Capture("FieldArsenalInventory",.15f);
@@ -5312,11 +5312,11 @@ namespace Greywood
                 float tx=g.X,tz=g.Z+5;Require(g.Clear(g.X,g.Z,tx,tz),"open pulse target fixture");var pulseTarget=new Infected(9932,tx,tz){stagger=120};g.enemies.Add(pulseTarget);
                 var mouse=InputSystem.AddDevice<Mouse>();smokeMouse=mouse;Present();var p=view.WorldToScreenPoint(new Vector3(tx,FloorHeight+.03f,tz));InputSystem.QueueStateEvent(mouse,new MouseState{position=new Vector2(p.x,p.y)});yield return null;
                 yield return KeyUntil(Key.U,()=>g.bag.Count(Item.SignalCharge)<2);Require(g.bag.Count(Item.SignalCharge)==1&&g.chargeFlash>0&&pulseTarget.hp<65,"actual fictional signal pulse input, one item consumed");
-                yield return Capture("FieldArsenalSignalPulse",.05f);Debug.Log("Field arsenal smoke PASS: actual pack, rifle draw/reload/attack, separate ammunition and fictional pulse input");inRun=false;Application.Quit();yield break;
+                yield return Capture("FieldArsenalSignalPulse",.05f);Debug.Log("Field arsenal smoke PASS: actual pack, rifle draw/reload/attack, separate ammunition and fictional pulse input");inRun=false;RequestOrderlyExit();yield break;
             }
             if(ambienceSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Ambient smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Ambient smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=455,scares=false,silence=999};g.enemies.Clear();Enter(g);
                 sounds.Tick(false);Require(sounds.Ambience.Rain>.145f&&sounds.Ambience.Roof==0,"exposed rain layer");yield return Capture("AmbienceOutdoorRain",.15f);
                 g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Present();sounds.Tick(false);
@@ -5324,11 +5324,11 @@ namespace Greywood
                 g.X=g.CameraX=-90;g.Z=g.CameraZ=49;g.minutes=1200;g.Refresh(true);g.Travel(0);Present();sounds.Tick(false);
                 Require(sounds.Ambience.NightLife>0&&sounds.Ambience.Rain==0,"dry night ambient layer");yield return Capture("AmbienceNight",.15f);
                 sounds.Tick(true);Require(sounds.Ambience.NightLife==0&&sounds.Ambience.Wind==0,"pause mutes ambient layers");
-                Debug.Log("Contextual ambience smoke PASS: outdoor rain, roof rain, dry night and pause");inRun=false;Application.Quit();yield break;
+                Debug.Log("Contextual ambience smoke PASS: outdoor rain, roof rain, dry night and pause");inRun=false;RequestOrderlyExit();yield break;
             }
             if(apocalypseDetailSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Apocalypse detail smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Apocalypse detail smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{day=1,minutes=820,scares=false,silence=999};g.enemies.Clear();var h=g.ByKey(19);Require(h!=null&&h.zone==3,"Dale apartment identity");
                 g.X=g.CameraX=h.x-2;g.Z=g.CameraZ=h.z-h.d-1;g.Refresh(true);g.Travel(0);Enter(g);g.noticeTime=0;yield return null;yield return null;
                 Require(chunks.TryGetValue(h.id,out var c)&&c.detailed&&c.decay!=null,"detailed Ash chunk streamed");
@@ -5341,11 +5341,11 @@ namespace Greywood
                 Require(hi-lo>.25f,"slow flicker varies with real power");Present();yield return Capture("AshTerracesNight",.25f);
                 panel.state.on=false;UpdateDecayLighting(c,false);Require(!c.decay.lamp.enabled&&c.decay.lamp.intensity==0,"cut power actually disables lamp");
                 prefs.flash=flashPref;g.X=g.CameraX=h.x;g.Z=g.CameraZ=h.z;g.Refresh(true);g.Travel(0);Present();yield return Capture("AshTerracesInterior",.25f);
-                Debug.Log("Apocalypse detail smoke PASS: deterministic streamed graffiti, weathered walls, household debris, power-sensitive lights");inRun=false;Application.Quit();yield break;
+                Debug.Log("Apocalypse detail smoke PASS: deterministic streamed graffiti, weathered walls, household debris, power-sensitive lights");inRun=false;RequestOrderlyExit();yield break;
             }
             if(storyCampaignSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Story campaign smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Story campaign smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 void At(Expedition g,float x,float z,int level=0){g.level=level;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Progress();Present();}
                 void Use(Expedition g,Fitting o,string verb){Require(o!=null,"fixture exists for "+verb);At(g,o.X,o.Z-.62f,o.house.Level);g.Act(o,verb);g.Progress();}
                 var g=new Expedition{Kit=true,Done=true,rested=true,transmitted=true,pump=true,scares=false,silence=999};g.enemies.Clear();Enter(g);Require(g.CampaignChapter==5,"sequel begins after original tutorial");
@@ -5363,11 +5363,11 @@ namespace Greywood
                 var cache=rain.RainbreakCache;rain.enemies.Clear();At(rain,cache.X-1.15f,cache.Z);rain.Act(cache,"Open");rain.Act(cache,"Search");rain.Travel(4);Require(cache.state.searched,"actual cache search");rain.Act(cache,"Take");Require(rain.rainMission==2&&rain.bag.Count(Item.Antiseptic)==1&&!rain.FileRainReport(),"medicine recovered with no remote reward");
                 At(rain,0,0);Require(rain.FileRainReport()&&rain.rainMission==3&&rain.locker.Count(Item.Kit)==1&&!rain.FileRainReport(),"shelter report unique reward");
                 yield return KeyUntil(Key.J,()=>mode==ScreenMode.Journal);Require(mode==ScreenMode.Journal,"filed event journal");chroniclePage=true;chronicleChoice=4;yield return Capture("WorldEventFiled",.15f);
-                Debug.Log("Story campaign smoke PASS: sequel, real dispatch/manifest/signal interactions, rain-triggered mission, journal/map and unique rewards");inRun=false;Application.Quit();yield break;
+                Debug.Log("Story campaign smoke PASS: sequel, real dispatch/manifest/signal interactions, rain-triggered mission, journal/map and unique rewards");inRun=false;RequestOrderlyExit();yield break;
             }
             if(regionalRecoverySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Regional recovery smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Regional recovery smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740,X=0,Z=0,CameraX=0,CameraZ=0};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.camp.nextRaid=99;g.boards=2;g.Open=false;g.transmitted=true;
@@ -5386,11 +5386,11 @@ namespace Greywood
                 g.Open=true;Require(g.RecoveryLabel(4)=="Claimed","opening a vulnerable gate removes stability");
                 Show(ScreenMode.Journal);recoveryOpen=true;recoveryDistrict=4;yield return Capture("RegionalRecoverySecurityLost",.12f);
                 Debug.Log("Regional recovery smoke PASS: actual journal, secure staffed shelter, finite restored services, map state and lost security");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(districtReserveSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("District reserve smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("District reserve smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=true,silence=999,minutes=740};g.enemies.Clear();g.Refresh(true);Enter(g);zoom=6.2f;
                 int roundsBefore=g.rounds;g.Attack(true,1,0);g.Think(.5f,false);g.Attack(true,1,0);
                 Require(g.rounds==roundsBefore-2&&g.districtNoise[4]>=22,"real gunfire increases district pressure");
@@ -5408,11 +5408,11 @@ namespace Greywood
                 yield return Capture("DistrictReserveDiscovered",.12f);
                 Show(ScreenMode.Map);chartScale=3.5f;pan=new Vector2(-g.X,g.Z)*chartScale;yield return Capture("DistrictReserveSurvey",.1f);
                 Debug.Log("District reserve smoke PASS: actual noise, finite offscreen population, physical migration, no duplicate on discovery");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(physicalRaidSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Physical raid smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Physical raid smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=true,silence=999,day=2,minutes=750,X=0,Z=0,CameraX=0,CameraZ=0};
                 g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.camp.heat=35;g.camp.nextRaid=2;g.locker.Add(Item.Food,4);
@@ -5433,11 +5433,11 @@ namespace Greywood
                 yield return Capture("PhysicalRaidAftermath",.1f);
                 yield return KeyTap(Key.H);yield return Capture("PhysicalRaidRecord",.1f);
                 Debug.Log("Physical raid smoke PASS: finite existing infected, regional movement, real breach and stock loss, no phantom population");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(guardReconSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Guard reconnaissance smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Guard reconnaissance smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=750,X=5.2f,Z=-1,CameraX=5.2f,CameraZ=-1};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.camp.nextRaid=99;g.transmitted=true;
@@ -5454,11 +5454,11 @@ namespace Greywood
                 g.enemies.Clear();g.Advance(5);Require(g.camp.watchCount==0,"actual threats gone clears report");
                 yield return Capture("GuardAllClear",.1f);
                 Debug.Log("Guard reconnaissance smoke PASS: actual sentry, verified local sightings, directional HUD/map, remote radio and clearing threats");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(settlementCourierSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Settlement courier smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Settlement courier smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.camp.nextRaid=99;
@@ -5484,11 +5484,11 @@ namespace Greywood
                 g.selectedCamp=receiver.id;g.X=g.CameraX=receiver.X;g.Z=g.CameraZ=receiver.Z;g.Refresh(true);g.Travel(0);
                 Show(ScreenMode.Camp);section=0;yield return Capture("CourierSuppliesDelivered",.12f);
                 Debug.Log("Settlement courier smoke PASS: real camp dispatch, finite stock, physical path, radio map, delivery and return");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(forestWildlifeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Forest wildlife smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Forest wildlife smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=true,silence=999,minutes=740,X=-124,Z=73,CameraX=-124,CameraZ=73};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.Refresh(true);g.Travel(0);
                 g.enemies.RemoveAll(e=>!e.wildDeer);Require(g.enemies.Count==3&&g.surveyed.Contains(Expedition.WildlifeEncounter),"three finite forest deer");
@@ -5552,11 +5552,11 @@ namespace Greywood
                 string trackPath=Path.Combine(output,"deer-track-smoke-save.json");try{int n=trail.deerTracks.Count;Require(SaveSlots.Write(trackPath,trail),"actual track save");var copy=SaveSlots.Read(trackPath);Require(copy!=null&&copy.deerTracks.Count==n,"actual physical trail survives save");}finally{if(File.Exists(trackPath))File.Delete(trackPath);}
                 FootstepSurfaceChecks.DeerTrackChecks();
                 Debug.Log("Forest wildlife smoke PASS: real deer herd/rigs, gunshot flight, explicit hunt, E harvest, new inventory art and field cooking");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(passageSiegeSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Passage siege smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Passage siege smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=1050};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 var hospital=g.ByKey(Parcel.Mercy);var entrance=hospital.Find(Fixture.Door);
@@ -5587,11 +5587,11 @@ namespace Greywood
                 g.Act(entrance,"Close");Require(entrance.Solid,"repaired door secures room");
                 yield return Capture("HospitalRepairedDoor",.1f);
                 Debug.Log("Passage siege smoke PASS: real shot, three attackers, separate board and door integrity, physical breach, finite repair");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(pondHydrologySmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pond hydrology smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Pond hydrology smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=455,pondLevel=20};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 void Stand(float a,float b){g.X=g.CameraX=a;g.Z=g.CameraZ=b;g.Refresh(true);g.Travel(0);g.Plant();}
@@ -5628,11 +5628,11 @@ namespace Greywood
                 Require(reedwaterWater.GetTextureOffset("_BaseMap")==Vector2.zero,"quiet camera disables ripple texture motion");
                 prefs.quietCamera=priorQuiet;
                 Debug.Log("Pond hydrology smoke PASS: visible rising shore, working gauge, new wetness and mud, dry boardwalk and weather time passage");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(mercyClinicSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mercy clinic smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Mercy clinic smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
                 for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.camp.claimed=true;
                 var hospital=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);
@@ -5682,11 +5682,11 @@ namespace Greywood
                 source.diesel=0;UpdateRecoveryMarker(markerChunk,true);Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.Claimed,"real empty fuel state dims reclaimed marker");yield return Capture("MercyServiceMarkerUnpowered",.12f);
 
                 Debug.Log("Mercy clinic smoke PASS: actual pharmacy and alarm, claim, live medic, paid ingredients, breaker outage and finite supplies");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentTraumaSmoke)
             {
-                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident trauma smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Resident trauma smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,minutes=750,silence=999,X=8,Z=20,CameraX=8,CameraZ=20};
                 g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.camp.nextRaid=99;g.Refresh(true);g.obstacles.Clear();
@@ -5717,11 +5717,11 @@ namespace Greywood
                 yield return Capture("ClinicTreatedPatient",.1f);
                 Show(ScreenMode.Camp);section=3;SelectMember(0);yield return Capture("ClinicRecoveryRoster",.1f);
                 Debug.Log("Resident trauma smoke PASS: infected wound, actual roster, finite bandage, visible treatment, physical patient and medic triage");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(passengersSmoke)
             {
-                void Require(bool ok,string what){if(ok)return;Debug.LogError("Passenger smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Passenger smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
                 var g=new Expedition{scares=false,X=5.1f,Z=6,CameraX=5.1f,CameraZ=6,minutes=740,silence=999};
                 g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.camp.claimed=true;g.Refresh(true);
@@ -5751,11 +5751,11 @@ namespace Greywood
                 Require(!p.ride.Active&&!q.ride.Active&&!v.Contains(p.x,p.z,0)&&!v.Contains(q.x,q.z,0),"two real safe exits");
                 yield return Capture("PassengersExited",.1f);
                 Debug.Log("Passenger smoke PASS: E boarding, two physical seats, R ignition, W transport, braking and safe exits");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(merchantTrustSmoke)
             {
-                void Require(bool ok,string what){if(ok)return;Debug.LogError("Merchant trust smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Merchant trust smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
                 var g=new Expedition{scares=false,minutes=750,silence=999};
                 g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);
                 g.X=g.CameraX=OrchardTrade.X;g.Z=g.CameraZ=OrchardTrade.Z-16;g.Refresh(true);g.Travel(0);
@@ -5777,11 +5777,11 @@ namespace Greywood
                 Require(g.bag.Count(Item.Parts)==scrap-1 && g.TradeRemaining(0)==0,"discount pays actual inventory");
                 yield return Capture("RowanAllyDiscount",.15f);
                 Debug.Log("Merchant trust smoke PASS: real E barter, earned trust, atomic relief delivery, lasting discount, finite daily offer");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(waterGridSmoke)
             {
-                void Require(bool ok,string what){if(ok)return;Debug.LogError("Municipal water smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Municipal water smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
                 var g=new Expedition{scares=true,silence=999,minutes=740,transmitted=true,pump=true};
                 for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
                 g.enemies.Clear();g.camp.claimed=true;
@@ -5819,11 +5819,11 @@ namespace Greywood
                 source.diesel=0;UpdateRecoveryMarker(markerChunk,true);Require(markerChunk.recoveryMarker.state==RecoveryMarkerState.Claimed,"actual empty fuel indicator dark");
 
                 Debug.Log("Municipal water smoke PASS: staffed source, real camp menu, installed link, finite raw delivery, generator fuel, district noise and security outage");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(hikerSmoke)
             {
-                void Require(bool ok,string what){if(ok)return;Debug.LogError("Hiker rescue smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Hiker rescue smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
                 var g=new Expedition{minutes=740,scares=false,silence=999};
                 for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
                 g.enemies.Clear();g.camp.claimed=true;
@@ -5863,11 +5863,11 @@ namespace Greywood
                 Require(p.joined && !p.escort && p.homeId==Reedwater.Cabin && p.Skill(Duty.Scavenger)==3,"living community recruit and profession");
                 yield return Capture("HikerRangerArrival",.12f);
                 Debug.Log("Hiker rescue smoke PASS: real distress, E dialogue, finite aid, physical forest trail escort, local outpost registration and scavenger profession");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(regionalSmoke)
             {
-                void Require(bool ok,string what){if(ok)return;Debug.LogError("Regional smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Regional smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
                 var g=new Expedition{minutes=740,scares=true,silence=999,X=8,Z=0,CameraX=8,CameraZ=0};
                 for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
                 g.enemies.Clear();
@@ -5894,11 +5894,11 @@ namespace Greywood
                 Require(e.regional.observed,"visible movement cue");
                 yield return Capture("RegionalRoadMigration",.1f);
                 Debug.Log("Regional migration smoke PASS: gunfire pressure, persistent real infected IDs, coarse road movement, active local travel and county map");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(stairAgentsSmoke)
             {
-                void Require(bool ok,string what){if(ok)return;Debug.LogError("Stair agents smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Stair agents smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
                 Expedition Setup(out Parcel site,out Fitting a,out Fitting b)
                 {
                     var g=new Expedition{scares=false,silence=999,minutes=750};
@@ -5947,11 +5947,11 @@ namespace Greywood
                 Require(e.level==hospital.above.Level && !e.stair.Active,"infected reaches upper ward");
                 yield return Capture("InfectedUpperWard",.10f);
                 Debug.Log("Stair agents smoke PASS: companion and pursuer walk the actual flight, render at height and reach a cleared landing");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(stairSmoke)
             {
-                void Require(bool ok,string what){if(ok)return;Debug.LogError("Stair smoke failed: "+what);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(what);}
+                void Require(bool ok,string what){if(ok)return;Debug.LogError("Stair smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
                 var g=new Expedition{scares=false,silence=999,minutes=750};
                 g.enemies.Clear();for(int n=0;n<9;n++)if(!g.explored.Contains(n))g.explored.Add(n);
                 var hospital=g.ByKey(Parcel.Mercy);
@@ -5980,13 +5980,13 @@ namespace Greywood
                 Require(g.level==0 && !g.WalkingStairs,"ground arrival");
                 yield return Capture("HospitalReturnLanding");
                 Debug.Log("Stair smoke PASS: keyboard ascent, midflight pause, upper landing and descent without E");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(companionNeedsSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Companion needs smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Companion needs smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750};
@@ -6004,13 +6004,13 @@ namespace Greywood
                 g.Advance(60);Require(p.fatigue<70&&p.order==Order.Stay,"time based rest, stays in place");
                 yield return Capture("CompanionRestRecovered",.15f);
                 Debug.Log("Companion needs smoke PASS: real local need HUD, manual supplies and physical safe field rest");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(mireSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Mire crawler smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Mire crawler smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=true,silence=999,minutes=750};
@@ -6033,13 +6033,13 @@ namespace Greywood
                 yield return Capture("MireShallowPursuit",.18f);
                 Require(Expedition.Distance(oldX,oldZ,mireEnemy.x,mireEnemy.z)>.12f||g.health<100,"actual physical crawling or attack");
                 Debug.Log("Mire crawler smoke PASS: real reed-bed encounter, distinct visible wetland crawler, physical pursuit");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(shadeSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Night Shade smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Night Shade smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=true,silence=999,minutes=1230};
@@ -6086,13 +6086,13 @@ namespace Greywood
                 yield return null;yield return Capture("ShadeDarkPursuit",.20f);
                 Require(!shadeEnemy.ShadeShield&&(shadeEnemy.intent==Intent.Hunt||shadeEnemy.intent==Intent.Search||shadeEnemy.intent==Intent.Investigate)&&shadeEnemy.shadeCooldown>0,"dark hunt or local search resumes: "+shadeEnemy.intent);
                 Debug.Log("Night Shade smoke PASS: actual woodland spawn, F-key shield reaction, unique outfit, renewed dark threat");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(mistSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Morning mist smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Morning mist smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=385};
@@ -6108,13 +6108,13 @@ namespace Greywood
                 yield return Capture("OrchardMorningMist",.18f);
                 Require(g.Mist>.5f&&GameObject.Find("Morning ground mist")!=null,"actual farmland ground mist");
                 Debug.Log("Morning mist smoke PASS: real pond and orchard ground wisps, lighting, HUD, and clear noon");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(orchardFruitSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Orchard fruit smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Orchard fruit smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750};
@@ -6140,13 +6140,13 @@ namespace Greywood
                 Show(ScreenMode.Play);g.day+=2;Stand(OrchardFruit.TreeX+.89f,OrchardFruit.TreeZ(0));yield return Capture("OrchardRegrowth",.15f);
                 Require(GameObject.Find("Ripe orchard apple 0 A")!=null&&g.AppleAvailable(0),"actual fruit regeneration");
                 Debug.Log("Orchard fruit smoke PASS: real E harvest, visible depletion and regrowth, distinct icon/model and eating");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(nightWatchSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Night watch smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Night watch smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=true,silence=999,minutes=1100,day=2,Done=true,Kit=true};
@@ -6181,13 +6181,13 @@ namespace Greywood
                 int before=g.locker.Count(Item.Ammo);Require(g.TurnInFieldLead()&&g.locker.Count(Item.Ammo)==before+6,"real reward");
                 yield return Capture("NightWatchReportFiled",.18f);
                 Debug.Log("Night watch smoke PASS: actual journal, live roaming group, real crouch observation and shelter reward");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(processionSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Night procession smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Night procession smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=true,silence=999,minutes=1100,day=2};
@@ -6211,13 +6211,13 @@ namespace Greywood
                 Require(g.enemies.FindAll(e=>NightProcession.Group(e.id)==1&&GameObject.Find("Infected "+e.id)!=null).Count>=2&&g.ProcessionAlive(1)==5,"visible independent second route");
                 InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
                 Debug.Log("Night procession smoke PASS: physical Mercy and police groups, local noise interruption, bounded population");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(guideSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Trail guide smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Trail guide smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=760};
@@ -6234,13 +6234,13 @@ namespace Greywood
                 g.ClearGuide();Show(ScreenMode.Play);
                 Require(g.Objective=="Recover the clinic kit"&&!g.Done,"clearing guide returns to story untouched");
                 Debug.Log("Trail guide smoke PASS: actual journal and map keys, exploration page, HUD bearing, story restoration");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(gazeSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Gaze smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Gaze smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=-96,Z=60,CameraX=-96,CameraZ=60,scares=false,silence=999,minutes=760};
@@ -6263,13 +6263,13 @@ namespace Greywood
                 Require(target.intent==Intent.Hunt,"sound turned gaze and revealed silhouette");
                 InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
                 Debug.Log("Infected gaze smoke PASS: actual crouch key, visible rear-facing walker, noise turn and pursuit");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(merchantBehaviorSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Merchant behavior smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Merchant behavior smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750};
@@ -6289,13 +6289,13 @@ namespace Greywood
                 Require(tradeResponse=="Rowan treated"&&g.traderHp>hp&&g.bag.Count(Item.Bandage)==oldBandages-1,"actual bandage and health");
                 yield return Capture("MerchantTreated",.18f);
                 Debug.Log("Merchant behavior smoke PASS: infected target, visible injured NPC, real E aid and bandage consumption");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(fieldCampSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Field camp smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Field camp smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=1200,fatigue=65,wetness=70,chill=70};
@@ -6318,13 +6318,13 @@ namespace Greywood
                 Require(!g.ForestBusy&&g.fatigue<priorFatigue-20,"rest restores fatigue");
                 yield return Capture("FieldTentRecovered",.16f);
                 Debug.Log("Field camp smoke PASS: real E menus, wood, fish cooking, warmth, visible fire and tent rest");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(barterSmoke)
             {
                 void Require(bool ok,string what)
                 {
-                    if(ok)return;Debug.LogError("Barter smoke failed: "+what);inRun=false;Application.Quit(1);
+                    if(ok)return;Debug.LogError("Barter smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750};
@@ -6348,14 +6348,14 @@ namespace Greywood
                 Require(!g.CanTrade&&g.OrchardMerchant.z<old-1,"real NPC retreats: "+g.OrchardMerchant.z+" alert "+g.traderAlert);
                 yield return Capture("OrchardRetreat",.12f);
                 Debug.Log("Barter smoke PASS: physical orchard, E menu, real finite exchange, packs and NPC retreat");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(fishingSmoke)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Fishing smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Fishing smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750};
@@ -6391,14 +6391,14 @@ namespace Greywood
                 for(int i=0;i<135&&bait.ForestFishingWork;i++)bait.Step(0,0,false,false,false,.05f);
                 Require(bait.bag.Count(Item.Fish)==1&&bait.FishRemaining==1,"same actual fish quota with bait");
                 Debug.Log("Fishing smoke PASS: actual E cast, rod and float, raw fish icon and prefab, cooking and finite stale bait");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(railYard)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Rail yard smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Rail yard smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750,Done=true};
@@ -6430,14 +6430,14 @@ namespace Greywood
                 yield return Capture("RailFieldLead",.18f);
                 Show(ScreenMode.Play);Stand(0,0);Require(g.TurnInFieldLead()&&g.locker.Count(Item.Fuel)==2,"return report paid once");
                 Debug.Log("Rail yard smoke PASS: rolling stock, red/green signal, finite reserve and fifth journal outing");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(residentGrowth)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Resident development smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Resident development smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=6,Z=0,CameraX=6,CameraZ=0,Open=true,scares=false,minutes=750,silence=999};
@@ -6465,14 +6465,14 @@ namespace Greywood
                 Show(ScreenMode.Camp);section=3;SelectMember(1);
                 yield return Capture("ResidentRecoveredRoster",.22f);
                 Debug.Log("Resident development smoke PASS: learned trade, physical rest return, closed-door wait and job resumption");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(skills)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Player skills smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Player skills smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750,Done=true};
@@ -6494,14 +6494,14 @@ namespace Greywood
                 Require(g.GatherMultiplier<1&&g.CareBonus==1&&g.WorkshopMultiplier>1,"three practical benefits active");
                 skillsOpen=false;yield return Capture("PlayerSkillsEquipment",.15f);
                 Debug.Log("Player skills smoke PASS: real skill gains, practical benefits, and survivor Skills tab");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(foxglove)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Foxglove smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Foxglove smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=0,Z=0,scares=false,silence=999,minutes=750,Done=true};
@@ -6534,14 +6534,14 @@ namespace Greywood
                 yield return Capture("FoxgloveJournal",.18f);
                 Show(ScreenMode.Play);Stand(0,0);Require(g.TurnInFieldLead()&&g.locker.Count(Item.Cell)==2,"reward on return");
                 Debug.Log("Foxglove smoke PASS: new campsite art, rain tarp, locked supplies and fourth journal excursion");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(urbanInfected)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Urban infected smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Urban infected smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=true,silence=999,minutes=750};
@@ -6568,14 +6568,14 @@ namespace Greywood
                 yield return Capture("ListenerOutlook",.18f);
                 Require(GameObject.Find("Listener dark hood")!=null&&GameObject.Find("Listener faded eye wrap")!=null,"listener outfit present");
                 Debug.Log("Urban infected smoke PASS: actual ward patient and detention listener silhouettes, existing armored officer");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(forestGoods)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Forest goods smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Forest goods smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=750};
@@ -6628,14 +6628,14 @@ namespace Greywood
                 Show(ScreenMode.Map);ZoomChart(9);pan=new Vector2(-ForestBerries.Nodes[0].x,ForestBerries.Nodes[0].z)*chartScale;
                 yield return Capture("ForestKnownBerryPatchMap",.16f);
                 Debug.Log("Forest goods smoke PASS: actual E gathering, changing plant props, boards, pond jug and map");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(alarms)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Alarm smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Alarm smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{scares=false,silence=999,minutes=740};
@@ -6669,14 +6669,14 @@ namespace Greywood
                 Require(!g.AlarmLive(p)&&p.state.spent,"second release cannot restart isolated alarm");
                 At(p);yield return Capture("PoliceAlarmIsolated");
                 Debug.Log("Security alarms smoke PASS: two local beacons, breaker choice and permanent isolation");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(wounds)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Wounds smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Wounds smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=46.5f,Z=32,CameraX=46.5f,CameraZ=32,day=1,minutes=750,
@@ -6696,14 +6696,14 @@ namespace Greywood
                 yield return Capture("WoundsAfterCare",.15f);
                 Show(ScreenMode.Record);yield return Capture("WoundsAfterRecord",.30f);
                 Debug.Log("Wounds smoke PASS: field HUD, survivor record, infirmary cost and recovery");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(crows)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Crow smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Crow smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var a=CrowRoosts.All[0];
@@ -6733,14 +6733,14 @@ namespace Greywood
                 Require(g.CrowFlight(2)>2.4f,"gun sound scatters hospital flock");
                 yield return Capture("HospitalCrowFlight",.38f);
                 Debug.Log("Crow smoke PASS: actual forest and hospital flocks, flight, and audio cues");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(crewSalvage)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Crew salvage smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Crew salvage smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=6,Z=1,CameraX=6,CameraZ=1,minutes=700,Open=true,scares=false,silence=999};
@@ -6761,14 +6761,14 @@ namespace Greywood
                 Require(p.salvageLoad==0&&g.locker.Count(Item.Parts)==4&&g.locker.Count(Item.Wood)==1,"back at camp with finite loot");
                 yield return Capture("CrewScavengerDelivered",.12f);
                 Debug.Log("Crew salvage smoke PASS: supply map, physical pickup, cargo roster, return and delivery");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(weather)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Weather smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Weather smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=450,scares=false,silence=999};
@@ -6788,14 +6788,14 @@ namespace Greywood
                 Require(g.DryAtHearth(s)=="Dried and warmed up"&&g.wetness<18&&g.chill<20,"dry and warm by the camp stove");
                 yield return Capture("StoveAfterDrying");
                 Debug.Log("Weather smoke PASS: rain exposure, tarp cover, and camp stove drying");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(companion)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Companion smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Companion smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=8,Z=20,CameraX=8,CameraZ=20,Open=true,minutes=746,scares=false,silence=999};
@@ -6814,14 +6814,14 @@ namespace Greywood
                 yield return Capture("CompanionLaneClear",.20f);
                 Require(p.ammo==4 && target.hp<100,"shoots once when the lane clears");
                 Debug.Log("Companion smoke PASS: hold and fire when the survivor clears the lane");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(roadside)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Roadside smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Roadside smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=-90,Z=49,CameraX=-90,CameraZ=49,day=1,minutes=450,scares=true,silence=999};
@@ -6843,14 +6843,14 @@ namespace Greywood
                 Require(!g.DuskWatchClattering&&g.DuskWatchSupplies,"muffling leaves the battery stash intact");
                 yield return Capture("LastLightQuiet");
                 Debug.Log("Roadside smoke PASS: rainy turnout, dusk chime, lighting and muffling interaction");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(distraction)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Scrap distraction smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Scrap distraction smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{X=-96,Z=60,CameraX=-96,CameraZ=60,minutes=760,scares=false,silence=999};
@@ -6876,14 +6876,14 @@ namespace Greywood
                     "infected heard the impact instead of the thrower: flight="+g.scrapFlight+" intent="+decoy.intent+" target="+decoy.tx+","+decoy.tz+" landing="+g.scrapToX+","+g.scrapToZ);
                 yield return Capture("ScrapDistraction",.05f);
                 Debug.Log("Distraction smoke PASS: Y throws one scrap; infected investigate the landing");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(fieldBehavior)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Field behavior smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Field behavior smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{minutes=744,scares=false,silence=999,Done=true,Open=true};
@@ -6913,14 +6913,14 @@ namespace Greywood
                 for(int n=0;n<110;n++){search.Think(.05f,false);sweep|=e.sweepProbe>0;}
                 Require(sweep&&e.intent==Intent.Idle,"sweep checked and disengaged");
                 Debug.Log("Field behavior smoke PASS: journal, map, return reward, infected sighting and local search");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(reedwater)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Reedwater smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Reedwater smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{minutes=747,scares=false,silence=999,fate=772};
@@ -6956,14 +6956,14 @@ namespace Greywood
                 Require(GameObject.Find("Bramble canvas pack")!=null&&GameObject.Find("Wader waterproof hood")!=null&&
                     GameObject.Find("Caller orange hard hat")!=null,"three infected silhouettes");
                 Debug.Log("Reedwater smoke PASS: forest, pond, map, ranger cabin and three infected appearances");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(expansion)
             {
                 void Require(bool valid,string check)
                 {
                     if(valid)return;
-                    Debug.LogError("Expansion smoke failed: "+check);inRun=false;Application.Quit(1);
+                    Debug.LogError("Expansion smoke failed: "+check);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(check);
                 }
                 var g=new Expedition{minutes=731,scares=false,silence=999,fate=823};
@@ -7087,14 +7087,14 @@ namespace Greywood
                 Spawn(bunker);Use(Get(bunker,Parcel.BunkerSeal),"Release");Use(Get(bunker,Parcel.BunkerRecord),"Inspect");
                 Require(g.bunkerReport,"underground shelter record");yield return Capture("CordonBunker");
                 Debug.Log("Expansion smoke PASS: cinema, cemetery crypt, airport, zoo and research zone");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(station)
             {
                 void Require(bool valid,string check)
                 {
                     if(valid)return;
-                    Debug.LogError("Fire station smoke failed: "+check);inRun=false;Application.Quit(1);
+                    Debug.LogError("Fire station smoke failed: "+check);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(check);
                 }
                 var g=new Expedition{minutes=710,scares=false,silence=1000};
@@ -7156,14 +7156,14 @@ namespace Greywood
                 yield return Capture("FireEngine");
                 Require(rigs.ContainsKey(engine),"engine model");
                 Require(g.Board(engine),"engine board");
-                inRun=false;Debug.Log("Fire station smoke PASS: suppression, tower, firefighter and engine");Application.Quit();yield break;
+                inRun=false;Debug.Log("Fire station smoke PASS: suppression, tower, firefighter and engine");RequestOrderlyExit();yield break;
             }
             if(police)
             {
                 void Require(bool ok,string what)
                 {
                     if(ok)return;
-                    Debug.LogError("Police smoke failed: "+what);inRun=false;Application.Quit(1);
+                    Debug.LogError("Police smoke failed: "+what);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(what);
                 }
                 var g=new Expedition{minutes=735,scares=false,silence=1000,fate=731};
@@ -7203,14 +7203,14 @@ namespace Greywood
                 Require(GameObject.Find("Officer helmet")!=null,"officer model");
                 Require(chunks.TryGetValue(site.id,out var piece) && piece.parcel==floor,"detention floor streamed");
                 Debug.Log("Police smoke PASS: exterior, detention, broadcast and armored officer");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(campus)
             {
                 void Require(bool valid,string check)
                 {
                     if(valid)return;
-                    Debug.LogError("Campus smoke failed: "+check);inRun=false;Application.Quit(1);
+                    Debug.LogError("Campus smoke failed: "+check);inRun=false;RequestOrderlyExit(1);
                     throw new System.InvalidOperationException(check);
                 }
                 var g=new Expedition{X=8,Z=10,CameraX=8,CameraZ=10,minutes=720,scares=false};
@@ -7327,7 +7327,7 @@ namespace Greywood
                 yield return Visit(62,0,10,"Yard");
                 yield return Visit(63,0,13,"Garage");
                 Debug.Log("Campus smoke PASS: three campuses, articulated falls, detached sections and culling");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             if(roadTest)
             {
@@ -7358,7 +7358,7 @@ namespace Greywood
                         height=Mathf.Max(height,v.heave);mask|=route.enemies[0].wheels;
                     }
                     RenderTexture.ReleaseTemporary(target);Destroy(scaled);Time.captureFramerate=0;
-                    Debug.Log($"Replay wheel mask {mask} height {height}");inRun=false;Application.Quit();yield break;
+                    Debug.Log($"Replay wheel mask {mask} height {height}");inRun=false;RequestOrderlyExit();yield break;
                 }
                 yield return Capture("Sedan");
                 InspectCar(route.fleet[0]);yield return Capture("Inspection");Show(ScreenMode.Play);
@@ -7404,7 +7404,7 @@ namespace Greywood
                 game.minutes=1340;yield return KeyTap(Key.E);yield return new WaitForSecondsRealtime(.95f);
                 yield return KeyTap(Key.R);yield return KeyTap(Key.F);yield return Capture("LowBeam");
                 Debug.Log($"Road night {game.driver} {suv.running} {suv.lights}");
-                inRun=false;Application.Quit();yield break;
+                inRun=false;RequestOrderlyExit();yield break;
             }
             yield return Capture("Title");
             Show(ScreenMode.New);yield return Capture("Setup");
@@ -7473,7 +7473,7 @@ namespace Greywood
             game.selectedCamp=0;game.camp.raw=0;game.X=game.CameraX=-1.3f;game.Z=game.CameraZ=-6;game.Refresh(true);
             yield return new WaitForSecondsRealtime(.52f);
             yield return Capture("WaterDuty");
-            inRun=false;Application.Quit();
+            inRun=false;RequestOrderlyExit();
         }
     }
 }

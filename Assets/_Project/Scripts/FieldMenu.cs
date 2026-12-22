@@ -55,7 +55,7 @@ namespace Greywood
                     if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
                     if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
                     if(Button(x,630,361,"Credits"))Show(ScreenMode.Credits);
-                    if(!Mobile && Button(x,687,361,"Exit game"))Application.Quit();
+                    if(!Mobile && Button(x,687,361,"Exit game"))RequestOrderlyExit();
                 }
                 else if(mode==ScreenMode.Death)
                 {
