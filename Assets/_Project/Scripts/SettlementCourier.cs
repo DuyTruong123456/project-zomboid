@@ -202,7 +202,7 @@ namespace Greywood
             RecallRun(p);LogEntry(p.Name+" recalled to the origin with any undelivered cargo");return "Courier recalled";
         }
         bool CourierThreat(float x,float z,float radius)=>enemies.Exists(e=>e.hp>0&&!e.zooHealthy&&e.level==0&&Distance(e.x,e.z,x,z)<radius);
-        void CourierArrive(Resident p)
+        void CourierArrive(Resident p,bool local=false)
         {
             var r=p.courier;int last=r.route.Length/2-1;
             if(p.Gap(r.X,r.Z)>.75f)return;
@@ -214,7 +214,7 @@ namespace Greywood
             string cargo=CourierCargo(p);
             if(r.HasCargo&&!CourierStore(b).Add((Item)r.item,r.amount))
             {p.activity="Receiver locker full • holding "+cargo;return;}
-            if(!r.returning&&r.HasCargo){CourierCommunityAidDelivered(b,(Item)r.item,r.amount);ObserveIrisDelivery(p,b,(Item)r.item,r.amount);}
+            if(!r.returning&&r.HasCargo){CourierCommunityAidDelivered(b,(Item)r.item,r.amount);ObserveIrisDelivery(p,b,(Item)r.item,r.amount);if(local)ObserveIrisHandover(p,b,(Item)r.item,r.amount);}
             r.amount=0;
             if(r.returning)
             {
@@ -231,7 +231,7 @@ namespace Greywood
             if(!r.returning&&(p.hp<40||p.bleedRate>1||p.hunger>=85||p.thirst>=85||p.fatigue>=90))RecallRun(p);
             p.activity=CourierLabel(p);
             if(p.Gap(r.X,r.Z)>.65f)Walk(p,r.X,r.Z,dt,.42f);
-            CourierArrive(p);
+            CourierArrive(p,true);
         }
         bool RejoinCourierSegment(Resident p,float budget,out float x,out float z)
         {

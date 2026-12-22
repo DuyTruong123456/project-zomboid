@@ -1471,6 +1471,15 @@ namespace Greywood
                     Require(g.FileIrisExit()=="Iris’s exit route filed"&&g.MissionSkillPoints==pts&&g.AuditIris.loads==loads,"genuine historical report no free rewards");
                     yield return Capture("IrisFrontDoorsHistorical",.12f);Require(SaveSlots.Write(path,g),"actual historical save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.FileIrisExit()=="Iris’s exit route already filed","durable terminal history");
+                    IrisHandoverChecks.Observe(g);Require(g.IrisHandoverActive,"actual fourth local handover, remote excluded");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.IrisHandoverRow,"actual fourth Chronicle opened by witnessed delivery");
+                    prefs.vi=false;yield return Capture("IrisFourthHandoverEN",.12f);prefs.vi=true;yield return Capture("IrisFourthHandoverVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fourth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.IrisHandoverActive&&copy.irisHandoverAmount==1&&copy.tracking==Expedition.IrisHandoverTracking,"actual local fourth receipt saved");
+                    IrisHandoverChecks.AtIris(g);Require(g.IrisHandoverCanFile&&g.FileIrisHandover()=="Road handover filed","actual fourth local Iris filing");
+                    yield return Capture("IrisFourthHandoverFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.IrisHandoverDiscovered&&!copy.IrisHandoverActive&&copy.FileIrisHandover()=="Road handover already filed","actual durable fourth report");
+
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Iris exit smoke PASS: original rescue/audit, actual delivered cargo and returned Iris, genuine follow footsteps through both original doors, safe report and durable bilingual history");inRun=false;Application.Quit();yield break;
             }

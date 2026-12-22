@@ -2,6 +2,13 @@ using Greywood;
 using NUnit.Framework;
 public sealed class IrisExitTests
 {
+    [Test] public void FourthWitnessedHandoverRejectsLegacyAndLocalizes()
+    {
+        var old=new Expedition{tracking=Expedition.IrisHandoverTracking,irisHandoverAt=700,irisHandoverCourier=0,irisHandoverAmount=1};
+        old.RestoreIrisHandover();Assert.False(old.IrisHandoverDiscovered);Assert.Zero(old.tracking);Assert.False(old.TrackIrisHandover());
+        foreach(string k in new[]{"A road for everyone","Road handover filed","Road handover unfinished","File road handover"})
+        {Assert.AreEqual(k,FieldLocalization.Translate(k,false));Assert.AreNotEqual(k,FieldLocalization.Translate(k,true));}
+    }
     [Test] public void OldSaveAndRemoteIrisCannotGrantRoute()
     {
         var g=new Expedition();g.RestoreIrisExit();Assert.False(g.IrisExitDiscovered);Assert.False(g.TrackIrisExit());Assert.False(g.IrisExitCanFile);

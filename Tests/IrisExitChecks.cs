@@ -46,6 +46,11 @@ public static class IrisExitChecks
         var g=Prepare();Route(g);int pts=g.MissionSkillPoints,loads=g.AuditIris.loads;
         Need(g.FileIrisExit()=="Iris’s exit route filed"&&g.MissionSkillPoints==pts&&g.AuditIris.loads==loads&&g.tracking==0,"genuine local report no bonus");
         g.RestoreIrisExit();Need(g.irisExitStatus==Expedition.IrisExitFiled&&g.FileIrisExit()=="Iris’s exit route already filed","durable history");
+        IrisHandoverChecks.Observe(g);pts=g.MissionSkillPoints;
+        Need(g.IrisHandoverCanFile&&g.FileIrisHandover()=="Road handover filed"&&g.MissionSkillPoints==pts&&g.tracking==0,"actual local fourth report and no duplicate bonus");
+        g.RestoreIrisHandover();Need(g.IrisHandoverDiscovered&&!g.IrisHandoverActive&&g.FileIrisHandover()=="Road handover already filed","durable historical fourth");
+        Console.WriteLine("Iris a road for everyone: actual remote delivery excluded, real local paid delivery observed, local Iris report and no extra stock passed");
+
         var lost=Prepare();lost.AuditIris.hp=0;lost.Progress();Need(lost.irisExitStatus==Expedition.IrisExitLost&&!lost.IrisExitActive&&lost.tracking==0,"death before filing records loss");
         Console.WriteLine("Iris exit walk: original audit and actual courier then genuine named Follow, real partner movement through Outfitters shutter and public doors, safe exterior report and no extra stock or reward passed");
     }

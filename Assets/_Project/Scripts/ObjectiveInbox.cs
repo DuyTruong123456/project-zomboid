@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow, MorganLunch, GardenDrought, ColdChain, NoaWild, EliGrid, CalderWeather, MorganReading, MaraField }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow, MorganLunch, GardenDrought, ColdChain, NoaWild, EliGrid, CalderWeather, MorganReading, MaraField, IrisHandover }
     public enum ObjectiveInboxFilter { All, Story, Calls, Reports }
     public readonly struct ObjectiveInboxEntry
     {
@@ -19,7 +19,7 @@ namespace Greywood
         public static string FilterLabel(ObjectiveInboxFilter filter)=>filter switch {ObjectiveInboxFilter.Story=>"Story tasks",ObjectiveInboxFilter.Calls=>"Relief calls",ObjectiveInboxFilter.Reports=>"Field reports",_=>"All objectives"};
         public static ObjectiveInboxFilter Category(ObjectiveInboxKind kind)=>kind switch
         {
-            ObjectiveInboxKind.Campaign or ObjectiveInboxKind.Personal or ObjectiveInboxKind.Epilogue or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge or ObjectiveInboxKind.NoaWaystation or ObjectiveInboxKind.CalderStation or ObjectiveInboxKind.InezRoute or ObjectiveInboxKind.NoaWinter or ObjectiveInboxKind.EliWeather or ObjectiveInboxKind.NoaWild or ObjectiveInboxKind.EliGrid or ObjectiveInboxKind.CalderWeather or ObjectiveInboxKind.MorganReading or ObjectiveInboxKind.MaraField=>ObjectiveInboxFilter.Story,
+            ObjectiveInboxKind.Campaign or ObjectiveInboxKind.Personal or ObjectiveInboxKind.Epilogue or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge or ObjectiveInboxKind.NoaWaystation or ObjectiveInboxKind.CalderStation or ObjectiveInboxKind.InezRoute or ObjectiveInboxKind.NoaWinter or ObjectiveInboxKind.EliWeather or ObjectiveInboxKind.NoaWild or ObjectiveInboxKind.EliGrid or ObjectiveInboxKind.CalderWeather or ObjectiveInboxKind.MorganReading or ObjectiveInboxKind.MaraField or ObjectiveInboxKind.IrisHandover=>ObjectiveInboxFilter.Story,
             ObjectiveInboxKind.Medical or ObjectiveInboxKind.Courier or ObjectiveInboxKind.Storm or ObjectiveInboxKind.Community or ObjectiveInboxKind.Pump or ObjectiveInboxKind.Raid or ObjectiveInboxKind.Flight or ObjectiveInboxKind.GardenDrought or ObjectiveInboxKind.ColdChain=>ObjectiveInboxFilter.Calls,
             _=>ObjectiveInboxFilter.Reports
         };
@@ -85,6 +85,7 @@ namespace Greywood
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.FortMission,"Fort Ashfall evacuation records",g.FortMissionLabel,Tracked(Expedition.FortMissionTracking),selection:20));
             if(g.HenReportActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.HenReport,"Rowan's orchard meal",g.HenReportLabel,Tracked(Expedition.HenReportTracking),selection:21));
+            if(g.IrisHandoverActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.IrisHandover,"A road for everyone",g.IrisHandoverLabel,Tracked(Expedition.IrisHandoverTracking),selection:g.IrisHandoverRow));
             if(g.MaraFieldActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MaraField,"Away from the ward",g.MaraFieldLabel,Tracked(Expedition.MaraFieldTracking),selection:g.MaraFieldRow));
             if(g.MorganReadingActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MorganReading,"The school lives on",g.MorganReadingLabel,Tracked(Expedition.MorganReadingTracking),selection:g.MorganReadingRow));
             if(g.CalderWeatherActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.CalderWeather,"Before the next storm",g.CalderWeatherLabel,Tracked(Expedition.CalderWeatherTracking),selection:g.CalderWeatherRow));
