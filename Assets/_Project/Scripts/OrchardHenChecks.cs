@@ -65,6 +65,22 @@ namespace Greywood
             Need(g.SkillXP(PlayerSkill.Husbandry)==20&&g.SkillDaily(PlayerSkill.Husbandry)==5&&g.TalentRank(PlayerSkill.Husbandry)==0,"separate bounded legacy-safe practice");
             g.startClimate=0;g.day=1;Need(g.HenLayingRate==1,"summer no bonus yield");
         }
+        public static void HenAlarmChecks()
+        {
+            var g=At();int clucks=0,alarms=0;float sx=0,sz=0;bool cluckPeck=false;
+            g.Sound=(key,x,z)=>{if(key=="henCluck"){clucks++;cluckPeck=g.henPecking&&Math.Abs(x-g.henX)<.001f&&Math.Abs(z-g.henZ)<.001f;}if(key=="henAlarm"){alarms++;sx=x;sz=z;}};
+            for(int i=0;i<110;i++)g.Step(0,0,false,false,false,.05f);
+            Need(clucks==1&&alarms==0&&cluckPeck,$"real relaxed daytime cluck is bounded: {clucks}/{alarms}/{cluckPeck}");
+            var threat=new Infected(9938,g.henX-2.7f,g.henZ){level=1,stagger=99};g.enemies.Add(threat);
+            g.Step(0,0,false,false,false,.05f);Need(!g.HenAlert&&alarms==0,"other floor cannot alarm animal");
+            threat.level=0;threat.x=OrchardHen.X-2.8f;threat.z=OrchardHen.Z+.58f;
+            float vx=g.henX,vz=g.henZ;g.Step(0,0,false,false,false,.05f);
+            Need(g.HenAlert&&alarms==1&&Math.Abs(sx-vx)<.001f&&Math.Abs(sz-vz)<.001f,"actual alarm at animal position");
+            for(int i=0;i<48;i++)g.Step(0,0,false,false,false,.05f);
+            Need(g.HenAtRoost&&!g.henPecking&&alarms==1,"real threat causes bounded physical retreat and no repeated alarm spam");
+            g.enemies.Clear();for(int i=0;i<80;i++)g.Step(0,0,false,false,false,.05f);
+            Need(!g.HenAlert&&!g.HenAtRoost&&alarms==1,"actual threat removal allows normal foraging again");
+        }
         public static void Run()
         {
             var g=At();int apples=g.bag.Count(Item.Apple),water=g.bag.Count(Item.Water),wood=g.bag.Count(Item.Wood);
@@ -109,7 +125,7 @@ namespace Greywood
             var a=At();var b=At();a.henFeed=a.henWater=b.henFeed=b.henWater=1440;
             a.Advance(1210);for(int i=0;i<242;i++)b.Advance(5);
             Need(a.henEggs==b.henEggs&&Math.Abs(a.henProgress-b.henProgress)<.01f&&Math.Abs(a.henWater-b.henWater)<.01f,"time skip and short clocks agree");
-            SeasonalRoost();Husbandry();
+            SeasonalRoost();Husbandry();HenAlarmChecks();
             Console.WriteLine("Orchard hen: actual fenced movement, reachable E care, finite apple/water, timed capped eggs, fresh cooked meal, no repeat, cancellation/danger/full pack/restore/time skip passed");
         }
     }

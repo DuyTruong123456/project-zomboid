@@ -25,9 +25,11 @@ namespace Greywood
         public int henEggs;
         [NonSerialized] public float henFacingX=0,henFacingZ=1;
         [NonSerialized] public bool henPecking;
+        [NonSerialized] float henAlarmTime,henCallCooldown;
+        public bool HenAlert=>henAlarmTime>0;
         public float HenLayingRate=>HenRate(day);
         float HenRate(int d)=>1-(.24f-.04f*SkillRank(PlayerSkill.Husbandry))*CountySeasons.ColdLoad(CalendarDay(d));
-        public bool HenSeeksRoost=>Raining||minutes<330||minutes>=1320;
+        public bool HenSeeksRoost=>HenAlert||Raining||minutes<330||minutes>=1320;
         public bool HenAtRoost=>Distance(henX,henZ,OrchardHen.RoostX,OrchardHen.RoostZ)<.12f;
         public bool HenCaredFor=>henFeed>0&&henWater>0;
         public bool HenActionBusy=>ForestBusy&&OrchardHen.Task(forestTask);
@@ -68,6 +70,19 @@ namespace Greywood
         void HenStep(float dt)
         {
             if(dt<=0||level!=0||Range(OrchardHen.X,OrchardHen.Z)>24)return;
+            // A wire fence blocks movement but not sight. Only a nearby
+            // actual visible infected actor frightens this one existing hen.
+            bool alarmBefore=HenAlert;
+            henAlarmTime=Math.Max(0,henAlarmTime-dt);henCallCooldown=Math.Max(0,henCallCooldown-dt);
+            foreach(var threat in enemies)
+                if(threat.hp>0&&threat.level==0&&!threat.wildDeer&&!threat.zooHealthy&&!threat.Hidden&&
+                   Distance(henX,henZ,threat.x,threat.z)<4.5f&&Clear(henX,henZ,threat.x,threat.z))
+                {henAlarmTime=2.4f;break;}
+            if(HenAlert&&(!alarmBefore||henCallCooldown<=0))
+            {
+                if(Range(henX,henZ)<15)Sound?.Invoke("henAlarm",henX,henZ);
+                henCallCooldown=5;
+            }
             // Stable physical spot choice, no random/wildlife or enemy changes.
             int phase=(int)(MealNow/12)%5;
             float tx=OrchardHen.X,tz=OrchardHen.Z;
@@ -82,9 +97,11 @@ namespace Greywood
             }
             float dx=tx-henX,dz=tz-henZ,d=Distance(0,0,dx,dz);
             henPecking=d<.09f&&!HenSeeksRoost;
+            if(henPecking&&henCallCooldown<=0&&Range(henX,henZ)<15)
+            {Sound?.Invoke("henCluck",henX,henZ);henCallCooldown=8.5f;}
             if(d<.09f)return;
             henFacingX=dx/d;henFacingZ=dz/d;
-            float k=Math.Min(d,dt*.63f);
+            float k=Math.Min(d,dt*(HenAlert?1.15f:.63f));
             float x=henX+henFacingX*k,z=henZ+henFacingZ*k;
             if(OrchardHen.InPen(x,z)&&Free(x,z)){henX=x;henZ=z;}
         }

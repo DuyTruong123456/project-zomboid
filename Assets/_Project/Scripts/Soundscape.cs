@@ -64,7 +64,7 @@ namespace Greywood
             Make("stepIndoor",.15f,140,.46f,8);
             Make("stepBoardwalk",.19f,79,.35f,5); Make("splash",.19f,147,.92f,5); Make("gun",.55f,118,.8f,9);
             Make("rifle",.68f,83,.87f,7);Make("pulse",.94f,360,.38f,3);
-            Make("chime",.94f,687,.11f,3.2f);MakeCrowCall();
+            Make("chime",.94f,687,.11f,3.2f);MakeCrowCall();MakeHenCall(false);MakeHenCall(true);
             Make("door",.46f,66,.38f,6); Make("swing",.23f,170,.85f,5); Make("clatter",.52f,410,.79f,6);
             Make("coldCough",.42f,137,.86f,5);
             Make("bite",.41f,108,.45f,4); Make("hit",.25f,79,.7f,7);
@@ -202,6 +202,26 @@ namespace Greywood
             }
             var clip=AudioClip.Create("crow",data.Length,1,rate,false);clip.SetData(data,0);clips["crow"]=clip;
         }
+        // Two distinct original, short synthesized animal calls. The
+        // actual animal supplies its position and status; no ambient loop.
+        void MakeHenCall(bool alarm)
+        {
+            const int rate=22050;
+            int count=alarm?5:2;float gap=alarm?.145f:.24f,length=alarm?.112f:.13f;
+            var data=new float[(int)(rate*(count*gap+.06f))];var rng=new System.Random(alarm?578:412);
+            float phase=0;
+            for(int i=0;i<data.Length;i++)
+            {
+                float t=i/(float)rate;int syllable=(int)(t/gap);float local=t-syllable*gap;
+                if(syllable>=count||local>=length)continue;
+                float u=local/length,frequency=(alarm?880:570)+(alarm?320:175)*Mathf.Sin(Mathf.PI*u)-100*u+syllable*(alarm?28:-24);
+                phase+=2*Mathf.PI*frequency/rate;
+                float env=Mathf.Pow(Mathf.Sin(Mathf.PI*u),.72f)*(1-.31f*u);
+                data[i]=env*(.36f*Mathf.Sin(phase)+.20f*Mathf.Sin(phase*2.02f)+.10f*Mathf.Sin(phase*3.1f)+.11f*((float)rng.NextDouble()*2-1));
+            }
+            string key=alarm?"henAlarm":"henCluck";var clip=AudioClip.Create(key,data.Length,1,rate,false);clip.SetData(data,0);clips[key]=clip;
+        }
+        public AudioClip HenClip(bool alarm)=>clips[alarm?"henAlarm":"henCluck"];
         // Distinct seamless, deterministic loops, synthesized once rather than streaming or allocating per frame.
         void MakeEnvironment()
         {
@@ -287,7 +307,7 @@ namespace Greywood
             var voice=pool[next++%pool.Length];
             voice.transform.position=new Vector3(x,1,z);
             voice.clip=clips[key];
-            voice.spatialBlend=Spatial?.93f:0;voice.volume=Volume*Effects*(run.Clear(x,z,run.X,run.Z)?1:.38f)*(key.StartsWith("step")?.18f:key=="splash"?.31f:key=="crow"?.39f:.72f);
+            voice.spatialBlend=Spatial?.93f:0;voice.volume=Volume*Effects*(run.Clear(x,z,run.X,run.Z)?1:.38f)*(key.StartsWith("step")?.18f:key=="splash"?.31f:key=="crow"?.39f:key=="henCluck"?.22f:key=="henAlarm"?.36f:.72f);
             voice.Play();
         }
         public void Tick(bool paused,bool active=true)

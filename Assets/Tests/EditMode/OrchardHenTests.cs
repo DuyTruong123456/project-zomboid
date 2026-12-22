@@ -18,6 +18,7 @@ public sealed class OrchardHenTests
         finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
         var legacy=JsonUtility.FromJson<Expedition>("{\"day\":1}");Assert.Zero(legacy.SkillXP(PlayerSkill.Husbandry));
     }
+    [Test] public void ActualAmbientAndThreatCalls()=>OrchardHenChecks.HenAlarmChecks();
     [Test] public void ExistingSaveAndPaidCare()
     {
         var g=new Expedition{henFeed=700,henWater=600,henProgress=450,henEggs=1,henX=OrchardHen.X+.2f};

@@ -2790,7 +2790,8 @@ namespace Greywood
                 Present();yield return null;
                 Require(g.HenAtRoost&&!g.henPecking&&GameObject.Find("Hen roost rain cover")!=null,"actual hen shelters inside rendered lean-to");
                 yield return Capture("OrchardHenNightRoost",.12f);
-                OrchardHenChecks.SeasonalRoost();OrchardHenChecks.Husbandry();
+                OrchardHenChecks.SeasonalRoost();OrchardHenChecks.Husbandry();OrchardHenChecks.HenAlarmChecks();
+                Require(sounds.HenClip(true).length>sounds.HenClip(false).length,"actual distinct bounded status sound assets");
                 Require(g.SkillXP(PlayerSkill.Husbandry)==2,"actual timed care awards independent practice");
                 Show(ScreenMode.Play);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;
                 practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Husbandry;yield return null;yield return Capture("HusbandryPracticeEN",.12f);

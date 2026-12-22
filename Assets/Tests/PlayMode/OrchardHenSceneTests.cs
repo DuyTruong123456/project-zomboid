@@ -44,6 +44,15 @@ public sealed class OrchardHenSceneTests
         present.Invoke(controller,null);yield return null;
         Assert.True(g.HenAtRoost);Assert.False(g.henPecking);
         Assert.Less(Vector3.Distance(bird.transform.position,new Vector3(OrchardHen.RoostX,0,OrchardHen.RoostZ)),.13f);
+        var sound=(Soundscape)typeof(GameBootstrapper).GetField("sounds",Private).GetValue(controller);
+        var calm=sound.HenClip(false);var alarm=sound.HenClip(true);
+        Assert.NotNull(calm);Assert.NotNull(alarm);Assert.AreNotSame(calm,alarm);Assert.Greater(alarm.length,calm.length);
+        foreach(var clip in new[]{calm,alarm})
+        {
+            float[] samples=new float[clip.samples];Assert.True(clip.GetData(samples,0));float peak=0;
+            foreach(float v in samples)peak=Mathf.Max(peak,Mathf.Abs(v));
+            Assert.That(peak,Is.InRange(.1f,.9f));
+        }
         LogAssert.NoUnexpectedReceived();
     }
 }
