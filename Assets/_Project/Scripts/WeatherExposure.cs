@@ -78,6 +78,52 @@ namespace Greywood
             if(!SafeWasher(o)||!o.house.Power)return "Laundry interrupted";
             CleanGrime(100);wetness=Math.Max(wetness,20);return "Machine wash complete";
         }
+        public const string ClearWindowGlassAction="Clear sharp glass • 1 cloth";
+        [NonSerialized] float sharpCrossingCooldown;
+        // Original ordinary ground-floor windows only. Story sites, upper
+        // level openings and intact/boarded passages retain their old rules.
+        public static bool SharpWindow(Fitting o)=>o?.house!=null&&o.kind==Fixture.Window&&o.label==null&&
+            o.house.Level==0&&ResidentialIdentity.LayoutEligible(o.house)&&FacadeConditionPlanner.Passage(o)&&
+            o.state.broken&&!o.state.glassCleared&&!o.state.boarded&&!o.state.removed;
+        bool SafeGlassAccess(Fitting o)=>SharpWindow(o)&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&!HandsBusy&&!Combat&&
+            ByKey(o.house.id)==o.house&&o.house.items.Contains(o)&&level==o.house.Level&&Range(o.X,o.Z)<=1.8f&&
+            Clear(X,Z,o.X,o.Z)&&!enemies.Exists(e=>e.hp>0&&!BabyPassive(e)&&!e.zooHealthy&&e.level==level&&Range(e.x,e.z)<4);
+        public string ClearWindowGlass(Fitting o)
+        {
+            if(!SharpWindow(o))return "No sharp glass left";
+            if(!SafeGlassAccess(o))return "Approach the broken window safely";
+            if(!bag.Take(Item.Cloth))return "Need one cloth";
+            Noise(o.X,o.Z,6,"glass");Advance(3);
+            if(!SafeGlassAccess(o))return "Glass clearing interrupted";
+            o.state.glassCleared=true;Changed(o);Refresh(true);return "Sharp glass cleared";
+        }
+        public static bool CrossesWindowPlane(Fitting o,float ax,float az,float bx,float bz)
+        {
+            if(!SharpWindow(o))return false;
+            var bounds=o.Bounds;bool horizontal=bounds.w>bounds.d;
+            float a=horizontal?az-o.Z:ax-o.X,b=horizontal?bz-o.Z:bx-o.X;
+            if(!(a<0&&b>=0||a>0&&b<=0)||Math.Abs(a-b)<.000001f)return false;
+            float t=a/(a-b),along=horizontal?ax+(bx-ax)*t-o.X:az+(bz-az)*t-o.Z;
+            return Math.Abs(along)<(horizontal?bounds.w:bounds.d)*.5f-.12f;
+        }
+        void WindowRunContact(float ax,float az,bool fast,float dt)
+        {
+            sharpCrossingCooldown=Math.Max(0,sharpCrossingCooldown-dt);
+            if(!fast||dt<=0||sharpCrossingCooldown>0||level!=0||Math.Abs(ax-X)+Math.Abs(az-Z)<.0001f)return;
+            foreach(var w in local)if(CrossesWindowPlane(w,ax,az,X,Z))
+            {
+                // Fictional small cut from actual accepted fast movement,
+                // not a repeated stationary/blocked collision. Slow deliberate
+                // crossing remains a viable choice without any free or forced item.
+                float protection=GarmentProtection(2),amount=4+3*(1-protection);
+                NormalizeWoundRegions();float before=woundLoad;
+                woundLoad=Math.Min(100,woundLoad+amount);legWound+=woundLoad-before;NormalizeWoundRegions();dressing=0;
+                health=Math.Max(0,health-2-2*(1-protection));
+                if(protection<.65f)bleeding=Math.Min(3,bleeding+1);
+                WearGarment(2,3);StressFromActualWound(amount);damageFlash=Math.Max(damageFlash,.18f);
+                sharpCrossingCooldown=1;Noise(w.X,w.Z,7,"glass");Tell("Sharp glass cut your leg");break;
+            }
+        }
         void CleanGrime(float amount)
         {
             playerGrime=ValidPercent(playerGrime-amount);mudBootSteps=0;mudBootUntil=0;

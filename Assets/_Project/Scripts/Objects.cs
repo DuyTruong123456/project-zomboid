@@ -70,6 +70,7 @@ namespace Greywood
             if(Passage && s.boarded) {yield return "Unboard";if(s.barricadeIntegrity<100)yield return "Reinforce";yield break;}
             if(s.broken)
             {
+                if(Expedition.SharpWindow(this))yield return Expedition.ClearWindowGlassAction;
                 yield return "Repair";
                 if(Passage) yield return "Board";
                 yield break;
@@ -397,8 +398,8 @@ namespace Greywood
                 case "Board":if(Busy(o.Bounds)){Tell("Step back first");return;}if(!bag.Take(Item.Wood)){Need("a plank");return;}s.boarded=true;s.barricadeIntegrity=100;ObserveCalderStationBoard(o);Noise(o.X,o.Z,12,"knock");break;
                 case "Unboard":if(s.barricadeIntegrity>=50&&!bag.Add(Item.Wood)){Tell("Pack full");return;}s.boarded=false;break;
                 case "Reinforce":if(!bag.Take(Item.Wood)){Need("a plank");return;}s.barricadeIntegrity=Math.Min(100,s.barricadeIntegrity+50);ObserveCalderStationBoard(o);Noise(o.X,o.Z,12,"knock");break;
-                case "Break":s.broken=true;s.locked=false;if(o.Passage)s.condition=0;Noise(o.X,o.Z,18,"glass");break;
-                case "Repair":if(o.Passage && Busy(o.Bounds))return;if(!bag.Take(Item.Parts)){Need("scrap");return;}s.broken=false;if(o.Passage)s.condition=100;break;
+                case "Break":s.broken=true;s.glassCleared=false;s.locked=false;if(o.Passage)s.condition=0;Noise(o.X,o.Z,18,"glass");break;
+                case "Repair":if(o.Passage && Busy(o.Bounds))return;if(!bag.Take(Item.Parts)){Need("scrap");return;}s.broken=false;s.glassCleared=false;if(o.Passage)s.condition=100;break;
                 case "Refuel":if(!bag.Take(Item.Fuel)){Need("fuel");return;}int priorFuel=s.fuel;s.fuel+=3;ObserveEliShiftFuel(o);ObserveEliBackupFuel(o,priorFuel);break;
                 case "Switch off":s.on=false;break;
                 case "Switch on":
@@ -431,6 +432,7 @@ namespace Greywood
                     bag.Take(Item.Food);Advance(cookMinutes);GainCookingPractice();Noise(o.X,o.Z,5,"knock");break;
                 case "Recover bathwater":Tell(RecoverBathWater(o));return;
                 case CleanClothesAction:Tell(CleanClothes(o));return;
+                case ClearWindowGlassAction:Tell(ClearWindowGlass(o));return;
                 case SalvageWasherClothAction:Tell(RecoverWasherCloth(o));return;
                 case MachineWashAction:Tell(MachineWash(o));return;
                 case "Wash":Tell(TakeShower(o));return;

@@ -99,6 +99,7 @@ namespace Greywood
             float surveyOldX=X,surveyOldZ=Z;
             if(CanMove(X+vx*dt,Z)) X+=vx*dt;
             if(CanMove(X,Z+vz*dt)) Z+=vz*dt;
+            WindowRunContact(surveyOldX,surveyOldZ,fast,dt);
             Footstep(surveyOldX,surveyOldZ,dt,magnitude,fast,crouch);
             FitnessPractice(surveyOldX,surveyOldZ,fast);
             PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);MoodWalk(surveyOldX,surveyOldZ);ObserveInezWalk(surveyOldX,surveyOldZ);ObserveAlderTrailWalk(surveyOldX,surveyOldZ);ObserveNoaWinterWalk(surveyOldX,surveyOldZ);ObserveNoaWildWalk(surveyOldX,surveyOldZ);ObserveNoaTraceWalk(surveyOldX,surveyOldZ);

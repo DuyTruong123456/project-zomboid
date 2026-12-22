@@ -327,7 +327,7 @@ namespace Greywood
             if(scuffed&&!rig.boardAttempted){rig.boardAttempted=true;rig.boardScuff=CracksOnPanel(p,true);}
             if(rig.cracks!=null&&rig.cracks.root.gameObject.activeSelf!=cracked)rig.cracks.root.gameObject.SetActive(cracked);
             if(rig.boardScuff!=null&&rig.boardScuff.root.gameObject.activeSelf!=scuffed)rig.boardScuff.root.gameObject.SetActive(scuffed);
-            bool broken=look.visible&&look.broken;
+            bool broken=look.visible&&look.broken&&!(p.o.kind==Fixture.Window&&p.o.state.glassCleared);
             if(broken&&rig.remnant==null)rig.remnant=BrokenOpening(p);
             if(rig.remnant!=null)
             {

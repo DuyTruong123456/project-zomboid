@@ -27,8 +27,64 @@ namespace Greywood
             }
             throw new Exception("No reachable authored paired curtain/window fixture");
         }
+        static void BrokenGlassChecks()
+        {
+            var g=new Expedition{scares=false,silence=999,minutes=800,Open=true};
+            Need(g.EnableResidentialIdentity(),"actual ordinary glass layout");
+            Fitting window=null;
+            foreach(var home in g.parcels)
+            {
+                var w=home.Find(Fixture.Window);
+                if(w==null||w.Bounds.w<=w.Bounds.d||!ResidentialIdentity.LayoutEligible(home)||
+                    !FacadeConditionPlanner.Passage(w)||home.Level!=0)continue;
+                w.state.broken=true;g.X=g.CameraX=w.X;g.Z=g.CameraZ=w.Z-1.12f;g.Refresh(true);
+                bool pass=Expedition.SharpWindow(w)&&home.Contains(g.X,g.Z)&&!g.obstacles.Exists(b=>b.Overlaps(w.X,w.Z-1.12f)||b.Overlaps(w.X,w.Z+1.12f))&&
+                    g.Clear(w.X,w.Z-1.12f,w.X,w.Z+1.12f,movement:true,padding:.29f);
+                w.state.broken=false;
+                if(!pass)continue;
+                window=w;break;
+            }
+            Need(window!=null,"real reachable ground-floor ordinary window");
+            g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            g.Act(window,"Break");Need(Expedition.SharpWindow(window)&&!window.Solid,"actual broken sharp window remains passable");
+            float before=g.health;for(int f=0;f<35&&g.Z<window.Z+.42f;f++)g.Step(.707107f,.707107f,false,true,false,.05f);
+            Need(g.Z>window.Z+.35f&&g.health==before&&g.bleeding==0,"actual cautious physical crossing avoids glass injury");
+            g.X=g.CameraX=window.X;g.Z=g.CameraZ=window.Z-1.12f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Energy=1;
+            for(int f=0;f<30&&g.Z<window.Z+.42f;f++)g.Step(.707107f,.707107f,true,false,false,.05f);
+            Need(g.Z>window.Z+.35f&&g.health<before&&g.bleeding>0&&g.legWound>0,"actual accepted sprint crossing causes minor nonbite leg wound");
+            float wounded=g.legWound,pausedAt=g.MealNow;float bleedAfterCut=g.bleeding;
+            for(int n=0;n<30;n++){g.enemies.Clear();g.Step(0,0,false,false,false,.05f);}
+            // The existing wound clock correctly increases untreated bleeding
+            // wounds as game minutes pass; no *new* glass cut may occur.
+            float existingWoundGrowth=(g.MealNow-pausedAt)*(.115f+.02f*Math.Min(3,bleedAfterCut)+(g.wetness>=60?.075f:0));
+            Need(g.bleeding==bleedAfterCut&&g.legWound<=wounded+existingWoundGrowth+.025f,
+                "stationary time permits original wound progression but never repeats crossing cuts");
+            while(g.bag.Take(Item.Cloth)){}
+            Need(g.ClearWindowGlass(window)=="Need one cloth"&&!window.state.glassCleared,"no cost-free clear");
+            Need(g.bag.Add(Item.Cloth),"actual one cloth supply");float clearStart=g.MealNow;
+            g.Act(window,Expedition.ClearWindowGlassAction);
+            Need(window.state.glassCleared&&!window.Solid&&g.bag.Count(Item.Cloth)==0&&g.MealNow-clearStart>=2.99f,"actual paid safe clearing preserves passage");
+            Need(!Expedition.SharpWindow(window)&&g.ClearWindowGlass(window)=="No sharp glass left","no repeated clear");
+            // Reset only the disposable test's injury after verifying it,
+            // then perform the same actual crossing at full sprint.
+            g.health=100;g.bleeding=0;g.woundLoad=g.legWound=g.upperWound=0;
+            g.X=g.CameraX=window.X;g.Z=g.CameraZ=window.Z-1.12f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Energy=1;
+            for(int f=0;f<30&&g.Z<window.Z+.42f;f++)g.Step(.707107f,.707107f,true,false,false,.05f);
+            Need(g.Z>window.Z+.35f&&g.health==100&&g.bleeding==0,"same physical cleared window permits safe fast crossing");
+            var restored=new Expedition{residentialLayoutVersion=ResidentialIdentity.Version,scares=false};restored.changes.Add(window.state);
+            Need(restored.RestoreCounty(),"actual existing saved window state compatible");
+            var saved=restored.ByKey(window.house.id).items.Find(f=>f.id==window.id);
+            Need(saved.state.glassCleared&&saved.state.broken&&!Expedition.SharpWindow(saved),"actual persisted clear flag");
+            // Step away from the broken aperture before repair.
+            g.X=g.CameraX=window.X;g.Z=g.CameraZ=window.Z+1.05f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            Need(g.bag.Add(Item.Parts),"actual repair scrap");g.Act(window,"Repair");
+            Need(!window.state.broken&&!window.state.glassCleared,"original repair resets cleared damage state");
+            g.Act(window,"Break");Need(Expedition.SharpWindow(window),"actual later fresh break has new sharp glass");
+            Console.WriteLine("Broken window contact: actual ordinary "+window.house.name+" fixture "+window.id+", slow and fast crossings, paid clearing, no repeated injury, save and repair/rebreak passed");
+        }
         public static void Run()
         {
+            BrokenGlassChecks();
             var g=WindowScene(out var w,out var c,out var e);
             Need(g.Clear(g.X,g.Z,e.x,e.z)&&g.Clear(g.X,g.Z,e.x,e.z,movement:true),"closed curtain is neither physical nor acoustic obstacle");
             Need(g.CurtainScreened(g.X,g.Z,e.x,e.z)&&!g.VisualClear(g.X,g.Z,e.x,e.z)&&!g.VisualClear(e.x,e.z,g.X,g.Z),"reciprocal visual screen intersects actual aperture");

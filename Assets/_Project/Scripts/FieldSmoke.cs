@@ -5395,8 +5395,23 @@ namespace Greywood
                 Require(w.state.boarded&&prop.board.gameObject.activeSelf&&rig.boardTier==3&&rig.panelTier==2,"real board independent wear");
                 g.Act(w,"Unboard");Present();yield return null;Require(!w.state.boarded&&!prop.board.gameObject.activeSelf,"real unboard clears board");
                 g.Act(w,"Break");Present();yield return Capture("FacadeWindowBroken",.12f);Require(w.state.broken&&!w.Solid&&!prop.model.gameObject.activeSelf&&rig.remnant!=null&&rig.remnant.root.gameObject.activeSelf&&!rig.remnant.root.GetComponent<Collider>(),"real broken frame visible and nonblocking");
-                var remnant=rig.remnant.root;g.bag.Add(Item.Parts);int scrap=g.bag.Count(Item.Parts);g.Act(w,"Repair");Present();yield return Capture("FacadeWindowRepaired",.12f);
-                Require(!w.state.broken&&w.state.condition==100&&g.bag.Count(Item.Parts)==scrap-1&&!remnant.gameObject.activeSelf&&rig.panelTier==0,"actual repair restores view and consumes scrap");
+                var remnant=rig.remnant.root;
+                // Real Dale window 1902, as in the physical model regression.
+                g.Energy=1;float beforeGlassHealth=g.health;
+                for(int frame=0;frame<30&&g.Z<w.Z+.42f;frame++){g.Step(.707107f,.707107f,true,false,false,.05f);g.enemies.Clear();Present();yield return null;}
+                Require(g.Z>w.Z+.35f&&g.health<beforeGlassHealth&&g.legWound>0&&g.bleeding>0,"actual accepted sprint through Dale window causes minor lower-body cut");
+                yield return Capture("FacadeWindowSprintCut",.12f);
+                g.Consume(Item.Bandage);
+                for(int frame=0;frame<30;frame++){g.Step(0,0,false,false,false,.05f);g.enemies.Clear();Present();yield return null;}
+                Stand(w.X,w.Z-1.02f);
+                Require(Expedition.SharpWindow(w)&&g.bag.Add(Item.Cloth),"actual ordinary sharp glass and paid clearing supply");
+                float beforeClearing=g.MealNow;int clothBeforeClear=g.bag.Count(Item.Cloth);
+                g.Act(w,Expedition.ClearWindowGlassAction);Present();yield return null;
+                Require(w.state.glassCleared&&!w.Solid&&g.bag.Count(Item.Cloth)==clothBeforeClear-1&&
+                    g.MealNow-beforeClearing>=2.99f&&!remnant.gameObject.activeSelf,"actual glass clearing spends cloth/time and hides only the existing remnant");
+                yield return Capture("FacadeWindowGlassCleared",.12f);
+                g.bag.Add(Item.Parts);int scrap=g.bag.Count(Item.Parts);g.Act(w,"Repair");Present();yield return Capture("FacadeWindowRepaired",.12f);
+                Require(!w.state.broken&&!w.state.glassCleared&&w.state.condition==100&&g.bag.Count(Item.Parts)==scrap-1&&!remnant.gameObject.activeSelf&&rig.panelTier==0,"actual repair restores view and consumes scrap");
                 int savedDay=g.day;float savedMinute=g.minutes;g.day=CountySeasonChecks.FrostDay();g.minutes=325;if(w.state.open)g.Act(w,"Close");Present();yield return null;
                 Require(rig.frost!=null&&rig.frost.root.gameObject.activeSelf&&rig.frost.root.parent==prop.model&&rig.frost.root.GetComponent<Collider>()==null,"actual real closed pane has frost edges");
                 zoom=3.1f;yield return Capture("AshActualFrostedPane",.12f);g.minutes=740;Present();yield return null;
