@@ -32,7 +32,8 @@ namespace Greywood
                 TextSign("REGENT   /   CINEMA",0,3.32f,-h.d-.16f,6.6f,0x712c43,true);
                 Add(0,2.62f,-h.d-.64f,6.2f,.18f,1.27f,0x592536,true);
                 for(int i=-5;i<=5;i++)Add(i*.49f,2.48f,-h.d-1.19f,.118f,.10f,.12f,0xe6aa54,true);
-                Add(0,1.62f,h.d-.19f,7.3f,2.05f,.14f,0x612f48);
+                var surround=Rent("CinemaScreenSurround",group.position+new Vector3(0,.60f,h.d-.19f));
+                c.models.Add(surround);c.indoor.Add(surround);
                 c.stageScreen=Add(0,1.67f,h.d-.268f,6.75f,1.69f,.035f,0x928473).GetComponent<Renderer>();
                 Add(0,.05f,h.d-1.07f,6.8f,.115f,1.08f,0x492939);
                 for(int a=-1;a<=1;a+=2)Add(a*.72f,.08f,h.Divider-h.z+3,.062f,.015f,4.91f,0xd9aa6b);
@@ -40,8 +41,6 @@ namespace Greywood
             else if(h.id==Parcel.ProjectionBooth)
             {
                 TextSign("FINAL SCREENING",-2.08f,2.30f,h.Divider-h.z-.15f,3.95f,0x692e3e,false);
-                Add(2.24f,1.36f,h.Divider-h.z+.17f,1.07f,.53f,.29f,0x332336);
-                Add(2.24f,1.4f,h.Divider-h.z-.05f,.25f,.24f,.46f,0x837974);
             }
             else if(h.id==Parcel.Graveyard)
             {

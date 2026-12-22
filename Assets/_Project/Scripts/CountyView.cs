@@ -86,6 +86,9 @@ namespace Greywood
             public BasinFlowRig basinFlow;
             public Transform bathWater;
             public Transform fortDressing,schoolDressing,alderPaper;
+            public Renderer cinemaLens;
+            public int cinemaLensIndex;
+            public bool? cinemaLensPower;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -136,6 +139,7 @@ namespace Greywood
             foreach(var p in c.props)
             {
                 ReleaseFortInterior(p);ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
+                if(p.cinemaLens)p.cinemaLens.SetPropertyBlock(null,p.cinemaLensIndex);
                 if(p.alderPaper)Destroy(p.alderPaper.gameObject);if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -423,6 +427,8 @@ namespace Greywood
                 PoliceInteriorAppearance.PublicReception(o)?"PoliceReceptionDesk":
                 FireStationAppearance.TurnoutLocker(o)?"FireTurnoutLocker":
                 FireStationAppearance.HoseRack(o)?"FireHoseRack":
+                CinemaAppearance.Seat(o)?"CinemaAuditoriumSeat":
+                CinemaAppearance.Projector(o)?"CinemaProjector":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 o.house.id==Parcel.FireStation&&o.kind==Fixture.Door?"FirePublicDoor":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
@@ -432,6 +438,13 @@ namespace Greywood
                 MedicalCampusAppearance.TheatreCase(o)?"medical_box":Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
+            if(CinemaAppearance.Projector(o))
+                foreach(var rr in p.model.GetComponentsInChildren<Renderer>(true))
+                {
+                    var mats=rr.sharedMaterials;
+                    for(int j=0;j<mats.Length;j++)
+                        if(mats[j].name=="CinemaLens"){p.cinemaLens=rr;p.cinemaLensIndex=j;}
+                }
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero);
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
@@ -495,7 +508,20 @@ namespace Greywood
             if(f==Fixture.Radio)pos.y+=.05f;
             if(f==Fixture.Bin)m.localScale=Vector3.one*.55f;
 
-            if(f==Fixture.Computer)m.localScale=Vector3.one*.62f;
+            if(CinemaAppearance.Projector(o))
+            {
+                q=Quaternion.Euler(0,CinemaAppearance.ProjectorYaw(o),0);m.localScale=Vector3.one*.85f;
+                bool live=o.house.Power&&game.cinemaProjection;
+                if(p.cinemaLens&&p.cinemaLensPower!=live)
+                {
+                    p.cinemaLensPower=live;var block=new MaterialPropertyBlock();
+                    p.cinemaLens.GetPropertyBlock(block,p.cinemaLensIndex);
+                    block.SetColor("_BaseColor",live?Tint(0xabcfd0):Tint(0x32464c));
+                    block.SetColor("_EmissionColor",live?new Color(.22f,.38f,.42f):Color.black);
+                    p.cinemaLens.SetPropertyBlock(block,p.cinemaLensIndex);
+                }
+            }
+            else if(f==Fixture.Computer)m.localScale=Vector3.one*.62f;
             if(f==Fixture.Freezer)m.localScale=new Vector3(1,.6f,1);
             if(f==Fixture.Clock)m.localScale=Vector3.one*.85f;
 

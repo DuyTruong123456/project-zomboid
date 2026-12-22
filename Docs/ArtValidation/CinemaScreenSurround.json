@@ -1,0 +1,255 @@
+{
+  "asset": "CinemaScreenSurround",
+  "units": "metres",
+  "dims": [
+    7.300000190734863,
+    0.22600000351667404,
+    2.049999952316284
+  ],
+  "minimum": [
+    -3.6500000953674316,
+    -0.11300000548362732,
+    0.0
+  ],
+  "maximum": [
+    3.6500000953674316,
+    0.11299999803304672,
+    2.049999952316284
+  ],
+  "triangles": 3456,
+  "triangle_budget": 3900,
+  "materials": [
+    "CinemaCurtain",
+    "CinemaShell"
+  ],
+  "parts": [
+    {
+      "name": "Fabric covered vertical surround",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Fabric covered vertical surround.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Screen surround horizontal",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Screen surround horizontal.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Valance fold",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.004",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.005",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.006",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.007",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.008",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.009",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.010",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.011",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.012",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.013",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.014",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.015",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.016",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.017",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.018",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Valance fold.019",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold.004",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold.005",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold.006",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Side fabric fold.007",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "0ca523b879dca27e5c06b2a8ea0b74d4bab2b5073c7b466d3cddc07d010dc6e1",
+  "fbx_bytes": 69628
+}

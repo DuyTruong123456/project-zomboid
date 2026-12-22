@@ -6876,10 +6876,14 @@ namespace Greywood
                 Require(GameObject.Find("REGENT   /   CINEMA")!=null,"cinema marquee");
                 Use(Get(film,Parcel.CinemaLedger),"Inspect");
                 Use(booth.Find(Fixture.Panel),"Switch on");Use(Get(booth,Parcel.CinemaControl),"Inspect");
+                Present();yield return null;yield return null;
+                Require(chunks.TryGetValue(film.id,out var boothChunk)&&boothChunk.parcel==booth&&boothChunk.props.Exists(p=>CinemaAppearance.Projector(p.o)&&p.model.name=="CinemaProjector.0"&&p.cinemaLensPower==true&&p.cinemaLens),"actual powered projector lens on original control fixture");
+                yield return Capture("CinemaActualProjector",.12f);
                 Spawn(film);Use(Get(film,Parcel.ScreenGate),"Release");
                 Require(g.cinemaProjection && !Get(film,Parcel.ScreenGate).Solid,"cinema release");
                 Stand(film,film.x,film.z+1.6f);yield return Capture("CinemaAuditorium");
                 Require(chunks.TryGetValue(film.id,out var screen) && screen.stageScreen!=null && screen.stageScreen.sharedMaterial.IsKeywordEnabled("_EMISSION"),"powered cinema screen");
+                Require(screen.models.Exists(t=>t.name=="CinemaScreenSurround.0")&&screen.props.FindAll(p=>CinemaAppearance.Seat(p.o)).Count==18&&screen.props.FindAll(p=>CinemaAppearance.Seat(p.o)).TrueForAll(p=>p.model.name=="CinemaAuditoriumSeat.0"&&p.o.yaw==0),"actual real upholstered auditorium chairs facing original powered screen");
 
                 var grave=g.ByKey(Parcel.Graveyard);var vault=grave.above;
                 Stand(grave,grave.x,grave.z-grave.d-1.4f);yield return Capture("CemeteryExterior");

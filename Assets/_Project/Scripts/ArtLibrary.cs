@@ -151,6 +151,12 @@ namespace Greywood
                 case "FireInteriorPaint":map="plastered_wall_02";color=0xcac7b8;gloss=.17f;break;
                 case "FireServiceFloor":map="concrete_pavement_02";color=0x898e85;gloss=.14f;break;
                 case "FireTrainingFloor":map="medical_vinyl_sheet";color=0xd3cdb8;gloss=.27f;break;
+                case "CinemaFabric":map="denim_fabric";color=0x8c3e50;gloss=.13f;break;
+                case "CinemaCurtain":map="denim_fabric";color=0x642b41;gloss=.08f;break;
+                case "CinemaShell":map=null;color=0x3b303a;gloss=.26f;break;
+                case "CinemaSteel":map=null;color=0x8e9495;gloss=.45f;metal=.56f;break;
+                case "CinemaRubber":map=null;color=0x302d30;gloss=.13f;break;
+                case "CinemaLens":map=null;color=0x37525b;gloss=.71f;glow=new Color(.001f,.002f,.002f);break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;

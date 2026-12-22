@@ -1,0 +1,257 @@
+{
+  "asset": "CinemaProjector",
+  "units": "metres",
+  "dims": [
+    0.5959999859333038,
+    0.5174999833106995,
+    0.3734999895095825
+  ],
+  "minimum": [
+    -0.29499998688697815,
+    -0.25874999165534973,
+    0.0
+  ],
+  "maximum": [
+    0.3009999990463257,
+    0.25874999165534973,
+    0.3734999895095825
+  ],
+  "triangles": 1632,
+  "triangle_budget": 2600,
+  "materials": [
+    "CinemaLens",
+    "CinemaRubber",
+    "CinemaShell",
+    "CinemaSteel"
+  ],
+  "parts": [
+    {
+      "name": "Projector casing",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Equipment foot",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Equipment foot.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Equipment foot.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Equipment foot.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Frontal lens surround",
+      "triangles": 108,
+      "materials": [
+        "CinemaSteel"
+      ]
+    },
+    {
+      "name": "Lens bezel",
+      "triangles": 60,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Recessed projection glass",
+      "triangles": 60,
+      "materials": [
+        "CinemaLens"
+      ]
+    },
+    {
+      "name": "Blank control face",
+      "triangles": 108,
+      "materials": [
+        "CinemaSteel"
+      ]
+    },
+    {
+      "name": "Small closed button",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Small closed button.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Small closed button.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Small closed button.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.001",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.002",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.003",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.004",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.005",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.006",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.007",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.008",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.009",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.010",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.011",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.012",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.013",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.014",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.015",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.016",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Cooling grille.017",
+      "triangles": 12,
+      "materials": [
+        "CinemaRubber"
+      ]
+    },
+    {
+      "name": "Carry recess",
+      "triangles": 108,
+      "materials": [
+        "CinemaRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "8e06a909d5244699bc36a43e9fa9dff8c0511a2cafeace207547b06b3124b7a8",
+  "fbx_bytes": 44796
+}

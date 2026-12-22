@@ -69,7 +69,7 @@ namespace Greywood
                 Put(Fixture.Freezer,-w+.68f,-d+1.65f,"Concessions freezer",Item.Ration,3,yaw:90);
                 Put(Fixture.Cupboard,-w+.68f,-d+3.12f,"Concessions counter",Item.Water,4,yaw:90);
                 for(int row=0;row<3;row++)foreach(int side in new[]{-1,1})for(int seat=0;seat<3;seat++)
-                    Put(Fixture.Chair,side*(1.55f+1.18f*seat),border+1.52f+row*1.38f,"Auditorium seat",yaw:180);
+                    Put(Fixture.Chair,side*(1.55f+1.18f*seat),border+1.52f+row*1.38f,"Auditorium seat",yaw:0);
                 Put(Fixture.Case,-w+.88f,d-.72f,"Stage supplies",Item.Torch,1);
                 Put(Fixture.Medicine,w-.82f,d-.72f,"Usher first aid",Item.Bandage,3);
             }
@@ -138,6 +138,12 @@ namespace Greywood
                 Put(Fixture.Box,w-.76f,d-.89f,"Observer cache",Item.Water,3);
             }
         }
+    }
+    public static class CinemaAppearance
+    {
+        public static bool Seat(Fitting f)=>f?.house?.id==Parcel.Cinema&&f.kind==Fixture.Chair&&f.label=="Auditorium seat";
+        public static bool Projector(Fitting f)=>f?.house?.id==Parcel.ProjectionBooth&&f.kind==Fixture.Computer&&f.label==Parcel.CinemaControl;
+        public static float ProjectorYaw(Fitting f)=>(float)(Math.Atan2(f.house.x-f.X,f.house.z+f.house.d-f.Z)*180/Math.PI);
     }
     public sealed partial class Expedition
     {
