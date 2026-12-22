@@ -6680,8 +6680,8 @@ namespace Greywood
                 yield return KeyUntil(Key.E,()=>g.ForestBusy);
                 Require(g.ForestBusy&&g.ForestWaterWork,"actual pond draw starts");
                 yield return Capture("PondWaterGathering",.24f);
-                yield return new WaitForSecondsRealtime(3.0f);
-                Require(g.camp.jug==4&&g.bag.Count(Item.Water)==1,"four litres raw, no clean inventory water created");
+                yield return WaitObserved(()=>!g.ForestBusy,15,"pond raw water gathering");
+                Require(!g.ForestBusy&&g.camp.jug==4&&g.bag.Count(Item.Water)==1,"completed actual four litres raw, no clean inventory water created");
                 yield return Capture("PondWaterCollected",.10f);
                 Show(ScreenMode.Map);ZoomChart(9);pan=new Vector2(-Reedwater.X,Reedwater.Z)*chartScale;
                 yield return Capture("ForestResourcesMap",.14f);
