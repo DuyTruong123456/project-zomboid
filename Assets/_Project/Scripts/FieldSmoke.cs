@@ -3986,8 +3986,18 @@ namespace Greywood
                 Require(target.hp<beforeHealth&&target.z>startZ&&target.stagger>0&&lastVisibleImpactKind==CombatImpactKind.Melee&&ActiveCombatDrops>0&&ActiveCombatSurfaceMarks>0&&
                     lastVisibleImpactPoint.y>Footing(hitRun.X,hitRun.Z).y+.30f,"actual directional melee contact and blood droplets anchored at animated actor");
                 yield return Capture("ActualMeleeContactBlood",.04f);
-                target.stagger=99;yield return new WaitForSecondsRealtime(.68f);Present();
-                Require(ActiveCombatStains>0&&ActiveCombatStains<=CombatStainCapacity&&hitRun.bloodTraces.Count==0,"actual droplets land on visible free floor, no artificial player scent marks");
+                target.stagger=99;
+                // Real airborne contact effects advance in capped simulation
+                // timesteps. A fixed wall-clock .68 seconds can end before a
+                // torso-height droplet lands, especially on a loaded GPU.
+                // Wait for every actual particle to land or expire, not just
+                // its renderer visibility, retaining a strict real-time bound.
+                float landingDeadline=Time.realtimeSinceStartup+4f;
+                while(System.Array.Exists(combatDrops,d=>d!=null&&d.active)&&Time.realtimeSinceStartup<landingDeadline)
+                    yield return null;
+                Present();
+                Debug.Log("Melee landing: active="+System.Array.FindAll(combatDrops,d=>d!=null&&d.active).Length+" stains="+ActiveCombatStains+" traces="+hitRun.bloodTraces.Count);
+                Require(!System.Array.Exists(combatDrops,d=>d!=null&&d.active)&&ActiveCombatStains>0&&ActiveCombatStains<=CombatStainCapacity&&hitRun.bloodTraces.Count==0,"actual droplets land on visible free floor, no artificial player scent marks");
                 yield return Capture("ActualMeleeGroundStain",.08f);
                 hitRun.weaponDelay=0;target.stagger=0;beforeHealth=target.hp;int shots=hitRun.rounds;
                 hitRun.Attack(true,0,1,ZoneHit.Torso);Present();
@@ -3998,8 +4008,12 @@ namespace Greywood
                 Present();Require(bitRun.health<100&&bitRun.bleeding>0&&bitRun.damageFlash>0&&lastVisibleImpactKind==CombatImpactKind.PlayerBite&&ActiveCombatDrops>0&&ActiveCombatSurfaceMarks>0,
                     "actual accepted player bite, visible blood and injury feedback");
                 yield return Capture("ActualBiteContactBlood",.04f);
-                attacker.stagger=99;yield return new WaitForSecondsRealtime(.68f);Present();
-                Require(ActiveCombatStains>0,"actual bite blood reaches physical floor");
+                attacker.stagger=99;landingDeadline=Time.realtimeSinceStartup+4f;
+                while(System.Array.Exists(combatDrops,d=>d!=null&&d.active)&&Time.realtimeSinceStartup<landingDeadline)
+                    yield return null;
+                Present();
+                Debug.Log("Bite landing: active="+System.Array.FindAll(combatDrops,d=>d!=null&&d.active).Length+" stains="+ActiveCombatStains);
+                Require(!System.Array.Exists(combatDrops,d=>d!=null&&d.active)&&ActiveCombatStains>0,"actual bite blood reaches physical floor");
                 yield return Capture("ActualBiteGroundStain",.08f);
                 string impactPath=Path.Combine(output,"combat-contact-smoke-save.json");
                 try{Require(SaveSlots.Write(impactPath,bitRun),"actual synthetic injury save");var copy=SaveSlots.Read(impactPath);Require(copy!=null&&copy.combatImpacts.Count==0&&copy.bleeding==bitRun.bleeding&&Mathf.Abs(copy.health-bitRun.health)<.01f,"actual injury retained without stale transient effects replay");}
