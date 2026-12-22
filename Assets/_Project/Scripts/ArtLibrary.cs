@@ -297,9 +297,12 @@ namespace Greywood
                 case "BlackridgeLinen":map="medical_linen";color=0xc0b39a;gloss=.13f;break;
                 case "BlackridgeLaminate":map="old_wooden_floor_02";color=0xa18a66;gloss=.22f;break;
                 case "BlackridgeRubber":map=null;color=0x303a34;gloss=.14f;break;
-                case "WreckDark":map="rusty_painted_metal";color=0x504e47;gloss=.15f;metal=.22f;break;
-                case "WreckRust":map="rusty_painted_metal";color=0x895b42;gloss=.16f;metal=.18f;break;
-                case "WreckSteel":map="rusty_painted_metal";color=0x77796d;gloss=.24f;metal=.32f;break;
+                // Corroded underside: neutral steel and dark road-soiled
+                // floor, with the existing source normal but no red-painted
+                // albedo on every piece. Rust remains localized to edge trim.
+                case "WreckDark":map=null;color=0x4a5050;gloss=.19f;metal=.22f;break;
+                case "WreckRust":map="rusty_painted_metal";color=0x746f63;gloss=.16f;metal=.18f;break;
+                case "WreckSteel":map=null;color=0x838887;gloss=.32f;metal=.52f;break;
                 case "WreckDust":map="cracked_concrete_02";color=0x736d5c;gloss=.12f;break;
                 case "PublicLightSteel":map=null;color=0x79817d;gloss=.25f;break;
                 case "PublicLightShell":map=null;color=0xb9bbaa;gloss=.28f;break;
@@ -405,7 +408,7 @@ namespace Greywood
                 return tex;
             }
             var baseMap=Load(map);
-            var normal=map==null||key=="RoadVerges"?null:Load((key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?"denim_fabric_N":key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
+            var normal=key is "WreckDark" or "WreckSteel"?Load("rusty_painted_metal_N"):map==null||key=="RoadVerges"?null:Load((key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?"denim_fabric_N":key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
             if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
             int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
             if(!templates.TryGetValue(flags,out var template))
@@ -420,7 +423,7 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",(key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?.30f:key is "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key is "WreckDark" or "WreckSteel"?.27f:key=="WreckRust"?.45f:(key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?.30f:key is "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
             if(key is "BlackridgeCellFloor" or "BlackridgeIntakeFloor" or "FortUtilityFloor" or "FortAidFloor" or "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {

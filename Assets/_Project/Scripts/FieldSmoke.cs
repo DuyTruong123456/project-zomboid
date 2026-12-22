@@ -5003,6 +5003,20 @@ namespace Greywood
                     wreckRig.undercarriage.GetComponentsInChildren<Collider>(true).Length==0&&wreckRig.windowLook==WindowLook.Missing&&!wreckRig.glass.gameObject.activeSelf&&
                     wreckRig.wheel[VehicleWreckAppearance.MissingWheel(flip)].childCount==0&&
                     Quaternion.Angle(wreckRig.root.rotation,Quaternion.Euler(0,flip.yaw*Mathf.Rad2Deg,180))<.01f,"actual broken overturned shell, imported underside, missing wheel and original flipped orientation");
+                int missing=VehicleWreckAppearance.MissingWheel(flip);
+                Require(wreckRig.fittedWheel!=null&&wreckRig.fittedWheel[missing]==null&&
+                    System.Array.FindAll(wreckRig.fittedWheel,f=>f!=null).Length==3&&
+                    wreckRig.wheelMaterials[1].color==Enamel(0x575b56).color,"actual three recessed worn rims and still-empty damaged axle");
+                var steel=System.Array.Find(wreckRig.undercarriage.GetComponentsInChildren<Renderer>(true),ren=>
+                    System.Array.Exists(ren.sharedMaterials,m=>m.name=="WreckSteel"));
+                Require(steel!=null,"actual fitted neutral scraped steel material");
+                var steelFinish=System.Array.Find(steel.sharedMaterials,m=>m.name=="WreckSteel");
+                Require(steelFinish.GetFloat("_Metallic")>.5f&&steelFinish.GetTexture("_BumpMap")==Resources.Load<Texture2D>("Art/Maps/rusty_painted_metal_N")&&
+                    steelFinish.GetTexture("_BaseMap")!=Resources.Load<Texture2D>("Art/Maps/rusty_painted_metal")&&
+                    Mathf.Abs(steelFinish.color.r-steelFinish.color.g)<.1f&&Mathf.Abs(steelFinish.color.g-steelFinish.color.b)<.1f,"actual distinct neutral steel relief surface");
+                bool oldEconomy=economy;economy=!oldEconomy;UpdateFittedWheelQuality(wreckRig,flip.type);
+                Require(wreckRig.fittedWheel[missing]==null&&System.Array.TrueForAll(wreckRig.fittedWheel,f=>!f||f.sharedMesh==FittedWheelMesh(flip.type,economy)),"actual wreck quality change keeps missing wheel empty");
+                economy=oldEconomy;UpdateFittedWheelQuality(wreckRig,flip.type);
                 int savedFuel=flip.trunk.Count(Item.Fuel),savedBody=flip.parts[(int)CarPart.Body];
                 Require(flip.Ruined&&!VehicleConditionAppearance.Powered(flip)&&savedFuel==1&&savedBody==8,"actual authored wreck remains salvage-only with original stock");
                 zoom=3.6f;yield return Capture("ActualOverturnedBrokenCar",.16f);

@@ -81,14 +81,14 @@ namespace Greywood
             return fittedWheelMeshes[key]=mesh;
         }
 
-        void BuildFittedWheel(CarRig rig,int axle,int type,float side)
+        void BuildFittedWheel(CarRig rig,int axle,int type,float side,bool wreck=false)
         {
             var t=new GameObject("Fitted tire and recessed rim").transform;t.SetParent(rig.wheel[axle],false);
             if(side<0)t.localRotation=Quaternion.Euler(0,180,0);
             var f=t.gameObject.AddComponent<MeshFilter>();f.sharedMesh=FittedWheelMesh(type,economy);
             rig.fittedWheel??=new MeshFilter[4];rig.fittedWheel[axle]=f;rig.wheelEconomy=economy;
             var renderer=t.gameObject.AddComponent<MeshRenderer>();
-            rig.wheelMaterials??=new[]{Enamel(0x18191b),Enamel(type==0?0x92918a:0x7b8487)};
+            rig.wheelMaterials??=new[]{Enamel(wreck?0x282a28:0x18191b),Enamel(wreck?0x575b56:type==0?0x92918a:0x7b8487)};
             renderer.sharedMaterials=rig.wheelMaterials;
             renderer.shadowCastingMode=ShadowCastingMode.On;
         }
@@ -97,7 +97,7 @@ namespace Greywood
         {
             if(rig.fittedWheel==null||rig.wheelEconomy==economy)return;
             var mesh=FittedWheelMesh(type,economy);
-            foreach(var wheel in rig.fittedWheel)wheel.sharedMesh=mesh;
+            foreach(var wheel in rig.fittedWheel)if(wheel)wheel.sharedMesh=mesh;
             rig.wheelEconomy=economy;
         }
 

@@ -86,6 +86,9 @@ namespace Greywood
                 !VehicleWreckAppearance.IntactTrim(overturned)&&VehicleWreckAppearance.MissingWheel(authored.fleet[0])==-1,"working fleet retains all wheels and distinct trim");
             Need(overturned.trunk.Count(Item.Fuel)==fuelStock&&overturned.Spec.width==width&&overturned.Spec.length==length&&
                 overturned.parts[(int)CarPart.Body]==8&&!VehicleConditionAppearance.Powered(overturned),"visual helpers never change stock, bounds, or ruined usability");
+            Need(FittedWheelAppearance.SupportsOverturned(overturned)&&!FittedWheelAppearance.SupportsOverturned(burnt)&&
+                !FittedWheelAppearance.SupportsOverturned(crush)&&!FittedWheelAppearance.SupportsOverturned(authored.fleet[0])&&
+                !FittedWheelAppearance.SupportsOverturned(Expedition.StationEngine()),"fitted damaged wheel gate is overturned sedan/SUV only");
             Console.WriteLine("Wreck coachwork: existing overturned, burnt and crushed states give distinct visual profiles; actual fleet resources, physics and working wheels invariant");
             var wipers=Cabin(100);var windshield=wipers.Car;wipers.Ignition();
             Need(windshield.running&&WindshieldWiperAppearance.Sweep(windshield,wipers.Raining,true,false),"actual occupied rainy running vehicle can sweep");

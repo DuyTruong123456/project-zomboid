@@ -141,7 +141,8 @@ namespace Greywood
                 float sign=i%2*2-1,r=VehicleBodyAppearance.WheelRadius(car.type);
                 var wheel=rig.wheel[i]=Node("Axle",root,.839f*sign,r,i<2?1.28f:-1.28f);
                 if(VehicleWreckAppearance.MissingWheel(car)==i)continue;
-                if(FittedWheelAppearance.Supports(car)){BuildFittedWheel(rig,i,car.type,sign);continue;}
+                if(FittedWheelAppearance.Supports(car)||FittedWheelAppearance.SupportsOverturned(car))
+                {BuildFittedWheel(rig,i,car.type,sign,FittedWheelAppearance.SupportsOverturned(car));continue;}
                 Part(wheel,tire,0,0,0,2*r,.119f,2*r,0,true);
                 Part(wheel,burn?trim:steel,.127f*sign,0,0,r*1.28f,.012f,r*1.28f,0,true);
                 Part(wheel,trim,.143f*sign,0,0,r*.95f,.01f,r*.95f,0,true);

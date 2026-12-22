@@ -23,6 +23,9 @@ namespace Greywood
         // Preserve the sparse/altered original wheels on wrecks and the
         // separate authored fire apparatus, even after a chassis rebuild.
         public static bool Supports(Vehicle v)=>v!=null&&(v.type==0||v.type==1)&&!v.Ruined;
+        // Only the three surviving wheels on an actual overturned sedan/SUV
+        // receive the shared fitted profile, with a separate worn finish.
+        public static bool SupportsOverturned(Vehicle v)=>v!=null&&(v.type==0||v.type==1)&&v.wreck==Wreck.Overturned;
         public static int Segments(int type,bool economy)=>economy?12:type==0?24:28;
         public static int Spokes(int type)=>type==0?6:4;
     }
