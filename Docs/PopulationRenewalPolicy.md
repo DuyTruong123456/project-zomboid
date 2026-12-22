@@ -1,0 +1,4 @@
+# Sandbox infected renewal
+The requested three-game-day ordinary infected renewal remains the default for every new and legacy save. New sandbox runs can optionally select a seven-day cooldown or disable ordinary renewal through a compact cycling button beside the population heading (English/Vietnamese). The setting is persisted independently of density, character, start challenge and roaming seed. Unique mission actors are never regenerated, replacement remains off-camera with valid physical placement, and Baby remains nonattacking regardless of schedule. No extra actors, points, loot or changes to the existing triple population budget.
+
+Source model tests exercise the actual default, seven-day and disabled schedules through elapsed game time; the full model runner and Unity editor/player and test-source compilers pass. Native new-game toggle and save/reload are included in the scheduled challenge starts smoke (no claim of native pass yet).

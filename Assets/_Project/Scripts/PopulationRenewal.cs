@@ -15,6 +15,14 @@ namespace Greywood
         public const int RenewalMinutes=3*1440;
         const float SpawnDistance=28,MinActorSpacing=1.25f;
         public int populationRenewalVersion;
+        // Saved per expedition; zero is the original three-day rule, including
+        // every old save that lacks a renewal preference.
+        public int populationRenewalPolicy;
+        public const int RenewalPolicyCount=3;
+        public int RenewalPolicy=>populationRenewalPolicy>=0&&populationRenewalPolicy<RenewalPolicyCount?populationRenewalPolicy:0;
+        public int ConfiguredRenewalMinutes=>RenewalPolicy switch {1=>7*1440,2=>0,_=>RenewalMinutes};
+        public static string RenewalPolicyLabel(int index)=>index switch {1=>"Renewal: 7 days",2=>"Renewal: off",_=>"Renewal: 3 days"};
+
         public int[] supplementalPopulationSpent=new int[9];
         [NonSerialized] double nextRenewalAttempt;
         [NonSerialized] float populationSightDistance=SpawnDistance;
@@ -130,8 +138,9 @@ namespace Greywood
         }
         public void RecordAmbientDeath(Infected actor)
         {
-            if(actor==null||actor.hp>0||!MayRenew(actor)||actor.ambientRespawnDue>0)return;
-            actor.ambientRespawnDue=PopulationClock+RenewalMinutes;
+            int delay=ConfiguredRenewalMinutes;
+            if(delay<=0||actor==null||actor.hp>0||!MayRenew(actor)||actor.ambientRespawnDue>0)return;
+            actor.ambientRespawnDue=PopulationClock+delay;
             actor.ambientRespawnDistrict=County.Zone(actor.x,actor.z)+1;
         }
         Infected RenewedIdentity(Infected old,int district,float x,float z)
@@ -157,7 +166,7 @@ namespace Greywood
         }
         public int RenewAmbientPopulation()
         {
-            if(!ExpandedPopulation)return 0;
+            if(!ExpandedPopulation||ConfiguredRenewalMinutes<=0)return 0;
             double now=PopulationClock;
             // Begin conservative cooldown on unknown legacy corpses rather
             // than instantly renewing them at load.
@@ -177,7 +186,7 @@ namespace Greywood
         }
         void PopulationRenewalClock()
         {
-            if(!ExpandedPopulation)return;
+            if(!ExpandedPopulation||ConfiguredRenewalMinutes<=0)return;
             double now=PopulationClock;
             if(now<nextRenewalAttempt)return;
             nextRenewalAttempt=now+5;RenewAmbientPopulation();
@@ -185,6 +194,7 @@ namespace Greywood
         public void RestorePopulationRenewal()
         {
             if(populationRenewalVersion!=ExpandedPopulationVersion)populationRenewalVersion=0;
+            populationRenewalPolicy=RenewalPolicy;
             if(supplementalPopulationSpent==null||supplementalPopulationSpent.Length!=9)supplementalPopulationSpent=new int[9];
             for(int d=0;d<9;d++)
             {

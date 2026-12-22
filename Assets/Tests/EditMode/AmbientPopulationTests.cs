@@ -4,6 +4,21 @@ using UnityEngine;
 public sealed class AmbientPopulationTests
 {
     [Test] public void ActualDistrictBudgetsAndMigration()=>AmbientPopulationChecks.Run();
+    [Test] public void OptionalRenewalPolicyRoundTripsAndLegacyDefaults()
+    {
+        Assert.AreEqual(Expedition.RenewalMinutes,JsonUtility.FromJson<Expedition>("{}").ConfiguredRenewalMinutes);
+        foreach(int policy in new[]{0,1,2})
+        {
+            var g=AmbientPopulationChecks.Start(AmbientPopulation.Standard);g.populationRenewalPolicy=policy;g.EnablePopulationRenewal();
+            string path=System.IO.Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+            try
+            {
+                Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+                Assert.AreEqual(policy,copy.RenewalPolicy);Assert.AreEqual(g.ConfiguredRenewalMinutes,copy.ConfiguredRenewalMinutes);
+            }
+            finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
+        }
+    }
     [Test] public void ActualRoamingCodeAndDiscoveredActorsPersist()
     {
         var g=AmbientPopulationChecks.Start(AmbientPopulation.Crowded);g.roamingLayoutCode=123456;
