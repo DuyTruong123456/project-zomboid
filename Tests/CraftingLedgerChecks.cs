@@ -60,7 +60,7 @@ public static class CraftingLedgerChecks
     {
         var results=CraftingLedger.Search("cloth");Need(results.Exists(r=>r.Id==CraftRecipeId.Salve)&&results.Exists(r=>r.Id==CraftRecipeId.Dressing)&&results.Exists(r=>r.Id==CraftRecipeId.FishingRig),"search actual ingredient");
         Need(CraftingLedger.Search("bandage").Single().Id==CraftRecipeId.Dressing&&CraftingLedger.Search("raw jug").Single().Id==CraftRecipeId.TravelWater,"search output and special raw input");
-        Need(CraftingLedger.Search("   ").Count==9&&CraftingLedger.Pages(9)==3&&CraftingLedger.Search("not a recipe at all").Count==0,"browse and empty filter");
+        Need(CraftingLedger.Search("   ").Count==10&&CraftingLedger.Pages(10)==4&&CraftingLedger.Search("not a recipe at all").Count==0,"browse and empty filter");
         Need(CraftingLedger.Normalize("BĂNG GẠC")=="bang gac","accent independent search");
         string TranslatePreservation(string t)=>t switch {"Preserved fish meal"=>"Suất cá bảo quản","Preserved venison meal"=>"Suất thịt nai bảo quản",_=>t};
         Need(CraftingLedger.Search("suat ca bao quan",TranslatePreservation).Single().Id==CraftRecipeId.PreserveFish&&CraftingLedger.Search("suat thit nai bao quan",TranslatePreservation).Single().Id==CraftRecipeId.PreserveVenison,"short Vietnamese noun must not match unrelated English campfire tag");

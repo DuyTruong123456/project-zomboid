@@ -15,7 +15,7 @@ public sealed class CraftingLedgerTests
     {g.level=level;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);}
     [Test] public void EnglishAndAccentInsensitiveVietnameseSearchUseActualIngredientsAndOutputs()
     {
-        Assert.AreEqual(9,CraftingLedger.Search("").Count);Assert.AreEqual(3,CraftingLedger.Pages(9));
+        Assert.AreEqual(10,CraftingLedger.Search("").Count);Assert.AreEqual(4,CraftingLedger.Pages(10));
         Assert.True(CraftingLedger.Search("cloth").Exists(r=>r.Id==CraftRecipeId.FishingRig));
         Assert.AreEqual(CraftRecipeId.Dressing,CraftingLedger.Search("bandage").Single().Id);
         Assert.AreEqual(CraftRecipeId.TravelWater,CraftingLedger.Search("raw jug").Single().Id);
@@ -30,6 +30,8 @@ public sealed class CraftingLedgerTests
         string Vi(string key)=>FieldLocalization.Translate(key,true);
         Assert.AreEqual(CraftRecipeId.PreserveFish,CraftingLedger.Search("suat ca bao quan",Vi).Single().Id);
         Assert.AreEqual(CraftRecipeId.PreserveVenison,CraftingLedger.Search("suat thit nai bao quan",Vi).Single().Id);
+        Assert.AreEqual(CraftRecipeId.PreserveMixedFruit,CraftingLedger.Search("suat qua rung hon hop bao quan",Vi).Single().Id);
+        FoodPreservationChecks.MixedForestPreserve();
         Assert.True(CraftingLedger.Search("campfire").Count>=2);
         Assert.True(CraftingLedger.Search("ca",Vi).Count>=1); // single-word partial searches still supported
     }

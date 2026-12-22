@@ -2242,6 +2242,7 @@ namespace Greywood
             ["Inventory sorted"]="Đã sắp xếp vật phẩm",
             ["Inventory already sorted"]="Vật phẩm đã được sắp xếp",
             ["Dried orchard meal"]="Suất táo sấy bảo quản",
+            ["Preserved mixed forest fruit meal"]="Suất quả rừng hỗn hợp bảo quản",
             ["Clean clothes • 1 L"]="Giặt quần áo • 1 L",
             ["Clean clothes"]="Quần áo sạch",
             ["Dusty clothes"]="Quần áo bám bụi",

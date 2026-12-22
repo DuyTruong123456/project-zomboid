@@ -830,6 +830,13 @@ namespace Greywood
                 Require(CraftingLedger.Search(craftQuery,Tr).Count==1&&CraftingLedger.Search(craftQuery,Tr)[0].Id==CraftRecipeId.PreserveApple,"actual searchable bilingual orchard recipe");
                 Require(orchard.ExecuteCraft(CraftRecipeId.PreserveApple)=="Preserved meal ready"&&orchard.bag.Count(Item.Apple)==1&&orchard.bag.Count(Item.Ration)==1,"actual four fresh apple preservation transaction");
                 FoodPreservationChecks.OrchardPreserve();
+                var forestMeal=FoodPreservationChecks.MixedForestMeal();Enter(forestMeal);Show(ScreenMode.Pack);work=true;
+                prefs.vi=false;craftQuery="preserved mixed forest fruit meal";yield return Capture("PreservedForestFruitEN",.12f);
+                prefs.vi=true;craftQuery="suat qua rung hon hop bao quan";yield return Capture("PreservedForestFruitVI",.12f);
+                Require(CraftingLedger.Search(craftQuery,Tr).Count==1&&CraftingLedger.Search(craftQuery,Tr)[0].Id==CraftRecipeId.PreserveMixedFruit&&
+                    forestMeal.ExecuteCraft(CraftRecipeId.PreserveMixedFruit)=="Preserved meal ready"&&forestMeal.bag.Count(Item.Ration)==1&&
+                    forestMeal.bag.Count(Item.Berries)==1&&forestMeal.bag.Count(Item.Apple)==0,"actual bilingual mixed forest fruit preservation");
+                FoodPreservationChecks.MixedForestPreserve();
                 prefs.vi=old;Debug.Log("Food preservation smoke PASS: actual Foxglove fire, bilingual searchable recipes, finite timed fish and venison rations, exact freshness and disposable save");inRun=false;Application.Quit();yield break;
             }
             if(blackridgeServiceSmoke)

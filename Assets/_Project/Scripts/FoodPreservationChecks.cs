@@ -32,9 +32,30 @@ namespace Greywood
             Need(g.ExecuteCraft(CraftRecipeId.PreserveApple)=="Need raw food fresh through preservation"&&InventorySortChecks.Sequence(g.bag)==before&&g.MealNow==now&&g.fieldFireFuel==fuel,"soon spoiled fourth apple cannot be laundered into fresh food");
             Console.WriteLine("Orchard preservation: actual four fresh apples, finite cloth/fuel, old fruit retained, exact new expiry and failed-recipe atomicity passed");
         }
+        public static Expedition MixedForestMeal()
+        {
+            var g=Fire();Need(g.bag.AddPerishable(Item.Berries,g.MealNow+160,2)&&g.bag.AddPerishable(Item.Berries,g.MealNow-1)&&
+                g.bag.AddApple(g.MealNow+140,3)&&g.bag.Add(Item.Cloth),"finite mixed fresh forest and orchard fruit");
+            Need(g.PreviewCraft(CraftRecipeId.PreserveMixedFruit).Ready,"actual mixed fruit recipe ready at fire");return g;
+        }
+        public static void MixedForestPreserve()
+        {
+            var g=MixedForestMeal();float time=g.MealNow,fuel=g.fieldFireFuel;
+            Need(g.ExecuteCraft(CraftRecipeId.PreserveMixedFruit)=="Preserved meal ready"&&g.bag.Count(Item.Berries)==1&&
+                g.bag.FreshPerishableCount(Item.Berries,g.MealNow)==0&&g.bag.Count(Item.Apple)==0&&g.bag.Count(Item.Cloth)==0&&
+                g.bag.Count(Item.Ration)==1&&g.MealNow==time+36&&g.fieldFireFuel<fuel,"finite forest fruit, orchard fruit, wrap, fire and time");
+            Need(g.bag.MealDeadline(g.bag.OldestMealSlot())==g.MealNow+Pack.PreservedMealLifetime,"actual mixed preserved meal has finite deadline");
+            g=Fire();g.bag.AddPerishable(Item.Berries,g.MealNow+120);g.bag.AddPerishable(Item.Berries,g.MealNow+35);
+            g.bag.AddApple(g.MealNow+120,3);g.bag.Add(Item.Cloth);var before=InventorySortChecks.Sequence(g.bag);time=g.MealNow;fuel=g.fieldFireFuel;
+            Need(g.ExecuteCraft(CraftRecipeId.PreserveMixedFruit)=="Need raw food fresh through preservation"&&InventorySortChecks.Sequence(g.bag)==before&&
+                g.MealNow==time&&g.fieldFireFuel==fuel,"mixed fruit fails atomically if even one berry will spoil");
+            g=MixedForestMeal();g.fieldFireFuel=107;before=InventorySortChecks.Sequence(g.bag);time=g.MealNow;
+            Need(g.ExecuteCraft(CraftRecipeId.PreserveMixedFruit)=="Need enough campfire fuel"&&InventorySortChecks.Sequence(g.bag)==before&&g.MealNow==time,"no fuel bypass");
+            Console.WriteLine("Mixed forest fruit: 2 fresh berries + 3 fresh apples, real fuel/time and cloth, exact serving deadline and atomic stale/fuel failure verified.");
+        }
         public static void Run()
         {
-            OrchardPreserve();
+            OrchardPreserve();MixedForestPreserve();
             var g=Fire();PayFish(g);Need(g.bag.AddFish(g.MealNow-1),"old stale serving beside fresh one");
             int xp=g.SkillXP(PlayerSkill.Cooking),points=g.SkillPointsEarned;float start=g.MealNow;
             string before=InventorySortChecks.Sequence(g.bag);float fuel=g.fieldFireFuel;
