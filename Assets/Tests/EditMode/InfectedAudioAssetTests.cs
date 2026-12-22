@@ -6,7 +6,7 @@ public sealed class InfectedAudioAssetTests
 {
     [Test] public void EveryOriginalStatusVariationImportsAsCleanMonoPcm()
     {
-        var names=new[]{"idle","listen","noticed","pursuit","attack","hurt","collapse","caller","shamble"};
+        var names=new[]{"idle","listen","noticed","pursuit","attack","hurt","collapse","caller","shamble","feeding"};
         var clips=new HashSet<AudioClip>();
         foreach(string family in names)
         for(int i=1;i<=3;i++)
@@ -23,6 +23,6 @@ public sealed class InfectedAudioAssetTests
             Assert.That(Mathf.Abs(samples[0]),Is.LessThan(.001f),path);
             Assert.That(Mathf.Abs(samples[samples.Length-1]),Is.LessThan(.001f),path);
         }
-        Assert.AreEqual(27,clips.Count);
+        Assert.AreEqual(30,clips.Count);
     }
 }

@@ -173,8 +173,8 @@ namespace Greywood
                 e.FaceCue(tx-e.x,tz-e.z);e.phase+=dt*4;
             }
             else {e.feeding=FeedingPhase.Feeding;e.FaceCue(tx-e.x,tz-e.z);}
-            // No feeding damage, healing, ability/loot, invented scent, sound
-            // or altered ordinary respawn timer. Real cues/targets take priority.
+            // No feeding damage, healing, ability/loot, invented scent, gameplay noise
+            // or altered ordinary respawn timer. Presentation can emit a positional cue. Real cues/targets take priority.
             return true;
         }
     }

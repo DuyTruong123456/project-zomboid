@@ -187,5 +187,26 @@
     "peak_dbfs": -16.0,
     "rms_dbfs": -29.32,
     "sha256": "1a71330260a584d006faf07abc32bdfa0201203c8e7ec889a14c215ab56ddd7d"
+  },
+  {
+    "file": "feeding_01.wav",
+    "seconds": 0.714,
+    "peak_dbfs": -14.0,
+    "rms_dbfs": -25.69,
+    "sha256": "ed976c4190387c1666652c211850de25b5e1ab7044bd401a019c9f838ca0115d"
+  },
+  {
+    "file": "feeding_02.wav",
+    "seconds": 0.922,
+    "peak_dbfs": -14.0,
+    "rms_dbfs": -26.27,
+    "sha256": "9afd5a805841695594470537792c69f11ac3d1f083329be76620ecb9d350de59"
+  },
+  {
+    "file": "feeding_03.wav",
+    "seconds": 1.114,
+    "peak_dbfs": -14.0,
+    "rms_dbfs": -25.72,
+    "sha256": "cad5f676890383dc01e821fb241a0a271b311120430e02d9ad48b63afe43ae47"
   }
 ]

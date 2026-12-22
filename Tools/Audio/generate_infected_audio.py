@@ -24,6 +24,7 @@ FAMILIES={
     'collapse':(.87,1.28,(61,95),(350,910,1990),.46,-9.0),
     'caller':(1.32,1.82,(92,143),(560,1190,2400),.76,-4.6),
     'shamble':(.28,.45,(0,0),(0,0,0),0,-16.0),
+    'feeding':(.72,1.12,(0,0),(0,0,0),0,-14.0),
 }
 def band(x,lo,hi):
     hz=np.fft.rfftfreq(x.size,1/RATE)
@@ -58,6 +59,16 @@ def render(kind,variant):
         foot=shaped_noise(rng,n,55,450)*bell(u,.17,.055)
         grain=np.clip(.55+.45*np.sin(2*np.pi*(26+variant*7)*t+rng.uniform(0,6)),.02,1)
         raw=.44*scrape*grain+.14*grit+.54*foot
+    elif kind=='feeding':
+        # Original fictional close-range broken breath/fabric movement,
+        # three uneven contact pulses, entirely procedural and nonverbal.
+        low=shaped_noise(rng,n,65,740);air=shaped_noise(rng,n,240,3100)
+        rustle=shaped_noise(rng,n,700,4300)
+        centers=(.18,.46,.79)
+        slow=sum((.48+.18*rng.random())*bell(u,c+rng.uniform(-.035,.035),.10) for c in centers)
+        taps=sum(bell(u,c+.045,.026) for c in centers)
+        jitter=np.clip(.85+.14*np.sin(2*np.pi*(12+variant*3)*t),.15,1)
+        raw=.53*low*slow+.33*air*slow*jitter+.16*rustle*taps
     else:
         # Natural irregular coarse glottal pulse with voiced fry, breath turbulence,
         # independent pitch/air envelopes and a pair of drifting vocal cavities.

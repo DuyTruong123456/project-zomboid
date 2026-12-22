@@ -3552,10 +3552,35 @@ namespace Greywood
                 }
                 Require(wetStep,"actual individual wet terrain contact playback");
                 yield return Capture("InfectedActualWetGrassAudio",.02f);
+                var feedingRun=InfectedVoiceChecks.FeedingRun(out var feeder);
+                Enter(feedingRun);touchCrouch=true;zoom=5.2f;
+                bool heardFeeding=false;AudioSource feedingSource=null;float feedingUntil=Time.unscaledTime+5;
+                while(Time.unscaledTime<feedingUntil&&!heardFeeding)
+                {
+                    yield return null;
+                    foreach(var v in sounds.LastInfectedStarts)
+                    {
+                        if(v.Id!=feeder.id||v.Cue!=InfectedVocal.Feeding)continue;
+                        Require(feeder.Feeding&&v.Gain>0,"actual active feeding state at audible positional cue");
+                        for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
+                        {
+                            var src=GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>();
+                            if(src.clip==sounds.InfectedClip(v)&&src.volume>0&&src.spatialBlend>.9f&&
+                                Vector3.Distance(src.transform.position,new Vector3(v.X,v.Y,v.Z))<.01f){heardFeeding=true;feedingSource=src;}
+                        }
+                    }
+                }
+                Require(heardFeeding&&feedingSource!=null,"actual distinct original feeding sound emitted at real actor");
+                yield return Capture("InfectedActualFeedingAudio",.02f);
+                feedingRun.Noise(feeder.x+1,feeder.z,8,"clatter");Require(!feeder.Feeding,"actual accepted noise interrupts feeding");
+                yield return null;yield return null;
+                Require(!feedingSource.isPlaying||!feedingSource.clip||!feedingSource.clip.name.StartsWith("feeding_"),
+                    "actual interrupted feeding voice is stopped or replaced by real new status");
+                touchCrouch=false;
                 Show(ScreenMode.Pause);yield return null;yield return null;
                 for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
                     Require(GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>().clip==null,"pause clears real positional voices");
-                Debug.Log("Infected vocal smoke PASS: all 27 real imported clips, actual approach/chase/attack state sources, positional pitch/gain and pause clear");inRun=false;RequestOrderlyExit();yield break;
+                Debug.Log("Infected vocal smoke PASS: all 30 real imported clips, actual feeding/approach/chase/attack state sources, positional pitch/gain and pause clear");inRun=false;RequestOrderlyExit();yield break;
             }
             if(fortAshfallSmoke)
             {

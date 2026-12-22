@@ -11,7 +11,7 @@ namespace Greywood
         readonly AudioSource[] infectedPool=new AudioSource[InfectedVocalDirector.MaxLiveVoices];
         readonly int[] infectedPriority=new int[InfectedVocalDirector.MaxLiveVoices];
         readonly InfectedVoice[] infectedPlaying=new InfectedVoice[InfectedVocalDirector.MaxLiveVoices];
-        readonly AudioClip[,] infectedClips=new AudioClip[9,3];
+        readonly AudioClip[,] infectedClips=new AudioClip[System.Enum.GetValues(typeof(InfectedVocal)).Length,3];
         readonly AudioClip[,] infectedSurfaceClips=new AudioClip[10,3];
         readonly InfectedVocalDirector infectedDirector=new();
         readonly List<InfectedVoice> infectedStarts=new(InfectedVocalDirector.MaxStarts);
@@ -96,9 +96,9 @@ namespace Greywood
                     string fallback="infected_"+key;
                     float duration=cue switch {InfectedVocal.Caller=>1.28f,InfectedVocal.Pursuit=>.66f,
                         InfectedVocal.Idle=>.85f,InfectedVocal.Noticed=>.94f,InfectedVocal.Collapse=>.74f,
-                        InfectedVocal.Attack=>.36f,InfectedVocal.Hurt=>.47f,InfectedVocal.Listen=>.42f,_=>.19f};
+                        InfectedVocal.Attack=>.36f,InfectedVocal.Hurt=>.47f,InfectedVocal.Listen=>.42f,InfectedVocal.Feeding=>.91f,_=>.19f};
                     float pitch=cue switch {InfectedVocal.Caller=>126,InfectedVocal.Attack=>108,InfectedVocal.Hurt=>94,
-                        InfectedVocal.Listen=>49,InfectedVocal.Shamble=>61,InfectedVocal.Collapse=>44,_=>68};
+                        InfectedVocal.Listen=>49,InfectedVocal.Shamble=>61,InfectedVocal.Collapse=>44,InfectedVocal.Feeding=>58,_=>68};
                     Make(fallback,duration+take*.018f,pitch+take*7,cue==InfectedVocal.Shamble?.94f:.55f,3);
                     clip=clips[fallback];
                 }
@@ -151,7 +151,7 @@ namespace Greywood
                 var voice=infectedPool[i];if(!voice.isPlaying){voice.volume=0;continue;}
                 var playing=infectedPlaying[i];var actor=run.enemies.Find(e=>e.id==playing.Id);
                 float y=1,gain=actor==null?0:run.InfectedVoiceGain(actor,InfectedVocalDirector.HearingRadius(playing.Cue),out y);
-                if(gain<=.025f||actor.hp<=0&&playing.Cue!=InfectedVocal.Collapse){voice.Stop();voice.volume=0;continue;}
+                if(gain<=.025f||actor.hp<=0&&playing.Cue!=InfectedVocal.Collapse||playing.Cue==InfectedVocal.Feeding&&(!actor.Feeding||run.BabyMode)){voice.Stop();voice.volume=0;continue;}
                 voice.transform.position=new Vector3(actor.x,y,actor.z);
                 voice.volume=Mathf.Clamp01(Volume*Effects*gain*InfectedVocalDirector.Strength(playing.Cue));
                 voice.spatialBlend=Spatial?.93f:0;

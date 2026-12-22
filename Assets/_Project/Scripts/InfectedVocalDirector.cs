@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum InfectedVocal { Idle, Noticed, Pursuit, Attack, Hurt, Collapse, Listen, Caller, Shamble }
+    public enum InfectedVocal { Idle, Noticed, Pursuit, Attack, Hurt, Collapse, Listen, Caller, Shamble, Feeding }
     public readonly struct InfectedVoice
     {
         public readonly int Id,Take,Priority;
@@ -25,6 +25,7 @@ namespace Greywood
             InfectedVocal.Pursuit=>"Rough growl",InfectedVocal.Attack=>"Sharp snarl",
             InfectedVocal.Hurt=>"Harsh groan",InfectedVocal.Collapse=>"Heavy thud",
             InfectedVocal.Listen=>"Quiet raspy breath",InfectedVocal.Caller=>"Piercing infected cry",
+            InfectedVocal.Feeding=>"Low rasping rustle",
             _=>"Dragging footstep"};
         public void Clear(){Label="";priority=0;remaining=0;}
         public void Tick(float dt,bool active)
@@ -62,7 +63,7 @@ namespace Greywood
             public float x,z,nextVocal,nextStep,cooldown;
             public int hp,sequence;
             public Intent intent;
-            public bool attack,listen,caller;
+            public bool attack,listen,caller,feeding;
         }
         readonly Dictionary<int,Memory> memory=new();
         readonly List<Infected> nearby=new(MaxTracked);
@@ -76,15 +77,15 @@ namespace Greywood
         public static float HearingRadius(InfectedVocal cue)=>cue switch {
             InfectedVocal.Idle=>6.8f,InfectedVocal.Noticed=>11,InfectedVocal.Pursuit=>12,
             InfectedVocal.Attack=>10,InfectedVocal.Hurt=>9,InfectedVocal.Collapse=>8,
-            InfectedVocal.Listen=>4.5f,InfectedVocal.Caller=>14.5f,_=>7.8f};
+            InfectedVocal.Listen=>4.5f,InfectedVocal.Caller=>14.5f,InfectedVocal.Feeding=>7f,_=>7.8f};
         public static float Strength(InfectedVocal cue)=>cue switch {
             InfectedVocal.Idle=>.38f,InfectedVocal.Noticed=>.80f,InfectedVocal.Pursuit=>.74f,
             InfectedVocal.Attack=>.95f,InfectedVocal.Hurt=>.83f,InfectedVocal.Collapse=>.72f,
-            InfectedVocal.Listen=>.24f,InfectedVocal.Caller=>.93f,_=>.38f};
+            InfectedVocal.Listen=>.24f,InfectedVocal.Caller=>.93f,InfectedVocal.Feeding=>.43f,_=>.38f};
         static int Priority(InfectedVocal cue)=>cue switch {
             InfectedVocal.Collapse=>9,InfectedVocal.Attack=>8,InfectedVocal.Hurt=>8,
             InfectedVocal.Caller=>7,InfectedVocal.Noticed=>6,InfectedVocal.Pursuit=>5,
-            InfectedVocal.Shamble=>3,InfectedVocal.Listen=>2,_=>1};
+            InfectedVocal.Shamble=>3,InfectedVocal.Listen=>2,InfectedVocal.Feeding=>2,_=>1};
         void Request(Expedition run,Infected e,Memory m,InfectedVocal cue)
         {
             float gain=run.InfectedVoiceGain(e,HearingRadius(cue),out float y);
@@ -135,6 +136,7 @@ namespace Greywood
                 bool moving=moved>.012f&&moved<1.5f;
                 bool attack=e.wind>0||e.breachSwing>0||e.intent==Intent.Hunt&&e.quarry!=0&&e.quarry!=-1&&e.cooldown>=1.54f&&e.cooldown>m.cooldown+.25f;
                 bool listen=e.ListeningForCue||e.listenTime>0,caller=e.Calling;
+                bool feeding=e.Feeding&&!run.BabyMode&&!Alert(e.intent)&&!attack&&!caller&&!listen;
                 bool hurt=e.hp<m.hp&&e.hp>0,collapsed=e.hp<=0&&m.hp>0;
                 float cadence=InfectedVoiceIdentity.Cadence(e.id);
                 if(collapsed)Request(run,e,m,InfectedVocal.Collapse);
@@ -146,19 +148,23 @@ namespace Greywood
                     else if(listen&&!m.listen){Request(run,e,m,InfectedVocal.Listen);m.nextVocal=clock+1.4f;}
                     else if(!caller&&!attack&&!listen&&Alert(e.intent)&&(!Alert(m.intent)||e.intent==Intent.Hunt&&m.intent!=Intent.Hunt))
                     {Request(run,e,m,InfectedVocal.Noticed);m.nextVocal=clock+1.3f*cadence;}
-                    else if(!caller&&!attack&&!listen&&clock>=m.nextVocal)
+                    else if(feeding&&(!m.feeding||clock>=m.nextVocal))
+                    {
+                        Request(run,e,m,InfectedVocal.Feeding);m.nextVocal=clock+2.4f*cadence;
+                    }
+                    else if(!feeding&&!caller&&!attack&&!listen&&clock>=m.nextVocal)
                     {
                         InfectedVocal cue=e.intent==Intent.Hunt?InfectedVocal.Pursuit:Alert(e.intent)?InfectedVocal.Noticed:InfectedVocal.Idle;
                         if(e.intent!=Intent.Hunt||moving)Request(run,e,m,cue);
                         m.nextVocal=clock+(cue==InfectedVocal.Pursuit?1.9f:cue==InfectedVocal.Noticed?3.8f:5.6f)*cadence;
                     }
-                    else if(moving&&!caller&&!attack&&!listen&&e.prone<=0&&e.stagger<=0&&clock>=m.nextStep)
+                    else if(moving&&!feeding&&!caller&&!attack&&!listen&&e.prone<=0&&e.stagger<=0&&clock>=m.nextStep)
                     {
                         Request(run,e,m,InfectedVocal.Shamble);
                         m.nextStep=clock+(e.intent==Intent.Hunt?.52f:.94f)*cadence;
                     }
                 }
-                m.x=e.x;m.z=e.z;m.hp=e.hp;m.intent=e.intent;m.attack=attack;m.listen=listen;m.caller=caller;m.cooldown=e.cooldown;
+                m.x=e.x;m.z=e.z;m.hp=e.hp;m.intent=e.intent;m.attack=attack;m.listen=listen;m.caller=caller;m.feeding=feeding;m.cooldown=e.cooldown;
             }
             pending.Sort((a,b)=>{int p=b.Priority.CompareTo(a.Priority);return p!=0?p:b.Gain.CompareTo(a.Gain);});
             foreach(var cue in pending)

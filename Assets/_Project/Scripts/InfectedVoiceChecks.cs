@@ -68,8 +68,41 @@ namespace Greywood
             }
             Console.WriteLine("Infected surface contacts: actual dry road and wet grass shamble, original individual source and no gameplay noise passed");
         }
+        public static Expedition FeedingRun(out Infected e)
+        {
+            // Real previously authored scene, actual AI feeding transition.
+            var g=AftermathChecks.Scene(out e,out var body);
+            g.Think(.05f,true);Need(e.Feeding,"actual local feeding encounter before vocal check");
+            float fx=body.TorsoX-e.x,fz=body.TorsoZ-e.z,dist=(float)Math.Sqrt(fx*fx+fz*fz),angle=(float)Math.Atan2(-fz,-fx);
+            bool placed=false;
+            for(int j=0;j<8&&!placed;j++)
+            {
+                float a=angle+(j%2==0?1:-1)*(j/2)*.20f,range=5.45f;
+                g.X=g.CameraX=e.x+range*(float)Math.Cos(a);g.Z=g.CameraZ=e.z+range*(float)Math.Sin(a);
+                g.Refresh(true);g.Travel(0);g.Plant();
+                placed=!g.obstacles.Exists(o=>o.Overlaps(g.X,g.Z))&&g.Clear(g.X,g.Z,e.x,e.z)&&
+                    g.InfectedVoiceGain(e,InfectedVocalDirector.HearingRadius(InfectedVocal.Feeding),out _)>.025f;
+            }
+            Need(placed,"actual audible safe behind-feeder viewpoint");
+            g.Think(.05f,true);Need(e.Feeding,"sneaking observer behind actual feeder does not interrupt");
+            return g;
+        }
+        public static void FeedingStatus()
+        {
+            var g=FeedingRun(out var e);var d=new InfectedVocalDirector();var cues=new HashSet<InfectedVocal>();
+            int gameplayNoise=0;g.Sound=(a,x,z)=>gameplayNoise++;
+            Collect(g,d,cues,true,10);
+            Need(cues.Contains(InfectedVocal.Feeding)&&!cues.Contains(InfectedVocal.Idle)&&e.Feeding&&gameplayNoise==0,
+                "actual feeding status emits a presentation-only individual sound, not generic idle or AI noise");
+            g.Noise(e.x+1,e.z,8,"clatter");Need(!e.Feeding,"real accepted outside cue interrupts feeding");
+            cues.Clear();Collect(g,d,cues,true,10);Need(!cues.Contains(InfectedVocal.Feeding),"interrupted actor ceases feeding sound");
+            g=FeedingRun(out e);g.difficulty=Expedition.BabyDifficulty;d.Reset();cues.Clear();Collect(g,d,cues,true,10);
+            Need(!e.Feeding&&!cues.Contains(InfectedVocal.Feeding),"actual Baby passive actor never feeding-vocalizes");
+            Console.WriteLine("Infected feeding audio: actual finite body encounter, quiet individual positional cue, no gameplay noise, real interruption and Baby silence passed");
+        }
         public static void Run()
         {
+            FeedingStatus();
             Captions();SurfaceContacts();
             var g=Road(out var e,16);var d=new InfectedVocalDirector();var cues=new HashSet<InfectedVocal>();
             Collect(g,d,cues,true,160);
