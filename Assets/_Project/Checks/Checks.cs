@@ -48,6 +48,8 @@ namespace Greywood
             var turnout=medicalCounty.ByKey(Parcel.FireTower).Find(Fixture.Wardrobe);
             Require(FireStationAppearance.TurnoutLocker(turnout)&&turnout.Container&&turnout.Solid&&turnout.loot==Item.Coat&&turnout.state.stock==1&&turnout.Bounds.w==.65f&&turnout.Bounds.d==.88f,"actual turnout locker original single coat and untouched footprint");
             Console.WriteLine("Firehouse turnout storage: original physical rack, original single coat, unchanged mission fixture");
+            var fittingsRack=medicalCounty.ByKey(Parcel.FireTower).items.Find(FireStationAppearance.HoseRack);
+            Require(fittingsRack!=null&&fittingsRack.Container&&fittingsRack.Solid&&fittingsRack.loot==Item.Parts&&fittingsRack.state.stock==2&&fittingsRack.Bounds.w==.88f&&fittingsRack.Bounds.d==.65f,"original two hose fitting parts and physical storage rack");
 
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();

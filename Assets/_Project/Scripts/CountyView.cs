@@ -422,6 +422,7 @@ namespace Greywood
                 MedicalCampusAppearance.BedsideCabinet(o)?"MedicalBedsideCabinet":
                 PoliceInteriorAppearance.PublicReception(o)?"PoliceReceptionDesk":
                 FireStationAppearance.TurnoutLocker(o)?"FireTurnoutLocker":
+                FireStationAppearance.HoseRack(o)?"FireHoseRack":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 o.house.id==Parcel.FireStation&&o.kind==Fixture.Door?"FirePublicDoor":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
@@ -498,8 +499,8 @@ namespace Greywood
             if(f==Fixture.Freezer)m.localScale=new Vector3(1,.6f,1);
             if(f==Fixture.Clock)m.localScale=Vector3.one*.85f;
 
-            if(s.searched && o.Container && !p.moving && !MedicalCampusAppearance.DispensingRack(o)) q*=Quaternion.Euler(0,12,0);
-            if(o.Container && !p.moving && f!=Fixture.Bookcase)pos.y+=t*.077f;
+            if(s.searched && o.Container && !p.moving && !MedicalCampusAppearance.DispensingRack(o) && !FireStationAppearance.HoseRack(o)) q*=Quaternion.Euler(0,12,0);
+            if(o.Container && !p.moving && f!=Fixture.Bookcase && !FireStationAppearance.HoseRack(o))pos.y+=t*.077f;
             m.SetPositionAndRotation(pos,q);
             if(p.moving)
             {

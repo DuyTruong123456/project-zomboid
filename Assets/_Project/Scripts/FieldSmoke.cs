@@ -6992,6 +6992,9 @@ namespace Greywood
                 var turnout=site.above.Find(Fixture.Wardrobe);g.enemies.Clear();g.scares=false;Stand(turnout.X-1.35f,turnout.Z);Present();yield return null;
                 Require(chunks.TryGetValue(Parcel.FireStation,out var fireChunk)&&fireChunk.parcel==site.above&&fireChunk.tiles&&fireChunk.tileOpening&&fireChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="FireTrainingFloor"&&FireStationAppearance.TurnoutLocker(turnout)&&turnout.Container&&turnout.state.stock==1&&fireChunk.props.Exists(p=>p.o==turnout&&p.model.name=="FireTurnoutLocker.0"&&p.moving.name=="FireTurnoutDoor.0"),"actual turnout storage and original single coat stock");
                 yield return Capture("FireTurnoutStorage",.15f);
+                var fittings=site.above.items.Find(FireStationAppearance.HoseRack);Stand(fittings.X,fittings.Z-1.25f);Present();yield return null;
+                Require(chunks.TryGetValue(Parcel.FireStation,out fireChunk)&&fireChunk.parcel==site.above&&fittings.state.stock==2&&fittings.Container&&fireChunk.props.Exists(p=>p.o==fittings&&p.model.name=="FireHoseRack.0"),"actual hose fitting rack and original two parts");
+                yield return Capture("FireHoseFittingStorage",.14f);
                 g.level=0;g.climb=0;g.scares=false;
                 var engine=g.fleet.Find(v=>v.id==Expedition.FireEngineId);
                 Stand(engine.x+1.83f,engine.z+.22f);

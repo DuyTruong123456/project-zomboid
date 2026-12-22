@@ -5,6 +5,7 @@ using UnityEngine;
 public sealed class FireTurnoutAssetTests
 {
     [TestCase("FireTurnoutLocker",.88f,1.89f,.625f)]
+    [TestCase("FireHoseRack",.868f,1.22f,.633f)]
     [TestCase("FireExteriorWall",8f,2.7f,.267f)]
     [TestCase("FireExteriorWindow",8f,2.7f,.31f)]
     [TestCase("FireInteriorWall",8f,2.7f,.25f)]

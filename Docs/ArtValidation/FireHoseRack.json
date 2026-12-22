@@ -1,0 +1,264 @@
+{
+  "asset": "FireHoseRack",
+  "units": "metres",
+  "dims": [
+    0.8679999709129333,
+    0.632999986410141,
+    1.2200000286102295
+  ],
+  "minimum": [
+    -0.4339999854564667,
+    -0.3164999783039093,
+    0.0
+  ],
+  "maximum": [
+    0.4339999854564667,
+    0.3165000081062317,
+    1.2200000286102295
+  ],
+  "triangles": 2556,
+  "triangle_budget": 3100,
+  "materials": [
+    "FireDarkRubber",
+    "FireFadedLabel",
+    "FirePowderSteel",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Equipment frame upright",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Non marking foot",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Equipment frame upright.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Non marking foot.001",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Side support",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Equipment frame upright.002",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Non marking foot.002",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Equipment frame upright.003",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Non marking foot.003",
+      "triangles": 108,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Side support.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Painted shelf",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Fitting label rail",
+      "triangles": 12,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Painted shelf.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Fitting label rail.001",
+      "triangles": 12,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Painted shelf.002",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Fitting label rail.002",
+      "triangles": 12,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray base",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray side",
+      "triangles": 12,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray side.001",
+      "triangles": 12,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray rear",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray lip",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Faded label",
+      "triangles": 12,
+      "materials": [
+        "FireFadedLabel"
+      ]
+    },
+    {
+      "name": "Tray base.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray side.002",
+      "triangles": 12,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray side.003",
+      "triangles": 12,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray rear.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tray lip.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Faded label.001",
+      "triangles": 12,
+      "materials": [
+        "FireFadedLabel"
+      ]
+    },
+    {
+      "name": "Empty reel end plate",
+      "triangles": 60,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Empty reel end plate.001",
+      "triangles": 60,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Empty reel drum",
+      "triangles": 60,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Fixed reel mounting bracket",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Fixed reel mounting bracket.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "1cb72d04c449744cff9969a0035187ca6381565b0326d6b78939ccfc6d842732",
+  "fbx_bytes": 61004
+}
