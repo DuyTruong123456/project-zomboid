@@ -90,7 +90,21 @@ namespace Greywood
             if(divided||bath!=null)
             {
                 bool west=bath!=null&&bath.x<h.x,east=bath!=null&&!west;
-                Add(l,h.x,m,t,west?Wet(h):bed);Add(h.x,r,m,t,east?Wet(h):bed);
+                // Some actual upstairs flats have only a rear kitchenette
+                // within the second bedroom. Keep its wet strip at the real
+                // refrigerator, not an imaginary separate room or surface
+                // covering the entire bedroom.
+                void Rear(float a,float c,bool wet)
+                {
+                    if(wet){Add(a,c,m,t,Wet(h));return;}
+                    if(!kitchen&&front!=null&&front.z>=m&&front.x>=a&&front.x<c)
+                    {
+                        float edge=Math.Min(t,front.z+.85f);
+                        Add(a,c,m,edge,Wet(h));Add(a,c,edge,t,bed);return;
+                    }
+                    Add(a,c,m,t,bed);
+                }
+                Rear(l,h.x,west);Rear(h.x,r,east);
             }
             else Add(l,r,m,t,bed);
             return list;

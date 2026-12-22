@@ -90,6 +90,8 @@ namespace Greywood
             foreach(int id in new[]{23,21,46,19,172,593})
             {
                 var h=fresh.ByKey(id);Need(h!=null&&h.residentialLayout==ResidentialIdentity.Version,"authored capture fixture "+id);
+                var distinct=new HashSet<ResidenceFinish>();foreach(var p in ResidentialIdentity.FloorPlan(h))distinct.Add(p.finish);
+                Need(distinct.Count>=2,"native capture floor variety "+id);
                 var f=h.Find(Fixture.Table)??h.Find(Fixture.Desk)??h.Find(Fixture.Sofa);bool found=false;
                 for(int n=0;n<3&&!found;n++)for(int k=0;k<24;k++)
                 {
