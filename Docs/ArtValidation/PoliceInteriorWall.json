@@ -1,0 +1,82 @@
+{
+  "asset": "PoliceInteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.26500001549720764,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.13250000774860382,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.13250000774860382,
+    2.700000047683716
+  ],
+  "triangles": 756,
+  "triangle_budget": 1800,
+  "materials": [
+    "PoliceLaminate",
+    "PolicePlinth",
+    "PoliceStone",
+    "PoliceWallPaint"
+  ],
+  "parts": [
+    {
+      "name": "Warm painted wall",
+      "triangles": 108,
+      "materials": [
+        "PoliceWallPaint"
+      ]
+    },
+    {
+      "name": "Dark skirting",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Hardwearing lower finish",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Stone transition trim",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Dark skirting.001",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Hardwearing lower finish.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Stone transition trim.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9737f060f5f9b8921d8ce7e8bde118a756277ddcd4552519e2e11d9f26e6df21",
+  "fbx_bytes": 31244
+}

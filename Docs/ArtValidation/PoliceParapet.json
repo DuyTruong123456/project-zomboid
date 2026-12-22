@@ -1,0 +1,74 @@
+{
+  "asset": "PoliceParapet",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3100000023841858,
+    0.37299999594688416
+  ],
+  "minimum": [
+    -4.0,
+    -0.1550000011920929,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1550000011920929,
+    0.37299999594688416
+  ],
+  "triangles": 648,
+  "triangle_budget": 1600,
+  "materials": [
+    "PoliceMasonry",
+    "PolicePlinth",
+    "PoliceStone"
+  ],
+  "parts": [
+    {
+      "name": "Civic masonry parapet",
+      "triangles": 108,
+      "materials": [
+        "PoliceMasonry"
+      ]
+    },
+    {
+      "name": "Stone coping",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Coping joint",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Coping joint.001",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Coping joint.002",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Coping joint.003",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4eab60903676fce1254e0e983ff3e0a5d643eb6daeeb8a815859546ff03cd123",
+  "fbx_bytes": 27788
+}

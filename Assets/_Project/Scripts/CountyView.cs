@@ -155,7 +155,7 @@ namespace Greywood
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
                 DressFixtureWear(c);DressPassageCondition(c);return c;
             }
-            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id);
+            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation;
             float baseY=h.Elevation;
             Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
             {
@@ -198,17 +198,17 @@ namespace Greywood
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             bool parapet=h.plan is Plan.Flat or Plan.Ward or Plan.Office;
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
-            c.roof=medical?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
+            c.roof=(medical||police)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
             if(parapet)
             {
                 foreach(int sign in new[]{-1,1})
                 {
-                    var ledge=Add(medical?"MedicalParapet":"Sill",h.x,h.z+sign*h.d,cornice,0,1,medical?0:v);
+                    var ledge=Add(medical?"MedicalParapet":police?"PoliceParapet":"Sill",h.x,h.z+sign*h.d,cornice,0,1,medical||police?0:v);
                     ledge.localScale=new Vector3(h.w/4,1,1);c.facade.Add(ledge);
-                    ledge=Add(medical?"MedicalParapet":"Sill",h.x+sign*h.w,h.z,cornice,90,1,medical?0:v);
+                    ledge=Add(medical?"MedicalParapet":police?"PoliceParapet":"Sill",h.x+sign*h.w,h.z,cornice,90,1,medical||police?0:v);
                     ledge.localScale=new Vector3(h.d/4,1,1);c.facade.Add(ledge);
                 }
-                if(medical)
+                if(medical||police)
                 {
                     c.facade.Add(Add("MedicalRoofPlant",h.x-h.w*.45f,h.z+1.2f,cornice+.075f));
                     if(h.id is Parcel.Mercy or Parcel.WardFloor)c.facade.Add(Add("MedicalRoofPlant",h.x+h.w*.41f,h.z+1.4f,cornice+.075f,90,1.10f));
@@ -224,6 +224,7 @@ namespace Greywood
                 var canopy=Add("MedicalCanopy",h.x,h.z-h.d-.75f,2.16f);
                 c.facade.Add(canopy);
             }
+            else if(police&&h.below==null)c.facade.Add(Add("PoliceCanopy",h.x,h.z-h.d-.54f,2.30f));
             else if(h.below==null && h.plan is Plan.Diner or Plan.Shop or Plan.Ward)
             {
                 var canopy=Add("Foundation",h.x,h.z-h.d-.68f,2.46f,0,1,1);
@@ -240,9 +241,9 @@ namespace Greywood
             {
                 foreach(int sign in new[]{-1,1})
                 {
-                    var front=Add(medical?"MedicalExteriorWindow":"Sash",h.x,h.z+sign*h.d,2.84f,0,1,medical?0:v);
+                    var front=Add(medical?"MedicalExteriorWindow":police?"PoliceExteriorWindow":"Sash",h.x,h.z+sign*h.d,2.84f,0,1,medical||police?0:v);
                     front.localScale=new Vector3(h.w/4,1,1);c.facade.Add(front);
-                    var side=Add(medical?"MedicalExteriorWindow":h.plan==Plan.Flat?"Sash":"Wall",h.x+sign*h.w,h.z,2.84f,90,1,medical?0:v);
+                    var side=Add(medical?"MedicalExteriorWindow":police?"PoliceExteriorWall":h.plan==Plan.Flat?"Sash":"Wall",h.x+sign*h.w,h.z,2.84f,90,1,medical||police?0:v);
                     side.localScale=new Vector3(h.d/4,1,1);c.facade.Add(side);
                 }
             }
@@ -302,7 +303,8 @@ namespace Greywood
             {
                 bool perimeter=Mathf.Abs(b.x-h.x)>h.w-.05f||Mathf.Abs(b.z-h.z)>h.d-.05f;
                 var wall=Add(medical?(perimeter?"MedicalExteriorWall":"MedicalInteriorWall"):
-                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,medical?0:v);
+                    police?(perimeter?"PoliceExteriorWall":"PoliceInteriorWall"):
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,medical||police?0:v);
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
             DressResidentialDrainage(c);
@@ -316,7 +318,7 @@ namespace Greywood
                 DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressFortInteriors(c);return c;
             }
             int firstTrim=c.models.Count;
-            Add(medical?"MedicalJamb":"Jamb",h.x,h.z-h.d);
+            Add(medical||police?"MedicalJamb":"Jamb",h.x,h.z-h.d);
             Add("Sill",h.x,h.z+h.d).localScale=new Vector3(.20f,3.1f,1);
             Add("Sill",h.x,h.z+h.d,2.25f).localScale=new Vector3(.21f,1.65f,1);
             if(h.plan==Plan.Ward)Add("Cross",h.x-2.36f,h.z-h.d-.15f,1.64f,0,1.78f);
@@ -417,6 +419,7 @@ namespace Greywood
                 MedicalCampusAppearance.LabBench(o)?"MedicalLabBench":
                 MedicalCampusAppearance.BedsideCabinet(o)?"MedicalBedsideCabinet":
                 PoliceInteriorAppearance.PublicReception(o)?"PoliceReceptionDesk":
+                o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
                 medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
                 medical&&o.kind==Fixture.Sink?"MedicalWashBasin":

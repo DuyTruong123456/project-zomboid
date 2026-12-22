@@ -5,6 +5,12 @@ using UnityEngine;
 public sealed class PoliceReceptionAssetTests
 {
     [TestCase("PoliceReceptionDesk",1.59f,1.033f,.70f)]
+    [TestCase("PoliceExteriorWall",8f,2.7f,.276f)]
+    [TestCase("PoliceExteriorWindow",8f,2.7f,.337f)]
+    [TestCase("PoliceInteriorWall",8f,2.7f,.265f)]
+    [TestCase("PoliceCanopy",4.2f,.451f,1.265f)]
+    [TestCase("PoliceParapet",8f,.373f,.310f)]
+    [TestCase("PolicePublicDoor",1.8f,2.1f,.196f)]
     [TestCase("DrawerPoliceReception",.79f,.2255f,.4845f)]
     public void PublicLobbyFurnitureUsesRealOriginalImportedGeometry(string name,float w,float h,float d)
     {

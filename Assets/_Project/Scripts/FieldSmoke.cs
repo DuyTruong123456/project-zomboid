@@ -1108,8 +1108,13 @@ namespace Greywood
                 {
                     g.level=h.Level;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
                 }
+                At(ground,ground.x,ground.z-ground.d-2.2f);Enter(g);g.noticeTime=0;zoom=7.5f;Present();yield return null;yield return null;
+                Require(chunks.TryGetValue(Parcel.Police,out var civicExterior)&&civicExterior.roof.name.StartsWith("MedicalRoof.")&&civicExterior.facade.Exists(t=>t.name.StartsWith("PoliceCanopy."))&&civicExterior.facade.Exists(t=>t.name.StartsWith("PoliceExteriorWindow."))&&civicExterior.facade.Exists(t=>t.name.StartsWith("PoliceParapet.")),"actual civic canopy and institutional roof at original station");
+                Require(civicExterior.props.Exists(p=>p.o.kind==Fixture.Door&&p.model.name=="PolicePublicDoor.0"),"actual public hinged glazed entrance");
+                yield return Capture("PoliceCivicExterior",.15f);
                 var desk=ground.Find(Fixture.Desk);At(ground,desk.X+1.55f,desk.Z+.7f);Enter(g);g.noticeTime=0;zoom=4.8f;Present();yield return null;yield return null;
                 Require(chunks.TryGetValue(Parcel.Police,out var c)&&c.parcel==ground&&c.tiles&&c.tiles.gameObject.activeSelf&&c.tiles.GetComponent<MeshRenderer>().sharedMaterial.name=="PoliceReceptionFloor","actual reception floor");
+                Require(c.walls.Count==ground.walls.Count&&c.walls.TrueForAll(w=>w.name.StartsWith("PoliceExteriorWall.")||w.name.StartsWith("PoliceInteriorWall.")),"actual civic wall modules retain exact authored wall count");
                 var reception=c.props.Find(p=>p.o==desk);
                 Require(PoliceInteriorAppearance.PublicReception(desk)&&desk.Container&&desk.Solid&&desk.Bounds.w==.72f&&desk.Bounds.d==1.60f&&reception!=null&&reception.model.name=="PoliceReceptionDesk.0"&&reception.moving.name=="DrawerPoliceReception.0","actual public reception counter with physical footprint and independent searchable drawer");
                 yield return Capture("PoliceWeatheredReception",.18f);

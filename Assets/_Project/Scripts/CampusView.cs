@@ -137,7 +137,6 @@ namespace Greywood
             if(h.below==null)
             {
                 Sign("GREYWOOD POLICE",0,3.22f,-h.d-.16f,5.4f,true);
-                c.facade.Add(Structure(root,new Vector3(0,2.62f,-h.d-.55f),new Vector3(4.2f,.18f,1.18f),0x1d3544));
                 Sign("RECEPTION",-2.28f,2.18f,-h.d+2.85f,2.3f);
             }
             else

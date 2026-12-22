@@ -1,0 +1,279 @@
+{
+  "asset": "PoliceExteriorWindow",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3370000123977661,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.16850000619888306,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.16850000619888306,
+    2.700000047683716
+  ],
+  "triangles": 3780,
+  "triangle_budget": 5000,
+  "materials": [
+    "PoliceGlass",
+    "PoliceMasonry",
+    "PolicePlinth",
+    "PoliceSteel",
+    "PoliceStone"
+  ],
+  "parts": [
+    {
+      "name": "Masonry sill course",
+      "triangles": 108,
+      "materials": [
+        "PoliceMasonry"
+      ]
+    },
+    {
+      "name": "Masonry lintel course",
+      "triangles": 108,
+      "materials": [
+        "PoliceMasonry"
+      ]
+    },
+    {
+      "name": "Masonry structural pier",
+      "triangles": 108,
+      "materials": [
+        "PoliceMasonry"
+      ]
+    },
+    {
+      "name": "Masonry structural pier.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceMasonry"
+      ]
+    },
+    {
+      "name": "Masonry structural pier.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceMasonry"
+      ]
+    },
+    {
+      "name": "Dark civic stone base",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Stone facade string course",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Stone cornice",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Dark civic stone base.001",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Stone facade string course.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Stone cornice.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Simple window casing",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple window casing.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple window casing.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple window casing.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Projected stone sill",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Public civic window mullion",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Muted window glazing",
+      "triangles": 108,
+      "materials": [
+        "PoliceGlass"
+      ]
+    },
+    {
+      "name": "Muted window glazing.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceGlass"
+      ]
+    },
+    {
+      "name": "Simple window casing.004",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple window casing.005",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing.004",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing.005",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple window casing.006",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple window casing.007",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing.006",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Window horizontal casing.007",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Projected stone sill.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Public civic window mullion.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Muted window glazing.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceGlass"
+      ]
+    },
+    {
+      "name": "Muted window glazing.003",
+      "triangles": 108,
+      "materials": [
+        "PoliceGlass"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3d7e144e34eb90b1994672aa939f31a87df83423fe0555fa852561813ea48c2b",
+  "fbx_bytes": 82908
+}

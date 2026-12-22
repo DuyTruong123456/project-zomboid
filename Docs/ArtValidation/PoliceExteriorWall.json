@@ -1,0 +1,123 @@
+{
+  "asset": "PoliceExteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2759999930858612,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1379999965429306,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1379999965429306,
+    2.700000047683716
+  ],
+  "triangles": 1404,
+  "triangle_budget": 3000,
+  "materials": [
+    "PoliceMasonry",
+    "PolicePlinth",
+    "PoliceStone"
+  ],
+  "parts": [
+    {
+      "name": "Masonry wall core",
+      "triangles": 108,
+      "materials": [
+        "PoliceMasonry"
+      ]
+    },
+    {
+      "name": "Dark civic stone base",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Stone facade string course",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Stone cornice",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Recessed joint",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Recessed joint.001",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Recessed joint.002",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Dark civic stone base.001",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Stone facade string course.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Stone cornice.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Recessed joint.003",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Recessed joint.004",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    },
+    {
+      "name": "Recessed joint.005",
+      "triangles": 108,
+      "materials": [
+        "PolicePlinth"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "79f0cc56a45e23abc75c7df7d4288426581ac5a81b7480a1bb931b3e5dec4400",
+  "fbx_bytes": 40444
+}

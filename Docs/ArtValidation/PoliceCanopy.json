@@ -1,0 +1,116 @@
+{
+  "asset": "PoliceCanopy",
+  "units": "metres",
+  "dims": [
+    4.199999809265137,
+    1.26500004529953,
+    0.45100000500679016
+  ],
+  "minimum": [
+    -2.0999999046325684,
+    -0.6325000524520874,
+    0.0
+  ],
+  "maximum": [
+    2.0999999046325684,
+    0.6324999928474426,
+    0.45100000500679016
+  ],
+  "triangles": 1200,
+  "triangle_budget": 2500,
+  "materials": [
+    "PoliceLaminate",
+    "PoliceSteel",
+    "PoliceStone"
+  ],
+  "parts": [
+    {
+      "name": "Civic canopy roof",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Dark front fascia",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Rear fascia",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "End return",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Masonry canopy attachment",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Overhead support",
+      "triangles": 60,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "End return.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Masonry canopy attachment.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Overhead support.001",
+      "triangles": 60,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Underside trim",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Underside trim.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Underside trim.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "5baa797e9a8d919bc5a27fa74d76f08014a6c2e711424cae0af30dc25843ba3b",
+  "fbx_bytes": 37644
+}

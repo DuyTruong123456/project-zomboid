@@ -1,0 +1,124 @@
+{
+  "asset": "PolicePublicDoor",
+  "units": "metres",
+  "dims": [
+    1.7999999523162842,
+    0.19599999487400055,
+    2.1000001430511475
+  ],
+  "minimum": [
+    -0.8999999761581421,
+    -0.09799999743700027,
+    0.0
+  ],
+  "maximum": [
+    0.8999999761581421,
+    0.09799999743700027,
+    2.1000001430511475
+  ],
+  "triangles": 1404,
+  "triangle_budget": 1800,
+  "materials": [
+    "PoliceGlass",
+    "PoliceLaminate",
+    "PoliceRubber",
+    "PoliceSteel"
+  ],
+  "parts": [
+    {
+      "name": "Lower kick panel",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Upper rail",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Door frame upright",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Door frame upright.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Door frame upright.002",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Ordinary glazing",
+      "triangles": 108,
+      "materials": [
+        "PoliceGlass"
+      ]
+    },
+    {
+      "name": "Ordinary glazing.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceGlass"
+      ]
+    },
+    {
+      "name": "Public push rail",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Lower wear protection",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple handle",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Public push rail.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Lower wear protection.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Simple handle.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "232a13372c259928e29e8db7f110c34db32185d63571a788314ec4eb492a21d4",
+  "fbx_bytes": 42556
+}
