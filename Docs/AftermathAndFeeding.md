@@ -27,3 +27,16 @@
   scene are compiled but require the real queued Unity/native regression before
   claiming this installed or visually validated. No separate game player/editor
   was started while the active release was testing.
+
+## Full-only under-clothing relief
+The separate original stylized torn-clothing relief uses a muted dark opening,
+irregular cloth lip and three low-profile organic forms. One mesh (70 vertices,
+99 triangles, measured bounds ~.231 × .0165 × .301 metres) is reused by the eight
+existing full-detail slots; it contains no colliders or independent loose body
+parts. It anchors to the actual visible settled corpse torso, rejects obstructed
+or suspended geometry, and requires Full intensity plus eligible authored
+damage or actual deceased actor torso trauma. Off/Limited and living actors
+cannot trigger it. Existing scene-mark, death, feeding and save mechanics are
+unchanged. Independent source-formula dimensions, full model regression and
+actual Unity E/P and EditMode source compilation passed. The actual Unity mesh
+bound test and extended native visual gating are compiled, pending release QA.

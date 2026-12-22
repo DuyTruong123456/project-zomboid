@@ -4115,7 +4115,9 @@ namespace Greywood
                 yield return Capture("AftermathLimited",.08f);
                 prefs.gore=0;Present();Require(VisibleAuthoredCorpses>0&&activeCorpseMarks==0&&activeCorpseDamage==0,
                     "gore off preserves actual inert bodies but hides graphic decoration");
-                prefs.gore=2;Present();Require(activeCorpseDamage>0&&activeCorpseMarks>0,"full setting adds actual restrained corpse damage");
+                prefs.gore=2;Present();Require(activeCorpseDamage>0&&activeCorpseMarks>0&&corpseReliefMesh&&
+                    corpseReliefMesh.subMeshCount==AftermathDamageMesh.MaterialCount&&corpseReliefMesh.vertexCount<=AftermathDamageMesh.MaxVertices,
+                    "full setting adds actual bounded under-clothing corpse damage mesh");
                 prefs.quietCamera=true;Present();Require(CurrentGore==GoreDetail.Limited&&activeCorpseDamage==0,
                     "reduced-motion accessibility caps full depiction");
                 aftermath.Noise(feeder.x+1,feeder.z,8,"clatter");Present();
