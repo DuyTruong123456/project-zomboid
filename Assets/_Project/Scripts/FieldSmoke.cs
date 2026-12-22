@@ -282,6 +282,15 @@ namespace Greywood
                     yield return KeyTap(key);yield return null;
                 }
             }
+            // Gameplay simulation caps a single step at 50ms. Observe the real
+            // completed state instead of assuming wall-clock delay equals
+            // simulated time on a loaded Mac. Never advance the model here.
+            IEnumerator WaitObserved(System.Func<bool> done,float budget,string label)
+            {
+                float deadline=Time.realtimeSinceStartup+budget;
+                while(!done()&&Time.realtimeSinceStartup<deadline)yield return null;
+                if(!done())Debug.LogWarning("Field observed-state deadline expired: "+label);
+            }
             IEnumerator Capture(string name,float delay=.36f)
             {
                 yield return new WaitForSecondsRealtime(delay);
@@ -1077,17 +1086,17 @@ namespace Greywood
                 Require(GameObject.Find("Shoreline station marker")!=null&&g.ForestPrompt=="E   Prepare station (plank + scrap)"&&!shorelineBuiltView.activeSelf,"actual authored unprepared marker on reachable boardwalk");
                 yield return Capture("ShorelineStationUnpreparedEN",.12f);
                 yield return KeyUntil(Key.E,()=>g.ShorelineStationWork);Require(g.ShorelineStationWork,"actual E starts timed preparation");
-                float until=Time.realtimeSinceStartup+6;while(g.ShorelineStationWork&&Time.realtimeSinceStartup<until)yield return null;
+                yield return WaitObserved(()=>!g.ShorelineStationWork,15,"shoreline preparation");
                 Present();Require(g.shorelineStationBuilt&&g.bag.Count(Item.Wood)==0&&g.bag.Count(Item.Parts)==0&&shorelineBuiltView.activeInHierarchy,"actual paid setup and visible fictional service box");
                 g.bag.Add(Item.Herbs);yield return KeyUntil(Key.E,()=>g.ShorelineStationWork);Require(g.ShorelineStationWork,"actual E starts paid set");
-                until=Time.realtimeSinceStartup+5;while(g.ShorelineStationWork&&Time.realtimeSinceStartup<until)yield return null;Present();
+                yield return WaitObserved(()=>!g.ShorelineStationWork,15,"shoreline paid set/retrieval");Present();
                 Require(g.shorelineStationState==ShorelineStation.Waiting&&g.bag.Count(Item.Herbs)==0&&g.FishRemaining==2&&shorelineFlag.sharedMaterial==shorelineFlagColors[1],"actual paid waiting indicator, no early catch");
                 prefs.vi=true;Require(Tr(g.ForestPrompt.Substring(4))!=g.ForestPrompt.Substring(4),"actual Vietnamese timed countdown");yield return Capture("ShorelineStationWaitingVI",.12f);
                 // The manual fishing spot remains a separate real boardwalk
                 // interaction and consumes the same finite daily pool.
                 ShorelineStationChecks.At(g,ForestGoods.FishX,ForestGoods.FishZ);Present();yield return null;
                 yield return KeyUntil(Key.E,()=>g.ForestFishingWork);Require(g.ForestFishingWork,"actual E manual cast still available");
-                until=Time.realtimeSinceStartup+9;while(g.ForestFishingWork&&Time.realtimeSinceStartup<until)yield return null;
+                yield return WaitObserved(()=>!g.ForestFishingWork,20,"shoreline manual catch");
                 Require(g.bag.Count(Item.Fish)==1&&g.FishRemaining==1,"one actual manual catch");
                 g.Advance(Mathf.Max(.05f,g.shorelineStationDue-g.MealNow+.05f));Require(g.shorelineStationState==ShorelineStation.Caught&&g.FishRemaining==0&&g.bag.Count(Item.Fish)==1,"actual due catch consumes last shared fish");
                 ShorelineStationChecks.AtStation(g);Present();Require(shorelineFlag.sharedMaterial==shorelineFlagColors[2]&&g.ForestPrompt=="E   Retrieve station fish","visible caught indicator and actual contextual retrieve action");
@@ -1100,7 +1109,7 @@ namespace Greywood
                 }
                 finally{if(File.Exists(path))File.Delete(path);}
                 yield return KeyUntil(Key.E,()=>g.ShorelineStationWork);Require(g.ShorelineStationWork,"actual E starts retrieval");
-                until=Time.realtimeSinceStartup+5;while(g.ShorelineStationWork&&Time.realtimeSinceStartup<until)yield return null;Present();
+                yield return WaitObserved(()=>!g.ShorelineStationWork,15,"shoreline paid set/retrieval");Present();
                 int slot=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Fish);
                 Require(g.shorelineStationState==ShorelineStation.Idle&&g.bag.Count(Item.Fish)==2&&g.bag.LatestPerishableDeadline(slot)==expiry&&g.FishRemaining==0&&shorelineFlag.sharedMaterial==shorelineFlagColors[0],"actual one retrieved serving, exact deadline and idle flag");
                 yield return Capture("ShorelineStationRetrievedVI",.12f);
@@ -5493,7 +5502,12 @@ namespace Greywood
                     {
                         float angle=i*Mathf.PI*2/24;
                         Stand(deer.x+distance*Mathf.Cos(angle),deer.z+distance*Mathf.Sin(angle));
-                        if(g.inside==null&&g.VisibleAt(deer.x,deer.z)&&g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.25f)&&g.Clear(g.X,g.Z,deer.x,deer.z))return true;
+                        if(g.inside!=null||!g.VisibleAt(deer.x,deer.z)||!g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.25f)||!g.Clear(g.X,g.Z,deer.x,deer.z)||!g.VisualClear(g.X,g.Z,deer.x,deer.z))continue;
+                        // At the close hunting vantage, the intended living
+                        // deer must be the closest actor. A herd can move
+                        // differently when native frame timing varies.
+                        if(distance<1f&&deer.hp>0&&g.enemies.Exists(other=>other!=deer&&other.hp>0&&other.level==g.level&&g.Range(other.x,other.z)<=g.Range(deer.x,deer.z)))continue;
+                        return true;
                     }
                     return false;
                 }
@@ -5505,14 +5519,13 @@ namespace Greywood
                 for(int i=0;i<28;i++){g.Think(.05f,false);yield return null;}
                 Require(deer.wildFear>0&&Expedition.Distance(deerStartX,deerStartZ,deer.x,deer.z)>1.5f,"deer physically flees noise");
                 yield return Capture("AlderbreakHerdFlees",.1f);
-                Require(Vantage(.8f),"close sightline to deer");g.weaponDelay=0;int undeadKills=g.kills;g.Attack(true,deer.x-g.X,deer.z-g.Z);
-                Require(deer.hp<=0&&g.kills==undeadKills,"explicit hunt does not count as zombie kill");
+                Require(Vantage(.8f),"close sightline to deer");g.weaponDelay=0;int undeadKills=g.kills,roundsForHunt=g.rounds;g.Attack(true,deer.x-g.X,deer.z-g.Z);
+                Require(deer.hp<=0&&g.kills==undeadKills&&g.rounds==roundsForHunt-1,"explicit hunt does not count as zombie kill");
                 Require(Vantage(.8f),"safe carcass approach");Require(g.ForestPrompt.Contains("Knife"),"tool requirement");
                 g.bag.Insert(Item.Knife,0);zoom=5.6f;
                 yield return KeyTap(Key.E);Require(g.WildlifeHarvesting,"actual E starts timed harvest");
                 yield return Capture("AlderbreakHarvesting",.1f);
-                float until=Time.realtimeSinceStartup+9;
-                while(Time.realtimeSinceStartup<until&&g.ForestBusy)yield return null;
+                yield return WaitObserved(()=>!g.ForestBusy,20,"actual wildlife harvest");
                 Require(deer.wildHarvested&&g.bag.Count(Item.Venison)==2,"finite real venison");
                 yield return KeyTap(Key.Tab);Require(mode==ScreenMode.Pack,"actual pack key");
                 selected=System.Array.FindIndex(g.bag.ids,item=>item==(int)Item.Venison);
@@ -6016,7 +6029,7 @@ namespace Greywood
                 yield return Capture("MireReedBedWake",.18f);
                 Require(!mireEnemy.Hidden&&mireEnemy.crawler&&GameObject.Find("Mire silt cap")!=null,"actual awake distinct crawler");
                 float oldX=mireEnemy.x,oldZ=mireEnemy.z;
-                yield return new WaitForSecondsRealtime(.85f);
+                yield return WaitObserved(()=>Expedition.Distance(oldX,oldZ,mireEnemy.x,mireEnemy.z)>.12f||g.health<100,6,"physical mire pursuit");
                 yield return Capture("MireShallowPursuit",.18f);
                 Require(Expedition.Distance(oldX,oldZ,mireEnemy.x,mireEnemy.z)>.12f||g.health<100,"actual physical crawling or attack");
                 Debug.Log("Mire crawler smoke PASS: real reed-bed encounter, distinct visible wetland crawler, physical pursuit");
@@ -6357,8 +6370,7 @@ namespace Greywood
                 Require(g.ForestFishingWork,"actual E cast");
                 yield return Capture("FishingCast",.55f);
                 Require(GameObject.Find("Improvised fishing rod")!=null&&GameObject.Find("Red fishing float")!=null,"visible rod and bobber");
-                float fishDeadline=Time.realtimeSinceStartup+9;
-                while(g.ForestBusy&&Time.realtimeSinceStartup<fishDeadline)yield return null;
+                yield return WaitObserved(()=>!g.ForestBusy,20,"actual fishing catch");
                 Require(g.bag.Count(Item.Fish)==1&&g.FishRemaining==1,"caught one raw fish");
                 yield return Capture("FishingCaught",.10f);
                 Show(ScreenMode.Pack);
@@ -6586,7 +6598,7 @@ namespace Greywood
                 yield return KeyUntil(Key.E,()=>g.ForestBusy);
                 Require(g.ForestBusy,"actual E input begins timed gathering");
                 yield return Capture("ForestHerbsGathering",.24f);
-                yield return new WaitForSecondsRealtime(3.25f);
+                yield return WaitObserved(()=>!g.ForestBusy,15,"forest herb gathering");Present();
                 Require(g.bag.Count(Item.Herbs)==2&&!g.ForestNodeReady(0)&&!forestHarvest[0].activeSelf,"harvest removes visible growth");
                 yield return Capture("ForestHerbsPicked",.13f);
                 Node(4);g.noticeTime=0;
@@ -6998,12 +7010,12 @@ namespace Greywood
                 Stand(grave,grave.x,grave.z-grave.d-1.4f);yield return Capture("CemeteryExterior");
                 Use(Get(grave,Parcel.GraveLedger),"Inspect");Use(grave.Find(Fixture.Stairs),"Descend");
                 Require(g.level==Parcel.Crypt && g.climb>0,"crypt stairs");
-                yield return new WaitForSecondsRealtime(1.55f);
+                yield return WaitObserved(()=>g.climb==0,8,"crypt descent");Require(g.climb==0,"actual crypt descent completes");
                 Spawn(vault);Use(Get(vault,Parcel.CryptGate),"Release");Use(Get(vault,Parcel.CryptRecord),"Inspect");
                 Require(g.cryptDocument && FloorHeight<0 && !terrainRoot.gameObject.activeSelf,"below-ground crypt");
                 yield return Capture("CemeteryCrypt");
-                Use(vault.Find(Fixture.Stairs),"Climb");yield return new WaitForSecondsRealtime(1.55f);
-                Require(g.level==0 && terrainRoot.gameObject.activeSelf,"return to exterior");
+                Use(vault.Find(Fixture.Stairs),"Climb");yield return WaitObserved(()=>g.climb==0&&terrainRoot.gameObject.activeSelf,8,"crypt return");
+                Require(g.climb==0&&g.level==0 && terrainRoot.gameObject.activeSelf,"return to exterior");
 
                 var terminal=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
                 Stand(terminal,terminal.x,terminal.z-terminal.d-1.3f);Present();yield return null;
@@ -7173,7 +7185,7 @@ namespace Greywood
                 Require(g.dispatchAccess,"dispatch log");
                 Use(site.Find(Fixture.Stairs),"Climb");
                 Require(g.level==Parcel.PoliceFloor,"stair transition");
-                yield return new WaitForSecondsRealtime(1.55f);
+                yield return WaitObserved(()=>g.climb==0,8,"police stair transition");Require(g.climb==0,"actual stair transition completes");
                 g.scares=true;
                 Stand(floor.x,floor.z-2);
                 var officer=g.enemies.Find(e=>e.id==Parcel.PoliceOfficer);
