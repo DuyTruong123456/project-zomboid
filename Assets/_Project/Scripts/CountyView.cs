@@ -82,7 +82,7 @@ namespace Greywood
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
             public Transform bathWater;
-            public Transform fortDressing,alderPaper;
+            public Transform fortDressing,schoolDressing,alderPaper;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();

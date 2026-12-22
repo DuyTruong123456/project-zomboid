@@ -78,10 +78,11 @@ namespace Greywood
             return furniture.min.y+furniture.size.y*(o.kind==Fixture.Bed?.458f:1f);
         }
         public static Transform Attach(Fitting o,Transform furniture,Func<string,Transform> create)
+            =>AttachPlan(o,furniture,create,Plan(o),RootName);
+        public static Transform AttachPlan(Fitting o,Transform furniture,Func<string,Transform> create,Detail[] specs,string rootName)
         {
-            var specs=Plan(o);
             if(specs.Length==0||!furniture||!RelativeBounds(furniture,furniture,out var face))return null;
-            var root=new GameObject(RootName).transform;root.SetParent(furniture,false);
+            var root=new GameObject(rootName).transform;root.SetParent(furniture,false);
             foreach(var spec in specs)
             {
                 var item=create(spec.model);if(!item)continue;
@@ -116,17 +117,53 @@ namespace Greywood
             else UnityEngine.Object.DestroyImmediate(root.gameObject);
         }
     }
+    // Original abandoned school traces, fitted to actual furniture in the
+    // classroom and lunch area. Never duplicate a live item, computer or
+    // station interaction, and preserve the original route and loot.
+    public static class SchoolPersonalDressing
+    {
+        public const string RootName="Willow / abandoned school belongings";
+        static bool Desk(Fitting o)=>o?.kind==Fixture.Desk&&o.label=="Student desk"&&o.house.Campus==Parcel.School;
+        static bool Lunch(Fitting o)=>o?.kind==Fixture.Table&&o.house.id==Parcel.School;
+        static FortInteriorDressing.Detail D(string model,string name,float x,float z,float w,float h,float d,int color,float yaw=0)
+            =>new FortInteriorDressing.Detail(model,name,x,z,new Vector3(w,h,d),color,yaw);
+        public static FortInteriorDressing.Detail[] Plan(Fitting o,bool economy=false)
+        {
+            if(o?.house==null||!Desk(o)&&!Lunch(o))return Array.Empty<FortInteriorDressing.Detail>();
+            bool desk=Desk(o);int i=0;
+            foreach(var sibling in o.house.items)if(desk?Desk(sibling):Lunch(sibling)){if(sibling==o)break;i++;}
+            if(economy&&i%2!=0)return Array.Empty<FortInteriorDressing.Detail>();
+            if(!desk)return (i%3) switch {
+                0=>new[]{D("cardboard_box_01","Closed empty lunch carton",-.13f,0,.25f,.085f,.19f,0xb69c7d),D("Linen","Discarded cafeteria cloth",.16f,.05f,.20f,.035f,.17f,0xb6b6a7)},
+                1=>new[]{D("Journal","Forgotten lunch duty ledger",.12f,-.04f,.20f,.04f,.22f,0x999783,180)},
+                _=>new[]{D("plastic_bottle_gallon","Empty water container",-.08f,0,.12f,.19f,.12f,0xb5c2ad),D("cardboard_box_01","Crushed meal carton",.14f,0,.23f,.065f,.14f,0xb9a38b)}
+            };
+            return (i%6) switch {
+                0=>new[]{D("Journal","Closed exercise book",-.12f,0,.20f,.035f,.24f,0xb2a18d,10),D("Linen","Folded pencil cloth",.16f,.02f,.14f,.035f,.12f,0x929b87)},
+                1=>new[]{D("Rucksack","Abandoned canvas school bag",0,0,.28f,.17f,.22f,0x998047,12)},
+                2=>new[]{D("Journal","Blue-gray homework journal",.08f,0,.24f,.045f,.21f,0x838e9a,-12)},
+                3=>new[]{D("Journal","Dusty homework book",-.13f,-.02f,.18f,.034f,.22f,0xaaa584),D("cardboard_box_01","Old classroom storage carton",.15f,.01f,.19f,.065f,.13f,0xa08a76)},
+                4=>new[]{D("Linen","Folded uniform fabric",0,.01f,.27f,.07f,.21f,0xa7a9a2)},
+                _=>new[]{D("Journal","Forgotten dark green workbook",-.1f,0,.2f,.04f,.22f,0x8f9a77,180),D("Rucksack","Collapsed small canvas bag",.15f,0,.20f,.11f,.19f,0x9a8b7d,90)}
+            };
+        }
+    }
     public sealed partial class GameBootstrapper
     {
         void DressFortInteriors(Chunk c)
         {
-            if(!c.detailed||c.parcel.id is not (Parcel.MilitaryBarracks or Parcel.MilitaryAidStore))return;
-            foreach(var p in c.props)
-                p.fortDressing=FortInteriorDressing.Attach(p.o,p.model,name=>art.HasModel(name)?art.Place(name,Vector3.zero):null);
+            if(!c.detailed)return;
+            if(c.parcel.id is Parcel.MilitaryBarracks or Parcel.MilitaryAidStore)
+                foreach(var p in c.props)
+                    p.fortDressing=FortInteriorDressing.Attach(p.o,p.model,name=>art.HasModel(name)?art.Place(name,Vector3.zero):null);
+            else if(c.parcel.Campus==Parcel.School)
+                foreach(var p in c.props)
+                    p.schoolDressing=FortInteriorDressing.AttachPlan(p.o,p.model,name=>art.HasModel(name)?art.Place(name,Vector3.zero):null,SchoolPersonalDressing.Plan(p.o,economy),SchoolPersonalDressing.RootName);
         }
         void ReleaseFortInterior(Prop p)
         {
             FortInteriorDressing.Dispose(p.fortDressing);p.fortDressing=null;
+            FortInteriorDressing.Dispose(p.schoolDressing);p.schoolDressing=null;
         }
     }
 }

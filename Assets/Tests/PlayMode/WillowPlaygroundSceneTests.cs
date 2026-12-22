@@ -11,6 +11,37 @@ public sealed class WillowPlaygroundSceneTests
 {
     static readonly BindingFlags Flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
     static object F(object o,string n)=>o.GetType().GetField(n,Flags).GetValue(o);
+    [UnityTest] public IEnumerator ActualSchoolPersonalObjectsFitAndReleaseWithoutGameplayMutation()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var c=Object.FindFirstObjectByType<GameBootstrapper>();Assert.NotNull(c);
+        var t=typeof(GameBootstrapper);var school=c.Current.ByKey(Parcel.School);
+        t.GetField("economy",Flags).SetValue(c,false);
+        var load=t.GetMethod("LoadChunk",Flags);var release=t.GetMethod("ReleaseChunk",Flags);
+        foreach(var h in new[]{school,school.above})
+        {
+            var stock=new System.Collections.Generic.Dictionary<int,int>();foreach(var o in h.items)stock[o.id]=o.state.stock;
+            var chunk=load.Invoke(c,new object[]{h,true});var roots=new System.Collections.Generic.List<Transform>();int count=0;
+            foreach(var raw in (System.Collections.IEnumerable)F(chunk,"props"))
+            {
+                var fitting=(Fitting)F(raw,"o");var dressing=(Transform)F(raw,"schoolDressing");
+                var specs=SchoolPersonalDressing.Plan(fitting);Assert.AreEqual(stock[fitting.id],fitting.state.stock);
+                if(specs.Length==0){Assert.IsTrue(dressing==null);continue;}
+                Assert.NotNull(dressing);Assert.AreSame(F(raw,"model"),dressing.parent);Assert.AreEqual(specs.Length,dressing.childCount);
+                Assert.Zero(dressing.GetComponentsInChildren<Collider>(true).Length);
+                foreach(Transform item in dressing)
+                {
+                    Assert.True(FortInteriorDressing.RelativeBounds(dressing,item,out var b));
+                    Assert.That(b.size.x,Is.InRange(.10f,.5f));Assert.That(b.size.y,Is.InRange(.02f,.25f));Assert.That(b.size.z,Is.InRange(.1f,.32f));
+                }
+                roots.Add(dressing);count++;
+            }
+            Assert.AreEqual(h.id==school.id?3:6,count);
+            release.Invoke(c,new[]{chunk});yield return null;
+            foreach(var root in roots)Assert.True(root==null);
+        }
+        LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator OriginalSchoolYardUsesSourceMaterialsAndFullySupportedFittedSwing()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
