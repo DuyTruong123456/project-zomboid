@@ -1,0 +1,2826 @@
+{
+  "asset": "ResidenceHamper",
+  "units": "metres",
+  "dims": [
+    0.6850000023841858,
+    0.5870000123977661,
+    0.6340000033378601
+  ],
+  "minimum": [
+    -0.3425000011920929,
+    -0.29350000619888306,
+    0.0
+  ],
+  "maximum": [
+    0.3425000011920929,
+    0.29350000619888306,
+    0.6340000033378601
+  ],
+  "triangles": 6036,
+  "triangle_budget": 7000,
+  "materials": [
+    "ResidenceHamperFrame",
+    "ResidenceHamperLining",
+    "ResidenceHamperReedA",
+    "ResidenceHamperReedB"
+  ],
+  "parts": [
+    {
+      "name": "Hollow solid bottom",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Interior side lining",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperLining"
+      ]
+    },
+    {
+      "name": "Interior end lining",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperLining"
+      ]
+    },
+    {
+      "name": "Top bound side rim",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Top bound end rim",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Rounded bound corner",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Rounded bound corner.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Over-under end reed",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.001",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.002",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.003",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.004",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.005",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.006",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.007",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.001",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.002",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.003",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.004",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.005",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.006",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.008",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.009",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.010",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.011",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.012",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.013",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.014",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.015",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.007",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.008",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.009",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.010",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.011",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.012",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.013",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.016",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.017",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.018",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.019",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.020",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.021",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.022",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.023",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.014",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.015",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.016",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.017",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.018",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.019",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.020",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.024",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.025",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.026",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.027",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.028",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.029",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.030",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.031",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.021",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.022",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.023",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.024",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.025",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.026",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.027",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.032",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.033",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.034",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.035",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.036",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.037",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.038",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.039",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.028",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.029",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.030",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.031",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.032",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.033",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.034",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.040",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.041",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.042",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.043",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.044",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.045",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.046",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.047",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.035",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.036",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.037",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.038",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.039",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.040",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.041",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.048",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.049",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.050",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.051",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.052",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.053",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.054",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.055",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.042",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.043",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.044",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.045",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.046",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.047",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.048",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.056",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.057",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.058",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.059",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.060",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.061",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.062",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.063",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.049",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.050",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.051",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.052",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.053",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.054",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.055",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.064",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.065",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.066",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.067",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.068",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.069",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.070",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.071",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.056",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.057",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.058",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.059",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.060",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.061",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.062",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.072",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.073",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.074",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.075",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.076",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.077",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.078",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.079",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.063",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.064",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.065",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.066",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.067",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.068",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.069",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.080",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.081",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.082",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.083",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.084",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.085",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.086",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.087",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.070",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.071",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.072",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.073",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.074",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.075",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.076",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.088",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.089",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.090",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.091",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.092",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.093",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.094",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.095",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.077",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.078",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.079",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.080",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.081",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.082",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.083",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Vertical end braid",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.001",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.002",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.003",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.004",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.005",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.006",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.001",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.002",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.003",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.004",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.005",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Interior side lining.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperLining"
+      ]
+    },
+    {
+      "name": "Interior end lining.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperLining"
+      ]
+    },
+    {
+      "name": "Top bound side rim.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Top bound end rim.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Rounded bound corner.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Rounded bound corner.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Over-under end reed.096",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.097",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.098",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.099",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.100",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.101",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.102",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.103",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.084",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.085",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.086",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.087",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.088",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.089",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.090",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.104",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.105",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.106",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.107",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.108",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.109",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.110",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.111",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.091",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.092",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.093",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.094",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.095",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.096",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.097",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.112",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.113",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.114",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.115",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.116",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.117",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.118",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.119",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.098",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.099",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.100",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.101",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.102",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.103",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.104",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.120",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.121",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.122",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.123",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.124",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.125",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.126",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.127",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.105",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.106",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.107",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.108",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.109",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.110",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.111",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.128",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.129",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.130",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.131",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.132",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.133",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.134",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.135",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.112",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.113",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.114",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.115",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.116",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.117",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.118",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.136",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.137",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.138",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.139",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.140",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.141",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.142",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.143",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.119",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.120",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.121",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.122",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.123",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.124",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.125",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.144",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.145",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.146",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.147",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.148",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.149",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.150",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.151",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.126",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.127",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.128",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.129",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.130",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.131",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.132",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.152",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.153",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.154",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.155",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.156",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.157",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.158",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.159",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.133",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.134",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.135",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.136",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.137",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.138",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.139",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.160",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.161",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.162",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.163",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.164",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.165",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.166",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.167",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.140",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.141",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.142",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.143",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.144",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.145",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.146",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.168",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.169",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.170",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.171",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.172",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.173",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.174",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.175",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.147",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.148",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.149",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.150",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.151",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.152",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.153",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.176",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.177",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.178",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.179",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.180",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.181",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.182",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.183",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.154",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.155",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.156",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.157",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.158",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.159",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.160",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.184",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.185",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.186",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.187",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.188",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.189",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under end reed.190",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under end reed.191",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.161",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.162",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.163",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.164",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.165",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Over-under side reed.166",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Over-under side reed.167",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Vertical end braid.007",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.008",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.009",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.010",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.011",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.012",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical end braid.013",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.006",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.007",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.008",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.009",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.010",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Vertical side braid.011",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4e51157479f2b4610a0f05a7f5a419f6fd9fa811f2cb1f0b2da50bebdad759ad",
+  "fbx_bytes": 99676
+}

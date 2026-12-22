@@ -4187,6 +4187,22 @@ namespace Greywood
                         yield return WaitObserved(()=>Quaternion.Angle(wardrobeProp.model.rotation,wardrobeProp.moving.rotation)>90,8,"actual open wardrobe");
                         Require(wardrobe.state.open&&wardrobe.state.stock==originalWardrobeStock,"actual unchanged finite wardrobe contents");
                         yield return Capture("ResidenceDetailedWardrobeOpen",.12f);
+                        var hamper=h.Find(Fixture.Laundry);
+                        Require(ResidentialIdentity.DetailedHamper(hamper),"actual ordinary Oak hamper");
+                        BathWaterChecks.Stand(upgraded,hamper);upgraded.enemies.Clear();Present();yield return null;
+                        var hamperProp=chunks[h.id].props.Find(p=>p.o==hamper);
+                        Require(hamperProp!=null&&hamperProp.model.name.StartsWith("ResidenceHamper.")&&hamperProp.moving&&hamperProp.moving.name.StartsWith("ResidenceHamperLid.")&&!hamperProp.model.GetComponentInChildren<Collider>(),"actual original hollow hamper and independent hinge");
+                        int hamperStock=hamper.state.stock;
+                        if(hamper.state.open)upgraded.Act(hamper,"Close");
+                        yield return WaitObserved(()=>Quaternion.Angle(hamperProp.model.rotation,hamperProp.moving.rotation)<2,8,"actual fitted hamper lid closed");
+                        yield return Capture("ResidenceHamperClosed",.12f);
+                        upgraded.Act(hamper,"Open");
+                        yield return WaitObserved(()=>Quaternion.Angle(hamperProp.model.rotation,hamperProp.moving.rotation)>75,8,"actual fitted hamper lid opened");
+                        Require(hamper.state.open&&hamper.state.stock==hamperStock,"opening actual hamper leaves original stock untouched");
+                        upgraded.Act(hamper,"Search");upgraded.Travel(4);Present();yield return null;
+                        Require(hamper.state.searched&&hamperProp.content&&hamperProp.content.gameObject.activeSelf&&
+                            (hamperProp.content.position-hamperProp.model.position).sqrMagnitude<.16f,"actual timed search shows existing finite cloth inside original fitted opening");
+                        yield return Capture("ResidenceHamperOpen",.12f);
                         var washer=h.Find(Fixture.Washer);
                         Require(Expedition.HouseholdWasher(washer)&&washer.id==2129,"actual existing Oak household washer");
                         BathWaterChecks.Stand(upgraded,washer);upgraded.enemies.Clear();Present();yield return null;

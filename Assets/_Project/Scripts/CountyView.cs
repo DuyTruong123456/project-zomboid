@@ -513,6 +513,7 @@ namespace Greywood
                         if(mats[j].name=="CinemaLens"){p.cinemaLens=rr;p.cinemaLensIndex=j;}
                 }
             if(name is "Cupboard" or "Chiller" or "ResidenceChiller" or "Range" or "ResidenceRange" or "Micro" or "Armoire" or "ResidenceWardrobe" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
+            if(name=="ResidenceHamper")p.moving=Rent("ResidenceHamperLid",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name=="ResidenceClock")
             {
                 p.clockHour=Rent("ResidenceClockHand",Vector3.zero);p.clockMinute=Rent("ResidenceClockHand",Vector3.zero);
@@ -645,7 +646,15 @@ namespace Greywood
             if(s.searched && o.Container && !p.moving && !MedicalCampusAppearance.DispensingRack(o) && !SchoolAppearance.Library(o) && !FireStationAppearance.HoseRack(o)) q*=Quaternion.Euler(0,12,0);
             if(o.Container && !p.moving && f!=Fixture.Bookcase && !FireStationAppearance.HoseRack(o))pos.y+=t*.077f;
             m.SetPositionAndRotation(pos,q);
-            if(p.moving&&m.name.StartsWith("ResidenceRange."))
+            if(p.moving&&m.name.StartsWith("ResidenceHamper."))
+            {
+                // Actual persisted container state, rear hinge stays within
+                // the original footprint through the 82-degree opening arc.
+                var lift=Quaternion.Euler(-82*t,0,0);
+                p.moving.SetPositionAndRotation(pos+q*(new Vector3(0,.634f,-.290f)+lift*Vector3.forward*.290f),q*lift);
+                p.moving.localScale=m.localScale;
+            }
+            else if(p.moving&&m.name.StartsWith("ResidenceRange."))
             {
                 // Actual downward hinge on the original oven's persisted
                 // open flag; the fixed control panel and racks do not move.
@@ -723,7 +732,7 @@ namespace Greywood
                 ClearWearContent(p);Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
                 CaptureWearContent(p);
             }
-            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):(MilitaryCompoundAppearance.WorkDesk(o)||BlackridgeAppearance.IntakeDesk(o))?new Vector3(0,.48f,.05f+t*.27f):new Vector3(0,.42f,.45f));
+            if(p.content)p.content.position=pos+q*(ResidentialIdentity.DetailedHamper(o)?new Vector3(0,.36f,0):f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):(MilitaryCompoundAppearance.WorkDesk(o)||BlackridgeAppearance.IntakeDesk(o))?new Vector3(0,.48f,.05f+t*.27f):new Vector3(0,.42f,.45f));
             UpdateFortCotPadding(p);AnimateFixtureWear(p);AnimatePassageCondition(p);
             if(f==Fixture.Sink)UpdateBasinFlow(p);
             if(f==Fixture.Bath)UpdateBathWater(p);

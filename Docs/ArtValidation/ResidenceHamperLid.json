@@ -1,0 +1,704 @@
+{
+  "asset": "ResidenceHamperLid",
+  "units": "metres",
+  "dims": [
+    0.671999990940094,
+    0.581000030040741,
+    0.08950000256299973
+  ],
+  "minimum": [
+    -0.335999995470047,
+    -0.2905000150203705,
+    0.0
+  ],
+  "maximum": [
+    0.335999995470047,
+    0.2905000150203705,
+    0.08950000256299973
+  ],
+  "triangles": 1728,
+  "triangle_budget": 2500,
+  "materials": [
+    "ResidenceHamperFrame",
+    "ResidenceHamperReedA",
+    "ResidenceHamperReedB"
+  ],
+  "parts": [
+    {
+      "name": "Thin original woven lid substrate",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Bound side edge",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Bound end edge",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Bound side edge.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Bound end edge.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.001",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.002",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.003",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.004",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.005",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.006",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.007",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.008",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.009",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.010",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.011",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.012",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.013",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.014",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.015",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.016",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.017",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.018",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.019",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.020",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.021",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.022",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.023",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.024",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.025",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.026",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.027",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.028",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.029",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.030",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.031",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.032",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.033",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.034",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.035",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.036",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.037",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.038",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.039",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.040",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.041",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.042",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.043",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.044",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.045",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.046",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.047",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.048",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.049",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.050",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.051",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.052",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.053",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.054",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.055",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.056",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.057",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.058",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.059",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.060",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.061",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.062",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.063",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.064",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.065",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.066",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.067",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.068",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.069",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.070",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.071",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.072",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.073",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.074",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.075",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.076",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.077",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.078",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.079",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.080",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.081",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.082",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.083",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.084",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.085",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.086",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.087",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.088",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedB"
+      ]
+    },
+    {
+      "name": "Diagonal checker weave.089",
+      "triangles": 12,
+      "materials": [
+        "ResidenceHamperReedA"
+      ]
+    },
+    {
+      "name": "Raised original finger grip",
+      "triangles": 108,
+      "materials": [
+        "ResidenceHamperFrame"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "8e4ca30a64c650ed1bea1f5db755335f9e3b31f2e5d07cdbecbf4359d09aa23c",
+  "fbx_bytes": 41852
+}

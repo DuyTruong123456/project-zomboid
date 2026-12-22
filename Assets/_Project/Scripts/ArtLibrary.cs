@@ -266,6 +266,10 @@ namespace Greywood
                 case "ResidenceWardrobeFabricA":map=null;color=0x65735e;gloss=.05f;break;
                 case "ResidenceWardrobeFabricB":map=null;color=0x827c66;gloss=.05f;break;
                 case "ResidenceWardrobeFabricC":map=null;color=0x697383;gloss=.05f;break;
+                case "ResidenceHamperFrame":map=null;color=0x6e5740;gloss=.08f;break;
+                case "ResidenceHamperReedA":map=null;color=0xb09a76;gloss=.06f;break;
+                case "ResidenceHamperReedB":map=null;color=0x8d7555;gloss=.07f;break;
+                case "ResidenceHamperLining":map="denim_fabric";color=0x89877a;gloss=.04f;break;
                 case "ResidenceClockCase":map="wood_planks_dirt";color=0x76604c;gloss=.16f;break;
                 case "ResidenceClockRim":map=null;color=0xa59772;gloss=.34f;metal=.55f;break;
                 case "ResidenceClockDial":map=null;color=0xd0c8ab;gloss=.09f;break;
@@ -388,6 +392,9 @@ namespace Greywood
                 int style=variant-ResidentialIdentity.PaletteBase;
                 if(key=="ResidenceApplianceEnamel")color=style switch {0=>0xc9c4b0,1=>0x8e9f95,2=>0xbab5ac,3=>0xb1b7bd,4=>0xb6ad91,_=>0x9baca6};
                 else if(key=="ResidenceKitchenCabinet")color=style switch {0=>0xb19f87,1=>0x71867b,2=>0x957b64,3=>0xa8a9a0,4=>0x88735c,_=>0x899b87};
+                else if(key=="ResidenceHamperFrame")color=style switch {0=>0x6e5740,1=>0x626458,2=>0x684c39,3=>0x8b7354,4=>0x64533a,_=>0x6a6d62};
+                else if(key=="ResidenceHamperReedA")color=style switch {0=>0xb09a76,1=>0x949b85,2=>0xb28a69,3=>0xc0ad8a,4=>0xb19b6f,_=>0xa9ad98};
+                else if(key=="ResidenceHamperReedB")color=style switch {0=>0x8d7555,1=>0x777e6b,2=>0x907052,3=>0xa28c69,4=>0x907849,_=>0x858b7c};
                 else if(key=="ResidenceClockCase")color=style switch {0=>0x76604c,1=>0x535a50,2=>0x86634b,3=>0x9a8262,4=>0x634735,_=>0x71796f};
                 else if(key=="ResidenceWardrobeWood")color=style switch {0=>0xa28b70,1=>0x89918a,2=>0x907663,3=>0xb2a18e,4=>0x8f7e60,_=>0x919d87};
                 else if(key=="ResidenceWardrobePanel")color=style switch {0=>0xc2aa8a,1=>0xa0aca3,2=>0xa9896d,3=>0xc4b6a6,4=>0xaf9a73,_=>0xafbaa2};
