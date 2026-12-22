@@ -17,7 +17,15 @@ namespace Greywood
         void InitUI()
         {
             prefs.quality=economy?0:1;prefs.master=sounds.Volume;
-            if(!smoke&&PlayerPrefs.HasKey("field-ui"))JsonUtility.FromJsonOverwrite(PlayerPrefs.GetString("field-ui"),prefs);
+            if(!smoke)
+            {
+                string saved=PlayerPrefs.HasKey("field-ui")?PlayerPrefs.GetString("field-ui"):SaveSlots.LegacyMacPreferences();
+                if(!string.IsNullOrEmpty(saved))
+                {
+                    try{JsonUtility.FromJsonOverwrite(saved,prefs);if(!PlayerPrefs.HasKey("field-ui")){PlayerPrefs.SetString("field-ui",saved);PlayerPrefs.Save();}}
+                    catch(System.Exception){/* An unreadable old preference must not block access to saves. */}
+                }
+            }
             ApplyPreferences();RefreshFiles();
             fabric=new Texture2D(128,128);disc=new Texture2D(128,128);shade=new Texture2D(128,1);
             var rng=new System.Random(21);

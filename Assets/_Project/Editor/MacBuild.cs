@@ -69,7 +69,8 @@ public static class MacBuild
     public static void Build()
     {
         Test();
-        PlayerSettings.productName="After the Fall";
+        PlayerSettings.productName="Greywood Silent County";
+        PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone,"com.Greywood.After-the-Fall");
         PlayerSettings.companyName="Greywood";
         GameIcon.Apply(UnityEditor.Build.NamedBuildTarget.Standalone);
         PlayerSettings.fullScreenMode=FullScreenMode.Windowed;
@@ -100,7 +101,7 @@ public static class MacBuild
         EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};
         AssetDatabase.SaveAssets();
         var output=Environment.GetEnvironmentVariable("GREYWOOD_MAC_BUILD_PATH");
-        var report=BuildPipeline.BuildPlayer(new[]{Scene},string.IsNullOrWhiteSpace(output)?"Builds/After the Fall.app":output,
+        var report=BuildPipeline.BuildPlayer(new[]{Scene},string.IsNullOrWhiteSpace(output)?"Builds/Greywood Silent County.app":output,
             BuildTarget.StandaloneOSX,BuildOptions.None);
         if(report.summary.result!=BuildResult.Succeeded) throw new Exception(report.summary.result.ToString());
     }
