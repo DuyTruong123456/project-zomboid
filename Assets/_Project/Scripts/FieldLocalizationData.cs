@@ -1460,7 +1460,7 @@ namespace Greywood
             ["Machine wash • 2 L"]="Giặt máy • 2 L",["Laundry interrupted"]="Việc giặt đồ bị gián đoạn",
             ["Recovered one cloth"]="Đã lấy một mảnh vải",["Clear the trapped cloth first"]="Lấy vải mắc trong máy trước",
             ["Need a powered washer"]="Cần máy giặt có điện",["Need two clean water"]="Cần 2 L nước sạch",
-            ["Machine wash complete"]="Giặt máy hoàn tất",
+            ["Machine wash complete"]="Giặt máy hoàn tất",["Power will fail before laundry finishes"]="Điện sẽ mất trước khi giặt xong",
             ["Select an item to place"]="Chọn một vật để đặt xuống",
             ["Clear the opening"]="Dọn lối ra vào",
             ["Step back first"]="Lùi lại trước",

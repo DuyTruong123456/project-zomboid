@@ -293,6 +293,16 @@ namespace Greywood
             startLaundry=laundryRun.MealNow;laundryRun.Act(machine,Expedition.MachineWashAction);
             Need(laundryRun.notice=="Machine wash complete"&&laundryRun.playerGrime==0&&laundryRun.wetness>=20&&
                 laundryRun.bag.Count(Item.Water)==0&&laundryRun.MealNow-startLaundry>=13.99f&&!machine.state.open,"actual machine wash spends two bottles and time, leaves damp cloth");
+            // Actual Oak is on Ash Terraces feeder; the day-31 outage
+            // begins at 07:00. Forecast refusal must occur before any cost.
+            laundryRun.day=31;laundryRun.minutes=415;laundryRun.clockResidual=0;laundryRun.playerGrime=90;laundryRun.enemies.Clear();
+            Need(machine.house.Power&&laundryRun.bag.Add(Item.Water,2),"actual powered Oak five minutes before rolling outage");
+            float forecastAt=laundryRun.MealNow;int forecastWater=laundryRun.bag.Count(Item.Water);
+            Need(laundryRun.MachineWash(machine)=="Power will fail before laundry finishes"&&laundryRun.MealNow==forecastAt&&laundryRun.bag.Count(Item.Water)==forecastWater&&laundryRun.playerGrime==90,
+                "actual forecast rejects an incomplete washer cycle before time/water is spent");
+            laundryRun.minutes=406;laundryRun.clockResidual=0;
+            Need(machine.house.Power&&laundryRun.MachineWash(machine)=="Machine wash complete"&&!machine.house.Power&&laundryRun.playerGrime==0&&laundryRun.bag.Count(Item.Water)==forecastWater-2&&laundryRun.minutes==420,
+                "actual wash finishing exactly on real mains outage boundary is not lost");
             var saveLaundry=new Expedition{residentialLayoutVersion=ResidentialIdentity.Version,finiteResidentialTaps=true,scares=false};
             saveLaundry.changes.Add(machine.state);Need(saveLaundry.RestoreCounty(),"real existing washer change is save compatible");
             var savedMachine=saveLaundry.ByKey(machine.house.id).items.Find(f=>f.id==machine.id);

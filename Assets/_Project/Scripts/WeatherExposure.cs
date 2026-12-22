@@ -69,13 +69,26 @@ namespace Greywood
             if(!o.state.spent)return "Clear the trapped cloth first";
             if(playerGrime<20)return "Clothes are clean enough";
             if(!o.house.Power)return "Need a powered washer";
+            const int washMinutes=14;
+            // Use the same real half-open utility interval as cooking. Warn
+            // before consuming water if no existing source can finish a cycle.
+            if(!ContinuousFixturePower(o,washMinutes))return "Power will fail before laundry finishes";
+            double finish=UtilityNow+washMinutes;
+            int feeder=ResidentialMains.Feeder(o.house.id);
+            var generator=o.house.Find(Fixture.Generator);
+            bool endsAtCut=o.house.Find(Fixture.Panel)?.state.on==true&&o.house.MainsAvailable&&
+                Math.Abs(ResidentialMains.NextChange(feeder,UtilityNow)-finish)<.0001 ||
+                generator?.state.on==true&&generator.state.fuel>0&&generator.state.expires>0&&
+                Math.Abs(generator.state.expires+(generator.state.fuel-1)*180-finish)<.0001;
             // Use carried clean water even under finite household taps.
             // A more thorough wash takes longer and is noisier than hand
             // washing; actual consumed water is not refunded if interrupted.
             if(!bag.Take(Item.Water,2))return "Need two clean water";
             o.state.open=false;Changed(o);
-            Noise(o.X,o.Z,10,"splash");Advance(14);
-            if(!SafeWasher(o)||!o.house.Power)return "Laundry interrupted";
+            Noise(o.X,o.Z,10,"splash");Advance(washMinutes);
+            // A cycle finishing on the exact scheduled off-edge used the
+            // entire paid interval; never unfairly lose that completed wash.
+            if(!SafeWasher(o)||!o.house.Power&&!endsAtCut)return "Laundry interrupted";
             CleanGrime(100);wetness=Math.Max(wetness,20);return "Machine wash complete";
         }
         public const string ClearWindowGlassAction="Clear sharp glass • 1 cloth";

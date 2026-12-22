@@ -4258,6 +4258,15 @@ namespace Greywood
                         yield return WaitObserved(()=>Quaternion.Angle(washerProp.model.rotation,washerProp.moving.rotation)<2,8,"actual powered wash closes real hatch");
                         Require(!washer.state.open&&!washerProp.washerCloth.gameObject.activeSelf,"actual closed spent washer remains empty");
                         yield return Capture("ResidenceHouseholdLaundry",.12f);
+                        int originalWashDay=upgraded.day;float originalWashMinute=upgraded.minutes;double originalWashResidual=upgraded.clockResidual;
+                        upgraded.day=31;upgraded.minutes=415;upgraded.clockResidual=0;upgraded.playerGrime=90;upgraded.enemies.Clear();
+                        Require(h.Power&&upgraded.bag.Add(Item.Water,2),"actual Oak powered before rolling outage");
+                        int remainingWater=upgraded.bag.Count(Item.Water);float startingForecast=upgraded.MealNow;
+                        upgraded.Act(washer,Expedition.MachineWashAction);Require(upgraded.notice=="Power will fail before laundry finishes"&&upgraded.MealNow==startingForecast&&upgraded.bag.Count(Item.Water)==remainingWater&&upgraded.playerGrime==90,"actual native forecast prevents cost-free failure");
+                        yield return Capture("ResidenceLaundryPowerForecast",.12f);
+                        upgraded.minutes=406;upgraded.clockResidual=0;upgraded.Act(washer,Expedition.MachineWashAction);
+                        Require(upgraded.notice=="Machine wash complete"&&!h.Power&&upgraded.playerGrime==0&&upgraded.bag.Count(Item.Water)==remainingWater-2,"real 14-minute wash finishing on the actual off-edge succeeds");
+                        Present();yield return Capture("ResidenceLaundryPowerBoundary",.12f);upgraded.day=originalWashDay;upgraded.minutes=originalWashMinute;upgraded.clockResidual=originalWashResidual;
                     }
                     examples++;
                 }
