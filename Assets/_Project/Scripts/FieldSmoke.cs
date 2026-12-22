@@ -1294,6 +1294,15 @@ namespace Greywood
                     Show(ScreenMode.Journal);yield return null;Require(g.FileMorganLunch()=="Willow lunch recorded"&&g.MissionSkillPoints==points&&refuge.stores.Count(Item.Ration)==1,"historical filing no extra serving or bonus");
                     yield return Capture("MorganWillowLunchHistorical",.12f);Require(SaveSlots.Write(path,g),"actual historical save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.MorganLunchDinerName=="Maya"&&copy.FileMorganLunch()=="Willow lunch already recorded","actual durable record");
+                    MorganReadingChecks.Observe(g);Require(g.MorganReadingActive,"actual fourth shared-book memory");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.MorganReadingRow,"actual fourth Chronicle opened by shared reading");
+                    prefs.vi=false;yield return Capture("MorganFourthLibraryEN",.12f);prefs.vi=true;yield return Capture("MorganFourthLibraryVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fourth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MorganReadingActive&&copy.tracking==Expedition.MorganReadingTracking,"actual fourth shared book history saved");
+                    Use(note,"Inspect");Require(g.MorganReadingCanFile&&g.FileMorganReading()=="Library memory filed","actual fourth local historical report");
+                    yield return Capture("MorganFourthLibraryFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MorganReadingDiscovered&&!copy.MorganReadingActive&&copy.FileMorganReading()=="Library memory already filed","actual historical fourth without repeat");
+
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Morgan Willow lunch smoke PASS: real first and second report, paid Willow batch and normal physical Maya meal, bilingual Chronicle/map and saves");inRun=false;Application.Quit();yield break;
             }

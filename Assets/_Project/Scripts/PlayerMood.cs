@@ -76,9 +76,11 @@ namespace Greywood
             if(playerBoredom<10)return "Not bored enough to need a reading break";
             // Existing finite book stays in the pack and remains available for
             // Maya's optional gift; original journal Read and missions unchanged.
+            bool sharing=SharedMoodBook;
             Advance(ReadMinutes);moodReadDay=day;
             if(!MoodComfortSafe()||!MoodBookInReach)return "Reading break interrupted";
             playerBoredom=ValidPercent(playerBoredom-ReadRelief);boredomIdleMinutes=0;
+            if(sharing&&SharedMoodBook)ObserveMorganReading();
             return "Reading eased your boredom";
         }
         // A real person, within the same safe room, available for a short

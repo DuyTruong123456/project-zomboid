@@ -2,6 +2,13 @@ using Greywood;
 using NUnit.Framework;
 public sealed class MorganLunchTests
 {
+    [Test] public void FourthSharedBookMemoryRequiresRealPriorStory()
+    {
+        var old=new Expedition{tracking=Expedition.MorganReadingTracking,morganReadingAt=400};
+        old.RestoreMorganReading();Assert.False(old.MorganReadingDiscovered);Assert.Zero(old.tracking);
+        foreach(string k in new[]{"The school lives on","Library memory filed","Shared book • actual reading break","File library memory"})
+        {Assert.AreEqual(k,FieldLocalization.Translate(k,false));Assert.AreNotEqual(k,FieldLocalization.Translate(k,true));}
+    }
     [Test] public void ExactStoredMealDeadlineRemainsObservableUntilConsumed()
     {
         var bag=new Pack();Assert.True(bag.AddMeal(1800,2));Assert.True(bag.AddMeal(1840));

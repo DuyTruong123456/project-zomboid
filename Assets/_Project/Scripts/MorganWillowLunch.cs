@@ -111,5 +111,88 @@ namespace Greywood
             if(morganLunchStatus!=MorganLunchFiled)morganLunchFiledAt=0;
             if(!MorganLunchActive&&tracking==MorganLunchTracking)tracking=0;
         }
+
+        // The fourth original school memory uses the surviving library book
+        // and the real rescued Maya. It is not another inventory reward.
+        public const int MorganReadingTracking=41;
+        public int morganReadingBase;
+        public float morganReadingAt,morganReadingFiledAt;
+        bool MorganReadingEligible=>MorganLunchEligible&&morganLunchStatus==MorganLunchFiled;
+        public bool MorganReadingDiscovered=>MorganReadingEligible&&morganReadingAt>0;
+        public bool MorganReadingActive=>MorganReadingDiscovered&&morganReadingFiledAt<=0;
+        public bool MorganReadingCanFile=>MorganReadingActive&&MorganSchoolSafe&&MorganNearPrincipal;
+        public int MorganReadingRow=>CalderWeatherRow+(CalderWeatherDiscovered?1:0);
+        public string MorganReadingLabel=>morganReadingFiledAt>0?"Library memory filed":"RETURN";
+        public string MorganReadingObjective=>MorganReadingActive?"File Maya's shared reading memory at the Willow principal's file":MorganReadingLabel;
+        public string MorganReadingInstruction=>morganReadingFiledAt>0?
+            "Morgan recorded a real reading break with Maya and the book recovered from Willow. The school is remembered through the people and stories that survived.":
+            "Maya still has a real book recovered from Willow library. Morgan spent a quiet reading break with her at the shelter, then remembered the abandoned classroom. Return safely to the principal's original file to keep that memory.";
+        void ObserveMorganReading()
+        {
+            if(!MorganReadingEligible||MorganReadingDiscovered||!SharedMoodBook||!MoodComfortSafe()||readingCornerStatus!=ReadingGifted||ReadingRecoveredBooks<=0)return;
+            morganReadingBase=readingCornerBase;morganReadingAt=MealNow;LogEntry("Morgan shared a real Willow library book with Maya");
+        }
+        public bool TrackMorganReading()
+        {
+            if(!MorganReadingActive)return false;tracking=MorganReadingTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool MorganReadingDestination(out float x,out float z)
+        {
+            x=z=0;if(!MorganReadingActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):MorganPrincipal;
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileMorganReading()
+        {
+            if(morganReadingFiledAt>0)return "Library memory already filed";
+            if(!MorganReadingCanFile)return "Return safely to the Willow principal's file";
+            morganReadingFiledAt=MealNow;if(tracking==MorganReadingTracking)tracking=0;LogEntry(MorganReadingLabel);return MorganReadingLabel;
+        }
+        public void RestoreMorganReading()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            if(!MorganReadingEligible||!Stamp(morganReadingAt)||morganReadingAt<morganLunchFiledAt||morganReadingBase<0||
+                morganReadingBase>0&&ByKey(morganReadingBase)==null||readingCornerStatus!=ReadingGifted||ReadingRecoveredBooks<=0)
+            {morganReadingAt=0;morganReadingBase=0;}
+            if(morganReadingAt<=0||!Stamp(morganReadingFiledAt)||morganReadingFiledAt<morganReadingAt)morganReadingFiledAt=0;
+            if(!MorganReadingActive&&tracking==MorganReadingTracking)tracking=0;
+        }
+    }
+    public static class MorganReadingChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Morgan reading: "+why);}
+        static void At(Expedition g,float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Progress();}
+        public static void Observe(Expedition g)
+        {
+            Need(g.morganLunchStatus==Expedition.MorganLunchFiled&&!g.MorganReadingDiscovered,"fourth chapter hidden until actual shared read");
+            var school=g.ByKey(Parcel.School);var maya=g.ReadingMaya;var note=school.items.Find(o=>o.label=="Principal's key file");
+            g.scares=false;g.health=100;g.hunger=g.thirst=g.fatigue=0;g.Energy=1;
+            g.selectedCamp=school.id;At(g,note.X,note.Z-.65f);
+            Need(maya.joined&&maya.homeId==school.id&&g.MorganRefugeBase.claimed,"real prior rescued and settled Maya");
+            Need(g.Assign(maya,Duty.Rest)=="Maya • Rest","actual local rest assignment");
+            // Disposable test placement only: use the actual settled resident
+            // in the clear, closed original principal's room.
+            maya.x=g.X+.35f;maya.z=g.Z;maya.level=0;maya.hp=100;maya.team=maya.escort=false;
+            g.Progress();
+            Need(g.ReadingCornerActive||g.readingCornerStatus==Expedition.ReadingGifted,"real local library request");
+            if(g.readingCornerStatus!=Expedition.ReadingGifted)
+            {
+                var shelf=school.items.Find(o=>o.label=="Library"&&o.state.stock>0);
+                Need(shelf!=null,"actual finite school library shelf");
+                At(g,shelf.X,shelf.Z-.65f);g.Act(shelf,"Open");g.Act(shelf,"Search");
+                for(int n=0;n<180&&g.searching!=null;n++)g.Step(0,0,false,false,false,.05f);
+                int stock=shelf.state.stock;g.Act(shelf,"Take");
+                Need(shelf.state.stock==stock-1&&g.ReadingRecoveredBooks>0&&g.ReadingCornerReady,"actual finite library book recovered");
+                At(g,note.X,note.Z-.65f);maya.x=g.X+.35f;maya.z=g.Z;maya.level=0;g.Progress();
+                int books=g.bag.Count(Item.Journal);
+                Need(g.GiveReadingCornerBook()=="Book shared with Maya"&&g.bag.Count(Item.Journal)==books-1,"actual book gifted to rescued Maya");
+            }
+            while(g.bag.Take(Item.Journal)){} // isolate actual access to the shared book
+            At(g,note.X,note.Z-.65f);maya.x=g.X+.35f;maya.z=g.Z;maya.level=0;g.Progress();
+            Need(g.MoodBookInReach&&!g.MorganReadingDiscovered,"shared book alone does not complete story");
+            g.playerBoredom=70;g.moodReadDay=0;float before=g.MealNow;
+            Need(g.ReadForComfort()=="Reading eased your boredom"&&g.MealNow==before+15&&g.bag.Count(Item.Journal)==0&&g.readingCornerStatus==Expedition.ReadingGifted,"actual 15-minute shared reading retains Maya's book");
+            Need(g.MorganReadingActive&&g.TrackMorganReading()&&ObjectiveInbox.Build(g).Exists(row=>row.Kind==ObjectiveInboxKind.MorganReading&&row.Tracked),"actual fourth story from genuine quiet shared reading");
+        }
     }
 }
