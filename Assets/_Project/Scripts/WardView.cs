@@ -30,6 +30,24 @@ namespace Greywood
             texture.SetPixels32(pixels);texture.Apply(true,true);
             m.mainTexture=texture;m.SetFloat("_Smoothness",.26f);return m;
         }
+        // Real circuit state, not a fictitious patient waveform. A powered
+        // abandoned monitor shows muted standby; a blackout makes it dark.
+        void UpdateClinicalDisplays(Chunk c)
+        {
+            if(c.clinicalDisplays.Count==0)return;
+            bool powered=c.parcel.Power;
+            if(c.clinicalPower==powered)return;
+            c.clinicalPower=powered;
+            var block=new MaterialPropertyBlock();
+            foreach(var binding in c.clinicalDisplays)
+            {
+                if(!binding.renderer)continue;
+                binding.renderer.GetPropertyBlock(block,binding.index);
+                block.SetColor("_BaseColor",powered?Tint(0x3c645b):Tint(0x182222));
+                block.SetColor("_EmissionColor",powered?new Color(.065f,.18f,.11f):Color.black);
+                binding.renderer.SetPropertyBlock(block,binding.index);block.Clear();
+            }
+        }
         void DressLandmark(Chunk c)
         {
             var h=c.parcel;bool hospital=h.id!=Parcel.Market;
@@ -40,7 +58,7 @@ namespace Greywood
             c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
             
             floor.GetComponent<Renderer>().sharedMaterial=TiledFloor(hospital?0:1);
-            void Detail(string name,float a,float b,float lift,float angle,float width,float height,float depth)
+            Transform Detail(string name,float a,float b,float lift,float angle,float width,float height,float depth)
             {
                 var at=new Vector3(h.x+a,y+lift,h.z+b);
                 var t=Rent(name,at,angle);
@@ -51,7 +69,7 @@ namespace Greywood
                 bounds=t.GetComponentInChildren<Renderer>().bounds;
                 foreach(var renderer in t.GetComponentsInChildren<Renderer>())bounds.Encapsulate(renderer.bounds);
                 t.position+=at-new Vector3(bounds.center.x,bounds.min.y,bounds.center.z);
-                c.models.Add(t);c.indoor.Add(t);
+                c.models.Add(t);c.indoor.Add(t);return t;
             }
             if(hospital)
             {
@@ -86,8 +104,16 @@ namespace Greywood
                 {
                     if(o.kind==Fixture.Bed)
                     {
-                        Detail("Monitor",o.X-h.x-1.18f,o.Z-h.z,1.08f,90,.21f,.4f,.58f);
-                        Detail("Cross",o.X-h.x-1.24f,o.Z-h.z,1.59f,90,.08f,.41f,.41f);
+                        // Actual wall service rail and monitor above the real bed head.
+                        // Both are mounted high against the west wall; no aisle object,
+                        // new collider, fabricated patient data or gameplay device.
+                        Detail("MedicalHeadwall",-h.w+.17f,o.Z-h.z,1.19f,90,.16f,.28f,1.14f);
+                        var monitor=Detail("MedicalPatientMonitor",-h.w+.26f,o.Z-h.z,1.57f,90,.22f,.35f,.49f);
+                        foreach(var renderer in monitor.GetComponentsInChildren<Renderer>(true))
+                        {
+                            var mats=renderer.sharedMaterials;
+                            for(int i=0;i<mats.Length;i++)if(mats[i].name=="MedicalDisplay")c.clinicalDisplays.Add((renderer,i));
+                        }
                     }
                     if(o.kind==Fixture.Medicine)
                     {

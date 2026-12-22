@@ -1,0 +1,181 @@
+{
+  "asset": "MedicalPatientMonitor",
+  "units": "metres",
+  "dims": [
+    0.49000000953674316,
+    0.2175000011920929,
+    0.35600000619888306
+  ],
+  "minimum": [
+    -0.24500000476837158,
+    -0.10875000059604645,
+    0.0
+  ],
+  "maximum": [
+    0.24500000476837158,
+    0.10875000059604645,
+    0.35600000619888306
+  ],
+  "triangles": 2076,
+  "triangle_budget": 4000,
+  "materials": [
+    "MedicalControl",
+    "MedicalDisplay",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Wall backplate",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Articulated mount arm",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Curved patient monitor housing",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Screen bezel",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Blank recessed screen",
+      "triangles": 108,
+      "materials": [
+        "MedicalDisplay"
+      ]
+    },
+    {
+      "name": "Blank key 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Blank key 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Blank key 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Blank key 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Standby indicator",
+      "triangles": 60,
+      "materials": [
+        "MedicalDisplay"
+      ]
+    },
+    {
+      "name": "Lower equipment module",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Capped interface -0.1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Capped interface 0",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Capped interface 0.1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vent 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Vent 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Vent 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Vent 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Vent 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Vent 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Vent 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9842adf3a85e8b28aab32f6d418d227a03ddb81d248c7f4b37f14654586c299b",
+  "fbx_bytes": 52604
+}

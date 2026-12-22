@@ -887,6 +887,23 @@ namespace Greywood
                         Require(bounds.size.x>2&&bounds.size.x<=2.1f&&bounds.size.z>.83f&&bounds.size.z<=.93f&&materialNames.Contains("MedicalSteel")&&materialNames.Contains("MedicalLinen")&&materialNames.Count==6,"actual visible new bed dimensions and six materials");
                     }
                     Require(bedCount==layout.Count,"actual bed fixtures preserved on this floor");
+                    var headwalls=c.models.FindAll(t=>t&&t.name.StartsWith("MedicalHeadwall."));
+                    var monitors=c.models.FindAll(t=>t&&t.name.StartsWith("MedicalPatientMonitor."));
+                    Require(headwalls.Count==bedCount&&monitors.Count==bedCount&&c.clinicalDisplays.Count==bedCount,"actual bedside clinical assets and distinct display material slots");
+                    foreach(var t in headwalls)Require(t.position.x<h.x-h.w+.35f&&t.GetComponentsInChildren<Collider>(true).Length==0&&t.position.y>h.Elevation+1.1f,"wall-mounted real service rail above collision height");
+                    UpdateClinicalDisplays(c);Require(c.clinicalPower==h.Power,"actual original circuit controls standby");
+                    var panel=h.Find(Fixture.Panel);bool wasOn=panel.state.on;
+                    // Synthetic test toggles actual original circuit and restores it.
+                    if(h.MainsAvailable)
+                    {
+                        panel.state.on=false;UpdateClinicalDisplays(c);Require(c.clinicalPower==false,"actual grid outage clears display");
+                        var block=new MaterialPropertyBlock();
+                        foreach(var binding in c.clinicalDisplays){binding.renderer.GetPropertyBlock(block,binding.index);Require(block.GetColor("_EmissionColor")==Color.black,"original circuit outage darkens actual emission");}
+                        panel.state.on=true;UpdateClinicalDisplays(c);Require(c.clinicalPower==true,"actual breaker restores standby");
+                        foreach(var binding in c.clinicalDisplays){binding.renderer.GetPropertyBlock(block,binding.index);Require(block.GetColor("_EmissionColor").g>.1f,"powered monitor shows actual standby glow");}
+                    }
+                    panel.state.on=wasOn;UpdateClinicalDisplays(c);
+
                     Require(c.walls.Count==h.walls.Count,"same real collision-wall count");
                     for(int wi=0;wi<c.walls.Count;wi++)
                     {
