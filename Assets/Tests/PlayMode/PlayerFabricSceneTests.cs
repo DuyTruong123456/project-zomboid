@@ -11,6 +11,27 @@ using Object=UnityEngine.Object;
 public sealed class PlayerFabricSceneTests
 {
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    [UnityTest] public IEnumerator ActualRegionalHitChangesWalkingGaitAndClearsAfterTreatment()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();var type=typeof(GameBootstrapper);
+        var player=type.GetField("survivor",Private).GetValue(controller);var rig=player.GetType();
+        var tick=rig.GetMethod("Tick");var weight=rig.GetProperty("PlayerLegLimpWeight");
+        var low=WoundRegionChecks.Hit(true);WoundRegionChecks.Walk(low);
+        type.GetMethod("Enter",Private).Invoke(controller,new object[]{low});
+        void Sample()
+        {
+            tick.Invoke(player,new object[]{new Vector3(low.X,0,low.Z),.02f,false,false,0f,0f,false,false,Vector3.zero,0f,low,0f,ZoneHit.Torso,null,null,false});
+        }
+        Sample();
+        for(int i=0;i<18;i++){low.Step(1,1,false,false,false,.02f);Sample();}
+        Assert.Greater((float)weight.GetValue(player),.25f);
+        float original=(float)weight.GetValue(player);
+        var knees=(Transform[])rig.GetField("knees",Private).GetValue(player);Assert.NotNull(knees[0]);Assert.NotNull(knees[1]);
+        low.bag.Add(Item.Kit);low.Consume(Item.Kit);
+        low.Step(1,1,false,false,false,.02f);Sample();Assert.Zero((float)weight.GetValue(player));Assert.Greater(original,0);
+        yield return SceneManager.LoadSceneAsync("Greywood");LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualLongDayFatigueAffectsOnlyIdlePose()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

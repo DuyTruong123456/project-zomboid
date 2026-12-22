@@ -2447,13 +2447,21 @@ namespace Greywood
                 Require(low.legWound>0&&low.upperWound==0&&upper.legWound==0&&upper.upperWound>0,"actual confirmed crawling and upright contacts");
                 float a=WoundRegionChecks.Walk(low),b=WoundRegionChecks.Walk(upper);
                 Require(a>0&&b>a*1.035f,"actual altered player locomotion");
-                Enter(low);Show(ScreenMode.Record);yield return Capture("RegionalLegInjury",.12f);
+                Enter(low);zoom=2.65f;Show(ScreenMode.Play);
+                kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.A));
+                for(int i=0;i<22;i++)yield return null;
+                Require(survivor.PlayerLegLimpWeight>.2f,"actual lower-body wound visible in real walking rig");
+                yield return Capture("RegionalActualInjuredGait",.12f);
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;Show(ScreenMode.Record);yield return Capture("RegionalLegInjury",.12f);
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("RegionalLegInjuryVI",.12f);prefs.vi=old;
                 float before=low.legWound,rate=low.LegMobility;int supplies=low.bag.Count(Item.Bandage);low.Consume(Item.Bandage);
                 Require(low.bleeding==0&&low.legWound<before&&low.LegMobility>rate&&low.bag.Count(Item.Bandage)==supplies-1,"actual dressing cost, wound and mobility improvement");
                 yield return Capture("RegionalLegDressed",.12f);
                 string path=Path.Combine(output,"regional-wounds-smoke-save.json");try{Require(SaveSlots.Write(path,low),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&Mathf.Abs(copy.legWound-low.legWound)<.001f,"actual regional wound persisted");}finally{if(File.Exists(path))File.Delete(path);}
-                Enter(upper);Show(ScreenMode.Record);yield return Capture("RegionalUpperInjury",.12f);
+                Enter(upper);Show(ScreenMode.Play);kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.A));
+                for(int i=0;i<22;i++)yield return null;
+                Require(survivor.PlayerLegLimpWeight==0,"actual upright wound does not invent lower injury gait");
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;Show(ScreenMode.Record);yield return Capture("RegionalUpperInjury",.12f);
                 WoundRegionChecks.Run();
                 Debug.Log("Wound regions smoke PASS: actual crawler and upright hits, walking, bilingual record, paid treatment and saved region");inRun=false;Application.Quit();yield break;
             }

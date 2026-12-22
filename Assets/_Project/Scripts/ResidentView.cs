@@ -104,6 +104,7 @@ namespace Greywood
         public ResidentShelterPose AppliedShelterPose {get;private set;}
         public float ShelterPoseWeight {get;private set;}
         public float PlayerExhaustionWeight {get;private set;}
+        public float PlayerLegLimpWeight {get;private set;}
         Vector3 previous,forward;
         bool initialized;
         public ResidentView(ArtLibrary art,int type,int id,bool armored=false,bool firefighter=false,InfectedVariant variant=InfectedVariant.Classic)
@@ -388,7 +389,7 @@ namespace Greywood
         public void Release(){ReleasePlayerDressing();ClearTrauma();if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
         public void Cull(float dt){Hide();AdvanceTrauma(dt,false);}
-        public void Reset() { AppliedShelterPose=default;ShelterPoseWeight=0;PlayerExhaustionWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);ClearPlayerDressing();ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
+        public void Reset() { AppliedShelterPose=default;ShelterPoseWeight=0;PlayerExhaustionWeight=PlayerLegLimpWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);ClearPlayerDressing();ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
         public void Tick(Vector3 pos,float dt,bool crouch,bool dead,float hit,float swing,bool gun,bool chopping,
                          Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null,bool wardrobePreview=false)
         {
@@ -460,7 +461,7 @@ namespace Greywood
             // idle mesh, not the generic gameplay weapon-ready stance.
             if(wardrobePreview&&originWear!=null)
             {
-                PlayerExhaustionWeight=0;
+                PlayerExhaustionWeight=PlayerLegLimpWeight=0;
                 body.localRotation=Quaternion.identity;body.localPosition=Vector3.zero;
                 foreach(var gearView in new[]{weapon,axe,pistol,rifle,knife,spear,hammer,helmet,pack})
                     if(gearView)gearView.gameObject.SetActive(false);
@@ -526,6 +527,22 @@ namespace Greywood
                 Pitch(spine,AppliedPosture.SpinePitch);spine.Rotate(forward,AppliedPosture.SpineRoll,Space.World);
                 Pitch(head,AppliedPosture.HeadPitch);head.Rotate(Vector3.up,AppliedPosture.HeadYaw,Space.World);
                 Pitch(arms[0],AppliedPosture.LeftArm);Pitch(arms[1],AppliedPosture.RightArm);
+            }
+            // Blend a small asymmetric, lower-body injury gait over the
+            // actual sampled walking clip before anchoring both soles.
+            // Do not change game movement, contact, stairs, aim or attacks.
+            if(kind==0&&Identity==0&&npc==null)
+            {
+                bool walking=!dead&&!wardrobePreview&&speed>.10f&&speed<3.4f&&!crouch&&duck<.15f&&hit<=.01f&&swing<=0&&reload<=0&&
+                    look.sqrMagnitude<.01f&&!world.Combat&&!world.HandsBusy&&world.driver==0&&world.boarding==0&&!world.WalkingStairs;
+                float target=PlayerInjuryGaitAppearance.Weight(world.legWound,walking);
+                PlayerLegLimpWeight=!walking||target<=0?0:Mathf.MoveTowards(PlayerLegLimpWeight,target,dt*4);
+                if(PlayerLegLimpWeight>0)
+                {
+                    float w=PlayerLegLimpWeight,flex=PlayerInjuryGaitAppearance.Flex(phase)*w,roll=PlayerInjuryGaitAppearance.Roll(phase)*w;
+                    Pitch(thighs[0],4*flex);Pitch(knees[0],11*flex);Pitch(feet[0],-4*flex);
+                    spine.Rotate(forward,roll,Space.World);head.Rotate(forward,-roll*.45f,Space.World);
+                }
             }
             // Anchor the lowest sole during crouches and the chest during a fall.
             float ground=pos.y;

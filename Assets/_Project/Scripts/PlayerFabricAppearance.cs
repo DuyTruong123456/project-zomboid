@@ -1,6 +1,16 @@
 namespace Greywood
 {
     public enum FabricWetLook { Dry, Damp, Soaked }
+    // Generic lower-body wound presentation only. The simulation does
+    // not claim a particular injured side; a subtle asymmetric gait is an
+    // animation choice, never a second movement multiplier.
+    public static class PlayerInjuryGaitAppearance
+    {
+        public static float Weight(float legWound,bool walking)
+            =>!walking||float.IsNaN(legWound)?0:System.Math.Max(0,System.Math.Min(1,(legWound-5)/25));
+        public static float Flex(float phase)=>.35f+.65f*System.Math.Max(0,(float)System.Math.Sin(phase));
+        public static float Roll(float phase)=>2.5f+2.5f*(float)System.Math.Sin(phase);
+    }
     public static class PlayerFatigueAppearance
     {
         public static float Weight(float fatigue,float energy,bool ready)

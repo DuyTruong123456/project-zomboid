@@ -40,6 +40,9 @@ namespace Greywood
             Need(low.legWound>0&&low.upperWound==0&&Math.Abs(low.woundLoad-low.legWound)<.01f,"actual ankle contact records lower region");
             Need(upright.upperWound>0&&upright.legWound==0&&upright.LegMobility==1,"standing contact no leg penalty");
             Need(low.LegMobility>=.88f&&low.LegMobility<.97f,"bounded lower-body locomotion penalty");
+            Need(PlayerInjuryGaitAppearance.Weight(low.legWound,true)>.3f&&PlayerInjuryGaitAppearance.Weight(low.legWound,false)==0&&PlayerInjuryGaitAppearance.Weight(upright.legWound,true)==0,"actual leg contact enables walking-only visual gait");
+            Need(PlayerInjuryGaitAppearance.Flex(1.57f)>PlayerInjuryGaitAppearance.Flex(-1.57f)&&PlayerInjuryGaitAppearance.Roll(1.57f)>PlayerInjuryGaitAppearance.Roll(-1.57f),"bounded asymmetric walking cycle");
+
             float a=Walk(low),b=Walk(upright);Need(a>0&&b>a*1.035f,"actual walking slower with leg wound "+a+"/"+b);
             float lowerStair=StairTravel(Hit(true)),uprightStair=StairTravel(Hit(false));
             Need(uprightStair>lowerStair*1.035f,"actual continuous stair climbing slower with leg wound");
