@@ -4111,12 +4111,22 @@ namespace Greywood
                         Require(Expedition.HouseholdWasher(washer)&&washer.id==2129,"actual existing Oak household washer");
                         BathWaterChecks.Stand(upgraded,washer);upgraded.enemies.Clear();Present();yield return null;
                         var washerProp=chunks[h.id].props.Find(p=>p.o==washer);
-                        Require(washerProp!=null&&washerProp.model.gameObject.activeSelf,"actual streamed household laundry fixture");
+                        Require(washerProp!=null&&washerProp.model.gameObject.activeSelf&&washerProp.model.name.StartsWith("ResidenceWasher.")&&
+                            washerProp.moving&&washerProp.moving.name.StartsWith("ResidenceWasherDoor.")&&washerProp.washerCloth&&washerProp.washerCloth.gameObject.activeInHierarchy&&
+                            !washerProp.model.GetComponentInChildren<Collider>(),"actual streamed detailed household washer with original trapped cloth and no added collision");
+                        bool glazed=false;
+                        foreach(var rr in washerProp.moving.GetComponentsInChildren<MeshRenderer>())foreach(var mat in rr.sharedMaterials)
+                            if(mat.name=="ResidenceWasherWindow")glazed=mat.renderQueue==(int)UnityEngine.Rendering.RenderQueue.Transparent&&Mathf.Abs(mat.GetColor("_BaseColor").a-.23f)<.001f;
+                        Require(glazed,"actual fitted translucent washer glazing");
+                        yield return Capture("ResidenceHouseholdLaundryTrapped",.12f);
                         int clothBefore=upgraded.bag.Count(Item.Cloth);float laundryStart=upgraded.MealNow;
                         upgraded.Act(washer,Expedition.SalvageWasherClothAction);
                         Require(washer.state.spent&&upgraded.bag.Count(Item.Cloth)==clothBefore+1&&upgraded.MealNow-laundryStart>=2.99f,
                             "actual one-time recovered washer cloth with paid time");
                         Require(upgraded.RecoverWasherCloth(washer)=="The drum is empty."&&upgraded.bag.Count(Item.Cloth)==clothBefore+1,"actual spent fixture cannot repeat");
+                        yield return WaitObserved(()=>Quaternion.Angle(washerProp.model.rotation,washerProp.moving.rotation)>90,8,"actual recovered washer opens real fitted hatch");
+                        Require(washer.state.open&&!washerProp.washerCloth.gameObject.activeSelf,"actual recovered cloth visually disappears");
+                        yield return Capture("ResidenceHouseholdLaundryEmpty",.12f);
                         if(!h.Power)
                         {
                             var panel=h.Find(Fixture.Panel);BathWaterChecks.Stand(upgraded,panel);upgraded.enemies.Clear();
@@ -4130,7 +4140,10 @@ namespace Greywood
                         upgraded.Act(washer,Expedition.MachineWashAction);
                         Require(upgraded.notice=="Machine wash complete"&&upgraded.playerGrime==0&&upgraded.bag.Count(Item.Water)==beforeWashWater-2&&
                             upgraded.MealNow-laundryStart>=13.99f&&upgraded.wetness>=20,"actual powered machine wash costs two bottles/time, damp clean clothes");
-                        upgraded.finiteResidentialTaps=false;Present();yield return Capture("ResidenceHouseholdLaundry",.12f);
+                        upgraded.finiteResidentialTaps=false;Present();
+                        yield return WaitObserved(()=>Quaternion.Angle(washerProp.model.rotation,washerProp.moving.rotation)<2,8,"actual powered wash closes real hatch");
+                        Require(!washer.state.open&&!washerProp.washerCloth.gameObject.activeSelf,"actual closed spent washer remains empty");
+                        yield return Capture("ResidenceHouseholdLaundry",.12f);
                     }
                     examples++;
                 }

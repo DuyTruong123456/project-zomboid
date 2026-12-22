@@ -266,6 +266,8 @@ namespace Greywood
                 case "ResidenceWardrobeFabricA":map=null;color=0x65735e;gloss=.05f;break;
                 case "ResidenceWardrobeFabricB":map=null;color=0x827c66;gloss=.05f;break;
                 case "ResidenceWardrobeFabricC":map=null;color=0x697383;gloss=.05f;break;
+                case "ResidenceWasherWindow":map=null;color=0x8da6a6;gloss=.55f;break;
+                case "ResidenceWasherCloth":map=null;color=0x7f9182;gloss=.05f;break;
                 case "ResidenceShowerTile":map=null;color=0xa9afa3;gloss=.30f;break;
                 case "ResidenceShowerCloth":map=null;color=0x84948c;gloss=.05f;break;
                 case "ResidencePorcelainInner":map=null;color=0xa9b4ae;gloss=.34f;break;
@@ -471,6 +473,16 @@ namespace Greywood
                 var offset=new Vector2(ResidentialRoofAppearance.OffsetU(variant,roofRib),ResidentialRoofAppearance.OffsetV(variant,roofRib));
                 mat.SetTextureOffset("_BaseMap",offset);
                 if(normal)mat.SetTextureOffset("_BumpMap",offset);
+            }
+            if(key=="ResidenceWasherWindow")
+            {
+                var c=ColorOf(color);c.a=.23f;mat.SetColor("_BaseColor",c);
+                mat.SetFloat("_Surface",1);mat.SetFloat("_Blend",0);mat.SetFloat("_AlphaClip",0);
+                mat.SetFloat("_SrcBlend",(int)BlendMode.SrcAlpha);mat.SetFloat("_DstBlend",(int)BlendMode.OneMinusSrcAlpha);
+                mat.SetFloat("_SrcBlendAlpha",(int)BlendMode.One);mat.SetFloat("_DstBlendAlpha",(int)BlendMode.OneMinusSrcAlpha);
+                mat.SetFloat("_ZWrite",0);mat.DisableKeyword("_ALPHATEST_ON");mat.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+                mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");mat.SetOverrideTag("RenderType","Transparent");
+                mat.renderQueue=(int)RenderQueue.Transparent;mat.SetShaderPassEnabled("ShadowCaster",false);
             }
             if(cut)
             {

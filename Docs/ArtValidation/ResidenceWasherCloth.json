@@ -1,0 +1,59 @@
+{
+  "asset": "ResidenceWasherCloth",
+  "units": "metres",
+  "dims": [
+    0.23499999940395355,
+    0.14499999582767487,
+    0.1420000046491623
+  ],
+  "minimum": [
+    -0.10999999940395355,
+    -0.07249999791383743,
+    0.0
+  ],
+  "maximum": [
+    0.125,
+    0.07249999791383743,
+    0.1420000046491623
+  ],
+  "triangles": 432,
+  "triangle_budget": 1500,
+  "materials": [
+    "ResidenceApplianceTrim",
+    "ResidenceWasherCloth"
+  ],
+  "parts": [
+    {
+      "name": "Actual trapped folded fabric",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWasherCloth"
+      ]
+    },
+    {
+      "name": "Visible folded sleeve",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWasherCloth"
+      ]
+    },
+    {
+      "name": "Second crossed fold",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWasherCloth"
+      ]
+    },
+    {
+      "name": "Seam edge",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "a632cad32f53603542017269e49b4fd0e02cb1292dff87bbf57daee74ebc2b51",
+  "fbx_bytes": 23900
+}

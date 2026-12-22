@@ -103,6 +103,7 @@ namespace Greywood
                 case Fixture.Washer:
                     if(Expedition.HouseholdWasher(this))
                     {
+                        yield return s.open?"Close":"Open";
                         if(!s.spent)yield return Expedition.SalvageWasherClothAction;
                         else if(g.playerGrime>=20)yield return Expedition.MachineWashAction;
                     }

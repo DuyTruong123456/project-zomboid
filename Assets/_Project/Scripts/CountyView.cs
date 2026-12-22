@@ -93,7 +93,7 @@ namespace Greywood
             public InteriorLampRig interiorLamp;
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
-            public Transform bathWater;
+            public Transform bathWater,washerCloth;
             public Transform fortDressing,schoolDressing,alderPaper,cotPadding,residentialDressing;
             public Renderer cinemaLens;
             public int cinemaLensIndex;
@@ -152,6 +152,7 @@ namespace Greywood
             foreach(var p in c.props)
             {
                 ReleaseFortInterior(p);FortInteriorDressing.Dispose(p.residentialDressing);p.residentialDressing=null;ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
+                if(p.washerCloth){p.washerCloth.SetParent(null,true);Return(p.washerCloth);p.washerCloth=null;}
                 if(p.cinemaLens)p.cinemaLens.SetPropertyBlock(null,p.cinemaLensIndex);
                 if(p.airportScreen)p.airportScreen.SetPropertyBlock(null,p.airportScreenIndex);
                 if(p.alderPaper)Destroy(p.alderPaper.gameObject);if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
@@ -509,6 +510,14 @@ namespace Greywood
                         if(mats[j].name=="CinemaLens"){p.cinemaLens=rr;p.cinemaLensIndex=j;}
                 }
             if(name is "Cupboard" or "Chiller" or "ResidenceChiller" or "Range" or "ResidenceRange" or "Micro" or "Armoire" or "ResidenceWardrobe" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
+            if(name=="ResidenceWasher")
+            {
+                p.moving=Rent("ResidenceWasherDoor",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
+                p.washerCloth=Rent("ResidenceWasherCloth",Vector3.zero);
+                p.washerCloth.SetParent(p.model,false);p.washerCloth.localPosition=new Vector3(0,.271f,.10f);
+                p.washerCloth.localRotation=Quaternion.identity;p.washerCloth.localScale=Vector3.one;
+                p.washerCloth.gameObject.SetActive(!o.state.spent);
+            }
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
@@ -615,6 +624,13 @@ namespace Greywood
                 // open flag; the fixed control panel and racks do not move.
                 p.moving.SetPositionAndRotation(pos+q*new Vector3(0,.10f,.345f),q*Quaternion.Euler(95f*t,0,0));
                 p.moving.localScale=m.localScale;
+            }
+            else if(p.moving&&m.name.StartsWith("ResidenceWasher."))
+            {
+                const float width=.245f;
+                p.moving.SetPositionAndRotation(pos+q*(new Vector3(-width,.173f,.345f)+hinge*Vector3.right*width),q*hinge);
+                p.moving.localScale=m.localScale;
+                if(p.washerCloth)p.washerCloth.gameObject.SetActive(!s.spent&&!s.removed);
             }
             else if(p.moving&&MallAppearance.Receiving(o))
             {

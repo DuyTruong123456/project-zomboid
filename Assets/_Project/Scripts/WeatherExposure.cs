@@ -61,7 +61,7 @@ namespace Greywood
             if(!SafeWasher(o))return "Laundry interrupted";
             if(o.state.spent)return "The drum is empty.";
             if(!bag.Add(Item.Cloth))return "Pack full";
-            o.state.spent=true;Changed(o);Refresh(true);return "Recovered one cloth";
+            o.state.spent=true;o.state.open=true;Changed(o);Refresh(true);return "Recovered one cloth";
         }
         public string MachineWash(Fitting o)
         {
@@ -73,6 +73,7 @@ namespace Greywood
             // A more thorough wash takes longer and is noisier than hand
             // washing; actual consumed water is not refunded if interrupted.
             if(!bag.Take(Item.Water,2))return "Need two clean water";
+            o.state.open=false;Changed(o);
             Noise(o.X,o.Z,10,"splash");Advance(14);
             if(!SafeWasher(o)||!o.house.Power)return "Laundry interrupted";
             CleanGrime(100);wetness=Math.Max(wetness,20);return "Machine wash complete";

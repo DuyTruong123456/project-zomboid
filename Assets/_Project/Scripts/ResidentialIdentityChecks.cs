@@ -241,7 +241,9 @@ namespace Greywood
             foreach(var ground in laundryRun.parcels)foreach(var home in new[]{ground,ground.above})
                 if(home!=null)foreach(var f in home.items)if(Expedition.HouseholdWasher(f))
                 {
-                    washers++;if(machine==null&&home.Level==0&&home.Find(Fixture.Panel)!=null&&home.MainsAvailable)machine=f;
+                    washers++;
+                    Need(ResidentialIdentity.FurnitureModel(f,"Washer")=="ResidenceWasher"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(f.house),"actual washer gets fitted cabinet palette");
+                    if(machine==null&&home.Level==0&&home.Find(Fixture.Panel)!=null&&home.MainsAvailable)machine=f;
                 }
             Need(machine!=null&&washers==9&&machine.id==2129,"all nine existing household machines and actual Oak washer");
             BathWaterChecks.Stand(laundryRun,machine);laundryRun.enemies.Clear();
@@ -259,7 +261,7 @@ namespace Greywood
                 "full pack retains actual original uniform");
             laundryRun.bag.limit=oldLimit;
             laundryRun.Act(machine,Expedition.SalvageWasherClothAction);
-            Need(machine.state.spent&&laundryRun.bag.Count(Item.Cloth)==clothBefore+1&&laundryRun.MealNow-startLaundry>=2.99f&&
+            Need(machine.state.spent&&machine.state.open&&laundryRun.bag.Count(Item.Cloth)==clothBefore+1&&laundryRun.MealNow-startLaundry>=2.99f&&
                 laundryRun.WasherInspect(machine)=="The drum is empty.","one actual garment, paid time and persisted spent state");
             Need(laundryRun.RecoverWasherCloth(machine)=="The drum is empty."&&laundryRun.bag.Count(Item.Cloth)==clothBefore+1,"no repeated cloth");
             var panel=machine.house.Find(Fixture.Panel);panel.state.on=false;
@@ -270,7 +272,7 @@ namespace Greywood
             Need(laundryRun.bag.Add(Item.Water,2),"test two actual carried clean bottles");
             startLaundry=laundryRun.MealNow;laundryRun.Act(machine,Expedition.MachineWashAction);
             Need(laundryRun.notice=="Machine wash complete"&&laundryRun.playerGrime==0&&laundryRun.wetness>=20&&
-                laundryRun.bag.Count(Item.Water)==0&&laundryRun.MealNow-startLaundry>=13.99f,"actual machine wash spends two bottles and time, leaves damp cloth");
+                laundryRun.bag.Count(Item.Water)==0&&laundryRun.MealNow-startLaundry>=13.99f&&!machine.state.open,"actual machine wash spends two bottles and time, leaves damp cloth");
             var saveLaundry=new Expedition{residentialLayoutVersion=ResidentialIdentity.Version,finiteResidentialTaps=true,scares=false};
             saveLaundry.changes.Add(machine.state);Need(saveLaundry.RestoreCounty(),"real existing washer change is save compatible");
             var savedMachine=saveLaundry.ByKey(machine.house.id).items.Find(f=>f.id==machine.id);

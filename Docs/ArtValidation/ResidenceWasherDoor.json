@@ -1,0 +1,75 @@
+{
+  "asset": "ResidenceWasherDoor",
+  "units": "metres",
+  "dims": [
+    0.5069999992847443,
+    0.13350000977516174,
+    0.5040000081062317
+  ],
+  "minimum": [
+    -0.2549999952316284,
+    -0.06675000488758087,
+    0.0
+  ],
+  "maximum": [
+    0.25200000405311584,
+    0.06675000488758087,
+    0.5040000081062317
+  ],
+  "triangles": 960,
+  "triangle_budget": 3600,
+  "materials": [
+    "ResidenceApplianceEnamel",
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim",
+    "ResidenceWasherWindow"
+  ],
+  "parts": [
+    {
+      "name": "Round structural hatch",
+      "triangles": 288,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Dark gasket ring",
+      "triangles": 288,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Tinted closed glazing",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWasherWindow"
+      ]
+    },
+    {
+      "name": "Worn raised handle",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Hinge attachment",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Hinge attachment.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "93076a93d28645db654fd297dca6956b7bb53e195cd0512f8f94a1b7e04a716b",
+  "fbx_bytes": 33212
+}

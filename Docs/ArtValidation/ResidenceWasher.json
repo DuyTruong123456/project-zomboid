@@ -1,0 +1,256 @@
+{
+  "asset": "ResidenceWasher",
+  "units": "metres",
+  "dims": [
+    0.7599999904632568,
+    0.6865000128746033,
+    0.9000000357627869
+  ],
+  "minimum": [
+    -0.3799999952316284,
+    -0.34325000643730164,
+    0.0
+  ],
+  "maximum": [
+    0.3799999952316284,
+    0.34325000643730164,
+    0.9000000357627869
+  ],
+  "triangles": 3456,
+  "triangle_budget": 7600,
+  "materials": [
+    "ResidenceApplianceEnamel",
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim"
+  ],
+  "parts": [
+    {
+      "name": "Pressed enamel side",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Pressed enamel side.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Original back plate",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Base plinth",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rounded top",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Front control panel",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Bottom fascia",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Square front around real round opening",
+      "triangles": 288,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Sturdy front drum bezel",
+      "triangles": 288,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Gasket inside drum opening",
+      "triangles": 288,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Continuous hollow metal drum",
+      "triangles": 288,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Inner drum rear wall",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.004",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.005",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.006",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.007",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.008",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.009",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.010",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Decorative stamped rear drum marks.011",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Reinforced front lower foot",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Reinforced front lower foot.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Detergent drawer seam",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Drawer face",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Original control dial",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Dial inner face",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Blank unlit control button",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Blank unlit control button.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "dd518d966452b3ae018972aee3017b4a116ab507d2ba19e13f958596701550ef",
+  "fbx_bytes": 70028
+}
