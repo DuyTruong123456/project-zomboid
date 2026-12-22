@@ -9,7 +9,7 @@ namespace Greywood
         // permuted exactly, preserving distinct condition on identical gear.
         static int SortCategory(Item item)=>item switch
         {
-            Item.Food or Item.Water or Item.Ration or Item.Fish or Item.Venison or Item.Apple=>0,
+            Item.Food or Item.Water or Item.Ration or Item.Fish or Item.Venison or Item.Apple or Item.Berries=>0,
             Item.Bandage or Item.Kit or Item.Antiseptic or Item.Herbs=>1,
             Item.Coat or Item.Rucksack or Item.Helmet or Item.Jeans or Item.Boots or Item.Belt=>2,
             Item.Axe or Item.Knife or Item.Spear or Item.Hammer or Item.Torch=>3,

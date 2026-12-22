@@ -180,6 +180,10 @@ namespace Greywood
                 case "AirportTerminalFloor":map="concrete_pavement_02";color=0xb1b8b2;gloss=.24f;break;
                 case "AirportWallPaint":map="plastered_wall_02";color=0xd1d6cf;gloss=.18f;break;
                 case "AirportConcrete":map="cracked_concrete_02";color=0x9ca7a5;gloss=.14f;break;
+                case "WildBerryLeaf":map=null;color=0x557c43;gloss=.18f;break;
+                case "WildBerryStem":map=null;color=0x5c6340;gloss=.11f;break;
+                case "WildBerryFruit":map=null;color=0x74354c;gloss=.38f;break;
+                case "WildBerryHighlight":map=null;color=0x91485a;gloss=.44f;break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;

@@ -5,6 +5,7 @@ namespace Greywood
     public sealed partial class GameBootstrapper
     {
         GameObject[] forestHarvest;
+        GameObject[] wildBerryFruitViews;
         GameObject[,] forestLeafPlants,forestHerbSprigs;
         CountySeason lastHerbSeason;
         bool herbSeasonInitialized;
@@ -129,6 +130,24 @@ namespace Greywood
             shorelineFlagColors=new[]{WoodlandFinish("Station idle",0x78827a,.15f),WoodlandFinish("Station waiting",0xba8d3a,.15f),WoodlandFinish("Station caught",0x83bd6f,.18f),WoodlandFinish("Station empty",0x754e43,.15f)};
             shorelineFlag=Piece(built,"Shoreline service status",PrimitiveType.Cube,new Vector3(.18f,.24f,-.05f),new Vector3(.17f,.09f,.17f),shorelineFlagColors[0]).GetComponent<Renderer>();
             shorelineBuiltView.SetActive(false);
+        }
+        void BuildWildBerryPatches()
+        {
+            wildBerryFruitViews=new GameObject[ForestBerries.Nodes.Length];
+            for(int i=0;i<ForestBerries.Nodes.Length;i++)
+            {
+                var n=ForestBerries.Nodes[i];var root=new GameObject("Actual fictional wild berry patch "+i).transform;
+                root.SetParent(reedwaterRoot,false);root.localPosition=new Vector3(n.x,-.06f,n.z);
+                var bush=art.Place("WildBerryBush",Vector3.zero);bush.SetParent(root,false);
+                var ripe=art.Place("WildBerryFruit",Vector3.zero);ripe.SetParent(root,false);ripe.localPosition=new Vector3(0,.30f,0);
+                wildBerryFruitViews[i]=ripe.gameObject;
+            }
+        }
+        void UpdateWildBerryPatches()
+        {
+            if(wildBerryFruitViews==null)return;
+            for(int i=0;i<wildBerryFruitViews.Length;i++)
+                if(wildBerryFruitViews[i]&&wildBerryFruitViews[i].activeSelf!=game.BerriesReady(i))wildBerryFruitViews[i].SetActive(game.BerriesReady(i));
         }
         void UpdateForestGoods()
         {

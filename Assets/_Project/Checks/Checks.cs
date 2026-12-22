@@ -12,6 +12,7 @@ namespace Greywood
             FirstNight.Play();
             FirstNight.Play(StartChallenge.WinterArrival);FirstNight.Play(StartChallenge.AutumnArrival);FirstNight.Play(StartChallenge.SpringArrival);
             BathWaterChecks.Run();
+            ForestBerryChecks.Run();
             CookingPracticeChecks.Run();FitnessPracticeChecks.Run();FatiguePoseChecks.Run();GardeningPracticeChecks.Run();MechanicsPracticeChecks.Run();
             FoodPreservationChecks.Run();
             WoodlandAmbienceChecks.Run();

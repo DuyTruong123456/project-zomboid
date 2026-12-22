@@ -1,7 +1,7 @@
 using System;
 namespace Greywood
 {
-    public enum Item { Food,Water,Bandage,Wood,Ammo,Kit,Cloth,Parts,Herbs,Radio,Axe,Antiseptic,Knife,Spear,Hammer,Journal,Fuel,Coat,Rucksack,Helmet,Jeans,Boots,Belt,Torch,Ration,Cell,Fish,Apple,Venison,Rifle,RifleAmmo,SignalCharge }
+    public enum Item { Food,Water,Bandage,Wood,Ammo,Kit,Cloth,Parts,Herbs,Radio,Axe,Antiseptic,Knife,Spear,Hammer,Journal,Fuel,Coat,Rucksack,Helmet,Jeans,Boots,Belt,Torch,Ration,Cell,Fish,Apple,Venison,Rifle,RifleAmmo,SignalCharge,Berries }
     [Serializable]
     public sealed partial class Pack
     {
@@ -11,7 +11,7 @@ namespace Greywood
         // Four independent perishable deadlines per slot (meals, fish, venison or apples). Zero is unknown/legacy
         // and deliberately stale, never refreshed by transfers or recooking.
         public float[] mealDeadlines=new float[48];
-        public static bool Perishable(Item item)=>item is Item.Ration or Item.Fish or Item.Venison or Item.Apple;
+        public static bool Perishable(Item item)=>item is Item.Ration or Item.Fish or Item.Venison or Item.Apple or Item.Berries;
         public float PerishableDeadline(int slot)=>counts[slot]>0&&Perishable((Item)ids[slot])?mealDeadlines[slot*4]:0;
         public float LatestPerishableDeadline(int slot)=>counts[slot]>0&&Perishable((Item)ids[slot])?mealDeadlines[slot*4+counts[slot]-1]:0;
         public float MealDeadline(int slot)=>ids[slot]==(int)Item.Ration?PerishableDeadline(slot):0;
@@ -19,7 +19,7 @@ namespace Greywood
         public float VenisonDeadline(int slot)=>ids[slot]==(int)Item.Venison?PerishableDeadline(slot):0;
         public float AppleDeadline(int slot)=>ids[slot]==(int)Item.Apple?PerishableDeadline(slot):0;
         public const int PreservedMealLifetime=2160; // fictional game minutes, normal meals still 720
-        public static float PerishableLifetime(Item item)=>item switch {Item.Fish=>Expedition.RawFishLifetime,Item.Venison=>Expedition.RawVenisonLifetime,Item.Apple=>Expedition.AppleLifetime,Item.Ration=>PreservedMealLifetime,_=>720};
+        public static float PerishableLifetime(Item item)=>item switch {Item.Fish=>Expedition.RawFishLifetime,Item.Venison=>Expedition.RawVenisonLifetime,Item.Apple=>Expedition.AppleLifetime,Item.Berries=>Expedition.BerryLifetime,Item.Ration=>PreservedMealLifetime,_=>720};
         public bool AddPerishable(Item item,float deadline,int n=1)=>Perishable(item)&&AddCore(item,n,ValidMealDeadline(deadline));
         public bool AddVenison(float deadline,int n=1)=>AddPerishable(Item.Venison,deadline,n);
         public bool AddApple(float deadline,int n=1)=>AddPerishable(Item.Apple,deadline,n);
@@ -174,8 +174,8 @@ namespace Greywood
             if(slot<0 || !Add(item)) return false;
             wear[slot]=used;return true;
         }
-        public static readonly string[] Labels={"Beans","Water","Bandage","Plank","Rounds","Med kit","Cloth","Scrap","Herbs","Radio","Axe","Salve","Knife","Spear","Hammer","Book","Fuel","Coat","Trail pack","Helmet","Jeans","Boots","Belt","Torch","Meal","Battery","Raw fish","Apple","Raw venison","Rifle","Rifle rounds","Signal charge"};
-        public static readonly int[] Weight={1,1,1,2,0,2,1,1,1,2,3,1,1,2,1,1,2,2,2,1,1,1,1,1,1,1,1,1,2,4,0,1};
+        public static readonly string[] Labels={"Beans","Water","Bandage","Plank","Rounds","Med kit","Cloth","Scrap","Herbs","Radio","Axe","Salve","Knife","Spear","Hammer","Book","Fuel","Coat","Trail pack","Helmet","Jeans","Boots","Belt","Torch","Meal","Battery","Raw fish","Apple","Raw venison","Rifle","Rifle rounds","Signal charge","Wild berries"};
+        public static readonly int[] Weight={1,1,1,2,0,2,1,1,1,2,3,1,1,2,1,1,2,2,2,1,1,1,1,1,1,1,1,1,2,4,0,1,1};
         public static int Stack(Item item)=>item is Item.Ammo or Item.RifleAmmo?12:item is Item.Fish or Item.Venison or Item.SignalCharge?2:item==Item.Rifle || Gear(item)>=0?1:4;
         public int Load
         {
@@ -363,6 +363,10 @@ namespace Greywood
                     int apple=selectedSlot>=0&&selectedSlot<12&&bag.ids[selectedSlot]==(int)Item.Apple&&bag.counts[selectedSlot]>0?selectedSlot:-1;
                     if(!bag.TakeFreshApple(MealNow,apple)){Tell("Apple spoiled • cannot eat");return;}
                     hunger=Math.Max(0,hunger-18);thirst=Math.Max(0,thirst-7);Tell("Used Apple");return;
+                case Item.Berries:
+                    int berry=selectedSlot>=0&&selectedSlot<12&&bag.ids[selectedSlot]==(int)Item.Berries&&bag.counts[selectedSlot]>0?selectedSlot:-1;
+                    if(!bag.TakeFreshPerishable(Item.Berries,MealNow,1,berry)){Tell("Berries spoiled • cannot eat");return;}
+                    hunger=Math.Max(0,hunger-12);thirst=Math.Max(0,thirst-4);Tell("Ate wild berries");return;
                 default: Tell("Use at the shelter workbench"); return;
             }
             WoundCare(item);bag.Take(item);if(meaningfulCare)GainSkill(PlayerSkill.Care,1); Tell("Used "+Pack.Labels[(int)item]);

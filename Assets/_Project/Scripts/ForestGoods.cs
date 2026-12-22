@@ -100,6 +100,7 @@ namespace Greywood
         {
             if(AlderCacheWorking)return (AlderbreakPaperMap.CacheX,AlderbreakPaperMap.CacheZ);
             if(ShorelineStationWork)return (ShorelineStation.X,ShorelineStation.Z);
+            if(ForestBerries.IsTask(forestTask))return ForestBerries.Nodes[forestTask-ForestBerries.Task];
             if(HenActionBusy)return OrchardHen.Station(forestTask);
             if(WildlifeHarvesting)return WildHarvestTarget();
             if(OrchardGathering)return (OrchardFruit.TreeX,OrchardFruit.TreeZ(forestTask-OrchardFruit.Task));
@@ -114,7 +115,7 @@ namespace Greywood
             if(forestReady==null)forestReady=new int[ForestGoods.All.Length];
             if(forestReady.Length!=ForestGoods.All.Length)Array.Resize(ref forestReady,ForestGoods.All.Length);
             for(int i=0;i<forestReady.Length;i++)if(forestReady[i]<0)forestReady[i]=0;
-            forestTask=0;forestLeft=forestTotal=0;RestoreFishing();RestoreOrchardFruit();RestoreHen();RestoreShorelineStation();
+            forestTask=0;forestLeft=forestTotal=0;RestoreFishing();RestoreOrchardFruit();RestoreHen();RestoreShorelineStation();RestoreBerryPatches();
         }
         bool ForestArea=>level==0 && driver==0 && inside==null && Reedwater.InForest(X,Z);
         int ForestNear()
@@ -129,6 +130,7 @@ namespace Greywood
             if(Reedwater.Pier(X,Z)&&Range(ForestGoods.FishX,ForestGoods.FishZ)<1.42f)return ForestGoods.FishTask;
             if(Reedwater.Pier(X,Z)&&Range(ForestGoods.WaterX,ForestGoods.WaterZ)<1.6f)
                 return ForestGoods.WaterTask;
+            int berry=BerryNear();if(berry!=0)return berry;
             int best=0;float gap=1.65f;
             for(int i=0;i<ForestGoods.All.Length;i++)
             {
@@ -147,6 +149,7 @@ namespace Greywood
                 if(i==ShorelineStation.Task)return ShorelineStationPrompt;
                 if(OrchardHen.Task(i))return HenPrompt(i);
                 if(i==WildHarvestTask)return WildHarvestPrompt;
+                if(ForestBerries.IsTask(i))return BerryPrompt(i-ForestBerries.Task);
                 if(AppleTask(i))return AppleAvailable(i-OrchardFruit.Task)?"E   Gather ripe apples":"Picked clean • check later";
                 if(i==ForestGoods.RestTask||i==ForestGoods.RestTask+1)return TentRestPrompt;
                 if(i==ForestGoods.FishTask)return !fishingRig?"Fishing rig needed":FishRemaining<=0?"Fish scarce • try tomorrow":pondLevel>=75?"E   Cast line • high water":CalendarDate.Season==CountySeason.Winter?"E   Cast line • cold water":"E   Cast line";
@@ -163,6 +166,7 @@ namespace Greywood
             if(i==ShorelineStation.Task){StartShorelineStation();return;}
             if(OrchardHen.Task(i)){StartHenAction(i);return;}
             if(i==WildHarvestTask){StartWildHarvest();return;}
+            if(ForestBerries.IsTask(i)){StartBerryGather(i-ForestBerries.Task);return;}
             if(AppleTask(i))
             {
                 if(!AppleAvailable(i-OrchardFruit.Task)){Tell("Picked clean • try another day");return;}
@@ -214,6 +218,7 @@ namespace Greywood
             if(i==ShorelineStation.Task){CompleteShorelineStation();return;}
             if(OrchardHen.Task(i)){CompleteHenAction(i);return;}
             if(i==WildHarvestTask){CompleteWildHarvest();return;}
+            if(ForestBerries.IsTask(i)){CompleteBerryGather(i-ForestBerries.Task);return;}
             if(AppleTask(i)){LandApples(i-OrchardFruit.Task);return;}
             if(i>=ForestGoods.RestTask){CompleteTentRest();return;}
             if(i==ForestGoods.FishTask){LandFish();return;}

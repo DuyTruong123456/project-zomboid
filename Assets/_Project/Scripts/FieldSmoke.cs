@@ -6514,6 +6514,13 @@ namespace Greywood
                 yield return Capture("PondWaterCollected",.10f);
                 Show(ScreenMode.Map);ZoomChart(9);pan=new Vector2(-Reedwater.X,Reedwater.Z)*chartScale;
                 yield return Capture("ForestResourcesMap",.14f);
+                var berryGame=ForestBerryChecks.Starter();berryGame.bag=new Pack();ForestBerryChecks.At(berryGame,0);Enter(berryGame);zoom=4.1f;Show(ScreenMode.Play);Present();yield return null;
+                Require(berryGame.BerriesReady(0)&&wildBerryFruitViews!=null&&wildBerryFruitViews[0].activeSelf,"actual ripe fictional berry cluster");
+                yield return Capture("ForestWildBerryRipe",.15f);
+                yield return KeyUntil(Key.E,()=>berryGame.BerryGathering);Require(berryGame.BerryGathering,"actual E input begins timed berry gather");
+                for(int i=0;i<110&&berryGame.BerryGathering;i++)berryGame.Step(0,0,false,false,false,.05f);
+                UpdateWildBerryPatches();Require(berryGame.bag.Count(Item.Berries)==2&&!wildBerryFruitViews[0].activeSelf&&catalog.icons[(int)Item.Berries]!=null,"actual picked fruit disappears and inventory icon is valid");
+                Present();yield return Capture("ForestWildBerryPicked",.13f);
                 Debug.Log("Forest goods smoke PASS: actual E gathering, changing plant props, boards, pond jug and map");
                 inRun=false;Application.Quit();yield break;
             }

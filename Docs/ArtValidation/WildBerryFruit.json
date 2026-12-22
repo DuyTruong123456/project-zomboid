@@ -1,0 +1,129 @@
+{
+  "asset": "WildBerryFruit",
+  "units": "metres",
+  "dims": [
+    0.47220657765865326,
+    0.4818268120288849,
+    0.16348229348659515
+  ],
+  "minimum": [
+    -0.2260361909866333,
+    -0.24091340601444244,
+    0.0
+  ],
+  "maximum": [
+    0.24617038667201996,
+    0.24091340601444244,
+    0.16348229348659515
+  ],
+  "triangles": 2352,
+  "triangle_budget": 3000,
+  "materials": [
+    "WildBerryFruit",
+    "WildBerryHighlight"
+  ],
+  "parts": [
+    {
+      "name": "Visible berry",
+      "triangles": 168,
+      "materials": [
+        "WildBerryHighlight"
+      ]
+    },
+    {
+      "name": "Visible berry.001",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.002",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.003",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.004",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.005",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.006",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.007",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.008",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.009",
+      "triangles": 168,
+      "materials": [
+        "WildBerryHighlight"
+      ]
+    },
+    {
+      "name": "Visible berry.010",
+      "triangles": 168,
+      "materials": [
+        "WildBerryHighlight"
+      ]
+    },
+    {
+      "name": "Visible berry.011",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.012",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Visible berry.013",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "f13e233552e36580e8ad49f32d3f3602dd73bbf482810d41981324d1d0f4b43d",
+  "fbx_bytes": 55276
+}

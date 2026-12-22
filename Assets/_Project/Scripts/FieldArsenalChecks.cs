@@ -9,7 +9,7 @@ namespace Greywood
         public static void Run()
         {
             Require((int)Item.Venison==28 && (int)Item.Rifle==29 && (int)Item.RifleAmmo==30 && (int)Item.SignalCharge==31,"append-only saved item IDs");
-            Require(Pack.Labels.Length==Pack.Weight.Length && Pack.Labels.Length==32,"inventory arrays");
+            Require(Pack.Labels.Length==Pack.Weight.Length && Pack.Labels.Length==Enum.GetValues(typeof(Item)).Length && (int)Item.Berries==32,"inventory arrays");
             var g=new Expedition{Open=true};
             g.enemies.Clear();g.obstacles.Clear();
             Require(!g.Draw(Expedition.FieldRifle) && g.ValidFieldArsenal(),"rifle unavailable until recovered");

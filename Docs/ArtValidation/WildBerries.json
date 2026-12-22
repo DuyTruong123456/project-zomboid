@@ -1,0 +1,102 @@
+{
+  "asset": "WildBerries",
+  "units": "metres",
+  "dims": [
+    0.1992325410246849,
+    0.2174532562494278,
+    0.09600000083446503
+  ],
+  "minimum": [
+    -0.09923254698514938,
+    -0.1087266281247139,
+    0.0
+  ],
+  "maximum": [
+    0.09999999403953552,
+    0.1087266281247139,
+    0.09600000083446503
+  ],
+  "triangles": 1392,
+  "triangle_budget": 2000,
+  "materials": [
+    "WildBerryFruit",
+    "WildBerryHighlight",
+    "WildBerryLeaf"
+  ],
+  "parts": [
+    {
+      "name": "Fictional harvested berry",
+      "triangles": 168,
+      "materials": [
+        "WildBerryHighlight"
+      ]
+    },
+    {
+      "name": "Fictional harvested berry.001",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Fictional harvested berry.002",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Fictional harvested berry.003",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Fictional harvested berry.004",
+      "triangles": 168,
+      "materials": [
+        "WildBerryHighlight"
+      ]
+    },
+    {
+      "name": "Fictional harvested berry.005",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Fictional harvested berry.006",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Fictional harvested berry.007",
+      "triangles": 168,
+      "materials": [
+        "WildBerryFruit"
+      ]
+    },
+    {
+      "name": "Small decorative leaf",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Small decorative leaf.001",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "969506cf8a7eb03d5e7f2d32295faf137bbeec158be67923c51b1d2866788d37",
+  "fbx_bytes": 45660
+}

@@ -303,7 +303,7 @@ namespace Greywood
             reedwaterGauge=Sign("Reedwater water level gauge","NORMAL WATER",-124.9f,61.45f,2.28f);
             Sign("Ranger cabin sign","RANGER CABIN",-126.52f,73.44f,2.25f);
 
-            BuildBirchLitter();BuildForestGoods();BuildFoxglove();reedwaterRoot.gameObject.SetActive(false);
+            BuildBirchLitter();BuildForestGoods();BuildWildBerryPatches();BuildFoxglove();reedwaterRoot.gameObject.SetActive(false);
         }
         void ReedwaterScene(float daylight)
         {
@@ -320,7 +320,7 @@ namespace Greywood
             }
             ScaleShore(reedwaterWetFringe);ScaleShore(reedwaterShallowShelf);
             if(reedwaterGauge&&reedwaterGauge.text!=game.PondLevelLabel.ToUpperInvariant())reedwaterGauge.text=game.PondLevelLabel.ToUpperInvariant();
-            UpdateForestGoods();UpdateFoxglove();
+            UpdateForestGoods();UpdateWildBerryPatches();UpdateFoxglove();
             foreach(var (tree,crown) in reedwaterCanopies)
             {
                 bool visible=game.Range(tree.x,tree.z)>WoodlandNaturalAppearance.HideDistance;

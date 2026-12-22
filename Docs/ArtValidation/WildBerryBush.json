@@ -1,0 +1,675 @@
+{
+  "asset": "WildBerryBush",
+  "units": "metres",
+  "dims": [
+    0.7117075026035309,
+    0.7091973423957825,
+    0.5718593569472432
+  ],
+  "minimum": [
+    -0.36394140124320984,
+    -0.35459867119789124,
+    2.7939677238464355e-09
+  ],
+  "maximum": [
+    0.34776610136032104,
+    0.35459867119789124,
+    0.5718593597412109
+  ],
+  "triangles": 3468,
+  "triangle_budget": 4600,
+  "materials": [
+    "WildBerryLeaf",
+    "WildBerryStem"
+  ],
+  "parts": [
+    {
+      "name": "Branch",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Twig",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.001",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.001",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.002",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.003",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.002",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.004",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.005",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.003",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.006",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.007",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Branch.001",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Twig.004",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.008",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.009",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.005",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.010",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.011",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.006",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.012",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.013",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.007",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.014",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.015",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Branch.002",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Twig.008",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.016",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.017",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.009",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.018",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.019",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.010",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.020",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.021",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.011",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.022",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.023",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Branch.003",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Twig.012",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.024",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.025",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.013",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.026",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.027",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.014",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.028",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.029",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.015",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.030",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.031",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Branch.004",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Twig.016",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.032",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.033",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.017",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.034",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.035",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.018",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.036",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.037",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.019",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.038",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.039",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Branch.005",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Twig.020",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.040",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.041",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.021",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.042",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.043",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.022",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.044",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.045",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.023",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.046",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.047",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Branch.006",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Twig.024",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.048",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.049",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.025",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.050",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.051",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.026",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.052",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.053",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Twig.027",
+      "triangles": 60,
+      "materials": [
+        "WildBerryStem"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.054",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Fictional generic leaf.055",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    },
+    {
+      "name": "Crown leaf",
+      "triangles": 24,
+      "materials": [
+        "WildBerryLeaf"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "76c295dabe618e4351e82683c6d045dfaa1cfbe562386e6ad520e0dfec0a36dd",
+  "fbx_bytes": 102428
+}
