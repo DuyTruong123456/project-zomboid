@@ -1,0 +1,202 @@
+{
+  "asset": "FortPrefabWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2995000034570694,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1497499942779541,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1497500091791153,
+    2.700000047683716
+  ],
+  "triangles": 2592,
+  "triangle_budget": 3000,
+  "materials": [
+    "FortLaminate",
+    "FortPale",
+    "FortPanel",
+    "FortRubber",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Ordinary prefabricated wall core",
+      "triangles": 108,
+      "materials": [
+        "FortPanel"
+      ]
+    },
+    {
+      "name": "Wipeable interior wall facing",
+      "triangles": 108,
+      "materials": [
+        "FortPale"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.002",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.003",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.004",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.005",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.006",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.007",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.008",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.009",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.010",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.011",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.012",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.013",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Exterior prefabricated raised seam.014",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "External lower angle",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "External upper channel",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Interior lower protection",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Interior wall panel joint",
+      "triangles": 108,
+      "materials": [
+        "FortLaminate"
+      ]
+    },
+    {
+      "name": "Interior wall panel joint.001",
+      "triangles": 108,
+      "materials": [
+        "FortLaminate"
+      ]
+    },
+    {
+      "name": "Interior wall panel joint.002",
+      "triangles": 108,
+      "materials": [
+        "FortLaminate"
+      ]
+    },
+    {
+      "name": "Interior wall panel joint.003",
+      "triangles": 108,
+      "materials": [
+        "FortLaminate"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "5d3f2e2af2e686972f4cca2d84416696af253c1a9d1fd546c3d82fabfa6c7a9d",
+  "fbx_bytes": 59996
+}

@@ -1,0 +1,61 @@
+{
+  "asset": "FortWindowSill",
+  "units": "metres",
+  "dims": [
+    1.559999942779541,
+    0.29500000178813934,
+    0.9100000262260437
+  ],
+  "minimum": [
+    -0.7799999713897705,
+    -0.14750000834465027,
+    0.0
+  ],
+  "maximum": [
+    0.7799999713897705,
+    0.14749999344348907,
+    0.9100000262260437
+  ],
+  "triangles": 432,
+  "triangle_budget": 650,
+  "materials": [
+    "FortLaminate",
+    "FortPale",
+    "FortPanel",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Prefab window infill panel",
+      "triangles": 108,
+      "materials": [
+        "FortPanel"
+      ]
+    },
+    {
+      "name": "Inner wipe-clean window infill",
+      "triangles": 108,
+      "materials": [
+        "FortPale"
+      ]
+    },
+    {
+      "name": "Ordinary exterior sill",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Inside sill lip",
+      "triangles": 108,
+      "materials": [
+        "FortLaminate"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "66a622637e090fcacb6add779ce63b9e124849b00c9f6ea7c3ec96ab2528edc0",
+  "fbx_bytes": 25740
+}

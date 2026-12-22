@@ -1,0 +1,81 @@
+{
+  "asset": "FortPublicDoor",
+  "units": "metres",
+  "dims": [
+    1.8040000200271606,
+    0.2150000035762787,
+    2.0999999046325684
+  ],
+  "minimum": [
+    -0.9020000100135803,
+    -0.10750000178813934,
+    0.0
+  ],
+  "maximum": [
+    0.9020000100135803,
+    0.10750000178813934,
+    2.0999999046325684
+  ],
+  "triangles": 756,
+  "triangle_budget": 1000,
+  "materials": [
+    "FortPanel",
+    "FortRubber",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Ordinary metal faced door",
+      "triangles": 108,
+      "materials": [
+        "FortPanel"
+      ]
+    },
+    {
+      "name": "Door edge channel",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Door edge channel.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Weathered lower toe plate",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Plain push handle",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Weathered lower toe plate.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Plain push handle.001",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "723930760a28fd1859eee65399f76663ae9aced8751a6c345ce82f29184f2b8a",
+  "fbx_bytes": 30300
+}

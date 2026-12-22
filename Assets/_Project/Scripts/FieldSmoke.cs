@@ -3114,6 +3114,10 @@ namespace Greywood
                 void At(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);g.enemies.Clear();}
                 var barracks=g.ByKey(Parcel.MilitaryBarracks);var aid=g.ByKey(Parcel.MilitaryAidStore);At(barracks.x,barracks.z);Enter(g);zoom=7.4f;Present();yield return null;
                 Require(chunks.ContainsKey(barracks.id),"actual streamed detailed barracks");
+                var fortChunk=chunks[barracks.id];
+                Require(fortChunk.roof.name=="FortPrefabRoof.0"&&fortChunk.walls.Count==barracks.walls.Count&&fortChunk.walls.TrueForAll(t=>t.name=="FortPrefabWall.0")&&
+                    fortChunk.props.Exists(p=>p.o.kind==Fixture.Door&&p.model.name=="FortPublicDoor.0")&&fortChunk.props.Exists(p=>p.o.kind==Fixture.Window&&p.model.name=="FortOrdinaryWindow.0")&&
+                    fortChunk.tiles&&fortChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="FortUtilityFloor","actual original prefab geometry and institutional floor on original compound footprint");
                 var beds=chunks[barracks.id].props.FindAll(p=>p.o.kind==Fixture.Bed&&p.fortDressing!=null);
                 Require(beds.Count==6&&beds.TrueForAll(p=>p.model.name=="FortBarracksBunk.0"),"six actual original relief compound bunks with distinct personal belongings");
                 var oldRoots=new System.Collections.Generic.List<Transform>();
@@ -3126,7 +3130,9 @@ namespace Greywood
                 }
                 Require(arrangements.Count==6,"six individual arrangements");g.noticeTime=0;yield return Capture("FortBarracksPersonalBelongings",.12f);
                 At(aid.x,aid.z);Present();yield return null;
-                Require(chunks.ContainsKey(aid.id),"actual streamed aid store");var dressed=chunks[aid.id].props.FindAll(p=>p.fortDressing!=null);
+                Require(chunks.ContainsKey(aid.id),"actual streamed aid store");
+                Require(chunks[aid.id].tiles&&chunks[aid.id].tiles.GetComponent<Renderer>().sharedMaterial.name=="FortAidFloor","actual separate cleanable humanitarian aid floor");
+                var dressed=chunks[aid.id].props.FindAll(p=>p.fortDressing!=null);
                 Require(dressed.Count==3&&dressed.FindAll(p=>p.o.kind==Fixture.Bed&&p.model.name=="FortAidCot.0").Count==2&&dressed.FindAll(p=>p.o.kind==Fixture.Desk&&p.model.name=="FortWorkDesk.0"&&p.moving.name=="DrawerFortDesk.0").Count==1&&aid.Find(Fixture.Medicine).state.stock==4,"actual two cots and one desk, untouched supplies");
                 Require(chunks[aid.id].props.Exists(p=>MilitaryCompoundAppearance.AidCabinet(p.o)&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"),"actual relief aid cabinet retains original bandage stock");
                 foreach(var p in dressed)Require(p.fortDressing.parent==p.model&&p.fortDressing.GetComponentsInChildren<Collider>(true).Length==0,"actual aid props no collision");

@@ -1,0 +1,171 @@
+{
+  "asset": "FortPrefabRoof",
+  "units": "metres",
+  "dims": [
+    8.0,
+    8.0,
+    0.20350000262260437
+  ],
+  "minimum": [
+    -4.0,
+    -4.0,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    4.0,
+    0.20350000262260437
+  ],
+  "triangles": 2160,
+  "triangle_budget": 2300,
+  "materials": [
+    "FortRoofSheet",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Shallow prefabricated sheet roof",
+      "triangles": 108,
+      "materials": [
+        "FortRoofSheet"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.002",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.003",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.004",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.005",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.006",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.007",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.008",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.009",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.010",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.011",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.012",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.013",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous low sheet seam.014",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Roof side edge",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Roof side edge.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Roof end edge",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Roof end edge.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "0beb5a70d4825d2010a97856a9cf2fdf5d8cb63e6937e1596b787a825fa2a3f8",
+  "fbx_bytes": 48748
+}

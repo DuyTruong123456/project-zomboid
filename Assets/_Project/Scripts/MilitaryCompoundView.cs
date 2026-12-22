@@ -32,8 +32,16 @@ namespace Greywood
                     c.militaryPainted.Add(r);
                 }
             }
-            foreach(var wall in c.walls)TintModel(wall,MilitaryCompoundAppearance.WallColor(h.id),false);
-            TintModel(c.roof,0x555b50,true);
+            // The new walls use distinct actual original exterior panel and
+            // interior materials rather than repainting every material slot.
+            if(c.roof)TintModel(c.roof,0xb3b8aa,true);
+            if(c.detailed)
+            {
+                var floor=VisualMesh("Quad");floor.name="Fort actual institutional floor";
+                c.tiles=floor.transform;c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));
+                c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
+                floor.GetComponent<Renderer>().sharedMaterial=art.FortFloorFinish(h.id==Parcel.MilitaryAidStore);
+            }
             // A single faded station sign on an actual south wall, never across
             // its entrance. It disappears with the foreground cutaway.
             int index=-1;

@@ -1,0 +1,80 @@
+{
+  "asset": "FortOrdinaryWindow",
+  "units": "metres",
+  "dims": [
+    1.5219999551773071,
+    0.09000000357627869,
+    1.2400000095367432
+  ],
+  "minimum": [
+    -0.7609999775886536,
+    -0.04500000178813934,
+    0.0
+  ],
+  "maximum": [
+    0.7609999775886536,
+    0.04500000178813934,
+    1.2400000095367432
+  ],
+  "triangles": 756,
+  "triangle_budget": 1000,
+  "materials": [
+    "FortGlass",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Ordinary glazing upright",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Ordinary glazing upright.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Window cross frame",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Window cross frame.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Central glazing mullion",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Muted ordinary glazing",
+      "triangles": 108,
+      "materials": [
+        "FortGlass"
+      ]
+    },
+    {
+      "name": "Muted ordinary glazing.001",
+      "triangles": 108,
+      "materials": [
+        "FortGlass"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "682a1deb2b94121c7505d8b8b459a47fa3881e7f84718fc1c40fef5d4fbc26be",
+  "fbx_bytes": 29564
+}

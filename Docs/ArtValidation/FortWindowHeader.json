@@ -1,0 +1,53 @@
+{
+  "asset": "FortWindowHeader",
+  "units": "metres",
+  "dims": [
+    1.559999942779541,
+    0.2564999908208847,
+    0.5600000023841858
+  ],
+  "minimum": [
+    -0.7799999713897705,
+    -0.12825000286102295,
+    0.0
+  ],
+  "maximum": [
+    0.7799999713897705,
+    0.12824998795986176,
+    0.5600000023841858
+  ],
+  "triangles": 324,
+  "triangle_budget": 500,
+  "materials": [
+    "FortPale",
+    "FortPanel",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Prefab window infill panel",
+      "triangles": 108,
+      "materials": [
+        "FortPanel"
+      ]
+    },
+    {
+      "name": "Inner wipe-clean window infill",
+      "triangles": 108,
+      "materials": [
+        "FortPale"
+      ]
+    },
+    {
+      "name": "Ordinary window header",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "842431a5c6e2616878438de548f4a17b225a0578a74ab58d60c03d1cd1537ad7",
+  "fbx_bytes": 22844
+}

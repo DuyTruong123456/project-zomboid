@@ -15,6 +15,7 @@ namespace Greywood
         public Mesh CivilianSeam(CivilianWear style)=>civilianSeamMeshes[(int)style]??=CivilianWearMesh.Build(style);
         public Material CivilianCloth=>Surface("Pack",0);
         public Material CollectorHardware=>Surface("Pipe",0);
+        public Material FortFloorFinish(bool aid)=>Surface(aid?"FortAidFloor":"FortUtilityFloor",0);
         public Material MallGarageFinish(bool deck)=>Surface(deck?"MallGarageDeck":"MallGarageAsphalt",0);
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material FireFloorFinish(bool upper)=>Surface(upper?"FireTrainingFloor":"FireServiceFloor",0);
@@ -141,6 +142,11 @@ namespace Greywood
                 case "MallForm":map=null;color=0xb4aa93;gloss=.19f;break;
                 case "MallFabricOchre":map="mall_fabric";color=0x98633c;gloss=.08f;break;
                 case "MallFabricMoss":map="mall_fabric";color=0x657a5b;gloss=.08f;break;
+                case "FortPanel":map="rusty_painted_metal";color=0x9aa48c;gloss=.18f;break;
+                case "FortRoofSheet":map="rusty_painted_metal";color=0x838f79;gloss=.23f;metal=.13f;break;
+                case "FortGlass":map=null;color=0x536c70;gloss=.68f;break;
+                case "FortUtilityFloor":map="concrete_pavement_02";color=0xa8aba0;gloss=.16f;break;
+                case "FortAidFloor":map="medical_vinyl_sheet";color=0xdde2d6;gloss=.26f;break;
                 case "FortSteel":map="rusty_painted_metal";color=0x687762;gloss=.31f;metal=.39f;break;
                 case "FortCanvas":map="mall_fabric";color=0x87906c;gloss=.10f;break;
                 case "FortBedding":map="mall_fabric";color=0xb1ad91;gloss=.09f;break;
@@ -360,7 +366,7 @@ namespace Greywood
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
                 mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
-            if(key is "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
+            if(key is "FortUtilityFloor" or "FortAidFloor" or "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {
                 var repeat=Vector2.one*4f;mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }
