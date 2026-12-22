@@ -4107,6 +4107,30 @@ namespace Greywood
                         yield return WaitObserved(()=>Quaternion.Angle(wardrobeProp.model.rotation,wardrobeProp.moving.rotation)>90,8,"actual open wardrobe");
                         Require(wardrobe.state.open&&wardrobe.state.stock==originalWardrobeStock,"actual unchanged finite wardrobe contents");
                         yield return Capture("ResidenceDetailedWardrobeOpen",.12f);
+                        var washer=h.Find(Fixture.Washer);
+                        Require(Expedition.HouseholdWasher(washer)&&washer.id==2129,"actual existing Oak household washer");
+                        BathWaterChecks.Stand(upgraded,washer);upgraded.enemies.Clear();Present();yield return null;
+                        var washerProp=chunks[h.id].props.Find(p=>p.o==washer);
+                        Require(washerProp!=null&&washerProp.model.gameObject.activeSelf,"actual streamed household laundry fixture");
+                        int clothBefore=upgraded.bag.Count(Item.Cloth);float laundryStart=upgraded.MealNow;
+                        upgraded.Act(washer,Expedition.SalvageWasherClothAction);
+                        Require(washer.state.spent&&upgraded.bag.Count(Item.Cloth)==clothBefore+1&&upgraded.MealNow-laundryStart>=2.99f,
+                            "actual one-time recovered washer cloth with paid time");
+                        Require(upgraded.RecoverWasherCloth(washer)=="The drum is empty."&&upgraded.bag.Count(Item.Cloth)==clothBefore+1,"actual spent fixture cannot repeat");
+                        if(!h.Power)
+                        {
+                            var panel=h.Find(Fixture.Panel);BathWaterChecks.Stand(upgraded,panel);upgraded.enemies.Clear();
+                            if(!panel.state.on)upgraded.Act(panel,"Switch on");
+                            BathWaterChecks.Stand(upgraded,washer);upgraded.enemies.Clear();
+                        }
+                        Require(h.Power,"actual Oak household circuit for washer");
+                        upgraded.finiteResidentialTaps=true;upgraded.playerGrime=90;
+                        Require(upgraded.bag.Add(Item.Water,2),"actual carried clean bottles for fixture regression");
+                        int beforeWashWater=upgraded.bag.Count(Item.Water);laundryStart=upgraded.MealNow;
+                        upgraded.Act(washer,Expedition.MachineWashAction);
+                        Require(upgraded.notice=="Machine wash complete"&&upgraded.playerGrime==0&&upgraded.bag.Count(Item.Water)==beforeWashWater-2&&
+                            upgraded.MealNow-laundryStart>=13.99f&&upgraded.wetness>=20,"actual powered machine wash costs two bottles/time, damp clean clothes");
+                        upgraded.finiteResidentialTaps=false;Present();yield return Capture("ResidenceHouseholdLaundry",.12f);
                     }
                     examples++;
                 }

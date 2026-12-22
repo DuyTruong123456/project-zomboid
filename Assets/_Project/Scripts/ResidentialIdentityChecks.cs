@@ -233,6 +233,49 @@ namespace Greywood
             Need(wardrobe.state.stock==0&&washRun.bag.Count(wardrobe.loot)==beforeClothes+1,"exact original one garment gained");
             washRun.Act(wardrobe,"Take");
             Need(wardrobe.state.stock==0&&washRun.bag.Count(wardrobe.loot)==beforeClothes+1,"decorative garment meshes never create extra loot");
+            // Existing actual ordinary washers have one recoverable garment
+            // and an optional two-bottle machine wash, never repeat loot.
+            var laundryRun=new Expedition{scares=false,silence=999,minutes=600,finiteResidentialTaps=true};
+            Need(laundryRun.EnableResidentialIdentity(),"real household laundry layout");
+            Fitting machine=null;int washers=0;
+            foreach(var ground in laundryRun.parcels)foreach(var home in new[]{ground,ground.above})
+                if(home!=null)foreach(var f in home.items)if(Expedition.HouseholdWasher(f))
+                {
+                    washers++;if(machine==null&&home.Level==0&&home.Find(Fixture.Panel)!=null&&home.MainsAvailable)machine=f;
+                }
+            Need(machine!=null&&washers==9&&machine.id==2129,"all nine existing household machines and actual Oak washer");
+            BathWaterChecks.Stand(laundryRun,machine);laundryRun.enemies.Clear();
+            laundryRun.playerGrime=90;float startLaundry=laundryRun.MealNow;
+            laundryRun.enemies.Add(new Infected(909901,laundryRun.X+.8f,laundryRun.Z){level=laundryRun.level,intent=Intent.Hunt});
+            Need(laundryRun.RecoverWasherCloth(machine)=="Find a safe reachable wash fixture"&&!machine.state.spent&&laundryRun.MealNow==startLaundry,
+                "real hostile proximity denies recovery");
+            laundryRun.enemies.Clear();
+            var foreignWasher=new Expedition().ByKey(machine.house.id).items.Find(f=>f.id==machine.id);
+            Need(laundryRun.RecoverWasherCloth(foreignWasher)=="Find a safe reachable wash fixture","foreign fixture cannot generate cloth");
+            Need(laundryRun.MachineWash(machine)=="Clear the trapped cloth first","real drum blocks wash until cleared");
+            int clothBefore=laundryRun.bag.Count(Item.Cloth),oldLimit=laundryRun.bag.limit;
+            laundryRun.bag.limit=laundryRun.bag.Load;
+            Need(laundryRun.RecoverWasherCloth(machine)=="Pack full"&&!machine.state.spent&&laundryRun.MealNow==startLaundry,
+                "full pack retains actual original uniform");
+            laundryRun.bag.limit=oldLimit;
+            laundryRun.Act(machine,Expedition.SalvageWasherClothAction);
+            Need(machine.state.spent&&laundryRun.bag.Count(Item.Cloth)==clothBefore+1&&laundryRun.MealNow-startLaundry>=2.99f&&
+                laundryRun.WasherInspect(machine)=="The drum is empty.","one actual garment, paid time and persisted spent state");
+            Need(laundryRun.RecoverWasherCloth(machine)=="The drum is empty."&&laundryRun.bag.Count(Item.Cloth)==clothBefore+1,"no repeated cloth");
+            var panel=machine.house.Find(Fixture.Panel);panel.state.on=false;
+            Need(laundryRun.MachineWash(machine)=="Need a powered washer","actual loss of power denies wash");
+            panel.state.on=true;Need(machine.house.Power,"actual original household power");
+            while(laundryRun.bag.Take(Item.Water)){}
+            Need(laundryRun.MachineWash(machine)=="Need two clean water"&&laundryRun.playerGrime==90,"no free machine wash");
+            Need(laundryRun.bag.Add(Item.Water,2),"test two actual carried clean bottles");
+            startLaundry=laundryRun.MealNow;laundryRun.Act(machine,Expedition.MachineWashAction);
+            Need(laundryRun.notice=="Machine wash complete"&&laundryRun.playerGrime==0&&laundryRun.wetness>=20&&
+                laundryRun.bag.Count(Item.Water)==0&&laundryRun.MealNow-startLaundry>=13.99f,"actual machine wash spends two bottles and time, leaves damp cloth");
+            var saveLaundry=new Expedition{residentialLayoutVersion=ResidentialIdentity.Version,finiteResidentialTaps=true,scares=false};
+            saveLaundry.changes.Add(machine.state);Need(saveLaundry.RestoreCounty(),"real existing washer change is save compatible");
+            var savedMachine=saveLaundry.ByKey(machine.house.id).items.Find(f=>f.id==machine.id);
+            Need(savedMachine.state.spent&&saveLaundry.WasherInspect(savedMachine)=="The drum is empty.","no restored duplicate uniform");
+            Console.WriteLine("Household laundry: "+washers+" actual ordinary machines; fixture "+machine.id+" "+machine.house.name+", one recovery, full pack, exact paid machine wash, finite taps and save restore passed");
             return wardrobes+" fitted wardrobes, "+showers+" actual detailed showers, "+updated+" versioned floors, "+mirrored+" mirrored, "+rearranged+" rearranged ("+changedGroups+" accepted real groups), "+protectedCount+
                 " protected original floors, "+art+" differentiated art floors, "+finishes.Count+" finishes, "+variants.Count+" palettes";
         }

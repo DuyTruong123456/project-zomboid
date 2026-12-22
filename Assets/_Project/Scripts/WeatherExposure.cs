@@ -39,6 +39,44 @@ namespace Greywood
             if(!SafeShower(o)||!WaterTapCanWash(o))return "Shower interrupted";
             fatigue=Math.Max(0,fatigue-15);CleanGrime(50);return "Shower finished";
         }
+        public const string SalvageWasherClothAction="Recover trapped cloth";
+        public const string MachineWashAction="Machine wash • 2 L";
+        public static bool HouseholdWasher(Fitting o)=>o?.house!=null&&o.kind==Fixture.Washer&&
+            o.label==null&&ResidentialIdentity.LayoutEligible(o.house);
+        bool SafeWasher(Fitting o)=>HouseholdWasher(o)&&!o.state.removed&&!o.state.broken&&
+            health>0&&driver==0&&boarding==0&&!WalkingStairs&&!HandsBusy&&!Combat&&
+            ByKey(o.house.id)==o.house&&o.house.items.Contains(o)&&o.house.Level==level&&
+            o.house.Contains(X,Z)&&Range(o.X,o.Z)<=1.95f&&o.house.Sight(X,Z,o.X,o.Z)&&
+            !enemies.Exists(e=>e.hp>0&&!BabyPassive(e)&&!e.zooHealthy&&e.level==level&&Range(e.x,e.z)<4);
+        public string WasherInspect(Fitting o)=>HouseholdWasher(o)&&o.state.spent?"The drum is empty.":"A uniform is trapped behind the glass.";
+        public string RecoverWasherCloth(Fitting o)
+        {
+            if(!SafeWasher(o))return "Find a safe reachable wash fixture";
+            if(o.state.spent)return "The drum is empty.";
+            // Actual finite abandoned garment already described by the
+            // original washer. Nothing is generated if the action is unsafe,
+            // storage is full, or this existing fixture was reclaimed earlier.
+            if(!bag.Copy().Add(Item.Cloth))return "Pack full";
+            Noise(o.X,o.Z,5,"rustle");Advance(3);
+            if(!SafeWasher(o))return "Laundry interrupted";
+            if(o.state.spent)return "The drum is empty.";
+            if(!bag.Add(Item.Cloth))return "Pack full";
+            o.state.spent=true;Changed(o);Refresh(true);return "Recovered one cloth";
+        }
+        public string MachineWash(Fitting o)
+        {
+            if(!SafeWasher(o))return "Find a safe reachable wash fixture";
+            if(!o.state.spent)return "Clear the trapped cloth first";
+            if(playerGrime<20)return "Clothes are clean enough";
+            if(!o.house.Power)return "Need a powered washer";
+            // Use carried clean water even under finite household taps.
+            // A more thorough wash takes longer and is noisier than hand
+            // washing; actual consumed water is not refunded if interrupted.
+            if(!bag.Take(Item.Water,2))return "Need two clean water";
+            Noise(o.X,o.Z,10,"splash");Advance(14);
+            if(!SafeWasher(o)||!o.house.Power)return "Laundry interrupted";
+            CleanGrime(100);wetness=Math.Max(wetness,20);return "Machine wash complete";
+        }
         void CleanGrime(float amount)
         {
             playerGrime=ValidPercent(playerGrime-amount);mudBootSteps=0;mudBootUntil=0;

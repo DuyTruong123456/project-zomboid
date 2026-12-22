@@ -100,6 +100,13 @@ namespace Greywood
                 case Fixture.Chair:yield return "Rest";break;
                 case Fixture.Shower:if(!g.RestrictedResidentialTap(this))yield return "Wash";break;
                 case Fixture.Bath:if(g.BathWaterAvailable(this))yield return "Recover bathwater";break;
+                case Fixture.Washer:
+                    if(Expedition.HouseholdWasher(this))
+                    {
+                        if(!s.spent)yield return Expedition.SalvageWasherClothAction;
+                        else if(g.playerGrime>=20)yield return Expedition.MachineWashAction;
+                    }
+                    break;
                 case Fixture.Workbench:yield return "Repair gear";yield return "Craft spear";break;
                 case Fixture.Generator:yield return "Refuel";goto case Fixture.Panel;
                 case Fixture.Sink:if(s.on&&(!g.RestrictedResidentialTap(this)||g.WaterTapCanFill(this))) yield return "Fill";goto case Fixture.Panel;
@@ -362,7 +369,7 @@ namespace Greywood
                         Fixture.Mirror=>"A tired face. Health "+(int)health+" • Fatigue "+(int)fatigue,
                         Fixture.Sink=>s.stock+" draws left in the cistern",Fixture.Generator=>"Fuel "+s.fuel+" cycles",
                         Fixture.Phone=>"No dial tone. A number is scratched out.",Fixture.TV or Fixture.Computer=>"An evacuation map is taped to the screen.",
-                        Fixture.Bath=>BathWaterInspect(o),Fixture.Toilet=>"The tank is dry.",Fixture.Washer=>"A uniform is trapped behind the glass.",
+                        Fixture.Bath=>BathWaterInspect(o),Fixture.Toilet=>"The tank is dry.",Fixture.Washer=>WasherInspect(o),
                         _=>h.clue});LogEntry(notice);return;
                 case "Pick up":
                     if(!(Pack.Perishable((Item)s.item)?bag.AddPerishable((Item)s.item,s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
@@ -423,6 +430,8 @@ namespace Greywood
                     bag.Take(Item.Food);Advance(cookMinutes);GainCookingPractice();Noise(o.X,o.Z,5,"knock");break;
                 case "Recover bathwater":Tell(RecoverBathWater(o));return;
                 case CleanClothesAction:Tell(CleanClothes(o));return;
+                case SalvageWasherClothAction:Tell(RecoverWasherCloth(o));return;
+                case MachineWashAction:Tell(MachineWash(o));return;
                 case "Wash":Tell(TakeShower(o));return;
                 case "Rest":
                     if(Combat)return;
