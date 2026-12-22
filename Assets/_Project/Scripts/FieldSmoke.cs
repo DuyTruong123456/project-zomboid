@@ -3553,7 +3553,12 @@ namespace Greywood
                 Require(wetStep,"actual individual wet terrain contact playback");
                 yield return Capture("InfectedActualWetGrassAudio",.02f);
                 var feedingRun=InfectedVoiceChecks.FeedingRun(out var feeder);
-                Enter(feedingRun);touchCrouch=true;zoom=5.2f;
+                // Enter does a standing zero-dt Step. The actual near but
+                // behind-feeder test position is safe only when crouched:
+                // keep depth/actor/feeding state, defer the actor during Enter
+                // then restore the same actual actor with crouch already set.
+                feedingRun.enemies.Clear();Enter(feedingRun);feedingRun.enemies.Clear();touchCrouch=true;feedingRun.enemies.Add(feeder);zoom=5.2f;
+                Require(feeder.Feeding,"durable actual feeding state at crouched scene entry");
                 bool heardFeeding=false;AudioSource feedingSource=null;float feedingUntil=Time.unscaledTime+5;
                 while(Time.unscaledTime<feedingUntil&&!heardFeeding)
                 {
@@ -4214,7 +4219,16 @@ namespace Greywood
                         foreach(var rr in washerProp.moving.GetComponentsInChildren<MeshRenderer>())foreach(var mat in rr.sharedMaterials)
                             if(mat.name=="ResidenceWasherWindow")glazed=mat.renderQueue==(int)UnityEngine.Rendering.RenderQueue.Transparent&&Mathf.Abs(mat.GetColor("_BaseColor").a-.23f)<.001f;
                         Require(glazed,"actual fitted translucent washer glazing");
-                        Require(washerProp.model.GetComponentsInChildren<MeshFilter>(true).Any(m=>m.sharedMesh&&m.sharedMesh.triangles.Length/3==4908),"actual imported recessed rear detail and original fitted cabinet geometry");
+                        // The shipped mesh intentionally has Read/Write off.
+                        // Do not access CPU triangle buffers. The full art gate
+                        // already verified 4908 triangles; assert the exact
+                        // imported 9248-vertex shared body mesh from Resources
+                        // is used by the actual streamed prop (not its cloth).
+                        var washerAsset=Resources.Load<GameObject>("Art/Models/ResidenceWasher");
+                        var bodyMeshes=washerAsset.GetComponentsInChildren<MeshFilter>(true).Select(m=>m.sharedMesh).Where(m=>m).ToArray();
+                        var liveMeshes=washerProp.model.GetComponentsInChildren<MeshFilter>(true).Select(m=>m.sharedMesh).Where(m=>m).ToArray();
+                        Debug.Log("Actual rear washer mesh vertices: imported="+bodyMeshes.Sum(m=>m.vertexCount)+" live="+string.Join(",",liveMeshes.Select(m=>m.name+":"+m.vertexCount)));
+                        Require(bodyMeshes.Sum(m=>m.vertexCount)==9248&&bodyMeshes.All(m=>liveMeshes.Contains(m)),"actual exact imported recessed rear cabinet geometry in native scene");
                         yield return Capture("ResidenceHouseholdLaundryTrapped",.12f);
                         var priorWasherCamera=view.transform.rotation;
                         view.transform.rotation=Quaternion.Euler(35,washer.yaw+180,0);Present();yield return Capture("ResidenceHouseholdLaundryFront",.12f);
@@ -5231,12 +5245,21 @@ namespace Greywood
                 // Enter's initial zero-dt presentation is standing. Start
                 // this disposable real AI encounter only after the supported
                 // crouch input has been selected, with the original scene actor.
-                g.enemies.Clear();Enter(g);g.enemies.Clear();g.enemies.Add(e);touchCrouch=true;
-                for(int i=0;i<12;i++){g.Step(0,0,false,true,false,.05f);Present();yield return null;}
+                g.enemies.Clear();Enter(g);g.enemies.Clear();touchCrouch=true;g.enemies.Add(e);
+                yield return WaitObserved(()=>neighbors[p.id]!=null&&neighbors[p.id].CrouchBlend>.25f,5,"actual rendered quiet follower pose");
                 Require(g.QuietCompanion(p)&&p.order==Order.Avoid&&e.intent!=Intent.Hunt&&neighbors[p.id]!=null&&
                     neighbors[p.id].CrouchBlend>.25f,"actual crouched Avoid teammate rendered quiet formation without rear-distance acquisition");
                 yield return Capture("CompanionActualQuietFormation",.12f);
-                touchCrouch=false;g.Step(0,0,false,false,false,.05f);Present();yield return null;
+                // A follower can physically walk out of the enemy's
+                // range during the screenshot. Re-enter the same disposable
+                // authored road encounter, not teleport a live actor, and
+                // exercise the actual near-rear transition before it moves
+                // away. Both states use the real game's normal Update.
+                g=CompanionAlertChecks.QuietScene(out p,out e);g.enemies.Clear();Enter(g);g.enemies.Clear();touchCrouch=true;g.enemies.Add(e);
+                yield return null;
+                Require(g.QuietCompanion(p)&&e.intent!=Intent.Hunt&&g.Clear(p.x,p.z,e.x,e.z)&&p.Gap(e.x,e.z)<6.5f,"actual nearby quiet follower before standing");
+                touchCrouch=false;yield return WaitObserved(()=>e.intent==Intent.Hunt&&e.quarry==p.id+1,2,"standing near-rear follower acquisition");
+                Debug.Log("Actual standing follower gap="+p.Gap(e.x,e.z)+" intent="+e.intent+" quarry="+e.quarry);
                 Require(!g.QuietCompanion(p)&&e.intent==Intent.Hunt&&e.quarry==p.id+1,
                     "actual standing player restores original follower detection");
                 yield return Capture("CompanionActualQuietEnds",.12f);
