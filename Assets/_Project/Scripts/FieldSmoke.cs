@@ -6907,11 +6907,15 @@ namespace Greywood
                 var terminal=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
                 Stand(terminal,terminal.x,terminal.z-terminal.d-1.3f);yield return Capture("AirportTerminal");
                 Use(terminal.Find(Fixture.Panel),"Switch on");Use(Get(terminal,Parcel.AirportDispatch),Parcel.AirportBroadcast);
+                var checkin=terminal.items.Find(AirportAppearance.Checkin);Stand(terminal,checkin.X,checkin.Z+1.25f);Present();yield return null;
+                Require(chunks.TryGetValue(terminal.id,out var terminalView)&&terminalView.props.Exists(p=>p.o==checkin&&p.model.name=="AirportCheckinDesk.0"&&p.moving.name=="DrawerAirportCheckin.0"&&p.airportScreenPower==true)&&terminalView.props.FindAll(p=>AirportAppearance.DepartureSeat(p.o)).Count==3&&terminalView.props.FindAll(p=>AirportAppearance.DepartureSeat(p.o)).TrueForAll(p=>p.model.name=="AirportDepartureSeat.0"),"actual powered check-in screen and real original airport departure seating");
+                yield return Capture("AirportActualCheckin",.16f);
                 Spawn(cabin);Use(Get(cabin,Parcel.CockpitDoor),"Release");
                 Use(Get(cabin,Parcel.PilotLog),"Inspect");Use(Get(cabin,Parcel.CabinExit),"Release");
                 Require(g.airportBroadcast && g.airportRecorderRead && !Get(cabin,Parcel.CabinExit).Solid,"airport radio and cabin exit");
                 Stand(cabin,cabin.x,cabin.z+3.85f);zoom=4.15f;yield return Capture("AirportCabin");
-                Require(chunks.ContainsKey(cabin.id),"grounded aircraft scene");
+                Require(chunks.TryGetValue(cabin.id,out var cabinView)&&cabinView.props.FindAll(p=>AirportAppearance.CabinSeat(p.o)).Count==10&&cabinView.props.FindAll(p=>AirportAppearance.CabinSeat(p.o)).TrueForAll(p=>p.model.name=="AirportCabinSeat.0"&&p.o.yaw==0),"actual ten original cabin seats face cockpit and preserve aisle");
+                Stand(cabin,cabin.x,cabin.z-2.5f);Present();yield return Capture("AirportActualPassengerSeats",.14f);
 
                 var zoo=g.ByKey(Parcel.Zoo);Spawn(zoo);zoom=4.9f;
                 Use(Get(zoo,Parcel.ZooLog),"Inspect");Use(zoo.Find(Fixture.Panel),"Switch on");

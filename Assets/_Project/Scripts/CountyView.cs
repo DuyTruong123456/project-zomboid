@@ -91,6 +91,7 @@ namespace Greywood
             public Renderer cinemaLens;
             public int cinemaLensIndex;
             public bool? cinemaLensPower;
+            public Renderer airportScreen;public int airportScreenIndex;public bool? airportScreenPower;
         }
         readonly Dictionary<int,Chunk> chunks=new();
         readonly Dictionary<string,Stack<Transform>> pool=new();
@@ -143,6 +144,7 @@ namespace Greywood
             {
                 ReleaseFortInterior(p);ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
                 if(p.cinemaLens)p.cinemaLens.SetPropertyBlock(null,p.cinemaLensIndex);
+                if(p.airportScreen)p.airportScreen.SetPropertyBlock(null,p.airportScreenIndex);
                 if(p.alderPaper)Destroy(p.alderPaper.gameObject);if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
                 if(p.bulb) Destroy(p.bulb.gameObject);
             }
@@ -433,6 +435,9 @@ namespace Greywood
                 FireStationAppearance.HoseRack(o)?"FireHoseRack":
                 CinemaAppearance.Seat(o)?"CinemaAuditoriumSeat":
                 CinemaAppearance.Projector(o)?"CinemaProjector":
+                AirportAppearance.Checkin(o)?"AirportCheckinDesk":
+                AirportAppearance.DepartureSeat(o)?"AirportDepartureSeat":
+                AirportAppearance.CabinSeat(o)?"AirportCabinSeat":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 o.house.id==Parcel.FireStation&&o.kind==Fixture.Door?"FirePublicDoor":
                 o.house.id==Parcel.Cinema&&o.kind==Fixture.Door?"CinemaPublicDoor":
@@ -455,6 +460,16 @@ namespace Greywood
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
             if(name=="FireTurnoutLocker")p.moving=Rent("FireTurnoutDoor",Vector3.zero);
+            if(name=="AirportCheckinDesk")
+            {
+                p.moving=Rent("DrawerAirportCheckin",Vector3.zero);
+                foreach(var rr in p.model.GetComponentsInChildren<Renderer>(true))
+                {
+                    var mats=rr.sharedMaterials;
+                    for(int j=0;j<mats.Length;j++)
+                        if(mats[j].name=="AirportScreen"){p.airportScreen=rr;p.airportScreenIndex=j;}
+                }
+            }
             if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
             if(o.Passage)p.board=Rent("Boards",Vector3.zero);
             if(o.kind is Fixture.Lamp or Fixture.TV or Fixture.Radio or Fixture.Generator or Fixture.Sink)
@@ -537,11 +552,19 @@ namespace Greywood
             {
                 bool drawer=p.moving.name.StartsWith("Drawer");
                 float width=m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
-                Vector3 offset=drawer?new Vector3(0,.42f,.16f+t*.39f):
+                Vector3 offset=drawer?new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f):
                     new Vector3(-width,0,.345f)+hinge*Vector3.right*width;
                 p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);
                 p.moving.localScale=m.localScale;
                 if(game.scare==o && game.scareTime>0)p.moving.Rotate(Vector3.up,Mathf.Sin(clock*43)*8);
+            }
+            if(p.airportScreen&&p.airportScreenPower!=o.house.Power)
+            {
+                bool live=o.house.Power;p.airportScreenPower=live;var block=new MaterialPropertyBlock();
+                p.airportScreen.GetPropertyBlock(block,p.airportScreenIndex);
+                block.SetColor("_BaseColor",live?Tint(0x62868a):Tint(0x344849));
+                block.SetColor("_EmissionColor",live?new Color(.05f,.14f,.15f):Color.black);
+                p.airportScreen.SetPropertyBlock(block,p.airportScreenIndex);
             }
             if(p.board)
             {

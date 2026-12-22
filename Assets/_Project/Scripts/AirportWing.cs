@@ -73,7 +73,7 @@ namespace Greywood
                 Wall(side*(w+1)/2,d,w-1,.2f);
                 Wall(side*(w+1)/2,bulkhead,w-1,.16f);
                 for(int row=0;row<5;row++)
-                    Place(Fixture.Chair,side*1.28f,-5.35f+row*1.62f,180,label:"Passenger seat");
+                    Place(Fixture.Chair,side*1.28f,-5.35f+row*1.62f,0,label:"Passenger seat");
             }
             Place(Fixture.Door,0,-d,label:"Airstair boarding door");
             Place(Fixture.Door,0,d,label:CabinExit).state.locked=true;
@@ -87,6 +87,12 @@ namespace Greywood
         }
     }
 
+    public static class AirportAppearance
+    {
+        public static bool Checkin(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Desk&&f.label=="Check-in desk";
+        public static bool DepartureSeat(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Chair&&f.label=="Departure seat";
+        public static bool CabinSeat(Fitting f)=>f?.house?.id==Parcel.AirportCabin&&f.kind==Fixture.Chair&&f.label=="Passenger seat";
+    }
     public sealed partial class Expedition
     {
         public bool airportBroadcast, airportManifestRead, airportRecorderRead;

@@ -1,0 +1,131 @@
+{
+  "asset": "AirportCabinSeat",
+  "units": "metres",
+  "dims": [
+    0.4620000123977661,
+    0.6025000214576721,
+    1.0450000762939453
+  ],
+  "minimum": [
+    -0.23100000619888306,
+    -0.30125001072883606,
+    0.0
+  ],
+  "maximum": [
+    0.23100000619888306,
+    0.30125001072883606,
+    1.0450000762939453
+  ],
+  "triangles": 1512,
+  "triangle_budget": 2300,
+  "materials": [
+    "AirportDark",
+    "AirportFabric",
+    "AirportLaminate",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Floor mounted cabin support",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Armrest support",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Molded armcap",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Floor mounted cabin support.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Armrest support.001",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Molded armcap.001",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Seat shell",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Seat cushion",
+      "triangles": 108,
+      "materials": [
+        "AirportFabric"
+      ]
+    },
+    {
+      "name": "Back housing",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Fabric back pad",
+      "triangles": 108,
+      "materials": [
+        "AirportFabric"
+      ]
+    },
+    {
+      "name": "Headrest cloth",
+      "triangles": 108,
+      "materials": [
+        "AirportFabric"
+      ]
+    },
+    {
+      "name": "Closed tray table",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Tray recess handle",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Empty document pocket",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "ea37b5241a55634d9bfa04561fd5fdb32aaaf1f5783d162d1c91c7704d61cb13",
+  "fbx_bytes": 44508
+}

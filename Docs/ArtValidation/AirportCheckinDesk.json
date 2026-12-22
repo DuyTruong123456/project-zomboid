@@ -1,0 +1,146 @@
+{
+  "asset": "AirportCheckinDesk",
+  "units": "metres",
+  "dims": [
+    1.9919999837875366,
+    0.7094999551773071,
+    1.2400000095367432
+  ],
+  "minimum": [
+    -1.0149999856948853,
+    -0.35474997758865356,
+    0.0
+  ],
+  "maximum": [
+    0.9769999980926514,
+    0.35474997758865356,
+    1.2400000095367432
+  ],
+  "triangles": 1728,
+  "triangle_budget": 2300,
+  "materials": [
+    "AirportDark",
+    "AirportLaminate",
+    "AirportRubber",
+    "AirportScreen",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Molded check-in side",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Molded check-in side.001",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Durable staff modesty panel",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Lower closed storage panel",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Upper drawer cover",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Actual drawer guide",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Actual drawer guide.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Outer worktop",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Dark passenger worktop inset",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Bag platform foundation",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Empty bag platform surface",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    },
+    {
+      "name": "Bag platform edge",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Blank display stand",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Neutral check-in display shell",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Inactive check-in screen",
+      "triangles": 108,
+      "materials": [
+        "AirportScreen"
+      ]
+    },
+    {
+      "name": "Generic passenger counter fascia",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "6540a51a2e18b2a8ccb2eef9bb34f9edd041b32baa1fa5ca7fa38c1b86959c89",
+  "fbx_bytes": 49964
+}

@@ -165,6 +165,12 @@ namespace Greywood
                 case "CinemaMarqueeBulb":map=null;color=0x746251;gloss=.53f;glow=new Color(.001f,.001f,.001f);break;
                 case "CinemaAuditoriumFloor":map="dirty_carpet";color=0x7c3445;gloss=.07f;break;
                 case "CinemaBoothFloor":map="medical_vinyl_sheet";color=0xc9bdad;gloss=.24f;break;
+                case "AirportLaminate":map=null;color=0xa5b3b6;gloss=.38f;break;
+                case "AirportSteel":map=null;color=0x969fa3;gloss=.52f;metal=.68f;break;
+                case "AirportDark":map=null;color=0x3d5260;gloss=.26f;break;
+                case "AirportFabric":map="denim_fabric";color=0x577c8d;gloss=.16f;break;
+                case "AirportRubber":map=null;color=0x30383b;gloss=.12f;break;
+                case "AirportScreen":map=null;color=0x385459;gloss=.65f;glow=new Color(.001f,.001f,.001f);break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;

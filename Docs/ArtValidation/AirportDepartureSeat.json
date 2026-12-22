@@ -1,0 +1,165 @@
+{
+  "asset": "AirportDepartureSeat",
+  "units": "metres",
+  "dims": [
+    0.49000000953674316,
+    0.5284999907016754,
+    0.9884999990463257
+  ],
+  "minimum": [
+    -0.24500000476837158,
+    -0.2642499804496765,
+    0.0
+  ],
+  "maximum": [
+    0.24500000476837158,
+    0.2642500102519989,
+    0.9884999990463257
+  ],
+  "triangles": 2052,
+  "triangle_budget": 2600,
+  "materials": [
+    "AirportDark",
+    "AirportRubber",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Beam base",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Supporting leg",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Anti-slide ground rail",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    },
+    {
+      "name": "Arm rail",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Arm vertical support",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Supporting leg.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Anti-slide ground rail.001",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    },
+    {
+      "name": "Arm rail.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Arm vertical support.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Molded seat shell",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Worn seat pad",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Back structural frame",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Back structural frame.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Open steel back slat",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Open steel back slat.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Open steel back slat.002",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Open steel back slat.003",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Open steel back slat.004",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Top rolled edge",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e56a2d7aa9aabe05805fb25fb3b6411790bad98c0dcf806138e217337f67f16f",
+  "fbx_bytes": 51004
+}

@@ -53,6 +53,11 @@ namespace Greywood
             var projector=cinema.above.Find(Fixture.Computer);
             Require(CinemaAppearance.Projector(projector)&&CinemaAppearance.ProjectorYaw(projector)>0&&CinemaAppearance.ProjectorYaw(projector)<45,"actual projector control faces the real screen direction");
             Console.WriteLine("Cinema fitting correction: all eighteen real seat footprints, projector control and actual screen direction");
+            var terminal=medicalCounty.ByKey(Parcel.AirportTerminal);var aircraft=medicalCounty.ByKey(Parcel.AirportCabin);
+            var checkin=terminal.items.Find(AirportAppearance.Checkin);var waitingSeats=terminal.items.FindAll(AirportAppearance.DepartureSeat);var passengers=aircraft.items.FindAll(AirportAppearance.CabinSeat);
+            Require(checkin!=null&&checkin.Container&&checkin.Solid&&checkin.Bounds.w==2.02f&&checkin.Bounds.d==.72f&&checkin.state.stock==1&&checkin.loot==Item.Journal,"real check-in counter retains original journal and new exact footprint");
+            Require(waitingSeats.Count==3&&passengers.Count==10&&passengers.TrueForAll(f=>f.yaw==0&&f.Bounds.w==.52f&&f.Bounds.d==.65f),"original passenger seat count, exact aisle and now forward orientation");
+            Console.WriteLine("Airfield fittings: actual check-in journal, three departures and ten grounded cabin seats");
             var fittingsRack=medicalCounty.ByKey(Parcel.FireTower).items.Find(FireStationAppearance.HoseRack);
             Require(fittingsRack!=null&&fittingsRack.Container&&fittingsRack.Solid&&fittingsRack.loot==Item.Parts&&fittingsRack.state.stock==2&&fittingsRack.Bounds.w==.88f&&fittingsRack.Bounds.d==.65f,"original two hose fitting parts and physical storage rack");
 

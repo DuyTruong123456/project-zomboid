@@ -1,0 +1,74 @@
+{
+  "asset": "DrawerAirportCheckin",
+  "units": "metres",
+  "dims": [
+    0.7900000214576721,
+    0.484499990940094,
+    0.22550000250339508
+  ],
+  "minimum": [
+    -0.39500001072883606,
+    -0.242249995470047,
+    0.0
+  ],
+  "maximum": [
+    0.39500001072883606,
+    0.242249995470047,
+    0.22550000250339508
+  ],
+  "triangles": 648,
+  "triangle_budget": 1200,
+  "materials": [
+    "AirportDark",
+    "AirportLaminate",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Drawer floor",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Drawer front",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Drawer rear",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Drawer side",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Drawer side.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Recessed finger pull",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "7d4ac98cd2bb6148d817ead74692aae50fe2bcb233e3b5c80adfcf1dc6ee8bb5",
+  "fbx_bytes": 28348
+}
