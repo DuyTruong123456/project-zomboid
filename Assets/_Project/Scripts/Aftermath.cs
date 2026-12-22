@@ -21,6 +21,12 @@ namespace Greywood
             => ((uint)id%6) switch {0=>0x74605b,1=>0x536268,2=>0x77745b,3=>0x686b59,4=>0x67596a,_=>0x637384};
         public static bool GroundStain(GoreDetail detail)=>detail!=GoreDetail.Off;
         public static bool ExtraDamage(GoreDetail detail)=>detail==GoreDetail.Full;
+        // Not all bodies have an exposed injury. Authored anonymous scene
+        // damage is fixed by identity; actual actors require real torso trauma.
+        public static bool AuthoredDamage(int id)=>id>=Expedition.AftermathBodyBase&&
+            id<Expedition.AftermathBodyBase+Expedition.MaxAftermathBodies&&id%3!=1;
+        public static bool CorpseRelief(GoreDetail detail,bool dead,bool authored,bool torsoTrauma,int identity)
+            =>dead&&ExtraDamage(detail)&&(authored?AuthoredDamage(identity):torsoTrauma);
     }
     public enum FeedingPhase { None, Approach, Feeding }
     public sealed partial class Infected

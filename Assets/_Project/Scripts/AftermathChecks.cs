@@ -13,6 +13,7 @@ namespace Greywood
             g.EnableAftermath();
             foreach(var b in g.aftermathBodies)
             {
+                if(!AftermathAppearance.AuthoredDamage(b.id))continue;
                 for(int k=0;k<24;k++)
                 {
                     float a=k*(float)Math.PI/12;
@@ -67,6 +68,12 @@ namespace Greywood
             deceased.hp=65;g.Think(.05f,true);Need(!e.Feeding,"no feeding on a renewed living actor");
             Need(AftermathAppearance.Detail(2,true)==GoreDetail.Limited&&AftermathAppearance.Detail(-9,false)==GoreDetail.Off&&
                 !AftermathAppearance.GroundStain(GoreDetail.Off)&&!AftermathAppearance.ExtraDamage(GoreDetail.Limited),"visual accessibility only");
+            Need(AftermathAppearance.CorpseRelief(GoreDetail.Full,true,true,false,b.id)&&
+                !AftermathAppearance.CorpseRelief(GoreDetail.Full,false,true,true,b.id)&&
+                !AftermathAppearance.CorpseRelief(GoreDetail.Full,true,false,false,1001)&&
+                AftermathAppearance.CorpseRelief(GoreDetail.Full,true,false,true,1001)&&
+                !AftermathAppearance.CorpseRelief(GoreDetail.Off,true,true,true,b.id)&&
+                !AftermathAppearance.CorpseRelief(GoreDetail.Limited,true,true,true,b.id),"stylized under-clothing damage strictly gated to eligible dead bodies at Full");
             Console.WriteLine("Aftermath: finite stable layout, existing bodies, feeding, real cue/threat/Baby interruption, no damage/reward/sound and visual accessibility verified.");
         }
     }

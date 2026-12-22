@@ -11,6 +11,14 @@ namespace Greywood
         public bool AftermathGrounded=>root&&root.gameObject.activeInHierarchy&&(fall>=.99f||fallen&&age>=1.4f);
         public bool AppliedFeedingPose{get;private set;}
         public Vector3 AftermathTorso=>spine.position;
+        public bool AftermathSurface(out Vector3 point)
+        {
+            point=Vector3.zero;
+            // Contact point uses the actual animated upper torso/bone surface,
+            // then checks the pose rather than forcing a decorative object
+            // onto a live or suspended actor.
+            return AftermathGrounded&&TryCombatContact(ZoneHit.Torso,Vector3.down,out point,out _);
+        }
         public void ApplyAftermathDetail(GoreDetail detail)
         {
             // Keep injury silhouette and collision/actual ragdoll state intact.
@@ -56,6 +64,7 @@ namespace Greywood
         readonly AuthoredCorpseRig[] corpseRigs=new AuthoredCorpseRig[Expedition.MaxAftermathBodies];
         readonly Transform[] corpseMarks=new Transform[20];
         readonly Transform[] corpseDamage=new Transform[8];
+        Mesh corpseReliefMesh;
         Expedition lastAftermathRun;
         GoreDetail CurrentGore=>AftermathAppearance.Detail(prefs.gore,prefs.quietCamera);
         int activeCorpseMarks,activeCorpseDamage;
@@ -79,7 +88,7 @@ namespace Greywood
             bool scene=inRun&&!game.WalkingStairs;
             // Small finite pool; each mark is a shared irregular mesh on the
             // actual surface beneath a currently visible grounded corpse.
-            void Mark(ResidentView actor,int seed)
+            void Mark(ResidentView actor,int seed,bool authored,bool trauma)
             {
                 if(!scene||actor==null||!actor.AftermathGrounded||!AftermathAppearance.GroundStain(detail)||
                    activeCorpseMarks>=corpseMarks.Length)return;
@@ -95,16 +104,29 @@ namespace Greywood
                 t.rotation=Quaternion.Euler(0,seed%360,0);
                 float size=(detail==GoreDetail.Full?.91f:.51f)+Mathf.Abs(seed%9)*.025f;
                 t.localScale=new Vector3(size,1,size*.85f);t.gameObject.SetActive(true);
-                // Full mode adds a restrained, stylized dark damaged garment
-                // patch only on the actual grounded corpse; no detached
-                // decorative body parts, no injury invented on living actors.
-                if(!AftermathAppearance.ExtraDamage(detail)||activeCorpseDamage>=corpseDamage.Length)return;
+                // Full alone shows small stylized relief under torn cloth.
+                // Require a real grounded torso surface and eligible actual
+                // damage, never attach it to a living or suspended actor.
+                if(!AftermathAppearance.CorpseRelief(detail,actor.AftermathGrounded,authored,trauma,seed)||
+                    activeCorpseDamage>=corpseDamage.Length||!actor.AftermathSurface(out var surfaceAt))return;
+                float surfaceFloor=Footing(surfaceAt.x,surfaceAt.z).y;
+                if(surfaceAt.y<surfaceFloor+.03f||surfaceAt.y>surfaceFloor+.67f||
+                    !game.VisibleAt(surfaceAt.x,surfaceAt.z)||game.obstacles.Exists(b=>b.Overlaps(surfaceAt.x,surfaceAt.z)))return;
                 int idx=activeCorpseDamage++;
                 var patch=corpseDamage[idx];
-                if(!patch)patch=corpseDamage[idx]=CombatRenderObject("Weathered corpse garment damage",CombatBlot(),Enamel(0x643024));
-                patch.position=p+Vector3.up*.105f;
-                patch.rotation=Quaternion.Euler(0,seed*13%360,0);
-                patch.localScale=new Vector3(.22f,1,.33f);patch.gameObject.SetActive(true);
+                if(!patch)
+                {
+                    if(!corpseReliefMesh)corpseReliefMesh=AftermathDamageMesh.Build();
+                    var obj=new GameObject("Torn garment corpse damage relief");
+                    patch=corpseDamage[idx]=obj.transform;
+                    obj.AddComponent<MeshFilter>().sharedMesh=corpseReliefMesh;
+                    var render=obj.AddComponent<MeshRenderer>();
+                    render.sharedMaterials=new[]{Enamel(0x33211e),Enamel(0x51443b),Enamel(0x704638),Enamel(0x60352e)};
+                    render.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                }
+                patch.position=surfaceAt+Vector3.up*.005f;
+                patch.rotation=Quaternion.Euler(0,(seed%360)*13%360,0);
+                patch.localScale=Vector3.one;patch.gameObject.SetActive(true);
             }
             for(int i=0;i<corpseRigs.Length;i++)
             {
@@ -120,7 +142,7 @@ namespace Greywood
                     r.actor.ColorAuthoredBody(b.id);
                 }
                 r.actor.PoseAuthoredBody(b,Footing(b.x,b.z),game);
-                Mark(r.actor,b.id);
+                Mark(r.actor,b.id,true,false);
             }
             if(scene)
             {
@@ -129,11 +151,11 @@ namespace Greywood
                 for(int i=0;i<game.enemies.Count&&i<walkers.Count;i++)
                 {
                     var e=game.enemies[i];if(!game.IsOrdinaryBody(e)||e.level!=game.level)continue;
-                    Mark(walkers[i],e.id);
+                    Mark(walkers[i],e.id,false,e.zone==ZoneHit.Torso&&e.burning<=0&&!e.crawler);
                 }
                 for(int i=0;i<game.camp.people.Count&&i<neighbors.Length;i++)
                 {
-                    var p=game.camp.people[i];if(p.hp<=0&&p.level==game.level&&!p.stair.Active&& !p.ride.Seated)Mark(neighbors[i],p.id);
+                    var p=game.camp.people[i];if(p.hp<=0&&p.level==game.level&&!p.stair.Active&& !p.ride.Seated)Mark(neighbors[i],p.id,false,p.woundSeverity>=20);
                 }
             }
             for(int i=activeCorpseMarks;i<corpseMarks.Length;i++)if(corpseMarks[i])corpseMarks[i].gameObject.SetActive(false);
@@ -144,6 +166,7 @@ namespace Greywood
             foreach(var r in corpseRigs)r?.actor?.Release();
             foreach(var t in corpseMarks)if(t)Destroy(t.gameObject);
             foreach(var t in corpseDamage)if(t)Destroy(t.gameObject);
+            if(corpseReliefMesh)Destroy(corpseReliefMesh);
         }
     }
 }
