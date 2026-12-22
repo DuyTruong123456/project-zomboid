@@ -208,6 +208,19 @@ namespace Greywood
             washRun.finiteResidentialTaps=true;washRun.playerGrime=80;startWash=washRun.MealNow;
             washRun.Act(shower,"Wash");
             Need(washRun.playerGrime==80&&washRun.MealNow==startWash&&washRun.bag.Count(Item.Water)==water,"optional dry house prevents actual wash");
+            washRun.finiteResidentialTaps=false;
+            washRun.enemies.Add(new Infected(909900,washRun.X+.8f,washRun.Z){level=washRun.level,intent=Intent.Hunt});
+            startWash=washRun.MealNow;
+            Need(washRun.TakeShower(shower)=="Find a safe reachable wash fixture"&&washRun.playerGrime==80&&washRun.MealNow==startWash,
+                "normal dangerous shower rejected before any benefit");
+            washRun.difficulty=Expedition.BabyDifficulty;
+            Need(washRun.TakeShower(shower)=="Shower finished"&&washRun.playerGrime<40&&washRun.MealNow-startWash>=5.99f,
+                "actual same ordinary infected is harmless in Baby mode");
+            washRun.enemies.Clear();washRun.difficulty=0;washRun.playerGrime=80;startWash=washRun.MealNow;
+            var foreign=new Expedition();
+            Need(washRun.TakeShower(foreign.ByKey(20).Find(Fixture.Shower))=="Find a safe reachable wash fixture","foreign same-ID fixture cannot wash");
+            washRun.X=shower.house.x+shower.house.w+.1f;washRun.Z=shower.Z;
+            Need(washRun.TakeShower(shower)=="Find a safe reachable wash fixture"&&washRun.MealNow==startWash,"outside wall cannot wash through");
             Need(wardrobes==70,"all 70 actual ordinary wardrobes");
             var wardrobe=washRun.ByKey(21).Find(Fixture.Wardrobe);
             Need(ResidentialIdentity.DetailedWardrobe(wardrobe),"actual Oak ordinary wardrobe");

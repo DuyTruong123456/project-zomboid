@@ -4110,6 +4110,15 @@ namespace Greywood
                     foreach(var material in renderer.sharedMaterials)showerMaterials.Add(material.name);
                 Require(System.Linq.Enumerable.Any(showerMaterials,n=>n.StartsWith("ResidenceShowerTile"))&&System.Linq.Enumerable.Any(showerMaterials,n=>n.StartsWith("ResidenceShowerCloth")),"mapped tile and curtain materials");
                 yield return Capture("ResidenceDetailedShower",.12f);
+                upgraded.pump=true;upgraded.playerGrime=80;float washStart=upgraded.MealNow;
+                int drinkableBefore=upgraded.bag.Count(Item.Water);
+                upgraded.Act(shower,"Wash");
+                Require(upgraded.notice=="Shower finished"&&upgraded.playerGrime<40&&upgraded.MealNow-washStart>=5.99f&&
+                    upgraded.bag.Count(Item.Water)==drinkableBefore,"actual reachable shower pays time, retains water inventory");
+                upgraded.finiteResidentialTaps=true;upgraded.playerGrime=80;washStart=upgraded.MealNow;
+                Require(upgraded.TakeShower(shower)=="No running water in this house"&&upgraded.playerGrime==80&&upgraded.MealNow==washStart,
+                    "actual optional dry household does not permit free washing");
+                upgraded.finiteResidentialTaps=false;
                 prefs.vi=oldLanguage;economy=originalEconomy;
                 Require(examples==6,"all ordinary plan archetypes and upper floor captured");
                 Debug.Log("Residential floor wear smoke PASS: legacy real movement and dismantle; actual versioned floor/fixture variation, supported clutter and stair opening");inRun=false;RequestOrderlyExit();yield break;

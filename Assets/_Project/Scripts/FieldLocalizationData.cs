@@ -2273,7 +2273,7 @@ namespace Greywood
             ["Heavily soiled clothes"]="Quần áo rất bẩn",
             ["Find a safe reachable wash fixture"]="Tìm chỗ giặt có thể đến an toàn",
             ["Clothes are clean enough"]="Quần áo đủ sạch",
-            ["Cleaning interrupted"]="Giặt đồ bị gián đoạn",
+            ["Cleaning interrupted"]="Giặt đồ bị gián đoạn",["Shower interrupted"]="Tắm bị gián đoạn",["Shower finished"]="Đã tắm xong",
             ["Clothes cleaned"]="Đã giặt sạch quần áo",
             ["Seeking wash fixture"]="Đang tìm chỗ giặt",
             ["Washing clothes"]="Đang giặt quần áo",

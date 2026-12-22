@@ -423,7 +423,7 @@ namespace Greywood
                     bag.Take(Item.Food);Advance(cookMinutes);GainCookingPractice();Noise(o.X,o.Z,5,"knock");break;
                 case "Recover bathwater":Tell(RecoverBathWater(o));return;
                 case CleanClothesAction:Tell(CleanClothes(o));return;
-                case "Wash":if(!WaterTapCanWash(o)){if(RestrictedResidentialTap(o))Tell("No running water in this house");else Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);CleanGrime(50);break;
+                case "Wash":Tell(TakeShower(o));return;
                 case "Rest":
                     if(Combat)return;
                     bool regentRest=RegentRestStart(o);float regentStart=MealNow;

@@ -23,6 +23,22 @@ namespace Greywood
             Advance(8);if(health<=0)return "Cleaning interrupted";
             CleanGrime(65);Noise(o.X,o.Z,3,"splash");return "Clothes cleaned";
         }
+        // A running shower is a real local timed action. Match the ordinary
+        // wash-fixture geometry and reject unsafe/foreign uses. Passive Baby
+        // infected remain harmless for this action without disabling other hazards.
+        bool SafeShower(Fitting o)=>CleanClothesFixture(o)&&o.kind==Fixture.Shower&&health>0&&
+            driver==0&&boarding==0&&!WalkingStairs&&!HandsBusy&&!Combat&&
+            ByKey(o.house.id)==o.house&&o.house.items.Contains(o)&&o.house.Level==level&&
+            o.house.Contains(X,Z)&&Range(o.X,o.Z)<=1.95f&&o.house.Sight(X,Z,o.X,o.Z)&&
+            !enemies.Exists(e=>e.hp>0&&!BabyPassive(e)&&!e.zooHealthy&&e.level==level&&Range(e.x,e.z)<4);
+        public string TakeShower(Fitting o)
+        {
+            if(!SafeShower(o))return "Find a safe reachable wash fixture";
+            if(!WaterTapCanWash(o))return RestrictedResidentialTap(o)?"No running water in this house":"Need running water";
+            Advance(6);
+            if(!SafeShower(o)||!WaterTapCanWash(o))return "Shower interrupted";
+            fatigue=Math.Max(0,fatigue-15);CleanGrime(50);return "Shower finished";
+        }
         void CleanGrime(float amount)
         {
             playerGrime=ValidPercent(playerGrime-amount);mudBootSteps=0;mudBootUntil=0;
