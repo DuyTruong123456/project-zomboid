@@ -150,24 +150,25 @@ namespace Greywood
     // Mercy-heights residential/airport building. No new locations or fixtures.
     public static class MedicalCampusAppearance
     {
-        public const int Dispensary=50,WestClinic=51,Pharmacy=52,EmergencyWard=53,MedicalStores=54;
+        public const int Dispensary=50,WestClinic=51,Pharmacy=52,EmergencyWard=53,MedicalStores=54,OxygenLab=269;
         public const int OperatingTable=Parcel.WardFloor*100+7,SurgicalCase=Parcel.WardFloor*100+8;
         public static bool TheatreTable(Fitting f)=>f?.house?.id==Parcel.WardFloor&&f.id==OperatingTable&&f.kind==Fixture.Table;
         public static bool TheatreCase(Fitting f)=>f?.house?.id==Parcel.WardFloor&&f.id==SurgicalCase&&f.kind==Fixture.Case;
 
-        public static bool Clinical(int id)=>id is Parcel.Mercy or Parcel.WardFloor or Dispensary or WestClinic or Pharmacy or EmergencyWard;
+        public static bool Clinical(int id)=>id is Parcel.Mercy or Parcel.WardFloor or Dispensary or WestClinic or Pharmacy or EmergencyWard or OxygenLab;
         public static bool PatientBay(int id)=>id is Parcel.Mercy or Parcel.WardFloor or WestClinic or EmergencyWard;
-        public static bool StaffFinish(int id)=>id is Dispensary or Pharmacy;
-        public static bool DispensingRack(Fitting f)=>f?.house!=null&&StaffFinish(f.house.id)&&f.kind==Fixture.Bookcase;
+        public static bool StaffFinish(int id)=>id is Dispensary or Pharmacy or OxygenLab;
+        public static bool DispensingRack(Fitting f)=>f?.house!=null&&f.house.id is Dispensary or Pharmacy&&f.kind==Fixture.Bookcase;
+        public static bool LabBench(Fitting f)=>f?.house?.id==OxygenLab&&f.id==OxygenLab*100+13&&f.kind==Fixture.Drawer;
         public static string ExteriorName(int id)=>id switch {
             Parcel.Mercy=>"MERCY HOSPITAL",Dispensary=>"MERCY DISPENSARY",WestClinic=>"WEST CLINIC",
-            Pharmacy=>"MERCY PHARMACY",EmergencyWard=>"EMERGENCY WARD",MedicalStores=>"MEDICAL STORES",_=>null};
+            Pharmacy=>"MERCY PHARMACY",EmergencyWard=>"EMERGENCY WARD",MedicalStores=>"MEDICAL STORES",OxygenLab=>"MERCY DIAGNOSTICS",_=>null};
         public static string FrontLabel(int id)=>id switch {
             Parcel.Mercy=>"ADMISSIONS",Parcel.WardFloor=>"SURGERY",Dispensary=>"PRESCRIPTIONS",
-            WestClinic=>"CHECK-IN / TRIAGE",Pharmacy=>"DISPENSING",EmergencyWard=>"EMERGENCY TRIAGE",MedicalStores=>"RECEIVING",_=>null};
+            WestClinic=>"CHECK-IN / TRIAGE",Pharmacy=>"DISPENSING",EmergencyWard=>"EMERGENCY TRIAGE",MedicalStores=>"RECEIVING",OxygenLab=>"RECORDS / INTAKE",_=>null};
         public static string RearLabel(int id)=>id switch {
             Parcel.Mercy=>"EMERGENCY WARD",Parcel.WardFloor=>"ICU / PHARMACY",Dispensary=>"CONSULT / STOCK",
-            WestClinic=>"EXAMINATION",Pharmacy=>"STOCK / STAFF REST",EmergencyWard=>"ACUTE TREATMENT",MedicalStores=>"SUPPLY STORAGE",_=>null};
+            WestClinic=>"EXAMINATION",Pharmacy=>"STOCK / STAFF REST",EmergencyWard=>"ACUTE TREATMENT",MedicalStores=>"SUPPLY STORAGE",OxygenLab=>"OXYGEN LAB / ASSAY",_=>null};
     }
     public readonly struct HospitalCubicle
     {

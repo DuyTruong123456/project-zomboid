@@ -363,6 +363,14 @@ namespace Greywood
             if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
+            foreach(var prop in c.props)
+                if(MedicalCampusAppearance.LabBench(prop.o))
+                    foreach(var renderer in prop.model.GetComponentsInChildren<Renderer>(true))
+                    {
+                        var mats=renderer.sharedMaterials;
+                        for(int index=0;index<mats.Length;index++)
+                            if(mats[index].name=="MedicalDisplay")c.clinicalDisplays.Add((renderer,index));
+                    }
             DressMilitaryCompound(c);DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);DressFortInteriors(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
@@ -406,6 +414,7 @@ namespace Greywood
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
                 medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
                 MedicalCampusAppearance.DispensingRack(o)?"MedicalDispensingRack":
+                MedicalCampusAppearance.LabBench(o)?"MedicalLabBench":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
                 medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
                 medical&&o.kind==Fixture.Sink?"MedicalWashBasin":
@@ -415,7 +424,7 @@ namespace Greywood
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero);
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
-            if(name=="MedicalReceptionDesk")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
+            if(name is "MedicalReceptionDesk" or "MedicalLabBench")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
             if(o.Passage)p.board=Rent("Boards",Vector3.zero);
             if(o.kind is Fixture.Lamp or Fixture.TV or Fixture.Radio or Fixture.Generator or Fixture.Sink)

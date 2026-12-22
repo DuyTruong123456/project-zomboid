@@ -947,7 +947,7 @@ namespace Greywood
                     theatre.props.Exists(p=>p.o==table&&p.model.name=="MedicalOperatingTable.0")&&theatre.props.Exists(p=>p.o==medicalCase&&p.model.name=="medical_box.0")&&
                     theatre.models.Exists(t=>t&&t.name.StartsWith("MedicalOperatingLight.")),"actual dedicated operating theatre with original interactions and elevated surgical fixture");
                 yield return Capture("MercyActualOperatingTheatre",.16f);
-                foreach(int site in new[]{50,51,52,53,54})
+                foreach(int site in new[]{50,51,52,53,54,MedicalCampusAppearance.OxygenLab})
                 {
                     var h=g.ByKey(site);int count=h.items.Count;
                     g.level=0;g.X=g.CameraX=h.x;g.Z=g.CameraZ=h.z-h.d-2.15f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=8;g.noticeTime=0;Present();yield return null;
@@ -961,9 +961,9 @@ namespace Greywood
                     g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=4.8f;g.noticeTime=0;Present();yield return null;
                     Require(chunks.TryGetValue(site,out clinicalChunk)&&clinicalChunk.parcel==h&&h.items.Count==count&&clinicalChunk.indoor.Exists(t=>t&&t.name==MedicalCampusAppearance.RearLabel(site)),"actual distinct real interior role and no new inventory");
                     var actualBed=clinicalChunk.props.Find(p=>p.o==bed);
-                    Require(actualBed!=null&&actualBed.model.name.StartsWith(patient?"MedicalBed.":"vintage_day_bed.")&&clinicalChunk.clinicalDisplays.Count==(patient?1:0),"actual treatment bay vs staff cot separation");
+                    Require(actualBed!=null&&actualBed.model.name.StartsWith(patient?"MedicalBed.":"vintage_day_bed.")&&clinicalChunk.clinicalDisplays.Count==(patient||site==MedicalCampusAppearance.OxygenLab?1:0),"actual treatment bay vs staff cot separation");
                     Require(clinicalChunk.props.Exists(p=>p.o==med&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"),"actual medicine stock cabinet");
-                    if(MedicalCampusAppearance.StaffFinish(site))
+                    if(site is MedicalCampusAppearance.Dispensary or MedicalCampusAppearance.Pharmacy)
                     {
                         Require(clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="MedicalDispensingFloor","actual distinct dispensary flooring");
                         var shelf=h.Find(Fixture.Bookcase);var rack=clinicalChunk.props.Find(p=>p.o==shelf);
@@ -974,6 +974,19 @@ namespace Greywood
                         shelf.state.searched=previous;
                         g.X=g.CameraX=shelf.X-1.35f;g.Z=g.CameraZ=shelf.Z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=4.8f;g.noticeTime=0;Present();yield return null;
                         yield return Capture("MercyDispensing"+site+"Rack",.12f);
+                    }
+                    if(site==MedicalCampusAppearance.OxygenLab)
+                    {
+                        var bench=h.items.Find(MedicalCampusAppearance.LabBench);var benchProp=clinicalChunk.props.Find(p=>p.o==bench);
+                        Require(bench!=null&&bench.Container&&bench.Solid&&bench.state.stock==3&&benchProp!=null&&benchProp.model.name=="MedicalLabBench.0"&&benchProp.moving.name=="DrawerMedicalReception.0","actual diagnostic bench on original lab fixture");
+                        g.X=g.CameraX=bench.X;g.Z=g.CameraZ=bench.Z-1.35f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=4.8f;g.noticeTime=0;Present();yield return null;
+                        Require(chunks.TryGetValue(site,out clinicalChunk)&&clinicalChunk.clinicalDisplays.Count==1,"actual one lab display binding");
+                        var breaker=h.Find(Fixture.Panel);bool on=breaker.state.on;breaker.state.on=false;UpdateClinicalDisplays(clinicalChunk);
+                        Require(clinicalChunk.clinicalPower==false,"actual lab circuit switch powers down display");
+                        breaker.state.on=true;UpdateClinicalDisplays(clinicalChunk);
+                        Require(clinicalChunk.clinicalPower==h.Power,"actual restored lab display follows real power");
+                        breaker.state.on=on;UpdateClinicalDisplays(clinicalChunk);
+                        yield return Capture("MercyOxygenLabBench",.14f);
                     }
                     yield return Capture("MercyCampus"+site+"Interior",.12f);
                 }

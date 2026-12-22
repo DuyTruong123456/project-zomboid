@@ -1275,6 +1275,7 @@ namespace Greywood
             ["Operating table"]="Bàn mổ",
             ["Surgical supply case"]="Hộp vật tư phẫu thuật",
             ["Dispensing records rack"]="Kệ hồ sơ cấp phát",
+            ["Diagnostic lab bench"]="Bàn xét nghiệm",
             ["West relay"]="Trạm tiếp sóng phía tây",
             ["Willow Academy"]="Học viện Willow",
             ["Blackridge Prison"]="Nhà tù Blackridge",

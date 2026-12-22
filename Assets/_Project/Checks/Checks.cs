@@ -27,6 +27,11 @@ namespace Greywood
             }
             Require(!MedicalCampusAppearance.DispensingRack(medicalCounty.ByKey(Parcel.Mercy).Find(Fixture.Bookcase)),"unrelated ward bookshelf unchanged");
             Console.WriteLine("Dispensing fixtures: exact two original journal racks, stock, search and footprint preserved");
+            var labSite=medicalCounty.ByKey(MedicalCampusAppearance.OxygenLab);
+            var labBench=labSite.items.Find(MedicalCampusAppearance.LabBench);
+            Require(labBench!=null&&labBench.id==26913&&labBench.Container&&labBench.Solid&&labBench.state.stock==3&&labBench.Title=="Diagnostic lab bench","actual oxygen lab original storage fixture");
+            Require(MedicalCampusAppearance.Clinical(labSite.id)&&!MedicalCampusAppearance.PatientBay(labSite.id)&&!MedicalCampusAppearance.DispensingRack(labSite.Find(Fixture.Bookcase)),"lab purpose distinct from treatment and pharmacy");
+            Console.WriteLine("Oxygen lab: original diagnostic bench footprint, stock and independent role");
 
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();

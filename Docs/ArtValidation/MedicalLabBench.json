@@ -1,0 +1,224 @@
+{
+  "asset": "MedicalLabBench",
+  "units": "metres",
+  "dims": [
+    0.8809999823570251,
+    0.6399999856948853,
+    1.2879999876022339
+  ],
+  "minimum": [
+    -0.4404999911785126,
+    -0.3199999928474426,
+    0.0
+  ],
+  "maximum": [
+    0.4404999911785126,
+    0.3199999928474426,
+    1.2879999876022339
+  ],
+  "triangles": 2916,
+  "triangle_budget": 4800,
+  "materials": [
+    "MedicalControl",
+    "MedicalDisplay",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalWorktop"
+  ],
+  "parts": [
+    {
+      "name": "Rounded laminate worktop",
+      "triangles": 108,
+      "materials": [
+        "MedicalWorktop"
+      ]
+    },
+    {
+      "name": "Front modesty panel",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Side panel -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Foot trim -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side panel 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Foot trim 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drawer runner left",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drawer runner right",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Storage upper cover",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Cable trim",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Rear splash rail",
+      "triangles": 108,
+      "materials": [
+        "MedicalWorktop"
+      ]
+    },
+    {
+      "name": "Analyzer base",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Analyzer molded enclosure",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Screen bezel",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Inactive display",
+      "triangles": 108,
+      "materials": [
+        "MedicalDisplay"
+      ]
+    },
+    {
+      "name": "Closed consumables bay",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Recessed bay pull",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Side vent",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Side vent.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Side vent.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Side vent.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Side vent.004",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Parts tray floor",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Parts tray side",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Parts tray edge",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Parts tray side.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Parts tray edge.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "26360be222169f512ca0520ae94acba1a763829462acf66bc365cefced30972d",
+  "fbx_bytes": 71436
+}
