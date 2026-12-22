@@ -44,10 +44,15 @@ public static class CalderMillChecks
         Need(!g.CalderMillCanFile,"report requires actual note");Use(g,log,"Inspect");
         Need(g.FileCalderMill()==(spread?"Spread aftermath filed":"Contained aftermath filed")&&g.tracking==0&&g.MissionSkillPoints==points,"historical result no bonus");
         g.RestoreCalderMill();Need(g.calderMillStatus==Expedition.CalderMillFiled&&g.FileCalderMill()=="Cold mill report already filed","durable one time");
+        CalderWeatherChecks.Observe(g);Use(g,log,"Inspect");points=g.MissionSkillPoints;
+        Need(g.CalderWeatherCanFile&&g.FileCalderWeather()=="Storm maintenance filed"&&g.MissionSkillPoints==points&&g.tracking==0,"genuine fourth paid repair and actual cold mill report without bonus");
+        g.RestoreCalderWeather();Need(g.CalderWeatherDiscovered&&!g.CalderWeatherActive&&g.FileCalderWeather()=="Storm maintenance already filed","actual historical fourth");
+
     }
     public static void Run()
     {
         RunBranch(true);RunBranch(false);
+        Console.WriteLine("Calder before the next storm: actual finite fence construction, real delayed weather wear, locally paid repair, no remote report, safe original cold mill filing passed");
         Console.WriteLine("Calder cold mill: genuine station report, natural burned spread versus actual paid dousing, cold local bay, finite real workbench dressing, remote/danger rejection and saved historical outcome passed");
     }
 }

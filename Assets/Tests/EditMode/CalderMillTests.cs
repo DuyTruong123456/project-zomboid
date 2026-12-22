@@ -9,6 +9,13 @@ public sealed class CalderMillTests
         g.Advance(450);Assert.True(g.CalderMillCold);Assert.AreEqual(0,crate.state.stock);Assert.AreEqual(0,crate.state.condition);
         Assert.False(g.CalderMillDiscovered);
     }
+    [Test] public void FourthMaintenanceReceiptRejectsLegacyAndHasLocalizedLabels()
+    {
+        var g=new Expedition{tracking=Expedition.CalderWeatherTracking,calderWeatherRepairAt=300,calderWeatherRepairedDamage=4};
+        g.RestoreCalderWeather();Assert.False(g.CalderWeatherDiscovered);Assert.Zero(g.tracking);Assert.False(g.TrackCalderWeather());
+        foreach(string k in new[]{"Before the next storm","Storm maintenance filed","Rain damage repaired","File storm maintenance"})
+        {Assert.AreEqual(k,FieldLocalization.Translate(k,false));Assert.AreNotEqual(k,FieldLocalization.Translate(k,true));}
+    }
     [Test] public void LegacyAndRemoteColdMillAreUnavailable()
     {
         var g=new Expedition();g.RestoreCalderMill();Assert.False(g.CalderMillDiscovered);Assert.False(g.TrackCalderMill());

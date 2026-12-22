@@ -189,7 +189,7 @@ namespace Greywood
             {
                 if(!Pay(Item.Parts,1))return "Need scrap";
                 bool restoredBunk=s.kind==Facility.Bunk&&s.hp<=0&&s.work<=0;
-                s.hp=s.MaxHealth;s.weatherMinutes=s.weatherDamage=0;if(restoredBunk)ObserveMorganRefugeBunk(Current,s);RaidRecoveryPaidRepair(Current,s);StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
+                float actualWeatherDamage=s.weatherDamage;s.hp=s.MaxHealth;s.weatherMinutes=s.weatherDamage=0;ObserveCalderWeatherRepair(Current,s,actualWeatherDamage);if(restoredBunk)ObserveMorganRefugeBunk(Current,s);RaidRecoveryPaidRepair(Current,s);StorageSize();Advance(10);GainSkill(PlayerSkill.Workshop,1);return "Repaired";
             }
             if(action=="Upgrade" && s.Ready && s.rank<3)
             {

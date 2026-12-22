@@ -92,5 +92,80 @@ namespace Greywood
             if(calderMillStatus!=CalderMillFiled)calderMillFiledAt=0;
             if(!CalderMillActive&&tracking==CalderMillTracking)tracking=0;
         }
+
+        // Fourth chapter follows the cold mill evidence with actual long-term
+        // protection of the survivor's present community.
+        public const int CalderWeatherTracking=40;
+        public int calderWeatherOwner,calderWeatherBay;
+        public float calderWeatherRepairAt,calderWeatherRepairedDamage,calderWeatherFiledAt;
+        bool CalderWeatherEligible=>CalderMillEligible&&calderMillStatus==CalderMillFiled;
+        public bool CalderWeatherDiscovered=>CalderWeatherEligible&&calderWeatherRepairAt>0;
+        public bool CalderWeatherActive=>CalderWeatherDiscovered&&calderWeatherFiledAt<=0;
+        public bool CalderWeatherCanFile=>CalderWeatherActive&&CalderMillSafe&&CalderNear(CalderMillNote);
+        public int CalderWeatherRow=>EliGridRow+(EliGridDiscovered?1:0);
+        public string CalderWeatherLabel=>calderWeatherFiledAt>0?"Storm maintenance filed":"RETURN";
+        public string CalderWeatherObjective=>CalderWeatherActive?"File the timber maintenance record at the cold mill":CalderWeatherLabel;
+        public string CalderWeatherInstruction=>calderWeatherFiledAt>0?
+            "Calder recorded a real local repair to timber weakened by the weather. The paid repair preserved the shelter that the cold mill once supplied.":
+            "The old mill is cold, but the county's timber still needs care. Calder repaired an exposed palisade beside its actual structure, using scrap to restore real rain damage. Return to the original mill log to record this maintenance.";
+        void ObserveCalderWeatherRepair(Settlement owner,Installation s,float actualWeatherDamage)
+        {
+            if(!CalderWeatherEligible||CalderWeatherDiscovered||actualWeatherDamage<=0||s.kind!=Facility.Fence||!s.Ready||!owner.claimed||
+                s.hp!=s.MaxHealth||!AtCamp||Combat||level!=0||driver!=0||boarding!=0||HandsBusy||PhysicalRaidActive(owner)||LocalCampDanger(4))return;
+            var b=s.Bounds;if(Range(s.X,s.Z)>2.6f||b.Overlaps(X,Z))return;
+            float x=Math.Clamp(X,b.x-b.w*.5f-.12f,b.x+b.w*.5f+.12f),z=Math.Clamp(Z,b.z-b.d*.5f-.12f,b.z+b.d*.5f+.12f);
+            if(!Clear(X,Z,x,z,movement:true))return;
+            calderWeatherOwner=owner.id;calderWeatherBay=s.bay;calderWeatherRepairedDamage=actualWeatherDamage;calderWeatherRepairAt=MealNow;
+            LogEntry("Calder repaired real weathered timber beside the palisade");
+        }
+        public bool TrackCalderWeather()
+        {
+            if(!CalderWeatherActive)return false;tracking=CalderWeatherTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool CalderWeatherDestination(out float x,out float z)
+        {
+            x=z=0;if(!CalderWeatherActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):CalderMillNote;
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileCalderWeather()
+        {
+            if(calderWeatherFiledAt>0)return "Storm maintenance already filed";
+            if(!CalderWeatherCanFile)return "Return safely to the cold timber yard log";
+            calderWeatherFiledAt=MealNow;if(tracking==CalderWeatherTracking)tracking=0;LogEntry(CalderWeatherLabel);return CalderWeatherLabel;
+        }
+        public void RestoreCalderWeather()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            if(!CalderWeatherEligible||!Stamp(calderWeatherRepairAt)||calderWeatherRepairAt<calderMillFiledAt||
+                !(calderWeatherRepairedDamage>0&&calderWeatherRepairedDamage<=90)||calderWeatherBay<0||calderWeatherBay>=18||
+                calderWeatherOwner<0||calderWeatherOwner>0&&ByKey(calderWeatherOwner)==null)
+            {calderWeatherRepairAt=calderWeatherRepairedDamage=0;calderWeatherOwner=calderWeatherBay=0;}
+            if(calderWeatherRepairAt<=0||!Stamp(calderWeatherFiledAt)||calderWeatherFiledAt<calderWeatherRepairAt)calderWeatherFiledAt=0;
+            if(!CalderWeatherActive&&tracking==CalderWeatherTracking)tracking=0;
+        }
+    }
+    public static class CalderWeatherChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Calder weather: "+why);}
+        static void At(Expedition g,float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();}
+        public static void Observe(Expedition g)
+        {
+            Need(g.calderMillStatus==Expedition.CalderMillFiled&&!g.CalderWeatherDiscovered,"Fourth chapter hidden before real local maintenance");
+            g.health=100;g.hunger=g.thirst=g.fatigue=0;g.Energy=1;g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.scares=false;
+            At(g,0,0);if(!g.camp.claimed){g.Claim();g.Claim();}
+            Need(g.camp.claimed&&g.camp.At(0)==null,"actual available camp bay for disposable real construction");
+            g.locker.Add(Item.Wood,6);g.locker.Add(Item.Parts,3);g.camp.nextRaid=999;
+            At(g,-2,-6);var fence=new Installation{kind=Facility.Fence,bay=0};
+            Need(g.CheckSite(fence)==""&&g.PlaceSite(fence).StartsWith("Materials committed"),"actual finite original fence placement");
+            g.Construct(fence,"Work");g.Construct(fence,"Work");
+            Need(fence.Ready&&fence.hp==100&&!g.CalderWeatherDiscovered,"actual built healthy fence no premature story");
+            g.day=Math.Max(14,g.day+1);g.minutes=0;g.clockResidual=0;g.Advance(2880);
+            Need(fence.weatherDamage>0&&fence.hp<fence.MaxHealth&&!g.CalderWeatherDiscovered,"actual accumulated rain and no hypothetical maintenance receipt");
+            At(g,-4.6f,-7);int parts=g.Stock(Item.Parts);float wear=fence.weatherDamage;
+            Need(g.Construct(fence,"Repair")=="Repaired"&&g.Stock(Item.Parts)==parts-1&&fence.hp==fence.MaxHealth&&fence.weatherDamage==0,"actual paid local restored fence");
+            Need(g.CalderWeatherActive&&g.calderWeatherRepairedDamage==wear&&g.TrackCalderWeather(),"actual fourth story records paid physical repair");
+            Need(ObjectiveInbox.Build(g).Exists(row=>row.Kind==ObjectiveInboxKind.CalderWeather&&row.Tracked&&row.Selection==g.CalderWeatherRow)&&g.FileCalderWeather()=="Return safely to the cold timber yard log","tracked but no remote report");
+        }
     }
 }

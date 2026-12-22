@@ -1511,6 +1511,15 @@ namespace Greywood
                     int pts=g.MissionSkillPoints;Require(g.FileCalderMill()=="Spread aftermath filed"&&g.MissionSkillPoints==pts,"historical report no bonus");
                     yield return Capture("CalderColdMillHistorical",.12f);Require(SaveSlots.Write(path,g),"actual final save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.calderMillEvidence==2&&copy.FileCalderMill()=="Cold mill report already filed","durable one-time history");
+                    CalderWeatherChecks.Observe(g);Require(g.CalderWeatherActive,"actual fourth story from local paid weather maintenance");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.CalderWeatherRow,"actual fourth Chronicle from real repair");
+                    prefs.vi=false;yield return Capture("CalderFourthMaintenanceEN",.12f);prefs.vi=true;yield return Capture("CalderFourthMaintenanceVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fourth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.CalderWeatherActive&&copy.calderWeatherRepairedDamage>0&&copy.tracking==Expedition.CalderWeatherTracking,"actual paid maintenance history saved");
+                    Use(note,"Inspect");Require(g.CalderWeatherCanFile&&g.FileCalderWeather()=="Storm maintenance filed","actual fourth local report");yield return Capture("CalderFourthMaintenanceFiled",.12f);
+                    Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.CalderWeatherDiscovered&&!copy.CalderWeatherActive&&copy.FileCalderWeather()=="Storm maintenance already filed","actual historical fourth independent save");
+
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Calder cold mill smoke PASS: first and second authentic reports, original fire and spread/burnout, local aftermath, real cloth/workbench, bilingual journal and saved history");inRun=false;Application.Quit();yield break;
             }
