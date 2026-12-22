@@ -822,7 +822,12 @@ namespace Greywood
             if(!context)choice=0;
             focus=choices.Count==0?null:choices[choice%choices.Count];
             highlight.enabled=focus!=null;
-            if(focus!=null)highlight.transform.position=new Vector3(focus.X,FloorHeight+focus.height+1.25f,focus.Z);
+            if(focus!=null)
+            {
+                highlight.transform.position=new Vector3(focus.X,FloorHeight+focus.height+1.25f,focus.Z);
+                // Subtle interaction accent, still visible during the night.
+                highlight.intensity=game.Night?.48f:.34f;
+            }
         }
         int CompareDistance(Fitting a,Fitting b)=>game.Range(a.X,a.Z).CompareTo(game.Range(b.X,b.Z));
     }

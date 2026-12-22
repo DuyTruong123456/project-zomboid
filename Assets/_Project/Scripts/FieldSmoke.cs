@@ -4079,6 +4079,8 @@ namespace Greywood
                         int sinkStock=sink.state.stock,waterBefore=upgraded.bag.Count(Item.Water);
                         Require(sinkStock>0,"original finite cistern present");upgraded.Act(sink,"Fill");
                         Require(sink.state.stock==sinkStock-1&&upgraded.bag.Count(Item.Water)==waterBefore+1,"actual unchanged bottle draw and cistern");
+                        Require(highlight.enabled&&highlight.intensity<=.48f&&highlight.intensity>=.34f&&highlight.range<=2.06f,
+                            "actual subtle focus accent, preserves native visual interaction cue without old overbright spotlight");
                         yield return Capture("ResidenceDetailedBasinFlow",.12f);
                         upgraded.Act(sink,"Switch off");Present();yield return null;
                         Require(!sinkProp.basinFlow.root.gameObject.activeSelf,"actual tap off hides flow");

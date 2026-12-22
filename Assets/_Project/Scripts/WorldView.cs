@@ -23,7 +23,10 @@ namespace Greywood
         {
             art=new ArtLibrary(surface);
             catalog=Resources.Load<ItemCatalog>("Art/Catalog");
-            highlight=Bulb("Focus",Vector3.zero,Tint(0xffc66b),2.35f,1.42f);
+            // The interaction cue is not a flashlight or scene light.
+            // Keep the original warmth/readable UI without clipping nearby
+            // porcelain, appliances and player apparel into bright white.
+            highlight=Bulb("Focus",Vector3.zero,Tint(0xffc66b),2.05f,.34f);
             weather=new Downpour();
             sounds=new Soundscape();
             sounds.Attach(game);
