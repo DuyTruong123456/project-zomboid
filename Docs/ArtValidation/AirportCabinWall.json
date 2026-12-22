@@ -1,0 +1,88 @@
+{
+  "asset": "AirportCabinWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.21799999475479126,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.10899999737739563,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.10899999737739563,
+    2.700000047683716
+  ],
+  "triangles": 576,
+  "triangle_budget": 1600,
+  "materials": [
+    "AirportDark",
+    "AirportLaminate",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Molded cabin bulkhead",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Lower cabin wear band",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Mid cabin trim",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Lower cabin wear band.001",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Mid cabin trim.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Panel seam",
+      "triangles": 12,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Panel seam.001",
+      "triangles": 12,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Panel seam.002",
+      "triangles": 12,
+      "materials": [
+        "AirportLaminate"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9d61a65981334e69cdf1eb8a95cf566249ab87417a350111dd9e9d7d8a3d4710",
+  "fbx_bytes": 26652
+}

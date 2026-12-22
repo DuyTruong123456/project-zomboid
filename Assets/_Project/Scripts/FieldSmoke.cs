@@ -6918,11 +6918,20 @@ namespace Greywood
                 Require(transfer.state.searched&&transfer.state.stock==1,"actual original finite baggage compartment search");
                 Present();yield return Capture("AirportActualBaggageTransfer",.14f);
                 g.Act(transfer,"Close");Require(!transfer.state.open,"original compartment closure restored");
+                Stand(cabin,cabin.x,cabin.z-cabin.d-1.8f);Present();yield return null;yield return null;
+                Require(chunks.TryGetValue(cabin.id,out var exteriorAircraft)&&exteriorAircraft.roof.name.StartsWith("AirportCabinRoof.")&&exteriorAircraft.grounds,"actual grounded rounded aircraft exterior");
+                var wingLeft=exteriorAircraft.grounds.Find("AirportWingLeft");var wingRight=exteriorAircraft.grounds.Find("AirportWingRight");
+                Bounds WingBounds(Transform t)
+                {
+                    var rr=t.GetComponentsInChildren<Renderer>(true);var b=rr[0].bounds;foreach(var render in rr)b.Encapsulate(render.bounds);return b;
+                }
+                Require(wingLeft&&wingRight&&WingBounds(wingLeft).max.x<cabin.x-cabin.w&&WingBounds(wingRight).min.x>cabin.x+cabin.w,"actual grounded wings never intersect the real cabin cutaway");
+                yield return Capture("AirportActualGroundedAircraft",.16f);
                 Spawn(cabin);Use(Get(cabin,Parcel.CockpitDoor),"Release");
                 Use(Get(cabin,Parcel.PilotLog),"Inspect");Use(Get(cabin,Parcel.CabinExit),"Release");
                 Require(g.airportBroadcast && g.airportRecorderRead && !Get(cabin,Parcel.CabinExit).Solid,"airport radio and cabin exit");
                 Stand(cabin,cabin.x,cabin.z+3.85f);zoom=4.15f;yield return Capture("AirportCabin");
-                Require(chunks.TryGetValue(cabin.id,out var cabinView)&&cabinView.props.FindAll(p=>AirportAppearance.CabinSeat(p.o)).Count==10&&cabinView.props.FindAll(p=>AirportAppearance.CabinSeat(p.o)).TrueForAll(p=>p.model.name=="AirportCabinSeat.0"&&p.o.yaw==0),"actual ten original cabin seats face cockpit and preserve aisle");
+                Require(chunks.TryGetValue(cabin.id,out var cabinView)&&cabinView.models.FindAll(t=>t.name=="AirportOverheadBin.0").Count==10&&cabinView.tiles&&cabinView.tiles.GetComponent<Renderer>().sharedMaterial.name=="AirportCabinFloor"&&cabinView.walls.TrueForAll(w=>w.name.StartsWith("AirportCabinWall.")||w.name.StartsWith("AirportCabinSide."))&&cabinView.props.FindAll(p=>AirportAppearance.CabinSeat(p.o)).Count==10&&cabinView.props.FindAll(p=>AirportAppearance.CabinSeat(p.o)).TrueForAll(p=>p.model.name=="AirportCabinSeat.0"&&p.o.yaw==0),"actual ten original cabin seats face cockpit and preserve aisle");
                 Stand(cabin,cabin.x,cabin.z-2.5f);Present();yield return Capture("AirportActualPassengerSeats",.14f);
 
                 var zoo=g.ByKey(Parcel.Zoo);Spawn(zoo);zoom=4.9f;

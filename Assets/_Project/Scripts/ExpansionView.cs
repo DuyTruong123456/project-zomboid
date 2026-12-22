@@ -95,15 +95,23 @@ namespace Greywood
             {
                 var apron=c.grounds=new GameObject("Runway and wings").transform;apron.position=group.position;
                 Structure(apron,new Vector3(0,.017f,0),new Vector3(17,.035f,22),0x62635c);
+                var floor=VisualMesh("Quad");floor.name="Grounded aircraft cabin carpet";
+                c.tiles=floor.transform;c.tiles.SetParent(group,false);
+                c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));
+                c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
+                floor.GetComponent<Renderer>().sharedMaterial=art.AircraftFloorFinish;
                 for(int side=-1;side<=1;side+=2)
                 {
-                    var wing=Structure(apron,new Vector3(side*4.02f,1.28f,.2f),new Vector3(5.36f,.16f,2.72f),0x8f9da0);
-                    wing.localRotation=Quaternion.Euler(0,-18*side,0);
-                    Structure(apron,new Vector3(side*3.6f,1.16f,.53f),new Vector3(.76f,.78f,1.62f),0x556c71);
-                    Add(side*1.95f,1.24f,0,.13f,.17f,15.4f,0x435d69,true);
-                    for(int row=0;row<9;row++)Add(side*2.02f,1.57f,-5.7f+row*1.29f,.045f,.23f,.39f,0x263b42,true);
+                    // Exactly outside original physical side wall, no protrusion
+                    // through the passenger cutaway. Static external artwork only.
+                    var wing=art.Place(side<0?"AirportWingLeft":"AirportWingRight",apron.position+new Vector3(side*(h.w+2.525f),.37f,.22f));
+                    wing.SetParent(apron,true);
+                    for(int row=0;row<5;row++)
+                    {
+                        var bin=Rent("AirportOverheadBin",group.position+new Vector3(side*(h.w-.24f),1.96f,-5.35f+row*1.62f),side<0?90:-90);
+                        c.models.Add(bin);c.indoor.Add(bin);
+                    }
                 }
-                Add(0,2.85f,7.75f,.34f,2.52f,1.91f,0x55717b,true).localRotation=Quaternion.Euler(25,0,0);
                 TextSign("RELIEF FLIGHT",0,2.69f,-h.d-.15f,3.54f,0x34595f,true);
                 TextSign("COCKPIT",0,2.29f,4.56f,1.62f,0x344c56,false);
             }

@@ -1,0 +1,545 @@
+{
+  "asset": "AirportCabinSide",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.21199999749660492,
+    2.6999998092651367
+  ],
+  "minimum": [
+    -4.0,
+    -0.10599999874830246,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.10599999874830246,
+    2.6999998092651367
+  ],
+  "triangles": 3276,
+  "triangle_budget": 4500,
+  "materials": [
+    "AirportAluminum",
+    "AirportDark",
+    "AirportGlass",
+    "AirportHullStripe",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Lower curved shell",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Upper shoulder shell",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Hull window separator",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Hull window separator.001",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Hull window separator.002",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Hull window separator.003",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Hull window separator.004",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Hull window separator.005",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Last separator",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Painted hull stripe",
+      "triangles": 108,
+      "materials": [
+        "AirportHullStripe"
+      ]
+    },
+    {
+      "name": "Lower panel reveal",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical window edge",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.001",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.001",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.002",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.003",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.002",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.003",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.001",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.004",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.005",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.004",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.005",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.002",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.006",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.007",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.006",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.007",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.003",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.008",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.009",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.008",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.009",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.004",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.010",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.011",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.010",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.011",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.005",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Painted hull stripe.001",
+      "triangles": 108,
+      "materials": [
+        "AirportHullStripe"
+      ]
+    },
+    {
+      "name": "Lower panel reveal.001",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical window edge.012",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.013",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.012",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.013",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.006",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.014",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.015",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.014",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.015",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.007",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.016",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.017",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.016",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.017",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.008",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.018",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.019",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.018",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.019",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.009",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.020",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.021",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.020",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.021",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.010",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window edge.022",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window edge.023",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.022",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Rounded horizontal edge.023",
+      "triangles": 12,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Cabin window pane.011",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "81e03a43f0d1235dae5c598d15630fcef472cbf4145cfe9d71d043e0dfa5f142",
+  "fbx_bytes": 72172
+}

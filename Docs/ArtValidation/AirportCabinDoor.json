@@ -1,0 +1,110 @@
+{
+  "asset": "AirportCabinDoor",
+  "units": "metres",
+  "dims": [
+    1.8000000715255737,
+    0.19099999964237213,
+    2.0999999046325684
+  ],
+  "minimum": [
+    -0.9000000357627869,
+    -0.09549999982118607,
+    0.0
+  ],
+  "maximum": [
+    0.9000000357627869,
+    0.09549999982118607,
+    2.0999999046325684
+  ],
+  "triangles": 1188,
+  "triangle_budget": 1900,
+  "materials": [
+    "AirportGlass",
+    "AirportLaminate",
+    "AirportRubber",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Molded lower door panel",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Upper door panel",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Closed cabin leaf side",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Closed cabin leaf side.001",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Closed cabin leaf side.002",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Neutral door window",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Neutral door window.001",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Protective lower rail",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Visual door pull",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    },
+    {
+      "name": "Protective lower rail.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Visual door pull.001",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "d954003eef2878c52d4e3acfee26a83f49fd024c4ad29627b28077709fa2c36c",
+  "fbx_bytes": 38668
+}

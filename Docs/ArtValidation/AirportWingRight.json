@@ -1,0 +1,67 @@
+{
+  "asset": "AirportWingRight",
+  "units": "metres",
+  "dims": [
+    5.0,
+    2.7200000286102295,
+    0.8000000140279191
+  ],
+  "minimum": [
+    -2.5,
+    -1.3600000143051147,
+    -2.106990137917819e-09
+  ],
+  "maximum": [
+    2.5,
+    1.3600000143051147,
+    0.800000011920929
+  ],
+  "triangles": 300,
+  "triangle_budget": 1200,
+  "materials": [
+    "AirportAluminum",
+    "AirportDark",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Static grounded wing",
+      "triangles": 12,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Static exterior nacelle",
+      "triangles": 60,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Recessed dark nacelle cap",
+      "triangles": 60,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Decorative outer nacelle rim",
+      "triangles": 60,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Static support casing",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "f75cc45f28a5b4027e607e16b5131384e6e3e093e9d5bfdb0fd3af7e5e57ab02",
+  "fbx_bytes": 22908
+}

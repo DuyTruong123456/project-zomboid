@@ -164,7 +164,7 @@ namespace Greywood
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
                 DressFixtureWear(c);DressPassageCondition(c);return c;
             }
-            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h),cinema=CinemaAppearance.Supports(h);
+            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h),cinema=CinemaAppearance.Supports(h),aircraft=h.id==Parcel.AirportCabin;
             float baseY=h.Elevation;
             Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
             {
@@ -205,9 +205,9 @@ namespace Greywood
             if(h.id==GasStopAppearance.ParcelId)DressGasStation(c);
             if(detailed && (h.LocalExpansion || h.id is Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
-            bool parapet=firehouse||h.plan is Plan.Flat or Plan.Ward or Plan.Office;
+            bool parapet=!aircraft&&(firehouse||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
-            c.roof=(medical||police||firehouse||cinema)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
+            c.roof=aircraft?Add("AirportCabinRoof",h.x,h.z,cornice-.12f):(medical||police||firehouse||cinema)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
             if(parapet)
             {
                 foreach(int sign in new[]{-1,1})
@@ -316,7 +316,8 @@ namespace Greywood
                     police?(perimeter?"PoliceExteriorWall":"PoliceInteriorWall"):
                     firehouse?(perimeter?"FireExteriorWall":"FireInteriorWall"):
                     cinema?(perimeter?"CinemaExteriorWall":"CinemaInteriorWall"):
-                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,medical||police||firehouse||cinema?0:v);
+                    aircraft?(perimeter&&Mathf.Abs(b.x-h.x)>h.w-.05f?"AirportCabinSide":"AirportCabinWall"):
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,medical||police||firehouse||cinema||aircraft?0:v);
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
             DressResidentialDrainage(c);
@@ -330,7 +331,7 @@ namespace Greywood
                 DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressFortInteriors(c);return c;
             }
             int firstTrim=c.models.Count;
-            Add(medical||police||firehouse||cinema?"MedicalJamb":"Jamb",h.x,h.z-h.d);
+            Add(medical||police||firehouse||cinema||aircraft?"MedicalJamb":"Jamb",h.x,h.z-h.d);
             Add("Sill",h.x,h.z+h.d).localScale=new Vector3(.20f,3.1f,1);
             Add("Sill",h.x,h.z+h.d,2.25f).localScale=new Vector3(.21f,1.65f,1);
             if(h.plan==Plan.Ward)Add("Cross",h.x-2.36f,h.z-h.d-.15f,1.64f,0,1.78f);
@@ -439,6 +440,7 @@ namespace Greywood
                 AirportAppearance.BaggageTransfer(o)?"AirportBaggageTransfer":
                 AirportAppearance.DepartureSeat(o)?"AirportDepartureSeat":
                 AirportAppearance.CabinSeat(o)?"AirportCabinSeat":
+                o.house.id==Parcel.AirportCabin&&o.kind is Fixture.Door or Fixture.InnerDoor?"AirportCabinDoor":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 o.house.id==Parcel.FireStation&&o.kind==Fixture.Door?"FirePublicDoor":
                 o.house.id==Parcel.Cinema&&o.kind==Fixture.Door?"CinemaPublicDoor":

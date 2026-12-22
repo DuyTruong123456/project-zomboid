@@ -1,0 +1,60 @@
+{
+  "asset": "AirportOverheadBin",
+  "units": "metres",
+  "dims": [
+    1.3200000524520874,
+    0.42649996280670166,
+    0.3400000035762787
+  ],
+  "minimum": [
+    -0.6600000262260437,
+    -0.21324998140335083,
+    0.0
+  ],
+  "maximum": [
+    0.6600000262260437,
+    0.21324998140335083,
+    0.3400000035762787
+  ],
+  "triangles": 432,
+  "triangle_budget": 850,
+  "materials": [
+    "AirportDark",
+    "AirportLaminate",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Closed molded luggage fascia",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Recessed edge seam",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Recessed handle",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Ceiling mounting rail",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "f0c34b713bc11dc3aa01f7ae3a7f386dfa4e08597618328adb390dd87339d9b0",
+  "fbx_bytes": 24700
+}
