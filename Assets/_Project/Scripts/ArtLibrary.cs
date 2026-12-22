@@ -266,6 +266,10 @@ namespace Greywood
                 case "ResidenceWardrobeFabricA":map=null;color=0x65735e;gloss=.05f;break;
                 case "ResidenceWardrobeFabricB":map=null;color=0x827c66;gloss=.05f;break;
                 case "ResidenceWardrobeFabricC":map=null;color=0x697383;gloss=.05f;break;
+                case "ResidenceClockCase":map="wood_planks_dirt";color=0x76604c;gloss=.16f;break;
+                case "ResidenceClockRim":map=null;color=0xa59772;gloss=.34f;metal=.55f;break;
+                case "ResidenceClockDial":map=null;color=0xd0c8ab;gloss=.09f;break;
+                case "ResidenceClockInk":map=null;color=0x292c28;gloss=.12f;break;
                 case "ResidenceWasherWindow":map=null;color=0x8da6a6;gloss=.55f;break;
                 case "ResidenceWasherCloth":map=null;color=0x7f9182;gloss=.05f;break;
                 case "ResidenceShowerTile":map=null;color=0xa9afa3;gloss=.30f;break;
@@ -384,6 +388,7 @@ namespace Greywood
                 int style=variant-ResidentialIdentity.PaletteBase;
                 if(key=="ResidenceApplianceEnamel")color=style switch {0=>0xc9c4b0,1=>0x8e9f95,2=>0xbab5ac,3=>0xb1b7bd,4=>0xb6ad91,_=>0x9baca6};
                 else if(key=="ResidenceKitchenCabinet")color=style switch {0=>0xb19f87,1=>0x71867b,2=>0x957b64,3=>0xa8a9a0,4=>0x88735c,_=>0x899b87};
+                else if(key=="ResidenceClockCase")color=style switch {0=>0x76604c,1=>0x535a50,2=>0x86634b,3=>0x9a8262,4=>0x634735,_=>0x71796f};
                 else if(key=="ResidenceWardrobeWood")color=style switch {0=>0xa28b70,1=>0x89918a,2=>0x907663,3=>0xb2a18e,4=>0x8f7e60,_=>0x919d87};
                 else if(key=="ResidenceWardrobePanel")color=style switch {0=>0xc2aa8a,1=>0xa0aca3,2=>0xa9896d,3=>0xc4b6a6,4=>0xaf9a73,_=>0xafbaa2};
                 else if(key=="ResidenceShowerTile")color=style switch {0=>0xb9b6a0,1=>0x92aca0,2=>0xb7a69e,3=>0x9daeb5,4=>0xc4b99d,_=>0x9faea5};

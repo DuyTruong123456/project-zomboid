@@ -16,6 +16,10 @@ namespace Greywood
             Need(!fresh.EnableResidentialIdentity(),"do not apply twice");
             var variants=new HashSet<int>();var plans=new HashSet<Plan>();var finishes=new HashSet<ResidenceFinish>();
             int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0,chillers=0,sinks=0,toilets=0,baths=0,showers=0,wardrobes=0;
+            int clocks=0;
+            Need(Close(ResidentialIdentity.ClockMinuteAngle(375),90)&&Close(ResidentialIdentity.ClockHourAngle(375),187.5f)&&
+                Close(ResidentialIdentity.ClockMinuteAngle(0),0)&&Close(ResidentialIdentity.ClockHourAngle(720),0)&&
+                Close(ResidentialIdentity.ClockMinuteAngle(1439),354)&&Close(ResidentialIdentity.ClockHourAngle(1439),359.5f),"clock hands track actual minute and hour including midnight/noon");
             foreach(var root in legacy.parcels)foreach(var old in new[]{root,root.above})
             {
                 if(old==null)continue;var a=fresh.ByKey(old.id);var b=repeated.ByKey(old.id);
@@ -25,6 +29,14 @@ namespace Greywood
                 {
                     var f=a.items[i];var prev=old.items[i];var same=b.items[i];
                     Need(Same(f,prev)&&Same(f,same)&&Close(f.x,same.x)&&Close(f.z,same.z)&&f.yaw==same.yaw,"stable items, stock and deterministic transforms "+f.id);
+                    if(f.kind==Fixture.Clock)
+                    {
+                        if(ResidentialIdentity.DetailedClock(f))
+                        {
+                            clocks++;Need(!f.Solid&&ResidentialIdentity.FurnitureModel(f,"Timepiece")=="ResidenceClock"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a),"actual ordinary clock preserves its raised collision-free fixture");
+                        }
+                        else Need(ResidentialIdentity.FurnitureModel(f,"Timepiece")=="Timepiece","protected clock retained");
+                    }
                     if(f.kind==Fixture.Oven)
                     {
                         if(ResidentialIdentity.DetailedRange(f))
@@ -278,6 +290,11 @@ namespace Greywood
             var savedMachine=saveLaundry.ByKey(machine.house.id).items.Find(f=>f.id==machine.id);
             Need(savedMachine.state.spent&&saveLaundry.WasherInspect(savedMachine)=="The drum is empty.","no restored duplicate uniform");
             Console.WriteLine("Household laundry: "+washers+" actual ordinary machines; fixture "+machine.id+" "+machine.house.name+", one recovery, full pack, exact paid machine wash, finite taps and save restore passed");
+            Need(clocks==15,"15 actual existing ordinary clocks fitted");
+            var clockRun=new Expedition{scares=false,silence=999,minutes=375};Need(clockRun.EnableResidentialIdentity(),"clock actual layout");
+            var tableClock=clockRun.ByKey(21).Find(Fixture.Clock);Need(ResidentialIdentity.DetailedClock(tableClock),"Oak actual clock fixture");
+            BathWaterChecks.Stand(clockRun,tableClock);clockRun.enemies.Clear();clockRun.Act(tableClock,"Inspect");
+            Need(clockRun.notice=="Clock reads 6:15","clock actual physical fixture approach and unchanged time reading");Console.WriteLine("Residence clocks: "+clocks+" existing tabletop clocks with deterministic real-clock hands");
             return wardrobes+" fitted wardrobes, "+showers+" actual detailed showers, "+updated+" versioned floors, "+mirrored+" mirrored, "+rearranged+" rearranged ("+changedGroups+" accepted real groups), "+protectedCount+
                 " protected original floors, "+art+" differentiated art floors, "+finishes.Count+" finishes, "+variants.Count+" palettes";
         }

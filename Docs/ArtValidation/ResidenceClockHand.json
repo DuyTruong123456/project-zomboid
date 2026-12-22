@@ -1,0 +1,44 @@
+{
+  "asset": "ResidenceClockHand",
+  "units": "metres",
+  "dims": [
+    0.014999999664723873,
+    0.006000000052154064,
+    0.14800000190734863
+  ],
+  "minimum": [
+    -0.007499999832361937,
+    -0.003000000026077032,
+    0.0
+  ],
+  "maximum": [
+    0.007499999832361937,
+    0.003000000026077032,
+    0.14800000190734863
+  ],
+  "triangles": 216,
+  "triangle_budget": 220,
+  "materials": [
+    "ResidenceClockInk"
+  ],
+  "parts": [
+    {
+      "name": "Tapered-readable dark hand",
+      "triangles": 108,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Small hand tail",
+      "triangles": 108,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "1958df2b39cc929d4524fa54a19401e7fd197aa659c4f164375d07be60785586",
+  "fbx_bytes": 18876
+}

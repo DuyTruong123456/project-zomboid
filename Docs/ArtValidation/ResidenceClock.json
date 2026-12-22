@@ -1,0 +1,488 @@
+{
+  "asset": "ResidenceClock",
+  "units": "metres",
+  "dims": [
+    0.421999990940094,
+    0.12150000408291817,
+    0.43299999833106995
+  ],
+  "minimum": [
+    -0.210999995470047,
+    -0.06075000390410423,
+    0.0
+  ],
+  "maximum": [
+    0.210999995470047,
+    0.060750000178813934,
+    0.43299999833106995
+  ],
+  "triangles": 1580,
+  "triangle_budget": 3500,
+  "materials": [
+    "ResidenceClockCase",
+    "ResidenceClockDial",
+    "ResidenceClockInk",
+    "ResidenceClockRim"
+  ],
+  "parts": [
+    {
+      "name": "Weighted mantle plinth",
+      "triangles": 108,
+      "materials": [
+        "ResidenceClockCase"
+      ]
+    },
+    {
+      "name": "Rounded original timber housing",
+      "triangles": 188,
+      "materials": [
+        "ResidenceClockCase"
+      ]
+    },
+    {
+      "name": "Aged brass bezel",
+      "triangles": 188,
+      "materials": [
+        "ResidenceClockRim"
+      ]
+    },
+    {
+      "name": "Cream recessed reading dial",
+      "triangles": 188,
+      "materials": [
+        "ResidenceClockDial"
+      ]
+    },
+    {
+      "name": "Hour index",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.001",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.002",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.003",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.001",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.004",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.005",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.006",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.007",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.002",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.008",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.009",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.010",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.011",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.003",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.012",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.013",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.014",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.015",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.004",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.016",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.017",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.018",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.019",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.005",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.020",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.021",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.022",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.023",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.006",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.024",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.025",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.026",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.027",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.007",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.028",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.029",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.030",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.031",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.008",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.032",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.033",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.034",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.035",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.009",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.036",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.037",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.038",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.039",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.010",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.040",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.041",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.042",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.043",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Hour index.011",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.044",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.045",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.046",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Minute index.047",
+      "triangles": 12,
+      "materials": [
+        "ResidenceClockInk"
+      ]
+    },
+    {
+      "name": "Central brass pivot",
+      "triangles": 188,
+      "materials": [
+        "ResidenceClockRim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "f63e06b190ad52dd45078804f8bba1db772efeab2f5fe5b0e4caabab123bc9ea",
+  "fbx_bytes": 43244
+}

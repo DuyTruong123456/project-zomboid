@@ -4156,6 +4156,22 @@ namespace Greywood
                         int waterAfter=upgraded.bag.Count(Item.Water);upgraded.Act(toilet,"Inspect");
                         Require(upgraded.notice=="The tank is dry."&&upgraded.bag.Count(Item.Water)==waterAfter,"actual original dry toilet inspection, no invented water");
                         yield return Capture("ResidenceDetailedPorcelainToilet",.12f);
+                        var clockFixture=h.Find(Fixture.Clock);
+                        Require(clockFixture!=null&&ResidentialIdentity.DetailedClock(clockFixture),"actual ordinary Oak tabletop clock");
+                        BathWaterChecks.Stand(upgraded,clockFixture);upgraded.enemies.Clear();
+                        float priorClockMinutes=upgraded.minutes;upgraded.minutes=375;Present();yield return null;
+                        var clockProp=chunks[h.id].props.Find(p=>p.o==clockFixture);
+                        Require(clockProp!=null&&clockProp.model.name.StartsWith("ResidenceClock.")&&clockProp.clockHour&&clockProp.clockMinute&&
+                            clockProp.clockHour.parent==clockProp.model&&clockProp.clockMinute.parent==clockProp.model&&
+                            clockProp.model.GetComponentsInChildren<Collider>(true).Length==0&&
+                            Quaternion.Angle(clockProp.clockHour.localRotation,Quaternion.Euler(0,0,-187.5f))<.2f&&
+                            Quaternion.Angle(clockProp.clockMinute.localRotation,Quaternion.Euler(0,0,-90))<.2f,"actual imported clock face and independent fitted 06:15 hands");
+                        upgraded.Act(clockFixture,"Inspect");Require(upgraded.notice=="Clock reads 6:15","actual same fixture reading as its moving hands");
+                        yield return Capture("ResidenceClock0615",.12f);
+                        upgraded.minutes=720;Present();yield return null;
+                        Require(Quaternion.Angle(clockProp.clockMinute.localRotation,Quaternion.identity)<.2f&&Quaternion.Angle(clockProp.clockHour.localRotation,Quaternion.identity)<.2f,"actual clock hands update to noon rather than stale cached pose");
+                        yield return Capture("ResidenceClockNoon",.12f);
+                        upgraded.minutes=priorClockMinutes;
                         var wardrobe=h.Find(Fixture.Wardrobe);
                         Require(ResidentialIdentity.DetailedWardrobe(wardrobe),"actual Oak wardrobe");
                         BathWaterChecks.Stand(upgraded,wardrobe);upgraded.enemies.Clear();Present();yield return null;

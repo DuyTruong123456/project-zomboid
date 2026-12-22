@@ -39,6 +39,10 @@ namespace Greywood
             return (key*13+((int)h.plan)*7+h.zone*3)%PaletteCount;
         }
         public static int WallVariant(Parcel h)=>PaletteBase+Palette(h);
+        public static bool DetailedClock(Fitting f)=>f?.house!=null&&f.kind==Fixture.Clock&&f.label==null&&LayoutEligible(f.house);
+        // Same in-game clock as Inspect and the HUD; no wall-clock or timer state.
+        public static float ClockMinuteAngle(float minute)=>((minute%60+60)%60)*6;
+        public static float ClockHourAngle(float minute)=>((minute%720+720)%720)*.5f;
         public static bool DetailedRange(Fitting f)=>f?.house!=null&&f.kind==Fixture.Oven&&f.label==null&&LayoutEligible(f.house);
         public static bool DetailedChiller(Fitting f)=>f?.house!=null&&f.kind==Fixture.Fridge&&f.label==null&&LayoutEligible(f.house);
         public static bool DetailedSink(Fitting f)=>f?.house!=null&&f.kind==Fixture.Sink&&f.label==null&&LayoutEligible(f.house);
@@ -47,11 +51,12 @@ namespace Greywood
         public static bool DetailedShower(Fitting f)=>f?.house!=null&&f.kind==Fixture.Shower&&f.label==null&&LayoutEligible(f.house);
         public static bool DetailedBath(Fitting f)=>f?.house!=null&&f.kind==Fixture.Bath&&f.label==null&&
             (LayoutEligible(f.house)||BathWater.Eligible(f)&&ArtEligible(f.house));
-        public static int FurnitureVariant(Fitting f)=>DetailedRange(f)||DetailedChiller(f)||DetailedSink(f)||DetailedToilet(f)||DetailedBath(f)||DetailedShower(f)||DetailedWardrobe(f)||Expedition.HouseholdWasher(f)?WallVariant(f.house):ArtEligible(f.house)&&f.kind is
+        public static int FurnitureVariant(Fitting f)=>DetailedClock(f)||DetailedRange(f)||DetailedChiller(f)||DetailedSink(f)||DetailedToilet(f)||DetailedBath(f)||DetailedShower(f)||DetailedWardrobe(f)||Expedition.HouseholdWasher(f)?WallVariant(f.house):ArtEligible(f.house)&&f.kind is
             Fixture.Bed or Fixture.Sofa or Fixture.Table or Fixture.Chair or Fixture.Desk or Fixture.Drawer or Fixture.Cupboard or Fixture.Microwave or Fixture.Wardrobe or Fixture.Curtain or Fixture.Bookcase
             ? WallVariant(f.house):0;
         public static string FurnitureModel(Fitting f,string original)
         {
+            if(original=="Timepiece"&&DetailedClock(f))return "ResidenceClock";
             if(original=="Range"&&DetailedRange(f))return "ResidenceRange";
             if(original=="Chiller"&&DetailedChiller(f))return "ResidenceChiller";
             if(original=="Basin"&&DetailedSink(f))return "ResidenceKitchenSink";

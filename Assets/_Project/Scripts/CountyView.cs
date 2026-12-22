@@ -93,7 +93,8 @@ namespace Greywood
             public InteriorLampRig interiorLamp;
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
-            public Transform bathWater,washerCloth;
+            public Transform bathWater,washerCloth,clockHour,clockMinute;
+            public int clockMinuteShown=-1;
             public Transform fortDressing,schoolDressing,alderPaper,cotPadding,residentialDressing;
             public Renderer cinemaLens;
             public int cinemaLensIndex;
@@ -153,6 +154,8 @@ namespace Greywood
             {
                 ReleaseFortInterior(p);FortInteriorDressing.Dispose(p.residentialDressing);p.residentialDressing=null;ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
                 if(p.washerCloth){p.washerCloth.SetParent(null,true);Return(p.washerCloth);p.washerCloth=null;}
+                if(p.clockHour){p.clockHour.SetParent(null,true);Return(p.clockHour);p.clockHour=null;}
+                if(p.clockMinute){p.clockMinute.SetParent(null,true);Return(p.clockMinute);p.clockMinute=null;}
                 if(p.cinemaLens)p.cinemaLens.SetPropertyBlock(null,p.cinemaLensIndex);
                 if(p.airportScreen)p.airportScreen.SetPropertyBlock(null,p.airportScreenIndex);
                 if(p.alderPaper)Destroy(p.alderPaper.gameObject);if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
@@ -510,6 +513,12 @@ namespace Greywood
                         if(mats[j].name=="CinemaLens"){p.cinemaLens=rr;p.cinemaLensIndex=j;}
                 }
             if(name is "Cupboard" or "Chiller" or "ResidenceChiller" or "Range" or "ResidenceRange" or "Micro" or "Armoire" or "ResidenceWardrobe" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
+            if(name=="ResidenceClock")
+            {
+                p.clockHour=Rent("ResidenceClockHand",Vector3.zero);p.clockMinute=Rent("ResidenceClockHand",Vector3.zero);
+                p.clockHour.SetParent(p.model,false);p.clockHour.localScale=new Vector3(1.38f,.72f,1);
+                p.clockMinute.SetParent(p.model,false);p.clockMinute.localScale=Vector3.one;
+            }
             if(name=="ResidenceWasher")
             {
                 p.moving=Rent("ResidenceWasherDoor",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
@@ -613,7 +622,25 @@ namespace Greywood
             }
             else if(f==Fixture.Computer)m.localScale=Vector3.one*.62f;
             if(f==Fixture.Freezer)m.localScale=new Vector3(1,.6f,1);
-            if(f==Fixture.Clock)m.localScale=Vector3.one*.85f;
+            if(f==Fixture.Clock)
+            {
+                m.localScale=Vector3.one*.85f;
+                int minute=Mathf.FloorToInt(game.minutes);
+                if(p.clockHour&&p.clockMinute&&p.clockMinuteShown!=minute)
+                {
+                    p.clockMinuteShown=minute;
+                    // Hand mesh is grounded; rotate about its small tail
+                    // rather than its geometry origin, with distinct face depth.
+                    void SetHand(Transform hand,float angle,float face)
+                    {
+                        var rot=Quaternion.Euler(0,0,-angle);
+                        hand.localRotation=rot;
+                        hand.localPosition=new Vector3(0,.222f,face)-rot*new Vector3(0,.018f*hand.localScale.y,0);
+                    }
+                    SetHand(p.clockHour,ResidentialIdentity.ClockHourAngle(minute),.067f);
+                    SetHand(p.clockMinute,ResidentialIdentity.ClockMinuteAngle(minute),.074f);
+                }
+            }
 
             if(s.searched && o.Container && !p.moving && !MedicalCampusAppearance.DispensingRack(o) && !SchoolAppearance.Library(o) && !FireStationAppearance.HoseRack(o)) q*=Quaternion.Euler(0,12,0);
             if(o.Container && !p.moving && f!=Fixture.Bookcase && !FireStationAppearance.HoseRack(o))pos.y+=t*.077f;
