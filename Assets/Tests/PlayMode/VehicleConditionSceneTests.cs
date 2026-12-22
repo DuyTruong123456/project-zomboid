@@ -10,6 +10,22 @@ using Object=UnityEngine.Object;
 public sealed class VehicleConditionSceneTests
 {
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    [UnityTest] public IEnumerator ActualElapsedWinterChangesGlassFinishAndClearsAfterRunningEngine()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();var klass=typeof(GameBootstrapper);
+        var g=VehicleRainChecks.WinterGlass();var v=g.Car;
+        var rig=klass.GetMethod("Coachwork",Private).Invoke(controller,new object[]{v});var rt=rig.GetType();
+        var root=(Transform)rt.GetField("root").GetValue(rig);var glass=(Transform)rt.GetField("glass").GetValue(rig);
+        var update=klass.GetMethod("UpdateGlassFrost",Private);var draw=glass.GetComponent<Renderer>();
+        var shared=draw.sharedMaterial;Color baseColor=shared.GetColor("_BaseColor");
+        var block=new MaterialPropertyBlock();update.Invoke(controller,new object[]{rig,v});draw.GetPropertyBlock(block);
+        Assert.False(block.isEmpty);Assert.Greater(block.GetColor("_BaseColor").r,baseColor.r);Assert.AreSame(shared,draw.sharedMaterial);
+        Assert.AreEqual(baseColor,shared.GetColor("_BaseColor"));g.Ignition();g.Advance(18);
+        update.Invoke(controller,new object[]{rig,v});draw.GetPropertyBlock(block);Assert.True(block.isEmpty);Assert.AreSame(shared,draw.sharedMaterial);
+        Object.Destroy(root.gameObject);foreach(var mesh in (List<Mesh>)rt.GetField("meshes").GetValue(rig))Object.Destroy(mesh);
+        yield return null;LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualCarRigSwapsWindowMeshesAndRetiresOwnedObjects()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

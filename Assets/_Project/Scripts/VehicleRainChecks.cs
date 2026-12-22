@@ -12,8 +12,30 @@ namespace Greywood
             if(coat)g.gear[1]=(int)Item.Coat+1;
             return g;
         }
+        public static Expedition WinterGlass()
+        {
+            var g=Cabin(100,false,CountySeasonChecks.FrostDay(),320);var v=g.Car;
+            v.x=g.X=g.CameraX=-90;v.z=g.Z=g.CameraZ=49;g.Refresh(true);g.Travel(0);
+            Need(!g.Raining&&g.CalendarDate.Season==CountySeason.Winter&&!v.running,"actual dry winter parked car");
+            g.Advance(40);
+            Need(v.windshieldFrost>.45f&&g.VehicleGlassFrostLabel=="Frost on glazing","actual elapsed dawn frost forms on outdoor glass");
+            return g;
+        }
+        public static void GlassFrostChecks()
+        {
+            var a=WinterGlass();var b=Cabin(100,false,CountySeasonChecks.FrostDay(),320);
+            b.Car.x=b.X=b.CameraX=-90;b.Car.z=b.Z=b.CameraZ=49;b.Refresh(true);b.Travel(0);
+            for(int i=0;i<40;i++)b.Advance(1);
+            Need(Math.Abs(a.Car.windshieldFrost-b.Car.windshieldFrost)<.002f,"exact frost-clock boundary under small versus skipped slices");
+            var v=a.Car;float initial=v.windshieldFrost;a.Ignition();Need(v.running,"actual engine starts");a.Advance(18);
+            Need(initial>.45f&&v.windshieldFrost==0&&a.VehicleGlassFrostLabel==null,"actual running engine clears frost over elapsed time");
+            var broken=Cabin(0,false,CountySeasonChecks.FrostDay(),320);broken.Advance(40);Need(broken.Car.windshieldFrost==0,"no glass no frost visual");
+            var summer=Cabin(100,false,1,320);summer.Advance(40);Need(summer.Car.windshieldFrost==0,"ordinary summer parked car unchanged");
+            Console.WriteLine("Windshield frost: actual outdoor winter accumulation, exact elapsed boundaries, actual ignition clearing and intact-glass/summer guards passed");
+        }
         public static void Run()
         {
+            GlassFrostChecks();
             var wipers=Cabin(100);var windshield=wipers.Car;wipers.Ignition();
             Need(windshield.running&&WindshieldWiperAppearance.Sweep(windshield,wipers.Raining,true,false),"actual occupied rainy running vehicle can sweep");
             Need(!WindshieldWiperAppearance.Sweep(windshield,false,true,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,false,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,true,true),"dry/empty/reduced-motion stays parked");

@@ -88,6 +88,19 @@ namespace Greywood
                 mesh.shadowCastingMode=ShadowCastingMode.Off;go.SetActive(false);
             }
         }
+        void UpdateGlassFrost(CarRig rig,Vehicle vehicle)
+        {
+            float frost=VehicleGlassFrostAppearance.Weight(vehicle);
+            if(Mathf.Abs(rig.frostWeight-frost)<.008f&&frost!=0)return;
+            if(rig.frostWeight==0&&frost==0)return;
+            rig.frostWeight=frost;var r=rig.glass.GetComponent<Renderer>();
+            if(frost<=0){r.SetPropertyBlock(null);return;}
+            rig.frostBlock??=new MaterialPropertyBlock();
+            var block=rig.frostBlock;var material=r.sharedMaterial;
+            block.SetColor("_BaseColor",Color.Lerp(material.GetColor("_BaseColor"),Tint(0xb8ced0),frost*.82f));
+            block.SetFloat("_Smoothness",Mathf.Lerp(material.GetFloat("_Smoothness"),.12f,frost));
+            r.SetPropertyBlock(block);
+        }
         void UpdateWindowCondition(CarRig rig,Vehicle vehicle)
         {
             var next=VehicleConditionAppearance.Windows(vehicle);

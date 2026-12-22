@@ -308,7 +308,7 @@ namespace Greywood
         void AdvanceSlice(double delta,bool skipping)
         {
             float stressHealthAtStart=health;
-            ColdStorageClock(delta);
+            ColdStorageClock(delta);VehicleGlassFrostClock(delta);
             int henFromDay=day;double henFromMinute=minutes+clockResidual;
             double exact=minutes+clockResidual+delta;
             // Round only the midnight boundary, before day-dependent effects run.

@@ -13,7 +13,9 @@ namespace Greywood
         public int[] parts={100,100,100,100,100,100,100,100,100,100};
         public Pack trunk=new();
         [NonSerialized] public float spin,noise,bump,pitch,roll;
-        public float alarm,charge;
+        public float alarm,charge,windshieldFrost;
+        [NonSerialized] public bool frostRoofKnown,frostRoofed;
+        [NonSerialized] public float frostRoofX,frostRoofZ;
         [NonSerialized] public int footprint=-1;
         [NonSerialized] public bool braking;
         [NonSerialized] public float heave,vertical,bodyPitch,bodyRoll;
@@ -109,6 +111,9 @@ namespace Greywood
                     !(Math.Abs(v.x)<=County.Edge && Math.Abs(v.z)<=County.Edge && Math.Abs(v.yaw)<100000 && Math.Abs(v.speed)<=40 && Math.Abs(v.steering)<=1 &&
                     v.fuel>=0 && v.fuel<=v.Spec.tank) || v.parts==null || v.parts.Length!=10 || Array.Exists(v.parts,n=>n<0 || n>100) ||
                     !(v.alarm>=0 && v.alarm<=9 && Math.Abs(v.charge)<=1) || v.trunk==null || v.trunk.limit!=v.Spec.storage || !v.trunk.Valid() || v.id!=driver && (v.running || v.speed!=0))return false;
+                v.windshieldFrost=!VehicleGlassFrostAppearance.Supports(v)||float.IsNaN(v.windshieldFrost)?0:Math.Clamp(v.windshieldFrost,0,1);
+                v.frostRoofKnown=false;
+
             }
             return driver==0 || ids.Contains(driver) && Range(Car.x,Car.z)<.01f;
         }

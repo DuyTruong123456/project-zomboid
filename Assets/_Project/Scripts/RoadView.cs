@@ -14,6 +14,7 @@ namespace Greywood
             public MeshFilter[] fittedWheel;public Material[] wheelMaterials;public bool wheelEconomy;
             public Light beams;public bool ruined;
             public Transform[] windowStages;public WindowLook windowLook;public bool windowLookInitialized;
+            public MaterialPropertyBlock frostBlock;public float frostWeight=-1;
             public Transform[] bodyWeather;public VehicleBodyLook bodyLook;public bool bodyLookInitialized;
         }
         readonly Dictionary<Vehicle,CarRig> rigs=new();
@@ -154,7 +155,7 @@ namespace Greywood
                 if(burn)rig.boot.localRotation=Quaternion.Euler(33,0,0);
             }
             BuildWipers(rig,car);
-            BuildWindowCondition(rig,car,rear,back,roof);UpdateWindowCondition(rig,car);
+            BuildWindowCondition(rig,car,rear,back,roof);UpdateWindowCondition(rig,car);UpdateGlassFrost(rig,car);
             BuildVehicleBodyWear(rig,car);UpdateVehicleBodyWear(rig,car);
             root.localScale=new Vector3(car.Spec.width/1.8f,1,car.Spec.length/4.2f);
             return rig;
@@ -177,7 +178,7 @@ namespace Greywood
                 r.shell.localRotation=Quaternion.Euler(v.pitch+v.bodyPitch+jolt*5,0,v.roll+v.bodyRoll);
                 r.bonnet.localRotation=Quaternion.Euler(8-dent*29,0,dent*8);
                 r.bonnet.localPosition=new Vector3(.03f*dent,.8f+.09f*dent,1.52f-.11f*dent);
-                UpdateWindowCondition(r,v);UpdateVehicleBodyWear(r,v);UpdateWipers(r,v,dt);UpdateFittedWheelQuality(r,v.type);
+                UpdateWindowCondition(r,v);UpdateGlassFrost(r,v);UpdateVehicleBodyWear(r,v);UpdateWipers(r,v,dt);UpdateFittedWheelQuality(r,v.type);
                 if(r.beams){r.beams.enabled=VehicleConditionAppearance.Headlamp(v,0);r.beams.intensity=22+.66f*v.parts[9];}
                 if(v==game.Car && !prefs.quietCamera)view.transform.position+=view.transform.right*jolt*.29f;
                 for(int i=0;i<2;i++)

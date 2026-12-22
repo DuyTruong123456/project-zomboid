@@ -26,6 +26,11 @@ namespace Greywood
         public static int Segments(int type,bool economy)=>economy?12:type==0?24:28;
         public static int Spokes(int type)=>type==0?6:4;
     }
+    public static class VehicleGlassFrostAppearance
+    {
+        public static bool Supports(Vehicle v)=>v!=null&&(v.type==0||v.type==1)&&!v.Ruined&&v.parts[(int)CarPart.Windows]>0;
+        public static float Weight(Vehicle v)=>!Supports(v)?0:System.Math.Max(0,System.Math.Min(1,v.windshieldFrost));
+    }
     public static class WindshieldWiperAppearance
     {
         public const float Park=-76f,SweepEnd=-14f,Cycle=1.35f,PivotHeight=.065f;
