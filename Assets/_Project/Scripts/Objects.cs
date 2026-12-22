@@ -115,6 +115,7 @@ namespace Greywood
                 case Fixture.TV:case Fixture.Radio:case Fixture.Lamp:case Fixture.Panel:yield return s.on?"Switch off":"Switch on";break;
             }
             if(g.playerGrime>=20&&g.CleanClothesFixture(this))yield return Expedition.CleanClothesAction;
+            if(Expedition.SalvageableCurtain(this))yield return Expedition.SalvageCurtainAction;
             if(kind==Fixture.Radio && s.on) yield return "Tune";
             if(g.BatteryRadio(this)&&!s.on)yield return "Start battery lure";
             if(kind is Fixture.Chair or Fixture.Sofa or Fixture.Table or Fixture.Box)
@@ -433,6 +434,7 @@ namespace Greywood
                 case "Recover bathwater":Tell(RecoverBathWater(o));return;
                 case CleanClothesAction:Tell(CleanClothes(o));return;
                 case ClearWindowGlassAction:Tell(ClearWindowGlass(o));return;
+                case SalvageCurtainAction:Tell(SalvageCurtain(o));return;
                 case SalvageWasherClothAction:Tell(RecoverWasherCloth(o));return;
                 case MachineWashAction:Tell(MachineWash(o));return;
                 case "Wash":Tell(TakeShower(o));return;

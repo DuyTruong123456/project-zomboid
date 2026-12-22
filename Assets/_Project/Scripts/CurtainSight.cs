@@ -47,6 +47,26 @@ namespace Greywood
             }
             return false;
         }
+        public const string SalvageCurtainAction="Salvage curtain • lose cover";
+        public static bool SalvageableCurtain(Fitting o)=>o?.house!=null&&o.kind==Fixture.Curtain&&o.label==null&&
+            ResidentialIdentity.LayoutEligible(o.house)&&!o.state.removed&&!o.state.broken&&!o.state.spent;
+        bool SafeCurtainSalvage(Fitting o)=>SalvageableCurtain(o)&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&!HandsBusy&&!Combat&&
+            ByKey(o.house.id)==o.house&&o.house.items.Contains(o)&&o.house.Level==level&&o.house.Contains(X,Z)&&
+            Range(o.X,o.Z)<=1.9f&&o.house.Sight(X,Z,o.X,o.Z)&&
+            !enemies.Exists(e=>e.hp>0&&!BabyPassive(e)&&!e.zooHealthy&&e.level==level&&Range(e.x,e.z)<4);
+        public string SalvageCurtain(Fitting o)
+        {
+            if(!SalvageableCurtain(o))return "No salvageable curtain";
+            if(!SafeCurtainSalvage(o))return "Approach the curtain safely";
+            if(!bag.Copy().Add(Item.Cloth))return "Pack full";
+            // The original curtain actually trades its visual concealment for
+            // one finite cloth. No replacement stock is created on revisits.
+            Noise(o.X,o.Z,5,"rustle");Advance(4);
+            if(!SafeCurtainSalvage(o))return "Curtain salvage interrupted";
+            if(!bag.Add(Item.Cloth))return "Pack full";
+            o.state.spent=true;o.state.removed=true;Changed(o);Refresh(true);
+            return "Recovered cloth • window exposed";
+        }
         public bool VisualClear(float x,float z,float a,float b)
             =>Clear(x,z,a,b)&&!CurtainScreened(x,z,a,b);
     }

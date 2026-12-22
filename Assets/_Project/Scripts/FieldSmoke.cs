@@ -4900,7 +4900,18 @@ namespace Greywood
                 g.Act(curtain,"Open");Require(curtain.state.open&&g.VisualClear(g.X,g.Z,e.x,e.z),"actual open curtain restores vision");g.Think(.05f,false);Require(e.intent==Intent.Hunt,"actual open drape permits pursuit");Present();yield return Capture("CurtainOpenedExposure",.12f);
                 g.Act(curtain,"Close");Require(!curtain.state.open&&g.Clear(g.X,g.Z,e.x,e.z)&&!g.VisualClear(g.X,g.Z,e.x,e.z),"normal close restores visual screen, physical aperture unchanged");
                 string path=Path.Combine(output,"curtain-smoke-save.json");try{Require(SaveSlots.Write(path,g),"synthetic closed curtain save");var copy=SaveSlots.Read(path);Require(copy!=null&&!copy.ByKey(curtain.house.id).Find(Fixture.Curtain).state.open,"actual curtain state survives save");}finally{if(File.Exists(path))File.Delete(path);}
-                Debug.Log("Curtain sight smoke PASS: physical open window, reciprocal visual cover, hearing, real open/close/pursuit and save");inRun=false;RequestOrderlyExit();yield break;
+                g=CurtainSightChecks.WindowScene(out window,out curtain,out e,true);Enter(g);g.enemies.Clear();Present();yield return null;
+                float exteriorX=e.x,exteriorZ=e.z;int cloth=g.bag.Count(Item.Cloth);float start=g.MealNow;
+                Require(g.CurtainScreened(g.X,g.Z,exteriorX,exteriorZ)&&Expedition.SalvageableCurtain(curtain),"actual closed ordinary recoverable curtain screens genuine open window");
+                yield return Capture("CurtainSalvageBefore",.12f);
+                g.Act(curtain,Expedition.SalvageCurtainAction);Present();yield return null;
+                var curtainProp=chunks[curtain.house.id].props.Find(p=>p.o==curtain);
+                Require(curtain.state.removed&&curtain.state.spent&&g.bag.Count(Item.Cloth)==cloth+1&&g.MealNow-start>=3.99f&&window.state.open&&
+                    g.VisualClear(g.X,g.Z,exteriorX,exteriorZ)&&(curtainProp==null||!curtainProp.model.gameObject.activeSelf),"actual one-time cloth and paid removal reflected by actual render and gaze");
+                bool priorVi=prefs.vi;prefs.vi=true;yield return Capture("CurtainSalvageExposedVI",.12f);prefs.vi=priorVi;
+                Require(g.SalvageCurtain(curtain)=="No salvageable curtain"&&g.bag.Count(Item.Cloth)==cloth+1,"actual no respawn or duplicate salvage");
+                try{Require(SaveSlots.Write(path,g),"synthetic removed curtain save");var copy=SaveSlots.Read(path);var saved=copy.ByKey(curtain.house.id).items.Find(f=>f.id==curtain.id);Require(saved.state.removed&&saved.state.spent&&!Expedition.SalvageableCurtain(saved),"actual native save retains removed curtain and never creates cloth again");}finally{if(File.Exists(path))File.Delete(path);}
+                Debug.Log("Curtain sight smoke PASS: physical open window, reciprocal visual cover, hearing, real open/close/pursuit, finite ordinary salvage and save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(pointLedgerSmoke)
             {

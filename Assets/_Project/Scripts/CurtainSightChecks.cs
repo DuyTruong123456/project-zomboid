@@ -4,12 +4,14 @@ namespace Greywood
     public static class CurtainSightChecks
     {
         static void Need(bool ok,string why){if(!ok)throw new Exception("Curtains: "+why);}
-        public static Expedition WindowScene(out Fitting window,out Fitting curtain,out Infected observer)
+        public static Expedition WindowScene(out Fitting window,out Fitting curtain,out Infected observer,bool ordinary=false)
         {
             var g=new Expedition{scares=false,silence=999,minutes=780,Open=true};
+            if(ordinary)Need(g.EnableResidentialIdentity(),"actual ordinary versioned curtain scene");
             foreach(var h in g.parcels)
             {
                 var w=h.Find(Fixture.Window);var c=h.Find(Fixture.Curtain);
+                if(ordinary&&!Expedition.SalvageableCurtain(c))continue;
                 if(w==null||c==null||Expedition.Distance(w.X,w.Z,c.X,c.Z)>=.31f)continue;
                 g.X=w.X;g.Z=w.Z-1.25f;g.CameraX=g.X;g.CameraZ=g.Z;
                 w.state.open=true;g.Refresh(true);
@@ -82,9 +84,28 @@ namespace Greywood
             g.Act(window,"Break");Need(Expedition.SharpWindow(window),"actual later fresh break has new sharp glass");
             Console.WriteLine("Broken window contact: actual ordinary "+window.house.name+" fixture "+window.id+", slow and fast crossings, paid clearing, no repeated injury, save and repair/rebreak passed");
         }
+        static void SalvageChecks()
+        {
+            var g=WindowScene(out var w,out var c,out var e,true);float t=g.MealNow;int cloth=g.bag.Count(Item.Cloth),limit=g.bag.limit;
+            Need(g.CurtainScreened(g.X,g.Z,e.x,e.z)&&g.SalvageCurtain(c)=="Approach the curtain safely"&&!c.state.removed&&g.MealNow==t,"actual hostile proximity denies loss and payout");
+            float ex=e.x,ez=e.z;g.enemies.Clear();g.bag.limit=g.bag.Load;
+            Need(g.SalvageCurtain(c)=="Pack full"&&!c.state.removed&&g.MealNow==t,"full pack retains actual cover");g.bag.limit=limit;
+            var foreign=new Expedition().ByKey(c.house.id).items.Find(f=>f.id==c.id);
+            Need(g.SalvageCurtain(foreign)=="Approach the curtain safely","foreign fixture cannot produce cloth");
+            g.Act(c,Expedition.SalvageCurtainAction);
+            Need(c.state.removed&&c.state.spent&&g.bag.Count(Item.Cloth)==cloth+1&&g.MealNow-t>=3.99f&&w.state.open&&
+                !g.CurtainScreened(g.X,g.Z,ex,ez)&&g.VisualClear(g.X,g.Z,ex,ez),"actual salvage pays time and removes actual reciprocal cover, not aperture");
+            Need(g.SalvageCurtain(c)=="No salvageable curtain"&&g.bag.Count(Item.Cloth)==cloth+1,"no repeated salvage");
+            var save=new Expedition{scares=false,residentialLayoutVersion=ResidentialIdentity.Version};save.changes.Add(c.state);save.changes.Add(w.state);
+            Need(save.RestoreCounty(),"actual saved curtain removal and window state");
+            var saved=save.ByKey(c.house.id).items.Find(f=>f.id==c.id);
+            Need(saved.state.removed&&saved.state.spent&&!Expedition.SalvageableCurtain(saved),"saved curtain stays absent and cannot be reclaimed again");
+            Need(!Expedition.SalvageableCurtain(g.shelter.Find(Fixture.Curtain)),"starter and protected sites untouched");
+            Console.WriteLine("Curtain salvage: actual ordinary "+c.house.name+" fixture "+c.id+", paid 4 min and one cloth, lost true visual cover, full pack/unsafe/foreign/repeated denied, saved finite state passed");
+        }
         public static void Run()
         {
-            BrokenGlassChecks();
+            BrokenGlassChecks();SalvageChecks();
             var g=WindowScene(out var w,out var c,out var e);
             Need(g.Clear(g.X,g.Z,e.x,e.z)&&g.Clear(g.X,g.Z,e.x,e.z,movement:true),"closed curtain is neither physical nor acoustic obstacle");
             Need(g.CurtainScreened(g.X,g.Z,e.x,e.z)&&!g.VisualClear(g.X,g.Z,e.x,e.z)&&!g.VisualClear(e.x,e.z,g.X,g.Z),"reciprocal visual screen intersects actual aperture");
