@@ -41,10 +41,10 @@ namespace Greywood
             {
                 GUI.DrawTexture(new Rect(-inset/scale,-topInset/scale,818+inset/scale,Screen.height/scale),shade);
                 x=72;
-                Text(x,57,430,"G R E Y W O O D     /     C O U N T Y",16,Gold);
+                Text(x,57,430,"S U R V I V E    T H E    O U T B R E A K",16,Gold);
                 Panel(new Rect(x,104,67,4),Tint(Gold));
-                Text(x,132,451,"AFTER THE",62,Ivory,76);
-                Text(x-4,193,410,"FALL",106,Ivory,122);
+                Text(x,132,490,"GREYWOOD",62,Ivory,76,localize:false);
+                Text(x,199,570,"SILENT COUNTY",49,Ivory,76,localize:false);
                 if(Button(x+463,49,230,prefs.vi?"Tiếng Việt   /   English":"English   /   Tiếng Việt",false,43,16))ToggleLanguage();
                 if(mode==ScreenMode.Menu)
                 {
@@ -160,7 +160,7 @@ namespace Greywood
             else if(mode==ScreenMode.Settings)SettingsPanel(x);
             else
             {
-                string[] lines=mode==ScreenMode.Credits?new[]{"AFTER THE FALL    /    Greywood","Character meshes    /    MakeHuman","Scenery, surfaces and supplies    /    Poly Haven","Sound design    /    Greywood procedural audio","Rendering    /    Unity Universal Render Pipeline"}:
+                string[] lines=mode==ScreenMode.Credits?new[]{"GREYWOOD: SILENT COUNTY","Character meshes    /    MakeHuman","Scenery, surfaces and supplies    /    Poly Haven","Sound design    /    Greywood procedural audio","Rendering    /    Unity Universal Render Pipeline"}:
                     Mobile?new[]{"Drag the stick to move. Tap Sprint or Crouch.","Strike or fire with the large button. Push breaks a grab.","Hold Aim and drag to face a target. Fire with another finger.","Tap Swap for the previous weapon. Hold and slide to choose.","Use opens nearby actions. Move to cancel a search.","Tap a stack for details. Drag it or select an empty slot.","Adjust hand position and sizes under Touch layout.","Sneak in grass; boards and splashes carry. Noise and light expose you."}:
                     new[]{"WASD    Move        Shift    Run        C    Sneak        V    Push","E    Use        Q    Cycle        B    Board        F    Light        F5    Save","1    Primary    2    Pistol    3    Bat    4    Rifle    U    Signal charge",shortcuts[prefs.shortcut]+Tr("    Tap to swap, hold and point to select, release to draw"),"Space    Auto strike       Left click    Attack       Right hold    Aim       R    Reload","5 – 8    Food, water, bandage, med kit        Alt + scroll    Zoom","Tab    Pack        M    Map        J    Journal        H    Survivor        Esc    Back","Sneak in grass; boards and splashes carry. Noise and light expose you."};
                 for(int i=0;i<lines.Length;i++)Text(x,201+i*66,900,lines[i],20,i==0?Gold:Ivory,56);

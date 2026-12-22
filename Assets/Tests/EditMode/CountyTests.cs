@@ -45,6 +45,27 @@ public class CountyTests
         }
         finally{File.Delete(path);}
     }
+    [Test] public void RenamedProductKeepsOldActualSlotRootWithoutOverwritingConflicts()
+    {
+        var temp=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N"));
+        var legacy=Path.Combine(temp,"After the Fall");var current=Path.Combine(temp,"Greywood Silent County");
+        Directory.CreateDirectory(legacy);Directory.CreateDirectory(current);
+        try
+        {
+            Assert.AreEqual(current,SaveSlots.ResolveSaveRoot(current,legacy));
+            var run=new Expedition{scares=false,day=3,callsign="Rename QA"};
+            string old=Path.Combine(legacy,"greywood-1.json");
+            Assert.True(SaveSlots.Write(old,run));var before=File.ReadAllBytes(old);
+            Assert.AreEqual(legacy,SaveSlots.ResolveSaveRoot(current,legacy));
+            var restored=SaveSlots.Read(Path.Combine(SaveSlots.ResolveSaveRoot(current,legacy),"greywood-1.json"));
+            Assert.NotNull(restored);Assert.AreEqual("Rename QA",restored.callsign);Assert.AreEqual(3,restored.day);
+            CollectionAssert.AreEqual(before,File.ReadAllBytes(old));
+            string newSlot=Path.Combine(current,"greywood-2.json");Assert.True(SaveSlots.Write(newSlot,new Expedition{callsign="Separate local run"}));
+            Assert.AreEqual(current,SaveSlots.ResolveSaveRoot(current,legacy));CollectionAssert.AreEqual(before,File.ReadAllBytes(old));
+            Assert.False(File.Exists(Path.Combine(current,"greywood-1.json")));
+        }
+        finally{Directory.Delete(temp,true);}
+    }
     [Test] public void OldSlotCompatibility()
     {
         string file=SaveSlots.PathFor(1);

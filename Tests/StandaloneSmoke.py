@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run actual Mac player smoke scenarios serially; preserve every attempt."""
-import argparse, datetime, hashlib, json, pathlib, re, shutil, subprocess, sys, time
+import argparse, datetime, hashlib, json, pathlib, plistlib, re, shutil, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'Assets/_Project/Scripts/FieldSmoke.cs'
@@ -21,10 +21,20 @@ def verified(name, log, code):
     return bool(re.search(r'\bsmoke PASS\b', log, re.I))
 
 
+def player_executable(app):
+    """Discover the actual signed macOS binary from its bundle, not branding."""
+    info=app/'Contents/Info.plist'
+    with info.open('rb') as f:
+        name=plistlib.load(f)['CFBundleExecutable']
+    if pathlib.Path(name).name!=name or not name:
+        raise ValueError('Invalid CFBundleExecutable')
+    return app/'Contents/MacOS'/name
+
+
 def player_fingerprint(app):
     """Bind a resumable report to the tested executable and actual game code."""
     h=hashlib.sha256()
-    paths=[app/'Contents/MacOS/After the Fall']+sorted((app/'Contents/Resources/Data').rglob('*'))
+    paths=[player_executable(app)]+sorted((app/'Contents/Resources/Data').rglob('*'))
     for path in paths:
         if path.is_file():
             h.update(str(path.relative_to(app)).encode())
@@ -35,7 +45,7 @@ def player_fingerprint(app):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--app', type=pathlib.Path, default=ROOT / 'Builds/After the Fall.app')
+    p.add_argument('--app', type=pathlib.Path, default=ROOT / 'Builds/Greywood Silent County.app')
     p.add_argument('--report', type=pathlib.Path, required=False)
     p.add_argument('--case', action='append', choices=scenarios())
     p.add_argument('--list', action='store_true')
@@ -48,7 +58,7 @@ def main():
     if a.list:
         print('\n'.join(cases)); return 0
     app = a.app.resolve()
-    exe = app / 'Contents/MacOS/After the Fall'
+    exe = player_executable(app)
     if not exe.is_file(): p.error(f'Player not found: {exe}')
     out = (a.report or ROOT / 'Builds/Reports' / datetime.datetime.now().strftime('Smoke-%Y%m%d-%H%M%S')).resolve()
     fingerprint=player_fingerprint(app)
