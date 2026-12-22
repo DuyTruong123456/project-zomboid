@@ -7217,6 +7217,11 @@ namespace Greywood
                     }
                     if(MallAppearance.Supports(parcel))
                     {
+                        Require(chunk.roof.name.StartsWith("MedicalRoof.")&&chunk.walls.Count==parcel.walls.Count&&chunk.walls.TrueForAll(t=>t.name.StartsWith("MallExteriorWall.")||t.name.StartsWith("MallInteriorWall."))&&
+                            chunk.steps.FindAll(t=>t.name.StartsWith("MallEscalatorTread.")).Count==14,"actual distinct commercial walls and stopped metal tread geometry on the original physical flight");
+                        if(parcel.below==null)Require(chunk.facade.Exists(t=>t.name.StartsWith("MallCanopy."))&&chunk.facade.Exists(t=>t.name.StartsWith("MallExteriorWindow."))&&chunk.props.Exists(p=>p.o.kind==Fixture.Door&&p.model.name=="MallPublicDoor.0")&&
+                            chunk.deck.GetComponent<Renderer>().sharedMaterial.name=="MallGarageDeck","actual commercial exterior, glazed entrance, and textured parking deck");
+
                         Require(chunk.models.FindAll(t=>t.name.StartsWith("MallDisplayPanel.")).Count==4&&chunk.mallDisplays.Count>=4&&
                             chunk.models.Exists(t=>t.name.StartsWith("MallDisplayBust")),"actual framed original retail displays and distinct featureless clothing forms");
                         if(parcel.below==null)
@@ -7241,6 +7246,7 @@ namespace Greywood
                 yield return Visit(461,-3.7f,3,"Classroom");
                 yield return Visit(62,-3,4,"Control");
                 yield return Visit(462,0,-1.4f,"Prison");
+                yield return Visit(63,0,-g.ByKey(63).d-2.3f,"MallExterior");
                 yield return Visit(63,1,-2.1f,"Mall");
                 yield return Visit(463,3,4,"Retail");
                 var receiving=g.ByKey(Parcel.Mall+400).items.Find(o=>MallAppearance.Receiving(o));bool approached=false;

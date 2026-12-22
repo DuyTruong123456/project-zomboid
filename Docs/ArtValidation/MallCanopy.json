@@ -1,0 +1,110 @@
+{
+  "asset": "MallCanopy",
+  "units": "metres",
+  "dims": [
+    6.0,
+    1.7519999742507935,
+    0.3799999952316284
+  ],
+  "minimum": [
+    -3.0,
+    -0.8759999871253967,
+    0.0
+  ],
+  "maximum": [
+    3.0,
+    0.8759999871253967,
+    0.3799999952316284
+  ],
+  "triangles": 1188,
+  "triangle_budget": 1700,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallSteel",
+    "MallStone"
+  ],
+  "parts": [
+    {
+      "name": "Broad metallic canopy slab",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Curved-facing commercial fascia",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Rear structure return",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Canopy capped end",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Canopy capped end.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Mounting bracket",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Mounting bracket.001",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Mounting bracket.002",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Soffit rib",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Soffit rib.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Soffit rib.002",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "29b896a67ce41147261b898f8fa678af942cd005f1445aa98a235b621a150559",
+  "fbx_bytes": 38220
+}

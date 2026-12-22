@@ -50,7 +50,9 @@ namespace Greywood
             if(school){slab.name="Willow original yard slab";slab.GetComponent<MeshRenderer>().sharedMaterial=art.WillowYardFinish(0);}
             if(garage)
             {
+                slab.GetComponent<MeshRenderer>().sharedMaterial=art.MallGarageFinish(false);
                 c.deck=Part(0,3.15f,4,15,.34f,8,0x65635d);
+                c.deck.GetComponent<MeshRenderer>().sharedMaterial=art.MallGarageFinish(true);
                 foreach(int s in new[]{-1,1})
                 {
                     var car=Rent("covered_car",origin+new Vector3(s*5,.01f,4),s>0?0:180,.94f);
@@ -198,7 +200,7 @@ namespace Greywood
             if(!upper)
             {
                 Sign(school?"WILLOW   ACADEMY":jail?"BLACKRIDGE   /   INTAKE":"G A L L E R I A",0,3.36f,-h.d-.18f,6,false);
-                if(!school){Block(0,2.68f,-h.d-.85f,6,.15f,1.76f,accent,false,false);
+                if(jail){Block(0,2.68f,-h.d-.85f,6,.15f,1.76f,accent,false,false);
                     for(int i=-2;i<=2;i++)Block(i,2.57f,-h.d-1.51f,.69f,.046f,.11f,0xffdb92,true,false);}
             }
             // A separate interior surface keeps the roof cutaway and room masks intact.

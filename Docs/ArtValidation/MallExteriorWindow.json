@@ -1,0 +1,252 @@
+{
+  "asset": "MallExteriorWindow",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3050000071525574,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1525000035762787,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1525000035762787,
+    2.700000047683716
+  ],
+  "triangles": 3348,
+  "triangle_budget": 3500,
+  "materials": [
+    "MallCladding",
+    "MallGlass",
+    "MallLaminate",
+    "MallPlaster",
+    "MallSteel",
+    "MallStone"
+  ],
+  "parts": [
+    {
+      "name": "Architectural composite cladding",
+      "triangles": 108,
+      "materials": [
+        "MallCladding"
+      ]
+    },
+    {
+      "name": "Interior plaster finish",
+      "triangles": 108,
+      "materials": [
+        "MallPlaster"
+      ]
+    },
+    {
+      "name": "Architectural composite cladding.001",
+      "triangles": 108,
+      "materials": [
+        "MallCladding"
+      ]
+    },
+    {
+      "name": "Interior plaster finish.001",
+      "triangles": 108,
+      "materials": [
+        "MallPlaster"
+      ]
+    },
+    {
+      "name": "Architectural composite cladding.002",
+      "triangles": 108,
+      "materials": [
+        "MallCladding"
+      ]
+    },
+    {
+      "name": "Interior plaster finish.002",
+      "triangles": 108,
+      "materials": [
+        "MallPlaster"
+      ]
+    },
+    {
+      "name": "Architectural composite cladding.003",
+      "triangles": 108,
+      "materials": [
+        "MallCladding"
+      ]
+    },
+    {
+      "name": "Interior plaster finish.003",
+      "triangles": 108,
+      "materials": [
+        "MallPlaster"
+      ]
+    },
+    {
+      "name": "Architectural composite cladding.004",
+      "triangles": 108,
+      "materials": [
+        "MallCladding"
+      ]
+    },
+    {
+      "name": "Interior plaster finish.004",
+      "triangles": 108,
+      "materials": [
+        "MallPlaster"
+      ]
+    },
+    {
+      "name": "Continuous horizontal glazing rail",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Continuous horizontal glazing rail.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion.003",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Muted glazed curtain panel",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Muted glazed curtain panel.001",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Muted glazed curtain panel.002",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Continuous horizontal glazing rail.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Continuous horizontal glazing rail.003",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion.004",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion.005",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion.006",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical curtain mullion.007",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Muted glazed curtain panel.003",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Muted glazed curtain panel.004",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Muted glazed curtain panel.005",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Stone commercial plinth",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Dark horizontal commercial accent",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Interior wall base",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3cbda71dc91aa7227772223d1ed66362b52a70939a5e84c32428be691a1ebe4f",
+  "fbx_bytes": 76620
+}

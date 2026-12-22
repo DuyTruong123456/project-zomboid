@@ -1,0 +1,90 @@
+{
+  "asset": "MallExteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3050000071525574,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1525000035762787,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1525000035762787,
+    2.700000047683716
+  ],
+  "triangles": 864,
+  "triangle_budget": 1500,
+  "materials": [
+    "MallCladding",
+    "MallDark",
+    "MallLaminate",
+    "MallPlaster",
+    "MallStone"
+  ],
+  "parts": [
+    {
+      "name": "Architectural composite cladding",
+      "triangles": 108,
+      "materials": [
+        "MallCladding"
+      ]
+    },
+    {
+      "name": "Interior plaster finish",
+      "triangles": 108,
+      "materials": [
+        "MallPlaster"
+      ]
+    },
+    {
+      "name": "Stone commercial plinth",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Dark horizontal commercial accent",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Interior wall base",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Cladding expansion joint",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Cladding expansion joint.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Cladding expansion joint.002",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "d12003f78d9e73aebc6c7a8419dae0a34fa1b884cd369cc14bc6da0da8d2aadb",
+  "fbx_bytes": 34236
+}

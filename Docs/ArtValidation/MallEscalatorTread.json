@@ -1,0 +1,123 @@
+{
+  "asset": "MallEscalatorTread",
+  "units": "metres",
+  "dims": [
+    1.434999942779541,
+    1.0,
+    0.22949999570846558
+  ],
+  "minimum": [
+    -0.7174999713897705,
+    -0.5,
+    0.0
+  ],
+  "maximum": [
+    0.7174999713897705,
+    0.5,
+    0.22949999570846558
+  ],
+  "triangles": 1404,
+  "triangle_budget": 1700,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Stopped escalator step metal casting",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.002",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.003",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.004",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.005",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.006",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.007",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.008",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.009",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Fitted non-slip longitudinal groove.010",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Contrast tread nosing",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "529cf18748ce447313a3653fb8df10700bae3bdd0ed31421a5fa10adb832b8d0",
+  "fbx_bytes": 39500
+}

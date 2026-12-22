@@ -15,6 +15,7 @@ namespace Greywood
         public Mesh CivilianSeam(CivilianWear style)=>civilianSeamMeshes[(int)style]??=CivilianWearMesh.Build(style);
         public Material CivilianCloth=>Surface("Pack",0);
         public Material CollectorHardware=>Surface("Pipe",0);
+        public Material MallGarageFinish(bool deck)=>Surface(deck?"MallGarageDeck":"MallGarageAsphalt",0);
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material FireFloorFinish(bool upper)=>Surface(upper?"FireTrainingFloor":"FireServiceFloor",0);
         public Material CinemaFloorFinish(bool booth)=>Surface(booth?"CinemaBoothFloor":"CinemaAuditoriumFloor",0);
@@ -140,6 +141,12 @@ namespace Greywood
                 case "MallForm":map=null;color=0xb4aa93;gloss=.19f;break;
                 case "MallFabricOchre":map="mall_fabric";color=0x98633c;gloss=.08f;break;
                 case "MallFabricMoss":map="mall_fabric";color=0x657a5b;gloss=.08f;break;
+                case "MallCladding":map="rusty_painted_metal";color=0xbcc5bf;gloss=.29f;break;
+                case "MallStone":map="concrete_pavement_02";color=0xadb5af;gloss=.17f;break;
+                case "MallPlaster":map="plastered_wall_02";color=0xd4dad0;gloss=.16f;break;
+                case "MallGarageAsphalt":map="worn_asphalt";color=0xa4a39c;gloss=.16f;break;
+                case "MallGarageDeck":map="concrete_pavement_02";color=0xb8b3a7;gloss=.13f;break;
+                case "MallRubber":map=null;color=0x252c2c;gloss=.12f;break;
                 case "MallLaminate":map=null;color=0x617f7d;gloss=.34f;break;
                 case "MallSteel":map=null;color=0x858e89;gloss=.44f;metal=.55f;break;
                 case "MallDark":map=null;color=0x29383a;gloss=.19f;break;
@@ -350,6 +357,7 @@ namespace Greywood
             {
                 var repeat=Vector2.one*4f;mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }
+            if(key is "MallGarageAsphalt" or "MallGarageDeck"){var repeat=new Vector2(6,3.2f);mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);}
             if(key=="WillowYard"&&variant==0)
             {
                 var repeat=new Vector2(4.8f,2.56f);

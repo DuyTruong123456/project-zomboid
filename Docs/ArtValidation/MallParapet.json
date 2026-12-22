@@ -1,0 +1,74 @@
+{
+  "asset": "MallParapet",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3100000023841858,
+    0.36899998784065247
+  ],
+  "minimum": [
+    -4.0,
+    -0.1550000011920929,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1550000011920929,
+    0.36899998784065247
+  ],
+  "triangles": 648,
+  "triangle_budget": 1000,
+  "materials": [
+    "MallCladding",
+    "MallDark",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Commercial coping core",
+      "triangles": 108,
+      "materials": [
+        "MallCladding"
+      ]
+    },
+    {
+      "name": "Metal coping",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Coping seam",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Coping seam.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Coping seam.002",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Coping seam.003",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "15d9859837e4ca7d21f50e5e1853c0c4c940c1c743307ba6fda1d131b29fe8a4",
+  "fbx_bytes": 27292
+}

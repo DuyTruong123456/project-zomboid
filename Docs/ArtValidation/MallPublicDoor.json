@@ -1,0 +1,95 @@
+{
+  "asset": "MallPublicDoor",
+  "units": "metres",
+  "dims": [
+    1.7999999523162842,
+    0.17800000309944153,
+    2.0999999046325684
+  ],
+  "minimum": [
+    -0.8999999761581421,
+    -0.08900000154972076,
+    0.0
+  ],
+  "maximum": [
+    0.8999999761581421,
+    0.08900000154972076,
+    2.0999999046325684
+  ],
+  "triangles": 972,
+  "triangle_budget": 1300,
+  "materials": [
+    "MallDark",
+    "MallGlass",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Glazed entrance bottom rail",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Glazed entrance upper rail",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Entrance upright glazed frame",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Entrance upright glazed frame.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Entrance upright glazed frame.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Muted public entrance glazing",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Muted public entrance glazing.001",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Long ordinary door pull",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Long ordinary door pull.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "bb4c9c3d67e9821654cc691eceb885d485eb07997ad845aac11d5637d8b164f8",
+  "fbx_bytes": 34076
+}

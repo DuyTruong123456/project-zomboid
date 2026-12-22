@@ -1,0 +1,67 @@
+{
+  "asset": "MallInteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2460000067949295,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.12300000339746475,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.12300000339746475,
+    2.700000047683716
+  ],
+  "triangles": 540,
+  "triangle_budget": 900,
+  "materials": [
+    "MallLaminate",
+    "MallPlaster",
+    "MallStone"
+  ],
+  "parts": [
+    {
+      "name": "Smooth public-area wall core",
+      "triangles": 108,
+      "materials": [
+        "MallPlaster"
+      ]
+    },
+    {
+      "name": "Resilient stone base",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Continuous retail wall trim",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Resilient stone base.001",
+      "triangles": 108,
+      "materials": [
+        "MallStone"
+      ]
+    },
+    {
+      "name": "Continuous retail wall trim.001",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "82f41c1ca85ece89afa94168f768534fa8eed3d5b1b5bb7f66d9ead4c34a88f9",
+  "fbx_bytes": 26108
+}
