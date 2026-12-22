@@ -505,7 +505,7 @@ namespace Greywood
                     for(int j=0;j<mats.Length;j++)
                         if(mats[j].name=="CinemaLens"){p.cinemaLens=rr;p.cinemaLensIndex=j;}
                 }
-            if(name is "Cupboard" or "Chiller" or "Range" or "ResidenceRange" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
+            if(name is "Cupboard" or "Chiller" or "ResidenceChiller" or "Range" or "ResidenceRange" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);

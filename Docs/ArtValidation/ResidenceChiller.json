@@ -1,0 +1,250 @@
+{
+  "asset": "ResidenceChiller",
+  "units": "metres",
+  "dims": [
+    0.9000000357627869,
+    0.6499999761581421,
+    1.850000023841858
+  ],
+  "minimum": [
+    -0.45000001788139343,
+    -0.32499998807907104,
+    0.0
+  ],
+  "maximum": [
+    0.45000001788139343,
+    0.32499998807907104,
+    1.850000023841858
+  ],
+  "triangles": 3300,
+  "triangle_budget": 6000,
+  "materials": [
+    "ResidenceApplianceEnamel",
+    "ResidenceApplianceTrim",
+    "ResidenceChillerBin",
+    "ResidenceChillerLiner"
+  ],
+  "parts": [
+    {
+      "name": "Rounded enamel side",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Wipeable interior side liner",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Rounded enamel side.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Wipeable interior side liner.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Enamel insulated back",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Inner rear lining",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Lower kick plinth",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rounded cabinet top",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Interior base shelf",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Interior ceiling",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Interior shelf",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Pressed shelf front lip",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Interior shelf.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Pressed shelf front lip.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Interior shelf.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Pressed shelf front lip.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Interior shelf.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Pressed shelf front lip.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Freezer compartment divider",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Produce bin base",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Produce bin front",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Produce bin recessed grip",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Produce bin base.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Produce bin front.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Produce bin recessed grip.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Blank thermostat housing",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Thermostat knob",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Low foot",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Low foot.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Low foot.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Low foot.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "ecc41398389201e6d90e6b28c0b4f8c1d6c49e939731c46eb29af529e0e113fb",
+  "fbx_bytes": 75276
+}

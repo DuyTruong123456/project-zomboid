@@ -259,6 +259,8 @@ namespace Greywood
                 case "ResidenceApplianceSteel":map=null;color=0x858b89;gloss=.32f;metal=.51f;break;
                 case "ResidenceApplianceTrim":map=null;color=0x303434;gloss=.12f;break;
                 case "ResidenceApplianceGlass":map=null;color=0x26363a;gloss=.57f;break;
+                case "ResidenceChillerLiner":map=null;color=0xd0d3c6;gloss=.28f;break;
+                case "ResidenceChillerBin":map=null;color=0x8eaaa3;gloss=.30f;break;
                 case "Enamel": map="plastered_wall_02"; color=0xe6deca;break;
                 case "Door": map="wood_plank_wall"; color=0xe49257;break;
                 case "Trim": map="wood_planks_dirt"; color=0x584438;break;

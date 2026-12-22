@@ -15,7 +15,7 @@ namespace Greywood
             Need(fresh.EnableResidentialIdentity()&&repeated.EnableResidentialIdentity(),"new games opt into current version");
             Need(!fresh.EnableResidentialIdentity(),"do not apply twice");
             var variants=new HashSet<int>();var plans=new HashSet<Plan>();var finishes=new HashSet<ResidenceFinish>();
-            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0;
+            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0,chillers=0;
             foreach(var root in legacy.parcels)foreach(var old in new[]{root,root.above})
             {
                 if(old==null)continue;var a=fresh.ByKey(old.id);var b=repeated.ByKey(old.id);
@@ -33,6 +33,15 @@ namespace Greywood
                             Need(f.label==null&&ResidentialIdentity.LayoutEligible(a)&&ResidentialIdentity.FurnitureModel(f,"Range")=="ResidenceRange"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a),"actual ordinary cooker uses unique finish and same fixture "+f.id);
                         }
                         else Need(ResidentialIdentity.FurnitureModel(f,"Range")=="Range","protected cooker art unchanged");
+                    }
+                    if(f.kind==Fixture.Fridge)
+                    {
+                        if(ResidentialIdentity.DetailedChiller(f))
+                        {
+                            chillers++;
+                            Need(f.label==null&&ResidentialIdentity.LayoutEligible(a)&&ResidentialIdentity.FurnitureModel(f,"Chiller")=="ResidenceChiller"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a),"actual ordinary fridge uses palette and same stock "+f.id);
+                        }
+                        else Need(ResidentialIdentity.FurnitureModel(f,"Chiller")=="Chiller","protected refrigerator retained");
                     }
                     if(!Close(f.x,prev.x)||!Close(f.z,prev.z)||f.yaw!=prev.yaw)changed=true;
                 }
@@ -96,6 +105,8 @@ namespace Greywood
             Need(art>=70&&variants.Count==6&&finishes.Count==8,"complete county floor/palette variation");
             Need(cookers>=20,"actual ordinary cooker coverage");
             Console.WriteLine("Detailed residence cookers: "+cookers+" existing fixtures, original stock and geometry unchanged");
+            Need(chillers>=20,"actual ordinary refrigerator coverage");
+            Console.WriteLine("Detailed residence refrigerators: "+chillers+" existing fixtures, original resources and dimensions unchanged");
             // Mirror the exact native capture approach selection in pure
             // model checks so all six screenshot cases are navigably valid.
             foreach(int id in new[]{23,21,46,19,172,593})

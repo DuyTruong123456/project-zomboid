@@ -1,0 +1,223 @@
+{
+  "asset": "ResidenceChillerDoor",
+  "units": "metres",
+  "dims": [
+    0.8899999856948853,
+    0.24949999898672104,
+    1.850000023841858
+  ],
+  "minimum": [
+    -0.4449999928474426,
+    -0.12474999576807022,
+    0.0
+  ],
+  "maximum": [
+    0.4449999928474426,
+    0.12475000321865082,
+    1.850000023841858
+  ],
+  "triangles": 2916,
+  "triangle_budget": 5500,
+  "materials": [
+    "ResidenceApplianceEnamel",
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim",
+    "ResidenceChillerBin",
+    "ResidenceChillerLiner"
+  ],
+  "parts": [
+    {
+      "name": "Enamel moving outer skin",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Inner door lining",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Refrigerator section seam",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Handle attachment",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle attachment.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Worn raised handle",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle attachment.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle attachment.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Worn raised handle.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Door shelf base",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket front",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Door pocket end",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket end.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door shelf base.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket front.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Door pocket end.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket end.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door shelf base.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket front.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Door pocket end.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket end.005",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door shelf base.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket front.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerBin"
+      ]
+    },
+    {
+      "name": "Door pocket end.006",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Door pocket end.007",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Gasket strip left",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Gasket strip right",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "270ee48bea1a819470057cbe28d5c53cbc994109202c1f4e34449b38a4c06cb4",
+  "fbx_bytes": 67900
+}
