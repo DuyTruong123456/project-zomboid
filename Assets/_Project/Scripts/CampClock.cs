@@ -107,6 +107,7 @@ namespace Greywood
         }
         void ThreatClock(bool remote)
         {
+            if(BabyMode)return;
             if(TickPhysicalRaid(Current,remote))return;
             if(Current.warning<=0)
             {

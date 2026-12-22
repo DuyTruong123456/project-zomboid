@@ -97,7 +97,7 @@ namespace Greywood
         }
         bool Siege(Vehicle v,Infected e)
         {
-            if(e.prone>0 || !v.Contains(e.x,e.z,.48f) || !Clear(X,Z,e.x,e.z))return false;
+            if(BabyPassive(e)||e.prone>0 || !v.Contains(e.x,e.z,.48f) || !Clear(X,Z,e.x,e.z))return false;
             e.tx=X;e.tz=Z;e.intent=Intent.Hunt;e.memory=4;e.wind=0;
             if(Math.Abs(v.speed)>2 || e.cooldown>0)return true;
             e.cooldown=e.runner?1.05f:1.56f;

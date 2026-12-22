@@ -18,9 +18,10 @@ namespace Greywood
         float custom=1;
         readonly string[] files=new string[4];
         readonly bool[] living=new bool[4];
-        static readonly string[] difficulties={"Normal","Hard","Nightmare","Custom"};
+        static readonly string[] difficulties={"Normal","Hard","Nightmare","Custom","Baby"};
+        static readonly int[] difficultyDisplayOrder={Expedition.BabyDifficulty,0,1,2,3};
         static readonly string[] categories={"Graphics","Audio","Gameplay","Controls","Touch layout","Accessibility"};
-        float Pressure=>levelIndex==3?custom:1+.25f*levelIndex;
+        float Pressure=>levelIndex==Expedition.BabyDifficulty?1:levelIndex==3?custom:1+.25f*levelIndex;
         void RefreshFiles()
         {
             latest=0;var last=System.DateTime.MinValue;
@@ -98,8 +99,13 @@ namespace Greywood
                 Text(x+491,179,366,"Save slot",18,Gold);
                 for(int i=1;i<=3;i++)if(Button(x+491+(i-1)*144,218,135,"0"+i,slot==i,51))slot=i;
                 Text(x,278,896,files[slot],15,Green,40,localize:false);
-                for(int i=0;i<4;i++)if(Button(x+i*232,321,218,difficulties[i],levelIndex==i,42))levelIndex=i;
-                Text(x,366,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
+                for(int i=0;i<difficultyDisplayOrder.Length;i++)
+                {
+                    int choice=difficultyDisplayOrder[i];
+                    if(Button(x+i*184,321,176,difficulties[choice],levelIndex==choice,42))levelIndex=choice;
+                }
+                if(levelIndex==Expedition.BabyDifficulty)Text(x,366,910,"Zombies stand still • no hunger or thirst",17,Green);
+                else Text(x,366,540,Tr("Damage, hunger and thirst")+"    × "+Pressure.ToString("0.00"),18,Green);
                 if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,366,339,33),custom,.6f,1.8f);
                 if(Button(x,405,442,hard?"One life":"Checkpoints",hard,40))hard=!hard;
                 if(Button(x+469,405,445,scareMode?"Scares on":"Scares off",scareMode,40))scareMode=!scareMode;

@@ -274,6 +274,7 @@ namespace Greywood
             if(dt<=0)return;
             foreach(var e in enemies)
             {
+                if(BabyPassive(e)){FreezeBabyInfected(e);continue;}
                 if(!e.stair.Active)continue;
                 if(e.hp<=0){e.stair.Clear();continue;}
                 if(e.stagger>0){e.stagger=Math.Max(0,e.stagger-dt);continue;}

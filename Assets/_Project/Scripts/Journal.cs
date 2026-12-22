@@ -7,7 +7,21 @@ namespace Greywood
     {
         public string callsign="Morgan";
         public float elapsed,pressure=1;
+        // Existing save ordinals 0-3 remain Normal/Hard/Nightmare/Custom.
+        public const int BabyDifficulty=4;
         public int difficulty,tracking,pin=-1;
+        public bool BabyMode=>difficulty==BabyDifficulty;
+        public static bool ValidDifficulty(int value)=>value>=0&&value<=BabyDifficulty;
+        public void MaintainBabyNeeds(){if(BabyMode){hunger=0;thirst=0;}}
+        bool BabyPassive(Infected actor)=>BabyMode&&actor!=null&&!actor.zooHealthy&&!actor.wildDeer;
+        void FreezeBabyInfected(Infected actor)
+        {
+            if(!BabyPassive(actor)||actor.hp<=0)return;
+            actor.intent=Intent.Idle;actor.memory=actor.wind=actor.heardWeight=0;
+            actor.tx=actor.x;actor.tz=actor.z;actor.rushTime=actor.callDelay=actor.breachInterest=actor.breachSwing=0;
+            if(actor.stair.Active)actor.stair.Clear();
+            if(actor.Hidden)actor.injury=Affliction.Normal;
+        }
         public List<string> entries=new();
         public int Stage=>!Kit?0:!Done?1:!rested?2:!transmitted?3:!pump?4:5;
         public bool HasPin=>pin>=0 && pin<marks.Count;

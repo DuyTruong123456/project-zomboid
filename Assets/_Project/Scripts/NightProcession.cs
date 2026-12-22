@@ -45,7 +45,7 @@ namespace Greywood
         public int ProcessionAlive(int route)=>route>=0&&route<NightProcession.Routes.Length?enemies.FindAll(e=>e.hp>0&&NightProcession.Routes[route].Contains(e.id)).Count:0;
         void ProcessionTravel()
         {
-            if(level!=0)return;
+            if(BabyMode||level!=0)return;
             for(int i=0;i<NightProcession.Routes.Length;i++)
             {
                 var route=NightProcession.Routes[i];

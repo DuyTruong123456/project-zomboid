@@ -80,7 +80,7 @@ namespace Greywood
                     !record.data.Contains("\"collected\"") || !record.data.Contains("\"enemies\"")) return null;
                 var g=new Expedition();
                 JsonUtility.FromJsonOverwrite(record.data,g);
-                if(g.entries==null || g.difficulty<0 || g.difficulty>3 || !(g.pressure>=.6f && g.pressure<=1.8f) || g.pistolWear<0 || g.pistolWear>100)return null;
+                if(g.entries==null || !Expedition.ValidDifficulty(g.difficulty) || !(g.pressure>=.6f && g.pressure<=1.8f) || g.pistolWear<0 || g.pistolWear>100)return null;
                 if(!(g.health>0 && g.health<=100 && Math.Abs(g.X)<=County.Edge && Math.Abs(g.Z)<=County.Edge &&
                     g.minutes>=0 && g.minutes<1440 && g.day>0 && g.bag.Valid() && g.locker.Valid()) ||
                     g.collected.Length<6 || g.collected.Length>Site.All.Length || g.enemies.Count>512 || !g.RestoreCounty()) return null;
@@ -92,7 +92,7 @@ namespace Greywood
                     if(e==null || !(Math.Abs(e.x)<=County.Edge && Math.Abs(e.z)<=County.Edge)) return null;
                     e.NormalizeVariant();e.CheckSearchSave();
                 }
-                g.RestoreStartChallenge();g.roamingLayoutCode=g.RoamingLayoutCode;g.RestoreWeather();g.RestoreWounds();g.RestoreMealUpset();g.RestoreThreatStress();g.RestorePlayerMood();g.RestorePlayerSkills();g.RestoreResidentTraining();g.RestoreRelationshipRecords();g.RestoreResidentTrauma();g.RestoreResidentHygiene();g.RestoreMedicalAppeal();g.RestoreForestGoods();g.RestoreHenReport();g.RestoreMaraWard();g.RestoreEliShift();g.RestoreMorganRefuge();g.RestoreIrisDispatch();g.RestoreNoaWaystation();g.RestoreCalderStation();g.RestoreInezRoute();g.RestoreAlderMap();g.RestoreNoaWinter();g.RestoreNoaWild();g.RestoreNoaTrace();g.RestoreEliWeather();g.RestoreEliGrid();g.RestoreEliBackup();g.RestoreCalderMill();g.RestoreCalderWeather();g.RestoreCalderRoad();g.RestoreIrisExit();g.RestoreIrisHandover();g.RestoreIrisReturn();g.RestoreMaraFollow();g.RestoreMaraField();g.RestoreMaraSupply();g.RestoreMorganLunch();g.RestoreMorganReading();g.RestoreMorganGarden();g.RestoreGardenDrought();g.RestoreColdChain();g.RestoreScrap();g.RestoreDuskWatch();g.CameraX=g.X; g.CameraZ=g.Z;
+                g.RestoreStartChallenge();g.roamingLayoutCode=g.RoamingLayoutCode;g.RestoreWeather();g.RestoreWounds();g.RestoreMealUpset();g.RestoreThreatStress();g.RestorePlayerMood();g.RestorePlayerSkills();g.RestoreResidentTraining();g.RestoreRelationshipRecords();g.RestoreResidentTrauma();g.RestoreResidentHygiene();g.RestoreMedicalAppeal();g.RestoreForestGoods();g.RestoreHenReport();g.RestoreMaraWard();g.RestoreEliShift();g.RestoreMorganRefuge();g.RestoreIrisDispatch();g.RestoreNoaWaystation();g.RestoreCalderStation();g.RestoreInezRoute();g.RestoreAlderMap();g.RestoreNoaWinter();g.RestoreNoaWild();g.RestoreNoaTrace();g.RestoreEliWeather();g.RestoreEliGrid();g.RestoreEliBackup();g.RestoreCalderMill();g.RestoreCalderWeather();g.RestoreCalderRoad();g.RestoreIrisExit();g.RestoreIrisHandover();g.RestoreIrisReturn();g.RestoreMaraFollow();g.RestoreMaraField();g.RestoreMaraSupply();g.RestoreMorganLunch();g.RestoreMorganReading();g.RestoreMorganGarden();g.RestoreGardenDrought();g.RestoreColdChain();g.RestoreScrap();g.RestoreDuskWatch();g.MaintainBabyNeeds();g.CameraX=g.X; g.CameraZ=g.Z;
                 return g;
             }
             catch(Exception) { return null; }

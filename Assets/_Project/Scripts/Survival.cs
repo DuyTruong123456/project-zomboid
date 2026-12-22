@@ -276,7 +276,7 @@ namespace Greywood
             float time=Math.Min(amount,mealUpset/MealUpsetDecay);
             float next=Math.Max(0,mealUpset-time*MealUpsetDecay);
             float area=(mealUpset+next)*.5f*time;
-            thirst=Math.Min(100,thirst+area*.003f);
+            if(!BabyMode)thirst=Math.Min(100,thirst+area*.003f);
             fatigue=Math.Min(100,fatigue+area*.001f);
             mealUpset=next;
         }
@@ -307,7 +307,7 @@ namespace Greywood
         }
         void AdvanceSlice(double delta,bool skipping)
         {
-            float stressHealthAtStart=health;
+            MaintainBabyNeeds();float stressHealthAtStart=health;
             ColdStorageClock(delta);VehicleGlassFrostClock(delta);VehicleBodyWeatherClock(delta);
             int henFromDay=day;double henFromMinute=minutes+clockResidual;
             double exact=minutes+clockResidual+delta;
@@ -326,8 +326,12 @@ namespace Greywood
                 }
             Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();HenClock(amount,henFromDay,henFromMinute);ShorelineStationClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);CheckResponseEngine(false);CheckPrisonReview(false);CheckLinhGarden(false);CheckIrisAudit(false);CheckIrisDispatch(false);CheckMarcusWatch();
             MealUpsetClock(amount);
-            hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
-            thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
+            if(!BabyMode)
+            {
+                hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
+                thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);
+            }
+            else MaintainBabyNeeds();
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);
             health=Math.Max(0,health-amount*(bleeding*.14f+(hunger>=100?.08f:0)+(thirst>=100?.15f:0)));
             ThreatStressClock(amount,stressHealthAtStart);

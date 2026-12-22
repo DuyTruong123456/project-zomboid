@@ -73,7 +73,7 @@ namespace Greywood
                     if(woundLoad>=55)
                     {
                         fatigue=Math.Min(100,fatigue+n*(woundLoad-50)*.002f);
-                        thirst=Math.Min(100,thirst+n*.025f);
+                        if(!BabyMode)thirst=Math.Min(100,thirst+n*.025f);
                     }
                     if(woundLoad>=90)
                         health=Math.Max(0,health-n*.025f);
