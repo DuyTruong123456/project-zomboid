@@ -261,6 +261,8 @@ namespace Greywood
                 case "ResidenceApplianceGlass":map=null;color=0x26363a;gloss=.57f;break;
                 case "ResidenceChillerLiner":map=null;color=0xd0d3c6;gloss=.28f;break;
                 case "ResidencePorcelain":map=null;color=0xd6d4c9;gloss=.40f;break;
+                case "ResidenceShowerTile":map=null;color=0xa9afa3;gloss=.30f;break;
+                case "ResidenceShowerCloth":map=null;color=0x84948c;gloss=.05f;break;
                 case "ResidencePorcelainInner":map=null;color=0xa9b4ae;gloss=.34f;break;
                 case "ResidenceChillerBin":map=null;color=0x8eaaa3;gloss=.30f;break;
                 case "ResidenceKitchenCabinet":map="wood_planks_dirt";color=0xa49785;gloss=.17f;break;
@@ -375,6 +377,8 @@ namespace Greywood
                 int style=variant-ResidentialIdentity.PaletteBase;
                 if(key=="ResidenceApplianceEnamel")color=style switch {0=>0xc9c4b0,1=>0x8e9f95,2=>0xbab5ac,3=>0xb1b7bd,4=>0xb6ad91,_=>0x9baca6};
                 else if(key=="ResidenceKitchenCabinet")color=style switch {0=>0xb19f87,1=>0x71867b,2=>0x957b64,3=>0xa8a9a0,4=>0x88735c,_=>0x899b87};
+                else if(key=="ResidenceShowerTile")color=style switch {0=>0xb9b6a0,1=>0x92aca0,2=>0xb7a69e,3=>0x9daeb5,4=>0xc4b99d,_=>0x9faea5};
+                else if(key=="ResidenceShowerCloth")color=style switch {0=>0x768c95,1=>0x82947b,2=>0xa09a86,3=>0x8995a1,4=>0x97867a,_=>0x7b8e83};
                 else if(key=="ResidencePorcelain")color=style switch {0=>0xd7d0b8,1=>0xd1d8cd,2=>0xe2d8cb,3=>0xc8d2d4,4=>0xded6c0,_=>0xcdd9d1};
                 else if(key=="Plaster")
                 {

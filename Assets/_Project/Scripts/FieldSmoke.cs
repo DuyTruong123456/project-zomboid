@@ -4082,6 +4082,19 @@ namespace Greywood
                     }
                     examples++;
                 }
+                // Original fixture and actual usable approach in Linden flat.
+                var showerHouse=upgraded.ByKey(20);var shower=showerHouse.Find(Fixture.Shower);
+                Require(ResidentialIdentity.DetailedShower(shower),"actual Linden domestic shower");
+                upgraded.level=showerHouse.Level;BathWaterChecks.Stand(upgraded,shower);upgraded.enemies.Clear();
+                Present();yield return null;
+                var showerProp=chunks[showerHouse.id].props.Find(p=>p.o==shower);
+                Require(showerProp!=null&&showerProp.model.name.StartsWith("ResidenceShower.")&&showerProp.model.GetComponentsInChildren<Collider>(true).Length==0,
+                    "actual new original recessed shower tray and old physical obstacle retained");
+                var showerMaterials=new System.Collections.Generic.HashSet<string>();
+                foreach(var renderer in showerProp.model.GetComponentsInChildren<MeshRenderer>(true))
+                    foreach(var material in renderer.sharedMaterials)showerMaterials.Add(material.name);
+                Require(System.Linq.Enumerable.Any(showerMaterials,n=>n.StartsWith("ResidenceShowerTile"))&&System.Linq.Enumerable.Any(showerMaterials,n=>n.StartsWith("ResidenceShowerCloth")),"mapped tile and curtain materials");
+                yield return Capture("ResidenceDetailedShower",.12f);
                 prefs.vi=oldLanguage;economy=originalEconomy;
                 Require(examples==6,"all ordinary plan archetypes and upper floor captured");
                 Debug.Log("Residential floor wear smoke PASS: legacy real movement and dismantle; actual versioned floor/fixture variation, supported clutter and stair opening");inRun=false;RequestOrderlyExit();yield break;

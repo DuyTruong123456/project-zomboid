@@ -1,0 +1,407 @@
+{
+  "asset": "ResidenceShower",
+  "units": "metres",
+  "dims": [
+    0.8899999856948853,
+    0.8799999952316284,
+    2.006999969482422
+  ],
+  "minimum": [
+    -0.4449999928474426,
+    -0.4399999976158142,
+    0.0
+  ],
+  "maximum": [
+    0.4449999928474426,
+    0.4399999976158142,
+    2.006999969482422
+  ],
+  "triangles": 4800,
+  "triangle_budget": 6500,
+  "materials": [
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim",
+    "ResidencePorcelain",
+    "ResidencePorcelainInner",
+    "ResidenceShowerCloth",
+    "ResidenceShowerTile"
+  ],
+  "parts": [
+    {
+      "name": "Actual recessed nonslip shower tray",
+      "triangles": 384,
+      "materials": [
+        "ResidencePorcelain",
+        "ResidencePorcelainInner"
+      ]
+    },
+    {
+      "name": "Rear damp grout support",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.005",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.006",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.007",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.008",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.009",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.010",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.011",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.012",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.013",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.014",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.015",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.016",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Individual aged wall tile.017",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerTile"
+      ]
+    },
+    {
+      "name": "Dry drain cover",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain slots",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Drain slots.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Drain slots.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Drain slots.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Riser upright",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Overhead arm",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Shower rose",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dark nozzle face",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle.004",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle.005",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle.006",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped decorative nozzle.007",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dry mixer escutcheon",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Capped control knob",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Capped control knob.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Soap recess",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Old soap dish insert",
+      "triangles": 108,
+      "materials": [
+        "ResidencePorcelain"
+      ]
+    },
+    {
+      "name": "Privacy rail",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Folded dry curtain",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerCloth"
+      ]
+    },
+    {
+      "name": "Fixed curtain hanger",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Folded dry curtain.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerCloth"
+      ]
+    },
+    {
+      "name": "Fixed curtain hanger.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Folded dry curtain.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerCloth"
+      ]
+    },
+    {
+      "name": "Fixed curtain hanger.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Folded dry curtain.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerCloth"
+      ]
+    },
+    {
+      "name": "Fixed curtain hanger.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Folded dry curtain.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceShowerCloth"
+      ]
+    },
+    {
+      "name": "Fixed curtain hanger.004",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "8d631b2af910843c1a803790acef6819040b3e2e59c7cdb39a02a0eb57f4ba77",
+  "fbx_bytes": 103180
+}

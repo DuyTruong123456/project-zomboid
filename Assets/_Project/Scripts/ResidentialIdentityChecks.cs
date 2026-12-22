@@ -15,7 +15,7 @@ namespace Greywood
             Need(fresh.EnableResidentialIdentity()&&repeated.EnableResidentialIdentity(),"new games opt into current version");
             Need(!fresh.EnableResidentialIdentity(),"do not apply twice");
             var variants=new HashSet<int>();var plans=new HashSet<Plan>();var finishes=new HashSet<ResidenceFinish>();
-            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0,chillers=0,sinks=0,toilets=0,baths=0;
+            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0,chillers=0,sinks=0,toilets=0,baths=0,showers=0;
             foreach(var root in legacy.parcels)foreach(var old in new[]{root,root.above})
             {
                 if(old==null)continue;var a=fresh.ByKey(old.id);var b=repeated.ByKey(old.id);
@@ -58,6 +58,18 @@ namespace Greywood
                             toilets++;Need(f.label==null&&ResidentialIdentity.FurnitureModel(f,"Porcelain")=="ResidencePorcelainToilet"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a),"actual ordinary toilet finish retains fixture");
                         }
                         else Need(ResidentialIdentity.FurnitureModel(f,"Porcelain")=="Porcelain","protected institutional toilet retained");
+                    }
+                    if(f.kind==Fixture.Shower)
+                    {
+                        bool eligible=f.label==null&&a.residentialLayout==ResidentialIdentity.Version;
+                        Need(ResidentialIdentity.DetailedShower(f)==eligible,"real eligible ordinary shower only");
+                        if(eligible)
+                        {
+                            showers++;
+                            Need(ResidentialIdentity.FurnitureModel(f,"Shower")=="ResidenceShower"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a)&&
+                                string.Join("|",f.Actions(fresh))==string.Join("|",prev.Actions(legacy)),"same actual shower actions and palette");
+                        }
+                        else Need(ResidentialIdentity.FurnitureModel(f,"Shower")=="Shower","protected shower unchanged");
                     }
                     if(f.kind==Fixture.Bath)
                     {
@@ -172,7 +184,19 @@ namespace Greywood
             var originalChair=legacy.ByKey(23).Find(Fixture.Chair);
             Need(legacy.RestoreCounty()&&legacy.residentialLayoutVersion==0&&originalChair.x==legacy.ByKey(23).Find(Fixture.Chair).x,"legacy default no relocation");
             var invalid=new Expedition{residentialLayoutVersion=2};Need(!invalid.RestoreCounty(),"unknown future version rejects instead of relocating");
-            return updated+" versioned floors, "+mirrored+" mirrored, "+rearranged+" rearranged ("+changedGroups+" accepted real groups), "+protectedCount+
+            Need(showers==29,"all 29 actual ordinary showers");
+            var washRun=new Expedition{scares=false,silence=999,minutes=600,pump=true};
+            Need(washRun.EnableResidentialIdentity(),"fixture wash run has actual ordinary layout");
+            var shower=washRun.ByKey(20).Find(Fixture.Shower);
+            Need(ResidentialIdentity.DetailedShower(shower),"actual Linden household shower");
+            BathWaterChecks.Stand(washRun,shower);washRun.enemies.Clear();
+            washRun.playerGrime=80;int water=washRun.bag.Count(Item.Water);float startWash=washRun.MealNow;
+            washRun.Act(shower,"Wash");
+            Need(washRun.playerGrime<40&&washRun.MealNow-startWash>=5.99f&&washRun.bag.Count(Item.Water)==water,"original wash takes time and removes grime, no drinking water created");
+            washRun.finiteResidentialTaps=true;washRun.playerGrime=80;startWash=washRun.MealNow;
+            washRun.Act(shower,"Wash");
+            Need(washRun.playerGrime==80&&washRun.MealNow==startWash&&washRun.bag.Count(Item.Water)==water,"optional dry house prevents actual wash");
+            return showers+" actual detailed showers, "+updated+" versioned floors, "+mirrored+" mirrored, "+rearranged+" rearranged ("+changedGroups+" accepted real groups), "+protectedCount+
                 " protected original floors, "+art+" differentiated art floors, "+finishes.Count+" finishes, "+variants.Count+" palettes";
         }
     }
