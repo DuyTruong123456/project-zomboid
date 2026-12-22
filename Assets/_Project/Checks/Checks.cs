@@ -17,6 +17,8 @@ namespace Greywood
             WoodlandAmbienceChecks.Run();
             InventorySortChecks.Run();
             ResidentHydrationHabitChecks.Run();
+            ResidentWaterBreakChecks.Hygiene();
+
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();
             InfectedAcousticsChecks.Run();

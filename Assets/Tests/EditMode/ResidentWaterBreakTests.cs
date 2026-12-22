@@ -31,6 +31,23 @@ public sealed class ResidentWaterBreakTests
         }
         finally{File.Delete(path);}
     }
+    [Test] public void ActualGarmentDirtPersistsButLocalWashPlanDoesNotDuplicateWater()
+    {
+        var g=ResidentWaterBreakChecks.HygieneHome(out var p);
+        g.Step(0,0,false,false,false,.05f);Assert.AreEqual(1,p.washState);Assert.AreEqual(4,g.camp.water);
+        string path=Path.Combine(Application.temporaryCachePath,Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            var worker=copy.camp.people[0];Assert.AreEqual(p.clothingGrime,worker.clothingGrime,.001);Assert.Zero(worker.washState);
+            for(int i=0;i<700&&worker.clothingGrime>=40;i++)copy.Step(0,0,false,false,false,.05f);
+            Assert.Less(worker.clothingGrime,20);Assert.AreEqual(3,copy.camp.water);
+            Assert.True(SaveSlots.Write(path,copy));var again=SaveSlots.Read(path);Assert.NotNull(again);
+            for(int i=0;i<120;i++)again.Step(0,0,false,false,false,.05f);
+            Assert.AreEqual(3,again.camp.water);Assert.Less(again.camp.people[0].clothingGrime,20);
+        }
+        finally{File.Delete(path);}
+    }
     [Test] public void VietnameseWaterBreakLabels()
     {
         Assert.AreEqual("Đang đi lấy nước",FieldLocalization.Translate("Going for water",true));

@@ -4019,6 +4019,18 @@ namespace Greywood
                 Require(p.waterBreakState==2&&p.activity=="Drinking water"&&g.camp.water==1&&p.thirst<10&&p.Gap(chest.X,chest.Z)<1.8f,"actual chest arrival and exact one litre");Present();yield return Capture("WorkerAtWaterChest",.12f);
                 Show(ScreenMode.Camp);section=3;member=0;bool old=prefs.vi;prefs.vi=true;yield return Capture("WorkerDrinkingVI",.12f);prefs.vi=old;Show(ScreenMode.Play);
                 for(int i=0;i<180;i++)g.Step(0,0,false,false,false,.05f);Require(p.waterBreakState==0&&p.job==Duty.Farmer&&p.bay==3&&g.camp.water==1,"returns original job without double spend");Present();yield return Capture("WorkerResumesGarden",.12f);
+                g=ResidentWaterBreakChecks.HygieneHome(out p);
+                Enter(g);zoom=4.2f;Present();yield return null;g.Step(0,0,false,false,false,.05f);
+                Require(p.washState==1&&g.camp.water==4,"actual wash route with no premature payment");
+                for(int i=0;i<400&&p.washState!=2;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.washState==2&&p.activity=="Washing clothes"&&g.camp.water==4&&p.clothingGrime>=50,"actual safe wash arrival");
+                g.CameraX=p.x;g.CameraZ=p.z;Present();yield return null;Present();
+                Require(neighbors[0]!=null&&neighbors[0].NeighborGrimeLook>=2&&neighbors[0].ResidentWashingPose&&neighbors[0].WardrobeHandsFree,"actual named survivor's dirty attire and two-hand wash pose");
+                yield return Capture("ResidentWashingActualDirtyClothes",.12f);
+                for(int i=0;i<300&&p.washState!=0;i++)g.Step(0,0,false,false,false,.05f);
+                Require(p.washState==0&&p.clothingGrime<20&&g.camp.water==3,"actual one surplus litre cleans resident without duplicate");
+                Present();yield return null;Require(neighbors[0].NeighborGrimeLook==0&&!neighbors[0].ResidentWashingPose,"actual original clothing palette returns");
+                yield return Capture("ResidentWashedClothes",.12f);
                 Debug.Log("Resident water break smoke PASS: actual path to chest, one finite litre, original job resumed");inRun=false;Application.Quit();yield break;
             }
             if(nutritionTalentSmoke)

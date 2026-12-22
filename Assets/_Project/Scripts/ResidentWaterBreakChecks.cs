@@ -25,8 +25,43 @@ namespace Greywood
             }
             Need(p.waterBreakState==2&&p.activity=="Drinking water","physical arrival drinks");
         }
+        public static Expedition HygieneHome(out Resident p,int water=4)
+        {
+            var g=Worksite();p=g.camp.people[0];p.job=Duty.Rest;p.bay=-1;p.clothingGrime=74;
+            p.hunger=18;p.thirst=24;p.fatigue=10;p.morale=70;p.wait=p.task=0;
+            while(g.locker.Take(Item.Water)){}g.camp.water=water;
+            g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();return g;
+        }
+        public static void Hygiene()
+        {
+            var rain=FootstepSurfaceChecks.At(-90,49,450);var traveler=rain.camp.people[0];
+            Need(rain.Raining,"actual wet weather");
+            rain.enemies.Clear();traveler.joined=traveler.seen=traveler.team=true;traveler.order=Order.Follow;
+            traveler.level=0;traveler.x=rain.X+4;traveler.z=rain.Z;float startX=traveler.x,startZ=traveler.z;
+            for(int i=0;i<180&&traveler.clothingGrime<=.2f;i++)Tick(rain);
+            Need(traveler.clothingGrime>0&&traveler.Gap(startX,startZ)>.1f,"actual accepted wet-ground follower movement soils clothing");
+            var g=HygieneHome(out var p);var sink=g.shelter.Find(Fixture.Sink);float x=p.x,z=p.z;
+            Tick(g);Need(p.washState==1&&g.camp.water==4&&p.clothingGrime==74,"actual local safe wash plan with no early water charge");
+            for(int i=0;i<400&&p.washState!=2;i++)
+            {
+                float oldX=p.x,oldZ=p.z;Tick(g);Need(p.Gap(oldX,oldZ)<.25f&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)),"physical collision-respecting washing route");
+            }
+            Need(p.washState==2&&p.activity=="Washing clothes"&&p.Gap(sink.X,sink.Z)<1.95f&&p.Gap(x,z)>1&&g.camp.water==4,"actual safe reachable sink before paid completion");
+            for(int i=0;i<300&&p.washState!=0;i++)Tick(g);
+            Need(p.washState==0&&p.clothingGrime<20&&g.camp.water==3&&p.job==Duty.Rest,"one surplus water consumed, dirt reduced");
+            for(int i=0;i<100;i++)Tick(g);Need(g.camp.water==3,"no duplicate wash");
+            g=HygieneHome(out p,2);for(int i=0;i<100;i++)Tick(g);
+            Need(p.washState==0&&p.clothingGrime==74&&g.camp.water==2,"drinking reserve protected");
+            g=HygieneHome(out p);Tick(g);Need(p.washState==1,"actual pending wash before command");
+            g.Command(p,Order.Stay);Tick(g);Need(p.washState==0&&p.team&&g.camp.water==4&&p.clothingGrime==74,"explicit field command interrupts before payment");
+            g=HygieneHome(out p);Tick(g);g.X=80;g.Z=60;g.Refresh(true);g.Travel(0);x=p.x;z=p.z;g.Advance(40);
+            Need(p.washState==0&&g.camp.water==4&&p.Gap(x,z)<.01f&&p.clothingGrime==74,"no remote invisible clothes wash or teleport");
+            g=HygieneHome(out p);g.Open=false;Tick(g);Need(p.washState==0&&g.camp.water==4,"closed home refuses inaccessible fixture");
+            Console.WriteLine("Resident clothing hygiene: actual wet movement, physical safe local wash, one surplus litre, original job, protected reserve, remote and command/door guards passed");
+        }
         public static void Run()
         {
+            Hygiene();
             var g=Worksite();var p=g.camp.people[0];var store=g.camp.sites[0];float x=p.x,z=p.z;
             Tick(g);
             Need(p.waterBreakState==1&&p.waterBreakBay==store.bay&&p.activity=="Going for water"&&g.camp.water==2&&p.thirst>=50,

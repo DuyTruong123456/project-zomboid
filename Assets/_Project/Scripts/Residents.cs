@@ -169,6 +169,7 @@ namespace Greywood
             float oldX=p.x,oldZ=p.z;
             if(Free(p.x+dx,p.z) && ResidentHeatStep(p,p.x+dx,p.z) && !(Car?.Contains(p.x+dx,p.z,.44f)??false) && (!formation||FormationStepFree(p,p.x+dx,p.z)))p.x+=dx;
             if(Free(p.x,p.z+dz) && ResidentHeatStep(p,p.x,p.z+dz) && !(Car?.Contains(p.x,p.z+dz,.44f)??false) && (!formation||FormationStepFree(p,p.x,p.z+dz)))p.z+=dz;
+            ResidentClothesContact(p,oldX,oldZ);
             p.repick=p.Gap(oldX,oldZ)<dt*.12f?p.repick+dt:0;
             if(p.repick>1.3f)
             {
@@ -283,6 +284,8 @@ namespace Greywood
         {
             UpdateResidentSocial();
             UpdateWaterBreaks();
+            foreach(var p in camp.people)if(p.washState!=0&&
+                (!p.joined||p.job!=Duty.Rest||p.team||p.escort||p.hp<85||p.bleedRate>0||p.level!=level||p.courier.Active))CancelResidentWash(p);
             BeginCompanionAlert();
             UpdateFormation(dt);
             foreach(var p in camp.people)
@@ -297,7 +300,7 @@ namespace Greywood
                 var home=Base(p.homeId);
                 if(p.escort && level==0 && (p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
                 {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);if(p.id==HikerRescue.Index)HikerArrived();}
-                if(EscapeHeat(p,dt) || Fight(p,dt)){EndCivilianCover(p);EndFollowerBreak(p);continue;}
+                if(EscapeHeat(p,dt) || Fight(p,dt)){EndCivilianCover(p);EndFollowerBreak(p);CancelResidentWash(p);continue;}
                 if(TryCivilianCover(p,home,dt))continue;
                 if(p.courier.Active){CourierLocal(p,dt);continue;}
                 if(TryFollowerBreak(p,dt))continue;

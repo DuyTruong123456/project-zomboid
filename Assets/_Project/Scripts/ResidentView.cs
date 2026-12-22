@@ -103,6 +103,7 @@ namespace Greywood
         float cycle,elapsed,moving,running,duck,fall,flinch;
         public ResidentShelterPose AppliedShelterPose {get;private set;}
         public float ShelterPoseWeight {get;private set;}
+        public bool ResidentWashingPose {get;private set;}
         public float PlayerExhaustionWeight {get;private set;}
         public float PlayerLegLimpWeight {get;private set;}
         Vector3 previous,forward;
@@ -389,12 +390,12 @@ namespace Greywood
         public void Release(){ReleasePlayerDressing();ClearTrauma();if(civilianHeadwearMesh)Object.Destroy(civilianHeadwearMesh);if(civilianEyewearMesh)Object.Destroy(civilianEyewearMesh);if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
         public void Cull(float dt){Hide();AdvanceTrauma(dt,false);}
-        public void Reset() { AppliedShelterPose=default;ShelterPoseWeight=0;PlayerExhaustionWeight=PlayerLegLimpWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);ClearPlayerDressing();ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
+        public void Reset() { ResidentWashingPose=false;AppliedShelterPose=default;ShelterPoseWeight=0;PlayerExhaustionWeight=PlayerLegLimpWeight=0;ResetHealthyBlink();UpdatePlayerWetLook(0);UpdateNeighborGrime(0);ClearPlayerDressing();ClearTrauma();initialized=false; fall=0; duck=0; moving=running=guard=flinch=0;clearance=1; }
         public void Tick(Vector3 pos,float dt,bool crouch,bool dead,float hit,float swing,bool gun,bool chopping,
                          Vector3 look,float bite,Expedition world,float reload=0,ZoneHit zone=ZoneHit.Torso,Resident npc=null,Infected infected=null,bool wardrobePreview=false)
         {
             AppliedPosture=default;
-            AppliedShelterPose=default;
+            AppliedShelterPose=default;ResidentWashingPose=false;
             if(!root.gameObject.activeSelf){root.gameObject.SetActive(true);foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(true);}
             if(hikerDressing)hikerDressing.gameObject.SetActive(npc!=null&&npc.id==HikerRescue.Index&&npc.aided);
             if(fieldDressing)fieldDressing.gameObject.SetActive(npc!=null&&npc.woundDressing>0);
@@ -625,8 +626,10 @@ namespace Greywood
                 return;
             }
             bool working=npc!=null && npc.task>0 && !npc.team && npc.swing<=0 && !dead;
-            bool manual=working && npc.job!=Duty.Builder && npc.job!=Duty.Mechanic;
-            float rhythm=working?npc.task*5.1f:0;
+            bool washing=npc!=null&&npc.washState==2&&npc.activity=="Washing clothes"&&!npc.team&&!dead&&hit<=0&&swing<=0&&speed<.12f;
+            ResidentWashingPose=washing;
+            bool manual=washing||working && npc.job!=Duty.Builder && npc.job!=Duty.Mechanic;
+            float rhythm=washing?elapsed*5.1f:working?npc.task*5.1f:0;
             if(npc!=null && !dead)
             {
                 if(working)
@@ -751,7 +754,7 @@ namespace Greywood
                 for(int i=0;i<2;i++)
                 {
                     float side=i*2-1;
-                    var offset=npc.job switch
+                    var offset=washing?new Vector3(side*.105f+.045f*pulse,-.38f+side*.065f*circle,.34f+side*.075f*pulse):npc.job switch
                     {
                         Duty.Cook=>i==0?new Vector3(-.19f,-.33f,.32f):new Vector3(.05f+circle*.13f,-.29f,.38f+pulse*.11f),
                         Duty.Water=>new Vector3(side*.14f,-.28f+side*.12f*pulse,.36f+.09f*circle),

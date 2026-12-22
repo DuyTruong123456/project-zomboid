@@ -2233,6 +2233,8 @@ namespace Greywood
             ["Clothes are clean enough"]="Quần áo đủ sạch",
             ["Cleaning interrupted"]="Giặt đồ bị gián đoạn",
             ["Clothes cleaned"]="Đã giặt sạch quần áo",
+            ["Seeking wash fixture"]="Đang tìm chỗ giặt",
+            ["Washing clothes"]="Đang giặt quần áo",
             ["Bait cast • 1 stale apple"]="Câu có mồi • 1 táo hỏng",
             ["Baited cast started"]="Đã thả câu có mồi",
             ["Need one stale apple for bait"]="Cần một táo hỏng làm mồi",

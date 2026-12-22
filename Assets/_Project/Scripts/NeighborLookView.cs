@@ -7,6 +7,40 @@ namespace Greywood
         NeighborLook? neighborLook;
         public string NeighborName=>neighborLook?.name;
         public OriginUpperGarment NeighborGarment {get;private set;}
+        readonly List<WetFabricSlot> neighborFabric=new();
+        public int NeighborGrimeLook{get;private set;}
+        public void UpdateNeighborGrime(float grime)
+        {
+            if(neighborLook==null)return;
+            int level=grime<20?0:grime<50?1:grime<80?2:3;
+            if(NeighborGrimeLook==level)return;
+            foreach(var slot in neighborFabric)
+            {
+                if(level==0){slot.renderer.SetPropertyBlock(slot.dry.isEmpty?null:slot.dry,slot.index);continue;}
+                slot.effect.SetColor("_BaseColor",Color.Lerp(slot.tint,new Color(.35f,.28f,.18f,slot.tint.a),level*.085f));
+                slot.effect.SetFloat("_Smoothness",Mathf.Max(.055f,slot.gloss-level*.018f));
+                slot.renderer.SetPropertyBlock(slot.effect,slot.index);
+            }
+            NeighborGrimeLook=level;
+        }
+        void CacheNeighborFabric()
+        {
+            foreach(var renderer in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                var materials=renderer.sharedMaterials;
+                for(int i=0;i<materials.Length;i++)
+                {
+                    var mat=materials[i];if(!mat||!PlayerFabricAppearance.Fabric(mat.name))continue;
+                    var slot=new WetFabricSlot{renderer=renderer,index=i,material=mat,boots=mat.name=="Cloth_boots"};
+                    renderer.GetPropertyBlock(slot.dry,i);renderer.GetPropertyBlock(slot.effect,i);
+                    slot.tint=slot.dry.isEmpty?mat.GetColor("_BaseColor"):slot.dry.GetColor("_BaseColor");
+                    slot.gloss=slot.dry.isEmpty?mat.GetFloat("_Smoothness"):slot.dry.GetFloat("_Smoothness");
+                    neighborFabric.Add(slot);
+                }
+            }
+            NeighborGrimeLook=0;
+        }
+
         void BuildNeighborLook(ArtLibrary art,Dictionary<string,Transform> bones,int id)
         {
             if(!NeighborAppearance.TryGet(id,out var look))return;
@@ -37,6 +71,7 @@ namespace Greywood
                     renderer.SetPropertyBlock(block,i);
                 }
             }
+            CacheNeighborFabric();
         }
     }
 }

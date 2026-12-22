@@ -18,11 +18,12 @@ namespace Greywood
         }
         void DutyStep(Resident p,float dt,bool remote)
         {
-            if(p.courier.Active)return;
-            if(p.salvageLoad>0){CrewScavenge(p,dt,remote);return;}
-            if(RecoverResident(p,dt,remote)){CancelWaterBreak(p);return;}
-            if(MaintainGrid(p,dt,remote)||MaintainMercyClinic(p,dt,remote)){CancelWaterBreak(p);return;}
-            if(TryWaterBreak(p,dt,remote))return;
+            if(p.courier.Active){CancelResidentWash(p);return;}
+            if(p.salvageLoad>0){CancelResidentWash(p);CrewScavenge(p,dt,remote);return;}
+            if(RecoverResident(p,dt,remote)){CancelWaterBreak(p);CancelResidentWash(p);return;}
+            if(MaintainGrid(p,dt,remote)||MaintainMercyClinic(p,dt,remote)){CancelWaterBreak(p);CancelResidentWash(p);return;}
+            if(TryWaterBreak(p,dt,remote)){CancelResidentWash(p);return;}
+            if(TryResidentWash(p,dt,remote))return;
             if(p.job==Duty.Scavenger){CrewScavenge(p,dt,remote);return;}
             if(p.job==Duty.Guard)
             {
