@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 namespace Greywood
 {
     public sealed partial class Expedition
@@ -97,6 +98,147 @@ namespace Greywood
             if(noaWinterStatus==NoaWinterFiled&&(noaWinterSurveyAt<=0||!Stamp(noaWinterFiledAt)||noaWinterFiledAt<noaWinterSurveyAt))noaWinterStatus=NoaWinterOpen;
             if(noaWinterStatus!=NoaWinterFiled)noaWinterFiledAt=0;
             if(!NoaWinterActive&&tracking==NoaWinterTracking)tracking=0;
+        }
+
+        // Fourth optional original chapter: discover evidence through real
+        // movement after the previous historical report. A finite herd is
+        // never re-created just to make this objective available.
+        public const int NoaWildTracking=38;
+        public float noaWildFirstAt,noaWildFirstX,noaWildFirstZ,noaWildSecondAt,noaWildSecondX,noaWildSecondZ,noaWildFiledAt;
+        bool NoaWildEligible=>NoaWinterEligible&&noaWinterStatus==NoaWinterFiled;
+        public bool NoaWildDiscovered=>NoaWildEligible&&noaWildFirstAt>0;
+        public bool NoaWildActive=>NoaWildDiscovered&&noaWildFiledAt<=0;
+        public bool NoaWildCanFile=>NoaWildActive&&NoaNearNote(NoaRangerNote);
+        public int NoaWildRow=>ColdChainRow+(ColdChainDiscovered?1:0);
+        public int NoaWildObservations=>!NoaWildDiscovered?0:noaWildSecondAt>0?2:1;
+        public string NoaWildLabel=>noaWildFiledAt>0?"Wildlife record filed":"RETURN";
+        public string NoaWildObjective=>NoaWildActive?(NoaWildObservations==1?"Record another hoof trail or return to the ranger notebook":"File the wildlife record at the ranger notebook"):NoaWildLabel;
+        public string NoaWildInstruction=>noaWildFiledAt>0?
+            "Noa filed the locations of real hoof impressions. This is a historical observation, not proof that the herd remains there today.":
+            "The county is not entirely silent. Noa noticed a real hoof impression on the wet or frosted forest ground. Follow any other distinct visible impressions if you can, or return safely to the ranger notebook with what you observed. There is no need to disturb the herd.";
+        void ObserveNoaWildWalk(float ox,float oz)
+        {
+            if(!NoaWildEligible||noaWildFiledAt>0||noaWildSecondAt>0||!NoaOnFoot||inside!=null||!Reedwater.InForest(X,Z))return;
+            float moved=Distance(ox,oz,X,Z);
+            if(moved<.013f||moved>.42f)return;
+            MudTrack best=null;float nearest=1.3f;
+            foreach(var trace in deerTracks)
+            {
+                if(trace==null||trace.life<=0||trace.floor!=0||noaWildFirstAt>0&&Distance(noaWildFirstX,noaWildFirstZ,trace.x,trace.z)<1.8f)continue;
+                float gap=Range(trace.x,trace.z);
+                if(gap<nearest&&VisibleAt(trace.x,trace.z)&&Clear(X,Z,trace.x,trace.z)){best=trace;nearest=gap;}
+            }
+            if(best==null)return;
+            if(noaWildFirstAt<=0)
+            {
+                noaWildFirstAt=MealNow;noaWildFirstX=best.x;noaWildFirstZ=best.z;
+                LogEntry("Noa noticed an actual wild hoof trail");
+            }
+            else
+            {
+                noaWildSecondAt=MealNow;noaWildSecondX=best.x;noaWildSecondZ=best.z;
+                LogEntry("Noa recorded a second distinct hoof trail");
+            }
+        }
+        public string FileNoaWild()
+        {
+            if(noaWildFiledAt>0)return "Wildlife record already filed";
+            if(!NoaWildCanFile)return "Return safely to the ranger notebook";
+            noaWildFiledAt=MealNow;if(tracking==NoaWildTracking)tracking=0;LogEntry(NoaWildLabel);return NoaWildLabel;
+        }
+        public bool TrackNoaWild()
+        {
+            if(!NoaWildActive)return false;tracking=NoaWildTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool NoaWildDestination(out float x,out float z)
+        {
+            x=z=0;if(!NoaWildActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):NoaRangerNote;
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public void RestoreNoaWild()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            bool Site(float x,float z)=>Math.Abs(x)<=County.Edge&&Math.Abs(z)<=County.Edge&&Reedwater.InForest(x,z);
+            if(!NoaWildEligible||!Stamp(noaWildFirstAt)||noaWildFirstAt<noaWinterFiledAt||!Site(noaWildFirstX,noaWildFirstZ))
+            {noaWildFirstAt=noaWildFirstX=noaWildFirstZ=0;}
+            if(noaWildFirstAt<=0||!Stamp(noaWildSecondAt)||noaWildSecondAt<noaWildFirstAt||!Site(noaWildSecondX,noaWildSecondZ)||Distance(noaWildFirstX,noaWildFirstZ,noaWildSecondX,noaWildSecondZ)<1.8f)
+            {noaWildSecondAt=noaWildSecondX=noaWildSecondZ=0;}
+            if(noaWildFirstAt<=0||!Stamp(noaWildFiledAt)||noaWildFiledAt<Math.Max(noaWildFirstAt,noaWildSecondAt))noaWildFiledAt=0;
+            if(!NoaWildActive&&tracking==NoaWildTracking)tracking=0;
+        }
+    }
+    public static class NoaWildChecks
+    {
+        static void Need(bool b,string s){if(!b)throw new Exception("Noa wildlife: "+s);}
+        static Fitting Ranger(Expedition g)=>g.ByKey(Reedwater.Cabin).Find(Fixture.Note);
+        static void Walk(Expedition g,float x,float z)
+        {
+            for(int n=0;n<300&&Expedition.Distance(g.X,g.Z,x,z)>.12f;n++)
+            {
+                float dx=x-g.X,dz=z-g.Z,len=(float)Math.Sqrt(dx*dx+dz*dz),speed=Math.Min(1,len*4);
+                dx=dx/len*speed;dz=dz/len*speed;g.Step((dx+dz)*.707107f,(dz-dx)*.707107f,false,false,false,.05f);
+            }
+            Need(Expedition.Distance(g.X,g.Z,x,z)<.18f,"actual traversable trail approach");
+        }
+        public static void Observe(Expedition g)
+        {
+            Need(g.noaWinterStatus==Expedition.NoaWinterFiled&&!g.NoaWildDiscovered,"fourth chapter remains hidden after previous report until actual observation");
+            g.scares=true;g.health=100;g.fatigue=g.hunger=g.thirst=0;g.Energy=1;g.hungerPerHour=g.thirstPerHour=0;
+            bool rain=false;
+            for(int d=g.day;d<g.day+10&&!rain;d++)
+            {
+                for(int m=d==g.day?(int)g.minutes+30:150;m<1320;m+=30)
+                    if(WeatherCalendar.Raining(d,m,g.CalendarOffset)){g.day=d;g.minutes=m;rain=true;break;}
+            }
+            Need(rain,"actual later rain");
+            g.level=0;g.X=g.CameraX=-124;g.Z=g.CameraZ=73;g.enemies.Clear();g.Refresh(true);g.Travel(0);g.Plant();
+            g.enemies.RemoveAll(e=>!e.wildDeer);
+            Need(g.enemies.Count==3&&g.Raining,"existing finite woodland herd materialized through original travel");g.scares=false;
+            var deer=g.enemies[0];
+            g.X=g.CameraX=deer.x+4;g.Z=g.CameraZ=deer.z;g.Refresh(true);g.Travel(0);
+            g.Noise(g.X,g.Z,28,"rustle");for(int n=0;n<35;n++)g.Think(.05f,false);
+            Need(g.deerTracks.Count>2&&!g.NoaWildDiscovered,"real deer marks alone do not reveal mission remotely");
+            // Keep the actual already-generated evidence from being evicted by
+            // continued deer movement during deterministic walking QA.
+            foreach(var animal in g.enemies)animal.stagger=99;
+            bool approached=false;
+            foreach(var trace in g.deerTracks.OrderByDescending(m=>m.life).ToArray())
+            {
+                for(int i=0;i<24;i++)
+                {
+                    double a=i*Math.PI/12;g.X=g.CameraX=trace.x+1.55f*(float)Math.Cos(a);g.Z=g.CameraZ=trace.z+1.55f*(float)Math.Sin(a);
+                    g.Refresh(true);g.Travel(0);g.Plant();
+                    if(g.inside!=null||!g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.3f)||!g.Clear(g.X,g.Z,trace.x,trace.z,movement:true,padding:.25f))continue;
+                    g.Step(0,0,false,false,false,.05f);Need(!g.NoaWildDiscovered,"standing near a trace never records an observation");
+                    Walk(g,trace.x,trace.z);if(g.NoaWildActive){approached=true;break;}
+                }
+                if(approached)break;
+            }
+            Need(approached&&g.NoaWildObservations>=1&&g.TrackNoaWild(),"actual on-foot observation reveals fourth story");
+            Need(ObjectiveInbox.Build(g).Any(row=>row.Kind==ObjectiveInboxKind.NoaWild&&row.Tracked&&row.Selection==g.NoaWildRow)&&g.Destination(out float x,out float z)&&Expedition.Distance(x,z,Ranger(g).X,Ranger(g).Z)<.01f,"inbox tracks only known ranger notebook");
+            Need(g.FileNoaWild()=="Return safely to the ranger notebook","no remote report");
+            for(int round=0;round<2&&g.NoaWildObservations<2;round++)
+            {
+                foreach(var animal in g.enemies)animal.stagger=0;
+                g.Noise(g.X,g.Z,28,"rustle");for(int n=0;n<35;n++)g.Think(.05f,false);
+                foreach(var animal in g.enemies)animal.stagger=99;
+                foreach(var trace in g.deerTracks.OrderByDescending(m=>m.life).ToArray())
+                {
+                    if(Expedition.Distance(trace.x,trace.z,g.noaWildFirstX,g.noaWildFirstZ)<1.8f)continue;
+                    bool tried=false;
+                    for(int i=0;i<24;i++)
+                    {
+                        double a=i*Math.PI/12;g.X=g.CameraX=trace.x+1.55f*(float)Math.Cos(a);g.Z=g.CameraZ=trace.z+1.55f*(float)Math.Sin(a);
+                        g.Refresh(true);g.Travel(0);g.Plant();
+                        if(g.inside!=null||!g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.3f)||!g.Clear(g.X,g.Z,trace.x,trace.z,movement:true,padding:.25f))continue;
+                        Walk(g,trace.x,trace.z);tried=true;break;
+                    }
+                    if(g.NoaWildObservations==2||tried)break;
+                }
+            }
+            Need(g.NoaWildObservations==2&&Expedition.Distance(g.noaWildFirstX,g.noaWildFirstZ,g.noaWildSecondX,g.noaWildSecondZ)>=1.8f,"second distinct optional real observation");
+
         }
     }
 }

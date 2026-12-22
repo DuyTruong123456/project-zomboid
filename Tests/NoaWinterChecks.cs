@@ -45,6 +45,7 @@ public static class NoaWinterChecks
         Need(g.NoaWinterSurveyed&&!g.NoaWinterCanFile,"physical return still required");
     }
     public static void AtReport(Expedition g)=>Use(g,Ranger(g),"Inspect");
+    public static void WildEvidence(Expedition g)=>NoaWildChecks.Observe(g);
     public static void Run()
     {
         var g=Prepare();var p=Expedition.NoaWinterPosts[0];At(g,p.x+1.25f,p.z);Walk(g,p.x,p.z);Need(g.NoaWinterChecks==0,"summer no credit");
@@ -56,6 +57,10 @@ public static class NoaWinterChecks
         Frost(g);Survey(g);AtReport(g);int pts=g.MissionSkillPoints,xp=g.SkillXP(PlayerSkill.Trailcraft);
         Need(g.FileNoaWinter()=="Winter survey filed"&&g.MissionSkillPoints==pts&&g.SkillXP(PlayerSkill.Trailcraft)==xp&&g.tracking==0,"final historical no rewards");
         g.RestoreNoaWinter();Need(g.noaWinterStatus==Expedition.NoaWinterFiled&&g.FileNoaWinter()=="Winter survey already filed","persist historical no repeat");
+        WildEvidence(g);AtReport(g);pts=g.MissionSkillPoints;xp=g.SkillXP(PlayerSkill.Trailcraft);
+        Need(g.NoaWildCanFile&&g.FileNoaWild()=="Wildlife record filed"&&g.tracking==0&&g.MissionSkillPoints==pts&&g.SkillXP(PlayerSkill.Trailcraft)==xp,"actual optional fourth local report without new currency");
+        g.RestoreNoaWild();Need(g.NoaWildDiscovered&&!g.NoaWildActive&&g.FileNoaWild()=="Wildlife record already filed","historical optional report persists");
+        Console.WriteLine("Noa tracks in the silence: two actual distinct physical hoof trails, local journal tracking, no remote record, no reward and safe ranger filing passed");
         Console.WriteLine("Noa before the thaw: genuine second report, distinct crew reopening, finite cloth and real forest frost, sequential contiguous east trail, safe original ranger report, no extra rewards passed");
     }
 }

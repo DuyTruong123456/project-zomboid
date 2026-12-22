@@ -1573,6 +1573,16 @@ namespace Greywood
                     Require(g.FileNoaWinter()=="Winter survey filed"&&g.MissionSkillPoints==pts&&g.SkillXP(PlayerSkill.Trailcraft)==xp,"no fabricated reward");
                     yield return Capture("NoaWinterSurveyHistorical",.12f);Require(SaveSlots.Write(path,g),"actual finished save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.noaWinterStatus==Expedition.NoaWinterFiled&&copy.FileNoaWinter()=="Winter survey already filed","actual historical terminal restore");
+                    NoaWildChecks.Observe(g);Require(g.NoaWildActive&&g.NoaWildObservations==2,"actual fourth story from distinct physical trail evidence");
+                    Show(ScreenMode.Play);zoom=3.25f;Present();yield return Capture("NoaFourthWildlifeEvidence",.12f);
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.NoaWildRow,"actual automatically discovered fourth Chronicle");
+                    prefs.vi=false;yield return Capture("NoaFourthWildlifeEN",.12f);prefs.vi=true;yield return Capture("NoaFourthWildlifeVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fourth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.NoaWildActive&&copy.NoaWildObservations==2&&copy.tracking==Expedition.NoaWildTracking,"actual active fourth story save");
+                    Use(ranger,"Inspect");Require(g.NoaWildCanFile&&g.FileNoaWild()=="Wildlife record filed","actual local fourth historical record");
+                    yield return Capture("NoaFourthWildlifeFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.NoaWildDiscovered&&!copy.NoaWildActive&&copy.FileNoaWild()=="Wildlife record already filed","actual historical fourth retained without repeat");
+
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Noa winter trail smoke PASS: genuine second report then third, finite world cloth, frost and continuous eastern approaches, EN/VI map/Chronicle, mid-route and final saves");inRun=false;Application.Quit();yield break;
             }
