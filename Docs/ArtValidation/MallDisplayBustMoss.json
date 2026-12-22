@@ -2,21 +2,21 @@
   "asset": "MallDisplayBustMoss",
   "units": "metres",
   "dims": [
-    0.5270000398159027,
+    0.5040000081062317,
     0.27000001072883606,
     1.2705000638961792
   ],
   "minimum": [
-    -0.26350003480911255,
+    -0.25200000405311584,
     -0.13500000536441803,
     0.0
   ],
   "maximum": [
-    0.26350000500679016,
+    0.25200000405311584,
     0.13500000536441803,
     1.2705000638961792
   ],
-  "triangles": 2020,
+  "triangles": 1324,
   "triangle_budget": 3000,
   "materials": [
     "MallDark",
@@ -33,15 +33,15 @@
       ]
     },
     {
-      "name": "Rounded sleeve cap",
-      "triangles": 440,
+      "name": "Attached tapered sleeve",
+      "triangles": 92,
       "materials": [
         "MallFabricMoss"
       ]
     },
     {
-      "name": "Rounded sleeve cap.001",
-      "triangles": 440,
+      "name": "Attached tapered sleeve.001",
+      "triangles": 92,
       "materials": [
         "MallFabricMoss"
       ]
@@ -84,6 +84,6 @@
   ],
   "validation": "PASS",
   "errors": [],
-  "fbx_sha256": "5a34a88c16dff34047f332fc77f470dfceb090f2d2ab425d18b9315c2a91dc2b",
-  "fbx_bytes": 59196
+  "fbx_sha256": "69d506ae382d78018dcb7d611033229a3e19d6156a9c30f03b58d2a31d6e9ca0",
+  "fbx_bytes": 45468
 }

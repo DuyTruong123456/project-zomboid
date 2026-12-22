@@ -138,13 +138,13 @@ namespace Greywood
                 case "MallScreen":map=null;color=0x354b4d;gloss=.54f;glow=new Color(.035f,.09f,.09f);break;
                 case "MallDisplayLight":map=null;color=0x8c8065;gloss=.28f;glow=new Color(.18f,.13f,.065f);break;
                 case "MallForm":map=null;color=0xb4aa93;gloss=.19f;break;
-                case "MallFabricOchre":map=null;color=0x98633c;gloss=.08f;break;
-                case "MallFabricMoss":map=null;color=0x657a5b;gloss=.08f;break;
+                case "MallFabricOchre":map="mall_fabric";color=0x98633c;gloss=.08f;break;
+                case "MallFabricMoss":map="mall_fabric";color=0x657a5b;gloss=.08f;break;
                 case "MallLaminate":map=null;color=0x617f7d;gloss=.34f;break;
                 case "MallSteel":map=null;color=0x858e89;gloss=.44f;metal=.55f;break;
                 case "MallDark":map=null;color=0x29383a;gloss=.19f;break;
                 case "MallGlass":map=null;color=0x577c7d;gloss=.72f;break;
-                case "MallBoard":map=null;color=0xa58a64;gloss=.12f;break;
+                case "MallBoard":map="mall_cardboard";color=0xa58a64;gloss=.12f;break;
                 case "MallTape":map=null;color=0xc1b194;gloss=.43f;break;
                 case "MallPaper":map=null;color=0xcbc9b3;gloss=.11f;break;
                 case "SchoolBrick":map="school_brick";color=0xe8d9cf;gloss=.12f;break;
@@ -344,7 +344,7 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
             if(key is "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {

@@ -43,8 +43,26 @@ def body(material_name,other=False):
   for li in face.loop_indices:
    x,y,z=mesh.vertices[mesh.loops[li].vertex_index].co;uv.data[li].uv=(math.atan2(y,x)/math.tau+.5,z)
  o=b.data.objects.new("Molded clothed torso",mesh);b.context.collection.objects.link(o);o.data.materials.append(mat(material_name))
- for x in [-.21,.21]:ellipsoid("Rounded sleeve cap",x,0,.848,.107,.174,.16,material_name)
- C("Featureless neck",0,0,.994,.071,.13,"MallForm").rotation_euler=(0,0,0)
+ for side in [-1,1]:
+  # Tapered, sloped sleeve cuffs overlap the same torso shoulder. The
+  # ends are flat fabric caps rather than detached spherical shoulder balls.
+  sv=[];sf=[];n=16
+  for x,z,ry,rz in [(.168,.872,.091,.082),(.213,.849,.089,.080),(.252,.813,.075,.064)]:
+   for i in range(n):
+    a=math.tau*i/n;sv.append((side*x,ry*math.cos(a),z+rz*math.sin(a)))
+  for j in range(2):
+   for i in range(n):
+    a=j*n+i;c=j*n+(i+1)%n;face=(a,c,c+n,a+n);sf.append(tuple(reversed(face)) if side<0 else face)
+  for end in (tuple(reversed(range(n))),tuple(2*n+i for i in range(n))):
+   sf.append(tuple(reversed(end)) if side<0 else end)
+  sm=b.data.meshes.new("Tapered display sleeve");sm.from_pydata(sv,[],sf);sm.update();su=sm.uv_layers.new()
+  for face in sm.polygons:
+   face.use_smooth=len(face.vertices)==4
+   for li in face.loop_indices:
+    x,y,z=sm.vertices[sm.loops[li].vertex_index].co;su.data[li].uv=(y+.5,z)
+  so=b.data.objects.new("Attached tapered sleeve",sm);b.context.collection.objects.link(so);so.data.materials.append(mat(material_name))
+ neck=C("Featureless neck",0,0,.994,.071,.13,"MallForm");neck.rotation_euler=(0,0,0)
+ for face in neck.data.polygons:face.use_smooth=len(face.vertices)==4
  ellipsoid("Featureless oval display head",0,0,1.144,.162,.153,.253,"MallForm")
  B("Display stand base",0,0,.027,.38,.27,.054,"MallDark",.008)
  B("Display stand upright",0,0,.20,.061,.065,.34,"MallSteel",.008)
@@ -54,5 +72,5 @@ def body(material_name,other=False):
   B("Fitted lower pocket detail",.065,-.101,.62,.11,.018,.09,"MallFabricMoss",.005)
 export("MallDisplayPanel",lambda:centered(display),[(3.46,3.48),(.36,.41),(1.99,2.03)],["MallLaminate","MallSteel","MallDark","MallDisplayLight"],1300)
 export("MallDemoMonitor",lambda:centered(screen),[(.48,.50),(.21,.23),(.48,.50)],["MallDark","MallSteel","MallScreen"],950)
-export("MallDisplayBustOchre",lambda:centered(lambda:body("MallFabricOchre")),[(.50,.54),(.26,.28),(1.26,1.29)],["MallFabricOchre","MallFabricMoss","MallForm","MallSteel","MallDark"],3000)
-export("MallDisplayBustMoss",lambda:centered(lambda:body("MallFabricMoss",True)),[(.50,.54),(.26,.28),(1.26,1.29)],["MallFabricMoss","MallForm","MallSteel","MallDark"],3000)
+export("MallDisplayBustOchre",lambda:centered(lambda:body("MallFabricOchre")),[(.50,.53),(.26,.28),(1.26,1.29)],["MallFabricOchre","MallFabricMoss","MallForm","MallSteel","MallDark"],3000)
+export("MallDisplayBustMoss",lambda:centered(lambda:body("MallFabricMoss",True)),[(.50,.53),(.26,.28),(1.26,1.29)],["MallFabricMoss","MallForm","MallSteel","MallDark"],3000)

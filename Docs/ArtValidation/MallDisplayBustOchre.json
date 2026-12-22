@@ -2,21 +2,21 @@
   "asset": "MallDisplayBustOchre",
   "units": "metres",
   "dims": [
-    0.5270000398159027,
+    0.5040000081062317,
     0.27000001072883606,
     1.2705000638961792
   ],
   "minimum": [
-    -0.26350003480911255,
+    -0.25200000405311584,
     -0.13500000536441803,
     0.0
   ],
   "maximum": [
-    0.26350000500679016,
+    0.25200000405311584,
     0.13500000536441803,
     1.2705000638961792
   ],
-  "triangles": 2020,
+  "triangles": 1324,
   "triangle_budget": 3000,
   "materials": [
     "MallDark",
@@ -34,15 +34,15 @@
       ]
     },
     {
-      "name": "Rounded sleeve cap",
-      "triangles": 440,
+      "name": "Attached tapered sleeve",
+      "triangles": 92,
       "materials": [
         "MallFabricOchre"
       ]
     },
     {
-      "name": "Rounded sleeve cap.001",
-      "triangles": 440,
+      "name": "Attached tapered sleeve.001",
+      "triangles": 92,
       "materials": [
         "MallFabricOchre"
       ]
@@ -85,6 +85,6 @@
   ],
   "validation": "PASS",
   "errors": [],
-  "fbx_sha256": "d623ff79a17d7a9aea302aafaa29111d3b07a3c5b7b8ef1f9092d20d6e3742a6",
-  "fbx_bytes": 60524
+  "fbx_sha256": "21e9173cb49b0db40975d06372dd82e075356db6777abcd4b9cc1ba1633b5830",
+  "fbx_bytes": 46508
 }
