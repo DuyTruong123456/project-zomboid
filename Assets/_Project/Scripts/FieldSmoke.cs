@@ -2790,7 +2790,11 @@ namespace Greywood
                 Present();yield return null;
                 Require(g.HenAtRoost&&!g.henPecking&&GameObject.Find("Hen roost rain cover")!=null,"actual hen shelters inside rendered lean-to");
                 yield return Capture("OrchardHenNightRoost",.12f);
-                OrchardHenChecks.SeasonalRoost();
+                OrchardHenChecks.SeasonalRoost();OrchardHenChecks.Husbandry();
+                Require(g.SkillXP(PlayerSkill.Husbandry)==2,"actual timed care awards independent practice");
+                Show(ScreenMode.Play);yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=true;yield return null;
+                practiceGuideOpen=true;practiceGuideSkill=PlayerSkill.Husbandry;yield return null;yield return Capture("HusbandryPracticeEN",.12f);
+                prefs.vi=true;yield return Capture("HusbandryPracticeVI",.12f);prefs.vi=old;
                 Debug.Log("Orchard hen smoke PASS: actual physical animal, real timed E care and visible resources, finite dated egg and cooking");inRun=false;Application.Quit();yield break;
             }
             if(residentialMainsSmoke)

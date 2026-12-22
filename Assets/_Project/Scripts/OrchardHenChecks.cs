@@ -46,6 +46,25 @@ namespace Greywood
             a.Advance(400);
             Need(a.henEggs==1&&a.henFeed>1030&&a.henWater>=1039&&a.bag.Count(Item.Apple)==apples-1&&a.bag.Count(Item.Water)==water-1,"renewed finite winter care can produce one egg");
         }
+        public static void Husbandry()
+        {
+            var g=At();g.startClimate=(int)ArrivalClimate.Winter;g.hungerPerHour=g.thirstPerHour=0;
+            float rate=g.HenLayingRate;int points=g.SkillPointsAvailable;
+            for(int cycle=0;cycle<2;cycle++)
+            {
+                Stand(g,OrchardHen.FeedTask);g.bag.AddApple(g.MealNow+Expedition.AppleLifetime);Use(g);
+                Need(g.SkillXP(PlayerSkill.Husbandry)==cycle*2+1,"only actual fresh apple earns paid husbandry practice");
+                g.Step(0,0,false,false,true,.05f);
+                Need(g.SkillXP(PlayerSkill.Husbandry)==cycle*2+1&&!g.ForestBusy,"full feed cannot award repeat practice");
+                Stand(g,OrchardHen.WaterTask);g.bag.Add(Item.Water);if(cycle==1)points=g.SkillPointsAvailable;Use(g);
+                Need(g.SkillXP(PlayerSkill.Husbandry)==cycle*2+2,"actual finite bottle earns paid husbandry practice");
+                if(cycle==0)g.Advance(1280);
+            }
+            Need(g.SkillRank(PlayerSkill.Husbandry)==1&&g.HenLayingRate>rate&&g.SkillPointsAvailable==points&&g.henEggs==0,$"practice improves winter laying rate without granting eggs or paid points: rank {g.SkillRank(PlayerSkill.Husbandry)} rate {rate}->{g.HenLayingRate} points {points}->{g.SkillPointsAvailable} eggs {g.henEggs}");
+            g.husbandryExperience=100;g.husbandryToday=100;g.RestorePlayerSkills();
+            Need(g.SkillXP(PlayerSkill.Husbandry)==20&&g.SkillDaily(PlayerSkill.Husbandry)==5&&g.TalentRank(PlayerSkill.Husbandry)==0,"separate bounded legacy-safe practice");
+            g.startClimate=0;g.day=1;Need(g.HenLayingRate==1,"summer no bonus yield");
+        }
         public static void Run()
         {
             var g=At();int apples=g.bag.Count(Item.Apple),water=g.bag.Count(Item.Water),wood=g.bag.Count(Item.Wood);
@@ -90,7 +109,7 @@ namespace Greywood
             var a=At();var b=At();a.henFeed=a.henWater=b.henFeed=b.henWater=1440;
             a.Advance(1210);for(int i=0;i<242;i++)b.Advance(5);
             Need(a.henEggs==b.henEggs&&Math.Abs(a.henProgress-b.henProgress)<.01f&&Math.Abs(a.henWater-b.henWater)<.01f,"time skip and short clocks agree");
-            SeasonalRoost();
+            SeasonalRoost();Husbandry();
             Console.WriteLine("Orchard hen: actual fenced movement, reachable E care, finite apple/water, timed capped eggs, fresh cooked meal, no repeat, cancellation/danger/full pack/restore/time skip passed");
         }
     }

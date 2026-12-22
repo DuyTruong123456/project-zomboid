@@ -63,8 +63,12 @@ namespace Greywood
             new PracticeAction("Repair a damaged vehicle engine with real scrap",1),
             new PracticeAction("Repair another damaged vehicle part with real scrap",1)
         };
+        static readonly PracticeAction[] husbandry={
+            new PracticeAction("Feed the orchard hen with a fresh apple",1),
+            new PracticeAction("Refill the orchard hen's water with a bottle",1)
+        };
         public static IReadOnlyList<PracticeAction> Actions(PlayerSkill skill)=>skill switch
-        {PlayerSkill.Trailcraft=>trailcraft,PlayerSkill.Care=>care,PlayerSkill.Workshop=>workshop,PlayerSkill.Cooking=>cooking,PlayerSkill.Fitness=>fitness,PlayerSkill.Gardening=>gardening,PlayerSkill.Mechanics=>mechanics,_=>Array.Empty<PracticeAction>()};
+        {PlayerSkill.Trailcraft=>trailcraft,PlayerSkill.Care=>care,PlayerSkill.Workshop=>workshop,PlayerSkill.Cooking=>cooking,PlayerSkill.Fitness=>fitness,PlayerSkill.Gardening=>gardening,PlayerSkill.Mechanics=>mechanics,PlayerSkill.Husbandry=>husbandry,_=>Array.Empty<PracticeAction>()};
         public static PracticeProgress Progress(Expedition game,PlayerSkill skill)
         {
             int xp=Math.Max(0,Math.Min(Expedition.SkillExperienceLimit,game.SkillXP(skill)));
@@ -82,11 +86,12 @@ namespace Greywood
             PlayerSkill.Fitness=>"Each practice rank: +3% passive stamina recovery.",
             PlayerSkill.Gardening=>"Each practice rank: save 2 soil points on your own harvest. Yield stays unchanged.",
             PlayerSkill.Mechanics=>"Each practice rank: one minute faster paid vehicle repairs, unchanged parts and condition.",
+            PlayerSkill.Husbandry=>"Each practice rank: reduce the cold-season laying slowdown by up to four percentage points. No free feed or eggs.",
             _=>""
         };
         public static string MasteryUnlock(PlayerSkill skill)=>skill==PlayerSkill.Workshop?
             "Expert mending at a safe table or workshop: one cloth, up to 50 condition, eight minutes.":"";
-        public static string Requirement(PlayerSkill skill)=>skill==PlayerSkill.Mechanics?"Successful scrap repairs only. Battery replacement, fuel, failed or remote work give no XP.":skill==PlayerSkill.Gardening?"Nearby planting and harvest only. Crew work, water and failed actions give no XP.":skill==PlayerSkill.Fitness?"Real sprint movement only. Vehicles, blocked movement, stairs and time skips give no XP.":skill==PlayerSkill.Care?
+        public static string Requirement(PlayerSkill skill)=>skill==PlayerSkill.Husbandry?"Successful paid animal care only. Cooking eggs or interrupted care give no XP.":skill==PlayerSkill.Mechanics?"Successful scrap repairs only. Battery replacement, fuel, failed or remote work give no XP.":skill==PlayerSkill.Gardening?"Nearby planting and harvest only. Crew work, water and failed actions give no XP.":skill==PlayerSkill.Fitness?"Real sprint movement only. Vehicles, blocked movement, stairs and time skips give no XP.":skill==PlayerSkill.Care?
             "Care XP: bleeding, wound ≥12 or health ≤75. No remote or crew treatment XP.":"Failed or interrupted actions give no XP. Repeatable actions must succeed again.";
     }
 }

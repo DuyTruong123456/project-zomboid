@@ -21,7 +21,7 @@ public static class SkillPointChecks
     }
     public static void Specializations()
     {
-        Need(Enum.GetValues(typeof(PlayerSkill)).Length==7&&(int)PlayerSkill.Cooking==3&&(int)PlayerSkill.Fitness==4&&(int)PlayerSkill.Gardening==5&&(int)PlayerSkill.Mechanics==6,"three legacy practice categories and appended cooking/fitness/gardening/mechanics");
+        Need(Enum.GetValues(typeof(PlayerSkill)).Length==8&&(int)PlayerSkill.Cooking==3&&(int)PlayerSkill.Fitness==4&&(int)PlayerSkill.Gardening==5&&(int)PlayerSkill.Mechanics==6&&(int)PlayerSkill.Husbandry==7,"legacy practice categories and appended cooking/fitness/gardening/mechanics/husbandry");
         Need(Enum.GetValues(typeof(TalentPath)).Length==7,"seven paid talent paths");
         Expedition Discover()
         {

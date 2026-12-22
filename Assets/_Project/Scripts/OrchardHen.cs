@@ -26,7 +26,7 @@ namespace Greywood
         [NonSerialized] public float henFacingX=0,henFacingZ=1;
         [NonSerialized] public bool henPecking;
         public float HenLayingRate=>HenRate(day);
-        float HenRate(int d)=>1-.24f*CountySeasons.ColdLoad(CalendarDay(d));
+        float HenRate(int d)=>1-(.24f-.04f*SkillRank(PlayerSkill.Husbandry))*CountySeasons.ColdLoad(CalendarDay(d));
         public bool HenSeeksRoost=>Raining||minutes<330||minutes>=1320;
         public bool HenAtRoost=>Distance(henX,henZ,OrchardHen.RoostX,OrchardHen.RoostZ)<.12f;
         public bool HenCaredFor=>henFeed>0&&henWater>0;
@@ -123,12 +123,12 @@ namespace Greywood
             if(task==OrchardHen.FeedTask)
             {
                 if(henFeed>240||!bag.TakeFreshApple(MealNow)){Tell("Need one fresh apple");return;}
-                henFeed=OrchardHen.DayCare;ObserveHenReportCare();Tell("Fed hen • one day of feed");Sound?.Invoke("rustle",X,Z);return;
+                henFeed=OrchardHen.DayCare;GainHusbandryPractice();ObserveHenReportCare();Tell("Fed hen • one day of feed");Sound?.Invoke("rustle",X,Z);return;
             }
             if(task==OrchardHen.WaterTask)
             {
                 if(henWater>240||!bag.Take(Item.Water)){Tell("Need one water bottle");return;}
-                henWater=OrchardHen.DayCare;ObserveHenReportCare();Tell("Watered hen • one day of water");Sound?.Invoke("pour",X,Z);return;
+                henWater=OrchardHen.DayCare;GainHusbandryPractice();ObserveHenReportCare();Tell("Watered hen • one day of water");Sound?.Invoke("pour",X,Z);return;
             }
             if(henEggs<=0){Tell("Nest empty");return;}
             var after=bag.Copy();
