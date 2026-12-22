@@ -12,6 +12,31 @@ using Object=UnityEngine.Object;
 public sealed class InfectedWearSceneTests
 {
     static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    [UnityTest] public IEnumerator SameWalkerHeadwearFitsActualHeadAndRemainsRenderOnly()
+    {
+        yield return SceneManager.LoadSceneAsync("Greywood");yield return null;
+        var controller=Object.FindFirstObjectByType<GameBootstrapper>();var art=typeof(GameBootstrapper).GetField("art",Private).GetValue(controller);
+        var type=typeof(GameBootstrapper).GetField("survivor",Private).GetValue(controller).GetType();
+        foreach(CivilianHeadwear style in Enum.GetValues(typeof(CivilianHeadwear)))
+        {
+            int id=InfectedAppearance.HeadwearIdFor(1,"Walker",style);Assert.Greater(id,0);
+            var actor=Activator.CreateInstance(type,new object[]{art,1,id,false,false,InfectedVariant.Classic});
+            Assert.AreEqual("Walker",type.GetProperty("VisualModel").GetValue(actor));Assert.AreEqual(style,type.GetProperty("HeadwearStyle").GetValue(actor));
+            var root=(Transform)type.GetField("root",Private).GetValue(actor);
+            var headwear=root.GetComponentsInChildren<MeshFilter>(true).SingleOrDefault(m=>m.name.StartsWith("Civilian headwear / "));
+            if(style==CivilianHeadwear.None)Assert.IsTrue(headwear==null);
+            else
+            {
+                Assert.NotNull(headwear);Assert.AreEqual("head",headwear.transform.parent.name);Assert.IsNull(headwear.GetComponent<Collider>());
+                var mesh=headwear.sharedMesh;var bounds=headwear.GetComponent<Renderer>().bounds;
+                Assert.That(mesh.vertexCount,Is.InRange(60,161));Assert.AreEqual(2,mesh.subMeshCount);
+                Assert.That(bounds.size.x,Is.InRange(.16f,.40f));Assert.That(bounds.size.y,Is.InRange(.04f,.23f));Assert.That(bounds.size.z,Is.InRange(.17f,.48f));
+                Assert.That(bounds.center.y-headwear.transform.parent.position.y,Is.InRange(.015f,.40f));
+            }
+            type.GetMethod("Release").Invoke(actor,null);yield return null;Assert.True(root==null);
+        }
+        LogAssert.NoUnexpectedReceived();
+    }
     [UnityTest] public IEnumerator ActualRigsHaveBoundedRenderOnlyTrimAndIndividualMaterialBlocks()
     {
         yield return SceneManager.LoadSceneAsync("Greywood");yield return null;

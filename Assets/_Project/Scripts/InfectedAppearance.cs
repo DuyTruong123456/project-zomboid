@@ -3,6 +3,7 @@ namespace Greywood
     // The encounter ID and variant are persisted. Never derive attire from the
     // current position, current gait, HP, or random state (migrants retain clothes).
     public enum InfectedAttire { Civilian, Academic, Detention, Retail, Officer, FireCrew, Wilderness, Rain, Worksite, Patient, Listener, Shade, Mire, Authored, Military }
+    public enum CivilianHeadwear { None, KnitCap, WorkCap, ClothBand }
     public enum CivilianWear { MendedPatch, DiagonalStrap, BreastPocket, KnitCollar, TornHem, NameStrip, ShoulderRepair, ZipGuard }
     public enum InfectedFabricPattern { Plain, Stripes, Checks }
     public static class InfectedFabricAppearance
@@ -109,6 +110,16 @@ namespace Greywood
         static readonly int[] Shoes={0x494b46,0x71604e,0x45464e,0x686558,0x594843,0x858075};
         static readonly int[] Inner={0x8a8175,0x596261,0x9c978a,0x77716b,0x525a6b,0x817963,0x6c5f60,0xaaa394};
         static readonly int[] Repair={0x918a76,0x555b59,0x6b6759,0xa29a87,0x786252,0x727d79};
+        static readonly int[] HeadwearColors={0x7d6a56,0x6d8279,0x6b7485,0x9c8b73,0x77555c};
+        public static CivilianHeadwear Headwear(InfectedAttire attire,int id,int kind)
+            =>attire!=InfectedAttire.Civilian||kind is not (1 or 2)||Swatch(id,0x6c7a1d53,4)!=0?CivilianHeadwear.None:(CivilianHeadwear)(1+Swatch(id,0x4a9d0c35,3));
+        public static int HeadwearTint(int id)=>Pick(HeadwearColors,id,0x235a8f13);
+        public static int HeadwearIdFor(int kind,string model,CivilianHeadwear style)
+        {
+            for(int id=100;id<3000;id++)
+                if(InfectedModelAppearance.Desired(kind,id)==model&&Headwear(Attire(id,false,false,InfectedVariant.Classic),id,kind)==style)return id;
+            return -1;
+        }
         public static CivilianWear Wear(int id)=>(CivilianWear)Swatch(id,0x3157da29,8);
         public static int WearIdFor(int kind,string model,CivilianWear wear)
         {

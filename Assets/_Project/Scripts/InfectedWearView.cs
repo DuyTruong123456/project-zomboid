@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -125,6 +126,98 @@ namespace Greywood
                     Trim("Dulled front coat tape",new Vector3(0,.055f,.15f),new Vector3(.32f,.05f,.02f),0xb1a16c);
                     Trim("Dulled back coat tape",new Vector3(0,.055f,-.14f),new Vector3(.32f,.05f,.02f),0xb1a16c);break;
             }
+        }
+        Mesh civilianHeadwearMesh;
+        Transform civilianHeadwear;
+        public CivilianHeadwear HeadwearStyle {get;private set;}
+        public bool HasCivilianHeadwear=>civilianHeadwear!=null;
+        public bool CivilianHeadwearVisible=>civilianHeadwear!=null&&civilianHeadwear.gameObject.activeInHierarchy;
+        void DressCivilianHead(ArtLibrary art,int id)
+        {
+            HeadwearStyle=InfectedAppearance.Headwear(Attire,id,kind);
+            if(HeadwearStyle==CivilianHeadwear.None)return;
+            // Fit to the genuine active skinned hair in its authored rest
+            // pose. Only selected ordinary infected need these small meshes.
+            var hair=new List<Vector3>();var sample=new Mesh();
+            foreach(var r in body.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                if(!r.enabled||!r.gameObject.activeInHierarchy||!r.name.StartsWith("Hair_"))continue;
+                r.BakeMesh(sample);
+                foreach(var v in sample.vertices)hair.Add(r.transform.TransformPoint(v));
+            }
+            Object.Destroy(sample);
+            var center=head.position+Vector3.up*.16f*size;
+            float top=head.position.y+.20f*size,rx=.105f*size,rz=.122f*size;
+            if(hair.Count>0)
+            {
+                float maxY=float.NegativeInfinity;foreach(var v in hair)maxY=Mathf.Max(maxY,v.y);
+                if(maxY>head.position.y+.04f*size&&maxY<head.position.y+.38f*size)
+                {
+                    float loX=float.PositiveInfinity,hiX=float.NegativeInfinity,loZ=float.PositiveInfinity,hiZ=float.NegativeInfinity;
+                    foreach(var v in hair)if(v.y>maxY-.11f*size)
+                    {loX=Mathf.Min(loX,v.x);hiX=Mathf.Max(hiX,v.x);loZ=Mathf.Min(loZ,v.z);hiZ=Mathf.Max(hiZ,v.z);}
+                    center=new Vector3((loX+hiX)*.5f,maxY-.06f*size,(loZ+hiZ)*.5f);top=maxY;
+                    rx=Mathf.Clamp((hiX-loX)*.5f+.012f*size,.10f*size,.155f*size);
+                    rz=Mathf.Clamp((hiZ-loZ)*.5f+.012f*size,.113f*size,.17f*size);
+                }
+            }
+            const int sides=20;
+            var vertices=new List<Vector3>();var uv=new List<Vector2>();var fabric=new List<int>();var trim=new List<int>();
+            void Ring(float y,float a,float b,float dz=0)
+            {
+                for(int n=0;n<sides;n++)
+                {
+                    float angle=n*2*Mathf.PI/sides;
+                    var p=new Vector3(center.x+a*Mathf.Cos(angle),y,center.z+dz+b*Mathf.Sin(angle));
+                    vertices.Add(head.InverseTransformPoint(p));uv.Add(new Vector2(n/(float)sides,(y-top)/(.2f*size)+.5f));
+                }
+            }
+            void Join(int first,int second,List<int> target)
+            {
+                for(int n=0;n<sides;n++)
+                {int a=first+n,b=first+(n+1)%sides,c=second+n,d=second+(n+1)%sides;target.Add(a);target.Add(c);target.Add(b);target.Add(b);target.Add(c);target.Add(d);}
+            }
+            // Worn band, wrap or crown. Rings create a tailored edge rather
+            // than a sphere; the visor is a thin separate curved cloth brim.
+            float bottom=top-.092f*size;
+            if(HeadwearStyle==CivilianHeadwear.ClothBand)
+            {
+                Ring(top-.075f*size,rx*.98f,rz*.98f);Ring(top-.043f*size,rx*1.025f,rz*1.025f);
+                Ring(top-.018f*size,rx,rz);Join(0,sides,trim);Join(sides,2*sides,fabric);
+            }
+            else
+            {
+                Ring(bottom,rx*.92f,rz*.92f);
+                Ring(bottom+.025f*size,rx*1.02f,rz*1.02f);
+                Ring(top+.005f*size,rx*1.01f,rz*1.01f);
+                Ring(top+.033f*size,rx*.84f,rz*.84f);
+                Ring(top+(HeadwearStyle==CivilianHeadwear.KnitCap?.062f:.050f)*size,.007f*size,.007f*size);
+                Join(0,sides,trim);Join(sides,2*sides,fabric);Join(2*sides,3*sides,fabric);Join(3*sides,4*sides,fabric);
+                int crown=vertices.Count;
+                vertices.Add(head.InverseTransformPoint(new Vector3(center.x,top+(HeadwearStyle==CivilianHeadwear.KnitCap?.063f:.051f)*size,center.z)));
+                uv.Add(new Vector2(.5f,.9f));
+                for(int n=0;n<sides;n++){fabric.Add(crown);fabric.Add(4*sides+(n+1)%sides);fabric.Add(4*sides+n);}
+
+                if(HeadwearStyle==CivilianHeadwear.WorkCap)
+                {
+                    int start=vertices.Count;
+                    Ring(bottom-.006f*size,rx*.80f,.077f*size,rz*.85f);
+                    Ring(bottom+.006f*size,rx*.80f,.077f*size,rz*.85f);
+                    Join(start,start+sides,trim);
+                    var c=new Vector3(center.x,bottom+.006f*size,center.z+rz*.85f);
+                    int at=vertices.Count;vertices.Add(head.InverseTransformPoint(c));uv.Add(new Vector2(.5f,.5f));
+                    for(int n=0;n<sides;n++){trim.Add(at);trim.Add(start+sides+(n+1)%sides);trim.Add(start+sides+n);}
+                }
+            }
+            civilianHeadwearMesh=new Mesh{name="Fitted individual civilian "+HeadwearStyle};
+            civilianHeadwearMesh.SetVertices(vertices);civilianHeadwearMesh.SetUVs(0,uv);civilianHeadwearMesh.subMeshCount=2;
+            civilianHeadwearMesh.SetTriangles(fabric,0);civilianHeadwearMesh.SetTriangles(trim,1);civilianHeadwearMesh.RecalculateNormals();civilianHeadwearMesh.RecalculateBounds();
+            var obj=new GameObject("Civilian headwear / "+HeadwearStyle);civilianHeadwear=obj.transform;civilianHeadwear.SetParent(head,false);
+            obj.AddComponent<MeshFilter>().sharedMesh=civilianHeadwearMesh;var draw=obj.AddComponent<MeshRenderer>();
+            draw.sharedMaterials=new[]{art.CivilianCloth,art.CivilianCloth};draw.shadowCastingMode=ShadowCastingMode.Off;
+            var block=new MaterialPropertyBlock();var color=ColorOfWear(InfectedAppearance.HeadwearTint(id));
+            block.SetColor("_BaseColor",color);block.SetFloat("_Smoothness",.05f);draw.SetPropertyBlock(block,0);
+            block.SetColor("_BaseColor",Color.Lerp(color,ColorOfWear(0x383d35),.25f));draw.SetPropertyBlock(block,1);
         }
         static Color ColorOfWear(int hex)=>new Color32((byte)(hex>>16),(byte)(hex>>8),(byte)hex,255);
     }

@@ -554,6 +554,29 @@ namespace Greywood
                     Require(trim&&trim.sharedMesh==art.CivilianSeam(InfectedAppearance.Wear(e.id))&&trim.GetComponent<Collider>()==null,"actual cached woven trim");
                 }
                 yield return Capture("SameWalkerEightWovenRepairs",.18f);
+                g.enemies.Clear();
+                foreach(CivilianHeadwear style in System.Enum.GetValues(typeof(CivilianHeadwear)))
+                {
+                    int id=InfectedAppearance.HeadwearIdFor(1,"Walker",style);bool placed=false;
+                    for(int i=0;i<48&&!placed;i++)
+                    {
+                        float x=g.X+(i%4-1.5f)*1.25f,z=g.Z+1.6f+(i/4)*1.3f;
+                        if(g.Range(x,z)<1.2f||g.obstacles.Exists(q=>q.Overlaps(x,z))||!g.Clear(g.X,g.Z,x,z)||g.enemies.Exists(q=>Expedition.Distance(x,z,q.x,q.z)<1.0f))continue;
+                        g.enemies.Add(new Infected(id,x,z){stagger=120,intent=Intent.Investigate,tx=g.X,tz=g.Z});placed=true;
+                    }
+                    Require(id>0&&placed,"actual road approach for fitted civilian headwear "+style);
+                }
+                Enter(g);zoom=2.85f;g.CameraX=g.X;g.CameraZ=g.Z+1.65f;Present();g.noticeTime=g.eventTime=0;
+                foreach(var e in g.enemies)
+                {
+                    var actor=walkers[g.enemies.IndexOf(e)];var style=InfectedAppearance.Headwear(InfectedAttire.Civilian,e.id,1);
+                    Require(actor!=null&&actor.VisualModel=="Walker"&&actor.HeadwearStyle==style&&actor.HasCivilianHeadwear==(style!=CivilianHeadwear.None)&&e.hp==65,"same actual model, independent fitted civilian headwear");
+                    if(style==CivilianHeadwear.None)continue;
+                    var go=GameObject.Find("Infected "+e.id);var mesh=System.Array.Find(go.GetComponentsInChildren<MeshFilter>(true),m=>m.name.StartsWith("Civilian headwear / "));
+                    Require(mesh&&mesh.transform.parent.name=="head"&&mesh.GetComponent<Collider>()==null&&mesh.GetComponent<Renderer>().bounds.size.x>.16f,"real fitted headwear has actual bounded visible render geometry");
+                }
+                yield return Capture("SameWalkerFittedHeadwear",.18f);
+
                 Debug.Log("Civilian seam smoke PASS: all eight real sewn shapes on same actual Walker body, original stats and one trim");inRun=false;Application.Quit();yield break;
             }
             if(infectedFabricPatternSmoke)
