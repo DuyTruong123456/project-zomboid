@@ -4161,6 +4161,15 @@ namespace Greywood
                         int waterAfter=upgraded.bag.Count(Item.Water);upgraded.Act(toilet,"Inspect");
                         Require(upgraded.notice=="The tank is dry."&&upgraded.bag.Count(Item.Water)==waterAfter,"actual original dry toilet inspection, no invented water");
                         yield return Capture("ResidenceDetailedPorcelainToilet",.12f);
+                        var bed=h.Find(Fixture.Bed);
+                        Require(ResidentialIdentity.DetailedBed(bed),"actual ordinary Oak bed");
+                        BathWaterChecks.Stand(upgraded,bed);upgraded.enemies.Clear();Present();yield return null;
+                        var bedProp=chunks[h.id].props.Find(p=>p.o==bed);
+                        Require(bedProp!=null&&bedProp.model.name.StartsWith("ResidenceSingleBed.")&&
+                            bedProp.model.GetComponentsInChildren<Collider>(true).Length==0&&
+                            bedProp.model.GetComponentsInChildren<MeshRenderer>(true).Length>0&&
+                            bed.Solid&&bed.Actions(upgraded).Contains("Sleep"),"actual fitted single bed retains original rest and collision");
+                        yield return Capture("ResidenceDetailedSingleBed",.12f);
                         var clockFixture=h.Find(Fixture.Clock);
                         Require(clockFixture!=null&&ResidentialIdentity.DetailedClock(clockFixture),"actual ordinary Oak tabletop clock");
                         BathWaterChecks.Stand(upgraded,clockFixture);upgraded.enemies.Clear();

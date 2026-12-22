@@ -39,6 +39,7 @@ namespace Greywood
             return (key*13+((int)h.plan)*7+h.zone*3)%PaletteCount;
         }
         public static int WallVariant(Parcel h)=>PaletteBase+Palette(h);
+        public static bool DetailedBed(Fitting f)=>f?.house!=null&&f.kind==Fixture.Bed&&f.label==null&&LayoutEligible(f.house);
         public static bool DetailedHamper(Fitting f)=>f?.house!=null&&f.kind==Fixture.Laundry&&f.label==null&&LayoutEligible(f.house);
         public static bool DetailedClock(Fitting f)=>f?.house!=null&&f.kind==Fixture.Clock&&f.label==null&&LayoutEligible(f.house);
         // Same in-game clock as Inspect and the HUD; no wall-clock or timer state.
@@ -57,6 +58,7 @@ namespace Greywood
             ? WallVariant(f.house):0;
         public static string FurnitureModel(Fitting f,string original)
         {
+            if(original=="vintage_day_bed"&&DetailedBed(f))return "ResidenceSingleBed";
             if(original=="wooden_crate_01"&&DetailedHamper(f))return "ResidenceHamper";
             if(original=="Timepiece"&&DetailedClock(f))return "ResidenceClock";
             if(original=="Range"&&DetailedRange(f))return "ResidenceRange";

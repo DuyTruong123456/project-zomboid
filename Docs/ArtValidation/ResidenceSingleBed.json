@@ -1,0 +1,231 @@
+{
+  "asset": "ResidenceSingleBed",
+  "units": "metres",
+  "dims": [
+    2.0795000791549683,
+    0.9100000262260437,
+    0.7464999556541443
+  ],
+  "minimum": [
+    -1.0405000448226929,
+    -0.45500001311302185,
+    0.0
+  ],
+  "maximum": [
+    1.0390000343322754,
+    0.45500001311302185,
+    0.7464999556541443
+  ],
+  "triangles": 5032,
+  "triangle_budget": 6000,
+  "materials": [
+    "ResidenceBedFrame",
+    "ResidenceBedLinen",
+    "ResidenceBedQuilt",
+    "ResidenceBedSeam",
+    "ResidenceBedSlat",
+    "ResidenceBedTicking"
+  ],
+  "parts": [
+    {
+      "name": "Solid wood leg and post",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Solid wood leg and post.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Solid wood leg and post.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Solid wood leg and post.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Exposed bed side rail",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Exposed bed side rail.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "End rail",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "End rail.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Wood mattress support slat",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Wood mattress support slat.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Wood mattress support slat.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Wood mattress support slat.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Wood mattress support slat.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Wood mattress support slat.005",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Wood mattress support slat.006",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Headboard lower panel",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Headboard inset field",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSlat"
+      ]
+    },
+    {
+      "name": "Rounded headboard cap",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Footboard raised rail",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedFrame"
+      ]
+    },
+    {
+      "name": "Rounded cloth mattress",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedTicking"
+      ]
+    },
+    {
+      "name": "Bound mattress welt",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedLinen"
+      ]
+    },
+    {
+      "name": "Bound mattress welt.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedLinen"
+      ]
+    },
+    {
+      "name": "Faded fitted bedsheet",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedLinen"
+      ]
+    },
+    {
+      "name": "Continuous stitched quilt",
+      "triangles": 1696,
+      "materials": [
+        "ResidenceBedQuilt"
+      ]
+    },
+    {
+      "name": "Folded turned-down blanket",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedLinen"
+      ]
+    },
+    {
+      "name": "Quilt side binding",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSeam"
+      ]
+    },
+    {
+      "name": "Quilt side binding.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceBedSeam"
+      ]
+    },
+    {
+      "name": "Soft feather pillow",
+      "triangles": 528,
+      "materials": [
+        "ResidenceBedLinen"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e4f9b182b4eab8c5b9d6dc4a19f15fadf8db7e7cdc5ed908f56c61ace37373d2",
+  "fbx_bytes": 109180
+}

@@ -266,6 +266,12 @@ namespace Greywood
                 case "ResidenceWardrobeFabricA":map=null;color=0x65735e;gloss=.05f;break;
                 case "ResidenceWardrobeFabricB":map=null;color=0x827c66;gloss=.05f;break;
                 case "ResidenceWardrobeFabricC":map=null;color=0x697383;gloss=.05f;break;
+                case "ResidenceBedFrame":map="wood_planks_dirt";color=0x725640;gloss=.13f;break;
+                case "ResidenceBedSlat":map="wood_planks_dirt";color=0x977957;gloss=.11f;break;
+                case "ResidenceBedTicking":map="denim_fabric";color=0xb3aa97;gloss=.06f;break;
+                case "ResidenceBedLinen":map="denim_fabric";color=0xc9c1ad;gloss=.05f;break;
+                case "ResidenceBedQuilt":map="denim_fabric";color=0x778779;gloss=.04f;break;
+                case "ResidenceBedSeam":map="denim_fabric";color=0x4f6056;gloss=.04f;break;
                 case "ResidenceHamperFrame":map=null;color=0x6e5740;gloss=.08f;break;
                 case "ResidenceHamperReedA":map=null;color=0xb09a76;gloss=.06f;break;
                 case "ResidenceHamperReedB":map=null;color=0x8d7555;gloss=.07f;break;
@@ -392,6 +398,9 @@ namespace Greywood
                 int style=variant-ResidentialIdentity.PaletteBase;
                 if(key=="ResidenceApplianceEnamel")color=style switch {0=>0xc9c4b0,1=>0x8e9f95,2=>0xbab5ac,3=>0xb1b7bd,4=>0xb6ad91,_=>0x9baca6};
                 else if(key=="ResidenceKitchenCabinet")color=style switch {0=>0xb19f87,1=>0x71867b,2=>0x957b64,3=>0xa8a9a0,4=>0x88735c,_=>0x899b87};
+                else if(key=="ResidenceBedFrame")color=style switch {0=>0x725640,1=>0x666d65,2=>0x88624a,3=>0x95856e,4=>0x5d4935,_=>0x657267};
+                else if(key=="ResidenceBedQuilt")color=style switch {0=>0x778779,1=>0x70849b,2=>0x987263,3=>0xa39480,4=>0x6f7462,_=>0x8b8075};
+                else if(key=="ResidenceBedSeam")color=style switch {0=>0x4f6056,1=>0x485f79,2=>0x6b493c,3=>0x796b58,4=>0x484d40,_=>0x64574c};
                 else if(key=="ResidenceHamperFrame")color=style switch {0=>0x6e5740,1=>0x626458,2=>0x684c39,3=>0x8b7354,4=>0x64533a,_=>0x6a6d62};
                 else if(key=="ResidenceHamperReedA")color=style switch {0=>0xb09a76,1=>0x949b85,2=>0xb28a69,3=>0xc0ad8a,4=>0xb19b6f,_=>0xa9ad98};
                 else if(key=="ResidenceHamperReedB")color=style switch {0=>0x8d7555,1=>0x777e6b,2=>0x907052,3=>0xa28c69,4=>0x907849,_=>0x858b7c};
@@ -460,7 +469,7 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key is "WreckDark" or "WreckSteel"?.27f:key=="WreckRust"?.45f:(key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?.30f:key is "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key is "WreckDark" or "WreckSteel"?.27f:key=="WreckRust"?.45f:(key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?.30f:key is "ResidenceBedTicking" or "ResidenceBedLinen" or "ResidenceBedQuilt" or "ResidenceBedSeam" or "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
             if(key is "BlackridgeCellFloor" or "BlackridgeIntakeFloor" or "FortUtilityFloor" or "FortAidFloor" or "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {
