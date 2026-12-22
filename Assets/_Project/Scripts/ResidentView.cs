@@ -386,6 +386,22 @@ namespace Greywood
         }
         public InfectedPosture VisualPosture=>InfectedPostureAppearance.Profile(Identity);
         public InfectedPosturePose AppliedPosture{get;private set;}
+        public bool TryCombatContact(ZoneHit zone,Vector3 direction,out Vector3 at)
+        {
+            at=Vector3.zero;if(!root||!root.gameObject.activeInHierarchy)return false;
+            int side=Vector3.Dot(root.right,-direction)>=0?1:0;
+            switch(zone)
+            {
+                case ZoneHit.Head:at=head.position;break;
+                case ZoneHit.Arm:at=Vector3.Lerp(arms[side].position,elbows[side].position,.48f);break;
+                case ZoneHit.Leg:at=Vector3.Lerp(thighs[side].position,knees[side].position,.55f);break;
+                default:at=Vector3.Lerp(spine.position,(arms[0].position+arms[1].position)*.5f,.52f);break;
+            }
+            // The actual animated bone provides the point; a small surface
+            // offset toward the contacting direction is render-only.
+            if(direction.sqrMagnitude>.001f)at-=direction.normalized*(zone==ZoneHit.Torso?.12f:.065f)*size;
+            return !float.IsNaN(at.x)&&!float.IsNaN(at.y)&&!float.IsNaN(at.z);
+        }
         public int Type=>kind;
         public void Release(){ReleasePlayerDressing();ClearTrauma();if(civilianHeadwearMesh)Object.Destroy(civilianHeadwearMesh);if(civilianEyewearMesh)Object.Destroy(civilianEyewearMesh);if(root)Object.Destroy(root.gameObject);}
         public void Hide(){if(root.gameObject.activeSelf){foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(false);root.gameObject.SetActive(false);}}
@@ -808,7 +824,18 @@ namespace Greywood
                     Reach(1,Vector3.Lerp(hands[1].position,rightHand,w),right-up);
                 }
             }
-            if(flinch>0)spine.Rotate(forward,Mathf.Clamp(Vector3.Dot(right,new Vector3(world.injuryX,0,world.injuryZ)),-1,1)*flinch*24,Space.World);
+            if(flinch>0)
+            {
+                // Infected recoil follows its own accepted impact impulse,
+                // never the player's old bite direction.
+                var reaction=infected!=null?new Vector3(infected.impulseX,0,infected.impulseZ):new Vector3(world.injuryX,0,world.injuryZ);
+                if(reaction.sqrMagnitude>.001f)
+                {
+                    spine.Rotate(forward,Mathf.Clamp(Vector3.Dot(right,reaction),-1,1)*flinch*24,Space.World);
+                    float pitch=Vector3.Dot(forward,reaction.normalized)*flinch*(infected!=null?15:9);
+                    Pitch(spine,pitch);
+                }
+            }
             if(collapse>0)
             {
                 for(int i=0;i<2;i++)

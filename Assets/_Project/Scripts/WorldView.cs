@@ -89,7 +89,7 @@ namespace Greywood
             foreach(var rig in rigs.Values)foreach(var mesh in rig.meshes)Destroy(mesh);
             Destroy(fabric);Destroy(disc);Destroy(shade);art?.Release();
             weather?.Release();groundMist?.Release();FreeReedwater();
-            FreeBlazeAftermath();FreeApocalypse();FreeBloodTraces();FreeMudTracks();FreeGutterRunoff();sounds?.Release();
+            FreeBlazeAftermath();FreeApocalypse();FreeBloodTraces();FreeCombatImpactVisuals();FreeMudTracks();FreeGutterRunoff();sounds?.Release();
             if(grading) Destroy(grading);
         }
         void Quality()
@@ -243,6 +243,7 @@ namespace Greywood
                 walkers[i].Tick(feet,dt,false,e.hp<=0,Mathf.Max(e.stagger,e.ShadeShield?e.shadeRecoil*.4f:0),0,false,false,dir,
                     lunge,game,0,e.zone,null,e);
             }
+            DrawCombatImpactVisuals(dt);
             foreach(var m in masks)
             {
                 var p=m.position;
