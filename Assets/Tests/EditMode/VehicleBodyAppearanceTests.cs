@@ -14,4 +14,16 @@ public sealed class VehicleBodyAppearanceTests
         Assert.AreEqual(0.18f,VehicleBodyAppearance.BaseLift(2));Assert.AreEqual(.39f,VehicleBodyAppearance.WheelRadius(2));
         Assert.AreEqual(.323f,VehicleBodyAppearance.WheelRadius(0));Assert.AreEqual(0,VehicleBodyAppearance.BaseLift(0));
     }
+    [Test] public void DistinctDamagedProfilesPreserveActualFleet()
+    {
+        var g=new Expedition();var flip=g.fleet[3];var body=flip.parts[(int)CarPart.Body];
+        Assert.True(flip.Ruined&&VehicleWreckAppearance.Underbody(flip));
+        Assert.That(VehicleWreckAppearance.RootLift(flip),Is.InRange(1.1f,1.4f));
+        Assert.That(VehicleWreckAppearance.MissingWheel(flip),Is.InRange(2,3));
+        Assert.AreEqual(1,VehicleWreckAppearance.MissingWheel(g.fleet[2]));
+        Assert.True(VehicleWreckAppearance.IntactTrim(g.fleet[0]));
+        Assert.False(VehicleWreckAppearance.IntactTrim(flip));
+        Assert.AreEqual(body,flip.parts[(int)CarPart.Body]);
+        Assert.AreEqual(WindowLook.Missing,VehicleConditionAppearance.Windows(flip));
+    }
 }

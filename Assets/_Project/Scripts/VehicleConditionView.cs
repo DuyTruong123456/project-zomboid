@@ -150,6 +150,7 @@ namespace Greywood
             if(rig.windowLookInitialized&&next==rig.windowLook)return;
             rig.windowLookInitialized=true;rig.windowLook=next;
             rig.glass.gameObject.SetActive(next!=WindowLook.Missing);
+            if(rig.cabinDetail)rig.cabinDetail.gameObject.SetActive(next==WindowLook.Missing);
             // Preserve the original burnt glass material instead of replacing
             // charred coachwork with normal blue glass every frame.
             rig.glass.GetComponent<Renderer>().sharedMaterial=Enamel(vehicle.wreck==Wreck.Burnt?0x18191b:0x20343b);

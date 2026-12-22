@@ -1,0 +1,124 @@
+{
+  "asset": "OverturnedWreckUnderside",
+  "units": "metres",
+  "dims": [
+    1.5956878066062927,
+    3.7769227027893066,
+    0.23800000548362732
+  ],
+  "minimum": [
+    -0.7899999618530273,
+    -1.8884613513946533,
+    0.0
+  ],
+  "maximum": [
+    0.8056878447532654,
+    1.8884613513946533,
+    0.23800000548362732
+  ],
+  "triangles": 1404,
+  "triangle_budget": 2200,
+  "materials": [
+    "WreckDark",
+    "WreckDust",
+    "WreckRust",
+    "WreckSteel"
+  ],
+  "parts": [
+    {
+      "name": "Dark underfloor plate",
+      "triangles": 108,
+      "materials": [
+        "WreckDark"
+      ]
+    },
+    {
+      "name": "Buckled longitudinal edge",
+      "triangles": 108,
+      "materials": [
+        "WreckRust"
+      ]
+    },
+    {
+      "name": "Buckled longitudinal edge.001",
+      "triangles": 108,
+      "materials": [
+        "WreckRust"
+      ]
+    },
+    {
+      "name": "Scraped underbody cross piece",
+      "triangles": 108,
+      "materials": [
+        "WreckSteel"
+      ]
+    },
+    {
+      "name": "Scraped underbody cross piece.001",
+      "triangles": 108,
+      "materials": [
+        "WreckSteel"
+      ]
+    },
+    {
+      "name": "Scraped underbody cross piece.002",
+      "triangles": 108,
+      "materials": [
+        "WreckSteel"
+      ]
+    },
+    {
+      "name": "Scraped underbody cross piece.003",
+      "triangles": 108,
+      "materials": [
+        "WreckSteel"
+      ]
+    },
+    {
+      "name": "Damaged cover fragment",
+      "triangles": 108,
+      "materials": [
+        "WreckDust"
+      ]
+    },
+    {
+      "name": "Damaged cover fragment.001",
+      "triangles": 108,
+      "materials": [
+        "WreckDust"
+      ]
+    },
+    {
+      "name": "Damaged cover fragment.002",
+      "triangles": 108,
+      "materials": [
+        "WreckDust"
+      ]
+    },
+    {
+      "name": "Crushed irregular central housing",
+      "triangles": 108,
+      "materials": [
+        "WreckSteel"
+      ]
+    },
+    {
+      "name": "Collapsed front trim",
+      "triangles": 108,
+      "materials": [
+        "WreckRust"
+      ]
+    },
+    {
+      "name": "Warped rear trim",
+      "triangles": 108,
+      "materials": [
+        "WreckRust"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e7ca46a46a69511219e2678afbfd2906d6d108ddc7162a6d2f4428648b1f8153",
+  "fbx_bytes": 47500
+}

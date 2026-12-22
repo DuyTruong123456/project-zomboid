@@ -4836,18 +4836,28 @@ namespace Greywood
                 var g=new Expedition{X=5.1f,Z=6,CameraX=5.1f,CameraZ=6,minutes=820,scares=false,silence=999};g.enemies.Clear();g.Refresh(true);
                 var v=g.fleet[0];v.locked=true;g.bag.Add(Item.Parts,3);g.bag.Add(Item.Hammer);g.bag.Add(Item.Cell);Enter(g);zoom=3.9f;
                 Require(g.Service(v,"Force")=="Lock forced • alarm triggered"&&v.parts[(int)CarPart.Windows]==0,"actual finite forced lock changes windows");Present();yield return Capture("VehicleBrokenGlass",.15f);
-                Require(rigs.TryGetValue(v,out var rig)&&rig.windowLook==WindowLook.Missing&&!rig.glass.gameObject.activeSelf&&rig.windowStages[2].gameObject.activeSelf,"actual damaged rig has open glazing and edge remnants");
+                Require(rigs.TryGetValue(v,out var rig)&&rig.windowLook==WindowLook.Missing&&!rig.glass.gameObject.activeSelf&&rig.windowStages[2].gameObject.activeSelf&&rig.cabinDetail&&rig.cabinDetail.gameObject.activeSelf&&rig.exteriorDetail,"actual damaged rig has open glazing and edge remnants");
                 int scrap=g.bag.Count(Item.Parts);
                 Require(g.Service(v,"Fix",(int)CarPart.Windows)=="Windows serviced"&&v.parts[(int)CarPart.Windows]==40,"first actual paid repair");Present();yield return Capture("VehicleCrackedGlass",.15f);
                 Require(rig.windowLook==WindowLook.Hairline&&rig.glass.gameObject.activeSelf&&rig.windowStages[0].gameObject.activeSelf,"real hairline stage");
                 Require(g.Service(v,"Fix",(int)CarPart.Windows)=="Windows serviced"&&v.parts[(int)CarPart.Windows]==80&&g.bag.Count(Item.Parts)==scrap-2,"second finite repair");Present();yield return Capture("VehicleRepairedGlass",.15f);
-                Require(rig.windowLook==WindowLook.Clear&&rig.glass.gameObject.activeSelf&&System.Array.TrueForAll(rig.windowStages,t=>!t.gameObject.activeSelf),"actual clear glass restored");
+                Require(rig.windowLook==WindowLook.Clear&&rig.glass.gameObject.activeSelf&&!rig.cabinDetail.gameObject.activeSelf&&System.Array.TrueForAll(rig.windowStages,t=>!t.gameObject.activeSelf),"actual clear glass restored");
                 v.lights=true;v.parts[(int)CarPart.Battery]=0;Present();yield return null;
                 Require(!rig.front[0].sharedMaterial.IsKeywordEnabled("_EMISSION")&&(!rig.beams||!rig.beams.enabled),"real dead battery no phantom illumination");
                 Require(g.Service(v,"Fix",(int)CarPart.Battery)=="Battery serviced"&&v.parts[(int)CarPart.Battery]>0,"actual paid battery");v.parts[(int)CarPart.Lights]=80;v.lights=true;Present();yield return Capture("VehicleRestoredLights",.15f);
                 Require(rig.front[0].sharedMaterial.IsKeywordEnabled("_EMISSION"),"real powered lamp returns");
                 g.X=g.CameraX=v.x+40;g.Z=g.CameraZ=v.z;g.Refresh(true);g.Travel(0);Present();yield return null;
                 Require(!rigs.ContainsKey(v)&&!rig.root,"actual distant rig cleanup");
+                var flip=g.fleet.Find(car=>car.wreck==Wreck.Overturned);
+                g.X=g.CameraX=flip.AtX(-1.84f,0);g.Z=g.CameraZ=flip.AtZ(-1.84f,0);g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Present();yield return null;
+                Require(rigs.TryGetValue(flip,out var wreckRig)&&wreckRig.undercarriage&&wreckRig.undercarriage.name=="OverturnedWreckUnderside"&&
+                    wreckRig.undercarriage.GetComponentsInChildren<Collider>(true).Length==0&&wreckRig.windowLook==WindowLook.Missing&&!wreckRig.glass.gameObject.activeSelf&&
+                    wreckRig.wheel[VehicleWreckAppearance.MissingWheel(flip)].childCount==0&&
+                    Quaternion.Angle(wreckRig.root.rotation,Quaternion.Euler(0,flip.yaw*Mathf.Rad2Deg,180))<.01f,"actual broken overturned shell, imported underside, missing wheel and original flipped orientation");
+                int savedFuel=flip.trunk.Count(Item.Fuel),savedBody=flip.parts[(int)CarPart.Body];
+                Require(flip.Ruined&&!VehicleConditionAppearance.Powered(flip)&&savedFuel==1&&savedBody==8,"actual authored wreck remains salvage-only with original stock");
+                zoom=3.6f;yield return Capture("ActualOverturnedBrokenCar",.16f);
+                g.X=g.CameraX=flip.AtX(1.84f,0);g.Z=g.CameraZ=flip.AtZ(1.84f,0);g.Refresh(true);g.Travel(0);Present();yield return Capture("ActualOverturnedBrokenCarOtherSide",.16f);
                 Debug.Log("Vehicle condition smoke PASS: actual force/repair, three real glass stages, battery-driven light and streaming cleanup");inRun=false;Application.Quit();yield break;
             }
             if(infectedFocusSmoke)

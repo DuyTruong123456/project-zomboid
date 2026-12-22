@@ -74,6 +74,19 @@ namespace Greywood
         public static void Run()
         {
             GlassFrostChecks();BodyWeatherChecks();LeakChecks();
+            var authored=new Expedition();var overturned=authored.fleet[3];var burnt=authored.fleet[2];var crush=authored.fleet[4];
+            int fuelStock=overturned.trunk.Count(Item.Fuel);float width=overturned.Spec.width,length=overturned.Spec.length;
+            Need(overturned.wreck==Wreck.Overturned&&overturned.Ruined&&VehicleWreckAppearance.Underbody(overturned)&&
+                VehicleWreckAppearance.RootLift(overturned)<1.4f&&VehicleWreckAppearance.RootLift(overturned)>1.1f&&
+                VehicleWreckAppearance.MissingWheel(overturned)>=2&&VehicleWreckAppearance.DoorAngle(overturned,0)>0&&
+                VehicleConditionAppearance.Windows(overturned)==WindowLook.Missing,"distinct and grounded real overturned visual");
+            Need(VehicleWreckAppearance.MissingWheel(burnt)==1&&VehicleWreckAppearance.FrontCrush(crush)>VehicleWreckAppearance.FrontCrush(overturned)&&
+                !VehicleWreckAppearance.Underbody(crush)&&VehicleWreckAppearance.RootLift(crush)==0,"burnt and crushed profiles remain distinct");
+            Need(VehicleWreckAppearance.IntactTrim(authored.fleet[0])&&VehicleWreckAppearance.IntactTrim(authored.fleet[1])&&
+                !VehicleWreckAppearance.IntactTrim(overturned)&&VehicleWreckAppearance.MissingWheel(authored.fleet[0])==-1,"working fleet retains all wheels and distinct trim");
+            Need(overturned.trunk.Count(Item.Fuel)==fuelStock&&overturned.Spec.width==width&&overturned.Spec.length==length&&
+                overturned.parts[(int)CarPart.Body]==8&&!VehicleConditionAppearance.Powered(overturned),"visual helpers never change stock, bounds, or ruined usability");
+            Console.WriteLine("Wreck coachwork: existing overturned, burnt and crushed states give distinct visual profiles; actual fleet resources, physics and working wheels invariant");
             var wipers=Cabin(100);var windshield=wipers.Car;wipers.Ignition();
             Need(windshield.running&&WindshieldWiperAppearance.Sweep(windshield,wipers.Raining,true,false),"actual occupied rainy running vehicle can sweep");
             Need(!WindshieldWiperAppearance.Sweep(windshield,false,true,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,false,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,true,true),"dry/empty/reduced-motion stays parked");

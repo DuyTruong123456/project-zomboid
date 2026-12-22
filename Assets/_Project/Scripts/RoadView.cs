@@ -6,7 +6,7 @@ namespace Greywood
     {
         sealed class CarRig
         {
-            public Transform root,shell,glass,bonnet,boot;
+            public Transform root,shell,glass,bonnet,boot,undercarriage,exteriorDetail,cabinDetail;
             public Transform[] wheel=new Transform[4],door=new Transform[2];
             public Renderer[] front=new Renderer[2],tail=new Renderer[2],reverse=new Renderer[2];
             public readonly List<Mesh> meshes=new();
@@ -69,6 +69,11 @@ namespace Greywood
                     pts.Add(new Vector3(s.w,s.low+r,s.z));pts.Add(new Vector3(s.w,s.high-r,s.z));
                     pts.Add(new Vector3(s.w*.9f,s.high,s.z));pts.Add(new Vector3(-s.w*.9f,s.high,s.z));
                     pts.Add(new Vector3(-s.w,s.high-r,s.z));pts.Add(new Vector3(-s.w,s.low+r,s.z));
+                    if(crush&&s.z>1.25f)
+                    {
+                        float pinch=VehicleWreckAppearance.FrontCrush(car);float factor=(s.z-1.25f)*pinch;
+                        for(int j=n;j<n+8;j++){var p=pts[j];p.z-=factor;p.x*=1-factor*.35f;pts[j]=p;}
+                    }
                     if(n>0)for(int i=0;i<8;i++){int a=n+i,b=n+(i+1)%8;Tri(a-8,b-8,a);Tri(b-8,b,a);}
                 }
                 int last=pts.Count-8;
@@ -76,7 +81,7 @@ namespace Greywood
                 var mesh=new Mesh();mesh.SetVertices(pts);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();rig.meshes.Add(mesh);
                 t.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;t.gameObject.AddComponent<MeshRenderer>().sharedMaterial=Enamel(color);return t;
             }
-            float bed=VehicleBodyAppearance.BaseLift(car.type),roof=suv?1.68f:1.39f,rear=suv?-1.97f:-1.51f,back=suv?-1.73f:-.89f;
+            float bed=VehicleBodyAppearance.BaseLift(car.type),roof=VehicleWreckAppearance.RoofHeight(car),rear=suv?-1.97f:-1.51f,back=suv?-1.73f:-.89f;
             shell.localPosition=Vector3.up*bed;
             Loft(shell,paint,(-2.06f,.78f,.34f,.79f),(-1.84f,.87f,.27f,.88f),(-.8f,.89f,.24f,.87f),(.82f,.89f,.24f,.83f),(1.74f,.86f,.29f,.76f),(2.05f,.76f,.32f,.65f));
             rig.glass=Loft(shell,burn?tire:glass,(rear,.8f,.81f,.89f),(back,.707f,.8f,roof-.04f),(.42f,.69f,.8f,roof-.045f),(1.17f,.78f,.77f,.84f));
@@ -135,7 +140,7 @@ namespace Greywood
             {
                 float sign=i%2*2-1,r=VehicleBodyAppearance.WheelRadius(car.type);
                 var wheel=rig.wheel[i]=Node("Axle",root,.839f*sign,r,i<2?1.28f:-1.28f);
-                if(burn && i==1)continue;
+                if(VehicleWreckAppearance.MissingWheel(car)==i)continue;
                 if(FittedWheelAppearance.Supports(car)){BuildFittedWheel(rig,i,car.type,sign);continue;}
                 Part(wheel,tire,0,0,0,2*r,.119f,2*r,0,true);
                 Part(wheel,burn?trim:steel,.127f*sign,0,0,r*1.28f,.012f,r*1.28f,0,true);
@@ -154,6 +159,42 @@ namespace Greywood
                 rig.glass.localScale=new Vector3(.98f,.7f,.91f);
                 for(int i=0;i<9;i++)Part(shell,i%2==0?tire:trim,(i%3-1)*.43f,.89f,.9f+i*.119f,.33f,.12f,.18f,i*19);
                 if(burn)rig.boot.localRotation=Quaternion.Euler(33,0,0);
+            }
+            if(VehicleWreckAppearance.IntactTrim(car))
+            {
+                var detail=rig.exteriorDetail=Node("Road-ready coachwork details",shell);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    // Small trim stays in the original visual body envelope.
+                    Part(detail,trim,side*.57f,.46f,2.090f,.67f,.10f,.035f).name="Lower bumper intake";
+                    Part(detail,steel,side*.65f,.617f,2.045f,.32f,.018f,.027f).name="Headlamp upper casing";
+                    Part(detail,trim,side*.62f,.55f,-2.077f,.29f,.035f,.030f).name="Rear lamp casing";
+                    Part(detail,0xc3b29a,side*.82f,.464f,-1.43f,.035f,.10f,.28f).name="Rear quarter trim";
+                    Part(detail,trim,side*.882f,.565f,-1.25f,.023f,.026f,.58f).name="Fixed quarter body seam";
+                    Part(detail,trim,side*.87f,.40f,1.35f,.021f,.05f,.35f).name="Front quarter trim";
+                }
+                Part(detail,steel,0,.422f,-2.095f,.56f,.021f,.029f).name="Rear bumper inset";
+                Part(detail,trim,0,.446f,2.095f,.80f,.018f,.025f).name="Front lower grille trim";
+            }
+            // Existing glazing is opaque; expose only the fitted interior
+            // when the existing state actually removes the glass.
+            var cabin=rig.cabinDetail=Node("Exposed ordinary cabin fittings",shell);
+            for(int side=-1;side<=1;side+=2)
+            {
+                Part(cabin,0x4e4b45,side*.34f,.91f,.03f,.49f,.12f,.55f).name="Front seat cushion";
+                Part(cabin,0x5d5b51,side*.34f,1.08f,-.19f,.49f,.35f,.13f,-9).name="Front seat back";
+                Part(cabin,0x4d4c48,side*.34f,.91f,-.79f,.49f,.11f,.36f).name="Rear seat cushion";
+            }
+            Part(cabin,trim,0,.93f,.73f,1.16f,.15f,.24f).name="Dashboard";
+            cabin.gameObject.SetActive(false);
+            if(VehicleWreckAppearance.Underbody(car))
+            {
+                var under=rig.undercarriage=art.Place("OverturnedWreckUnderside",Vector3.zero);
+                under.SetParent(shell,false);under.localPosition=new Vector3(0,.01f,0);
+                // Actual missing wheel leaves a visually exposed, inert wheel mount.
+                int missing=VehicleWreckAppearance.MissingWheel(car);
+                float side=missing%2==0?-1:1,z=missing<2?1.28f:-1.28f;
+                Part(shell,0x5e5144,side*.81f,.27f,z,.14f,.24f,.24f).name="Exposed damaged wheel mount";
             }
             BuildWipers(rig,car);
             BuildWindowCondition(rig,car,rear,back,roof);UpdateWindowCondition(rig,car);UpdateGlassFrost(rig,car);
@@ -196,7 +237,7 @@ namespace Greywood
                 if(game.Range(v.x,v.z)>28)continue;
                 if(!rigs.TryGetValue(v,out var r))rigs[v]=r=Coachwork(v);
                 bool flip=v.wreck==Wreck.Overturned;
-                r.root.SetPositionAndRotation(Footing(v.x,v.z)+Vector3.up*(flip?1.41f:0),Quaternion.Euler(0,v.yaw*Mathf.Rad2Deg,flip?180:0));
+                r.root.SetPositionAndRotation(Footing(v.x,v.z)+Vector3.up*VehicleWreckAppearance.RootLift(v),Quaternion.Euler(0,v.yaw*Mathf.Rad2Deg,flip?180:0));
                 float dent=1-v.parts[6]*.01f;
                 float jolt=v.bump*Mathf.Sin(v.bump*47);
                 r.shell.localRotation=Quaternion.Euler(v.pitch+v.bodyPitch+jolt*5,0,v.roll+v.bodyRoll);
@@ -219,11 +260,11 @@ namespace Greywood
                     var p=r.wheel[i].localPosition;
                     p.y=VehicleBodyAppearance.WheelRadius(v.type)+(v.rise==null?0:v.rise[i]);r.wheel[i].localPosition=p;
                 }
-                for(int i=0;i<4;i++)r.wheel[i].localRotation=Quaternion.Euler(0,i<2?v.steering*24:0,0)*Quaternion.Euler(v.spin,0,0);
+                for(int i=0;i<4;i++)r.wheel[i].localRotation=Quaternion.Euler(0,i<2?v.steering*24:0,0)*Quaternion.Euler(v.spin,0,VehicleWreckAppearance.WheelRoll(v,i));
                 for(int i=0;i<2;i++)
                 {
                     float angle=game.doorCar==v && game.boarding!=0 && (i==0)==(game.doorSide<0)?68*Mathf.Sin(Mathf.PI*Mathf.Abs(game.boarding)/.65f):0;
-                    if(v.wreck==Wreck.Burnt && i==0)angle=46;
+                    if(v.Ruined)angle=VehicleWreckAppearance.DoorAngle(v,i);
                     r.door[i].localRotation=Quaternion.Euler(0,i==0?angle:-angle,0);
                 }
             }

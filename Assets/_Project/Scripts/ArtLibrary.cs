@@ -278,6 +278,10 @@ namespace Greywood
                 case "BlackridgeLinen":map="medical_linen";color=0xc0b39a;gloss=.13f;break;
                 case "BlackridgeLaminate":map="old_wooden_floor_02";color=0xa18a66;gloss=.22f;break;
                 case "BlackridgeRubber":map=null;color=0x303a34;gloss=.14f;break;
+                case "WreckDark":map="rusty_painted_metal";color=0x504e47;gloss=.15f;metal=.22f;break;
+                case "WreckRust":map="rusty_painted_metal";color=0x895b42;gloss=.16f;metal=.18f;break;
+                case "WreckSteel":map="rusty_painted_metal";color=0x77796d;gloss=.24f;metal=.32f;break;
+                case "WreckDust":map="cracked_concrete_02";color=0x736d5c;gloss=.12f;break;
                 case "PublicLightSteel":map=null;color=0x79817d;gloss=.25f;break;
                 case "PublicLightShell":map=null;color=0xb9bbaa;gloss=.28f;break;
                 case "PublicLightDark":map=null;color=0x323d3d;gloss=.18f;break;
