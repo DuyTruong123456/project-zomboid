@@ -3,6 +3,15 @@ using Greywood;
 using NUnit.Framework;
 public sealed class FacadeConditionTests
 {
+    [Test] public void ActualExteriorPaneFrostRequiresClosedIntactGlassAndRealWeather()
+    {
+        var g=new Expedition{day=CountySeasonChecks.FrostDay(),minutes=325};var w=g.ByKey(19).Find(Fixture.Window);
+        Assert.AreEqual(GroundFrost.Heavy,FacadeConditionPlanner.WindowFrost(w,CountyFrostAppearance.Condition(g)));
+        w.state.open=true;Assert.AreEqual(GroundFrost.None,FacadeConditionPlanner.WindowFrost(w,GroundFrost.Heavy));w.state.open=false;
+        w.state.boarded=true;Assert.AreEqual(GroundFrost.None,FacadeConditionPlanner.WindowFrost(w,GroundFrost.Heavy));w.state.boarded=false;
+        w.state.broken=true;Assert.AreEqual(GroundFrost.None,FacadeConditionPlanner.WindowFrost(w,GroundFrost.Heavy));w.state.broken=false;
+        g.minutes=740;Assert.AreEqual(GroundFrost.None,FacadeConditionPlanner.WindowFrost(w,CountyFrostAppearance.Condition(g)));
+    }
     [Test] public void DistrictAndBuildingStoriesStayDistinctAndRespectAuthoredLandmarks()
     {
         var county=County.Generate();var stories=new HashSet<FacadeStory>();

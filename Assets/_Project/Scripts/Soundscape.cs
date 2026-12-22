@@ -12,6 +12,7 @@ namespace Greywood
         readonly int[] infectedPriority=new int[InfectedVocalDirector.MaxLiveVoices];
         readonly InfectedVoice[] infectedPlaying=new InfectedVoice[InfectedVocalDirector.MaxLiveVoices];
         readonly AudioClip[,] infectedClips=new AudioClip[9,3];
+        readonly AudioClip[,] infectedSurfaceClips=new AudioClip[10,3];
         readonly InfectedVocalDirector infectedDirector=new();
         readonly List<InfectedVoice> infectedStarts=new(InfectedVocalDirector.MaxStarts);
         readonly InfectedCaptionState infectedCaption=new();
@@ -19,6 +20,9 @@ namespace Greywood
         public string InfectedCaption=>InfectedCaptions?infectedCaption.Label:"";
         public IReadOnlyList<InfectedVoice> LastInfectedStarts=>infectedStarts;
         public AudioClip InfectedClip(InfectedVocal cue,int take)=>infectedClips[(int)cue,Mathf.Clamp(take,1,3)-1];
+
+        public AudioClip InfectedClip(InfectedVoice cue)=>cue.Cue==InfectedVocal.Shamble&&cue.Ground!=FootGround.Pavement?
+            infectedSurfaceClips[(int)cue.Ground,Mathf.Clamp(cue.Take,1,3)-1]:InfectedClip(cue.Cue,cue.Take);
 
         readonly AudioSource wind,rain,breath,engine,tires,fire,roof,nightLife,hum,dayLife;
         public AmbientMix Ambience{get;private set;}
@@ -62,7 +66,7 @@ namespace Greywood
             Make("stepMud",.21f,65,.83f,6);
             Make("stepWet",.16f,132,.82f,7);
             Make("stepIndoor",.15f,140,.46f,8);
-            Make("stepBoardwalk",.19f,79,.35f,5); Make("splash",.19f,147,.92f,5); Make("gun",.55f,118,.8f,9);
+            Make("stepBoardwalk",.19f,79,.35f,5); Make("splash",.19f,147,.92f,5); MakeInfectedSurfaceClips(); Make("gun",.55f,118,.8f,9);
             Make("rifle",.68f,83,.87f,7);Make("pulse",.94f,360,.38f,3);
             Make("chime",.94f,687,.11f,3.2f);MakeCrowCall();MakeHenCall(false);MakeHenCall(true);
             Make("door",.46f,66,.38f,6); Make("swing",.23f,170,.85f,5); Make("clatter",.52f,410,.79f,6);
@@ -99,6 +103,34 @@ namespace Greywood
                     clip=clips[fallback];
                 }
                 infectedClips[(int)cue,take-1]=clip;
+            }
+        }
+        void MakeInfectedSurfaceClips()
+        {
+            // Keep the original three individual shoe-drag takes. Blend the
+            // actual terrain's sound as a short contact under each take;
+            // same bounded pool, occlusion, gain, pitch and status priority.
+            foreach(FootGround ground in System.Enum.GetValues(typeof(FootGround)))
+            {
+                if(ground==FootGround.Pavement)continue;
+                var contact=clips[FootstepSurfaces.Sound(ground)];
+                float[] surface=new float[contact.samples];contact.GetData(surface,0);
+                for(int take=1;take<=3;take++)
+                {
+                    var source=InfectedClip(InfectedVocal.Shamble,take);
+                    float[] shamble=new float[source.samples];source.GetData(shamble,0);
+                    int count=Mathf.Max(Mathf.CeilToInt(source.length*22050),Mathf.CeilToInt(contact.length*22050));
+                    var mixed=new float[count];
+                    for(int i=0;i<count;i++)
+                    {
+                        int a=(int)(i*source.frequency/22050f),b=(int)(i*contact.frequency/22050f);
+                        float drag=a<shamble.Length?shamble[a]:0,step=b<surface.Length?surface[b]:0;
+                        mixed[i]=Mathf.Clamp(drag*.60f+step*.40f,-1,1);
+                    }
+                    string name="infected_contact_"+ground.ToString().ToLowerInvariant()+"_"+take;
+                    var clip=AudioClip.Create(name,count,1,22050,false);clip.SetData(mixed,0);clips[name]=clip;
+                    infectedSurfaceClips[(int)ground,take-1]=clip;
+                }
             }
         }
         void StopInfectedVoices()
@@ -145,7 +177,7 @@ namespace Greywood
                 if(slot<0)continue;
                 var voice=infectedPool[slot];voice.Stop();infectedPriority[slot]=cue.Priority;infectedPlaying[slot]=cue;
                 voice.transform.position=new Vector3(cue.X,cue.Y,cue.Z);
-                voice.clip=InfectedClip(cue.Cue,cue.Take);voice.pitch=cue.Pitch;
+                voice.clip=InfectedClip(cue);voice.pitch=cue.Pitch;
                 voice.volume=Mathf.Clamp01(Volume*Effects*cue.Gain);
                 voice.spatialBlend=Spatial?.93f:0;
                 voice.Play();infectedStarts.Add(cue);if(InfectedCaptions)infectedCaption.Accepted(cue);

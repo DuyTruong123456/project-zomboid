@@ -19,6 +19,18 @@ public sealed class CountySeasonTests
         }
         finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
     }
+    [Test] public void RealRipeHarvestAgeSurvivesSave()
+    {
+        CountySeasonChecks.HarvestAgeChecks();var g=CountySeasonChecks.RipeGarden(out var plot);g.Advance(2880);
+        string path=System.IO.Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            Assert.AreEqual(plot.ripeMinutes,copy.camp.At(0).ripeMinutes,.001f);Assert.AreEqual(1,copy.camp.At(0).HarvestLoss);
+            copy.Advance(2880);Assert.AreEqual(2,copy.camp.At(0).HarvestLoss);
+        }
+        finally{System.IO.File.Delete(path);}
+    }
     [Test] public void ActualDryWinterFrostClock(){CountySeasonChecks.FrostChecks();}
     [Test] public void DateWeatherAndExposure()=>CountySeasonChecks.Run();
     [Test] public void ActualPlantedGardenSeasonAndGrowthSurviveSaveSlots()

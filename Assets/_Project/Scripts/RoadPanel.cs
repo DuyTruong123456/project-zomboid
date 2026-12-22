@@ -61,6 +61,9 @@ namespace Greywood
                 Panel(new Rect(a+154,b+11,1.82f*v.parts[i],9),Tint(v.parts[i]<30?Red:v.parts[i]<70?Gold:Green));
                 Text(a+357,b,68,v.parts[i]+"%",17);
             }
+            string warning=v.bodyWeatherDamage>0&&!v.Ruined?Tr("Rain-weathered body")+" • "+v.bodyWeatherDamage+"%":"";
+            if(v.FuelLeakPerHour>0)warning+=(warning.Length>0?"    /    ":"")+Tr("Fuel leak")+" • "+v.FuelLeakPerHour.ToString("0.00")+" L/"+Tr("hours");
+            if(warning.Length>0)Text(x,510,880,warning,15,Gold,28,localize:false);
             if(Button(x+204,552,156,v.locked?"Force lock":"Cargo",false,61))
             {
                 if(v.locked)motorNote=game.Service(v,"Force");else{cargo=true;motorNote="";}
@@ -77,12 +80,13 @@ namespace Greywood
             var v=game.Car;if(v==null)return;
             string rainLabel=game.VehicleRainLabel??game.VehicleFrostLabel??game.VehicleGlassFrostLabel;
             bool cabinWeather=rainLabel!=null||game.wetness>=15||game.chill>=35;
-            Panel(new Rect(23,22,385,cabinWeather?188:150),ink);
+            Panel(new Rect(23,22,385,(cabinWeather?188:150)+(v.FuelLeakPerHour>0?35:0)),ink);
             Text(43,34,348,$"{Mathf.Abs(v.speed)*3.6f:0} km/h     {(v.speed<-.1f?"R":v.speed>.1f?"D":"N")}     /     {v.fuel:0.0} L",24,Gold,42);
             Text(43,80,353,$"Engine {v.parts[0]}%    Body {v.parts[6]}%    Glass {v.parts[7]}%",16,v.parts[7]==0?Red:Ivory);
             Text(43,120,349,(v.running?"Running":"Engine off")+"    /    "+(v.lights?"Lights on":"Lights off"),17,v.running?Green:Gold);
             if(cabinWeather)
                 Text(43,150,349,(rainLabel==null?"":Tr(rainLabel)+" • ")+Tr(game.WetState)+" / "+Tr(game.ChillState),15,rainLabel!=null?Gold:0x96cadd,34,localize:false);
+            if(v.FuelLeakPerHour>0)Text(43,cabinWeather?186:150,349,Tr("Fuel leak")+" • "+v.FuelLeakPerHour.ToString("0.00")+" L/"+Tr("hours"),15,Red,30,localize:false);
             if(Mathf.Abs(v.speed)<=.35f&&game.boarding==0&&Button(w-249,26,108,"Map",false,41,16))Show(ScreenMode.Map);
             if(Button(w-133,26,108,"Pause"))Show(ScreenMode.Pause);
             if(game.PassengerCount>0 || game.WaitingPassengers>0)

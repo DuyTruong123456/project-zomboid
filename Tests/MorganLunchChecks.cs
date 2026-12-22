@@ -76,6 +76,10 @@ public static class MorganLunchChecks
         MorganReadingChecks.Observe(g);At(g,note.X,note.Z-.65f);points=g.MissionSkillPoints;
         Need(g.MorganReadingCanFile&&g.FileMorganReading()=="Library memory filed"&&g.MissionSkillPoints==points&&g.tracking==0,"actual local fourth memory and no further payout");
         g.RestoreMorganReading();Need(g.MorganReadingDiscovered&&!g.MorganReadingActive&&g.FileMorganReading()=="Library memory already filed","durable historical fourth");
+        MorganReadingChecks.ObserveGarden(g);At(g,note.X,note.Z-.65f);points=g.MissionSkillPoints;
+        Need(g.MorganGardenCanFile&&g.FileMorganGarden()=="School garden filed"&&g.MissionSkillPoints==points&&g.tracking==0,"actual fifth shared school harvest recorded without reward");
+        g.RestoreMorganGarden();Need(g.MorganGardenDiscovered&&!g.MorganGardenActive&&g.FileMorganGarden()=="School garden already filed","durable fifth report");
+        Console.WriteLine("Morgan school garden: real paid construction, seed, water, timely ripe harvest, ordinary school stores and safe fifth historical report passed");
         Console.WriteLine("Morgan the school lives on: actual finite Willow library book, local gift to real Maya and 15-minute shared reading, safe historical report passed");
 
         Console.WriteLine("Morgan Willow lunch: actual first+second refuge and Maya arrival, paid school batch, finite lost-batch retry, local physical food break with exact fresh serving and no historical payout passed");

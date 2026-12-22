@@ -120,9 +120,33 @@ namespace Greywood
             Need(g.deerTracks.Count==0,"dry ordinary earth does not fabricate visible trail");
             Console.WriteLine("Wild deer hoof trails: actual accepted wet forest locomotion, bounded separate physical marks, rain fading, expiration and dry ground exclusion passed");
         }
+        public static Expedition InfectedTrail()
+        {
+            var g=At(-90,49,450);var e=new Infected(9934,g.X+4,g.Z){intent=Intent.Hunt,memory=30,tx=g.X,tz=g.Z};
+            g.enemies.Add(e);Need(g.Raining&&g.infectedTracks.Count==0,"actual wet ground and no initial impression");
+            for(int i=0;i<45;i++)g.Think(.05f,false);
+            Need(g.infectedTracks.Count>=2&&g.infectedTracks.Count<=Expedition.InfectedTrackCap&&g.mudTracks.Count==0,"actual local walker leaves separate physical prints");
+            foreach(var m in g.infectedTracks)Need(m.exposed&&m.floor==0&&County.StreetDistance(m.x,m.z)>3.90f&&!g.PondWet(m.x,m.z),"actual soft ground");
+            return g;
+        }
+        public static void InfectedTrackChecks()
+        {
+            var g=InfectedTrail();var m=g.infectedTracks[0];float life=m.life;
+            g.enemies.Clear();g.Advance(2);Need(m.life<life-2,"real rain washes prints");
+            g.Advance(10);Need(g.infectedTracks.Count==0,"finite marks expire");
+            g=At(-90,49,740);var e=new Infected(9934,g.X+4,g.Z){intent=Intent.Hunt,memory=30,tx=g.X,tz=g.Z};g.enemies.Add(e);
+            for(int i=0;i<45;i++)g.Think(.05f,false);
+            Need(g.infectedTracks.Count==0,"dry ordinary soil does not fabricate prints");
+            g=Frost();g.minutes=310;e=new Infected(9934,g.X+4,g.Z){intent=Intent.Hunt,memory=30,tx=g.X,tz=g.Z};g.enemies.Add(e);
+            for(int i=0;i<45;i++)g.Think(.05f,false);
+            Need(g.infectedTracks.Count>=2&&g.infectedTracks.TrueForAll(mark=>mark.frost),"actual cold outdoor movement compresses frost");
+            g.enemies.Clear();g.minutes=329;g.Advance(2);Need(g.infectedTracks.Count==0,"real warming clears cold impressions");
+
+            Console.WriteLine("Infected trails: accepted nearby walking, separate bounded wet soil marks, real rain decay, expiry and dry exclusion passed");
+        }
         public static void Run()
         {
-            FrostChecks();FrostPrintChecks();MudChecks();DeerTrackChecks();
+            FrostChecks();FrostPrintChecks();MudChecks();DeerTrackChecks();InfectedTrackChecks();
             var g=At(8,10);Need(g.CurrentFootGround==FootGround.Pavement&&OneStep(g)=="step","actual dry road keeps base cue");
             g=At(-90,49);Need(g.CurrentFootGround==FootGround.Grass&&OneStep(g)=="stepGrass","actual soft outdoor ground");
             g=At(8,10,450);Need(g.CurrentFootGround==FootGround.WetPavement&&OneStep(g)=="stepWet","actual rain on roadway");

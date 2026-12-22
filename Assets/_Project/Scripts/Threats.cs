@@ -62,7 +62,8 @@ namespace Greywood
         public bool Hidden=>injury==Affliction.Ambush && hp>0;
         public float x,z,tx,tz,memory,cooldown,stagger,phase;
         public Intent intent;
-        [NonSerialized] public float pathDelay,nx,nz;
+        [NonSerialized] public float pathDelay,nx,nz,trackStride;
+        [NonSerialized] public bool trackLeft;
         public Infected(int id,float x,float z,bool runner=false)
         {
             this.id=id; this.x=x; this.z=z; this.runner=runner; hp=runner?45:65;
@@ -397,6 +398,7 @@ namespace Greywood
                 float oldX=e.x,oldZ=e.z;
                 if(e.crawler?CrawlSpace(e.x+dx,e.z):Free(e.x+dx,e.z)) e.x+=dx;
                 if(e.crawler?CrawlSpace(e.x,e.z+dz):Free(e.x,e.z+dz)) e.z+=dz;
+                LeaveInfectedTrack(e,oldX,oldZ);
                 RegionalLocalStep(e,e.x-oldX,e.z-oldZ,dt);
                 if(e.FieldSearch)e.FaceCue(e.x-oldX,e.z-oldZ);
                 if(e.FieldSearch && !seen)

@@ -383,7 +383,7 @@ namespace Greywood
                 case "Reinforce":if(!bag.Take(Item.Wood)){Need("a plank");return;}s.barricadeIntegrity=Math.Min(100,s.barricadeIntegrity+50);ObserveCalderStationBoard(o);Noise(o.X,o.Z,12,"knock");break;
                 case "Break":s.broken=true;s.locked=false;if(o.Passage)s.condition=0;Noise(o.X,o.Z,18,"glass");break;
                 case "Repair":if(o.Passage && Busy(o.Bounds))return;if(!bag.Take(Item.Parts)){Need("scrap");return;}s.broken=false;if(o.Passage)s.condition=100;break;
-                case "Refuel":if(!bag.Take(Item.Fuel)){Need("fuel");return;}s.fuel+=3;ObserveEliShiftFuel(o);break;
+                case "Refuel":if(!bag.Take(Item.Fuel)){Need("fuel");return;}int priorFuel=s.fuel;s.fuel+=3;ObserveEliShiftFuel(o);ObserveEliBackupFuel(o,priorFuel);break;
                 case "Switch off":s.on=false;break;
                 case "Switch on":
                     if(o.kind==Fixture.Generator)
@@ -392,6 +392,7 @@ namespace Greywood
                     }
                     else if(o.kind!=Fixture.Panel && o.kind!=Fixture.Sink && !h.Power){Need("electricity");return;}
                     s.on=true;
+                    if(o.kind==Fixture.Generator)ObserveEliBackupStart(o);
                     if(o.kind is Fixture.Radio or Fixture.TV){Noise(o.X,o.Z,15,"interference");Tell("Emergency broadcast • Avoid the southeast cordon");LogEntry(notice);}
                     break;
                 case "Start battery lure":StartRadioLure(o);return;

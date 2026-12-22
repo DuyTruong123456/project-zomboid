@@ -167,6 +167,60 @@ namespace Greywood
             if(noaWildFirstAt<=0||!Stamp(noaWildFiledAt)||noaWildFiledAt<Math.Max(noaWildFirstAt,noaWildSecondAt))noaWildFiledAt=0;
             if(!NoaWildActive&&tracking==NoaWildTracking)tracking=0;
         }
+
+        // Optional fifth follows the wildlife record with actual evidence of
+        // infected movement, not a new enemy encounter or omniscient tracker.
+        public const int NoaTraceTracking=45;
+        public float noaTraceAt,noaTraceX,noaTraceZ,noaTraceFiledAt;
+        public bool noaTraceFrost;
+        bool NoaTraceEligible=>NoaWildEligible&&noaWildFiledAt>0;
+        public bool NoaTraceDiscovered=>NoaTraceEligible&&noaTraceAt>0;
+        public bool NoaTraceActive=>NoaTraceDiscovered&&noaTraceFiledAt<=0;
+        public bool NoaTraceCanFile=>NoaTraceActive&&NoaNearNote(NoaRangerNote);
+        public int NoaTraceRow=>CalderRoadRow+(CalderRoadDiscovered?1:0);
+        public string NoaTraceLabel=>noaTraceFiledAt>0?"Infected trace filed":"RETURN";
+        public string NoaTraceObjective=>NoaTraceActive?"File the infected trace at the ranger notebook":NoaTraceLabel;
+        public string NoaTraceInstruction=>noaTraceFiledAt>0?
+            "Noa distinguished a real shoe impression from the earlier woodland hoof marks. The historical trace does not reveal an infected actor's current location.":
+            "Not every track in Alderbreak comes from wildlife. Noa found a real shoe impression left by a moving infected in soft ground, after the danger had passed. Record it at the ranger notebook; do not follow an active threat.";
+        void ObserveNoaTraceWalk(float ox,float oz)
+        {
+            if(!NoaTraceEligible||NoaTraceDiscovered||!NoaOnFoot||inside!=null||!Reedwater.InForest(X,Z))return;
+            float moved=Distance(ox,oz,X,Z);if(moved<.013f||moved>.42f)return;
+            MudTrack best=null;float least=1.25f;
+            foreach(var mark in infectedTracks)
+            {
+                if(mark==null||mark.life<=0||mark.floor!=0||!Reedwater.InForest(mark.x,mark.z))continue;
+                float gap=Range(mark.x,mark.z);
+                if(gap<least&&VisibleAt(mark.x,mark.z)&&VisualClear(X,Z,mark.x,mark.z)){best=mark;least=gap;}
+            }
+            if(best==null)return;
+            noaTraceAt=MealNow;noaTraceX=best.x;noaTraceZ=best.z;noaTraceFrost=best.frost;
+            LogEntry("Noa recognized a genuine infected shoe impression");
+        }
+        public bool TrackNoaTrace()
+        {
+            if(!NoaTraceActive)return false;tracking=NoaTraceTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool NoaTraceDestination(out float x,out float z)
+        {
+            x=z=0;if(!NoaTraceActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):NoaRangerNote;if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileNoaTrace()
+        {
+            if(noaTraceFiledAt>0)return "Infected trace already filed";
+            if(!NoaTraceCanFile)return "Return safely to the ranger notebook";
+            noaTraceFiledAt=MealNow;if(tracking==NoaTraceTracking)tracking=0;LogEntry(NoaTraceLabel);return NoaTraceLabel;
+        }
+        public void RestoreNoaTrace()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            if(!NoaTraceEligible||!Stamp(noaTraceAt)||noaTraceAt<noaWildFiledAt||!Reedwater.InForest(noaTraceX,noaTraceZ))
+            {noaTraceAt=noaTraceX=noaTraceZ=0;noaTraceFrost=false;}
+            if(noaTraceAt<=0||!Stamp(noaTraceFiledAt)||noaTraceFiledAt<noaTraceAt)noaTraceFiledAt=0;
+            if(!NoaTraceActive&&tracking==NoaTraceTracking)tracking=0;
+        }
     }
     public static class NoaWildChecks
     {
@@ -180,6 +234,55 @@ namespace Greywood
                 dx=dx/len*speed;dz=dz/len*speed;g.Step((dx+dz)*.707107f,(dz-dx)*.707107f,false,false,false,.05f);
             }
             Need(Expedition.Distance(g.X,g.Z,x,z)<.18f,"actual traversable trail approach");
+        }
+        public static void ObserveInfected(Expedition g)
+        {
+            Need(g.noaWildFiledAt>0&&!g.NoaTraceDiscovered,"fifth remains hidden before real infected impression");
+            int startDay=g.day;bool rain=false;
+            for(int d=startDay;d<startDay+10&&!rain;d++)
+                for(int m=d==startDay?(int)g.minutes+30:150;m<1320;m+=30)
+                    if(WeatherCalendar.Raining(d,m,g.CalendarOffset)){g.day=d;g.minutes=m;rain=true;break;}
+            Need(rain,"actual later wet weather");
+            // Test-only reset of the earlier fixture's encounter: reuse the
+            // original authored forest spawner, not fabricated footprints.
+            g.enemies.Clear();g.surveyed.Remove(Reedwater.Encounter);g.scares=true;
+            g.level=0;g.X=g.CameraX=-124;g.Z=g.CameraZ=73;g.Refresh(true);g.Travel(0);g.Plant();
+            g.scares=false;g.enemies.RemoveAll(e=>e.wildDeer||e.zooAnimal!=0);
+            Need(g.enemies.Exists(e=>e.id>=16031&&e.id<=16035),"actual authored forest threats");
+            var actors=g.enemies.ToArray();bool moved=false;
+            foreach(var e in actors)
+            {
+                if(e.Hidden)e.injury=Affliction.Normal; // deterministic already-awake QA actor
+                for(int i=0;i<24&&!moved;i++)
+                {
+                    double a=i*Math.PI/12;g.X=g.CameraX=e.x+5*(float)Math.Cos(a);g.Z=g.CameraZ=e.z+5*(float)Math.Sin(a);
+                    g.Refresh(true);g.Travel(0);g.Plant();
+                    if(!Reedwater.InForest(g.X,g.Z)||g.inside!=null||g.PondWet(g.X,g.Z)||!g.Clear(g.X,g.Z,e.x,e.z,movement:true,padding:.25f))continue;
+                    g.Noise(g.X,g.Z,27,"rustle");for(int n=0;n<45;n++)g.Think(.05f,false);
+                    moved=g.infectedTracks.Exists(mark=>Reedwater.InForest(mark.x,mark.z));
+                }
+                if(moved)break;
+            }
+            Need(moved&&!g.NoaTraceDiscovered,"actual accepted infected movement leaves marks but no remote story");
+            // Simulate the threats having left the observation site solely in
+            // this deterministic QA fixture; the production mission never removes them.
+            g.enemies.Clear();g.health=100;g.Energy=1;g.fatigue=g.hunger=g.thirst=0;g.hungerPerHour=g.thirstPerHour=0;
+            bool approached=false;
+            foreach(var trace in g.infectedTracks.ToArray())
+            {
+                if(!Reedwater.InForest(trace.x,trace.z))continue;
+                for(int i=0;i<24;i++)
+                {
+                    double a=i*Math.PI/12;g.X=g.CameraX=trace.x+1.5f*(float)Math.Cos(a);g.Z=g.CameraZ=trace.z+1.5f*(float)Math.Sin(a);
+                    g.Refresh(true);g.Travel(0);g.Plant();
+                    if(!Reedwater.InForest(g.X,g.Z)||g.inside!=null||!g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.3f)||!g.Clear(g.X,g.Z,trace.x,trace.z,movement:true,padding:.25f))continue;
+                    g.Step(0,0,false,false,false,.05f);Need(!g.NoaTraceDiscovered,"standing alone has no observation");
+                    Walk(g,trace.x,trace.z);if(g.NoaTraceActive){approached=true;break;}
+                }
+                if(approached)break;
+            }
+            Need(approached&&g.TrackNoaTrace()&&ObjectiveInbox.Build(g).Any(row=>row.Kind==ObjectiveInboxKind.NoaTrace&&row.Tracked&&row.Selection==g.NoaTraceRow),"actual on-foot local trace and journal tracking");
+            Need(g.FileNoaTrace()=="Return safely to the ranger notebook","no remote filing");
         }
         public static void Observe(Expedition g)
         {

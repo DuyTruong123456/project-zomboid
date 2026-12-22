@@ -157,11 +157,91 @@ namespace Greywood
             if(morganReadingAt<=0||!Stamp(morganReadingFiledAt)||morganReadingFiledAt<morganReadingAt)morganReadingFiledAt=0;
             if(!MorganReadingActive&&tracking==MorganReadingTracking)tracking=0;
         }
+
+        // Fifth chapter is a genuine timely school garden harvest. The
+        // existing school community receives the ordinary finite crop only.
+        public const int MorganGardenTracking=46;
+        public int morganGardenCrop=-1,morganGardenYield;
+        public float morganGardenAt,morganGardenFiledAt;
+        bool MorganGardenEligible=>MorganReadingEligible&&morganReadingFiledAt>0;
+        public bool MorganGardenDiscovered=>MorganGardenEligible&&morganGardenAt>0;
+        public bool MorganGardenActive=>MorganGardenDiscovered&&morganGardenFiledAt<=0;
+        public bool MorganGardenCanFile=>MorganGardenActive&&MorganSchoolSafe&&MorganNearPrincipal;
+        public int MorganGardenRow=>NoaTraceRow+(NoaTraceDiscovered?1:0);
+        public string MorganGardenCropName=>(uint)morganGardenCrop<Seed.All.Length?Seed.All[morganGardenCrop].name:"";
+        public string MorganGardenLabel=>morganGardenFiledAt>0?"School garden filed":"RETURN";
+        public string MorganGardenObjective=>MorganGardenActive?"File the school garden record at the Willow principal's file":MorganGardenLabel;
+        public string MorganGardenInstruction=>morganGardenFiledAt>0?
+            "Morgan recorded real food harvested in time and placed in Willow's stores. The school garden will need new seeds, water and attention for another crop.":
+            "The old school is becoming a place to live again. Morgan harvested a real mature crop from Willow's garden before it went overripe. The ordinary food went into the shelter stores. Return to the principal's file and preserve this new lesson.";
+        void ObserveMorganGardenHarvest(Settlement owner,int crop,int amount,int loss,bool manual)
+        {
+            if(!MorganGardenEligible||MorganGardenDiscovered||!manual||loss!=0||crop<0||crop==3||owner.id!=Parcel.School||
+                !owner.claimed||!MorganSchoolSafe||!ReadingMaya.joined||ReadingMaya.hp<=0||ReadingMaya.homeId!=Parcel.School)return;
+            morganGardenCrop=crop;morganGardenYield=amount;morganGardenAt=MealNow;LogEntry("Morgan brought a real timely garden harvest to Willow's stores");
+        }
+        public bool TrackMorganGarden()
+        {
+            if(!MorganGardenActive)return false;tracking=MorganGardenTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool MorganGardenDestination(out float x,out float z)
+        {
+            x=z=0;if(!MorganGardenActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):MorganPrincipal;if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileMorganGarden()
+        {
+            if(morganGardenFiledAt>0)return "School garden already filed";
+            if(!MorganGardenCanFile)return "Return safely to the Willow principal's file";
+            morganGardenFiledAt=MealNow;if(tracking==MorganGardenTracking)tracking=0;LogEntry(MorganGardenLabel);return MorganGardenLabel;
+        }
+        public void RestoreMorganGarden()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            if(!MorganGardenEligible||!Stamp(morganGardenAt)||morganGardenAt<morganReadingFiledAt||
+                (uint)morganGardenCrop>=Seed.All.Length||morganGardenCrop==3||morganGardenYield<Seed.All[morganGardenCrop].yield||morganGardenYield>Seed.All[morganGardenCrop].yield+2)
+            {morganGardenAt=0;morganGardenCrop=-1;morganGardenYield=0;}
+            if(morganGardenAt<=0||!Stamp(morganGardenFiledAt)||morganGardenFiledAt<morganGardenAt)morganGardenFiledAt=0;
+            if(!MorganGardenActive&&tracking==MorganGardenTracking)tracking=0;
+        }
     }
     public static class MorganReadingChecks
     {
         static void Need(bool ok,string why){if(!ok)throw new Exception("Morgan reading: "+why);}
         static void At(Expedition g,float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Progress();}
+        public static void ObserveGarden(Expedition g)
+        {
+            Need(g.morganReadingFiledAt>0&&!g.MorganGardenDiscovered,"fifth stays hidden before actual school crop");
+            var h=g.ByKey(Parcel.School);var b=g.MorganRefugeBase;g.scares=false;g.health=100;
+            g.hunger=g.thirst=g.fatigue=0;g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.Energy=1;
+            g.selectedCamp=h.id;At(g,h.x,h.z);Need(b.claimed&&b.stores.Add(Item.Wood,2),"actual finite fixture building material");
+            // Real buildable outdoor bed in the original school footprint.
+            Installation plot=null;
+            for(float dx=-11.5f;dx<=11.5f&&plot==null;dx+=.5f)for(float dz=-11;dz<=11;dz+=1)
+            {
+                var trial=new Installation{kind=Facility.Garden,bay=3,placed=true,worldX=h.x+dx,worldZ=h.z+dz};
+                if(g.CheckSite(trial)!="")continue;
+                Need(g.PlaceSite(trial).StartsWith("Materials committed"),"actual paid school raised bed");plot=trial;break;
+            }
+            Need(plot!=null,"actual school yard placement");
+            for(int i=0;i<14&&!plot.Ready;i++)g.Construct(plot,"Work");
+            Need(plot.Ready,"actual completed garden");
+            bool near=false;for(int n=0;n<16;n++)
+            {
+                double a=n*Math.PI/8;At(g,plot.X+1.8f*(float)Math.Cos(a),plot.Z+1.8f*(float)Math.Sin(a));
+                if(g.AtCamp&&g.Current==b&&!g.obstacles.Exists(o=>o.Overlaps(g.X,g.Z))){near=true;break;}
+            }
+            Need(near,"actual school garden interaction point");
+            g.camp.seeds++;b.raw+=5;int seeds=g.camp.seeds;Need(g.Tend(plot,1,"Plant")=="Planted Carrots"&&g.camp.seeds==seeds-1&&!g.MorganGardenDiscovered,"actual paid seed but no receipt");
+            for(int i=0;i<18&&plot.Stage!=5;i++)
+            {
+                if(plot.wet<40)Need(g.Tend(plot,1,"Water")=="Watered • 1 L","actual finite soil water");g.Advance(120);
+            }
+            Need(plot.Stage==5&&plot.HarvestLoss==0&&!g.MorganGardenDiscovered,"actual timely ripe crop but no receipt until harvest");
+            int food=b.stores.Count(Item.Food),points=g.MissionSkillPoints;
+            Need(g.Tend(plot,1,"Harvest").StartsWith("Stored")&&b.stores.Count(Item.Food)==food+Seed.All[1].yield&&g.MorganGardenActive&&g.morganGardenYield==Seed.All[1].yield&&g.MissionSkillPoints==points,"actual timely harvest in ordinary school stores, no reward");
+            Need(g.TrackMorganGarden()&&ObjectiveInbox.Build(g).Exists(row=>row.Kind==ObjectiveInboxKind.MorganGarden&&row.Tracked&&row.Selection==g.MorganGardenRow)&&g.FileMorganGarden()=="Return safely to the Willow principal's file","actual local tracking but no remote filing");
+        }
         public static void Observe(Expedition g)
         {
             Need(g.morganLunchStatus==Expedition.MorganLunchFiled&&!g.MorganReadingDiscovered,"fourth chapter hidden until actual shared read");

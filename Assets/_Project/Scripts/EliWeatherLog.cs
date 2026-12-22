@@ -173,6 +173,64 @@ namespace Greywood
             if(eliGridLiveAt<=0||!Stamp(eliGridFiledAt)||eliGridFiledAt<eliGridLiveAt)eliGridFiledAt=0;
             if(!EliGridActive&&tracking==EliGridTracking)tracking=0;
         }
+
+        // Fifth original local chapter: independently test a real backup
+        // supply at another authored property, not repair a county feeder.
+        public const int EliBackupTracking=47;
+        public int eliBackupGenerator;
+        public float eliBackupPaidAt,eliBackupVerifiedAt,eliBackupFiledAt;
+        bool EliBackupEligible=>EliGridEligible&&eliGridFiledAt>0;
+        Fitting EliBackupFitting=>eliBackupGenerator>0?ByKey(eliBackupGenerator/100)?.items.Find(o=>o.id==eliBackupGenerator&&o.kind==Fixture.Generator):null;
+        public bool EliBackupDiscovered=>EliBackupEligible&&eliBackupPaidAt>0;
+        public bool EliBackupActive=>EliBackupDiscovered&&eliBackupFiledAt<=0;
+        public bool EliBackupVerified=>eliBackupVerifiedAt>0;
+        public bool EliBackupCanFile=>EliBackupActive&&EliBackupVerified&&EliWeatherNear(EliObservationLog);
+        public int EliBackupRow=>MorganGardenRow+(MorganGardenDiscovered?1:0);
+        public string EliBackupPlace=>EliBackupFitting?.house.name??"Greywood";
+        public string EliBackupLabel=>eliBackupFiledAt>0?"Backup test filed":EliBackupVerified?"RETURN":"Active";
+        public string EliBackupObjective=>!EliBackupActive?EliBackupLabel:EliBackupVerified?"File the independent backup test at the observation log":"Switch on the paid local generator with mains unavailable or isolated";
+        public string EliBackupInstruction=>eliBackupFiledAt>0?
+            "Eli recorded local backup power supplied by a real fueled generator. The test did not restore the regional mains, and its limited fuel continues to run down.":
+            EliBackupVerified?"The paid generator supplied the property without mains power. Return to the Red Cordon observation log to record the test.":
+            "Eli paid one real fuel can into a different property's generator while its mains supply was absent or switched off. Switch on that same generator to verify local backup power. This is a test, not a claim that a feeder is repaired.";
+        bool EliBackupLocal(Fitting o)=>o!=null&&o.kind==Fixture.Generator&&o.house.id!=Parcel.ObservationPost&&!o.state.removed&&!o.state.broken&&EliWeatherNear(o);
+        bool EliBackupMainsIsolated(Parcel h)=>!h.MainsAvailable||h.Find(Fixture.Panel)?.state.on!=true;
+        void ObserveEliBackupFuel(Fitting o,int previous)
+        {
+            if(!EliBackupEligible||EliBackupVerified||!EliBackupLocal(o)||previous<0||o.state.fuel!=previous+3||o.state.on||!EliBackupMainsIsolated(o.house)||o.house.Power)return;
+            eliBackupGenerator=o.id;eliBackupPaidAt=MealNow;LogEntry("Eli paid fuel for a local independent backup test");
+        }
+        void ObserveEliBackupStart(Fitting o)
+        {
+            if(!EliBackupActive||EliBackupVerified||o!=EliBackupFitting||!EliBackupLocal(o)||!EliBackupMainsIsolated(o.house)||!o.state.on||o.state.fuel<=0||!o.house.Power)return;
+            eliBackupVerifiedAt=MealNow;LogEntry("Eli verified actual local power from the paid generator");
+        }
+        public bool TrackEliBackup()
+        {
+            if(!EliBackupActive)return false;tracking=EliBackupTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool EliBackupDestination(out float x,out float z)
+        {
+            x=z=0;if(!EliBackupActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):EliBackupVerified?EliObservationLog:EliBackupFitting;
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileEliBackup()
+        {
+            if(eliBackupFiledAt>0)return "Backup test already filed";
+            if(!EliBackupCanFile)return "Return safely to the observation log";
+            eliBackupFiledAt=MealNow;if(tracking==EliBackupTracking)tracking=0;LogEntry(EliBackupLabel);return EliBackupLabel;
+        }
+        public void RestoreEliBackup()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            var o=EliBackupFitting;
+            if(!EliBackupEligible||!Stamp(eliBackupPaidAt)||eliBackupPaidAt<eliGridFiledAt||o==null||o.house.id==Parcel.ObservationPost)
+            {eliBackupPaidAt=0;eliBackupGenerator=0;}
+            if(eliBackupPaidAt<=0||!Stamp(eliBackupVerifiedAt)||eliBackupVerifiedAt<eliBackupPaidAt)eliBackupVerifiedAt=0;
+            if(eliBackupVerifiedAt<=0||!Stamp(eliBackupFiledAt)||eliBackupFiledAt<eliBackupVerifiedAt)eliBackupFiledAt=0;
+            if(!EliBackupActive&&tracking==EliBackupTracking)tracking=0;
+        }
     }
     public static class EliGridChecks
     {
@@ -187,6 +245,33 @@ namespace Greywood
                 if(o.house.Contains(g.X,g.Z)&&o.house.Sight(g.X,g.Z,o.X,o.Z)&&g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.22f))return;
             }
             throw new Exception("Eli grid: actual fitting approach unavailable");
+        }
+        public static void ObserveBackup(Expedition g)
+        {
+            Need(g.eliGridFiledAt>0&&!g.EliBackupDiscovered,"actual fifth hidden until local paid backup");
+            Fitting gen=null;
+            foreach(var h in g.parcels)
+            {
+                if(h.id==Parcel.ObservationPost)continue;var candidate=h.Find(Fixture.Generator);
+                if(candidate==null||candidate.state.removed||candidate.state.on)continue;
+                gen=candidate;break;
+            }
+            Need(gen!=null,"actual original unused generator");
+            var panel=gen.house.Find(Fixture.Panel);
+            if(panel!=null&&panel.state.on){At(g,panel);g.Act(panel,"Switch off");}
+            At(g,gen);Need(!gen.house.Power&&!g.EliBackupDiscovered,"real isolated local supply");
+            if(gen.state.broken)
+            {
+                Need(g.bag.Add(Item.Parts),"fixture repair scrap");int scraps=g.bag.Count(Item.Parts);g.Act(gen,"Repair");
+                Need(!gen.state.broken&&g.bag.Count(Item.Parts)==scraps-1&&!g.EliBackupDiscovered,"actual paid generator restoration, no fuel receipt yet");
+            }
+            g.Act(gen,"Inspect");Need(!g.EliBackupDiscovered,"inspection alone no credit");
+            Need(g.bag.Add(Item.Fuel),"fixture one finite fuel can");int fuel=g.bag.Count(Item.Fuel),prior=gen.state.fuel;
+            g.Act(gen,"Refuel");Need(gen.state.fuel==prior+3&&g.bag.Count(Item.Fuel)==fuel-1&&g.EliBackupActive&&!g.EliBackupVerified&&g.TrackEliBackup(),"actual fuel paid once, not yet powered");
+            Need(g.Destination(out float x,out float z)&&Expedition.Distance(x,z,gen.X,gen.Z)<.01f,"real same generator local target");
+            g.Act(gen,"Switch on");
+            Need(gen.state.on&&gen.house.Power&&g.EliBackupVerified&&g.eliBackupVerifiedAt>=g.eliBackupPaidAt,"actual independent live supply");
+            Need(ObjectiveInbox.Build(g).Exists(r=>r.Kind==ObjectiveInboxKind.EliBackup&&r.Tracked&&r.Selection==g.EliBackupRow)&&g.FileEliBackup()=="Return safely to the observation log","tracked return, no remote report");
         }
         public static void Observe(Expedition g)
         {

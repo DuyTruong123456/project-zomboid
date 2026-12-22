@@ -7,7 +7,7 @@ namespace Greywood
         {
             if(v.Ruined)return VehicleBodyLook.Ruined;
             int body=v.parts[(int)CarPart.Body];
-            return body<60?VehicleBodyLook.Battered:body<90?VehicleBodyLook.Weathered:VehicleBodyLook.Clean;
+            return body<60?VehicleBodyLook.Battered:body<90||v.bodyWeatherDamage>=4?VehicleBodyLook.Weathered:VehicleBodyLook.Clean;
         }
         // Actual generated chassis and wheels use these same visual dimensions
         // at creation and after streaming updates. Physics is unchanged.

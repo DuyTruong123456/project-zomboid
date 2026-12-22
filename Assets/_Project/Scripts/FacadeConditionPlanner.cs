@@ -67,6 +67,8 @@ namespace Greywood
             var s=f.state;
             return new PassageConditionLook(true,s.broken,s.boarded,Tier(s.condition),s.boarded?Tier(s.barricadeIntegrity):-1);
         }
+        public static GroundFrost WindowFrost(Fitting f,GroundFrost weather)
+            =>weather!=GroundFrost.None&&Passage(f)&&f.kind==Fixture.Window&&!f.state.removed&&!f.state.broken&&!f.state.boarded&&!f.state.open&&f.state.condition>0?weather:GroundFrost.None;
         public static float PanelShade(int tier)=>tier switch{1=>.92f,2=>.82f,3=>.72f,_=>1};
         public static float BoardShade(int tier)=>tier switch{1=>.94f,2=>.84f,3=>.70f,_=>1};
         public static bool PanelCracked(PassageConditionLook look)=>look.visible&&!look.broken&&look.panelTier>0;

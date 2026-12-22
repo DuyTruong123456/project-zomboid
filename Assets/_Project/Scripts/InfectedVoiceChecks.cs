@@ -43,9 +43,34 @@ namespace Greywood
             Need(c.Label=="","actual separate floor cannot produce captions");
             Console.WriteLine("Infected captions: accepted audible only, bounded priority and duration, real hidden/floor exclusion, pause clear passed");
         }
+        public static Expedition SurfaceRun(out Infected e,bool wet)
+        {
+            var g=FootstepSurfaceChecks.At(wet?-90:8,wet?49:10,wet?450:600);
+            e=new Infected(9934,g.X+ (wet?4:0),g.Z+(wet?0:5)){intent=Intent.Hunt,memory=30,tx=g.X,tz=g.Z};
+            g.enemies.Add(e);return g;
+        }
+        public static void SurfaceContacts()
+        {
+            foreach(bool wet in new[]{false,true})
+            {
+                var g=SurfaceRun(out var e,wet);var d=new InfectedVocalDirector();bool found=false;int heard=0;
+                g.Sound=(key,x,z)=>{if(key.StartsWith("step"))heard++;};
+                for(int i=0;i<90&&!found;i++)
+                {
+                    g.Think(.05f,false);
+                    foreach(var v in d.Tick(g,.05f,true))
+                    {
+                        if(v.Cue!=InfectedVocal.Shamble)continue;
+                        Need(v.Ground==(wet?FootGround.WetGrass:FootGround.Pavement)&&v.X==e.x&&v.Z==e.z,"actual moving individual ground and positional cue");found=true;
+                    }
+                }
+                Need(found&&heard==0,"surface contact stays within presentation without new AI noise");
+            }
+            Console.WriteLine("Infected surface contacts: actual dry road and wet grass shamble, original individual source and no gameplay noise passed");
+        }
         public static void Run()
         {
-            Captions();
+            Captions();SurfaceContacts();
             var g=Road(out var e,16);var d=new InfectedVocalDirector();var cues=new HashSet<InfectedVocal>();
             Collect(g,d,cues,true,160);
             Need(cues.Contains(InfectedVocal.Idle)&&!cues.Contains(InfectedVocal.Pursuit)&&e.intent!=Intent.Hunt,"idle non-pursuing actor has its own quiet cadence");

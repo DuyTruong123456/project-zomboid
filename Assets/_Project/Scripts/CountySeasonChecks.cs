@@ -126,6 +126,29 @@ namespace Greywood
             if(plant)Need(g.Tend(site,seed,"Plant").StartsWith("Planted")&&g.camp.seeds==4,"real planting uses seed");
             return g;
         }
+        public static Expedition RipeGarden(out Installation mature)
+        {
+            var g=Garden(1,1,740,out mature);g.camp.raw=5;
+            for(int i=0;i<12&&mature.Stage!=5;i++)
+            {
+                if(mature.wet<40)Need(g.Tend(mature,1,"Water")=="Watered • 1 L","actual paid irrigation for healthy late crop");
+                g.Advance(120);
+            }
+            Need(mature.Stage==5&&mature.HarvestLoss==0&&mature.ripeMinutes<120,"actual healthy crop reaches maturity without premature decay");
+            return g;
+        }
+        public static void HarvestAgeChecks()
+        {
+            var g=RipeGarden(out var plot);int expected=Seed.All[1].yield,food=g.locker.Count(Item.Food),seeds=g.camp.seeds;
+            g.Advance(1440);Need(plot.HarvestLoss==0&&plot.ProjectedYield(1)==expected,"real first day retains full harvest");
+            g.Advance(1440);Need(plot.HarvestLoss==1&&plot.ProjectedYield(1)==expected-1,"real two days late reduces food yield");
+            g.Advance(2880);Need(plot.HarvestLoss==2&&plot.ProjectedYield(1)==Math.Max(1,expected-2),"late harvest bounded, not total destruction");
+            Need(g.Tend(plot,1,"Harvest").StartsWith("Stored")&&g.locker.Count(Item.Food)==food+expected-2&&g.camp.seeds==seeds+2&&plot.ripeMinutes==0,"actual reduced harvest and unchanged seed recovery");
+            Need(g.Tend(plot,1,"Plant").StartsWith("Planted")&&plot.ripeMinutes==0,"new crop never inherits prior aging");
+            var a=RipeGarden(out var pa);var b=RipeGarden(out var pb);a.Advance(480);for(int i=0;i<48;i++)b.Advance(10);
+            Need(Math.Abs(pa.ripeMinutes-pb.ripeMinutes)<.01f,"actual accumulated ripeness independent of advance slices");
+            Console.WriteLine("Ripe garden: actual finite planting, irrigation and maturity, generous 48 h window, cap and real late yield, seed recovery and clock equivalence passed");
+        }
         public static void GardenChecks()
         {
             for(int d=1;d<=14;d++)
@@ -174,6 +197,7 @@ namespace Greywood
             Need(mature.Stage==5&&harvest.camp.raw<3,"hardy winter crops reach real maturity");
             int food=harvest.locker.Count(Item.Food),seeds=harvest.camp.seeds;
             Need(harvest.Tend(mature,5,"Harvest").StartsWith("Stored")&&mature.crop<0&&harvest.locker.Count(Item.Food)==food+Seed.All[5].yield&&harvest.camp.seeds==seeds+2,"winter harvest preserves exact original yield and seed recovery");
+            HarvestAgeChecks();
             Console.WriteLine("Seasonal gardens: original fortnight, eight viable crops, real winter growth advantage, finite watering/worker, season boundary clocks and exact harvest passed");
         }
         public static int FrostDay()
@@ -186,6 +210,12 @@ namespace Greywood
         {
             var g=Outside(FrostDay(),325);
             Need(CountyFrostAppearance.Condition(g)==GroundFrost.Heavy,"actual dry winter cold dawn");
+            var pane=g.ByKey(19).Find(Fixture.Window);
+            Need(FacadeConditionPlanner.WindowFrost(pane,CountyFrostAppearance.Condition(g))==GroundFrost.Heavy,"actual closed exterior glass responds to genuine frost");
+            pane.state.open=true;Need(FacadeConditionPlanner.WindowFrost(pane,GroundFrost.Heavy)==GroundFrost.None,"open pane no artificial ice");pane.state.open=false;
+            pane.state.boarded=true;Need(FacadeConditionPlanner.WindowFrost(pane,GroundFrost.Heavy)==GroundFrost.None,"boarded aperture no glass frost");pane.state.boarded=false;
+            pane.state.broken=true;Need(FacadeConditionPlanner.WindowFrost(pane,GroundFrost.Heavy)==GroundFrost.None,"broken glass no artificial pane");pane.state.broken=false;
+
             g.minutes=390;Need(CountyFrostAppearance.Condition(g)==GroundFrost.Light,"actual frost recedes at warmer dawn");
             g.minutes=740;Need(CountyFrostAppearance.Condition(g)==GroundFrost.None,"actual dry winter noon melts frost");
             g.day=1;g.minutes=325;Need(CountyFrostAppearance.Condition(g)==GroundFrost.None,"summer dry dawn has no frost");

@@ -15,6 +15,7 @@ namespace Greywood
             public Light beams;public bool ruined;
             public Transform[] windowStages;public WindowLook windowLook;public bool windowLookInitialized;
             public MaterialPropertyBlock frostBlock;public float frostWeight=-1;public Transform frostPattern;
+            public Transform leakDetail;
             public Transform[] bodyWeather;public VehicleBodyLook bodyLook;public bool bodyLookInitialized;
         }
         readonly Dictionary<Vehicle,CarRig> rigs=new();
@@ -161,6 +162,29 @@ namespace Greywood
             return rig;
         }
         float roadZoom;
+        void UpdateVehicleLeak(CarRig r,Vehicle v)
+        {
+            bool show=!v.Ruined&&v.FuelLeakPerHour>0&&Mathf.Abs(v.speed)<.25f;
+            if(!show){if(r.leakDetail)r.leakDetail.gameObject.SetActive(false);return;}
+            if(!r.leakDetail)
+            {
+                // Small active wet patch extending just past the original
+                // rear quarter. Render only, not a new fuel source or hazard.
+                var o=new GameObject("Active damaged tank wet patch");r.leakDetail=o.transform;r.leakDetail.SetParent(r.root,false);
+                var points=new List<Vector3>{Vector3.zero};var triangles=new List<int>();
+                for(int i=0;i<12;i++)
+                {
+                    float angle=i*Mathf.PI/6,rad=.72f+.24f*Mathf.Sin(i*7+v.id);
+                    points.Add(new Vector3(Mathf.Cos(angle)*rad,0,Mathf.Sin(angle)*rad));
+                    triangles.Add(0);triangles.Add(1+(i+1)%12);triangles.Add(i+1);
+                }
+                var mesh=new Mesh{name="Small active vehicle wet patch"};mesh.SetVertices(points);mesh.SetTriangles(triangles,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
+                r.meshes.Add(mesh);o.AddComponent<MeshFilter>().sharedMesh=mesh;
+                var renderer=o.AddComponent<MeshRenderer>();renderer.sharedMaterial=Enamel(0x292820);renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
+            r.leakDetail.gameObject.SetActive(true);r.leakDetail.localPosition=new Vector3(.87f,.019f,-1.65f);
+            float weight=Mathf.Clamp01(v.FuelLeakPerHour/1.485f);r.leakDetail.localScale=new Vector3(.24f+.22f*weight,1,.15f+.20f*weight);
+        }
         void RoadScene(float dt)
         {
             retire.Clear();
@@ -178,7 +202,7 @@ namespace Greywood
                 r.shell.localRotation=Quaternion.Euler(v.pitch+v.bodyPitch+jolt*5,0,v.roll+v.bodyRoll);
                 r.bonnet.localRotation=Quaternion.Euler(8-dent*29,0,dent*8);
                 r.bonnet.localPosition=new Vector3(.03f*dent,.8f+.09f*dent,1.52f-.11f*dent);
-                UpdateWindowCondition(r,v);UpdateGlassFrost(r,v);UpdateVehicleBodyWear(r,v);UpdateWipers(r,v,dt);UpdateFittedWheelQuality(r,v.type);
+                UpdateWindowCondition(r,v);UpdateGlassFrost(r,v);UpdateVehicleBodyWear(r,v);UpdateVehicleLeak(r,v);UpdateWipers(r,v,dt);UpdateFittedWheelQuality(r,v.type);
                 if(r.beams){r.beams.enabled=VehicleConditionAppearance.Headlamp(v,0);r.beams.intensity=22+.66f*v.parts[9];}
                 if(v==game.Car && !prefs.quietCamera)view.transform.position+=view.transform.right*jolt*.29f;
                 for(int i=0;i<2;i++)

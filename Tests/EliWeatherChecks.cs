@@ -49,6 +49,10 @@ public static class EliWeatherChecks
         EliGridChecks.Observe(g);Use(g,Note(g),"Inspect");points=g.MissionSkillPoints;xp=g.SkillXP(PlayerSkill.Workshop);
         Need(g.EliGridCanFile&&g.FileEliGrid()=="Feeder comparison filed"&&g.MissionSkillPoints==points&&g.SkillXP(PlayerSkill.Workshop)==xp&&g.tracking==0,"actual local dated comparison, no reward");
         g.RestoreEliGrid();Need(g.EliGridDiscovered&&!g.EliGridActive&&g.FileEliGrid()=="Feeder comparison already filed","durable historical fourth");
+        EliGridChecks.ObserveBackup(g);Use(g,Note(g),"Inspect");points=g.MissionSkillPoints;xp=g.SkillXP(PlayerSkill.Workshop);
+        Need(g.EliBackupCanFile&&g.FileEliBackup()=="Backup test filed"&&g.MissionSkillPoints==points&&g.SkillXP(PlayerSkill.Workshop)==xp&&g.tracking==0,"actual local fifth backup report, no new reward");
+        g.RestoreEliBackup();Need(g.EliBackupDiscovered&&!g.EliBackupActive&&g.FileEliBackup()=="Backup test already filed","durable fifth report");
+        Console.WriteLine("Eli independent backup: real original generator, isolated mains, finite fuel, actual powered building, safe historical fifth report passed");
         Console.WriteLine("Eli across the rolling outages: real local outage, switch-off rejection, distinct live feeder, actual local dated report and no reward passed");
         Console.WriteLine("Eli weather handover: genuine second report and third manifest, original powered post receiver, finite battery, actual before/after exposed readings and expiry/retry, safe report and no bonus passed");
     }

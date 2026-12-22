@@ -24,6 +24,15 @@ public sealed class GardenAppearanceTests
         Assert.AreNotEqual(ripe,GardenAppearance.Key(s,false));
         s.hp=0;Assert.AreEqual(0,GardenAppearance.Key(s,false));Assert.AreEqual(0,GardenAppearance.Look(s).Stage);
     }
+    [Test] public void ActualLateHarvestChangesPhysicalPlantLookAndKey()
+    {
+        var g=CountySeasonChecks.RipeGarden(out var plot);var fresh=GardenAppearance.Look(plot);int key=GardenAppearance.Key(plot,false);
+        g.Advance(2880);var late=GardenAppearance.Look(plot);
+        Assert.AreEqual(1,late.Overripe);Assert.AreNotEqual(fresh.LeafColor,late.LeafColor);Assert.Less(late.Height,fresh.Height);Assert.AreNotEqual(key,GardenAppearance.Key(plot,false));
+        int lateKey=GardenAppearance.Key(plot,false);g.Advance(2880);var older=GardenAppearance.Look(plot);
+        Assert.AreEqual(2,older.Overripe);Assert.Less(older.Height,late.Height);Assert.AreNotEqual(lateKey,GardenAppearance.Key(plot,false));
+        Assert.AreEqual(fresh.Stage,older.Stage);Assert.False(older.Thirsty);Assert.AreEqual(1,plot.ProjectedYield(1));
+    }
     [Test] public void CropKindsDifferAndGeometryRemainsBounded()
     {
         var s=new Installation{kind=Facility.Garden,soil=70,wet=50};

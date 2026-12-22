@@ -17,9 +17,10 @@ namespace Greywood
         sealed class PassageConditionRig
         {
             public WearTint[] panel,board;
-            public ApertureMark cracks,boardScuff,remnant;
+            public ApertureMark cracks,boardScuff,remnant,frost;
+            public GroundFrost frostCondition;
             public int panelTier=-2,boardTier=-2;
-            public bool panelAttempted,boardAttempted;
+            public bool panelAttempted,boardAttempted,frostAttempted;
         }
         // Put one old fixed notice/sign on a genuine façade wall. Existing murals,
         // building titles and landmarks keep their authored look and UI.
@@ -197,6 +198,30 @@ namespace Greywood
             return Aperture(mesh,board?"Passage condition / barricade scuff":"Passage condition / damaged panel",target,
                 p.o.kind==Fixture.Window&&!board?0xc0c9c2:0x5f4b39);
         }
+        ApertureMark FrostOnPane(Prop p)
+        {
+            if(!WearSurface(p.model,false,out var face))return null;
+            var patch=new ApertureMesh();var b=face.min;var size=face.size;
+            // Thin frost feathers only along the inset real pane edges.
+            // Both faces use actual panel-local bounds, not a new blocker.
+            foreach(float z in new[]{face.min.z-.005f,face.max.z+.005f})
+            {
+                Vector3 At(float x,float y)=>new Vector3(b.x+x*size.x,b.y+y*size.y,z);
+                for(int n=0;n<11;n++)
+                {
+                    float x=.16f+n*.065f,h=.025f+.045f*((p.o.id+n*7)%5)/4f;
+                    patch.Tri(At(x,.16f),At(x+.022f,.16f),At(x+.013f,.16f+h));
+                    patch.Tri(At(x,.84f),At(x-.015f,.84f),At(x+.012f,.84f-h));
+                }
+                for(int n=0;n<5;n++)
+                {
+                    float y=.22f+n*.12f;
+                    patch.Tri(At(.16f,y),At(.16f,y+.025f),At(.21f,y+.014f));
+                    patch.Tri(At(.84f,y),At(.84f,y+.025f),At(.79f,y+.01f));
+                }
+            }
+            return Aperture(patch,"Passage condition / frost on real pane edges",p.model,0xb6ccca);
+        }
         ApertureMark BrokenOpening(Prop p)
         {
             var mesh=new ApertureMesh();bool window=p.o.kind==Fixture.Window;
@@ -243,6 +268,18 @@ namespace Greywood
                 if(!look.boarded)ClearWear(rig.board);
                 else PaintWear(rig.board,FacadeConditionPlanner.BoardShade(look.boardTier),.026f,.80f);
             }
+            var frost=FacadeConditionPlanner.WindowFrost(p.o,CountyFrostAppearance.Condition(game));
+            if(frost!=GroundFrost.None&&!rig.frostAttempted){rig.frostAttempted=true;rig.frost=FrostOnPane(p);}
+            if(rig.frost!=null&&rig.frostCondition!=frost)
+            {
+                rig.frostCondition=frost;rig.frost.root.gameObject.SetActive(frost!=GroundFrost.None);
+                if(frost!=GroundFrost.None)
+                {
+                    var block=new MaterialPropertyBlock();
+                    block.SetColor("_BaseColor",Tint(frost==GroundFrost.Heavy?0xc4d9d7:0x9baea8));
+                    rig.frost.root.GetComponent<MeshRenderer>().SetPropertyBlock(block);
+                }
+            }
             bool cracked=FacadeConditionPlanner.PanelCracked(look);
             if(cracked&&!rig.panelAttempted){rig.panelAttempted=true;rig.cracks=CracksOnPanel(p,false);}
             bool scuffed=FacadeConditionPlanner.BoardScuffed(look);
@@ -274,7 +311,7 @@ namespace Greywood
         {
             var rig=p.passageCondition;if(rig==null)return;
             ClearWear(rig.panel);ClearWear(rig.board);
-            FreeAperture(rig.cracks);FreeAperture(rig.boardScuff);FreeAperture(rig.remnant);p.passageCondition=null;
+            FreeAperture(rig.cracks);FreeAperture(rig.boardScuff);FreeAperture(rig.remnant);FreeAperture(rig.frost);p.passageCondition=null;
         }
         void FreePassageConditions()
         {

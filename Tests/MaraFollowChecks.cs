@@ -47,6 +47,10 @@ public static class MaraFollowChecks
         MaraFieldChecks.Observe(g);At(g,note.X+.65f,note.Z);points=g.MissionSkillPoints;
         Need(g.MaraFieldCanFile&&g.FileMaraField()=="Field aid report filed"&&g.MissionSkillPoints==points&&g.tracking==0,"actual fourth local record, no bonus");
         g.RestoreMaraField();Need(g.MaraFieldDiscovered&&!g.MaraFieldActive&&g.FileMaraField()=="Field aid report already filed","actual durable fourth");
+        MaraFieldChecks.ObserveSupply(g);At(g,note.X+.65f,note.Z);points=g.MissionSkillPoints;
+        Need(g.MaraSupplyCanFile&&g.FileMaraSupply()=="Medical delivery filed"&&g.MissionSkillPoints==points&&g.tracking==0,"actual local fifth medical delivery report, no extra reward");
+        g.RestoreMaraSupply();Need(g.MaraSupplyDiscovered&&!g.MaraSupplyActive&&g.FileMaraSupply()=="Medical delivery already filed","durable fifth medical receipt");
+        Console.WriteLine("Mara medical supply link: actual paid Mercy bandage courier, remote arrival excluded, local destination infirmary receipt and safe fifth report passed");
         Console.WriteLine("Mara away from the ward: actual companion contact injury, paid local bandage and historical Mercy filing passed");
 
         g=Setup(out p,out m,out s);Injure(g,p);g.locker.Add(Item.Bandage);g.camp.water=1;At(g,100,100);g.Advance(20);

@@ -126,7 +126,7 @@ namespace Greywood
                 if(s==null){ReleaseGeneratorService(yardGeneratorDetails[i]);yardGeneratorDetails[i]=null;yardCollectors[i]=null;if(yard[i]){Destroy(yard[i].gameObject);yard[i]=null;}continue;}
                 int key=(int)s.kind*10000+s.rank*1000+(s.Ready?100:0)+(s.kind==Facility.Collector?0:s.Stage*10+s.crop);
                 key+=CampConstructionAppearance.VisualKey(s,economy);
-                if(s.kind==Facility.Garden)key=900000000+s.rank*10000+(s.Ready?5000:0)+GardenAppearance.Key(s,economy);
+                if(s.kind==Facility.Garden)key=900000000+s.rank*50000+(s.Ready?25000:0)+GardenAppearance.Key(s,economy);
                 if(s==game.MercyClinicStation)key+=1000000+(game.mercyClinicPending?1000000:0)+(owner.stores.Count(Item.Bandage)>0?2000000:0)+(owner.stores.Count(Item.Antiseptic)>0?4000000:0);
                 if(nearby && (!yard[i] || yardShape[i]!=key))
                 {

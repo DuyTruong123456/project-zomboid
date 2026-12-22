@@ -49,15 +49,15 @@ namespace Greywood
             {
                 float x=(i%3-1)*.45f,z=((economy?i%2:i/3)-.5f)*.46f;
                 float variation=1+(i%3-1)*.07f,h=look.Height*variation,w=look.Spread*variation;
-                float lean=look.Thirsty?22:0;
+                float lean=look.Thirsty?22:look.Overripe*12;
                 Part("Crop stem","Cylinder",x,.18f+h*.34f,z,.035f,h*.34f,.035f,look.LeafColor,0,lean);
                 // The actual stem and ripe fruit remain separate visible
                 // render-only pieces. The fruit offset is measured beyond
                 // the leaf width, never buried in a solid foliage blob.
-                if(look.Fruit)
+                if(look.Fruit&&i<Mathf.Max(1,GardenAppearance.Rows(economy)-look.Overripe))
                 {
                     float fruit=look.Crop==7?.18f:look.Crop==4?.095f:.095f;
-                    Part("Ripe crop","Sphere",x+w*.60f,.18f+(look.Crop==7?.07f:h*.48f),z-w*.20f,fruit,
+                    Part(look.Overripe>0?"Late crop":"Ripe crop","Sphere",x+w*.60f,.18f+(look.Crop==7?.07f:h*.48f),z-w*.20f,fruit,
                         look.Crop==4?fruit*1.8f:fruit*.95f,fruit,look.FruitColor);
                 }
                 string leafModel=look.Crop==0||look.Crop==1||look.Crop==3||look.Crop==5?"fern_02":"weed_plant_02";

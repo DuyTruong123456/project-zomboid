@@ -159,11 +159,100 @@ namespace Greywood
             if(irisHandoverAt<=0||!Stamp(irisHandoverFiledAt)||irisHandoverFiledAt<irisHandoverAt)irisHandoverFiledAt=0;
             if(!IrisHandoverActive&&tracking==IrisHandoverTracking)tracking=0;
         }
+
+        // Fifth original chapter: Iris herself returns after a genuinely
+        // completed round trip. A recalled undelivered load never qualifies.
+        public const int IrisReturnTracking=49;
+        public int irisReturnOrigin=-1,irisReturnDestination=-1,irisReturnItem=-1;
+        public float irisReturnAt,irisReturnFiledAt;
+        bool IrisReturnEligible=>IrisHandoverEligible&&irisHandoverFiledAt>0;
+        public bool IrisReturnDiscovered=>IrisReturnEligible&&irisReturnAt>0;
+        public bool IrisReturnActive=>IrisReturnDiscovered&&irisReturnFiledAt<=0&&AuditIris.hp>0;
+        public bool IrisReturnCanFile=>IrisReturnActive&&IrisAuditMeet&&!HandsBusy;
+        public int IrisReturnRow=>MaraSupplyRow+(MaraSupplyDiscovered?1:0);
+        public string IrisReturnPlace=>Base(irisReturnDestination)?.Name??"Greywood";
+        public string IrisReturnItemName=>(uint)irisReturnItem<Pack.Labels.Length?Pack.Labels[irisReturnItem]:"";
+        public string IrisReturnLabel=>irisReturnFiledAt>0?"Round trip filed":AuditIris.hp<=0?"Round trip unfinished":"RETURN";
+        public string IrisReturnObjective=>IrisReturnActive?"Meet Iris safely at her settlement to file her round trip":IrisReturnLabel;
+        public string IrisReturnInstruction=>irisReturnFiledAt>0?
+            "Iris returned after an actual delivery and recorded the completed round trip. The road can still become dangerous, and no lost supplies have been replaced.":
+            "Iris has taken the road herself again. She delivered a real load from her settlement and you witnessed her safe return home. Meet Iris at the settlement to record what this completed round trip means.";
+        void ObserveIrisReturn(Resident courier,Settlement home)
+        {
+            if(!IrisReturnEligible||IrisReturnDiscovered||courier!=AuditIris||courier.hp<=0||home==null||!home.claimed||home.id!=courier.homeId||
+                home.id!=courier.courier.origin||courier.courier.destination==home.id||!IrisAuditOnFoot||HandsBusy||level!=0||
+                courier.level!=0||Range(courier.x,courier.z)>6||!Clear(X,Z,courier.x,courier.z)||CourierThreat(courier.x,courier.z,3))return;
+            irisReturnOrigin=home.id;irisReturnDestination=courier.courier.destination;irisReturnItem=courier.courier.item;
+            irisReturnAt=MealNow;LogEntry("Iris completed and safely returned from a real delivery");
+        }
+        public bool TrackIrisReturn()
+        {
+            if(!IrisReturnActive)return false;tracking=IrisReturnTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool IrisReturnDestination(out float x,out float z)
+        {
+            x=z=0;if(!IrisReturnActive)return false;
+            if(level!=0){var stair=ByKey(level)?.Find(Fixture.Stairs);if(stair==null)return false;x=stair.X;z=stair.Z;return true;}
+            var p=AuditIris;var home=Base(p.homeId);if(home==null)return false;
+            x=p.level==0&&Range(p.x,p.z)<18?p.x:home.GateX;z=p.level==0&&Range(p.x,p.z)<18?p.z:home.GateZ;return true;
+        }
+        public string FileIrisReturn()
+        {
+            if(irisReturnFiledAt>0)return "Round trip already filed";
+            if(!IrisReturnCanFile)return "Meet Iris safely at her settlement";
+            irisReturnFiledAt=MealNow;if(tracking==IrisReturnTracking)tracking=0;LogEntry(IrisReturnLabel);return IrisReturnLabel;
+        }
+        public void RestoreIrisReturn()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            bool Site(int i)=>i==0||i>0&&ByKey(i)!=null;
+            if(!IrisReturnEligible||!Stamp(irisReturnAt)||irisReturnAt<irisHandoverFiledAt||!Site(irisReturnOrigin)||!Site(irisReturnDestination)||
+                irisReturnOrigin==irisReturnDestination||Array.IndexOf(CourierItems,(Item)irisReturnItem)<0)
+            {irisReturnAt=0;irisReturnOrigin=irisReturnDestination=irisReturnItem=-1;}
+            if(irisReturnAt<=0||!Stamp(irisReturnFiledAt)||irisReturnFiledAt<irisReturnAt)irisReturnFiledAt=0;
+            if(!IrisReturnActive&&tracking==IrisReturnTracking)tracking=0;
+        }
     }
     public static class IrisHandoverChecks
     {
         static void Need(bool ok,string why){if(!ok)throw new Exception("Iris handover: "+why);}
         static void At(Expedition g,float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Progress();}
+        public static void ObserveReturn(Expedition g)
+        {
+            Need(g.irisHandoverFiledAt>0&&!g.IrisReturnDiscovered,"fifth hidden before actual personal round trip");
+            g.scares=false;g.health=100;g.fatigue=g.hunger=g.thirst=0;g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.Energy=1;
+            var iris=g.AuditIris;var home=g.Base(iris.homeId);var receiver=g.camp;
+            Need(home?.claimed==true&&home.id!=0&&receiver.claimed&&!iris.team&&!iris.courier.Active,"actual settled Iris and connected communities");
+            home.nextRaid=receiver.nextRaid=999;
+            void Gate()
+            {
+                g.selectedCamp=home.id;At(g,home.GateX+.65f,home.GateZ);
+                iris.x=home.GateX;iris.z=home.GateZ;iris.hp=100;iris.hunger=iris.thirst=iris.fatigue=5;iris.level=0;
+                iris.woundSeverity=iris.bleedRate=0;iris.team=iris.escort=false;
+            }
+            Gate();Need(home.stores.Add(Item.Water,2),"fixture finite home supplies");
+            int stock=home.stores.Count(Item.Water),delivered=receiver.courierDeliveries;
+            Need(g.DispatchCourier(iris,receiver.id,Item.Water,1)=="Courier dispatched"&&g.RecallCourier(iris)=="Courier recalled","actual undelivered recall");
+            for(int n=0;n<80&&iris.courier.Active;n++)g.Step(0,0,false,false,false,.05f);
+            Need(!iris.courier.Active&&home.stores.Count(Item.Water)==stock&&receiver.courierDeliveries==delivered&&!g.IrisReturnDiscovered,"actual recalled cargo restored without false round-trip credit");
+            Gate();
+            Need(g.DispatchCourier(iris,receiver.id,Item.Water,1)=="Courier dispatched"&&home.stores.Count(Item.Water)==stock-1,"actual first Iris cargo");
+            At(g,100,100);for(int n=0;n<120&&iris.courier.Active;n++)g.Advance(5);
+            Need(!iris.courier.Active&&receiver.courierDeliveries==delivered+1&&!g.IrisReturnDiscovered,"actual off-screen completed round trip does not trigger local story");
+            Gate();Need(g.DispatchCourier(iris,receiver.id,Item.Water,1)=="Courier dispatched","actual second Iris cargo");
+            At(g,100,100);for(int n=0;n<120&&iris.courier.Active&&!iris.courier.returning;n++)g.Advance(5);
+            Need(iris.courier.Active&&iris.courier.returning&&!iris.courier.HasCargo&&receiver.courierDeliveries==delivered+2&&!g.IrisReturnDiscovered,"actual delivery complete but return not yet witnessed");
+            At(g,home.GateX+.8f,home.GateZ);
+            for(int n=0;n<2500&&iris.courier.Active&&!g.IrisReturnDiscovered;n++)g.Step(0,0,false,false,false,.05f);
+            Need(!iris.courier.Active&&g.IrisReturnActive&&iris.homeId==g.irisReturnOrigin&&g.irisReturnDestination==receiver.id&&g.irisReturnItem==(int)Item.Water,"actual personal witnessed round trip");
+            Need(g.TrackIrisReturn()&&ObjectiveInbox.Build(g).Exists(row=>row.Kind==ObjectiveInboxKind.IrisReturn&&row.Tracked&&row.Selection==g.IrisReturnRow),"actual tracked fifth story");
+            At(g,100,100);Need(g.FileIrisReturn()=="Meet Iris safely at her settlement","no remote filing");
+            g.selectedCamp=home.id;for(int i=0;i<16;i++)
+            {
+                double a=i*Math.PI/8;At(g,iris.x+.8f*(float)Math.Cos(a),iris.z+.8f*(float)Math.Sin(a));if(g.IrisReturnCanFile)return;
+            }
+            throw new Exception("Iris return: actual local safe filing approach");
+        }
         public static void Observe(Expedition g)
         {
             Need(g.irisExitStatus==Expedition.IrisExitFiled&&!g.IrisHandoverDiscovered,"fourth chapter hidden after actual mall passage");

@@ -28,6 +28,8 @@ namespace Greywood
             {
                 foreach(var s in c.sites)
                 {
+                    if(s.kind!=Facility.Garden||s.crop<0||s.crop==3||s.Stage!=5)s.ripeMinutes=0;
+                    else s.ripeMinutes=float.IsNaN(s.ripeMinutes)?0:Math.Clamp(s.ripeMinutes,0,Installation.HarvestAgeCap);
                     if(s.kind!=Facility.Fence){s.weatherMinutes=s.weatherDamage=0;continue;}
                     float threshold=PalisadeWeatherExposure*(s.braced?2:1);
                     s.weatherMinutes=float.IsNaN(s.weatherMinutes)?0:Math.Clamp(s.weatherMinutes,0,threshold-.01f);

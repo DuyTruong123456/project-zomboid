@@ -28,6 +28,17 @@ public sealed class InfectedAudioSceneTests
             float peak=0;double sum=0;foreach(float sample in samples){peak=Mathf.Max(peak,Mathf.Abs(sample));sum+=sample*sample;}
             Assert.Greater(peak,.02f,path);Assert.LessOrEqual(peak,1,path);Assert.Greater(sum,.1,path);
         }
+        foreach(FootGround ground in Enum.GetValues(typeof(FootGround)))
+        {
+            var request=new InfectedVoice(1,InfectedVocal.Shamble,1,3,0,0,1,1,.3f,ground);
+            var contact=sound.InfectedClip(request);Assert.NotNull(contact);Assert.Greater(contact.samples,1000);
+            if(ground!=FootGround.Pavement)
+            {
+                Assert.AreNotSame(sound.InfectedClip(InfectedVocal.Shamble,1),contact);
+                Assert.True(contact.name.Contains(ground.ToString().ToLowerInvariant()));
+                float[] samples=new float[contact.samples];Assert.True(contact.GetData(samples,0));double sum=0;foreach(float s in samples)sum+=s*s;Assert.Greater(sum,.1);
+            }
+        }
         var g=InfectedVoiceChecks.Road(out var e);
         float oldVolume=sound.Volume,oldEffects=sound.Effects;bool oldSpatial=sound.Spatial;
         sound.Attach(g);sound.Volume=sound.Effects=1;sound.Spatial=true;

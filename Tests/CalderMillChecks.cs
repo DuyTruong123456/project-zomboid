@@ -47,11 +47,15 @@ public static class CalderMillChecks
         CalderWeatherChecks.Observe(g);Use(g,log,"Inspect");points=g.MissionSkillPoints;
         Need(g.CalderWeatherCanFile&&g.FileCalderWeather()=="Storm maintenance filed"&&g.MissionSkillPoints==points&&g.tracking==0,"genuine fourth paid repair and actual cold mill report without bonus");
         g.RestoreCalderWeather();Need(g.CalderWeatherDiscovered&&!g.CalderWeatherActive&&g.FileCalderWeather()=="Storm maintenance already filed","actual historical fourth");
+        CalderRoadChecks.Observe(g);Use(g,log,"Inspect");points=g.MissionSkillPoints;
+        Need(g.CalderRoadCanFile&&g.FileCalderRoad()=="Road maintenance filed"&&g.MissionSkillPoints==points&&g.tracking==0,"actual fifth local road maintenance receipt without reward");
+        g.RestoreCalderRoad();Need(g.CalderRoadDiscovered&&!g.CalderRoadActive&&g.FileCalderRoad()=="Road maintenance already filed","durable fifth story");
 
     }
     public static void Run()
     {
         RunBranch(true);RunBranch(false);
+        Console.WriteLine("Calder roads: real local tank restoration and finite scrap, actual district, no free fuel or reward, tracked return and historical fifth report passed");
         Console.WriteLine("Calder before the next storm: actual finite fence construction, real delayed weather wear, locally paid repair, no remote report, safe original cold mill filing passed");
         Console.WriteLine("Calder cold mill: genuine station report, natural burned spread versus actual paid dousing, cold local bay, finite real workbench dressing, remote/danger rejection and saved historical outcome passed");
     }

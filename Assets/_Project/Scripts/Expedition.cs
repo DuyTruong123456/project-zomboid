@@ -101,7 +101,7 @@ namespace Greywood
             if(CanMove(X,Z+vz*dt)) Z+=vz*dt;
             Footstep(surveyOldX,surveyOldZ,dt,magnitude,fast,crouch);
             FitnessPractice(surveyOldX,surveyOldZ,fast);
-            PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);MoodWalk(surveyOldX,surveyOldZ);ObserveInezWalk(surveyOldX,surveyOldZ);ObserveAlderTrailWalk(surveyOldX,surveyOldZ);ObserveNoaWinterWalk(surveyOldX,surveyOldZ);ObserveNoaWildWalk(surveyOldX,surveyOldZ);
+            PondSurveyWalk(surveyOldX,surveyOldZ);LeaveBloodTrace(surveyOldX,surveyOldZ);MoodWalk(surveyOldX,surveyOldZ);ObserveInezWalk(surveyOldX,surveyOldZ);ObserveAlderTrailWalk(surveyOldX,surveyOldZ);ObserveNoaWinterWalk(surveyOldX,surveyOldZ);ObserveNoaWildWalk(surveyOldX,surveyOldZ);ObserveNoaTraceWalk(surveyOldX,surveyOldZ);
             if(Kit && Home && !Open) Done=true;
             float follow=1-(float)Math.Exp(-7*dt);
             CameraX+=(X-CameraX)*follow;

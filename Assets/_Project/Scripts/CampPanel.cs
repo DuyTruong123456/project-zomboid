@@ -353,10 +353,13 @@ namespace Greywood
                 Meter(x,311,"Water",s.wet/100,0x98c8d9);Meter(x,349,"Soil",s.soil/100,Gold);Meter(x,387,"Growth",s.growth,Green);
                 float rate=CountySeasons.GardenGrowthRate(game.CalendarDay(game.day),crop);
                 Text(x,422,466,Tr(game.CalendarSeason)+" • "+Tr(CountySeasons.GardenCropProfile(crop))+"   "+Tr("Growth rate")+" "+(rate*100).ToString("0")+"%",16,rate<.70f?Gold:Green,32,localize:false);
-                Text(x,450,466,Tr("Watered estimate")+" "+game.GardenForecastHours(s,crop).ToString("0.#")+" "+Tr("hours")+"   /   "+Tr("Soil")+" "+def.soil+"+   /   "+Tr("Yield")+" "+(def.yield+s.rank-1)+"   /   "+game.camp.seeds+" "+Tr("seeds"),15,Gold,32,localize:false);
+                Text(x,450,466,Tr("Watered estimate")+" "+game.GardenForecastHours(s,crop).ToString("0.#")+" "+Tr("hours")+"   /   "+Tr("Soil")+" "+def.soil+"+   /   "+Tr("Yield")+" "+s.ProjectedYield(crop)+"   /   "+game.camp.seeds+" "+Tr("seeds"),15,Gold,32,localize:false);
                 if(s.crop<0 && Button(x,496,224,"Change seed"))seedIndex=(seedIndex+1)%Seed.All.Length;
                 if(s.crop<0 && Button(x+236,496,230,"Plant",true))response=game.Tend(s,seedIndex,"Plant");
                 if(s.Stage==5 && Button(x,496,466,"Harvest",true))response=game.Tend(s,0,"Harvest");
+                if(s.Stage==5&&s.crop!=3)Text(x,545,466,
+                    s.HarvestLoss>0?Tr("Overripe • harvest yield reduced"):Tr("Best harvest within 48 hours")+" • "+Mathf.Max(0,(Installation.HarvestGrace-s.ripeMinutes)/60).ToString("0.#")+" "+Tr("hours"),
+                    13,s.HarvestLoss>0?Gold:Green,17,localize:false);
                 if(Button(x,564,224,"Water • 1 L"))response=game.Tend(s,0,"Water");
                 if(Button(x+236,564,230,"Fertilize • 1 herb"))response=game.Tend(s,0,"Feed");
                 if(Button(x,623,466,"Compost • 2 stale apples • 10 min",game.CheckAppleCompost(s)=="",48,16))response=game.Tend(s,0,Expedition.CompostAppleAction);

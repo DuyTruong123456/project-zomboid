@@ -195,11 +195,97 @@ namespace Greywood
             if(maraFieldAt<=0||!Stamp(maraFieldFiledAt)||maraFieldFiledAt<maraFieldAt)maraFieldFiledAt=0;
             if(!MaraFieldActive&&tracking==MaraFieldTracking)tracking=0;
         }
+
+        // Fifth original chapter: a real bandage shipment from Mercy to a
+        // working community infirmary, only when actually witnessed locally.
+        public const int MaraSupplyTracking=48;
+        public int maraSupplyCourier=-1,maraSupplyDestination=-1,maraSupplyAmount;
+        public float maraSupplyAt,maraSupplyFiledAt;
+        bool MaraSupplyEligible=>MaraFieldEligible&&maraFieldFiledAt>0;
+        public bool MaraSupplyDiscovered=>MaraSupplyEligible&&maraSupplyAt>0;
+        public bool MaraSupplyActive=>MaraSupplyDiscovered&&maraSupplyFiledAt<=0;
+        public bool MaraSupplyCanFile=>MaraSupplyActive&&MaraFollowAdmissionNear(MaraFollowAdmissions);
+        public int MaraSupplyRow=>EliBackupRow+(EliBackupDiscovered?1:0);
+        public string MaraSupplyPlace=>Base(maraSupplyDestination)?.Name??"Greywood";
+        public string MaraSupplyCourierName=>maraSupplyCourier>=0&&maraSupplyCourier<camp.people.Count?camp.people[maraSupplyCourier].Name:"";
+        public string MaraSupplyLabel=>maraSupplyFiledAt>0?"Medical delivery filed":"RETURN";
+        public string MaraSupplyObjective=>MaraSupplyActive?"File Mercy's medical delivery at admissions":MaraSupplyLabel;
+        public string MaraSupplyInstruction=>maraSupplyFiledAt>0?
+            "Mara recorded a real witnessed shipment of bandages from Mercy to a working community infirmary. The bandages reached its stores; later patient care is a separate event.":
+            "A survivor carried actual bandages from Mercy to a claimed settlement with a working aid station. Mara witnessed the arrival at the destination. Return to Mercy admissions to record this medical supply link.";
+        void ObserveMaraSupply(Resident courier,Settlement receiver,Item item,int amount)
+        {
+            if(!MaraSupplyEligible||MaraSupplyDiscovered||courier==null||courier.courier.origin!=Parcel.Mercy||item!=Item.Bandage||
+                amount<1||amount>2||receiver==null||receiver.id==Parcel.Mercy||!receiver.claimed||receiver.physicalRaid||
+                receiver.Levels(Facility.Infirmary)<=0||!MaraWardOnFoot||LocalCampDanger(4)||courier.level!=0||
+                Range(courier.x,courier.z)>6||!Clear(X,Z,courier.x,courier.z))return;
+            maraSupplyCourier=courier.id;maraSupplyDestination=receiver.id;maraSupplyAmount=amount;maraSupplyAt=MealNow;
+            LogEntry("Mara witnessed an actual bandage delivery from Mercy");
+        }
+        public bool TrackMaraSupply()
+        {
+            if(!MaraSupplyActive)return false;tracking=MaraSupplyTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool MaraSupplyDestination(out float x,out float z)
+        {
+            x=z=0;if(!MaraSupplyActive)return false;var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):MaraFollowAdmissions;
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileMaraSupply()
+        {
+            if(maraSupplyFiledAt>0)return "Medical delivery already filed";
+            if(!MaraSupplyCanFile)return "Return safely to Mercy admissions";
+            maraSupplyFiledAt=MealNow;if(tracking==MaraSupplyTracking)tracking=0;LogEntry(MaraSupplyLabel);return MaraSupplyLabel;
+        }
+        public void RestoreMaraSupply()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            if(!MaraSupplyEligible||!Stamp(maraSupplyAt)||maraSupplyAt<maraFieldFiledAt||maraSupplyCourier<0||maraSupplyCourier>=camp.people.Count||
+                maraSupplyDestination<0||maraSupplyDestination==Parcel.Mercy||maraSupplyDestination>0&&ByKey(maraSupplyDestination)==null||maraSupplyAmount<1||maraSupplyAmount>2)
+            {maraSupplyAt=0;maraSupplyCourier=maraSupplyDestination=-1;maraSupplyAmount=0;}
+            if(maraSupplyAt<=0||!Stamp(maraSupplyFiledAt)||maraSupplyFiledAt<maraSupplyAt)maraSupplyFiledAt=0;
+            if(!MaraSupplyActive&&tracking==MaraSupplyTracking)tracking=0;
+        }
     }
     public static class MaraFieldChecks
     {
         static void Need(bool ok,string why){if(!ok)throw new Exception("Mara field: "+why);}
         static void At(Expedition g,float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Progress();}
+        public static void ObserveSupply(Expedition g)
+        {
+            Need(g.maraFieldFiledAt>0&&!g.MaraSupplyDiscovered,"fifth hidden until actual medical delivery");
+            g.scares=false;g.health=100;g.hunger=g.thirst=g.fatigue=0;g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.Energy=1;
+            var h=g.ByKey(Parcel.Mercy);var source=g.MercyClinicSource;var receiver=g.camp;
+            if(source==null)
+            {
+                var note=h.Find(Fixture.Note);At(g,note.X+.65f,note.Z);
+                var door=h.Find(Fixture.Door);Need(!door.state.open&&!door.state.broken,"actual secure Mercy entrance");
+                Need(g.Establish().Contains("claimed"),"actual original Mercy claim");source=g.MercyClinicSource;
+            }
+            Need(source?.claimed==true&&receiver.claimed&&receiver.Levels(Facility.Infirmary)>0,"real two settlements with working destination aid station");
+            source.nextRaid=receiver.nextRaid=999;
+            // A separate real resident is made available by the test fixture.
+            var courier=g.camp.people.Find(p=>p.id!=g.maraFieldPatient&&p.id!=g.maraFollowMedic&&!p.joined);
+            if(courier==null)courier=g.camp.people.Find(p=>p.id!=g.maraFieldPatient&&p.id!=g.maraFollowMedic&&!p.courier.Active&&!p.ride.Active);
+            Need(courier!=null,"available actual resident");
+            courier.joined=courier.seen=true;courier.homeId=source.id;courier.level=0;
+            void Gate()
+            {
+                g.selectedCamp=source.id;At(g,source.GateX+.65f,source.GateZ);
+                courier.x=source.GateX;courier.z=source.GateZ;courier.hp=100;courier.hunger=courier.thirst=courier.fatigue=5;
+                courier.woundSeverity=courier.bleedRate=0;courier.team=courier.escort=false;courier.job=Duty.Rest;
+            }
+            Gate();Need(source.stores.Add(Item.Bandage,2),"fixture finite Mercy stock");
+            int origin=source.stores.Count(Item.Bandage),deliveries=receiver.courierDeliveries;
+            Need(g.DispatchCourier(courier,receiver.id,Item.Bandage,1)=="Courier dispatched"&&source.stores.Count(Item.Bandage)==origin-1,"actual paid bandage shipment");
+            At(g,100,100);for(int n=0;n<120&&courier.courier.Active;n++)g.Advance(5);
+            Need(!courier.courier.Active&&receiver.courierDeliveries==deliveries+1&&!g.MaraSupplyDiscovered,"actual off-screen shipment is not a witnessed story");
+            Gate();Need(g.DispatchCourier(courier,receiver.id,Item.Bandage,1)=="Courier dispatched"&&source.stores.Count(Item.Bandage)==origin-2,"actual second paid shipment");
+            At(g,receiver.GateX+.8f,receiver.GateZ);
+            for(int n=0;n<2500&&courier.courier.Active&&!g.MaraSupplyActive;n++)g.Step(0,0,false,false,false,.05f);
+            Need(g.MaraSupplyActive&&g.maraSupplyCourier==courier.id&&g.maraSupplyDestination==receiver.id&&g.maraSupplyAmount==1&&receiver.courierDeliveries==deliveries+2,"actual locally witnessed bandage arrival");
+            Need(g.TrackMaraSupply()&&ObjectiveInbox.Build(g).Exists(row=>row.Kind==ObjectiveInboxKind.MaraSupply&&row.Tracked&&row.Selection==g.MaraSupplyRow)&&g.FileMaraSupply()=="Return safely to Mercy admissions","actual tracked report and no remote filing");
+        }
         public static void Observe(Expedition g)
         {
             Need(g.maraFollowStatus==Expedition.MaraFollowFiled&&!g.MaraFieldDiscovered,"fourth hidden before actual field care");

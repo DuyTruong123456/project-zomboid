@@ -46,6 +46,18 @@ namespace Greywood
                     (Raining?FootGround.WetGrass:CountyFrostAppearance.Condition(this)==GroundFrost.Heavy?FootGround.FrostGrass:FootGround.Grass);
             }
         }
+        public FootGround InfectedFootGround(Infected e)
+        {
+            if(e.stair.InFlight)return FootGround.Stairs;
+            if(e.level!=0||shelter.Contains(e.x,e.z))return FootGround.Interior;
+            foreach(var h in nearby)if(h.Contains(e.x,e.z))return FootGround.Interior;
+            if(Reedwater.Pier(e.x,e.z))return FootGround.Boardwalk;
+            if(PondWet(e.x,e.z))return FootGround.Water;
+            if(PondMud(e.x,e.z))return FootGround.Mud;
+            bool hard=County.StreetDistance(e.x,e.z)<3.91f;
+            return hard?(Raining?FootGround.WetPavement:FootGround.Pavement):
+                (Raining?FootGround.WetGrass:CountyFrostAppearance.Condition(this)==GroundFrost.Heavy?FootGround.FrostGrass:FootGround.Grass);
+        }
         void Footstep(float oldX,float oldZ,float dt,float magnitude,bool fast,bool crouch)
         {
             // Actual displacement, not intended input. Pressing against a

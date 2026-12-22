@@ -211,14 +211,15 @@ namespace Greywood
             var b=Base(r.returning?r.origin:r.destination);
             if(b==null||!b.claimed||CourierThreat(p.x,p.z,3))
             {p.activity="Courier waiting for a safe gate";return;}
+            bool completedRoundTrip=r.returning&&!r.HasCargo;
             string cargo=CourierCargo(p);
             if(r.HasCargo&&!CourierStore(b).Add((Item)r.item,r.amount))
             {p.activity="Receiver locker full • holding "+cargo;return;}
-            if(!r.returning&&r.HasCargo){CourierCommunityAidDelivered(b,(Item)r.item,r.amount);ObserveIrisDelivery(p,b,(Item)r.item,r.amount);if(local)ObserveIrisHandover(p,b,(Item)r.item,r.amount);}
+            if(!r.returning&&r.HasCargo){CourierCommunityAidDelivered(b,(Item)r.item,r.amount);ObserveIrisDelivery(p,b,(Item)r.item,r.amount);if(local){ObserveIrisHandover(p,b,(Item)r.item,r.amount);ObserveMaraSupply(p,b,(Item)r.item,r.amount);}}
             r.amount=0;
             if(r.returning)
             {
-                CourierIncidentReturned(p);r.Clear();p.activity="Returned from delivery";p.waitRoute=0;LogEntry(p.Name+" returned to "+b.Name);return;
+                if(local&&completedRoundTrip)ObserveIrisReturn(p,b);CourierIncidentReturned(p);r.Clear();p.activity="Returned from delivery";p.waitRoute=0;LogEntry(p.Name+" returned to "+b.Name);return;
             }
             b.courierDeliveries=Math.Min(9999,b.courierDeliveries+1);b.courierDeliveryDay=day;
             Milestone(p.Name+" delivered "+cargo+" to "+b.Name);

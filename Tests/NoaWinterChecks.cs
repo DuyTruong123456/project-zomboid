@@ -60,6 +60,10 @@ public static class NoaWinterChecks
         WildEvidence(g);AtReport(g);pts=g.MissionSkillPoints;xp=g.SkillXP(PlayerSkill.Trailcraft);
         Need(g.NoaWildCanFile&&g.FileNoaWild()=="Wildlife record filed"&&g.tracking==0&&g.MissionSkillPoints==pts&&g.SkillXP(PlayerSkill.Trailcraft)==xp,"actual optional fourth local report without new currency");
         g.RestoreNoaWild();Need(g.NoaWildDiscovered&&!g.NoaWildActive&&g.FileNoaWild()=="Wildlife record already filed","historical optional report persists");
+        NoaWildChecks.ObserveInfected(g);AtReport(g);pts=g.MissionSkillPoints;xp=g.SkillXP(PlayerSkill.Trailcraft);
+        Need(g.NoaTraceCanFile&&g.FileNoaTrace()=="Infected trace filed"&&g.MissionSkillPoints==pts&&g.SkillXP(PlayerSkill.Trailcraft)==xp&&g.tracking==0,"actual fifth local record without reward");
+        g.RestoreNoaTrace();Need(g.NoaTraceDiscovered&&!g.NoaTraceActive&&g.FileNoaTrace()=="Infected trace already filed","durable fifth historical report");
+        Console.WriteLine("Noa infected trace: original authored forest actor moves on wet ground, no remote observation, real local walking and safe historical fifth report passed");
         Console.WriteLine("Noa tracks in the silence: two actual distinct physical hoof trails, local journal tracking, no remote record, no reward and safe ranger filing passed");
         Console.WriteLine("Noa before the thaw: genuine second report, distinct crew reopening, finite cloth and real forest frost, sequential contiguous east trail, safe original ranger report, no extra rewards passed");
     }

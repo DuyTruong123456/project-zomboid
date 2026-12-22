@@ -7,9 +7,10 @@ namespace Greywood
     {
         public readonly int Id,Take,Priority;
         public readonly InfectedVocal Cue;
+        public readonly FootGround Ground;
         public readonly float X,Z,Y,Pitch,Gain;
-        public InfectedVoice(int id,InfectedVocal cue,int take,int priority,float x,float z,float y,float pitch,float gain)
-        {Id=id;Cue=cue;Take=take;Priority=priority;X=x;Z=z;Y=y;Pitch=pitch;Gain=gain;}
+        public InfectedVoice(int id,InfectedVocal cue,int take,int priority,float x,float z,float y,float pitch,float gain,FootGround ground=FootGround.Pavement)
+        {Id=id;Cue=cue;Take=take;Priority=priority;X=x;Z=z;Y=y;Pitch=pitch;Gain=gain;Ground=ground;}
         public string Family=>Cue.ToString().ToLowerInvariant();
     }
     // Optional accessibility caption for a real accepted sound. It contains
@@ -90,7 +91,7 @@ namespace Greywood
             if(gain<=.025f)return;
             int seq=m.sequence++;
             float pitch=InfectedVoiceIdentity.Pitch(e.id)*(cue==InfectedVocal.Pursuit?1.05f:cue==InfectedVocal.Collapse?.91f:1);
-            pending.Add(new InfectedVoice(e.id,cue,InfectedVoiceIdentity.Take(e.id,cue,seq),Priority(cue),e.x,e.z,y,pitch,gain*Strength(cue)));
+            pending.Add(new InfectedVoice(e.id,cue,InfectedVoiceIdentity.Take(e.id,cue,seq),Priority(cue),e.x,e.z,y,pitch,gain*Strength(cue),cue==InfectedVocal.Shamble?run.InfectedFootGround(e):FootGround.Pavement));
         }
         public IReadOnlyList<InfectedVoice> Tick(Expedition run,float dt,bool active)
         {

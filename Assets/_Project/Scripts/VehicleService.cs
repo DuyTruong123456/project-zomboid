@@ -43,14 +43,16 @@ namespace Greywood
                 return "Engine rebuild needs a workshop, nearby mechanic, or powered fire bay";
             int cost=cell?1:part==0?2:1;
             if(!bag.Take(cell?Item.Cell:Item.Parts,cost))return cell?"Need battery":"Need "+cost+" scrap";
+            int previous=v.parts[part];
             v.parts[part]=Math.Min(100,v.parts[part]+(cell?100:40));
-            Advance(cell?6:VehicleRepairMinutes(part==0?25:12));if(!cell)GainMechanicsPractice();Noise(X,Z,17,"repair");return ((CarPart)part)+" serviced";
+            if(part==(int)CarPart.Body){v.bodyWeatherDamage=Math.Max(0,v.bodyWeatherDamage-(v.parts[part]-previous));v.bodyWeatherMinutes=0;}
+            Advance(cell?6:VehicleRepairMinutes(part==0?25:12));if(!cell)GainMechanicsPractice();if(part==(int)CarPart.Tank)ObserveCalderRoadRepair(v,previous);Noise(X,Z,17,"repair");return ((CarPart)part)+" serviced";
         }
         void MotorTime(float minutesPassed)
         {
             foreach(var v in fleet)
             {
-                if(v.parts[2]<45)v.fuel=Math.Max(0,v.fuel-minutesPassed*(45-v.parts[2])*.00055f);
+                if(v.FuelLeakPerMinute>0)v.fuel=Math.Max(0,v.fuel-minutesPassed*v.FuelLeakPerMinute);
                 if(v.fuel<=0)v.running=false;
                 if(v.alarm>0)
                 {

@@ -7,6 +7,7 @@ namespace Greywood
     {
         readonly Transform[] mudPrintViews=new Transform[Expedition.MudTrackCap];
         readonly Transform[] hoofPrintViews=new Transform[Expedition.DeerTrackCap];
+        readonly Transform[] infectedPrintViews=new Transform[Expedition.InfectedTrackCap];
         Mesh mudSole,hoofSole;
         MaterialPropertyBlock mudPrintColor;
         Mesh MudSole()
@@ -59,9 +60,30 @@ namespace Greywood
                 t.GetComponent<MeshRenderer>().SetPropertyBlock(mudPrintColor);
             }
         }
+        void DrawInfectedTracks()
+        {
+            for(int i=0;i<infectedPrintViews.Length;i++)
+            {
+                var m=i<game.infectedTracks.Count?game.infectedTracks[i]:null;
+                bool show=m!=null&&game.level==0&&m.life>0&&game.Range(m.x,m.z)<13&&game.VisibleAt(m.x,m.z)&&game.VisualClear(game.X,game.Z,m.x,m.z);
+                if(!show){if(infectedPrintViews[i]&&infectedPrintViews[i].gameObject.activeSelf)infectedPrintViews[i].gameObject.SetActive(false);continue;}
+                if(!infectedPrintViews[i])
+                {
+                    var o=new GameObject("Fading infected shoe impression");o.AddComponent<MeshFilter>().sharedMesh=MudSole();
+                    var r=o.AddComponent<MeshRenderer>();r.sharedMaterial=Enamel(0x594638);r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=true;
+                    infectedPrintViews[i]=o.transform;mudPrintColor??=new MaterialPropertyBlock();
+                }
+                var t=infectedPrintViews[i];if(!t.gameObject.activeSelf)t.gameObject.SetActive(true);
+                t.position=Footing(m.x,m.z)+Vector3.up*.018f;t.rotation=Quaternion.Euler(0,m.yaw,0);
+                float fade=Mathf.Clamp01(m.life/(m.frost?Expedition.InfectedFrostLifetime:Expedition.InfectedTrackLifetime))*m.strength;
+                t.localScale=new Vector3(.85f,1,1.12f)*Mathf.Lerp(.63f,1,fade);
+                mudPrintColor.SetColor("_BaseColor",m.frost?Color.Lerp(Tint(0xc2c8b7),Tint(0x657064),fade):Color.Lerp(Tint(0x7e705d),Tint(0x56463a),fade));
+                t.GetComponent<MeshRenderer>().SetPropertyBlock(mudPrintColor);
+            }
+        }
         void DrawMudTracks()
         {
-            DrawWildTracks();
+            DrawWildTracks();DrawInfectedTracks();
             for(int i=0;i<mudPrintViews.Length;i++)
             {
                 var m=i<game.mudTracks.Count?game.mudTracks[i]:null;
@@ -86,6 +108,7 @@ namespace Greywood
         void FreeMudTracks()
         {
             foreach(var t in mudPrintViews)if(t)Destroy(t.gameObject);
+            foreach(var t in infectedPrintViews)if(t)Destroy(t.gameObject);
             if(mudSole)Destroy(mudSole);
             foreach(var t in hoofPrintViews)if(t)Destroy(t.gameObject);
             if(hoofSole)Destroy(hoofSole);

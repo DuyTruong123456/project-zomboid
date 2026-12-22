@@ -144,6 +144,74 @@ namespace Greywood
             if(calderWeatherRepairAt<=0||!Stamp(calderWeatherFiledAt)||calderWeatherFiledAt<calderWeatherRepairAt)calderWeatherFiledAt=0;
             if(!CalderWeatherActive&&tracking==CalderWeatherTracking)tracking=0;
         }
+
+        // Fifth optional original chapter: a real road vehicle becomes
+        // serviceable after a local paid tank repair. The fuel and vehicle
+        // are never supplied or replenished by the story.
+        public const int CalderRoadTracking=44;
+        public int calderRoadVehicle,calderRoadBefore,calderRoadAfter;
+        public float calderRoadX,calderRoadZ,calderRoadRepairAt,calderRoadFiledAt;
+        bool CalderRoadEligible=>CalderWeatherEligible&&calderWeatherFiledAt>0;
+        public bool CalderRoadDiscovered=>CalderRoadEligible&&calderRoadRepairAt>0;
+        public bool CalderRoadActive=>CalderRoadDiscovered&&calderRoadFiledAt<=0;
+        public bool CalderRoadCanFile=>CalderRoadActive&&CalderMillSafe&&CalderNear(CalderMillNote);
+        public int CalderRoadRow=>IrisHandoverRow+(IrisHandoverDiscovered?1:0);
+        public string CalderRoadDistrict=>County.Names[County.Zone(calderRoadX,calderRoadZ)];
+        public string CalderRoadLabel=>calderRoadFiledAt>0?"Road maintenance filed":"RETURN";
+        public string CalderRoadObjective=>CalderRoadActive?"File the vehicle maintenance record at the cold mill":CalderRoadLabel;
+        public string CalderRoadInstruction=>calderRoadFiledAt>0?
+            "Calder recorded a real paid repair to a damaged vehicle tank. That vehicle was no longer leaking at the time of the repair; its future condition can still change.":
+            "The communities need reliable transport as well as shelter. Calder restored a real damaged vehicle tank beside the car, paying scrap and preventing further fuel loss. Return to the cold timber yard log to record where the work happened.";
+        void ObserveCalderRoadRepair(Vehicle v,int previous)
+        {
+            if(!CalderRoadEligible||CalderRoadDiscovered||v==null||v.Ruined||previous<0||previous>=45||
+                v.parts[(int)CarPart.Tank]<45||health<=0||level!=0||driver!=0||boarding!=0||HandsBusy||Combat||LocalCampDanger(4)||NearCar()!=v)return;
+            calderRoadVehicle=v.id;calderRoadBefore=previous;calderRoadAfter=v.parts[(int)CarPart.Tank];
+            calderRoadX=v.x;calderRoadZ=v.z;calderRoadRepairAt=MealNow;LogEntry("Calder restored a real damaged vehicle tank");
+        }
+        public bool TrackCalderRoad()
+        {
+            if(!CalderRoadActive)return false;tracking=CalderRoadTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool CalderRoadDestination(out float x,out float z)
+        {
+            x=z=0;if(!CalderRoadActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):CalderMillNote;
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileCalderRoad()
+        {
+            if(calderRoadFiledAt>0)return "Road maintenance already filed";
+            if(!CalderRoadCanFile)return "Return safely to the cold timber yard log";
+            calderRoadFiledAt=MealNow;if(tracking==CalderRoadTracking)tracking=0;LogEntry(CalderRoadLabel);return CalderRoadLabel;
+        }
+        public void RestoreCalderRoad()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            if(!CalderRoadEligible||!Stamp(calderRoadRepairAt)||calderRoadRepairAt<calderWeatherFiledAt||
+                calderRoadBefore<0||calderRoadBefore>=45||calderRoadAfter!=Math.Min(100,calderRoadBefore+40)||calderRoadAfter<45||
+                !fleet.Exists(v=>v.id==calderRoadVehicle)||!(Math.Abs(calderRoadX)<=County.Edge&&Math.Abs(calderRoadZ)<=County.Edge))
+            {calderRoadRepairAt=calderRoadX=calderRoadZ=0;calderRoadVehicle=calderRoadBefore=calderRoadAfter=0;}
+            if(calderRoadRepairAt<=0||!Stamp(calderRoadFiledAt)||calderRoadFiledAt<calderRoadRepairAt)calderRoadFiledAt=0;
+            if(!CalderRoadActive&&tracking==CalderRoadTracking)tracking=0;
+        }
+    }
+    public static class CalderRoadChecks
+    {
+        static void Need(bool b,string why){if(!b)throw new Exception("Calder road: "+why);}
+        public static void Observe(Expedition g)
+        {
+            Need(g.calderWeatherFiledAt>0&&!g.CalderRoadDiscovered,"actual fifth remains hidden until paid work");
+            var car=g.fleet.Find(v=>v.id==8);Need(car!=null&&!car.Ruined&&car.parts[(int)CarPart.Tank]<45,"actual original damaged roadside vehicle");
+            g.level=0;g.climb=0;g.X=g.CameraX=car.AtX(car.Spec.width*.5f+.3f,0);g.Z=g.CameraZ=car.AtZ(car.Spec.width*.5f+.3f,0);
+            g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            Need(g.NearCar()==car&&!g.CalderRoadDiscovered,"actual local accessible car alone is not a receipt");
+            if(g.bag.Count(Item.Hammer)==0&&g.Primary!=Item.Hammer)Need(g.bag.Add(Item.Hammer),"fixture hammer");
+            Need(g.bag.Add(Item.Parts),"fixture finite scrap");
+            int scrap=g.bag.Count(Item.Parts),before=car.parts[(int)CarPart.Tank],points=g.MissionSkillPoints;float fuel=car.fuel;
+            Need(g.Service(car,"Fix",(int)CarPart.Tank)=="Tank serviced"&&g.bag.Count(Item.Parts)==scrap-1&&car.fuel<=fuel&&g.CalderRoadActive&&g.calderRoadVehicle==car.id&&g.calderRoadBefore==before&&g.calderRoadAfter==before+40,"actual paid nearby repair and no fuel gift");
+            Need(g.TrackCalderRoad()&&ObjectiveInbox.Build(g).Exists(row=>row.Kind==ObjectiveInboxKind.CalderRoad&&row.Tracked&&row.Selection==g.CalderRoadRow)&&g.FileCalderRoad()=="Return safely to the cold timber yard log"&&g.MissionSkillPoints==points,"actual tracking, no remote filing or bonus");
+        }
     }
     public static class CalderWeatherChecks
     {

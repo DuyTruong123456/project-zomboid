@@ -169,6 +169,7 @@ namespace Greywood
             bool infectedPostureSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-infectedPostureSmoke");
             bool mudTracksSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mudTracksSmoke");
             bool frostPrintSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-frostPrintSmoke");
+            bool infectedTrackSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-infectedTrackSmoke");
             bool seasonalForageSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-seasonalForageSmoke");
             bool birchGroundLitterSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-birchGroundLitterSmoke");
             bool seasonalBirchSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-seasonalBirchSmoke");
@@ -252,7 +253,7 @@ namespace Greywood
             bool station=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fireStationSmoke");
             bool reel=System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-wheelReplay");
             bool roadTest=reel || System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-motorSmoke");
-            if(!schoolPersonalSmoke && !vergeGrowthSmoke && !fatiguePoseSmoke && !coldChainReportSmoke && !gasStationFrontSmoke && !roamingCodeSmoke && !gardenDroughtSmoke && !willowPlaygroundSmoke && !residentFrostGripSmoke && !mixedArrivalSmoke && !morganLunchSmoke && !maraFollowSmoke && !playerDressingSmoke && !irisExitSmoke && !calderMillSmoke && !eliWeatherSmoke && !fittedWheelSmoke && !noaWinterSmoke && !residentShelterPoseSmoke && !birchGroundLitterSmoke && !blackridgeServiceSmoke && !civilianSeamSmoke && !collectorDetailSmoke && !windshieldWiperSmoke && !residentColdRestSmoke && !alderPaperMapSmoke && !infectedFrostGripSmoke && !seasonalPondSmoke && !mechanicsPracticeSmoke && !gardeningPracticeSmoke && !fitnessPracticeSmoke && !gutterRunoffSmoke && !infectedPostureSmoke && !frostPrintSmoke && !mudTracksSmoke && !seasonalForageSmoke && !seasonalBirchSmoke && !seasonalArrivalSmoke && !winterArrivalSmoke && !infectedCaptionSmoke && !moodConversationSmoke && !seededScavengingSmoke && !exposureStrainSmoke && !inezRouteSmoke && !policeInteriorDetailSmoke && !shorelineStationSmoke && !frostGripSmoke && !naturalForestSmoke && !frostFootstepsSmoke && !calderStationSmoke && !mercyCubicleSmoke && !foodPreservationSmoke && !coldRoomsSmoke && !woodlandDayAudioSmoke && !morganLiningSmoke && !noaWaystationSmoke && !stackTransferSmoke && !inventorySortSmoke && !winterFrostSmoke && !infectedFabricPatternSmoke && !irisDeliverySmoke && !residentHydrationHabitSmoke && !sleepQualitySmoke && !napSmoke && !originFabricDetailSmoke && !morganRefugeSmoke && !cookingPracticeSmoke && !scavengedHomesSmoke && !bathWaterSmoke && !residentialDrainageSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !vehicleRouteSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !muddyBootLookSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveFilterSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapNoteCategorySmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
+            if(!schoolPersonalSmoke && !vergeGrowthSmoke && !fatiguePoseSmoke && !coldChainReportSmoke && !gasStationFrontSmoke && !roamingCodeSmoke && !gardenDroughtSmoke && !willowPlaygroundSmoke && !residentFrostGripSmoke && !mixedArrivalSmoke && !morganLunchSmoke && !maraFollowSmoke && !playerDressingSmoke && !irisExitSmoke && !calderMillSmoke && !eliWeatherSmoke && !fittedWheelSmoke && !noaWinterSmoke && !residentShelterPoseSmoke && !birchGroundLitterSmoke && !blackridgeServiceSmoke && !civilianSeamSmoke && !collectorDetailSmoke && !windshieldWiperSmoke && !residentColdRestSmoke && !alderPaperMapSmoke && !infectedFrostGripSmoke && !seasonalPondSmoke && !mechanicsPracticeSmoke && !gardeningPracticeSmoke && !fitnessPracticeSmoke && !gutterRunoffSmoke && !infectedPostureSmoke && !infectedTrackSmoke && !frostPrintSmoke && !mudTracksSmoke && !seasonalForageSmoke && !seasonalBirchSmoke && !seasonalArrivalSmoke && !winterArrivalSmoke && !infectedCaptionSmoke && !moodConversationSmoke && !seededScavengingSmoke && !exposureStrainSmoke && !inezRouteSmoke && !policeInteriorDetailSmoke && !shorelineStationSmoke && !frostGripSmoke && !naturalForestSmoke && !frostFootstepsSmoke && !calderStationSmoke && !mercyCubicleSmoke && !foodPreservationSmoke && !coldRoomsSmoke && !woodlandDayAudioSmoke && !morganLiningSmoke && !noaWaystationSmoke && !stackTransferSmoke && !inventorySortSmoke && !winterFrostSmoke && !infectedFabricPatternSmoke && !irisDeliverySmoke && !residentHydrationHabitSmoke && !sleepQualitySmoke && !napSmoke && !originFabricDetailSmoke && !morganRefugeSmoke && !cookingPracticeSmoke && !scavengedHomesSmoke && !bathWaterSmoke && !residentialDrainageSmoke && !eliBackupShiftSmoke && !woundRegionsSmoke && !residentialRoofSmoke && !ambientPopulationSmoke && !morganSurfaceSmoke && !maraLivingWardSmoke && !footstepSurfaceSmoke && !staggeredFeederSmoke && !appleFreshnessSmoke && !orchardHenReportSmoke && !infectedTemperamentSmoke && !palisadeBracingSmoke && !seasonalGardenSmoke && !fortInteriorDressingSmoke && !playerMoodSmoke && !orchardHenSmoke && !residentialMainsSmoke && !venisonFreshnessSmoke && !craftingLedgerSmoke && !challengeStartsSmoke && !countySeasonSmoke && !shelterRefrigerationSmoke && !playerThreatStressSmoke && !rawFishFreshnessSmoke && !infectedVocalSmoke && !fortAshfallSmoke && !infectedModelDiversitySmoke && !marcusWatchSmoke && !basinFlowSmoke && !callerRelaySmoke && !vehicleRainSmoke && !openBobSmoke && !healthyBlinkSmoke && !irisAuditSmoke && !gardenDetailSmoke && !followerBreakSmoke && !vehicleRouteSmoke && !surveyedRouteSmoke && !generatorServiceSmoke && !adultFaceSmoke && !linhGardenSmoke && !civilianCoverSmoke && !neighborAppearanceSmoke && !strapRouteSmoke && !listenerOrientSmoke && !expertMendingSmoke && !residentialFloorWearSmoke && !regentVigilSmoke && !fittedAdultSmoke && !bloodTraceSmoke && !prisonReviewSmoke && !weatherwiseTalentSmoke && !openFringeSmoke && !vehicleBodyDetailSmoke && !pondSurveySmoke && !residentMealBreakSmoke && !trainingNotesSmoke && !roleWardrobeSmoke && !responseEngineSmoke && !residentWaterBreakSmoke && !nutritionTalentSmoke && !craftedAccessoriesSmoke && !characterPhysiqueSmoke && !readingCornerSmoke && !residentSocialSmoke && !blazeAftermathSmoke && !practiceGuideSmoke && !characterHairSmoke && !personalBondsSmoke && !residentRainRestSmoke && !interiorLampSmoke && !weatherOutlookSmoke && !recoveryEpilogueSmoke && !characterPreviewSmoke && !campConstructionSmoke && !residentHeatSmoke && !garmentConditionSmoke && !muddyBootLookSmoke && !playerWetLookSmoke && !curtainSightSmoke && !pointLedgerSmoke && !flightReliefSmoke && !radioLureSmoke && !streetWeatherSmoke && !objectiveFilterSmoke && !objectiveInboxSmoke && !medicalAppealSmoke && !mapNoteCategorySmoke && !mapIndexSmoke && !stairTrafficSmoke && !streamingPerformanceSmoke && !specializationsSmoke && !autoReliefSmoke && !woodlandWeatherSmoke && !companionAlertSmoke && !mealFreshnessSmoke && !vehicleConditionSmoke && !infectedFocusSmoke && !raidRecoverySmoke && !infectedCrowdSmoke && !infectedAppearanceSmoke && !journalLayoutSmoke && !communityAidSmoke && !infectedAcousticsSmoke && !facadeConditionSmoke && !fixtureWearSmoke && !sceneryClearanceSmoke && !originAccessoriesSmoke && !companionFormationSmoke && !pumpBlackoutSmoke && !characterOriginsSmoke && !skillPointsSmoke && !courierDistressSmoke && !landmarkTracesSmoke && !streetTracesSmoke && !vietnameseSmoke && !fieldArsenalSmoke && !storyCampaignSmoke && !apocalypseDetailSmoke && !ambienceSmoke && !regionalRecoverySmoke && !districtReserveSmoke && !physicalRaidSmoke && !guardReconSmoke && !settlementCourierSmoke && !forestWildlifeSmoke && !passageSiegeSmoke && !pondHydrologySmoke && !mercyClinicSmoke && !residentTraumaSmoke && !passengersSmoke && !merchantTrustSmoke && !waterGridSmoke && !hikerSmoke && !regionalSmoke && !stairAgentsSmoke && !stairSmoke && !companionNeedsSmoke && !mireSmoke && !shadeSmoke && !mistSmoke && !orchardFruitSmoke && !nightWatchSmoke && !processionSmoke && !guideSmoke && !gazeSmoke && !merchantBehaviorSmoke && !fieldCampSmoke && !barterSmoke && !fishingSmoke && !railYard && !residentGrowth && !skills && !foxglove && !urbanInfected && !forestGoods && !alarms && !wounds && !crows && !crewSalvage && !weather && !companion && !roadside && !distraction && !fieldBehavior && !reedwater && !expansion && !station && !police && !campus && !roadTest && !System.Array.Exists(System.Environment.GetCommandLineArgs(),s=>s=="-fieldSmoke"))yield break;
             Application.runInBackground=true;
             // The disposable smoke keyboard must remain enabled even when the owner uses another Mac app.
             // Ordinary gameplay retains the configured input focus behavior.
@@ -1308,6 +1309,14 @@ namespace Greywood
                     Use(note,"Inspect");Require(g.MorganReadingCanFile&&g.FileMorganReading()=="Library memory filed","actual fourth local historical report");
                     yield return Capture("MorganFourthLibraryFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.MorganReadingDiscovered&&!copy.MorganReadingActive&&copy.FileMorganReading()=="Library memory already filed","actual historical fourth without repeat");
+                    MorganReadingChecks.ObserveGarden(g);Require(g.MorganGardenActive,"actual fifth timely school harvest memory");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.MorganGardenRow,"actual fifth school garden Chronicle");
+                    prefs.vi=false;yield return Capture("MorganFifthGardenEN",.12f);prefs.vi=true;yield return Capture("MorganFifthGardenVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fifth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MorganGardenActive&&copy.morganGardenYield==g.morganGardenYield&&copy.tracking==Expedition.MorganGardenTracking,"actual fifth harvest saved");
+                    Use(note,"Inspect");Require(g.MorganGardenCanFile&&g.FileMorganGarden()=="School garden filed","actual fifth local historical report");
+                    yield return Capture("MorganFifthGardenFiled",.12f);Require(SaveSlots.Write(path,g),"actual fifth final save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MorganGardenDiscovered&&!copy.MorganGardenActive,"durable fifth school harvest");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Morgan Willow lunch smoke PASS: real first and second report, paid Willow batch and normal physical Maya meal, bilingual Chronicle/map and saves");inRun=false;Application.Quit();yield break;
@@ -1406,6 +1415,14 @@ namespace Greywood
                     At(admissions.X+.65f,admissions.Z);Require(g.MaraFieldCanFile&&g.FileMaraField()=="Field aid report filed","actual fourth local Mercy filing");
                     yield return Capture("MaraFourthFieldAidFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.MaraFieldDiscovered&&!copy.MaraFieldActive&&copy.FileMaraField()=="Field aid report already filed","actual durable fourth report");
+                    MaraFieldChecks.ObserveSupply(g);Require(g.MaraSupplyActive,"actual fifth Mercy medical delivery");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.MaraSupplyRow,"actual fifth medical shipment Chronicle");
+                    prefs.vi=false;yield return Capture("MaraFifthSupplyEN",.12f);prefs.vi=true;yield return Capture("MaraFifthSupplyVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fifth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MaraSupplyActive&&copy.maraSupplyAmount==1&&copy.tracking==Expedition.MaraSupplyTracking,"actual fifth local shipment saved");
+                    At(admissions.X+.65f,admissions.Z);Require(g.MaraSupplyCanFile&&g.FileMaraSupply()=="Medical delivery filed","actual fifth Mercy filing");
+                    yield return Capture("MaraFifthSupplyFiled",.12f);Require(SaveSlots.Write(path,g),"actual fifth final save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MaraSupplyDiscovered&&!copy.MaraSupplyActive,"durable fifth medical shipment");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Mara follow-up smoke PASS: actual Living Ward report then third, real staffed local infirmary, resident injury and paid physical treatment, safe delayed followup, bilingual history and saves");inRun=false;Application.Quit();yield break;
@@ -1485,6 +1502,14 @@ namespace Greywood
                     IrisHandoverChecks.AtIris(g);Require(g.IrisHandoverCanFile&&g.FileIrisHandover()=="Road handover filed","actual fourth local Iris filing");
                     yield return Capture("IrisFourthHandoverFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.IrisHandoverDiscovered&&!copy.IrisHandoverActive&&copy.FileIrisHandover()=="Road handover already filed","actual durable fourth report");
+                    IrisHandoverChecks.ObserveReturn(g);Require(g.IrisReturnActive,"actual fifth personal completed round trip");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.IrisReturnRow,"actual fifth round trip Chronicle");
+                    prefs.vi=false;yield return Capture("IrisFifthReturnEN",.12f);prefs.vi=true;yield return Capture("IrisFifthReturnVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fifth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.IrisReturnActive&&copy.irisReturnDestination==g.irisReturnDestination&&copy.tracking==Expedition.IrisReturnTracking,"actual fifth return receipt saved");
+                    Require(g.IrisReturnCanFile&&g.FileIrisReturn()=="Round trip filed","actual fifth personal local report");
+                    yield return Capture("IrisFifthReturnFiled",.12f);Require(SaveSlots.Write(path,g),"actual fifth final save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.IrisReturnDiscovered&&!copy.IrisReturnActive,"durable fifth personal round trip");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Iris exit smoke PASS: original rescue/audit, actual delivered cargo and returned Iris, genuine follow footsteps through both original doors, safe report and durable bilingual history");inRun=false;Application.Quit();yield break;
@@ -1553,6 +1578,13 @@ namespace Greywood
                     Use(note,"Inspect");Require(g.CalderWeatherCanFile&&g.FileCalderWeather()=="Storm maintenance filed","actual fourth local report");yield return Capture("CalderFourthMaintenanceFiled",.12f);
                     Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.CalderWeatherDiscovered&&!copy.CalderWeatherActive&&copy.FileCalderWeather()=="Storm maintenance already filed","actual historical fourth independent save");
+                    CalderRoadChecks.Observe(g);Require(g.CalderRoadActive,"fifth story from genuine nearby tank repair");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.CalderRoadRow,"actual fifth Chronicle from physical road work");
+                    prefs.vi=false;yield return Capture("CalderFifthRoadEN",.12f);prefs.vi=true;yield return Capture("CalderFifthRoadVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fifth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.CalderRoadActive&&copy.calderRoadBefore<45&&copy.calderRoadAfter>=45&&copy.tracking==Expedition.CalderRoadTracking,"actual fifth receipt survives save");
+                    Use(note,"Inspect");Require(g.CalderRoadCanFile&&g.FileCalderRoad()=="Road maintenance filed","actual fifth local report");yield return Capture("CalderFifthRoadFiled",.12f);
+                    Require(SaveSlots.Write(path,g),"actual fifth final save");copy=SaveSlots.Read(path);Require(copy!=null&&copy.CalderRoadDiscovered&&!copy.CalderRoadActive,"durable fifth local report");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Calder cold mill smoke PASS: first and second authentic reports, original fire and spread/burnout, local aftermath, real cloth/workbench, bilingual journal and saved history");inRun=false;Application.Quit();yield break;
@@ -1619,6 +1651,14 @@ namespace Greywood
                     Use(log,"Inspect");Require(g.EliGridCanFile&&g.FileEliGrid()=="Feeder comparison filed","actual local fourth report");
                     yield return Capture("EliFourthFeederFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.EliGridDiscovered&&!copy.EliGridActive&&copy.FileEliGrid()=="Feeder comparison already filed","actual historical fourth preserved");
+                    EliGridChecks.ObserveBackup(g);Require(g.EliBackupActive&&g.EliBackupVerified,"actual fifth paid independent backup test");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.EliBackupRow,"actual fifth backup Chronicle");
+                    prefs.vi=false;yield return Capture("EliFifthBackupEN",.12f);prefs.vi=true;yield return Capture("EliFifthBackupVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fifth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.EliBackupActive&&copy.EliBackupVerified&&copy.tracking==Expedition.EliBackupTracking,"actual fifth backup receipt saved");
+                    Use(log,"Inspect");Require(g.EliBackupCanFile&&g.FileEliBackup()=="Backup test filed","actual fifth local historical report");
+                    yield return Capture("EliFifthBackupFiled",.12f);Require(SaveSlots.Write(path,g),"actual fifth final save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.EliBackupDiscovered&&!copy.EliBackupActive,"durable fifth independent backup");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Eli weather smoke PASS: true second backup, original observation post, real finite battery and weather boundary, bilingual map and two exterior readings with mid/final saves");inRun=false;Application.Quit();yield break;
@@ -1693,6 +1733,14 @@ namespace Greywood
                     Use(ranger,"Inspect");Require(g.NoaWildCanFile&&g.FileNoaWild()=="Wildlife record filed","actual local fourth historical record");
                     yield return Capture("NoaFourthWildlifeFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.NoaWildDiscovered&&!copy.NoaWildActive&&copy.FileNoaWild()=="Wildlife record already filed","actual historical fourth retained without repeat");
+                    NoaWildChecks.ObserveInfected(g);Require(g.NoaTraceActive,"actual fifth local infected impression");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.NoaTraceRow,"actual fifth trace Chronicle");
+                    prefs.vi=false;yield return Capture("NoaFifthInfectedTraceEN",.12f);prefs.vi=true;yield return Capture("NoaFifthInfectedTraceVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fifth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.NoaTraceActive&&copy.tracking==Expedition.NoaTraceTracking&&copy.noaTraceAt==g.noaTraceAt,"actual saved fifth trace");
+                    Use(ranger,"Inspect");Require(g.NoaTraceCanFile&&g.FileNoaTrace()=="Infected trace filed","actual fifth historical local report");
+                    yield return Capture("NoaFifthTraceFiled",.12f);Require(SaveSlots.Write(path,g),"actual fifth final save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.NoaTraceDiscovered&&!copy.NoaTraceActive,"durable fifth trace report");
 
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Noa winter trail smoke PASS: genuine second report then third, finite world cloth, frost and continuous eastern approaches, EN/VI map/Chronicle, mid-route and final saves");inRun=false;Application.Quit();yield break;
@@ -1906,6 +1954,21 @@ namespace Greywood
                 g.enemies[0].injury=Affliction.Limping;Present();yield return null;
                 Require(walkers[0].AppliedPosture.SpinePitch==0,"actual injured gait remains primary");yield return Capture("InfectedPostureInjuryPriority",.08f);
                 InfectedIndividualChecks.Postures();Debug.Log("Infected posture smoke PASS: actual same-model upper-body variation, real health/type retained and injury gait priority");inRun=false;Application.Quit();yield break;
+            }
+            if(infectedTrackSmoke)
+            {
+                void Require(bool ok,string why){if(ok)return;Debug.LogError("Infected track smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
+                var g=FootstepSurfaceChecks.InfectedTrail();Enter(g);zoom=2.7f;
+                var mark=g.infectedTracks[0];g.CameraX=(g.X+mark.x)*.5f;g.CameraZ=(g.Z+mark.z)*.5f;Present();g.noticeTime=g.eventTime=0;yield return null;
+                Require(infectedPrintViews[0]&&infectedPrintViews[0].gameObject.activeSelf&&infectedPrintViews[1].gameObject.activeSelf&&infectedPrintViews[0].GetComponent<Collider>()==null,"actual multiple render-only walker tracks");
+                Require(infectedPrintViews[0].GetComponent<MeshFilter>().sharedMesh==mudSole&&g.mudTracks.Count==0,"actual fitted shoe sole separate from player");
+                var pt=view.WorldToViewportPoint(infectedPrintViews[0].position);Require(pt.z>0&&pt.x>.1f&&pt.x<.9f&&pt.y>.1f&&pt.y<.9f,"actual impressed ground in viewport");
+                yield return Capture("ActualInfectedTracksInRain",.12f);
+                string path=Path.Combine(output,"infected-track-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.infectedTracks.Count==g.infectedTracks.Count,"actual persistent walker trail");}finally{if(File.Exists(path))File.Delete(path);}
+                g.enemies.Clear();g.Advance(12);Present();yield return null;
+                Require(g.infectedTracks.Count==0&&!infectedPrintViews[0].gameObject.activeSelf,"actual expired render pool");
+                yield return Capture("ActualInfectedTracksFaded",.12f);
+                FootstepSurfaceChecks.InfectedTrackChecks();Debug.Log("Infected track smoke PASS: actual accepted walker movement, separate local impressions, save, weather and decay");inRun=false;Application.Quit();yield break;
             }
             if(frostPrintSmoke)
             {
@@ -2854,6 +2917,10 @@ namespace Greywood
                 bay=1;bool old=prefs.vi;prefs.vi=true;yield return Capture("WinterCabbageActualForecastVI",.12f);prefs.vi=old;
                 string path=Path.Combine(output,"seasonal-garden-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&Mathf.Abs(copy.camp.At(1).growth-cabbage.growth)<.0001f&&Mathf.Abs(copy.GardenForecastHours(copy.camp.At(1),5)-g.GardenForecastHours(cabbage,5))<.001f,"actual seasonal progress and forecast restore");}finally{if(File.Exists(path))File.Delete(path);}
+                var late=CountySeasonChecks.RipeGarden(out var ripe);late.Advance(2880);Enter(late);
+                Require(ripe.HarvestLoss==1&&ripe.ProjectedYield(1)==Seed.All[1].yield-1,"actual overlooked ripe crop reduces the harvest");
+                Show(ScreenMode.Camp);section=2;bay=ripe.bay;prefs.vi=false;yield return Capture("ActualLateHarvestEN",.12f);prefs.vi=true;yield return Capture("ActualLateHarvestVI",.12f);prefs.vi=old;
+                int oldFood=late.locker.Count(Item.Food);Require(late.Tend(ripe,1,"Harvest").StartsWith("Stored")&&late.locker.Count(Item.Food)==oldFood+Seed.All[1].yield-1,"actual usable diminished crop");
                 Debug.Log("Seasonal garden smoke PASS: actual finite planting, real winter growth differences, bilingual crop forecast and save");inRun=false;Application.Quit();yield break;
             }
             if(fortInteriorDressingSmoke)
@@ -3145,7 +3212,7 @@ namespace Greywood
                         for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
                         {
                             var src=GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>();
-                            if(src.clip==sounds.InfectedClip(v.Cue,v.Take)&&Mathf.Abs(src.pitch-v.Pitch)<.001f&&src.volume>0&&src.spatialBlend>.9f&&Vector3.Distance(src.transform.position,new Vector3(v.X,v.Y,v.Z))<.01f)exact=true;
+                            if(src.clip==sounds.InfectedClip(v)&&Mathf.Abs(src.pitch-v.Pitch)<.001f&&src.volume>0&&src.spatialBlend>.9f&&Vector3.Distance(src.transform.position,new Vector3(v.X,v.Y,v.Z))<.01f)exact=true;
                         }
                         Require(exact,"real positional playback start "+v.Cue);
                         seen.Add(v.Cue);
@@ -3154,6 +3221,24 @@ namespace Greywood
                 }
                 Require(seen.Contains(InfectedVocal.Noticed)&&seen.Contains(InfectedVocal.Pursuit)&&seen.Contains(InfectedVocal.Shamble)&&seen.Contains(InfectedVocal.Attack),"actual approaching and attacking gameplay state starts: "+string.Join(",",seen));
                 yield return Capture("InfectedActualPursuitAudio",.02f);
+                var wet=InfectedVoiceChecks.SurfaceRun(out var wetActor,true);Enter(wet);bool wetStep=false;
+                float wetUntil=Time.unscaledTime+6;
+                while(Time.unscaledTime<wetUntil&&!wetStep)
+                {
+                    yield return null;
+                    foreach(var v in sounds.LastInfectedStarts)
+                    {
+                        if(v.Id!=wetActor.id||v.Cue!=InfectedVocal.Shamble)continue;
+                        Require(v.Ground==FootGround.WetGrass,"actual approaching infected wet grass contact");
+                        for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
+                        {
+                            var src=GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>();
+                            if(src.clip==sounds.InfectedClip(v)&&src.clip.name.Contains("wetgrass")&&src.volume>0)wetStep=true;
+                        }
+                    }
+                }
+                Require(wetStep,"actual individual wet terrain contact playback");
+                yield return Capture("InfectedActualWetGrassAudio",.02f);
                 Show(ScreenMode.Pause);yield return null;yield return null;
                 for(int i=0;i<InfectedVocalDirector.MaxLiveVoices;i++)
                     Require(GameObject.Find("Infected individual voice "+i).GetComponent<AudioSource>().clip==null,"pause clears real positional voices");
@@ -3439,6 +3524,9 @@ namespace Greywood
                 Require(Count("Worked soil")>0&&Count("Crop stem")==0,"actual empty worked bed");g.Tend(bed,2,"Plant");DrawCommunity(0);Require(Count("Crop stem")>0&&Count("Ripe crop")==0,"real planted seedlings");Present();yield return Capture("GardenDrySeedlings",.12f);
                 g.Tend(bed,0,"Water");DrawCommunity(0);g.Advance(12*60);g.Tend(bed,0,"Water");g.Advance(12*60);g.Tend(bed,0,"Water");g.Advance(60);DrawCommunity(0);
                 Require(bed.Stage==5&&Count("Ripe crop")>0,"actual calendar-grown ripe tomatoes");g.X=g.CameraX=bed.X+1;g.Z=g.CameraZ=bed.Z;g.Refresh(true);g.Travel(0);zoom=3.6f;Present();yield return Capture("GardenRipeTomatoes",.12f);
+                int ripeCount=Count("Ripe crop");g.hunger=g.thirst=g.fatigue=0;g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;g.Advance(2880);DrawCommunity(0);
+                Require(bed.HarvestLoss==1&&Count("Ripe crop")==0&&Count("Late crop")>0&&Count("Late crop")<ripeCount,"actual aging replaces healthy fruit with fewer weathered ones");
+                Present();yield return Capture("GardenActualOverripeTomatoes",.12f);
                 int food=g.locker.Count(Item.Food);Require(g.Tend(bed,0,"Harvest").StartsWith("Stored"),"actual finite harvest");DrawCommunity(0);
                 Require(Count("Ripe crop")==0&&Count("Worked soil")>0&&g.locker.Count(Item.Food)>food,"actual crop removal and retained worked soil");Present();yield return Capture("GardenHarvestedSoil",.12f);
                 Debug.Log("Garden detail smoke PASS: real planted, grown and harvested bed reflect actual crop state");inRun=false;Application.Quit();yield break;
@@ -3697,6 +3785,15 @@ namespace Greywood
                 engine.parts[(int)CarPart.Body]=55;Present();yield return null;Require(rig.bodyLook==VehicleBodyLook.Battered&&rig.bodyWeather[0].gameObject.activeSelf&&rig.bodyWeather[1].gameObject.activeSelf,"controlled real body damage visual state");yield return Capture("BodyWeathered",.12f);
                 g.bag.Add(Item.Hammer);g.bag.Add(Item.Parts);int scrap=g.bag.Count(Item.Parts);Require(g.Service(engine,"Fix",(int)CarPart.Body).Contains("serviced")&&engine.parts[(int)CarPart.Body]==95&&g.bag.Count(Item.Parts)==scrap-1,"actual paid body repair");Present();yield return null;
                 Require(rig.bodyLook==VehicleBodyLook.Clean&&!rig.bodyWeather[0].gameObject.activeSelf&&!rig.bodyWeather[1].gameObject.activeSelf,"actual repair removes wear marks");yield return Capture("BodyRepaired",.12f);
+                var aged=VehicleRainChecks.AgedBody();var agedCar=aged.Car;
+                Require(agedCar.bodyWeatherDamage>0&&aged.Disembark(),"actual elapsed rain damage and exit");aged.boarding=0;Enter(aged);zoom=4.4f;Present();yield return null;
+                InspectCar(agedCar);repairPart=(int)CarPart.Body;bool old=prefs.vi;prefs.vi=false;yield return Capture("ActualRainWeatheredCarEN",.12f);prefs.vi=true;yield return Capture("ActualRainWeatheredCarVI",.12f);prefs.vi=old;
+                aged.bag.Add(Item.Hammer);aged.bag.Add(Item.Parts);Require(aged.Service(agedCar,"Fix",(int)CarPart.Body)=="Body serviced"&&agedCar.bodyWeatherDamage==0,"actual finite paid rain-weather maintenance");
+                var leak=VehicleRainChecks.LeakingTank(out var leaking);Enter(leak);zoom=4.4f;Present();yield return null;
+                var leakRig=rigs[leaking];Require(leakRig.leakDetail&&leakRig.leakDetail.gameObject.activeSelf&&leakRig.leakDetail.GetComponent<Collider>()==null,"actual active leak wet patch, no gameplay collider");
+                yield return Capture("ActualLeakingTankWetPatch",.12f);InspectCar(leaking);repairPart=(int)CarPart.Tank;prefs.vi=false;yield return Capture("ActualTankLeakEN",.12f);prefs.vi=true;yield return Capture("ActualTankLeakVI",.12f);prefs.vi=old;
+                leak.bag.Add(Item.Hammer);leak.bag.Add(Item.Parts);Require(leak.Service(leaking,"Fix",(int)CarPart.Tank)=="Tank serviced"&&leaking.FuelLeakPerHour==0,"actual paid tank service stops leak");
+                Show(ScreenMode.Play);Present();yield return null;Require(!leakRig.leakDetail.gameObject.activeSelf,"active wet patch ends after actual repair");
                 Debug.Log("Vehicle body detail smoke PASS: real authored engine detail, condition-dependent marks, paid restoration and aligned wheels");inRun=false;Application.Quit();yield break;
             }
             if(pondSurveySmoke)
@@ -4672,6 +4769,12 @@ namespace Greywood
                 g.Act(w,"Break");Present();yield return Capture("FacadeWindowBroken",.12f);Require(w.state.broken&&!w.Solid&&!prop.model.gameObject.activeSelf&&rig.remnant!=null&&rig.remnant.root.gameObject.activeSelf&&!rig.remnant.root.GetComponent<Collider>(),"real broken frame visible and nonblocking");
                 var remnant=rig.remnant.root;g.bag.Add(Item.Parts);int scrap=g.bag.Count(Item.Parts);g.Act(w,"Repair");Present();yield return Capture("FacadeWindowRepaired",.12f);
                 Require(!w.state.broken&&w.state.condition==100&&g.bag.Count(Item.Parts)==scrap-1&&!remnant.gameObject.activeSelf&&rig.panelTier==0,"actual repair restores view and consumes scrap");
+                int savedDay=g.day;float savedMinute=g.minutes;g.day=CountySeasonChecks.FrostDay();g.minutes=325;if(w.state.open)g.Act(w,"Close");Present();yield return null;
+                Require(rig.frost!=null&&rig.frost.root.gameObject.activeSelf&&rig.frost.root.parent==prop.model&&rig.frost.root.GetComponent<Collider>()==null,"actual real closed pane has frost edges");
+                zoom=3.1f;yield return Capture("AshActualFrostedPane",.12f);g.minutes=740;Present();yield return null;
+                Require(!rig.frost.root.gameObject.activeSelf,"actual noon thaw hides pane frost");yield return Capture("AshActualThawedPane",.12f);
+                g.day=savedDay;g.minutes=savedMinute;zoom=4.8f;
+
                 var shop=g.ByKey(33);var panel=shop.Find(Fixture.Panel);Stand(shop.x,shop.z-shop.d-1.15f);yield return Capture("FacadeStoreDay",.14f);
                 Require(prop.passageCondition==null&&(!remnant||!remnant.gameObject.activeSelf),"stream cleanup releases old aperture");
                 Require(chunks.TryGetValue(shop.id,out var store)&&store.facadeSign!=null&&!store.facadeSign.lit,"actual store day sign");var sign=store.facadeSign;

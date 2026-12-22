@@ -30,6 +30,36 @@ namespace Greywood
             }
             return v.frostRoofed;
         }
+        public const float VehicleBodyWeatherThreshold=720;
+        bool BodyWeatherExposed(Vehicle v)=>!v.Ruined&&v.type!=2&&!v.running&&Math.Abs(v.speed)<.2f&&
+            v.parts[(int)CarPart.Body]>60&&v.bodyWeatherDamage<16&&!FrostVehicleRoof(v);
+        // Real repeated rain on a late-survival parked car, never damage
+        // engines, tank or tires, never create a wreck through weather alone.
+        void VehicleBodyWeatherClock(double delta)
+        {
+            if(delta<=0||day<14&&day*1440+minutes+delta<14*1440||!fleet.Exists(BodyWeatherExposed))return;
+            double start=Math.Max(14*1440,day*1440.0+minutes+clockResidual),end=day*1440.0+minutes+clockResidual+delta;
+            float rain=0;
+            while(start<end-1e-7&&rain<VehicleBodyWeatherThreshold*16)
+            {
+                double dayStart=Math.Floor(start/1440)*1440;int d=(int)(dayStart/1440);int block=(int)((start-dayStart)/150);
+                double boundary=Math.Min(end,dayStart+Math.Min(1440,(block+1)*150));
+                if(boundary<=start)break;
+                if(WeatherCalendar.RainBlock(d,block,CalendarOffset))rain+=(float)(boundary-start);
+                start=boundary;
+            }
+            if(rain<=0)return;
+            foreach(var v in fleet)
+            {
+                if(!BodyWeatherExposed(v))continue;
+                v.bodyWeatherMinutes+=rain;
+                while(v.bodyWeatherMinutes>=VehicleBodyWeatherThreshold&&v.bodyWeatherDamage<16&&v.parts[(int)CarPart.Body]>60)
+                {
+                    v.bodyWeatherMinutes-=VehicleBodyWeatherThreshold;v.parts[(int)CarPart.Body]--;v.bodyWeatherDamage++;
+                }
+                if(v.bodyWeatherDamage>=16||v.parts[(int)CarPart.Body]<=60)v.bodyWeatherMinutes=0;
+            }
+        }
         // Real elapsed calendar and weather boundaries; no arbitrary frost
         // on entry, no extra fuel, no driving or hitbox penalty.
         void VehicleGlassFrostClock(double delta)

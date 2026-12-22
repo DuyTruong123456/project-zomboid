@@ -13,13 +13,16 @@ namespace Greywood
         public int[] parts={100,100,100,100,100,100,100,100,100,100};
         public Pack trunk=new();
         [NonSerialized] public float spin,noise,bump,pitch,roll;
-        public float alarm,charge,windshieldFrost;
+        public float alarm,charge,windshieldFrost,bodyWeatherMinutes;
+        public int bodyWeatherDamage;
         [NonSerialized] public bool frostRoofKnown,frostRoofed;
         [NonSerialized] public float frostRoofX,frostRoofZ;
         [NonSerialized] public int footprint=-1;
         [NonSerialized] public bool braking;
         [NonSerialized] public float heave,vertical,bodyPitch,bodyRoll;
         [NonSerialized] public float[] rise=new float[4];
+        public float FuelLeakPerMinute=>fuel<=0?0:Math.Max(0,45-parts[(int)CarPart.Tank])*.00055f;
+        public float FuelLeakPerHour=>60*FuelLeakPerMinute;
         public VehicleDefinition Spec=>VehicleDefinition.Types[type];
         public bool Ruined=>wreck!=Wreck.None || parts[6]<=0;
         public float Sin=>(float)Math.Sin(yaw);
@@ -113,6 +116,8 @@ namespace Greywood
                     !(v.alarm>=0 && v.alarm<=9 && Math.Abs(v.charge)<=1) || v.trunk==null || v.trunk.limit!=v.Spec.storage || !v.trunk.Valid() || v.id!=driver && (v.running || v.speed!=0))return false;
                 v.windshieldFrost=!VehicleGlassFrostAppearance.Supports(v)||float.IsNaN(v.windshieldFrost)?0:Math.Clamp(v.windshieldFrost,0,1);
                 v.frostRoofKnown=false;
+                v.bodyWeatherDamage=v.Ruined||v.type==2?0:Math.Clamp(v.bodyWeatherDamage,0,Math.Min(16,100-v.parts[(int)CarPart.Body]));
+                v.bodyWeatherMinutes=v.Ruined||v.type==2||float.IsNaN(v.bodyWeatherMinutes)?0:Math.Clamp(v.bodyWeatherMinutes,0,VehicleBodyWeatherThreshold-.001f);
 
             }
             return driver==0 || ids.Contains(driver) && Range(Car.x,Car.z)<.01f;

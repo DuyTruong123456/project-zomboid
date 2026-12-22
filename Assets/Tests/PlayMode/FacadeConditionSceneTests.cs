@@ -51,6 +51,13 @@ public sealed class FacadeConditionSceneTests
         Assert.False(window.state.broken);Assert.AreEqual(100,window.state.condition);
         Assert.False(root.gameObject.activeSelf);
         if(cracks!=null)Assert.False(((Transform)Field(cracks,"root")).gameObject.activeSelf);
+        int oldDay=g.day;float oldMinute=g.minutes;g.day=CountySeasonChecks.FrostDay();g.minutes=325;
+        if(window.state.open)g.Act(window,"Close");yield return null;
+        var ice=Field(rig,"frost");Assert.NotNull(ice);var iceRoot=(Transform)Field(ice,"root");
+        Assert.AreSame(Field(prop,"model"),iceRoot.parent);Assert.True(iceRoot.gameObject.activeSelf);Assert.IsNull(iceRoot.GetComponent<Collider>());
+        Assert.That(iceRoot.GetComponent<MeshFilter>().sharedMesh.vertexCount,Is.InRange(200,500));
+        g.minutes=740;yield return null;Assert.False(iceRoot.gameObject.activeSelf);
+        g.day=oldDay;g.minutes=oldMinute;
         // Walk away, stream away the actual damaged-window chunk and its owned
         // meshes, then examine the powered old store trim.
         var shop=g.ByKey(33);var panel=shop.Find(Fixture.Panel);

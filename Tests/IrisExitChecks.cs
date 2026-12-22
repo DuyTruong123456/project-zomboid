@@ -49,6 +49,10 @@ public static class IrisExitChecks
         IrisHandoverChecks.Observe(g);pts=g.MissionSkillPoints;
         Need(g.IrisHandoverCanFile&&g.FileIrisHandover()=="Road handover filed"&&g.MissionSkillPoints==pts&&g.tracking==0,"actual local fourth report and no duplicate bonus");
         g.RestoreIrisHandover();Need(g.IrisHandoverDiscovered&&!g.IrisHandoverActive&&g.FileIrisHandover()=="Road handover already filed","durable historical fourth");
+        IrisHandoverChecks.ObserveReturn(g);pts=g.MissionSkillPoints;
+        Need(g.IrisReturnCanFile&&g.FileIrisReturn()=="Round trip filed"&&g.MissionSkillPoints==pts&&g.tracking==0,"actual fifth local completed personal round trip and no bonus");
+        g.RestoreIrisReturn();Need(g.IrisReturnDiscovered&&!g.IrisReturnActive&&g.FileIrisReturn()=="Round trip already filed","durable fifth history");
+        Console.WriteLine("Iris personal round trip: actual paid delivery, remote return excluded, locally witnessed completed safe return and fifth historical record passed");
         Console.WriteLine("Iris a road for everyone: actual remote delivery excluded, real local paid delivery observed, local Iris report and no extra stock passed");
 
         var lost=Prepare();lost.AuditIris.hp=0;lost.Progress();Need(lost.irisExitStatus==Expedition.IrisExitLost&&!lost.IrisExitActive&&lost.tracking==0,"death before filing records loss");

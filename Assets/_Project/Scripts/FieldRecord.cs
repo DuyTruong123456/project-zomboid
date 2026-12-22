@@ -12,7 +12,7 @@ namespace Greywood
         ObjectiveInboxFilter objectiveInboxFilter;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
-        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather,observedCalderMill,observedIrisExit,observedMaraFollow,observedMorganLunch,observedGardenDrought,observedColdChain,observedNoaWild,observedEliGrid,observedCalderWeather,observedMorganReading,observedMaraField,observedIrisHandover;
+        bool chroniclePage,observedCourierOpen,observedBlackoutOpen,observedAidOpen,observedRaidRecoveryOpen,observedMedicalOpen,observedFlightOpen,observedEpilogueOpen,observedReadingOpen,observedResponseOpen,observedPondSurveyOpen,observedPrisonReviewOpen,observedRegentVigilOpen,observedLinhGardenOpen,observedIrisAuditOpen,observedMarcusWatchOpen,observedFortOpen,observedHenReportOpen,observedMaraWardOpen,observedEliShiftOpen,observedMorganRefugeOpen,observedIrisDispatchOpen,irisDispatchPage,observedNoaWaystationOpen,observedCalderStationOpen,observedInezRouteOpen,observedAlderMap,observedNoaWinter,observedEliWeather,observedCalderMill,observedIrisExit,observedMaraFollow,observedMorganLunch,observedGardenDrought,observedColdChain,observedNoaWild,observedEliGrid,observedCalderWeather,observedMorganReading,observedMaraField,observedIrisHandover,observedCalderRoad,observedNoaTrace,observedMorganGarden,observedEliBackup,observedMaraSupply,observedIrisReturn;
         int chronicleChoice,observedCampaign=-1,observedRainMission=-1;
         bool fieldLeadsOpen,skillsOpen,recoveryOpen;
         int recoveryDistrict=4;
@@ -65,7 +65,7 @@ namespace Greywood
             "Kill five walkers. Use a shove to make space before striking."};
         void SyncNotebookSelection()
         {
-            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=observedCalderMill=observedIrisExit=observedMaraFollow=observedMorganLunch=observedGardenDrought=observedColdChain=observedNoaWild=observedEliGrid=observedCalderWeather=observedMorganReading=observedMaraField=observedIrisHandover=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
+            if(chronicleRun!=game){observedMaraWardOpen=observedEliShiftOpen=observedMorganRefugeOpen=observedIrisDispatchOpen=observedNoaWaystationOpen=observedCalderStationOpen=observedInezRouteOpen=observedAlderMap=observedNoaWinter=observedEliWeather=observedCalderMill=observedIrisExit=observedMaraFollow=observedMorganLunch=observedGardenDrought=observedColdChain=observedNoaWild=observedEliGrid=observedCalderWeather=observedMorganReading=observedMaraField=observedIrisHandover=observedCalderRoad=observedNoaTrace=observedMorganGarden=observedEliBackup=observedMaraSupply=observedIrisReturn=false;irisDispatchPage=game.tracking==Expedition.IrisDispatchTracking;maraSecondPage=game.tracking is Expedition.MaraWardTracking or Expedition.EliShiftTracking or Expedition.MorganRefugeTracking or Expedition.NoaWaystationTracking or Expedition.CalderStationTracking or Expedition.InezRouteTracking;personalPage=(game.tracking==Expedition.PersonalStoryTracking||maraSecondPage)&&game.HasPersonalStory;}
             int chapter=game.CampaignChapter;bool courierOpen=game.HasOpenCourierIncident,newCourier=courierOpen&&!observedCourierOpen;
             bool blackoutOpen=game.PumpBlackoutActive,newBlackout=blackoutOpen&&!observedBlackoutOpen;
             bool aidOpen=game.CommunityAidActive,newAid=aidOpen&&!observedAidOpen;
@@ -135,6 +135,18 @@ namespace Greywood
             observedMaraField=game.MaraFieldDiscovered;
             if(game.IrisHandoverDiscovered&&!observedIrisHandover){personalPage=false;chroniclePage=true;chronicleChoice=game.IrisHandoverRow;}
             observedIrisHandover=game.IrisHandoverDiscovered;
+            if(game.CalderRoadDiscovered&&!observedCalderRoad){personalPage=false;chroniclePage=true;chronicleChoice=game.CalderRoadRow;}
+            observedCalderRoad=game.CalderRoadDiscovered;
+            if(game.NoaTraceDiscovered&&!observedNoaTrace){personalPage=false;chroniclePage=true;chronicleChoice=game.NoaTraceRow;}
+            observedNoaTrace=game.NoaTraceDiscovered;
+            if(game.MorganGardenDiscovered&&!observedMorganGarden){personalPage=false;chroniclePage=true;chronicleChoice=game.MorganGardenRow;}
+            observedMorganGarden=game.MorganGardenDiscovered;
+            if(game.EliBackupDiscovered&&!observedEliBackup){personalPage=false;chroniclePage=true;chronicleChoice=game.EliBackupRow;}
+            observedEliBackup=game.EliBackupDiscovered;
+            if(game.MaraSupplyDiscovered&&!observedMaraSupply){personalPage=false;chroniclePage=true;chronicleChoice=game.MaraSupplyRow;}
+            observedMaraSupply=game.MaraSupplyDiscovered;
+            if(game.IrisReturnDiscovered&&!observedIrisReturn){personalPage=false;chroniclePage=true;chronicleChoice=game.IrisReturnRow;}
+            observedIrisReturn=game.IrisReturnDiscovered;
         }
         void Notebook()
         {
@@ -383,7 +395,19 @@ namespace Greywood
             if(game.MorganReadingDiscovered)rows.Add((game.MorganReadingActive&&game.tracking==Expedition.MorganReadingTracking?"Tracked":game.MorganReadingLabel,"The school lives on"));
             if(game.MaraFieldDiscovered)rows.Add((game.MaraFieldActive&&game.tracking==Expedition.MaraFieldTracking?"Tracked":game.MaraFieldLabel,"Away from the ward"));
             if(game.IrisHandoverDiscovered)rows.Add((game.IrisHandoverActive&&game.tracking==Expedition.IrisHandoverTracking?"Tracked":game.IrisHandoverLabel,"A road for everyone"));
+            if(game.CalderRoadDiscovered)rows.Add((game.CalderRoadActive&&game.tracking==Expedition.CalderRoadTracking?"Tracked":game.CalderRoadLabel,"Keep the roads working"));
+            if(game.NoaTraceDiscovered)rows.Add((game.NoaTraceActive&&game.tracking==Expedition.NoaTraceTracking?"Tracked":game.NoaTraceLabel,"Not all tracks are wildlife"));
+            if(game.MorganGardenDiscovered)rows.Add((game.MorganGardenActive&&game.tracking==Expedition.MorganGardenTracking?"Tracked":game.MorganGardenLabel,"A lesson in growing"));
+            if(game.EliBackupDiscovered)rows.Add((game.EliBackupActive&&game.tracking==Expedition.EliBackupTracking?"Tracked":game.EliBackupLabel,"Power when the line is quiet"));
+            if(game.MaraSupplyDiscovered)rows.Add((game.MaraSupplyActive&&game.tracking==Expedition.MaraSupplyTracking?"Tracked":game.MaraSupplyLabel,"Medicine across the county"));
+            if(game.IrisReturnDiscovered)rows.Add((game.IrisReturnActive&&game.tracking==Expedition.IrisReturnTracking?"Tracked":game.IrisReturnLabel,"Home after the road"));
             DrawChronicleRows(x,rows);
+            if(game.IrisReturnDiscovered&&chronicleChoice==game.IrisReturnRow){IrisReturnNotebook(x);return;}
+            if(game.MaraSupplyDiscovered&&chronicleChoice==game.MaraSupplyRow){MaraSupplyNotebook(x);return;}
+            if(game.EliBackupDiscovered&&chronicleChoice==game.EliBackupRow){EliBackupNotebook(x);return;}
+            if(game.MorganGardenDiscovered&&chronicleChoice==game.MorganGardenRow){MorganGardenNotebook(x);return;}
+            if(game.NoaTraceDiscovered&&chronicleChoice==game.NoaTraceRow){NoaTraceNotebook(x);return;}
+            if(game.CalderRoadDiscovered&&chronicleChoice==game.CalderRoadRow){CalderRoadNotebook(x);return;}
             if(game.IrisHandoverDiscovered&&chronicleChoice==game.IrisHandoverRow){IrisHandoverNotebook(x);return;}
             if(game.MaraFieldDiscovered&&chronicleChoice==game.MaraFieldRow){MaraFieldNotebook(x);return;}
             if(game.MorganReadingDiscovered&&chronicleChoice==game.MorganReadingRow){MorganReadingNotebook(x);return;}
@@ -549,6 +573,60 @@ namespace Greywood
             Text(x,580,405,Tr("Shared book • actual reading break"),15,Green,28);
             if(game.MorganReadingCanFile&&Button(x,617,405,"File library memory",true,40,15))game.Tell(game.FileMorganReading());
             if(game.MorganReadingActive&&!game.MorganReadingCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MorganReadingTracking,48,16))game.TrackMorganReading();
+        }
+        void IrisReturnNotebook(float x)
+        {
+            Text(x,402,410,"Home after the road",18,Gold,28);
+            Text(x,432,410,game.IrisReturnObjective,17,Gold,35);
+            Text(x,470,405,game.IrisReturnInstruction,16,Ivory,110);
+            Text(x,580,405,Tr(game.IrisReturnPlace)+" • "+Tr(game.IrisReturnItemName),15,Green,28,localize:false);
+            if(game.IrisReturnCanFile&&Button(x,617,405,"File round trip",true,40,15))game.Tell(game.FileIrisReturn());
+            if(game.IrisReturnActive&&!game.IrisReturnCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.IrisReturnTracking,48,16))game.TrackIrisReturn();
+        }
+        void MaraSupplyNotebook(float x)
+        {
+            Text(x,402,410,"Medicine across the county",18,Gold,28);
+            Text(x,432,410,game.MaraSupplyObjective,17,Gold,35);
+            Text(x,470,405,game.MaraSupplyInstruction,16,Ivory,110);
+            Text(x,580,405,Tr(game.MaraSupplyPlace)+" • "+game.MaraSupplyCourierName+" • "+game.maraSupplyAmount+" "+Tr("Bandage"),15,Green,28,localize:false);
+            if(game.MaraSupplyCanFile&&Button(x,617,405,"File medical delivery",true,40,15))game.Tell(game.FileMaraSupply());
+            if(game.MaraSupplyActive&&!game.MaraSupplyCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MaraSupplyTracking,48,16))game.TrackMaraSupply();
+        }
+        void EliBackupNotebook(float x)
+        {
+            Text(x,402,410,"Power when the line is quiet",18,Gold,28);
+            Text(x,432,410,game.EliBackupObjective,17,Gold,35);
+            Text(x,470,405,game.EliBackupInstruction,16,Ivory,110);
+            Text(x,580,405,Tr(game.EliBackupPlace)+" • "+Tr(game.EliBackupVerified?"Local backup verified":"Paid fuel recorded"),15,Green,28,localize:false);
+            if(game.EliBackupCanFile&&Button(x,617,405,"File backup test",true,40,15))game.Tell(game.FileEliBackup());
+            if(game.EliBackupActive&&!game.EliBackupCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.EliBackupTracking,48,16))game.TrackEliBackup();
+        }
+        void MorganGardenNotebook(float x)
+        {
+            Text(x,402,410,"A lesson in growing",18,Gold,28);
+            Text(x,432,410,game.MorganGardenObjective,17,Gold,35);
+            Text(x,470,405,game.MorganGardenInstruction,16,Ivory,110);
+            Text(x,580,405,Tr(game.MorganGardenCropName)+" • "+game.morganGardenYield+" "+Tr("Food"),15,Green,28,localize:false);
+            if(game.MorganGardenCanFile&&Button(x,617,405,"File school garden",true,40,15))game.Tell(game.FileMorganGarden());
+            if(game.MorganGardenActive&&!game.MorganGardenCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MorganGardenTracking,48,16))game.TrackMorganGarden();
+        }
+        void NoaTraceNotebook(float x)
+        {
+            Text(x,402,410,"Not all tracks are wildlife",18,Gold,28);
+            Text(x,432,410,game.NoaTraceObjective,17,Gold,35);
+            Text(x,470,405,game.NoaTraceInstruction,16,Ivory,110);
+            Text(x,580,405,Tr(game.noaTraceFrost?"Frosted shoe impression":"Muddy shoe impression"),15,Green,28,localize:false);
+            if(game.NoaTraceCanFile&&Button(x,617,405,"File infected trace",true,40,15))game.Tell(game.FileNoaTrace());
+            if(game.NoaTraceActive&&!game.NoaTraceCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.NoaTraceTracking,48,16))game.TrackNoaTrace();
+        }
+        void CalderRoadNotebook(float x)
+        {
+            Text(x,402,410,"Keep the roads working",18,Gold,28);
+            Text(x,432,410,game.CalderRoadObjective,17,Gold,35);
+            Text(x,470,405,game.CalderRoadInstruction,16,Ivory,110);
+            Text(x,580,405,Tr(game.CalderRoadDistrict)+" • "+Tr("Tank")+" "+game.calderRoadBefore+"% → "+game.calderRoadAfter+"%",15,Green,28,localize:false);
+            if(game.CalderRoadCanFile&&Button(x,617,405,"File road maintenance",true,40,15))game.Tell(game.FileCalderRoad());
+            if(game.CalderRoadActive&&!game.CalderRoadCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.CalderRoadTracking,48,16))game.TrackCalderRoad();
         }
         void CalderWeatherNotebook(float x)
         {

@@ -37,7 +37,7 @@ namespace Greywood
         public int bay,turn,rank=1,crop=-1,recipe;
         public Facility kind;
         public float hp=100,work,wet,soil=55,growth,dry,processing;
-        public float weatherMinutes,weatherDamage;
+        public float weatherMinutes,weatherDamage,ripeMinutes;
         public PlanCost Plan=>PlanCost.All[(int)kind];
         public bool placed,raidRecoveryPending,raidRecoveryPaid,braced;
         public float worldX,worldZ;
@@ -46,6 +46,9 @@ namespace Greywood
         public bool Ready=>work<=0 && hp>0;
         public float MaxHealth=>100+50*(rank-1)+(braced&&kind==Facility.Fence?Expedition.BraceIntegrity:0);
         public int Stage=>crop<0?0:growth>=1?5:1+(int)(growth*4);
+        public const float HarvestGrace=2880,HarvestLate=5760,HarvestAgeCap=5765;
+        public int HarvestLoss=>kind!=Facility.Garden||crop<0||crop==3||Stage!=5?0:ripeMinutes>=HarvestLate-.01f?2:ripeMinutes>=HarvestGrace-.01f?1:0;
+        public int ProjectedYield(int selected)=>Math.Max(1,Seed.All[selected].yield+rank-1-HarvestLoss);
         public Block Bounds=>new Block(X,Z,turn%2==0?1.62f:1.14f,turn%2==0?1.14f:1.62f);
     }
     [Serializable] public sealed class Settlement
@@ -268,18 +271,18 @@ namespace Greywood
             if(action==CompostAppleAction)return CompostOldApples(s,worker,remote);
             if(!Current.sites.Contains(s) || (uint)seed>=Seed.All.Length || s.kind!=Facility.Garden || !s.Ready)return "Prepare a garden first";
             if(action=="Plant" && s.crop<0 && camp.seeds>0 && s.soil>=Seed.All[seed].soil)
-            {camp.seeds--;s.crop=seed;s.growth=s.dry=0;LinhGardenPlant(Current,s,seed,worker,remote);if(ManualGardenPractice(s,worker,remote))GainGardeningPractice();return "Planted "+Seed.All[seed].name;}
+            {camp.seeds--;s.crop=seed;s.growth=s.dry=s.ripeMinutes=0;LinhGardenPlant(Current,s,seed,worker,remote);if(ManualGardenPractice(s,worker,remote))GainGardeningPractice();return "Planted "+Seed.All[seed].name;}
             if(action=="Water" && s.wet<100 && (Current.raw>0 || Current.water>0))
             {if(Current.raw>0)Current.raw--;else Current.water--;s.wet=Math.Min(100,s.wet+65);ObserveGardenDroughtWater(Current,s,worker,remote,automatic);return "Watered • 1 L";}
             if(action=="Feed" && s.soil<100 && Pay(Item.Herbs,1)){s.soil=Math.Min(100,s.soil+45);return "Composted herbs";}
             if(action=="Harvest" && s.Stage==5)
             {
-                int n=Seed.All[s.crop].yield+s.rank-1;
+                int n=s.ProjectedYield(s.crop);
                 if(!Stores.Add(s.crop==3?Item.Herbs:Item.Food,n))return "Free locker space";
                 camp.seeds+=2;Current.foodToday+=s.crop==3?0:n;
                 bool manual=ManualGardenPractice(s,worker,remote);
-                int harvestedCrop=s.crop;s.soil=Math.Min(100,Math.Max(15,s.soil-(s.crop==6?-10:manual?GardeningSoilCost:12)));s.crop=-1;s.growth=0;
-                LinhGardenHarvest(Current,s,harvestedCrop,n,worker,remote);if(manual)GainGardeningPractice();return "Stored "+n+" • recovered two seeds";
+                int harvestedCrop=s.crop,harvestedLoss=s.HarvestLoss;s.soil=Math.Min(100,Math.Max(15,s.soil-(s.crop==6?-10:manual?GardeningSoilCost:12)));s.crop=-1;s.growth=s.ripeMinutes=0;
+                LinhGardenHarvest(Current,s,harvestedCrop,n,worker,remote);ObserveMorganGardenHarvest(Current,harvestedCrop,n,harvestedLoss,manual);if(manual)GainGardeningPractice();return "Stored "+n+" • recovered two seeds";
             }
             return "Check soil, seed, water or growth";
         }
@@ -305,7 +308,15 @@ namespace Greywood
                     if(s.kind==Facility.Filter)s.hp=Math.Max(0,s.hp-8);
                     s.recipe=0;s.processing=0;
                 }
-                if(s.kind!=Facility.Garden || s.crop<0 || s.Stage==5)continue;
+                if(s.kind!=Facility.Garden || s.crop<0)continue;
+                if(s.Stage==5)
+                {
+                    // Ripe food crops cannot wait forever, but a modest
+                    // generous window preserves early/tutorial harvests.
+                    if(s.crop!=3)s.ripeMinutes=Math.Min(Installation.HarvestAgeCap,s.ripeMinutes+hours*60);
+                    continue;
+                }
+                s.ripeMinutes=0;
                 var seed=Seed.All[s.crop];
                 if(Raining)s.wet=Math.Min(100,s.wet+hours*24);
                 if(s.rank==3 && s.wet<20 && Current.raw>0)Tend(s,0,"Water",automatic:true);
@@ -316,7 +327,7 @@ namespace Greywood
                     ObserveGardenDroughtGrowth(Current,s);
                 }
                 else if((s.dry+=hours)>24)
-                {ObserveGardenDroughtDeath(Current,s);s.crop=-1;s.growth=0;LogEntry("A dry crop died");}
+                {ObserveGardenDroughtDeath(Current,s);s.crop=-1;s.growth=s.ripeMinutes=0;LogEntry("A dry crop died");}
                 DiscoverGardenDrought(Current,s);
             }
         }

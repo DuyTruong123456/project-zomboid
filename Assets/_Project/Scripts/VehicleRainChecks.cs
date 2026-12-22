@@ -33,9 +33,47 @@ namespace Greywood
             var summer=Cabin(100,false,1,320);summer.Advance(40);Need(summer.Car.windshieldFrost==0,"ordinary summer parked car unchanged");
             Console.WriteLine("Windshield frost: actual outdoor winter accumulation, exact elapsed boundaries, actual ignition clearing and intact-glass/summer guards passed");
         }
+        public static Expedition AgedBody()
+        {
+            var g=Cabin(100,false,14,600);g.hungerPerHour=g.thirstPerHour=g.fatiguePerHour=0;
+            var v=g.Car;Need(!v.running&&v.bodyWeatherDamage==0,"actual initially unweathered parked car");
+            g.Advance(6*1440);
+            Need(v.bodyWeatherDamage>=1&&v.parts[(int)CarPart.Body]==84-v.bodyWeatherDamage&&v.parts[(int)CarPart.Engine]==77,"real prolonged rain wears only exposed body");
+            return g;
+        }
+        public static void BodyWeatherChecks()
+        {
+            var a=AgedBody();var b=Cabin(100,false,14,600);b.hungerPerHour=b.thirstPerHour=b.fatiguePerHour=0;
+            for(int i=0;i<144;i++)b.Advance(60);
+            Need(a.Car.bodyWeatherDamage==b.Car.bodyWeatherDamage&&Math.Abs(a.Car.bodyWeatherMinutes-b.Car.bodyWeatherMinutes)<.1f,"same actual exposure under elapsed slices");
+            var roof=Cabin(100,false,14,600);roof.Car.x=roof.Car.z=0;roof.Advance(6*1440);Need(roof.Car.bodyWeatherDamage==0,"actual shelter roof protects parked body");
+            var early=Cabin(100,false,1,600);early.Advance(6*1440);Need(early.Car.bodyWeatherDamage==0,"original early survival unchanged");
+            var v=a.Car;a.Advance(60*1440);Need(v.bodyWeatherDamage<=16&&v.parts[(int)CarPart.Body]>=60,"bounded actual weather-only damage");
+            Need(a.Disembark(),"actual exit at parked car");a.boarding=0;a.bag.Add(Item.Hammer);a.bag.Add(Item.Parts);int scrap=a.bag.Count(Item.Parts);
+            Need(a.Service(v,"Fix",(int)CarPart.Body)=="Body serviced"&&a.bag.Count(Item.Parts)==scrap-1&&v.bodyWeatherDamage==0,"actual paid body maintenance clears weather wear");
+            Console.WriteLine("Vehicle body weather: actual repeated late outdoor rain, elapsed slices, shelter and early guards, bounded damage and paid restoration passed");
+        }
+        public static Expedition LeakingTank(out Vehicle car)
+        {
+            var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();car=g.fleet.Find(v=>v.id==8);
+            // The original damaged roadside vehicle actually has a worn tank.
+            g.X=g.CameraX=car.AtX(car.Spec.width*.5f+.3f,0);g.Z=g.CameraZ=car.AtZ(car.Spec.width*.5f+.3f,0);
+            g.Refresh(true);g.Travel(0);g.Plant();
+            Need(g.NearCar()==car&&car.FuelLeakPerHour>0&&car.fuel>0,"actual accessible authored leaking vehicle");
+            return g;
+        }
+        public static void LeakChecks()
+        {
+            var g=LeakingTank(out var car);float before=car.fuel,rate=car.FuelLeakPerHour;
+            g.Advance(60);Need(Math.Abs(before-car.fuel-rate)<.001f,"inspection rate equals actual elapsed fuel transfer");
+            g.bag.Add(Item.Hammer);g.bag.Add(Item.Parts);int scrap=g.bag.Count(Item.Parts);
+            Need(g.Service(car,"Fix",(int)CarPart.Tank)=="Tank serviced"&&g.bag.Count(Item.Parts)==scrap-1&&car.FuelLeakPerHour==0,"real paid tank repair ends leak");
+            before=car.fuel;g.Advance(60);Need(car.fuel==before,"parked repaired tank no longer loses fuel");
+            Console.WriteLine("Vehicle tank leak: actual authored leaking car, accurate elapsed fuel loss, finite paid repair and no continued fuel loss passed");
+        }
         public static void Run()
         {
-            GlassFrostChecks();
+            GlassFrostChecks();BodyWeatherChecks();LeakChecks();
             var wipers=Cabin(100);var windshield=wipers.Car;wipers.Ignition();
             Need(windshield.running&&WindshieldWiperAppearance.Sweep(windshield,wipers.Raining,true,false),"actual occupied rainy running vehicle can sweep");
             Need(!WindshieldWiperAppearance.Sweep(windshield,false,true,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,false,false)&&!WindshieldWiperAppearance.Sweep(windshield,true,true,true),"dry/empty/reduced-motion stays parked");

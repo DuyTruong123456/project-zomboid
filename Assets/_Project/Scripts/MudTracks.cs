@@ -16,6 +16,33 @@ namespace Greywood
         public const int DeerTrackCap=24;
         public const float DeerTrackLifetime=22,DeerFrostLifetime=14;
         public List<MudTrack> deerTracks=new();
+        public const int InfectedTrackCap=32;
+        public const float InfectedTrackLifetime=10,InfectedFrostLifetime=7;
+        public List<MudTrack> infectedTracks=new();
+        // Local physical movement only; no distant population/teleport marks,
+        // actor identity, map cue, artificial sound or change to enemy AI.
+        void LeaveInfectedTrack(Infected e,float oldX,float oldZ)
+        {
+            if(e.level!=0||e.hp<=0||e.wildDeer||e.zooAnimal!=0||e.crawler||
+                e.stair.InFlight||level!=0||Range(e.x,e.z)>24)
+            {e.trackStride=0;return;}
+            bool frost=CountyFrostAppearance.Condition(this)==GroundFrost.Heavy;
+            if((!Raining&&!frost&&!PondMud(e.x,e.z))||County.StreetDistance(e.x,e.z)<3.91f||
+                PondWet(e.x,e.z)||Reedwater.Pier(e.x,e.z)||SoundRoofed(e.x,e.z,0))
+            {e.trackStride=0;return;}
+            float dx=e.x-oldX,dz=e.z-oldZ,d=Distance(e.x,e.z,oldX,oldZ);
+            if(d<.001f)return;
+            if(d>.6f){e.trackStride=0;return;}
+            float stride=e.runner?.72f:.43f;
+            e.trackStride+=d;if(e.trackStride<stride)return;
+            e.trackStride-=stride;
+            float side=e.trackLeft?-.095f:.095f;e.trackLeft=!e.trackLeft;
+            float x=e.x+dz/d*side,z=e.z-dx/d*side;
+            if(!Free(x,z)||County.StreetDistance(x,z)<3.91f||SoundRoofed(x,z,0)||PondWet(x,z)){x=e.x;z=e.z;}
+            if(infectedTracks.Count>=InfectedTrackCap)infectedTracks.RemoveAt(0);
+            infectedTracks.Add(new MudTrack{floor=0,x=x,z=z,yaw=(float)(Math.Atan2(dx,dz)*180/Math.PI),
+                life=frost?InfectedFrostLifetime:InfectedTrackLifetime,strength=e.runner?.78f:1,exposed=true,frost=frost});
+        }
         void LeaveWildTrack(Infected deer,float x,float z)
         {
             // Trails come only from accepted physical animal movement on
@@ -57,8 +84,8 @@ namespace Greywood
         void AgeMudTracks(float amount)
         {
             if(MealNow>=mudBootUntil){mudBootSteps=0;mudBootUntil=0;}
-            if(amount<=0||mudTracks.Count+deerTracks.Count==0)return;
-            if(amount>=DeerTrackLifetime){mudTracks.Clear();deerTracks.Clear();return;}
+            if(amount<=0||mudTracks.Count+deerTracks.Count+infectedTracks.Count==0)return;
+            if(amount>=DeerTrackLifetime){mudTracks.Clear();deerTracks.Clear();infectedTracks.Clear();return;}
             double end=(day-1)*1440d+minutes+clockResidual;float rain=0;
             for(double t=end-amount;t<end-1e-6;)
             {
@@ -74,6 +101,11 @@ namespace Greywood
                 var m=mudTracks[i];m.life-=amount+(m.exposed?rain*1.4f:0);
                 if(m.life<=0||m.frost&&CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy)mudTracks.RemoveAt(i);
             }
+            for(int i=infectedTracks.Count-1;i>=0;i--)
+            {
+                var m=infectedTracks[i];m.life-=amount+rain*1.4f;
+                if(m.life<=0||m.frost&&CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy)infectedTracks.RemoveAt(i);
+            }
             for(int i=deerTracks.Count-1;i>=0;i--)
             {
                 var m=deerTracks[i];m.life-=amount+rain*1.4f;
@@ -82,6 +114,11 @@ namespace Greywood
         }
         void RestoreMudTracks()
         {
+            infectedTracks??=new List<MudTrack>();
+            if(infectedTracks.Count>InfectedTrackCap)infectedTracks.Clear();
+            infectedTracks.RemoveAll(m=>m==null||m.floor!=0||!m.exposed||
+                !(m.life>0&&m.life<=(m.frost?InfectedFrostLifetime:InfectedTrackLifetime)&&m.strength>0&&m.strength<=1&&Math.Abs(m.x)<=County.Edge&&Math.Abs(m.z)<=County.Edge&&Math.Abs(m.yaw)<=180)||
+                County.StreetDistance(m.x,m.z)<3.91f||PondWet(m.x,m.z)||SoundRoofed(m.x,m.z,0)||m.frost&&CountyFrostAppearance.Condition(this)!=GroundFrost.Heavy);
             deerTracks??=new List<MudTrack>();
             if(deerTracks.Count>DeerTrackCap)deerTracks.Clear();
             deerTracks.RemoveAll(m=>m==null||m.floor!=0||!m.exposed||!(m.life>0&&m.life<=(m.frost?DeerFrostLifetime:DeerTrackLifetime)&&m.strength==1&&Math.Abs(m.x)<=County.Edge&&Math.Abs(m.z)<=County.Edge&&Math.Abs(m.yaw)<=180)||
