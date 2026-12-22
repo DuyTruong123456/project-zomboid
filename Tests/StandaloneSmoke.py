@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run actual Mac player smoke scenarios serially; preserve every attempt."""
-import argparse, datetime, hashlib, json, pathlib, plistlib, re, shutil, subprocess, sys, time
+import argparse, datetime, hashlib, json, pathlib, re, shutil, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'Assets/_Project/Scripts/FieldSmoke.cs'
@@ -24,8 +24,7 @@ def verified(name, log, code):
 def player_executable(app):
     """Discover the actual signed macOS binary from its bundle, not branding."""
     info=app/'Contents/Info.plist'
-    with info.open('rb') as f:
-        name=plistlib.load(f)['CFBundleExecutable']
+    name=subprocess.check_output(['/usr/libexec/PlistBuddy','-c','Print CFBundleExecutable',str(info)],text=True).strip()
     if pathlib.Path(name).name!=name or not name:
         raise ValueError('Invalid CFBundleExecutable')
     return app/'Contents/MacOS'/name
