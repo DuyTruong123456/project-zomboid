@@ -73,8 +73,16 @@ namespace Greywood
             sounds.Volume=smoke?.52f:PlayerPrefs.GetFloat("volume",.52f);
             Quality();
         }
+        bool worldResourcesReleased;
         void OnDestroy()
         {
+            Application.wantsToQuit-=AllowMacQuit;
+            ReleaseWorldResources();
+        }
+        void ReleaseWorldResources()
+        {
+            if(worldResourcesReleased)return;
+            worldResourcesReleased=true;
             survivor?.Release();
             foreach(var actor in walkers)actor?.Release();
             foreach(var rig in zooRigs.Values)if(rig.root)Destroy(rig.root.gameObject);
