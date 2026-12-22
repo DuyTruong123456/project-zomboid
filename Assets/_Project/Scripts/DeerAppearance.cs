@@ -204,7 +204,10 @@ namespace Greywood
         public static FittedMesh BuildBearHead()
         {
             var m=new Builder();
-            m.Loft(new[]{R(.01f,-.155f,.095f,.12f),R(.065f,-.08f,.195f,.175f),
+            // Keep the occipital ring almost level with the next section.
+            // Its tilted cross-section otherwise projects .07m behind the
+            // intended joint and overlaps the neck, lengthening the skull.
+            m.Loft(new[]{R(.060f,-.155f,.095f,.12f),R(.065f,-.08f,.195f,.175f),
                 R(.055f,.056f,.207f,.163f),R(.018f,.17f,.162f,.126f),
                 R(-.022f,.252f,.121f,.09f),R(-.035f,.338f,.091f,.062f),
                 R(-.032f,.365f,.046f,.036f)},22,
