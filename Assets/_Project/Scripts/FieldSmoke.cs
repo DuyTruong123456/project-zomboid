@@ -930,6 +930,11 @@ namespace Greywood
                     var medicine=c.props.Find(p=>p.o.kind==Fixture.Medicine);
                     Require(medicine!=null&&medicine.model.name=="MedicalCabinet.0"&&medicine.moving&&medicine.moving.name=="MedicalCabinetDoor.0"&&medicine.o.Container&&medicine.o==h.Find(Fixture.Medicine),"real medicine fixture and independently hinged clinical storage");
                     Require(id!=Parcel.WardFloor||medicine.o.state.locked,"actual original pharmacy access restriction unchanged");
+                    var desk=c.props.Find(p=>p.o.kind==Fixture.Desk);var sink=c.props.Find(p=>p.o.kind==Fixture.Sink);
+                    Require(desk!=null&&desk.model.name=="MedicalReceptionDesk.0"&&desk.moving.name=="DrawerMedicalReception.0"&&desk.o.Container,"original interactive staff desk and real sliding drawer");
+                    Require(sink!=null&&sink.model.name=="MedicalWashBasin.0"&&sink.o==h.Find(Fixture.Sink),"actual clinical basin and original water fixture");
+                    if(id==Parcel.Mercy)Require(c.props.FindAll(p=>p.o.kind==Fixture.Chair).TrueForAll(p=>p.model.name=="MedicalWaitingChair.0"),"actual existing waiting chairs now clinical vinyl seats");
+
 
 
 
@@ -3466,6 +3471,16 @@ namespace Greywood
                 Require(basin.state.stock==0&&!prop.basinFlow.root.gameObject.activeSelf&&!prop.bulb.enabled,"actual depleted cistern dry");yield return Capture("BasinFlowEmpty",.12f);
                 g.pump=true;Present();yield return null;Require(prop.basinFlow.root.gameObject.activeSelf&&prop.bulb.enabled,"actual restored municipal pump state supplies tap");yield return Capture("BasinFlowNetwork",.12f);
                 g.Act(basin,"Switch off");Present();yield return null;Require(!prop.basinFlow.root.gameObject.activeSelf&&!prop.bulb.enabled,"actual switched-off tap");
+                var clinical=g.ByKey(Parcel.Mercy);basin=clinical.Find(Fixture.Sink);
+                g.pump=false;g.level=0;g.X=g.CameraX=basin.X-.85f;g.Z=g.CameraZ=basin.Z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=3.4f;Present();yield return null;
+                prop=chunks[Parcel.Mercy].props.Find(v=>v.o==basin);Require(prop!=null&&prop.model.name=="MedicalWashBasin.0"&&prop.basinFlow==null,"actual fitted clinical sink, initially dry");
+                int medicalStock=basin.state.stock,medicalWater=g.bag.Count(Item.Water);
+                g.Act(basin,"Switch on");Present();yield return null;
+                Require(prop.basinFlow!=null&&prop.basinFlow.clinical&&prop.basinFlow.root.gameObject.activeSelf,"actual clinical fitted water flow");
+                foreach(var drop in prop.basinFlow.droplets)Require(Mathf.Abs(drop.localPosition.z-BasinFlowAppearance.ClinicalZ)<.001f&&drop.localPosition.y>=BasinFlowAppearance.ClinicalDrainY&&drop.localPosition.y<=BasinFlowAppearance.ClinicalOutletY,"actual new basin outlet and drain geometry");
+                yield return Capture("MedicalBasinActualWaterFlow",.12f);
+                g.Act(basin,"Fill");Require(basin.state.stock==medicalStock-1&&g.bag.Count(Item.Water)==medicalWater+1,"original real paid finite water");
+                g.Act(basin,"Switch off");Present();yield return null;Require(!prop.basinFlow.root.gameObject.activeSelf,"actual new basin switch off");
                 Debug.Log("Basin flow smoke PASS: real cistern Fill, exhausted state, restored pump state and switch-off visibility");inRun=false;Application.Quit();yield break;
             }
             if(fittedWheelSmoke)

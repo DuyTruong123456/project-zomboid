@@ -26,6 +26,12 @@ public sealed class BasinFlowAppearanceTests
     {
         foreach(bool economy in new[]{false,true})
         {
+            foreach(bool clinical in new[]{false,true})
+            for(int t=0;t<40;t++)
+            {
+                float y=BasinFlowAppearance.DropY(t*.07f,0,3,false,clinical);
+                Assert.That(y,Is.InRange(BasinFlowAppearance.Drain(clinical)+BasinFlowAppearance.DropHeight*.5f,BasinFlowAppearance.Spout(clinical)-BasinFlowAppearance.DropHeight*.5f));
+            }
             int n=BasinFlowAppearance.DropCount(economy);Assert.That(n,Is.InRange(2,3));
             for(int i=0;i<n;i++)
             for(int t=0;t<100;t++)

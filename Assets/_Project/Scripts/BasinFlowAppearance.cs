@@ -6,16 +6,24 @@ namespace Greywood
         // Geometry follows the authored Basin spout (Tools/Art/fixtures.py):
         // tap bottom 1.215, drain surface .982, centered x/z at outlet.
         public const float OutletY=1.214f,DrainY=.987f,DropHeight=.038f,OutletZ=.008f;
+        // Original clinical bowl is a real recessed shell. The revised
+        // source outlet terminates directly over the drain (Blender depth
+        // -0.018 m, plus assembly recentering), mapped to Unity +Z.
+        public const float ClinicalOutletY=1.057f,ClinicalDrainY=.830f,ClinicalZ=.019f;
+        public static float Spout(bool clinical)=>clinical?ClinicalOutletY:OutletY;
+        public static float Drain(bool clinical)=>clinical?ClinicalDrainY:DrainY;
+        public static float SpoutZ(bool clinical)=>clinical?ClinicalZ:OutletZ;
         public static bool Flowing(Fitting f,bool pumpRestored)
         {
             return f!=null&&f.kind==Fixture.Sink&&f.label!=Parcel.WaterManifold&&!f.state.removed&&!f.state.broken&&f.state.on&&(f.state.stock>0||pumpRestored);
         }
         public static int DropCount(bool economy)=>economy?2:3;
-        public static float DropY(float seconds,int index,int count,bool still)
+        public static float DropY(float seconds,int index,int count,bool still,bool clinical=false)
         {
             float phase=index/(float)Math.Max(1,count)+(still?.12f:seconds*2.4f);
             phase-=(float)Math.Floor(phase);
-            return OutletY-DropHeight*.5f-(OutletY-DrainY-DropHeight)*phase*phase;
+            float outlet=Spout(clinical),drain=Drain(clinical);
+            return outlet-DropHeight*.5f-(outlet-drain-DropHeight)*phase*phase;
         }
         public static float Ripple(float seconds,bool still)
         {

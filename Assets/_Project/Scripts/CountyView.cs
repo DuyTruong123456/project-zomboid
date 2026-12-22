@@ -404,11 +404,15 @@ namespace Greywood
             string name=o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":
                 o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(o.house.id)?"MedicalBed":
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
-                medical&&o.kind==Fixture.Medicine?"MedicalCabinet":Model(o.kind);
+                medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
+                medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
+                medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
+                medical&&o.kind==Fixture.Sink?"MedicalWashBasin":Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero);
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
+            if(name=="MedicalReceptionDesk")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
             if(o.Passage)p.board=Rent("Boards",Vector3.zero);
             if(o.kind is Fixture.Lamp or Fixture.TV or Fixture.Radio or Fixture.Generator or Fixture.Sink)
@@ -505,6 +509,8 @@ namespace Greywood
                 p.bulb.enabled=f==Fixture.Generator?GeneratorServiceAppearance.Running(GeneratorServiceAppearance.FixtureLook(o)):
                     f==Fixture.Sink?BasinFlowAppearance.Flowing(o,game.pump):game.RadioLureActive(o)||s.on && o.house.Power;
                 p.bulb.transform.position=pos+Vector3.up*(f==Fixture.Lamp?1.62f:.62f)+q*Vector3.forward*.31f;
+                if(f==Fixture.Sink&&m.name.StartsWith("MedicalWashBasin."))
+                    p.bulb.transform.position=pos+Vector3.up*.93f+q*Vector3.forward*BasinFlowAppearance.ClinicalZ;
                 p.bulb.intensity=f==Fixture.Lamp?(game.Night?7.2f:4):f==Fixture.Sink?.25f:.8f+.2f*Mathf.Sin(clock*17);
                 p.bulb.range=f==Fixture.Lamp?(game.Night?8.5f:6):p.bulb.range;
                 // Interactive lamps remain functional when switched on: only a

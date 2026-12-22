@@ -6,6 +6,10 @@ using UnityEngine;
 using UnityEditor;
 public sealed class MedicalBedAssetTests
 {
+    [TestCase("MedicalReceptionDesk",.881f,.8405f,.64f)]
+    [TestCase("DrawerMedicalReception",.79f,.2255f,.4835f)]
+    [TestCase("MedicalWaitingChair",.50f,.87f,.524f)]
+    [TestCase("MedicalWashBasin",.78f,1.136f,.5925f)]
     [TestCase("MedicalRoof",8f,.191f,8f)]
     [TestCase("MedicalParapet",8f,.417f,.310f)]
     [TestCase("MedicalCanopy",4.426f,.419f,1.593f)]

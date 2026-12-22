@@ -1,0 +1,137 @@
+{
+  "asset": "MedicalWaitingChair",
+  "units": "metres",
+  "dims": [
+    0.5,
+    0.5240000188350677,
+    0.8700000047683716
+  ],
+  "minimum": [
+    -0.25,
+    -0.26200002431869507,
+    0.0
+  ],
+  "maximum": [
+    0.25,
+    0.2619999945163727,
+    0.8700000047683716
+  ],
+  "triangles": 1044,
+  "triangle_budget": 2500,
+  "materials": [
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalVinyl"
+  ],
+  "parts": [
+    {
+      "name": "Chair leg -1 -0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot -1 -0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Chair leg -1 0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot -1 0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Back upright -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Underseat tie -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Chair leg 1 -0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot 1 -0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Chair leg 1 0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot 1 0.205",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Back upright 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Underseat tie 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Contoured vinyl seat",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Contoured vinyl back",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Seat beneath pan",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "c51820efb7fe52ce954fe6bb766c804913e3b43a7fb5ba45ec1d061c9f5f1763",
+  "fbx_bytes": 31804
+}

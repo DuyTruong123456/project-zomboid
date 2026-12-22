@@ -1,0 +1,74 @@
+{
+  "asset": "DrawerMedicalReception",
+  "units": "metres",
+  "dims": [
+    0.7900000214576721,
+    0.48350000381469727,
+    0.22550000250339508
+  ],
+  "minimum": [
+    -0.39500001072883606,
+    -0.24175000190734863,
+    0.0
+  ],
+  "maximum": [
+    0.39500001072883606,
+    0.24175000190734863,
+    0.22550000250339508
+  ],
+  "triangles": 648,
+  "triangle_budget": 1200,
+  "materials": [
+    "MedicalControl",
+    "MedicalPlastic",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Storage drawer base",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drawer front",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Drawer rear",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drawer side -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drawer side 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Inset handle",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "7f481915834e45091764aa832a3d892a3357c02f0f00588f30f2ca547dcabcac",
+  "fbx_bytes": 28300
+}

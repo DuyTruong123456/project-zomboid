@@ -165,6 +165,8 @@ namespace Greywood
                 case "MedicalWindowGlass":map=null;color=0x53737a;gloss=.69f;break;
                 case "MedicalSteel":map=null;color=0x9ba6ab;gloss=.48f;metal=.72f;break;
                 case "MedicalPlastic":map=null;color=0xc6c9be;gloss=.54f;break;
+                case "MedicalCeramic":map=null;color=0xd8dcd2;gloss=.68f;break;
+                case "MedicalWorktop":map="plastered_wall_02";color=0x9caeaa;gloss=.36f;break;
                 case "MedicalVinyl":map=null;color=0x577d83;gloss=.42f;break;
                 case "MedicalLinen":map="medical_linen";color=0xe1ded0;gloss=.13f;break;
                 case "MedicalRubber":map=null;color=0x30363b;gloss=.15f;break;

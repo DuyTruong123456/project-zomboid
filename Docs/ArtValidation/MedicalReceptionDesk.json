@@ -1,0 +1,103 @@
+{
+  "asset": "MedicalReceptionDesk",
+  "units": "metres",
+  "dims": [
+    0.8809999823570251,
+    0.6399999856948853,
+    0.840499997138977
+  ],
+  "minimum": [
+    -0.4404999911785126,
+    -0.3199999928474426,
+    0.0
+  ],
+  "maximum": [
+    0.4404999911785126,
+    0.3199999928474426,
+    0.840499997138977
+  ],
+  "triangles": 1080,
+  "triangle_budget": 2200,
+  "materials": [
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalWorktop"
+  ],
+  "parts": [
+    {
+      "name": "Rounded laminate worktop",
+      "triangles": 108,
+      "materials": [
+        "MedicalWorktop"
+      ]
+    },
+    {
+      "name": "Front modesty panel",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Side panel -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Foot trim -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side panel 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Foot trim 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drawer runner left",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drawer runner right",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Storage upper cover",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Cable trim",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "712908df2f15707620c8512d81af919a1d6aa530818f9d28a6bd2d3c62537ea4",
+  "fbx_bytes": 36716
+}

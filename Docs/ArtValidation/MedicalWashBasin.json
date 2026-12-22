@@ -1,0 +1,123 @@
+{
+  "asset": "MedicalWashBasin",
+  "units": "metres",
+  "dims": [
+    0.7799999713897705,
+    0.5924999713897705,
+    1.1360000371932983
+  ],
+  "minimum": [
+    -0.38999998569488525,
+    -0.29624998569488525,
+    0.0
+  ],
+  "maximum": [
+    0.38999998569488525,
+    0.29624998569488525,
+    1.1360000371932983
+  ],
+  "triangles": 1436,
+  "triangle_budget": 2500,
+  "materials": [
+    "MedicalCeramic",
+    "MedicalRubber",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Ceramic support pedestal",
+      "triangles": 108,
+      "materials": [
+        "MedicalCeramic"
+      ]
+    },
+    {
+      "name": "Ceramic basin shell",
+      "triangles": 380,
+      "materials": [
+        "MedicalCeramic"
+      ]
+    },
+    {
+      "name": "Drain plate",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Drain slot 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Drain slot 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Drain slot 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Drain slot 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Drain slot 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Back fitting deck",
+      "triangles": 108,
+      "materials": [
+        "MedicalCeramic"
+      ]
+    },
+    {
+      "name": "Faucet pedestal",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Faucet spout",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Faucet curved end",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Blank lever",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "962ac519fcbcfbeb3af64653a12fbf23dc343e208f4867d34ad05a76513cf94c",
+  "fbx_bytes": 42716
+}
