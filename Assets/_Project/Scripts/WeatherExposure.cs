@@ -109,7 +109,13 @@ namespace Greywood
         void WindowRunContact(float ax,float az,bool fast,float dt)
         {
             sharpCrossingCooldown=Math.Max(0,sharpCrossingCooldown-dt);
-            if(!fast||dt<=0||sharpCrossingCooldown>0||level!=0||Math.Abs(ax-X)+Math.Abs(az-Z)<.0001f)return;
+            if(dt<=0||sharpCrossingCooldown>0||level!=0||Math.Abs(ax-X)+Math.Abs(az-Z)<.0001f)return;
+            // A released sprint key does not instantly stop accepted physical
+            // momentum. Only movement still faster than the ordinary 3.2 m/s
+            // walking cap can carry an injury through the aperture without
+            // active sprint input. Slow/coasted-down crossing remains safe.
+            float dx=X-ax,dz=Z-az;
+            if(!fast&&dx*dx+dz*dz<=3.35f*3.35f*dt*dt)return;
             foreach(var w in local)if(CrossesWindowPlane(w,ax,az,X,Z))
             {
                 // Fictional small cut from actual accepted fast movement,
