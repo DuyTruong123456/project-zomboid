@@ -78,7 +78,7 @@ namespace Greywood
         }
         void Begin()
         {
-            var run=new Expedition{hardcore=hard,callsign=string.IsNullOrWhiteSpace(nameField)?SurvivorBackground.Name(selectedOrigin):nameField.Trim(),difficulty=levelIndex,pressure=Pressure,scares=scareMode,ambientPopulation=selectedPopulation,roamingLayoutCode=SelectedRoamingCode};
+            var run=new Expedition{hardcore=hard,callsign=string.IsNullOrWhiteSpace(nameField)?SurvivorBackground.Name(selectedOrigin):nameField.Trim(),difficulty=levelIndex,pressure=Pressure,scares=scareMode,ambientPopulation=selectedPopulation,roamingLayoutCode=SelectedRoamingCode,populationRenewalPolicy=selectedRenewalPolicy};
             run.EnableResidentialIdentity();run.ChooseOrigin(selectedOrigin);run.ChooseStartChallenge(selectedStartChallenge,SelectedScavengedCode,(int)selectedStartChallenge<ChallengeStarts.SupplyCount?selectedClimate:ArrivalClimate.Original);run.EnablePopulationRenewal();run.EnableAftermath();Enter(run);
             Save();
         }

@@ -150,7 +150,22 @@ namespace Greywood
             float x=renewed.x,z=renewed.z;world.Noise(x,z,30,"door");world.Think(.05f,false);Need(renewed.x==x&&renewed.z==z&&renewed.intent==Intent.Idle,"Baby mode still passive after renewal");
             var unique=new Infected(Parcel.PoliceOfficer,0,0){hp=0};world.enemies.Add(unique);world.RecordAmbientDeath(unique);
             Need(unique.ambientRespawnDue==0,"unique authored mission never respawns");
-            Console.WriteLine("Population renewal: triple real budgets, unique IDs, actual crawler cohorts, full three-day delay, no nearby pop or mission revival, Baby passivity.");
+            foreach(int policy in new[]{1,2})
+            {
+                var custom=new Expedition{scares=false,minutes=720,silence=999,populationRenewalPolicy=policy,difficulty=Expedition.BabyDifficulty};
+                custom.EnablePopulationRenewal();
+                var corpse=custom.enemies.Find(e=>Expedition.SupplementalIdentity(e.id));
+                Need(corpse!=null,"actual optional-policy ordinary actor");corpse.hp=0;corpse.intent=Intent.Dead;custom.RecordAmbientDeath(corpse);
+                if(policy==1)Need(Math.Abs(corpse.ambientRespawnDue-(custom.day*1440d+custom.minutes+custom.clockResidual+7*1440))<.01,"actual week policy deadline");
+                else Need(corpse.ambientRespawnDue==0,"disabled policy creates no due time");
+                custom.X=custom.CameraX=0;custom.Z=custom.CameraZ=0;custom.Refresh(true);custom.Travel(0);
+                custom.Advance(Expedition.RenewalMinutes+2);custom.RenewAmbientPopulation();
+                Need(custom.enemies.Find(e=>e.id==corpse.id)==corpse&&corpse.hp<=0,"optional policy does not renew at three days");
+                custom.Advance(4*1440);custom.RenewAmbientPopulation();
+                var current=custom.enemies.Find(e=>e.id==corpse.id);
+                Need(policy==1?current!=corpse&&current.hp>0:current==corpse&&corpse.hp<=0,"actual requested seven-day or disabled renewal remains true");
+            }
+            Console.WriteLine("Population renewal: triple real budgets, unique IDs, actual crawler cohorts, full three-day default, optional week/off, no nearby pop or mission revival, Baby passivity.");
         }
     }
 }
