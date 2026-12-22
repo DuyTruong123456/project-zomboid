@@ -42,6 +42,26 @@ def player_fingerprint(app):
     return h.hexdigest()
 
 
+def run_player(command, stream, log_path, timeout, startup_budget=40):
+    """Bound pre-Unity launch stalls independently of gameplay timeouts.
+
+    A macOS window restoration dialog can block NSApplicationMain before
+    Unity writes any log. The child is disposable; never kill another player.
+    """
+    start=time.monotonic()
+    with subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT, cwd=ROOT) as proc:
+        while proc.poll() is None:
+            elapsed=time.monotonic()-start
+            if elapsed>=startup_budget and (not log_path.exists() or log_path.stat().st_size==0):
+                proc.kill();proc.wait()
+                return -1, True, True
+            if elapsed>=timeout:
+                proc.kill();proc.wait()
+                return -1, True, False
+            time.sleep(min(.25,max(.01,timeout-elapsed)))
+        return proc.returncode, False, False
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--app', type=pathlib.Path, default=ROOT / 'Builds/Greywood Silent County.app')
@@ -75,6 +95,8 @@ def main():
     def flush():
         (out / 'results.json').write_text(json.dumps(report, indent=2) + '\n')
         (out / 'results.txt').write_text(''.join(f"{r['status']} {r['scenario']} attempt={r['attempt']} ({r['elapsed_s']}s)\n" for r in report))
+    consecutive_startup_stalls=0
+    stop_for_startup=False
     for name in cases:
         if any(r['scenario']==name and r['status']=='PASS' for r in report):
             print(f'SKIP already verified {name}',flush=True);continue
@@ -88,13 +110,12 @@ def main():
         for attempt in range(start_attempt,start_attempt+a.attempts):
             log_path = out / f'{name}.attempt-{attempt}.log'
             console = out / f'{name}.attempt-{attempt}.console.txt'
-            start = time.monotonic(); code = -1; timed_out = False
+            start = time.monotonic()
+            # Ignore AppKit window restoration for this test process only.
+            # Do not write global preferences or change the user's save root.
+            command=[str(exe), '-ApplePersistenceIgnoreState', 'YES', '-' + name, '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '800', '-logFile', str(log_path)]
             with console.open('wb') as stream:
-                try:
-                    proc = subprocess.run([str(exe), '-' + name, '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '800', '-logFile', str(log_path)], stdout=stream, stderr=subprocess.STDOUT, timeout=a.timeout, cwd=ROOT)
-                    code = proc.returncode
-                except subprocess.TimeoutExpired:
-                    timed_out = True
+                code,timed_out,startup_stall=run_player(command,stream,log_path,a.timeout)
             log = log_path.read_text(errors='replace') if log_path.exists() else ''
             passed = verified(name, log, code)
             # Capture only screenshots explicitly produced by this run; don't copy
@@ -108,9 +129,15 @@ def main():
                     if src.is_file():
                         dest = out / f'{name}.attempt-{attempt}.{tag}.png'
                         shutil.copy2(src, dest); captures.append(dest.name)
-            item = dict(scenario=name, attempt=attempt, status='PASS' if passed else 'FAIL', exit_code=code, timed_out=timed_out, elapsed_s=round(time.monotonic()-start, 2), log=log_path.name, captures=captures)
+            item = dict(scenario=name, attempt=attempt, status='PASS' if passed else 'FAIL', exit_code=code, timed_out=timed_out, startup_stall=startup_stall, elapsed_s=round(time.monotonic()-start, 2), log=log_path.name, captures=captures)
             report.append(item); flush(); print(f"{item['status']} {name} ({item['elapsed_s']}s) attempt {attempt}", flush=True)
+            consecutive_startup_stalls=consecutive_startup_stalls+1 if startup_stall else 0
+            if consecutive_startup_stalls>=2:
+                print('STOP: two consecutive pre-Unity startup stalls; inspect macOS window restoration, preserve results and resume only missing cases.',flush=True)
+                stop_for_startup=True
+                break
             if passed: break
+        if stop_for_startup: break
     successful = {r['scenario'] for r in report if r['status'] == 'PASS' and r['scenario'] in cases}
     print(f'{len(successful)}/{len(cases)} distinct scenarios passed; all attempts preserved at {out}', flush=True)
     return 0 if successful == set(cases) else 1
