@@ -1,0 +1,195 @@
+{
+  "asset": "MedicalBedsideCabinet",
+  "units": "metres",
+  "dims": [
+    0.8799999952316284,
+    0.6419999897480011,
+    0.8210000409364463
+  ],
+  "minimum": [
+    -0.4399999976158142,
+    -0.32100000977516174,
+    -1.3589621650211825e-09
+  ],
+  "maximum": [
+    0.4399999976158142,
+    0.32099997997283936,
+    0.8210000395774841
+  ],
+  "triangles": 2100,
+  "triangle_budget": 3400,
+  "materials": [
+    "MedicalControl",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalWorktop"
+  ],
+  "parts": [
+    {
+      "name": "Rounded laminate top",
+      "triangles": 108,
+      "materials": [
+        "MedicalWorktop"
+      ]
+    },
+    {
+      "name": "Powder coated rear",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Rounded cabinet side",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Drawer guide",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rounded cabinet side.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Drawer guide.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Underbody plate",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Recessed lower panel",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Lower panel handle",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Upper drawer support",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Top drawer divider",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Caster yoke",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster wheel 0 0",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Wheel hub 0 0",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster yoke.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster wheel 0 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Wheel hub 0 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster yoke.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster wheel 1 0",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Wheel hub 1 0",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster yoke.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Caster wheel 1 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Wheel hub 1 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "64e9e9c6564ecdd4154615e76cb0d5a5ca35bc26ac98ed302fbe92fee8a71917",
+  "fbx_bytes": 54316
+}

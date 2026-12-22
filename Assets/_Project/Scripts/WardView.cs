@@ -187,12 +187,6 @@ namespace Greywood
                             }
                         }
                     }
-                    if(o.kind==Fixture.Medicine)
-                    {
-                        // Abandoned empty outer case on the real cabinet top; its
-                        // actual stock and locked/open state remain the game fixture.
-                        Detail("medical_box",o.X-h.x,o.Z-h.z,1.083f,o.yaw,.32f,.23f,.38f);
-                    }
                 }
                 if(h.id is Parcel.Mercy or Parcel.WardFloor)Detail("Cross",0,5.03f,1.25f,180,.9f,.9f,.1f);
                 if(h.id==Parcel.Mercy)Detail("wheelchair_01",-4.16f,-.66f,.0f,90,.75f,1.06f,.88f);

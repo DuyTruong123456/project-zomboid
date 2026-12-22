@@ -415,6 +415,7 @@ namespace Greywood
                 medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
                 MedicalCampusAppearance.DispensingRack(o)?"MedicalDispensingRack":
                 MedicalCampusAppearance.LabBench(o)?"MedicalLabBench":
+                MedicalCampusAppearance.BedsideCabinet(o)?"MedicalBedsideCabinet":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
                 medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
                 medical&&o.kind==Fixture.Sink?"MedicalWashBasin":
@@ -424,7 +425,7 @@ namespace Greywood
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero);
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
-            if(name is "MedicalReceptionDesk" or "MedicalLabBench")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
+            if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
             if(o.Passage)p.board=Rent("Boards",Vector3.zero);
             if(o.kind is Fixture.Lamp or Fixture.TV or Fixture.Radio or Fixture.Generator or Fixture.Sink)
@@ -444,7 +445,7 @@ namespace Greywood
         {
             var o=p.o;var s=o.state;var f=o.kind;
             var pos=new Vector3(o.X,.053f+o.height+o.house.Elevation,o.Z);
-            var q=Quaternion.Euler(0,o.yaw,0);
+            var q=Quaternion.Euler(0,MedicalCampusAppearance.DisplayYaw(o),0);
             bool open=s.open || s.broken && o.Passage;
             p.progress=Mathf.MoveTowards(p.progress,open?1:0,dt*4.3f);
             float t=Mathf.SmoothStep(0,1,p.progress);

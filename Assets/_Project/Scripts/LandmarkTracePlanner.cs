@@ -160,6 +160,11 @@ namespace Greywood
         public static bool StaffFinish(int id)=>id is Dispensary or Pharmacy or OxygenLab;
         public static bool DispensingRack(Fitting f)=>f?.house!=null&&f.house.id is Dispensary or Pharmacy&&f.kind==Fixture.Bookcase;
         public static bool LabBench(Fitting f)=>f?.house?.id==OxygenLab&&f.id==OxygenLab*100+13&&f.kind==Fixture.Drawer;
+        public static bool BedsideCabinet(Fitting f)=>f?.house!=null&&Clinical(f.house.id)&&f.kind==Fixture.Drawer&&!LabBench(f);
+        // The authored back-wall ground medicine fixture has yaw zero, but
+        // the new cabinet leaf opens forward (+Z). Face it into the actual
+        // room instead of toward its wall. The physical footprint is unchanged.
+        public static float DisplayYaw(Fitting f)=>f?.house!=null&&Clinical(f.house.id)&&f.kind==Fixture.Medicine&&f.yaw==0&&f.z>f.house.Divider?180:f?.yaw??0;
         public static string ExteriorName(int id)=>id switch {
             Parcel.Mercy=>"MERCY HOSPITAL",Dispensary=>"MERCY DISPENSARY",WestClinic=>"WEST CLINIC",
             Pharmacy=>"MERCY PHARMACY",EmergencyWard=>"EMERGENCY WARD",MedicalStores=>"MEDICAL STORES",OxygenLab=>"MERCY DIAGNOSTICS",_=>null};

@@ -32,6 +32,16 @@ namespace Greywood
             Require(labBench!=null&&labBench.id==26913&&labBench.Container&&labBench.Solid&&labBench.state.stock==3&&labBench.Title=="Diagnostic lab bench","actual oxygen lab original storage fixture");
             Require(MedicalCampusAppearance.Clinical(labSite.id)&&!MedicalCampusAppearance.PatientBay(labSite.id)&&!MedicalCampusAppearance.DispensingRack(labSite.Find(Fixture.Bookcase)),"lab purpose distinct from treatment and pharmacy");
             Console.WriteLine("Oxygen lab: original diagnostic bench footprint, stock and independent role");
+            foreach(int id in new[]{Parcel.Mercy,Parcel.WardFloor,50,51,52,53,269})
+            {
+                var h=medicalCounty.ByKey(id);var cabinet=h.Find(Fixture.Medicine);
+                Require(MedicalCampusAppearance.DisplayYaw(cabinet)==(id==Parcel.WardFloor?-90:180),"clinical hinged cabinet points toward actual room");
+                int drawers=0;
+                foreach(var drawer in h.items)if(MedicalCampusAppearance.BedsideCabinet(drawer))
+                {Require(drawer.kind==Fixture.Drawer&&drawer.Solid&&drawer.Container&&Math.Abs(drawer.Bounds.w-.88f)<.001f&&Math.Abs(drawer.Bounds.d-.65f)<.001f,"original clinical drawer footprint");drawers++;}
+                Require(drawers>0,"actual bedside storage remains in every clinical site");
+            }
+            Console.WriteLine("Clinical cabinet correction: actual medicine leaf faces accessible room, original drawers retain footprints");
 
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();

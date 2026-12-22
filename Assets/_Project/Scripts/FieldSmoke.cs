@@ -930,6 +930,8 @@ namespace Greywood
                     var medicine=c.props.Find(p=>p.o.kind==Fixture.Medicine);
                     Require(medicine!=null&&medicine.model.name=="MedicalCabinet.0"&&medicine.moving&&medicine.moving.name=="MedicalCabinetDoor.0"&&medicine.o.Container&&medicine.o==h.Find(Fixture.Medicine),"real medicine fixture and independently hinged clinical storage");
                     Require(id!=Parcel.WardFloor||medicine.o.state.locked,"actual original pharmacy access restriction unchanged");
+                    Require(Quaternion.Angle(medicine.model.rotation,Quaternion.Euler(0,MedicalCampusAppearance.DisplayYaw(medicine.o),0))<.2f,"actual clinical cabinet faces accessible aisle");
+                    Require(c.props.FindAll(p=>MedicalCampusAppearance.BedsideCabinet(p.o)).TrueForAll(p=>p.model.name=="MedicalBedsideCabinet.0"&&p.moving.name=="DrawerMedicalReception.0"),"actual clinical bedside drawers and independent moving storage");
                     var desk=c.props.Find(p=>p.o.kind==Fixture.Desk);var sink=c.props.Find(p=>p.o.kind==Fixture.Sink);
                     Require(desk!=null&&desk.model.name=="MedicalReceptionDesk.0"&&desk.moving.name=="DrawerMedicalReception.0"&&desk.o.Container,"original interactive staff desk and real sliding drawer");
                     Require(sink!=null&&sink.model.name=="MedicalWashBasin.0"&&sink.o==h.Find(Fixture.Sink),"actual clinical basin and original water fixture");
@@ -962,7 +964,8 @@ namespace Greywood
                     Require(chunks.TryGetValue(site,out clinicalChunk)&&clinicalChunk.parcel==h&&h.items.Count==count&&clinicalChunk.indoor.Exists(t=>t&&t.name==MedicalCampusAppearance.RearLabel(site)),"actual distinct real interior role and no new inventory");
                     var actualBed=clinicalChunk.props.Find(p=>p.o==bed);
                     Require(actualBed!=null&&actualBed.model.name.StartsWith(patient?"MedicalBed.":"vintage_day_bed.")&&clinicalChunk.clinicalDisplays.Count==(patient||site==MedicalCampusAppearance.OxygenLab?1:0),"actual treatment bay vs staff cot separation");
-                    Require(clinicalChunk.props.Exists(p=>p.o==med&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"),"actual medicine stock cabinet");
+                    Require(clinicalChunk.props.Exists(p=>p.o==med&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"&&Quaternion.Angle(p.model.rotation,Quaternion.Euler(0,180,0))<.2f),"actual medicine stock cabinet faces room instead of wall");
+                    Require(clinicalChunk.props.FindAll(p=>MedicalCampusAppearance.BedsideCabinet(p.o)).TrueForAll(p=>p.model.name=="MedicalBedsideCabinet.0"&&p.moving.name=="DrawerMedicalReception.0"),"actual clinical cabinet and real drawers");
                     if(site is MedicalCampusAppearance.Dispensary or MedicalCampusAppearance.Pharmacy)
                     {
                         Require(clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="MedicalDispensingFloor"&&clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.GetTexture("_BaseMap").name=="medical_vinyl_sheet","actual distinct dispensary flooring");
