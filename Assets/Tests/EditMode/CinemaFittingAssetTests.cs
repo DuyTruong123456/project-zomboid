@@ -5,6 +5,13 @@ using UnityEngine;
 public sealed class CinemaFittingAssetTests
 {
     [TestCase("CinemaAuditoriumSeat",.486f,1.026f,.602f)]
+    [TestCase("CinemaAcousticPanel",1.15f,1.43f,.114f)]
+    [TestCase("CinemaExteriorWall",8f,2.7f,.323f)]
+    [TestCase("CinemaExteriorWindow",8f,2.7f,.323f)]
+    [TestCase("CinemaInteriorWall",8f,2.7f,.258f)]
+    [TestCase("CinemaMarquee",6.2f,.278f,1.272f)]
+    [TestCase("CinemaParapet",8f,.398f,.315f)]
+    [TestCase("CinemaPublicDoor",1.8f,2.1f,.174f)]
     [TestCase("CinemaProjector",.596f,.373f,.517f)]
     [TestCase("CinemaScreenSurround",7.30f,2.05f,.226f)]
     public void OriginalCinemaGeometryAndScale(string name,float w,float h,float d)

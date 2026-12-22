@@ -141,6 +141,7 @@ namespace Greywood
     }
     public static class CinemaAppearance
     {
+        public static bool Supports(Parcel h)=>h!=null&&h.id is Parcel.Cinema or Parcel.ProjectionBooth;
         public static bool Seat(Fitting f)=>f?.house?.id==Parcel.Cinema&&f.kind==Fixture.Chair&&f.label=="Auditorium seat";
         public static bool Projector(Fitting f)=>f?.house?.id==Parcel.ProjectionBooth&&f.kind==Fixture.Computer&&f.label==Parcel.CinemaControl;
         public static float ProjectorYaw(Fitting f)=>(float)(Math.Atan2(f.house.x-f.X,f.house.z+f.house.d-f.Z)*180/Math.PI);

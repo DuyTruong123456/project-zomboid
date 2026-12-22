@@ -14,6 +14,8 @@ namespace Greywood
             public ResidentialDrainRig roofDrain;
             public Transform storefrontLip;
             public Renderer stageScreen;
+            public readonly List<(Renderer renderer,int index)> cinemaMarquee=new();
+            public bool? cinemaMarqueeOn;
             public Light rainLamp,watchLamp,railLamp;
             public Transform railLens;
             public Transform[] tradeStock;
@@ -126,6 +128,7 @@ namespace Greywood
             ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialDrainage(c);ReleaseResidentialRoof(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             foreach(var binding in c.clinicalDisplays)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
+            foreach(var binding in c.cinemaMarquee)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
             foreach(var lamp in c.clinicalLamps)
             {
                 if(lamp.renderer)lamp.renderer.SetPropertyBlock(null,lamp.index);
@@ -159,7 +162,7 @@ namespace Greywood
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
                 DressFixtureWear(c);DressPassageCondition(c);return c;
             }
-            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h);
+            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h),cinema=CinemaAppearance.Supports(h);
             float baseY=h.Elevation;
             Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
             {
@@ -202,17 +205,17 @@ namespace Greywood
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             bool parapet=firehouse||h.plan is Plan.Flat or Plan.Ward or Plan.Office;
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
-            c.roof=(medical||police||firehouse)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
+            c.roof=(medical||police||firehouse||cinema)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
             if(parapet)
             {
                 foreach(int sign in new[]{-1,1})
                 {
-                    var ledge=Add(medical?"MedicalParapet":police?"PoliceParapet":firehouse?"FireParapet":"Sill",h.x,h.z+sign*h.d,cornice,0,1,medical||police||firehouse?0:v);
+                    var ledge=Add(medical?"MedicalParapet":police?"PoliceParapet":firehouse?"FireParapet":cinema?"CinemaParapet":"Sill",h.x,h.z+sign*h.d,cornice,0,1,medical||police||firehouse||cinema?0:v);
                     ledge.localScale=new Vector3(h.w/4,1,1);c.facade.Add(ledge);
-                    ledge=Add(medical?"MedicalParapet":police?"PoliceParapet":firehouse?"FireParapet":"Sill",h.x+sign*h.w,h.z,cornice,90,1,medical||police||firehouse?0:v);
+                    ledge=Add(medical?"MedicalParapet":police?"PoliceParapet":firehouse?"FireParapet":cinema?"CinemaParapet":"Sill",h.x+sign*h.w,h.z,cornice,90,1,medical||police||firehouse||cinema?0:v);
                     ledge.localScale=new Vector3(h.d/4,1,1);c.facade.Add(ledge);
                 }
-                if(medical||police||firehouse)
+                if(medical||police||firehouse||cinema)
                 {
                     c.facade.Add(Add("MedicalRoofPlant",h.x-h.w*.45f,h.z+1.2f,cornice+.075f));
                     if(h.id is Parcel.Mercy or Parcel.WardFloor)c.facade.Add(Add("MedicalRoofPlant",h.x+h.w*.41f,h.z+1.4f,cornice+.075f,90,1.10f));
@@ -246,9 +249,9 @@ namespace Greywood
             {
                 foreach(int sign in new[]{-1,1})
                 {
-                    var front=Add(medical?"MedicalExteriorWindow":police?"PoliceExteriorWindow":firehouse?"FireExteriorWindow":"Sash",h.x,h.z+sign*h.d,2.84f,0,1,medical||police||firehouse?0:v);
+                    var front=Add(medical?"MedicalExteriorWindow":police?"PoliceExteriorWindow":firehouse?"FireExteriorWindow":cinema?"CinemaExteriorWindow":"Sash",h.x,h.z+sign*h.d,2.84f,0,1,medical||police||firehouse||cinema?0:v);
                     front.localScale=new Vector3(h.w/4,1,1);c.facade.Add(front);
-                    var side=Add(medical?"MedicalExteriorWindow":police?"PoliceExteriorWall":firehouse?"FireExteriorWall":h.plan==Plan.Flat?"Sash":"Wall",h.x+sign*h.w,h.z,2.84f,90,1,medical||police||firehouse?0:v);
+                    var side=Add(medical?"MedicalExteriorWindow":police?"PoliceExteriorWall":firehouse?"FireExteriorWall":cinema?"CinemaExteriorWall":h.plan==Plan.Flat?"Sash":"Wall",h.x+sign*h.w,h.z,2.84f,90,1,medical||police||firehouse||cinema?0:v);
                     side.localScale=new Vector3(h.d/4,1,1);c.facade.Add(side);
                 }
             }
@@ -310,7 +313,8 @@ namespace Greywood
                 var wall=Add(medical?(perimeter?"MedicalExteriorWall":"MedicalInteriorWall"):
                     police?(perimeter?"PoliceExteriorWall":"PoliceInteriorWall"):
                     firehouse?(perimeter?"FireExteriorWall":"FireInteriorWall"):
-                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,medical||police||firehouse?0:v);
+                    cinema?(perimeter?"CinemaExteriorWall":"CinemaInteriorWall"):
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,medical||police||firehouse||cinema?0:v);
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
             DressResidentialDrainage(c);
@@ -324,7 +328,7 @@ namespace Greywood
                 DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressFortInteriors(c);return c;
             }
             int firstTrim=c.models.Count;
-            Add(medical||police||firehouse?"MedicalJamb":"Jamb",h.x,h.z-h.d);
+            Add(medical||police||firehouse||cinema?"MedicalJamb":"Jamb",h.x,h.z-h.d);
             Add("Sill",h.x,h.z+h.d).localScale=new Vector3(.20f,3.1f,1);
             Add("Sill",h.x,h.z+h.d,2.25f).localScale=new Vector3(.21f,1.65f,1);
             if(h.plan==Plan.Ward)Add("Cross",h.x-2.36f,h.z-h.d-.15f,1.64f,0,1.78f);
@@ -431,6 +435,7 @@ namespace Greywood
                 CinemaAppearance.Projector(o)?"CinemaProjector":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 o.house.id==Parcel.FireStation&&o.kind==Fixture.Door?"FirePublicDoor":
+                o.house.id==Parcel.Cinema&&o.kind==Fixture.Door?"CinemaPublicDoor":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
                 medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
                 medical&&o.kind==Fixture.Sink?"MedicalWashBasin":
@@ -669,7 +674,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
-                UpdateClinicalDisplays(c);UpdateClinicalLighting(c,inside);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
+                UpdateCinemaMarquee(c);UpdateClinicalDisplays(c);UpdateClinicalLighting(c,inside);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
                 foreach(var p in c.props)
                 {
                     var o=p.o;

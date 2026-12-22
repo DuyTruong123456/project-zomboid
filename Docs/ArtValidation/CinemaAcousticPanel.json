@@ -1,0 +1,74 @@
+{
+  "asset": "CinemaAcousticPanel",
+  "units": "metres",
+  "dims": [
+    1.149999976158142,
+    0.11449999734759331,
+    1.4299999475479126
+  ],
+  "minimum": [
+    -0.574999988079071,
+    -0.057249996811151505,
+    0.0
+  ],
+  "maximum": [
+    0.574999988079071,
+    0.0572500005364418,
+    1.4299999475479126
+  ],
+  "triangles": 648,
+  "triangle_budget": 1000,
+  "materials": [
+    "CinemaCurtain",
+    "CinemaGold",
+    "CinemaShell"
+  ],
+  "parts": [
+    {
+      "name": "Wall mounting board",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Absorptive textile panel",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Absorptive textile panel.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Absorptive textile panel.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaCurtain"
+      ]
+    },
+    {
+      "name": "Acoustic rail",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Acoustic rail.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "0192291f9717ccdd48eeb1c9fff3f584bf5f585d407fe246c6b5b69b665de5e1",
+  "fbx_bytes": 27884
+}

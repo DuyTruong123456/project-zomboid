@@ -10,6 +10,14 @@ namespace Greywood
             var h=c.parcel;
             c.details=new GameObject("Landmark details • "+h.id).transform;
             var group=c.details;group.position=new Vector3(h.x,h.Elevation+.061f,h.z);
+            if(CinemaAppearance.Supports(h))
+            {
+                var floor=VisualMesh("Quad");floor.name=h.id==Parcel.Cinema?"Regent auditorium carpet":"Regent booth floor";
+                c.tiles=floor.transform;c.tiles.SetParent(group,false);
+                c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));
+                c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
+                floor.GetComponent<Renderer>().sharedMaterial=art.CinemaFloorFinish(h.id==Parcel.ProjectionBooth);
+            }
             void TextSign(string title,float x,float y,float z,float width,int tint,bool exterior)
             {
                 var items=exterior?c.facade:c.indoor;
@@ -30,8 +38,20 @@ namespace Greywood
             if(h.id==Parcel.Cinema)
             {
                 TextSign("REGENT   /   CINEMA",0,3.32f,-h.d-.16f,6.6f,0x712c43,true);
-                Add(0,2.62f,-h.d-.64f,6.2f,.18f,1.27f,0x592536,true);
-                for(int i=-5;i<=5;i++)Add(i*.49f,2.48f,-h.d-1.19f,.118f,.10f,.12f,0xe6aa54,true);
+                var marquee=Rent("CinemaMarquee",group.position+new Vector3(0,2.39f,-h.d-.62f));
+                c.models.Add(marquee);c.facade.Add(marquee);
+                foreach(var rr in marquee.GetComponentsInChildren<Renderer>(true))
+                {
+                    var mats=rr.sharedMaterials;
+                    for(int i=0;i<mats.Length;i++)if(mats[i].name=="CinemaMarqueeBulb")c.cinemaMarquee.Add((rr,i));
+                }
+                for(int side=-1;side<=1;side+=2)
+                    for(int j=0;j<4;j++)
+                    {
+                        var at=group.position+new Vector3(side*(h.w-.17f),.58f,h.Divider-h.z+1.05f+j*1.47f);
+                        var acoustic=Rent("CinemaAcousticPanel",at,side<0?90:-90);
+                        c.models.Add(acoustic);c.indoor.Add(acoustic);
+                    }
                 var surround=Rent("CinemaScreenSurround",group.position+new Vector3(0,.60f,h.d-.19f));
                 c.models.Add(surround);c.indoor.Add(surround);
                 c.stageScreen=Add(0,1.67f,h.d-.268f,6.75f,1.69f,.035f,0x928473).GetComponent<Renderer>();
@@ -117,6 +137,20 @@ namespace Greywood
                         marker.transform.localRotation=Quaternion.Euler(0,39,0);
                     }
                 }
+            }
+        }
+
+        void UpdateCinemaMarquee(Chunk c)
+        {
+            if(c.cinemaMarquee.Count==0)return;
+            bool live=c.parcel.Power;if(c.cinemaMarqueeOn==live)return;c.cinemaMarqueeOn=live;
+            foreach(var binding in c.cinemaMarquee)
+            {
+                if(!binding.renderer)continue;
+                var block=new MaterialPropertyBlock();binding.renderer.GetPropertyBlock(block,binding.index);
+                block.SetColor("_BaseColor",live?Tint(0xe9c889):Tint(0x746251));
+                block.SetColor("_EmissionColor",live?new Color(.68f,.37f,.12f):Color.black);
+                binding.renderer.SetPropertyBlock(block,binding.index);
             }
         }
 

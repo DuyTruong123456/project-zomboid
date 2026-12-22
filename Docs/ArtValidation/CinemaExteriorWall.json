@@ -1,0 +1,221 @@
+{
+  "asset": "CinemaExteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3230000138282776,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1615000069141388,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1615000069141388,
+    2.700000047683716
+  ],
+  "triangles": 2148,
+  "triangle_budget": 3600,
+  "materials": [
+    "CinemaBand",
+    "CinemaGold",
+    "CinemaStone"
+  ],
+  "parts": [
+    {
+      "name": "Deco masonry core",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Burgundy masonry plinth",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Fine Deco band",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.001",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.002",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.003",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.004",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.005",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Burgundy masonry plinth.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Fine Deco band.004",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.005",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.006",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.007",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute.006",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.007",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.008",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute.009",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.010",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.011",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "ae20b1657d387e351b7c29a83b249e4dff5b42248ac7a87a962b8f7feb7e728d",
+  "fbx_bytes": 51436
+}

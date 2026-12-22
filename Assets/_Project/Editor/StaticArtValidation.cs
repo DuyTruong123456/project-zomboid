@@ -42,7 +42,7 @@ public static class StaticArtValidation
         {"MedicalLinen","medical_linen"},{"MedicalWallPaint","blue_plaster_weathered"},
         {"MedicalWallGuard","plastered_wall_02"},{"MedicalExteriorPanel","plastered_wall_02"},
         {"MedicalExteriorBase","cracked_concrete_02"},{"MedicalRoofSurface","worn_asphalt"},
-        {"MedicalWorktop","plastered_wall_02"},{"PoliceStone","plastered_wall_02"},{"PoliceMasonry","painted_brick"},{"PolicePlinth","cracked_concrete_02"},{"PoliceWallPaint","plastered_wall_02"},{"FireRedPaint","rusty_painted_metal"},{"FireBrick","painted_brick"},{"FireConcrete","cracked_concrete_02"},{"FireInteriorPaint","plastered_wall_02"},{"CinemaFabric","denim_fabric"},{"CinemaCurtain","denim_fabric"}
+        {"MedicalWorktop","plastered_wall_02"},{"PoliceStone","plastered_wall_02"},{"PoliceMasonry","painted_brick"},{"PolicePlinth","cracked_concrete_02"},{"PoliceWallPaint","plastered_wall_02"},{"FireRedPaint","rusty_painted_metal"},{"FireBrick","painted_brick"},{"FireConcrete","cracked_concrete_02"},{"FireInteriorPaint","plastered_wall_02"},{"CinemaFabric","denim_fabric"},{"CinemaCurtain","denim_fabric"},{"CinemaStone","plastered_wall_02"}
     };
     static string Sha(string path)
     {

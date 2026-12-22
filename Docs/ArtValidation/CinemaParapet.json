@@ -1,0 +1,53 @@
+{
+  "asset": "CinemaParapet",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.31450000405311584,
+    0.398499995470047
+  ],
+  "minimum": [
+    -4.0,
+    -0.15725000202655792,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.15725000202655792,
+    0.398499995470047
+  ],
+  "triangles": 324,
+  "triangle_budget": 1000,
+  "materials": [
+    "CinemaBand",
+    "CinemaGold",
+    "CinemaStone"
+  ],
+  "parts": [
+    {
+      "name": "Stepped masonry parapet",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Burgundy coping",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Fine coping stripe",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "a041ae04f5f31f95e6aae5a628ba0226f6c73d794f7e826fcebab99b331ff068",
+  "fbx_bytes": 22748
+}

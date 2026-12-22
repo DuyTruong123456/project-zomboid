@@ -1,0 +1,418 @@
+{
+  "asset": "CinemaExteriorWindow",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3230000138282776,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1615000069141388,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1615000069141388,
+    2.700000047683716
+  ],
+  "triangles": 5172,
+  "triangle_budget": 5300,
+  "materials": [
+    "CinemaBand",
+    "CinemaGlass",
+    "CinemaGold",
+    "CinemaStone"
+  ],
+  "parts": [
+    {
+      "name": "Solid lower facade",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Stylized cornice",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Facade pier",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Facade pier.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Facade pier.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Burgundy masonry plinth",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Fine Deco band",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.001",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.002",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.003",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.004",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.005",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Burgundy masonry plinth.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Fine Deco band.004",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.005",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.006",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Fine Deco band.007",
+      "triangles": 12,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute.006",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.007",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.008",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Stepped stylized pilaster.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Pilaster flute.009",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.010",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Pilaster flute.011",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Window metal edging",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Window metal edging.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Window metal edging.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Window metal edging.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Projecting window sill",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Vertical window divider",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Dark recessed glazing",
+      "triangles": 108,
+      "materials": [
+        "CinemaGlass"
+      ]
+    },
+    {
+      "name": "Dark recessed glazing.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGlass"
+      ]
+    },
+    {
+      "name": "Window metal edging.004",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Window metal edging.005",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging.004",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging.005",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Window metal edging.006",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Window metal edging.007",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging.006",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Horizontal window edging.007",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Projecting window sill.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Vertical window divider.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Dark recessed glazing.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaGlass"
+      ]
+    },
+    {
+      "name": "Dark recessed glazing.003",
+      "triangles": 108,
+      "materials": [
+        "CinemaGlass"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "66c354498941bbe55cf3261ced61f3c0209628aba3259864e1ded5cdf0b6369c",
+  "fbx_bytes": 102988
+}

@@ -1,0 +1,109 @@
+{
+  "asset": "CinemaPublicDoor",
+  "units": "metres",
+  "dims": [
+    1.8000000715255737,
+    0.17399999499320984,
+    2.0999999046325684
+  ],
+  "minimum": [
+    -0.9000000357627869,
+    -0.08699999749660492,
+    0.0
+  ],
+  "maximum": [
+    0.9000000357627869,
+    0.08699999749660492,
+    2.0999999046325684
+  ],
+  "triangles": 1188,
+  "triangle_budget": 1800,
+  "materials": [
+    "CinemaBand",
+    "CinemaGlass",
+    "CinemaGold"
+  ],
+  "parts": [
+    {
+      "name": "Lower lacquer panel",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Upper frame rail",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Victorian-to-Deco frame upright",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Victorian-to-Deco frame upright.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Victorian-to-Deco frame upright.002",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Neutral door glazing",
+      "triangles": 108,
+      "materials": [
+        "CinemaGlass"
+      ]
+    },
+    {
+      "name": "Neutral door glazing.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGlass"
+      ]
+    },
+    {
+      "name": "Brass kick guard",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Brass push rail",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Brass kick guard.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Brass push rail.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "0a01df997b198c9530776b9fcabe1c27a798a0741f460fdd8c29956d2fb4b7a8",
+  "fbx_bytes": 37228
+}

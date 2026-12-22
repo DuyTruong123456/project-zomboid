@@ -1,0 +1,82 @@
+{
+  "asset": "CinemaInteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.257999986410141,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1289999932050705,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1289999932050705,
+    2.700000047683716
+  ],
+  "triangles": 756,
+  "triangle_budget": 1500,
+  "materials": [
+    "CinemaBand",
+    "CinemaGold",
+    "CinemaShell",
+    "CinemaStone"
+  ],
+  "parts": [
+    {
+      "name": "Plain cinema wall",
+      "triangles": 108,
+      "materials": [
+        "CinemaStone"
+      ]
+    },
+    {
+      "name": "Dark lower wainscot",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Fine brass transition",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Dark skirting",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Dark lower wainscot.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Fine brass transition.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Dark skirting.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "50a1556f3510d8232992831cb682eae28f6812934198ddeb5442b857e8905920",
+  "fbx_bytes": 31276
+}

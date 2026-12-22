@@ -1,0 +1,250 @@
+{
+  "asset": "CinemaMarquee",
+  "units": "metres",
+  "dims": [
+    6.199999809265137,
+    1.2720000743865967,
+    0.27799999713897705
+  ],
+  "minimum": [
+    -3.0999999046325684,
+    -0.6360000371932983,
+    0.0
+  ],
+  "maximum": [
+    3.0999999046325684,
+    0.6360000371932983,
+    0.27799999713897705
+  ],
+  "triangles": 2292,
+  "triangle_budget": 2500,
+  "materials": [
+    "CinemaBand",
+    "CinemaGold",
+    "CinemaMarqueeBulb",
+    "CinemaShell"
+  ],
+  "parts": [
+    {
+      "name": "Stepped roof cover",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Stepped end panel",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Stepped end panel.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Outer face",
+      "triangles": 108,
+      "materials": [
+        "CinemaBand"
+      ]
+    },
+    {
+      "name": "Rear attachment",
+      "triangles": 108,
+      "materials": [
+        "CinemaShell"
+      ]
+    },
+    {
+      "name": "Gilded horizontal face band",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Gilded horizontal face band.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Lamp rim",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.001",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.001",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.002",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.002",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.003",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.003",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.004",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.004",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.005",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.005",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.006",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.006",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.007",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.007",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.008",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.008",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.009",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.009",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Lamp rim.010",
+      "triangles": 60,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Actual marquee lamp diffuser.010",
+      "triangles": 60,
+      "materials": [
+        "CinemaMarqueeBulb"
+      ]
+    },
+    {
+      "name": "Side lighting strip",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    },
+    {
+      "name": "Side lighting strip.001",
+      "triangles": 108,
+      "materials": [
+        "CinemaGold"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "acb70213087686faa411c3e7afa51201bdec2dc42f1bb43b9cc22abedecc4bfd",
+  "fbx_bytes": 49596
+}
