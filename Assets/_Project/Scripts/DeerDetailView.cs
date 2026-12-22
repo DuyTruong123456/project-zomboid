@@ -154,7 +154,18 @@ namespace Greywood
                     {
                         if(!filter.sharedMesh)continue;
                         var matrix=local*filter.transform.localToWorldMatrix;
-                        foreach(var v in filter.sharedMesh.vertices)low=Mathf.Min(low,matrix.MultiplyPoint3x4(v).y);
+                        if(filter.sharedMesh.isReadable)
+                            foreach(var v in filter.sharedMesh.vertices)low=Mathf.Min(low,matrix.MultiplyPoint3x4(v).y);
+                        else
+                        {
+                            // A Unity built-in primitive may not expose CPU
+                            // vertices on a player build; use its real local
+                            // bounds conservatively rather than accessing an
+                            // unreadable mesh or dropping the corpse.
+                            var bb=filter.sharedMesh.bounds;
+                            for(int x=0;x<2;x++)for(int y=0;y<2;y++)for(int z=0;z<2;z++)
+                                low=Mathf.Min(low,matrix.MultiplyPoint3x4(new Vector3(x==0?bb.min.x:bb.max.x,y==0?bb.min.y:bb.max.y,z==0?bb.min.z:bb.max.z)).y);
+                        }
                     }
                     r.carcassSupport=float.IsInfinity(low)?0:-low;
                 }
