@@ -3322,7 +3322,11 @@ namespace Greywood
                 try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.StartPreset==StartChallenge.ExhaustedArrival&&Mathf.Abs(copy.hunger-hunger)<.001f&&!copy.ChooseStartChallenge(StartChallenge.LeanSupplies),"save persists identity without reapplying");}finally{if(File.Exists(path))File.Delete(path);}
                 Show(ScreenMode.Menu);Show(ScreenMode.New);selectedStartChallenge=StartChallenge.Standard;levelIndex=Expedition.BabyDifficulty;
                 Require(Tr("Baby")=="Baby","actual English baby option");yield return Capture("NewGameBabyModeEN",.12f);
-                prefs.vi=true;Require(Tr("Baby")!="Baby","actual Vietnamese baby option");yield return Capture("NewGameBabyModeVI",.12f);prefs.vi=old;
+                ToggleLanguage();
+                Require(prefs.vi&&Tr("Baby")=="Tập chơi"&&files[slot]=="Trống"&&Tr(SurvivorBackground.Role(SurvivorOrigin.Morgan))=="Cư dân Greywood",
+                    "actual Vietnamese baby option and refreshed empty-slot summary");
+                yield return Capture("NewGameBabyModeVI",.12f);
+                ToggleLanguage();Require(!prefs.vi&&files[slot]=="Empty","actual English slot summary restored");
                 Begin();var baby=game;
                 Require(baby.BabyMode&&baby.hunger==0&&baby.thirst==0&&baby.Stage==0&&baby.scares,"actual baby run retains authored world and mission");
                 baby.X=baby.CameraX=6.2f;baby.Z=baby.CameraZ=8.2f;baby.Refresh(true);baby.Travel(0);baby.Plant();

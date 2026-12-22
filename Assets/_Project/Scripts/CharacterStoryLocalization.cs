@@ -13,7 +13,7 @@ namespace Greywood
             ["Clothing preview only. Starting equipment is listed separately."]="Chỉ xem trước trang phục. Trang bị ban đầu được liệt kê riêng.",
             ["Back to survivors"]="Về danh sách nhân vật",
             ["Choose survivor"]="Chọn nhân vật",["Choose"]="Chọn",["Selected"]="Đã chọn",["Change"]="Đổi",
-            ["County survivor"]="Người sống sót trong hạt",["Clinic aide"]="Trợ lý y tế",["Rail technician"]="Kỹ thuật viên đường sắt",["Forest surveyor"]="Nhân viên khảo sát rừng",
+            ["County survivor"]="Cư dân Greywood",["Clinic aide"]="Trợ lý y tế",["Rail technician"]="Kỹ thuật viên đường sắt",["Forest surveyor"]="Nhân viên khảo sát rừng",
             ["Original travel jacket"]="Áo khoác hành trình gốc",["Canvas satchel and armband"]="Túi vải và băng tay",
             ["Work harness and pouch"]="Dây đeo và túi thợ",["Hood, scarf and map pouch"]="Mũ trùm, khăn và túi bản đồ",
             ["Choose a survivor background. Each begins at the same shelter, with a different past, supplies and optional life story."]="Chọn xuất thân. Mỗi nhân vật bắt đầu tại cùng nơi trú ẩn, nhưng có quá khứ, vật tư và cốt truyện riêng tùy chọn.",

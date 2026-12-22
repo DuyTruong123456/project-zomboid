@@ -14,6 +14,12 @@ public sealed class FieldLocalizationPolishTests
         Assert.AreNotEqual(text,Tr(text),text);
         Assert.AreEqual(text,FieldLocalization.Translate(text,false),"English changed: "+text);
     }
+    [Test] public void DefaultSurvivorAndEmptySaveHaveCompactVietnameseLabels()
+    {
+        Assert.AreEqual("Cư dân Greywood",Tr(SurvivorBackground.Role(SurvivorOrigin.Morgan)));
+        Assert.AreEqual("Trống",Tr("Empty"));
+        Assert.AreEqual("County survivor",FieldLocalization.Translate("County survivor",false));
+    }
     [Test] public void ActualGeneratedParcelsRoomsCluesAndFittingsAreLocalized()
     {
         var game=new Expedition();var unique=new HashSet<string>();
