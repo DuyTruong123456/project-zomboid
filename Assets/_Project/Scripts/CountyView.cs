@@ -440,6 +440,10 @@ namespace Greywood
                 o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(o.house.id)?"MedicalBed":
                 o.kind==Fixture.Bed&&MedicalCampusAppearance.StaffFinish(o.house.id)?"MedicalStaffCot":
                 o.kind==Fixture.Bed&&o.house.id==Parcel.PoliceFloor?"PoliceRestCot":
+                MilitaryCompoundAppearance.BarracksBunk(o)?"FortBarracksBunk":
+                MilitaryCompoundAppearance.AidCot(o)?"FortAidCot":
+                MilitaryCompoundAppearance.WorkDesk(o)?"FortWorkDesk":
+                MilitaryCompoundAppearance.AidCabinet(o)?"MedicalCabinet":
                 o.kind==Fixture.Table&&o.house.id==Parcel.Police?"PoliceWritingTable":
                 o.kind==Fixture.Chair&&o.house.id==Parcel.Police?"PolicePublicChair":
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
@@ -491,6 +495,7 @@ namespace Greywood
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
             if(name=="SchoolStudentDesk")p.moving=Rent("DrawerSchoolDesk",Vector3.zero);
             if(name=="MallElectronicsCounter")p.moving=Rent("DrawerMallElectronics",Vector3.zero);
+            if(name=="FortWorkDesk")p.moving=Rent("DrawerFortDesk",Vector3.zero);
             if(name=="MallOutfittersCabinet")p.moving=Rent("MallOutfittersDoor",Vector3.zero);
             if(name=="MallHousewaresCabinet")p.moving=Rent("MallHousewaresDoor",Vector3.zero);
             if(name=="MallReceivingCarton")p.moving=Rent("MallReceivingLid",Vector3.zero);
@@ -594,7 +599,7 @@ namespace Greywood
             {
                 bool drawer=p.moving.name.StartsWith("Drawer");
                 float width=MallAppearance.Outfitters(o)||MallAppearance.Housewares(o)?.422f:AirportAppearance.BaggageTransfer(o)?.345f:m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
-                Vector3 offset=drawer?(SchoolAppearance.StudentDesk(o)?new Vector3(0,.50f,.055f+t*.19f):MallAppearance.Electronics(o)?new Vector3(0,.447f,.02f+t*.24f):new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f)):
+                Vector3 offset=drawer?(SchoolAppearance.StudentDesk(o)?new Vector3(0,.50f,.055f+t*.19f):MallAppearance.Electronics(o)?new Vector3(0,.447f,.02f+t*.24f):MilitaryCompoundAppearance.WorkDesk(o)?new Vector3(0,.42f,.05f+t*.27f):new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f)):
                     new Vector3(AirportAppearance.BaggageTransfer(o)?.72f-width:-width,0,AirportAppearance.BaggageTransfer(o)?.38f:MallAppearance.Outfitters(o)||MallAppearance.Housewares(o)?.30f:.345f)+hinge*Vector3.right*width;
                 p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);
                 p.moving.localScale=m.localScale;
@@ -648,7 +653,7 @@ namespace Greywood
                 ClearWearContent(p);Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
                 CaptureWearContent(p);
             }
-            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):new Vector3(0,.42f,.45f));
+            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):MilitaryCompoundAppearance.WorkDesk(o)?new Vector3(0,.48f,.05f+t*.27f):new Vector3(0,.42f,.45f));
             AnimateFixtureWear(p);AnimatePassageCondition(p);
             if(f==Fixture.Sink)UpdateBasinFlow(p);
             if(f==Fixture.Bath)UpdateBathWater(p);

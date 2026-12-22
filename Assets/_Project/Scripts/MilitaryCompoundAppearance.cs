@@ -13,6 +13,10 @@ namespace Greywood
     {
         // Stable parcel identities authored independently by county site data.
         public static bool Supports(int id)=>id is 75 or 76 or 77;
+        public static bool BarracksBunk(Fitting f)=>f?.house?.id==Parcel.MilitaryBarracks&&f.kind==Fixture.Bed&&f.label=="Barracks bunk";
+        public static bool AidCot(Fitting f)=>f?.house?.id==Parcel.MilitaryAidStore&&f.kind==Fixture.Bed&&f.label=="Aid cot";
+        public static bool WorkDesk(Fitting f)=>f?.house?.MilitarySite==true&&f.kind==Fixture.Desk;
+        public static bool AidCabinet(Fitting f)=>f?.house?.id==Parcel.MilitaryAidStore&&f.kind==Fixture.Medicine;
         public static string Sign(int id)=>id switch {75=>"FORT ASHFALL / EVACUATION",76=>"FORT ASHFALL / BARRACKS",77=>"FORT ASHFALL / AID STORE",_=>""};
         public static int FixtureColor(Fitting fitting)=>fitting!=null&&fitting.house!=null&&Supports(fitting.house.id)?
             fitting.kind switch{Fixture.Bed or Fixture.Case or Fixture.Box or Fixture.Laundry=>0xa7af91,Fixture.Medicine=>0xe0dbca,_=>0xffffff}:0xffffff;

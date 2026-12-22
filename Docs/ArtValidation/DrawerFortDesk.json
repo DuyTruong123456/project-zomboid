@@ -1,0 +1,74 @@
+{
+  "asset": "DrawerFortDesk",
+  "units": "metres",
+  "dims": [
+    0.7900000214576721,
+    0.4790000021457672,
+    0.21899999678134918
+  ],
+  "minimum": [
+    -0.39500001072883606,
+    -0.2395000010728836,
+    0.0
+  ],
+  "maximum": [
+    0.39500001072883606,
+    0.2395000010728836,
+    0.21899999678134918
+  ],
+  "triangles": 648,
+  "triangle_budget": 900,
+  "materials": [
+    "FortLaminate",
+    "FortRubber",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Drawer bottom sheet",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Drawer facing",
+      "triangles": 108,
+      "materials": [
+        "FortLaminate"
+      ]
+    },
+    {
+      "name": "Drawer rear",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Drawer side",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Drawer side.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Recessed pull",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4ee207192a2a44c6272e6dfedfc76d99f4ea405cc50c73a200e14a116b755b2d",
+  "fbx_bytes": 28188
+}

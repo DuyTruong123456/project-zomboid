@@ -1,0 +1,187 @@
+{
+  "asset": "FortBarracksBunk",
+  "units": "metres",
+  "dims": [
+    2.0160000324249268,
+    0.8319999575614929,
+    0.7900000214576721
+  ],
+  "minimum": [
+    -1.0230000019073486,
+    -0.41599997878074646,
+    0.0
+  ],
+  "maximum": [
+    0.9930000305175781,
+    0.41599997878074646,
+    0.7900000214576721
+  ],
+  "triangles": 3088,
+  "triangle_budget": 3200,
+  "materials": [
+    "FortBedding",
+    "FortCanvas",
+    "FortRubber",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Simple bed support",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot cap",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Simple bed support.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot cap.001",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Cross support",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Simple bed support.002",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot cap.002",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Simple bed support.003",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot cap.003",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Cross support.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Long painted steel bed rail",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Long painted steel bed rail.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Dormitory support panel",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Flat central canvas mattress",
+      "triangles": 108,
+      "materials": [
+        "FortCanvas"
+      ]
+    },
+    {
+      "name": "Flattened old pillow",
+      "triangles": 464,
+      "materials": [
+        "FortBedding"
+      ]
+    },
+    {
+      "name": "Folded blanket at foot",
+      "triangles": 464,
+      "materials": [
+        "FortBedding"
+      ]
+    },
+    {
+      "name": "Low bed end upright",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Low bed end upright.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Simple head or foot end rail",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Low bed end upright.002",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Low bed end upright.003",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Simple head or foot end rail.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "685e5920d856d0c53df8e4a24afadb1145549ce23025f15807459adbd6b64de3",
+  "fbx_bytes": 76860
+}

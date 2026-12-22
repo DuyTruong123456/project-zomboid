@@ -1,0 +1,153 @@
+{
+  "asset": "FortAidCot",
+  "units": "metres",
+  "dims": [
+    2.0399999618530273,
+    0.8400000333786011,
+    0.747523307800293
+  ],
+  "minimum": [
+    -1.0199999809265137,
+    -0.42000001668930054,
+    0.0
+  ],
+  "maximum": [
+    1.0199999809265137,
+    0.42000001668930054,
+    0.747523307800293
+  ],
+  "triangles": 2192,
+  "triangle_budget": 2500,
+  "materials": [
+    "FortAidVinyl",
+    "FortBedding",
+    "FortPale",
+    "FortRubber",
+    "FortSteel"
+  ],
+  "parts": [
+    {
+      "name": "Cot folding support",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Stable ground foot",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Cot folding support.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Stable ground foot.001",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Cot support cross member",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Cot folding support.002",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Stable ground foot.002",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Cot folding support.003",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Stable ground foot.003",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Cot support cross member.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Cot aluminum side rail",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Cot aluminum side rail.001",
+      "triangles": 108,
+      "materials": [
+        "FortSteel"
+      ]
+    },
+    {
+      "name": "Continuous supportive canvas deck",
+      "triangles": 108,
+      "materials": [
+        "FortPale"
+      ]
+    },
+    {
+      "name": "Sealed cleanable aid mattress",
+      "triangles": 108,
+      "materials": [
+        "FortAidVinyl"
+      ]
+    },
+    {
+      "name": "Folded aid pillow",
+      "triangles": 464,
+      "materials": [
+        "FortBedding"
+      ]
+    },
+    {
+      "name": "Cot end cap",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    },
+    {
+      "name": "Cot end cap.001",
+      "triangles": 108,
+      "materials": [
+        "FortRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "cb839387c169ba369d3b689cfb9bb05c81080261bc74475d64542bf0349d76af",
+  "fbx_bytes": 59260
+}

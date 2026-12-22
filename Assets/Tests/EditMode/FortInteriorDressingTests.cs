@@ -34,7 +34,7 @@ public sealed class FortInteriorDressingTests
         foreach(var site in new[]{g.ByKey(Parcel.MilitaryBarracks),g.ByKey(Parcel.MilitaryAidStore)})
         foreach(var o in site.items.Where(o=>o.kind is Fixture.Bed or Fixture.Desk))
         {
-            var model=Asset(o.kind==Fixture.Bed?"vintage_day_bed":"Chest");Transform root=null;
+            var model=Asset(MilitaryCompoundAppearance.BarracksBunk(o)?"FortBarracksBunk":MilitaryCompoundAppearance.AidCot(o)?"FortAidCot":"FortWorkDesk");Transform root=null;
             try {
                 model.SetPositionAndRotation(new Vector3(o.X,.053f,o.Z),Quaternion.Euler(0,o.yaw,0));
                 Assert.True(FortInteriorDressing.RelativeBounds(model,model,out var before));
@@ -54,7 +54,7 @@ public sealed class FortInteriorDressingTests
                     footprints.Add(occupied);
                 }
                 if(o.kind==Fixture.Bed)
-                    Assert.That(FortInteriorDressing.SupportHeight(o,before)-before.min.y,Is.InRange(before.size.y*.45f,before.size.y*.47f),"mattress, not upper rails");
+                    Assert.That(FortInteriorDressing.SupportHeight(o,before)-before.min.y,Is.EqualTo(MilitaryCompoundAppearance.BarracksBunk(o)?.55f:.66f).Within(.001f),"true original authored mattress height, not upper rail");
                 var part=root.GetChild(0);Vector3 old=part.position;
                 model.position+=new Vector3(3,0,-2);Assert.That(Vector3.Distance(part.position,old+new Vector3(3,0,-2)),Is.LessThan(.001f));
                 model.gameObject.SetActive(false);Assert.False(root.gameObject.activeInHierarchy,"prop hidden with actual furniture/cutaway");

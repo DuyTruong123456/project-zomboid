@@ -15,6 +15,10 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("FortBarracksBunk",2.0160f,0.7900f,0.8320f)]
+    [TestCase("FortAidCot",2.0400f,0.7475f,0.8400f)]
+    [TestCase("FortWorkDesk",0.8760f,0.8220f,0.6400f)]
+    [TestCase("DrawerFortDesk",0.7900f,0.2190f,0.4790f)]
     [TestCase("MallExteriorWall",8.0000f,2.7000f,0.3050f)]
     [TestCase("MallExteriorWindow",8.0000f,2.7000f,0.3050f)]
     [TestCase("MallInteriorWall",8.0000f,2.7000f,0.2460f)]
@@ -68,7 +72,7 @@ public sealed class PoliceReceptionAssetTests
         {
             var renderers=go.GetComponentsInChildren<MeshRenderer>(true);
             Assert.Greater(renderers.Length,0);var bounds=renderers[0].bounds;
-            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.Contains("School")?"School":name.Contains("Mall")?"Mall":"Police"));}}
+            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.Contains("School")?"School":name.Contains("Mall")?"Mall":name.Contains("Fort")?"Fort":"Police"));}}
             Assert.That(bounds.size.x,Is.EqualTo(w).Within(.025f));Assert.That(bounds.size.y,Is.EqualTo(h).Within(.025f));Assert.That(bounds.size.z,Is.EqualTo(d).Within(.025f));
             Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
         }

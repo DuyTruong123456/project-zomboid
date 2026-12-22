@@ -70,12 +70,12 @@ namespace Greywood
         }
         public static float SupportHeight(Fitting o,Bounds furniture)
         {
-            // FBX sampled actual central mattress triangles at x ±0.23 m,
-            // z ±0.14 m: approximately 0.505–0.531 m above the bottom.
-            // The upper 1.127 m silhouette is a decorative metal bed frame,
-            // NOT the mattress. This ratio stays valid at any model scale.
-            // Desk is the existing Chest mesh; its real top is flat.
-            return furniture.min.y+furniture.size.y*(o.kind==Fixture.Bed?.458f:1f);
+            // The new true sleeping surfaces are modeled at .55 m and
+            // .66 m, respectively; items fit the actual central flat layer,
+            // not the higher bed end frame or pillow at the head.
+            if(MilitaryCompoundAppearance.BarracksBunk(o))return furniture.min.y+.55f;
+            if(MilitaryCompoundAppearance.AidCot(o))return furniture.min.y+.66f;
+            return furniture.max.y;
         }
         public static Transform Attach(Fitting o,Transform furniture,Func<string,Transform> create)
             =>AttachPlan(o,furniture,create,Plan(o),RootName);

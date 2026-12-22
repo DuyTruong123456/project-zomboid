@@ -141,6 +141,13 @@ namespace Greywood
                 case "MallForm":map=null;color=0xb4aa93;gloss=.19f;break;
                 case "MallFabricOchre":map="mall_fabric";color=0x98633c;gloss=.08f;break;
                 case "MallFabricMoss":map="mall_fabric";color=0x657a5b;gloss=.08f;break;
+                case "FortSteel":map="rusty_painted_metal";color=0x687762;gloss=.31f;metal=.39f;break;
+                case "FortCanvas":map="mall_fabric";color=0x87906c;gloss=.10f;break;
+                case "FortBedding":map="mall_fabric";color=0xb1ad91;gloss=.09f;break;
+                case "FortRubber":map=null;color=0x2e342f;gloss=.12f;break;
+                case "FortLaminate":map="plastered_wall_02";color=0x9b9b80;gloss=.29f;break;
+                case "FortAidVinyl":map=null;color=0x769b91;gloss=.40f;break;
+                case "FortPale":map=null;color=0xc8c9b5;gloss=.27f;break;
                 case "MallCladding":map="rusty_painted_metal";color=0xbcc5bf;gloss=.29f;break;
                 case "MallStone":map="concrete_pavement_02";color=0xadb5af;gloss=.17f;break;
                 case "MallPlaster":map="plastered_wall_02";color=0xd4dad0;gloss=.16f;break;
@@ -351,7 +358,7 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
             if(key is "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {
