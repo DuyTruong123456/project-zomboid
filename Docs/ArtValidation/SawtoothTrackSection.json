@@ -1,0 +1,2260 @@
+{
+  "asset": "SawtoothTrackSection",
+  "units": "metres",
+  "dims": [
+    2.799999952316284,
+    34.0,
+    0.3700000047683716
+  ],
+  "minimum": [
+    -1.399999976158142,
+    -17.0,
+    0.0
+  ],
+  "maximum": [
+    1.399999976158142,
+    17.0,
+    0.3700000047683716
+  ],
+  "triangles": 7992,
+  "triangle_budget": 24000,
+  "materials": [
+    "RailBallast",
+    "RailDark",
+    "RailRust",
+    "RailSteel",
+    "RailTie"
+  ],
+  "parts": [
+    {
+      "name": "Stone ballast shoulder",
+      "triangles": 12,
+      "materials": [
+        "RailBallast"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.001",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.001",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.002",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.003",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.001",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.002",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.004",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.005",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.003",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.006",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.007",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.002",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.004",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.008",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.009",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.005",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.010",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.011",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.003",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.006",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.012",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.013",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.007",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.014",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.015",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.004",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.008",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.016",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.017",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.009",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.018",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.019",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.005",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.010",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.020",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.021",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.011",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.022",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.023",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.006",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.012",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.024",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.025",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.013",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.026",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.027",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.007",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.014",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.028",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.029",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.015",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.030",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.031",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.008",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.016",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.032",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.033",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.017",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.034",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.035",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.009",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.018",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.036",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.037",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.019",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.038",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.039",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.010",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.020",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.040",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.041",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.021",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.042",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.043",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.011",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.022",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.044",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.045",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.023",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.046",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.047",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.012",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.024",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.048",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.049",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.025",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.050",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.051",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.013",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.026",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.052",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.053",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.027",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.054",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.055",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.014",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.028",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.056",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.057",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.029",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.058",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.059",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.015",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.030",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.060",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.061",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.031",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.062",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.063",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.016",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.032",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.064",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.065",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.033",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.066",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.067",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.017",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.034",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.068",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.069",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.035",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.070",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.071",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.018",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.036",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.072",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.073",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.037",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.074",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.075",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.019",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.038",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.076",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.077",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.039",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.078",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.079",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.020",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.040",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.080",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.081",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.041",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.082",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.083",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.021",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.042",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.084",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.085",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.043",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.086",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.087",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.022",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.044",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.088",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.089",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.045",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.090",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.091",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.023",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.046",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.092",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.093",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.047",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.094",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.095",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.024",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.048",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.096",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.097",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.049",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.098",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.099",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.025",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.050",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.100",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.101",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.051",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.102",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.103",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.026",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.052",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.104",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.105",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.053",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.106",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.107",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.027",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.054",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.108",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.109",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.055",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.110",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.111",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.028",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.056",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.112",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.113",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.057",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.114",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.115",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.029",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.058",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.116",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.117",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.059",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.118",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.119",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.030",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.060",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.120",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.121",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.061",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.122",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.123",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.031",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.062",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.124",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.125",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.063",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.126",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.127",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.032",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.064",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.128",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.129",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.065",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.130",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.131",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.033",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.066",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.132",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.133",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.067",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.134",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.135",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.034",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.068",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.136",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.137",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.069",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.138",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.139",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.035",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.070",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.140",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.141",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.071",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.142",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.143",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.036",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.072",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.144",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.145",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.073",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.146",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.147",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.037",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.074",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.148",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.149",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.075",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.150",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.151",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.038",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.076",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.152",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.153",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.077",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.154",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.155",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.039",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.078",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.156",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.157",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.079",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.158",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.159",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.040",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.080",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.160",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.161",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.081",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.162",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.163",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.041",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.082",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.164",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.165",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.083",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.166",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.167",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered timber sleeper.042",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.084",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.168",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.169",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rusted rail seat.085",
+      "triangles": 12,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.170",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Visible ordinary rail fastener.171",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rail foot and web",
+      "triangles": 28,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Polished rounded rail head",
+      "triangles": 20,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Joint fishplate",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.001",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.002",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.003",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.004",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.005",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Rail foot and web.001",
+      "triangles": 28,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Polished rounded rail head.001",
+      "triangles": 20,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Joint fishplate.006",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.007",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.008",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.009",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.010",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Joint fishplate.011",
+      "triangles": 12,
+      "materials": [
+        "RailDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3cf60a4111b357b07efaa6b44a0c71cc6ecd8816baad1bb67c4e220fc5906168",
+  "fbx_bytes": 147788
+}

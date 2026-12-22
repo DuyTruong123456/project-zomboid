@@ -6458,7 +6458,18 @@ namespace Greywood
                 }
                 Stand(h.x+8.5f,h.z-3.5f);Enter(g);zoom=10.2f;g.noticeTime=0;
                 yield return Capture("RailYardExterior",.20f);
-                Require(GameObject.Find("Sawtooth freight yard")!=null&&GameObject.Find("Abandoned boxcar chassis")!=null&&GameObject.Find("Maintenance flat trolley")!=null,"actual rail yard and rolling stock");
+                var freight=GameObject.Find("Abandoned boxcar chassis");var trolley=GameObject.Find("Maintenance flat trolley");
+                var track=GameObject.Find("Detailed ballast and sleepers");
+                Require(GameObject.Find("Sawtooth freight yard")!=null&&freight!=null&&trolley!=null&&track!=null,"actual rail yard and detailed rolling stock");
+                foreach(var stock in new[]{freight,trolley,track})
+                    Require(stock.GetComponentsInChildren<MeshFilter>().Length>0&&stock.GetComponentsInChildren<Collider>().Length==0,
+                        "authored rail detail preserves inert geometry "+stock.name);
+                Require(freight.GetComponentsInChildren<Renderer>()[0].sharedMaterials.Length>=6&&
+                    track.GetComponentsInChildren<Renderer>()[0].sharedMaterials.Length>=5,"actual rail materials");
+                Stand(RailYard.TrackX-2.7f,RailYard.WagonZ);zoom=5.9f;
+                yield return Capture("RailBoxcarDetail",.20f);
+                Stand(RailYard.Track2X+2.2f,RailYard.TrolleyZ);zoom=5.4f;
+                yield return Capture("RailTrolleyDetail",.20f);
                 Use(h.Find(Fixture.Note),"Inspect");Use(h.Find(Fixture.Panel),"Switch on");
                 Stand(RailYard.MastX-1.8f,RailYard.MastZ-1.6f);zoom=5.5f;
                 yield return Capture("RailSignalRed",.2f);

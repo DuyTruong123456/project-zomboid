@@ -1,0 +1,203 @@
+{
+  "asset": "SawtoothMaintenanceTrolley",
+  "units": "metres",
+  "dims": [
+    2.1750001907348633,
+    3.309999942779541,
+    1.0384999533951895
+  ],
+  "minimum": [
+    -1.0875000953674316,
+    -1.6549999713897705,
+    -2.0325796601383672e-09
+  ],
+  "maximum": [
+    1.0875000953674316,
+    1.6549999713897705,
+    1.0384999513626099
+  ],
+  "triangles": 2112,
+  "triangle_budget": 7000,
+  "materials": [
+    "RailCargo",
+    "RailDark",
+    "RailRust",
+    "RailSafety",
+    "RailSteel",
+    "RailTie"
+  ],
+  "parts": [
+    {
+      "name": "Battered maintenance deck",
+      "triangles": 108,
+      "materials": [
+        "RailSafety"
+      ]
+    },
+    {
+      "name": "Trolley center underframe",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Trolley edge strip",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Trolley wheel",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Trolley wheel rim",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Trolley wheel.001",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Trolley wheel rim.001",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Trolley edge strip.001",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Trolley wheel.002",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Trolley wheel rim.002",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Trolley wheel.003",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Trolley wheel rim.003",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Decorative trolley axle",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Decorative trolley axle.001",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Closed wooden maintenance crate",
+      "triangles": 108,
+      "materials": [
+        "RailCargo"
+      ]
+    },
+    {
+      "name": "Crate lid band",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Wooden crate corner strip",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Crate lid band.001",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Wooden crate corner strip.001",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Closed wooden maintenance crate.001",
+      "triangles": 108,
+      "materials": [
+        "RailCargo"
+      ]
+    },
+    {
+      "name": "Crate lid band.002",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Wooden crate corner strip.002",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    },
+    {
+      "name": "Crate lid band.003",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Wooden crate corner strip.003",
+      "triangles": 108,
+      "materials": [
+        "RailTie"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "ead19b2330d1fab5180d53d6e362f553429a0c32fd459a033b834ae159c4579e",
+  "fbx_bytes": 54428
+}

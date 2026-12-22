@@ -123,6 +123,16 @@ namespace Greywood
                     map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
                         variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
                     color=0xcdbda8;break;
+                case "RailBallast":map="rail_ballast";color=0xbeb6a7;gloss=.10f;break;
+                case "RailTie":map="wood_planks_dirt";color=0x7c6855;gloss=.14f;break;
+                case "RailPaint":map="rusty_painted_metal";color=0xa96745;gloss=.23f;metal=.22f;break;
+                case "RailDoor":map="rusty_painted_metal";color=0x86614b;gloss=.20f;metal=.22f;break;
+                case "RailRust":map="rusty_painted_metal";color=0x84614c;gloss=.18f;metal=.27f;break;
+                case "RailDark":map="rusty_painted_metal";color=0x565e5c;gloss=.30f;metal=.51f;break;
+                case "RailSteel":map=null;color=0x858c8c;gloss=.48f;metal=.67f;break;
+                case "RailStencil":map="rusty_painted_metal";color=0xc8bca0;gloss=.20f;break;
+                case "RailSafety":map="rusty_painted_metal";color=0xb59846;gloss=.23f;metal=.22f;break;
+                case "RailCargo":map="wood_planks_dirt";color=0x967b59;gloss=.13f;break;
                 case "RoadVerges":
                     map="roadside_weed_rgba";cut=true;gloss=.08f;
                     color=variant switch {1=>0xffe0b8,2=>0xe8d3a4,3=>0xf0ffd8,_=>0xf0ffd2};break;

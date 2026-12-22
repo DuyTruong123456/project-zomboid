@@ -1,0 +1,1288 @@
+{
+  "asset": "SawtoothFreightBoxcar",
+  "units": "metres",
+  "dims": [
+    2.7120001316070557,
+    7.899999618530273,
+    2.5175001646380384
+  ],
+  "minimum": [
+    -1.3560000658035278,
+    -3.9499998092651367,
+    -2.5134048176056467e-09
+  ],
+  "maximum": [
+    1.3560000658035278,
+    3.9499998092651367,
+    2.517500162124634
+  ],
+  "triangles": 17912,
+  "triangle_budget": 18000,
+  "materials": [
+    "RailDark",
+    "RailDoor",
+    "RailPaint",
+    "RailRust",
+    "RailSteel",
+    "RailStencil"
+  ],
+  "parts": [
+    {
+      "name": "Worn steel underframe",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Lower longitudinal sill",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Ribbed weathered sheet side",
+      "triangles": 108,
+      "materials": [
+        "RailPaint"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.001",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.002",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.003",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.004",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.005",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.006",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.007",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.008",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.009",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Upper steel side rail",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Lower sliding door guide",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Upper sliding door guide",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Closed freight sliding door",
+      "triangles": 108,
+      "materials": [
+        "RailDoor"
+      ]
+    },
+    {
+      "name": "Raised door corrugation",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.001",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.002",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.003",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.004",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.005",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.006",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Door old handle",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Door stop",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "End corner upright",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.002",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.003",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.004",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "End corner upright.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.005",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.006",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.007",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.008",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.009",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Old freight identification plate",
+      "triangles": 108,
+      "materials": [
+        "RailStencil"
+      ]
+    },
+    {
+      "name": "Weathered number-plate stripe",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered number-plate stripe.001",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered number-plate stripe.002",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Ribbed weathered sheet side.001",
+      "triangles": 108,
+      "materials": [
+        "RailPaint"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.010",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.011",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.012",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.013",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.014",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.015",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.016",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.017",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.018",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed vertical side rib.019",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Upper steel side rail.001",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Lower sliding door guide.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Upper sliding door guide.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Closed freight sliding door.001",
+      "triangles": 108,
+      "materials": [
+        "RailDoor"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.007",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.008",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.009",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.010",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.011",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.012",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Raised door corrugation.013",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Door old handle.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Door stop.001",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "End corner upright.002",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.010",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.011",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.012",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.013",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.014",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "End corner upright.003",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.015",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.016",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.017",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.018",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert external grab rung.019",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Old freight identification plate.001",
+      "triangles": 108,
+      "materials": [
+        "RailStencil"
+      ]
+    },
+    {
+      "name": "Weathered number-plate stripe.003",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered number-plate stripe.004",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Weathered number-plate stripe.005",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Closed freight end sheet",
+      "triangles": 108,
+      "materials": [
+        "RailPaint"
+      ]
+    },
+    {
+      "name": "Pressed end rib",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.001",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.002",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.003",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.004",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "End sill",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Decorative coupling housing",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Battered end step",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Battered end step.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Closed freight end sheet.001",
+      "triangles": 108,
+      "materials": [
+        "RailPaint"
+      ]
+    },
+    {
+      "name": "Pressed end rib.005",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.006",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.007",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.008",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Pressed end rib.009",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "End sill.001",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Decorative coupling housing.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Battered end step.002",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Battered end step.003",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Curved riveted roof",
+      "triangles": 32,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Roof formed seam",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.001",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.002",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.003",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.004",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.005",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.006",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.007",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.008",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.009",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.010",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.011",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.012",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.013",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.014",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.015",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.016",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.017",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.018",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.019",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.020",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.021",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.022",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.023",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.024",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.025",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.026",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.027",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.028",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.029",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.030",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.031",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.032",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.033",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.034",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.035",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.036",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.037",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.038",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.039",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.040",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Roof formed seam.041",
+      "triangles": 108,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Two-axle truck bolster",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Truck side frame",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel.001",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim.001",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub.001",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Truck side frame.001",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel.002",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim.002",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub.002",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel.003",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim.003",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub.003",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Inert axle bar",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert axle bar.001",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Two-axle truck bolster.001",
+      "triangles": 108,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Truck side frame.002",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel.004",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim.004",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub.004",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel.005",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim.005",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub.005",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Truck side frame.003",
+      "triangles": 108,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel.006",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim.006",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub.006",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Flanged freight wheel.007",
+      "triangles": 60,
+      "materials": [
+        "RailDark"
+      ]
+    },
+    {
+      "name": "Exposed steel wheel rim.007",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Wheel hub.007",
+      "triangles": 60,
+      "materials": [
+        "RailRust"
+      ]
+    },
+    {
+      "name": "Inert axle bar.002",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    },
+    {
+      "name": "Inert axle bar.003",
+      "triangles": 60,
+      "materials": [
+        "RailSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4f1a74cf8e16280225a20386b3edd363fa1d31b24104569a5590e0bd1aed190e",
+  "fbx_bytes": 300572
+}

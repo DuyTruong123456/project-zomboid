@@ -39,6 +39,9 @@ public static class StaticArtValidation
     }
     static readonly Dictionary<string,string> BaseMaps=new()
     {
+        {"RailBallast","rail_ballast"},{"RailTie","wood_planks_dirt"},{"RailPaint","rusty_painted_metal"},
+        {"RailDoor","rusty_painted_metal"},{"RailRust","rusty_painted_metal"},{"RailDark","rusty_painted_metal"},
+        {"RailStencil","rusty_painted_metal"},{"RailSafety","rusty_painted_metal"},{"RailCargo","wood_planks_dirt"},
         {"MedicalLinen","medical_linen"},{"MedicalWallPaint","blue_plaster_weathered"},
         {"MedicalWallGuard","plastered_wall_02"},{"MedicalExteriorPanel","plastered_wall_02"},
         {"MedicalExteriorBase","cracked_concrete_02"},{"MedicalRoofSurface","worn_asphalt"},
