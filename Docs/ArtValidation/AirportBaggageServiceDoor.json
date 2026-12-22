@@ -1,0 +1,94 @@
+{
+  "asset": "AirportBaggageServiceDoor",
+  "units": "metres",
+  "dims": [
+    0.6899999976158142,
+    0.13199999928474426,
+    0.8339999914169312
+  ],
+  "minimum": [
+    -0.3449999988079071,
+    -0.06599999964237213,
+    0.0
+  ],
+  "maximum": [
+    0.3449999988079071,
+    0.06599999964237213,
+    0.8339999914169312
+  ],
+  "triangles": 396,
+  "triangle_budget": 1000,
+  "materials": [
+    "AirportDark",
+    "AirportLaminate"
+  ],
+  "parts": [
+    {
+      "name": "Service cabinet hinged door",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Small dark ventilation seam",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Small dark ventilation seam.001",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Small dark ventilation seam.002",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Small dark ventilation seam.003",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Small dark ventilation seam.004",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Small dark ventilation seam.005",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Recessed service pull",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Recessed service pull.001",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "c0f8e317842164d400fd7a3c5a6762dcd73bfda112b7bc1565ed214000a45eee",
+  "fbx_bytes": 22828
+}

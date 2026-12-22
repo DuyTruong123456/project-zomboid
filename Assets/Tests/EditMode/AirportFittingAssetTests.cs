@@ -5,6 +5,8 @@ using UnityEngine;
 public sealed class AirportFittingAssetTests
 {
     [TestCase("AirportCheckinDesk",1.992f,1.24f,.709f)]
+    [TestCase("AirportBaggageTransfer",2.155f,.905f,.834f)]
+    [TestCase("AirportBaggageServiceDoor",.69f,.834f,.132f)]
     [TestCase("DrawerAirportCheckin",.79f,.226f,.484f)]
     [TestCase("AirportDepartureSeat",.49f,.988f,.528f)]
     [TestCase("AirportCabinSeat",.462f,1.045f,.603f)]

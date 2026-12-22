@@ -34,6 +34,7 @@ namespace Greywood
                 if(MedicalCampusAppearance.TheatreTable(this)){w=2f;d=.70f;}
                 if(PoliceInteriorAppearance.PublicReception(this)){w=1.60f;d=.72f;}
                 if(AirportAppearance.Checkin(this)){w=2.02f;d=.72f;}
+                if(AirportAppearance.BaggageTransfer(this)){w=2.18f;d=.86f;}
                 return Math.Abs(yaw)==90?new Block(X,Z,d,w):new Block(X,Z,w,d);
             }
         }

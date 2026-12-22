@@ -58,6 +58,8 @@ namespace Greywood
             Require(checkin!=null&&checkin.Container&&checkin.Solid&&checkin.Bounds.w==2.02f&&checkin.Bounds.d==.72f&&checkin.state.stock==1&&checkin.loot==Item.Journal,"real check-in counter retains original journal and new exact footprint");
             Require(waitingSeats.Count==3&&passengers.Count==10&&passengers.TrueForAll(f=>f.yaw==0&&f.Bounds.w==.52f&&f.Bounds.d==.65f),"original passenger seat count, exact aisle and now forward orientation");
             Console.WriteLine("Airfield fittings: actual check-in journal, three departures and ten grounded cabin seats");
+            var transfer=terminal.items.Find(AirportAppearance.BaggageTransfer);
+            Require(transfer!=null&&transfer.Container&&transfer.Solid&&transfer.loot==Item.Fuel&&transfer.state.stock==1&&transfer.Bounds.w==2.18f&&transfer.Bounds.d==.86f,"original ground service stores physically fit the baggage transfer fixture");
             var fittingsRack=medicalCounty.ByKey(Parcel.FireTower).items.Find(FireStationAppearance.HoseRack);
             Require(fittingsRack!=null&&fittingsRack.Container&&fittingsRack.Solid&&fittingsRack.loot==Item.Parts&&fittingsRack.state.stock==2&&fittingsRack.Bounds.w==.88f&&fittingsRack.Bounds.d==.65f,"original two hose fitting parts and physical storage rack");
 

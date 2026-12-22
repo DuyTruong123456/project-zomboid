@@ -436,6 +436,7 @@ namespace Greywood
                 CinemaAppearance.Seat(o)?"CinemaAuditoriumSeat":
                 CinemaAppearance.Projector(o)?"CinemaProjector":
                 AirportAppearance.Checkin(o)?"AirportCheckinDesk":
+                AirportAppearance.BaggageTransfer(o)?"AirportBaggageTransfer":
                 AirportAppearance.DepartureSeat(o)?"AirportDepartureSeat":
                 AirportAppearance.CabinSeat(o)?"AirportCabinSeat":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
@@ -460,6 +461,7 @@ namespace Greywood
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
             if(name=="FireTurnoutLocker")p.moving=Rent("FireTurnoutDoor",Vector3.zero);
+            if(name=="AirportBaggageTransfer")p.moving=Rent("AirportBaggageServiceDoor",Vector3.zero);
             if(name=="AirportCheckinDesk")
             {
                 p.moving=Rent("DrawerAirportCheckin",Vector3.zero);
@@ -551,9 +553,9 @@ namespace Greywood
             if(p.moving)
             {
                 bool drawer=p.moving.name.StartsWith("Drawer");
-                float width=m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
+                float width=AirportAppearance.BaggageTransfer(o)?.345f:m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
                 Vector3 offset=drawer?new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f):
-                    new Vector3(-width,0,.345f)+hinge*Vector3.right*width;
+                    new Vector3(AirportAppearance.BaggageTransfer(o)?.72f-width:-width,0,AirportAppearance.BaggageTransfer(o)?.38f:.345f)+hinge*Vector3.right*width;
                 p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);
                 p.moving.localScale=m.localScale;
                 if(game.scare==o && game.scareTime>0)p.moving.Rotate(Vector3.up,Mathf.Sin(clock*43)*8);
@@ -606,7 +608,7 @@ namespace Greywood
                 ClearWearContent(p);Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
                 CaptureWearContent(p);
             }
-            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):new Vector3(0,.42f,.45f));
+            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):new Vector3(0,.42f,.45f));
             AnimateFixtureWear(p);AnimatePassageCondition(p);
             if(f==Fixture.Sink)UpdateBasinFlow(p);
             if(f==Fixture.Bath)UpdateBathWater(p);

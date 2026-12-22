@@ -1,0 +1,201 @@
+{
+  "asset": "AirportBaggageTransfer",
+  "units": "metres",
+  "dims": [
+    2.15500009059906,
+    0.8339999914169312,
+    0.9054999947547913
+  ],
+  "minimum": [
+    -1.0850000381469727,
+    -0.4169999957084656,
+    0.0
+  ],
+  "maximum": [
+    1.0700000524520874,
+    0.4169999957084656,
+    0.9054999947547913
+  ],
+  "triangles": 1632,
+  "triangle_budget": 2600,
+  "materials": [
+    "AirportDark",
+    "AirportLaminate",
+    "AirportRubber",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Baggage transfer base",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Raised conveyor tray",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Empty rubber transfer surface",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    },
+    {
+      "name": "Rounded edge rail",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Frame seam",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.001",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.002",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.003",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.004",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Rounded edge rail.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Frame seam.005",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.006",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.007",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.008",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Frame seam.009",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Service box side",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Service box side.001",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Service cabinet back",
+      "triangles": 108,
+      "materials": [
+        "AirportLaminate"
+      ]
+    },
+    {
+      "name": "Service cabinet top",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Service cabinet floor",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Service shelf",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Equipment base foot",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    },
+    {
+      "name": "Equipment base foot.001",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    },
+    {
+      "name": "Equipment base foot.002",
+      "triangles": 108,
+      "materials": [
+        "AirportRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "0393a585ef42eed35c749ef7cde3d5dce2343a285de6f65af9d99188ddae668c",
+  "fbx_bytes": 46444
+}

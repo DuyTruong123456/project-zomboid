@@ -89,6 +89,7 @@ namespace Greywood
 
     public static class AirportAppearance
     {
+        public static bool BaggageTransfer(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Case&&f.label=="Ground-service supplies";
         public static bool Checkin(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Desk&&f.label=="Check-in desk";
         public static bool DepartureSeat(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Chair&&f.label=="Departure seat";
         public static bool CabinSeat(Fitting f)=>f?.house?.id==Parcel.AirportCabin&&f.kind==Fixture.Chair&&f.label=="Passenger seat";
