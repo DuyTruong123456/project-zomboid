@@ -20,6 +20,22 @@ public sealed class PlayerMoodModelTests
     {At(g,o.house.Level,o.X,o.Z-.65f);g.Act(o,action);}
     [Test] public void ActualConversationWithRescuedRestingResident(){MoodChatChecks.Run();}
     [Test] public void ActualSafeFurnitureNapAndMetabolism(){NapChecks.Run();}
+    [Test] public void PaidReliefCotPaddingRoundTripsActualSave()
+    {
+        var g=NapChecks.FortCot(out var cot);g.bag=new Pack();g.bag.Add(Item.Cloth);
+        Assert.False(cot.state.padded);Assert.AreEqual(26,Expedition.NapBaseRelief(cot));
+        Assert.AreEqual("Relief cot padded",g.PadReliefCot(cot));Assert.AreEqual(0,g.bag.Count(Item.Cloth));
+        string path=System.IO.Path.Combine(UnityEngine.Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
+            var restored=copy.ByKey(Parcel.MilitaryAidStore).Find(Fixture.Bed);
+            Assert.True(restored.state.padded);Assert.AreEqual(32,Expedition.NapBaseRelief(restored));Assert.AreEqual(0,copy.bag.Count(Item.Cloth));
+            Assert.AreEqual("Cot already padded or unavailable",copy.PadReliefCot(restored));
+        }
+        finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
+    }
+
     [Test] public void ActualIdleGraceAndRealWalkingAffectOnlyBoredomAndPassiveRecovery()
     {
         var g=Fresh();Assert.Zero(g.playerBoredom);Idle(g,450);Assert.Zero(g.playerBoredom);
