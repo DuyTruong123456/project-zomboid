@@ -149,7 +149,7 @@ namespace Greywood
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
                 DressFixtureWear(c);DressPassageCondition(c);return c;
             }
-            int v=h.zone+2+h.id%3;bool medical=h.id is Parcel.Mercy or Parcel.WardFloor;
+            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id);
             float baseY=h.Elevation;
             Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
             {
@@ -177,7 +177,8 @@ namespace Greywood
                 Slab(a,b,back,c0);Slab(a,b,d0,front);
             }
             else Slab(h.x-h.w,h.x+h.w,h.z-h.d,h.z+h.d);
-            if(detailed && h.id is Parcel.WardFloor or Parcel.Mercy or Parcel.Market)DressLandmark(c);
+            if(detailed&&(medical||h.id==Parcel.Market))DressLandmark(c);
+            if(detailed&&h.id==MedicalCampusAppearance.MedicalStores)DressMedicalStores(c);
             if(h.Institution && detailed)CampusDesign(c);
             if(h.PoliceStation && detailed)PoliceDesign(c);
             if(h.id==Rainbreak.Lodge && detailed)RainbreakDesign(c);
@@ -380,9 +381,9 @@ namespace Greywood
         {
             // Only real Mercy bed fixtures use the clinical variants. Their
             // stable IDs, interaction, collision and original room remain intact.
-            bool medical=o.house.id is Parcel.Mercy or Parcel.WardFloor;
-            string name=o.kind==Fixture.Bed&&o.house.id==Parcel.Mercy?"MedicalBed":
-                o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":
+            bool medical=MedicalCampusAppearance.Clinical(o.house.id);
+            string name=o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":
+                o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(o.house.id)?"MedicalBed":
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
                 medical&&o.kind==Fixture.Medicine?"MedicalCabinet":Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};

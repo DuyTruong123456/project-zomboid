@@ -123,6 +123,19 @@ public static class WorldChecks
         }
         Check(HospitalCubicleAppearance.Layout(g.ByKey(Parcel.Police),false).Count==0&&HospitalCubicleAppearance.Layout(g.shelter,false).Count==0,"no fake cubicles outside Mercy");
         Console.WriteLine("Mercy cubicles: "+count+" authored bed footprints, full room clearance, permanent anchor, economy cap, no new fittings");
+        var roles=new System.Collections.Generic.HashSet<string>();
+        foreach(int id in new[]{Parcel.Mercy,Parcel.WardFloor,50,51,52,53,54})
+        {
+            var medicalParcel=g.ByKey(id);
+            Check(medicalParcel!=null&&medicalParcel.zone==8&&MedicalCampusAppearance.FrontLabel(id)!=null&&MedicalCampusAppearance.RearLabel(id)!=null,"medical campus role matches the actual authored existing parcel");
+            if(id!=Parcel.WardFloor)Check(roles.Add(MedicalCampusAppearance.ExteriorName(id)),"distinct intended exterior role");
+            if(MedicalCampusAppearance.PatientBay(id))
+                Check(HospitalCubicleAppearance.Layout(medicalParcel,false).Count==(id==Parcel.WardFloor?2:1),"actual bay curtain fits each clinical bed without movement");
+            else Check(HospitalCubicleAppearance.Layout(medicalParcel,false).Count==0,"no fake patient bay in dispensary or pharmacy/stores");
+        }
+        Check(!MedicalCampusAppearance.Clinical(Parcel.Police)&&!MedicalCampusAppearance.Clinical(163)&&!MedicalCampusAppearance.Clinical(66)&&!MedicalCampusAppearance.Clinical(54),"medical campus kit never relabels unrelated residences, airfield or warehouse");
+        Console.WriteLine("Mercy campus: six authentic existing pavilion roles, five real patient beds on four clinical floors, explicit nonclinical exclusions");
+
     }
     static void PoliceInteriors()
     {

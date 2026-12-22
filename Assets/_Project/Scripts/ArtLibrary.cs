@@ -17,6 +17,7 @@ namespace Greywood
         public Material CollectorHardware=>Surface("Pipe",0);
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
+        public Material ClinicalDispensingFloor=>Surface("MedicalDispensingFloor",0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
         public Material VergeGrowthFinish(CountySeason season)=>Surface("RoadVerges", (int)season);
         public Material GasStopFinish(int piece)=>Surface("GasStop",piece);
@@ -153,6 +154,7 @@ namespace Greywood
                 case "Pack": map="denim_fabric"; color=0x997c56;break;
                 case "Pipe":map="rusty_painted_metal";color=0x53838c;break;
                 // Medical surfaces share six purposeful physical finishes.
+                case "MedicalDispensingFloor":map="old_linoleum_flooring_01";color=0xc1cbc1;gloss=.23f;break;
                 case "MedicalWallPaint":map="blue_plaster_weathered";color=0xd2d8cc;gloss=.18f;break;
                 case "MedicalWallGuard":map="plastered_wall_02";color=0xa1b7af;gloss=.30f;break;
                 case "MedicalWallRail":map=null;color=0x587f7e;gloss=.34f;break;

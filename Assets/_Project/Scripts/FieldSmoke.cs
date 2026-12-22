@@ -919,6 +919,25 @@ namespace Greywood
 
                     yield return Capture(id==Parcel.Mercy?"MercyEmergencyCubicle":"MercyICUCubicles",.18f);
                 }
+                foreach(int site in new[]{50,51,52,53,54})
+                {
+                    var h=g.ByKey(site);int count=h.items.Count;
+                    g.level=0;g.X=g.CameraX=h.x;g.Z=g.CameraZ=h.z-h.d-2.15f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=8;g.noticeTime=0;Present();yield return null;
+                    Require(chunks.TryGetValue(site,out var campus)&&campus.parcel==h&&campus.facade.Exists(t=>t&&t.name==MedicalCampusAppearance.ExteriorName(site)),"actual medical pavilion exterior role "+site);
+                    yield return Capture("MercyCampus"+site+"Exterior",.12f);
+                    if(!MedicalCampusAppearance.Clinical(site))continue;
+                    var bed=h.Find(Fixture.Bed);var med=h.Find(Fixture.Medicine);
+                    Require(bed!=null&&med!=null,"actual original site fixtures");
+                    bool patient=MedicalCampusAppearance.PatientBay(site);
+                    g.X=g.CameraX=patient?bed.X+1.44f:med.X-1.35f;g.Z=g.CameraZ=patient?bed.Z:med.Z;
+                    g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=4.8f;g.noticeTime=0;Present();yield return null;
+                    Require(chunks.TryGetValue(site,out campus)&&campus.parcel==h&&h.items.Count==count&&campus.indoor.Exists(t=>t&&t.name==MedicalCampusAppearance.RearLabel(site)),"actual distinct real interior role and no new inventory");
+                    var actualBed=campus.props.Find(p=>p.o==bed);
+                    Require(actualBed!=null&&actualBed.model.name.StartsWith(patient?"MedicalBed.":"vintage_day_bed.")&&campus.clinicalDisplays.Count==(patient?1:0),"actual treatment bay vs staff cot separation");
+                    Require(campus.props.Exists(p=>p.o==med&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"),"actual medicine stock cabinet");
+                    if(MedicalCampusAppearance.StaffFinish(site))Require(campus.tiles.GetComponent<Renderer>().sharedMaterial.name=="MedicalDispensingFloor","actual distinct dispensary flooring");
+                    yield return Capture("MercyCampus"+site+"Interior",.12f);
+                }
                 g.level=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
                 Require(!chunks.ContainsKey(Parcel.Mercy),"actual retired Mercy detail");
                 economy=oldEconomy;Debug.Log("Mercy cubicle smoke PASS: actual original bed footprints, revealed ground/ICU textile and bounded streamed retirement");inRun=false;Application.Quit();yield break;

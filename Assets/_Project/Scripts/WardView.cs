@@ -48,6 +48,27 @@ namespace Greywood
                 binding.renderer.SetPropertyBlock(block,binding.index);block.Clear();
             }
         }
+        void ClinicalSign(Chunk c,Transform root,string title,float x,float atY,float z,float width,bool outside=false,int color=0x315b61)
+        {
+            if(string.IsNullOrEmpty(title))return;
+            var plaque=Structure(root,new Vector3(x,atY,z),new Vector3(width,.34f,.08f),color);
+            plaque.name="Clinical plaque / "+title;
+            var label=new GameObject(title).AddComponent<TextMesh>();label.transform.SetParent(root,false);
+            label.transform.localPosition=new Vector3(x,atY,z-.052f);
+            label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;
+            label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;
+            label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=Mathf.Min(.058f,width/(title.Length*4.9f));
+            label.text=title;label.color=Tint(0xe9eade);
+            var list=outside?c.facade:c.indoor;list.Add(plaque);list.Add(label.transform);
+        }
+        void DressMedicalStores(Chunk c)
+        {
+            var h=c.parcel;var root=c.details=new GameObject("Medical stores wayfinding").transform;
+            root.position=new Vector3(h.x,h.Elevation,h.z);
+            ClinicalSign(c,root,MedicalCampusAppearance.ExteriorName(h.id),0,2.81f,-h.d-.17f,4.65f,true,0x455b59);
+            ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.1f,2.05f,-h.d+1.45f,2.35f,false,0x455b59);
+            ClinicalSign(c,root,MedicalCampusAppearance.RearLabel(h.id),2.0f,2.05f,h.d-.18f,3.05f,false,0x455b59);
+        }
         void DressLandmark(Chunk c)
         {
             var h=c.parcel;bool hospital=h.id!=Parcel.Market;
@@ -57,7 +78,7 @@ namespace Greywood
             c.tiles=floor.transform;c.tiles.SetPositionAndRotation(new Vector3(h.x,y,h.z),Quaternion.Euler(90,0,0));
             c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
             
-            floor.GetComponent<Renderer>().sharedMaterial=TiledFloor(hospital?0:1);
+            floor.GetComponent<Renderer>().sharedMaterial=MedicalCampusAppearance.StaffFinish(h.id)?art.ClinicalDispensingFloor:TiledFloor(hospital?0:1);
             Transform Detail(string name,float a,float b,float lift,float angle,float width,float height,float depth)
             {
                 var at=new Vector3(h.x+a,y+lift,h.z+b);
@@ -77,32 +98,13 @@ namespace Greywood
                 // existing entrance, ward and pharmacy directions remain true.
                 var root=c.details=new GameObject("Mercy clinical wayfinding").transform;
                 root.position=new Vector3(h.x,h.Elevation,h.z);c.tiles.SetParent(root,true);
-                void Sign(string title,float x,float atY,float z,float width,bool outside=false)
-                {
-                    var plaque=Structure(root,new Vector3(x,atY,z),new Vector3(width,.34f,.08f),0x315b61);
-                    plaque.name="Clinical plaque / "+title;
-                    var label=new GameObject(title).AddComponent<TextMesh>();label.transform.SetParent(root,false);
-                    label.transform.localPosition=new Vector3(x,atY,z-.052f);
-                    label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;
-                    label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;
-                    label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=Mathf.Min(.058f,width/(title.Length*4.9f));
-                    label.text=title;label.color=Tint(0xe9eade);
-                    var list=outside?c.facade:c.indoor;list.Add(plaque);list.Add(label.transform);
-                }
-                if(h.id==Parcel.Mercy)
-                {
-                    Sign("MERCY HOSPITAL",0,3.18f,-h.d-.20f,5.15f,true);
-                    Sign("ADMISSIONS", -2.35f,2.13f,h.Divider-h.z-.15f,2.2f);
-                    Sign("EMERGENCY WARD",2.22f,2.13f,h.Divider-h.z-.15f,3.12f);
-                }
-                else
-                {
-                    Sign("SURGERY", -2.40f,2.13f,h.Divider-h.z-.15f,2.2f);
-                    Sign("ICU / PHARMACY",2.38f,2.13f,h.Divider-h.z-.15f,3.15f);
-                }
+                int plaque=MedicalCampusAppearance.StaffFinish(h.id)?0x536d69:0x315b61;
+                if(h.Level==0)ClinicalSign(c,root,MedicalCampusAppearance.ExteriorName(h.id),0,3.18f,-h.d-.20f,5.15f,true,plaque);
+                ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.40f,2.13f,h.Divider-h.z-.15f,2.75f,false,plaque);
+                ClinicalSign(c,root,MedicalCampusAppearance.RearLabel(h.id),2.22f,2.13f,h.Divider-h.z-.15f,3.28f,false,plaque);
                 foreach(var o in h.items)
                 {
-                    if(o.kind==Fixture.Bed)
+                    if(o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(h.id))
                     {
                         // Actual wall service rail and monitor above the real bed head.
                         // Both are mounted high against the west wall; no aisle object,
@@ -122,9 +124,9 @@ namespace Greywood
                         Detail("medical_box",o.X-h.x,o.Z-h.z,1.083f,o.yaw,.32f,.23f,.38f);
                     }
                 }
-                Detail("Cross",0,5.03f,1.25f,180,.9f,.9f,.1f);
+                if(h.id is Parcel.Mercy or Parcel.WardFloor)Detail("Cross",0,5.03f,1.25f,180,.9f,.9f,.1f);
                 if(h.id==Parcel.Mercy)Detail("wheelchair_01",-4.16f,-.66f,.0f,90,.75f,1.06f,.88f);
-                else Detail("industrial_wall_lamp",2.2f,4.96f,1.9f,180,.78f,.26f,.16f);
+                else if(h.id==Parcel.WardFloor)Detail("industrial_wall_lamp",2.2f,4.96f,1.9f,180,.78f,.26f,.16f);
             }
             else
             {

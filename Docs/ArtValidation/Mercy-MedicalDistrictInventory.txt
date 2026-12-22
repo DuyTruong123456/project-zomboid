@@ -1,0 +1,35 @@
+parcel 49 Mercy hospital center 46 42 size 9.88 10.36 plan Ward fixtures 21 upper 449
+parcel 50 Dispensary center 73 42 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 51 West clinic center 48 60 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 52 Pharmacy center 75 60 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 53 Emergency ward center 50 78 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 54 Medical stores center 77 78 size 13.2 11.44 plan Depot fixtures 21 upper
+parcel 118 North isolation center 126 176 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 119 West ambulance bay center 174 176 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 120 Mercy annex center 126 124 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 121 South oxygen store center 174 124 size 9.88 10.36 plan Ward fixtures 18 upper
+parcel 159 Crossroads market center 42 106 size 10.08 10.36 plan Shop fixtures 23 upper
+parcel 160 Ambulance depot center 73 106 size 10.08 10.36 plan Garage fixtures 21 upper
+parcel 161 Triage center 85 106 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 162 Recovery ward center 116 106 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 163 Nurses' flats center 138 106 size 12.9 13.2 plan Flat fixtures 25 upper 563
+parcel 164 County hospice center 162 106 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 165 Isolation stores center 182 106 size 13.2 11.44 plan Depot fixtures 21 upper
+parcel 216 Garden centre center 108 40 size 10.08 10.36 plan Shop fixtures 23 upper
+parcel 217 Maple flats center 108 60 size 12.9 13.2 plan Flat fixtures 25 upper 617
+parcel 218 Physiotherapy center 108 80 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 267 Birch court center 44 224 size 12.9 13.2 plan Flat fixtures 25 upper 667
+parcel 327 Orchard shop center 223 44 size 10.08 10.36 plan Shop fixtures 23 upper
+parcel 268 Sanatorium center 121 226 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 328 Field surgery center 225 121 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 269 Oxygen lab center 139 222 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 329 Ward seven center 221 139 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 270 Rescue bay center 171 224 size 10.08 10.36 plan Garage fixtures 21 upper
+parcel 330 Shift housing center 223 171 size 12.9 13.2 plan Flat fixtures 25 upper 730
+parcel 271 Helipad stores center 191 226 size 13.2 11.44 plan Depot fixtures 21 upper
+parcel 331 North rescue center 225 191 size 10.08 10.36 plan Garage fixtures 21 upper
+parcel 234 Reservoir 5 center 46 175 size 9.7 11.3 plan Cottage fixtures 26 upper
+parcel 235 Reservoir 6 center 73 175 size 12.9 13.2 plan Flat fixtures 25 upper 635
+parcel 236 Reservoir 7 center 107 175 size 10.08 10.36 plan Ward fixtures 18 upper
+parcel 66 Greywood Airfield • Terminal center 184 43 size 18 16 plan Office fixtures 17 upper
+parcel 67 Greywood Airfield • Grounded evacuation flight center 184 68 size 4.1 16.5 plan Office fixtures 19 upper

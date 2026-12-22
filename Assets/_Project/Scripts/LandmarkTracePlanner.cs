@@ -146,6 +146,24 @@ namespace Greywood
     }
     // Permanent retracted cubicle infrastructure attached to the authored
     // hospital bed position, not a movable/lootable curtain or a sight barrier.
+    // Exact existing central medical campus parcels; not every Ward or
+    // Mercy-heights residential/airport building. No new locations or fixtures.
+    public static class MedicalCampusAppearance
+    {
+        public const int Dispensary=50,WestClinic=51,Pharmacy=52,EmergencyWard=53,MedicalStores=54;
+        public static bool Clinical(int id)=>id is Parcel.Mercy or Parcel.WardFloor or Dispensary or WestClinic or Pharmacy or EmergencyWard;
+        public static bool PatientBay(int id)=>id is Parcel.Mercy or Parcel.WardFloor or WestClinic or EmergencyWard;
+        public static bool StaffFinish(int id)=>id is Dispensary or Pharmacy;
+        public static string ExteriorName(int id)=>id switch {
+            Parcel.Mercy=>"MERCY HOSPITAL",Dispensary=>"MERCY DISPENSARY",WestClinic=>"WEST CLINIC",
+            Pharmacy=>"MERCY PHARMACY",EmergencyWard=>"EMERGENCY WARD",MedicalStores=>"MEDICAL STORES",_=>null};
+        public static string FrontLabel(int id)=>id switch {
+            Parcel.Mercy=>"ADMISSIONS",Parcel.WardFloor=>"SURGERY",Dispensary=>"PRESCRIPTIONS",
+            WestClinic=>"CHECK-IN / TRIAGE",Pharmacy=>"DISPENSING",EmergencyWard=>"EMERGENCY TRIAGE",MedicalStores=>"RECEIVING",_=>null};
+        public static string RearLabel(int id)=>id switch {
+            Parcel.Mercy=>"EMERGENCY WARD",Parcel.WardFloor=>"ICU / PHARMACY",Dispensary=>"CONSULT / STOCK",
+            WestClinic=>"EXAMINATION",Pharmacy=>"STOCK / STAFF REST",EmergencyWard=>"ACUTE TREATMENT",MedicalStores=>"SUPPLY STORAGE",_=>null};
+    }
     public readonly struct HospitalCubicle
     {
         public readonly int Bed,Room;
@@ -155,7 +173,7 @@ namespace Greywood
     public static class HospitalCubicleAppearance
     {
         public const float XExtent=.96f,ZExtent=.43f,MinY=1.11f,MaxY=2.48f;
-        public static bool Supports(Parcel h)=>h!=null&&h.id is Parcel.Mercy or Parcel.WardFloor;
+        public static bool Supports(Parcel h)=>h!=null&&MedicalCampusAppearance.PatientBay(h.id);
         public static bool Clear(Parcel h,Fitting bed)
         {
             if(!Supports(h)||bed==null||bed.kind!=Fixture.Bed||bed.yaw!=0||bed.house!=h)return false;
