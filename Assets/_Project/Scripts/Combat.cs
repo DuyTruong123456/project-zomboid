@@ -49,7 +49,31 @@ namespace Greywood
             float dx=(e.x-X)*amount/r/5,dz=(e.z-Z)*amount/r/5;
             for(int i=0;i<5;i++)
             {
-                if(Free(e.x+dx,e.z+dz)){e.x+=dx;e.z+=dz;}else break;
+                float nx=e.x+dx,nz=e.z+dz;
+                if(!Free(nx,nz)||!Clear(e.x,e.z,nx,nz,movement:true,padding:.025f))break;
+                // Existing simulated bodies are solid for forced movement too.
+                // A contacted living walker absorbs a tiny visual stagger, not
+                // invented damage/blood, chain force or a free gameplay hit.
+                Infected contact=null;float gap=.60f;
+                if(!e.wildDeer&&e.zooAnimal==0)
+                    foreach(var other in enemies)
+                    {
+                        if(other==e||other.hp<=0||other.level!=e.level||other.stair.InFlight||other.wildDeer||other.zooAnimal!=0)continue;
+                        float next=Distance(nx,nz,other.x,other.z);
+                        if(next>=gap||next>=Distance(e.x,e.z,other.x,other.z)-.001f)continue;
+                        contact=other;gap=next;
+                    }
+                if(contact!=null)
+                {
+                    if(contact.stagger<.13f)
+                    {
+                        contact.stagger=.13f;contact.wind=0;
+                        float magnitude=Distance(0,0,dx,dz);
+                        if(magnitude>.001f){contact.impulseX=dx/magnitude;contact.impulseZ=dz/magnitude;}
+                    }
+                    break;
+                }
+                e.x=nx;e.z=nz;
             }
         }
         public void Push()

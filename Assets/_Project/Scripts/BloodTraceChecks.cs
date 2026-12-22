@@ -65,6 +65,13 @@ namespace Greywood
             Need(g.rounds==rounds-1&&victim.hp<hp&&g.combatImpacts.Count==2&&g.combatImpacts[1].Kind==CombatImpactKind.Shot,"actual successful fictional shot emits contact once");
             g=ImpactScene(out victim);g.obstacles.Add(new Block(g.X,g.Z+.5f,2,.16f));hp=victim.hp;
             g.Attack(false,0,1);Need(victim.hp==hp&&g.combatImpacts.Count==0,"wall-blocked attack never invents blood");
+            g=ImpactScene(out victim);var neighbor=new Infected(9959,victim.x,victim.z+.64f);
+            g.enemies.Add(neighbor);int neighborHealth=neighbor.hp;g.Attack(false,0,1);
+            Need(Expedition.Distance(victim.x,victim.z,neighbor.x,neighbor.z)>=.60f&&neighbor.stagger>=.13f&&
+                neighbor.hp==neighborHealth&&g.combatImpacts.Count==1,"actual body contact stops push-through, adjacent non-damaging physical stagger without fake blood");
+            g=ImpactScene(out victim);float wallZ=victim.z+.27f;
+            g.obstacles.Add(new Block(victim.x,wallZ,2,.12f));g.Attack(false,0,1);
+            Need(victim.z<wallZ-.06f&&g.combatImpacts.Count==1,"actual hit remains accepted while displacement stops at the physical wall");
             g=ImpactScene(out victim);victim.level=Parcel.WardFloor;g.Attack(true,0,1);Need(g.combatImpacts.Count==0,"different floor never emits false hit");
             g=BiteScene(out var biter);
             for(int i=0;i<60&&g.combatImpacts.Count==0;i++)g.Think(.05f,false);
