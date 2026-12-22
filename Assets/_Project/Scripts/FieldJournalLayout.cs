@@ -6,6 +6,7 @@ namespace Greywood
     public static class FieldJournalLayout
     {
         public const int PageSize=4;
+        public const float FullActionTop=617,FullActionHeight=32,FooterTop=653;
         public static int Pages(int count)=>Math.Max(1,(Math.Max(0,count)+PageSize-1)/PageSize);
         public static int ClampPage(int page,int count)=>Math.Max(0,Math.Min(Pages(count)-1,page));
         public static int ClampEntry(int entry,int count)=>Math.Max(0,Math.Min(count-1,entry));

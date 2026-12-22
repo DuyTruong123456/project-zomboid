@@ -148,6 +148,7 @@ namespace Greywood
             if(game.IrisReturnDiscovered&&!observedIrisReturn){personalPage=false;chroniclePage=true;chronicleChoice=game.IrisReturnRow;}
             observedIrisReturn=game.IrisReturnDiscovered;
         }
+        bool JournalFileButton(float x,string title)=>Button(x,FieldJournalLayout.FullActionTop,405,title,true,FieldJournalLayout.FullActionHeight,15);
         void Notebook()
         {
             float x=w/2-490;
@@ -178,7 +179,7 @@ namespace Greywood
                 if(Button(x,653,198,"Track",true)){game.tracking=taskIndex<5?0:taskIndex-4;game.pin=-1;game.ClearGuide();}
             }
             }
-            if(Button(x+211,653,207,"Map"))Show(ScreenMode.Map);
+            if(Button(x+211,FieldJournalLayout.FooterTop,207,"Map"))Show(ScreenMode.Map);
             if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=weatherOutlookOpen=false;objectiveInboxPage=0;objectiveInboxFilter=ObjectiveInboxFilter.All;}
             float a=x+458;
             Panel(new Rect(a,125,531,592),Tint(0xe2d3b1));
@@ -553,7 +554,7 @@ namespace Greywood
             Text(x,432,410,game.IrisHandoverObjective,17,Gold,35);
             Text(x,470,405,game.IrisHandoverInstruction,16,Ivory,110);
             Text(x,580,405,Tr(game.IrisHandoverCourierName)+"  •  "+game.irisHandoverAmount+" × "+Tr(Pack.Labels[game.irisHandoverItem]),15,Green,34,localize:false);
-            if(game.IrisHandoverCanFile&&Button(x,617,405,"File road handover",true,40,15))game.Tell(game.FileIrisHandover());
+            if(game.IrisHandoverCanFile&&JournalFileButton(x,"File road handover"))game.Tell(game.FileIrisHandover());
             if(game.IrisHandoverActive&&!game.IrisHandoverCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.IrisHandoverTracking,48,16))game.TrackIrisHandover();
         }
         void MaraFieldNotebook(float x)
@@ -562,7 +563,7 @@ namespace Greywood
             Text(x,432,410,game.MaraFieldObjective,17,Gold,35);
             Text(x,470,405,game.MaraFieldInstruction,16,Ivory,110);
             Text(x,580,405,Tr("Companion treated")+" • "+Tr(game.MaraFieldPatientName)+(game.maraFieldBleedingStopped?"  /  "+Tr("Bleeding stopped"):""),15,Green,34,localize:false);
-            if(game.MaraFieldCanFile&&Button(x,617,405,"File field aid",true,40,15))game.Tell(game.FileMaraField());
+            if(game.MaraFieldCanFile&&JournalFileButton(x,"File field aid"))game.Tell(game.FileMaraField());
             if(game.MaraFieldActive&&!game.MaraFieldCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MaraFieldTracking,48,16))game.TrackMaraField();
         }
         void MorganReadingNotebook(float x)
@@ -571,7 +572,7 @@ namespace Greywood
             Text(x,432,410,game.MorganReadingObjective,17,Gold,35);
             Text(x,470,405,game.MorganReadingInstruction,16,Ivory,110);
             Text(x,580,405,Tr("Shared book • actual reading break"),15,Green,28);
-            if(game.MorganReadingCanFile&&Button(x,617,405,"File library memory",true,40,15))game.Tell(game.FileMorganReading());
+            if(game.MorganReadingCanFile&&JournalFileButton(x,"File library memory"))game.Tell(game.FileMorganReading());
             if(game.MorganReadingActive&&!game.MorganReadingCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MorganReadingTracking,48,16))game.TrackMorganReading();
         }
         void IrisReturnNotebook(float x)
@@ -580,7 +581,7 @@ namespace Greywood
             Text(x,432,410,game.IrisReturnObjective,17,Gold,35);
             Text(x,470,405,game.IrisReturnInstruction,16,Ivory,110);
             Text(x,580,405,Tr(game.IrisReturnPlace)+" • "+Tr(game.IrisReturnItemName),15,Green,28,localize:false);
-            if(game.IrisReturnCanFile&&Button(x,617,405,"File round trip",true,40,15))game.Tell(game.FileIrisReturn());
+            if(game.IrisReturnCanFile&&JournalFileButton(x,"File round trip"))game.Tell(game.FileIrisReturn());
             if(game.IrisReturnActive&&!game.IrisReturnCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.IrisReturnTracking,48,16))game.TrackIrisReturn();
         }
         void MaraSupplyNotebook(float x)
@@ -589,7 +590,7 @@ namespace Greywood
             Text(x,432,410,game.MaraSupplyObjective,17,Gold,35);
             Text(x,470,405,game.MaraSupplyInstruction,16,Ivory,110);
             Text(x,580,405,Tr(game.MaraSupplyPlace)+" • "+game.MaraSupplyCourierName+" • "+game.maraSupplyAmount+" "+Tr("Bandage"),15,Green,28,localize:false);
-            if(game.MaraSupplyCanFile&&Button(x,617,405,"File medical delivery",true,40,15))game.Tell(game.FileMaraSupply());
+            if(game.MaraSupplyCanFile&&JournalFileButton(x,"File medical delivery"))game.Tell(game.FileMaraSupply());
             if(game.MaraSupplyActive&&!game.MaraSupplyCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MaraSupplyTracking,48,16))game.TrackMaraSupply();
         }
         void EliBackupNotebook(float x)
@@ -598,7 +599,7 @@ namespace Greywood
             Text(x,432,410,game.EliBackupObjective,17,Gold,35);
             Text(x,470,405,game.EliBackupInstruction,16,Ivory,110);
             Text(x,580,405,Tr(game.EliBackupPlace)+" • "+Tr(game.EliBackupVerified?"Local backup verified":"Paid fuel recorded"),15,Green,28,localize:false);
-            if(game.EliBackupCanFile&&Button(x,617,405,"File backup test",true,40,15))game.Tell(game.FileEliBackup());
+            if(game.EliBackupCanFile&&JournalFileButton(x,"File backup test"))game.Tell(game.FileEliBackup());
             if(game.EliBackupActive&&!game.EliBackupCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.EliBackupTracking,48,16))game.TrackEliBackup();
         }
         void MorganGardenNotebook(float x)
@@ -607,7 +608,7 @@ namespace Greywood
             Text(x,432,410,game.MorganGardenObjective,17,Gold,35);
             Text(x,470,405,game.MorganGardenInstruction,16,Ivory,110);
             Text(x,580,405,Tr(game.MorganGardenCropName)+" • "+game.morganGardenYield+" "+Tr("Food"),15,Green,28,localize:false);
-            if(game.MorganGardenCanFile&&Button(x,617,405,"File school garden",true,40,15))game.Tell(game.FileMorganGarden());
+            if(game.MorganGardenCanFile&&JournalFileButton(x,"File school garden"))game.Tell(game.FileMorganGarden());
             if(game.MorganGardenActive&&!game.MorganGardenCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MorganGardenTracking,48,16))game.TrackMorganGarden();
         }
         void NoaTraceNotebook(float x)
@@ -616,7 +617,7 @@ namespace Greywood
             Text(x,432,410,game.NoaTraceObjective,17,Gold,35);
             Text(x,470,405,game.NoaTraceInstruction,16,Ivory,110);
             Text(x,580,405,Tr(game.noaTraceFrost?"Frosted shoe impression":"Muddy shoe impression"),15,Green,28,localize:false);
-            if(game.NoaTraceCanFile&&Button(x,617,405,"File infected trace",true,40,15))game.Tell(game.FileNoaTrace());
+            if(game.NoaTraceCanFile&&JournalFileButton(x,"File infected trace"))game.Tell(game.FileNoaTrace());
             if(game.NoaTraceActive&&!game.NoaTraceCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.NoaTraceTracking,48,16))game.TrackNoaTrace();
         }
         void CalderRoadNotebook(float x)
@@ -625,7 +626,7 @@ namespace Greywood
             Text(x,432,410,game.CalderRoadObjective,17,Gold,35);
             Text(x,470,405,game.CalderRoadInstruction,16,Ivory,110);
             Text(x,580,405,Tr(game.CalderRoadDistrict)+" • "+Tr("Tank")+" "+game.calderRoadBefore+"% → "+game.calderRoadAfter+"%",15,Green,28,localize:false);
-            if(game.CalderRoadCanFile&&Button(x,617,405,"File road maintenance",true,40,15))game.Tell(game.FileCalderRoad());
+            if(game.CalderRoadCanFile&&JournalFileButton(x,"File road maintenance"))game.Tell(game.FileCalderRoad());
             if(game.CalderRoadActive&&!game.CalderRoadCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.CalderRoadTracking,48,16))game.TrackCalderRoad();
         }
         void CalderWeatherNotebook(float x)
@@ -634,7 +635,7 @@ namespace Greywood
             Text(x,432,410,game.CalderWeatherObjective,17,Gold,35);
             Text(x,470,405,game.CalderWeatherInstruction,16,Ivory,110);
             Text(x,580,405,Tr("Rain damage repaired")+"  "+game.calderWeatherRepairedDamage.ToString("0.0")+" HP",15,Green,28,localize:false);
-            if(game.CalderWeatherCanFile&&Button(x,617,405,"File storm maintenance",true,40,15))game.Tell(game.FileCalderWeather());
+            if(game.CalderWeatherCanFile&&JournalFileButton(x,"File storm maintenance"))game.Tell(game.FileCalderWeather());
             if(game.CalderWeatherActive&&!game.CalderWeatherCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.CalderWeatherTracking,48,16))game.TrackCalderWeather();
         }
         void EliGridNotebook(float x)
@@ -643,7 +644,7 @@ namespace Greywood
             Text(x,432,410,game.EliGridObjective,17,Gold,35);
             Text(x,470,405,game.EliGridInstruction,16,Ivory,110);
             Text(x,580,405,Tr("Outage recorded")+" • "+Tr(game.EliGridNeighborhood(game.eliGridOutagePanel))+(game.EliGridReady?"  /  "+Tr("Live reading")+" • "+Tr(game.EliGridNeighborhood(game.eliGridLivePanel)):""),14,Green,34,localize:false);
-            if(game.EliGridCanFile&&Button(x,617,405,"File feeder comparison",true,40,15))game.Tell(game.FileEliGrid());
+            if(game.EliGridCanFile&&JournalFileButton(x,"File feeder comparison"))game.Tell(game.FileEliGrid());
             if(game.EliGridActive&&!game.EliGridCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.EliGridTracking,48,16))game.TrackEliGrid();
         }
         void NoaWildNotebook(float x)
@@ -652,7 +653,7 @@ namespace Greywood
             Text(x,432,410,game.NoaWildObjective,17,Gold,35);
             Text(x,470,405,game.NoaWildInstruction,16,Ivory,110);
             Text(x,580,405,Tr("Distinct physical observations")+"  "+game.NoaWildObservations+" / 2",15,Green,28,localize:false);
-            if(game.NoaWildCanFile&&Button(x,617,405,"File wildlife record",true,40,15))game.Tell(game.FileNoaWild());
+            if(game.NoaWildCanFile&&JournalFileButton(x,"File wildlife record"))game.Tell(game.FileNoaWild());
             if(game.NoaWildActive&&!game.NoaWildCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.NoaWildTracking,48,16))game.TrackNoaWild();
         }
         void NoaWinterNotebook(float x)
@@ -661,7 +662,7 @@ namespace Greywood
             Text(x,432,410,game.NoaWinterObjective,17,Gold,35);
             Text(x,470,405,game.NoaWinterInstruction,16,Ivory,110);
             if(game.noaWinterPreparedAt>0)Text(x,580,405,Tr("Frost trail checks")+"  "+game.NoaWinterChecks+" / "+Expedition.NoaWinterPosts.Length,15,Green,28,localize:false);
-            if(game.NoaWinterCanFile&&Button(x,617,405,"File winter survey",true,40,15))game.Tell(game.FileNoaWinter());
+            if(game.NoaWinterCanFile&&JournalFileButton(x,"File winter survey"))game.Tell(game.FileNoaWinter());
             if(game.NoaWinterActive&&!game.NoaWinterCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.NoaWinterTracking,48,16))game.TrackNoaWinter();
         }
         void HenReportNotebook(float x)
@@ -700,16 +701,16 @@ namespace Greywood
         {
             Text(x,402,410,"MARCUS'S WATCH REPORT",18,Gold,28);
             Text(x,432,410,game.MarcusWatchActive?game.MarcusWatchObjective:game.MarcusWatchLabel,17,Gold,35);
-            Text(x,470,405,game.MarcusWatchInstruction,16,Ivory,126);
+            Text(x,470,405,game.MarcusWatchInstruction,16,Ivory,114);
             if(game.marcusWatchCount>0)
-                Text(x,588,405,Tr("Initial sightings")+" "+game.marcusWatchCount+
-                    (game.marcusWatchSurveyCount>=0?" • "+Tr("Last survey")+" "+game.marcusWatchSurveyCount:""),15,Green,30,localize:false);
+                Text(x,585,405,Tr("Initial sightings")+" "+game.marcusWatchCount+
+                    (game.marcusWatchSurveyCount>=0?" • "+Tr("Last survey")+" "+game.marcusWatchSurveyCount:""),15,Green,29,localize:false);
             if(game.MarcusWatchActive)
             {
-                if(game.MarcusSurveyReady&&Button(x,618,198,"Survey the sighting",true,33,14))game.Tell(game.SurveyMarcusWatch());
-                if(game.MarcusWatchReady&&Button(x+211,618,198,game.marcusWatchSurveyCount>0?"File caution report":"File none seen report",true,33,14))game.Tell(game.FileMarcusWatch(game.marcusWatchSurveyCount>0));
-                if(Button(x,653,198,"Track",game.tracking==Expedition.MarcusWatchTracking,48,16))game.TrackMarcusWatch();
-                if(game.marcusWatchSurveyCount>=0&&Button(x+211,653,198,"Track sighting",false,48,15))game.TrackMarcusSighting();
+                if(game.MarcusSurveyReady&&Button(x,FieldJournalLayout.FullActionTop,131,"Survey the sighting",true,FieldJournalLayout.FullActionHeight,14))game.Tell(game.SurveyMarcusWatch());
+                if(game.MarcusWatchReady&&Button(x+137,FieldJournalLayout.FullActionTop,131,game.marcusWatchSurveyCount>0?"File caution report":"File none seen report",true,FieldJournalLayout.FullActionHeight,14))game.Tell(game.FileMarcusWatch(game.marcusWatchSurveyCount>0));
+                if(Button(x,FieldJournalLayout.FooterTop,198,"Track",game.tracking==Expedition.MarcusWatchTracking,48,16))game.TrackMarcusWatch();
+                if(game.marcusWatchSurveyCount>=0&&Button(x+274,FieldJournalLayout.FullActionTop,131,"Track sighting",false,FieldJournalLayout.FullActionHeight,14))game.TrackMarcusSighting();
                 if(game.noticeTime>0)Text(x,702,405,Message(game.notice),13,Green,20);
             }
         }

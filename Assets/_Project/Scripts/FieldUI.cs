@@ -55,24 +55,98 @@ namespace Greywood
         {
             var old=GUI.color;GUI.color=old*color;GUI.DrawTexture(rect,disc);GUI.color=old;
         }
+        // All text and buttons share the same measured fit. Protect both
+        // axes; a wide or multiline translation must not spill into adjacent
+        // controls. Cache by actual font, label and allotted geometry.
+        readonly struct LabelFit
+        {
+            public readonly string Value;
+            public readonly int Size;
+            public readonly bool Wrap,Shortened;
+            public LabelFit(string value,int size,bool wrap,bool shortened=false)
+            {Value=value;Size=size;Wrap=wrap;Shortened=shortened;}
+        }
+        readonly System.Collections.Generic.Dictionary<(string,int,float,float,int),LabelFit> labelFitCache=new();
+        string overflowHint;
+        Vector2 overflowMouseScreen;
+        bool FitsLabel(string value,int size,bool wrap,float width,float height)
+        {
+            if(width<=0||height<=0)return false;
+            label.fontSize=size;label.wordWrap=wrap;
+            var content=new GUIContent(value);
+            if(!wrap)
+            {
+                var measured=label.CalcSize(content);
+                return measured.x<=width+.01f&&measured.y<=height+.01f;
+            }
+            label.CalcMinMaxWidth(content,out float minWidth,out _);
+            return minWidth<=width+.01f&&label.CalcHeight(content,width)<=height+.01f;
+        }
+        LabelFit FitLabel(string text,int requested,float width,float height)
+        {
+            requested=Mathf.Max(9,requested);int floor=Mathf.Min(11,requested);
+            var key=(text,requested,width,height,label.font?label.font.GetInstanceID():0);
+            if(labelFitCache.TryGetValue(key,out var cached))return cached;
+            LabelFit fit=default;bool found=false,multiline=text.Contains("\n");
+            for(int size=requested;size>=floor;size--)
+            {
+                if(FitsLabel(text,size,false,width,height)){fit=new LabelFit(text,size,false);found=true;break;}
+                label.fontSize=size;label.wordWrap=false;
+                float lineHeight=label.CalcSize(new GUIContent("Ắy")).y;
+                if((multiline||height>=lineHeight*1.8f)&&FitsLabel(text,size,true,width,height))
+                {fit=new LabelFit(text,size,true);found=true;break;}
+            }
+            if(!found)
+            {
+                // Ellipsize only as a last resort, at a whole Unicode text
+                // element boundary so Vietnamese diacritics and emoji survive.
+                label.fontSize=floor;label.wordWrap=false;
+                bool wrap=multiline||height>=label.CalcSize(new GUIContent("Ắy")).y*1.8f;
+                var starts=System.Globalization.StringInfo.ParseCombiningCharacters(text);
+                int low=0,high=starts.Length,best=-1;string bestText="";
+                while(low<=high)
+                {
+                    int n=(low+high)/2,end=n==starts.Length?text.Length:starts[n];
+                    string candidate=text.Substring(0,end).TrimEnd()+"…";
+                    if(FitsLabel(candidate,floor,wrap,width,height)){best=n;bestText=candidate;low=n+1;}
+                    else high=n-1;
+                }
+                fit=new LabelFit(best<0?"":bestText,floor,wrap,true);
+            }
+            if(labelFitCache.Count>=1024)labelFitCache.Clear();
+            labelFitCache[key]=fit;return fit;
+        }
+        void DrawFittedLabel(Rect rect,LabelFit fit,int color,TextAnchor anchor)
+        {
+            label.fontSize=fit.Size;label.alignment=anchor;label.wordWrap=fit.Wrap;label.clipping=TextClipping.Clip;
+            label.normal.textColor=prefs.contrast&&color==Ivory?Color.white:Tint(color);
+            GUI.Label(rect,new GUIContent(fit.Value),label);
+        }
         void Text(float x,float y,float width,string text,int size=18,int color=Ivory,float height=32,TextAnchor anchor=TextAnchor.MiddleLeft,bool localize=true)
         {
-            if(Event.current.type!=EventType.Repaint || string.IsNullOrEmpty(text))return;
+            if(Event.current.type!=EventType.Repaint||string.IsNullOrEmpty(text)||width<=0||height<=0)return;
             if(localize)text=Tr(text);
-            label.fontSize=Mathf.RoundToInt(size*prefs.type);label.alignment=anchor;
-            label.normal.textColor=prefs.contrast && color==Ivory?Color.white:Tint(color);
-            label.wordWrap=false;
-            var value=new GUIContent(text);
-            float len=label.CalcSize(value).x;
-            if(len>width) {
-                if(height>=size*2.55f && size<=22 && !text.Contains("\n"))
-                {
-                    label.wordWrap=true;
-                    while(label.fontSize>11 && label.CalcHeight(value,width)>height)label.fontSize--;
-                }
-                else label.fontSize=Mathf.Max(11,Mathf.FloorToInt(label.fontSize*width/len));
+            var rect=new Rect(x,y,width,height);
+            var fit=FitLabel(text,Mathf.RoundToInt(size*Mathf.Clamp(prefs.type,.9f,1.18f)),width,height);
+            DrawFittedLabel(rect,fit,color,anchor);
+            if(fit.Shortened&&!Mobile&&rect.Contains(Event.current.mousePosition))
+            {
+                overflowHint=text;overflowMouseScreen=GUIUtility.GUIToScreenPoint(Event.current.mousePosition);
             }
-            GUI.Label(new Rect(x,y,width,height),value,label);
+        }
+        void DrawOverflowHint(Matrix4x4 baseMatrix)
+        {
+            if(Event.current.type!=EventType.Repaint||string.IsNullOrEmpty(overflowHint))return;
+            GUI.matrix=baseMatrix;GUI.color=Color.white;
+            var cursor=GUIUtility.ScreenToGUIPoint(overflowMouseScreen);
+            float width=Mathf.Min(650,w-32);
+            label.fontSize=16;label.wordWrap=true;
+            float height=Mathf.Clamp(label.CalcHeight(new GUIContent(overflowHint),width-24)+20,40,270);
+            float x=Mathf.Clamp(cursor.x+13,10,w-width-10),y=Mathf.Clamp(cursor.y+18,10,800-height-10);
+            Panel(new Rect(x,y,width,height),ink);
+            Panel(new Rect(x,y,width,2),Tint(Gold));
+            var fit=FitLabel(overflowHint,16,width-24,height-18);
+            DrawFittedLabel(new Rect(x+12,y+8,width-24,height-18),fit,Ivory,TextAnchor.UpperLeft);
         }
         bool Button(float x,float y,float width,string text,bool primary=false,float height=48,int size=17)
         {
@@ -96,6 +170,12 @@ namespace Greywood
             entry.font=prefs.vi && vietnameseFont?vietnameseFont:GUI.skin.textField.font;
             Measure();
             GUI.matrix=Matrix4x4.TRS(new Vector3(inset,topInset,0),Quaternion.identity,new Vector3(scale,scale,1));
+            var baseMatrix=GUI.matrix;overflowHint=null;
+            try { DrawUi(); }
+            finally { DrawOverflowHint(baseMatrix); }
+        }
+        void DrawUi()
+        {
             if(mode==ScreenMode.Vehicle){RoadPanel();return;}
             if(mode==ScreenMode.Play)
             {
