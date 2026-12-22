@@ -533,6 +533,11 @@ namespace Greywood
             ["Red ring / target     Green / shelter"]="Vòng đỏ / mục tiêu     Xanh / nơi trú ẩn",
             ["Reduce bite damage."]="Giảm sát thương khi bị cắn.",
             ["Reduce motion"]="Giảm chuyển động",
+            ["Gore detail"]="Mức độ hình ảnh máu me",
+            ["Limited"]="Hạn chế",
+            ["Gore off"]="Tắt",
+            ["Gore full"]="Đầy đủ",
+
             ["Reduces sprint fatigue."]="Giảm mệt mỏi khi chạy.",
             ["Refrigerator"]="Tủ lạnh",
             ["Refuel"]="Đổ nhiên liệu",

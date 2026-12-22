@@ -47,6 +47,7 @@ namespace Greywood
             if(gap>limit)return;
             if(passageNoise&&struckPassage?.id==e.breachTarget&&e.breachInterest>0)return;
             e.breachTarget=0;e.breachInterest=0;
+            e.EndFeeding();
             QueueHeardStair(e,x,z,radius);
             if(!e.FieldSearch)
             {

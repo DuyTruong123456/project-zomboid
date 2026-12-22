@@ -412,6 +412,7 @@ namespace Greywood
         {
             AppliedPosture=default;
             AppliedShelterPose=default;ResidentWashingPose=false;
+            AppliedFeedingPose=false;
             if(!root.gameObject.activeSelf){root.gameObject.SetActive(true);foreach(var p in pieces)if(p && !p.transform.parent)p.SetActive(true);}
             if(hikerDressing)hikerDressing.gameObject.SetActive(npc!=null&&npc.id==HikerRescue.Index&&npc.aided);
             if(fieldDressing)fieldDressing.gameObject.SetActive(npc!=null&&npc.woundDressing>0);
@@ -453,7 +454,8 @@ namespace Greywood
             float k=1-Mathf.Exp(-13*dt);
             moving=Mathf.Lerp(moving,speed>.09f?1:0,k);
             running=Mathf.Lerp(running,speed>3.4f?1:0,k);
-            duck=Mathf.MoveTowards(duck,crouch?1:0,dt*5);
+            bool feedingPose=infected!=null&&infected.Feeding&&!dead&&hit<=0&&speed<.16f;
+            duck=Mathf.MoveTowards(duck,crouch||feedingPose?1:0,dt*5);
             fall=infected!=null && infected.Hidden?1:grounded?Mathf.MoveTowards(fall,1,dt*10):dead?Mathf.MoveTowards(fall,1,dt*1.58f):Mathf.MoveTowards(fall,0,dt*2.4f);
             flinch=Mathf.MoveTowards(flinch,Mathf.Clamp01(hit*3.2f),dt*12);
             elapsed+=dt*(1-fall);
@@ -506,6 +508,13 @@ namespace Greywood
                 Pitch(spine,(crawl?28:kind==2?-22:kind==3?-14:-19)*collapse);
                 Pitch(head,collapse*(crawl?36:10));
                 if(!crawl) { Pitch(spine,-curl*12); Pitch(head,-(kind==2?26:14)*(1-collapse)); }
+                if(feedingPose)
+                {
+                    // A planted, asymmetric crouch using the actual skeleton,
+                    // with no extra lunge, collision, or model state change.
+                    float lean=36+duck*24+3*Mathf.Sin(elapsed*4.1f);
+                    Pitch(spine,lean);Pitch(head,33+6*Mathf.Sin(elapsed*4.1f));
+                }
                 if(!dead && infected!=null && infected.Calling)
                 {
                     float cry=Mathf.Sin(Mathf.PI*Mathf.Clamp01((12-infected.callDelay)/.6f));
@@ -539,7 +548,7 @@ namespace Greywood
             // Stable individual upper-body presentation, independent of the
             // actual locomotion clip, attack logic, foot contact and AI. Fade
             // completely for real injury, attacks, recoil or ground poses.
-            if(infected!=null&&!dead&&!crawl&&!grounded&&InfectedPostureAppearance.Eligible(kind,infected.id,infected.variant,infected.armored,infected.firefighter,infected.injury!=Affliction.Normal))
+            if(infected!=null&&!dead&&!crawl&&!grounded&&!feedingPose&&InfectedPostureAppearance.Eligible(kind,infected.id,infected.variant,infected.armored,infected.firefighter,infected.injury!=Affliction.Normal))
             {
                 float weight=(1-collapse)*(1-lunge)*(1-pain);
                 AppliedPosture=InfectedPostureAppearance.Pose(infected.id,phase,moving,weight);
@@ -620,7 +629,17 @@ namespace Greywood
                     if(zone==ZoneHit.Arm)arms[1].Rotate(forward,impulse*49,Space.World);
                     if(zone==ZoneHit.Torso)Pitch(spine,-impulse*18);
                 }
-                if(crawl || collapse>0 || lunge>0)
+                if(feedingPose)
+                {
+                    AppliedFeedingPose=true;
+                    for(int i=0;i<2;i++)
+                    {
+                        float side=i*2-1;
+                        var palm=pos+forward*(.58f+.10f*side*Mathf.Sin(elapsed*4.1f))+root.right*(side*.18f)+Vector3.up*.18f;
+                        Reach(i,palm,root.right*side*.72f+Vector3.up*.14f);
+                    }
+                }
+                if(!feedingPose&&(crawl || collapse>0 || lunge>0))
                 {
                     for(int i=0;i<2;i++)
                     {

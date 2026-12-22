@@ -223,6 +223,8 @@ namespace Greywood
             foreach(var e in enemies)
             {
                 FreezeBabyInfected(e);
+                e.feedingRetry=Math.Max(0,e.feedingRetry-dt);
+                if(!CanFeed(e))e.EndFeeding();
                 if(e.stair.Active)continue;
                 if(e.struck>0 && e.level==level)Knockback(e,dt);
                 float range=Range(e.x,e.z);
@@ -318,6 +320,7 @@ namespace Greywood
                     }
                 }
                 if(e.intent==Intent.Idle)NoticeBloodTrace(e,dt);
+                if(TickAftermathFeeding(e,dt))continue;
                 if(e.intent==Intent.Idle || e.intent==Intent.Roam)KeepProcession(e);
                 if(e.intent==Intent.Idle)RainbreakShelter(e);
                 if(e.intent==Intent.Idle && e.id>=1000 && e.id<2000)
