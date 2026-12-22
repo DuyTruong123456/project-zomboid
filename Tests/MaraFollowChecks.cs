@@ -44,6 +44,11 @@ public static class MaraFollowChecks
         var note=g.ByKey(Parcel.Mercy).Find(Fixture.Note);At(g,note.X+.65f,note.Z);int points=g.MissionSkillPoints;
         Need(g.FileMaraFollow()=="Follow-up round filed"&&g.MissionSkillPoints==points&&g.tracking==0,"historical report no bonus");
         g.RestoreMaraFollow();Need(g.maraFollowStatus==Expedition.MaraFollowFiled&&g.FileMaraFollow()=="Follow-up round already filed","durable completed report");
+        MaraFieldChecks.Observe(g);At(g,note.X+.65f,note.Z);points=g.MissionSkillPoints;
+        Need(g.MaraFieldCanFile&&g.FileMaraField()=="Field aid report filed"&&g.MissionSkillPoints==points&&g.tracking==0,"actual fourth local record, no bonus");
+        g.RestoreMaraField();Need(g.MaraFieldDiscovered&&!g.MaraFieldActive&&g.FileMaraField()=="Field aid report already filed","actual durable fourth");
+        Console.WriteLine("Mara away from the ward: actual companion contact injury, paid local bandage and historical Mercy filing passed");
+
         g=Setup(out p,out m,out s);Injure(g,p);g.locker.Add(Item.Bandage);g.camp.water=1;At(g,100,100);g.Advance(20);
         Need(p.bleedRate==0&&g.maraFollowTreatedAt==0,"normal remote care succeeds but was not witnessed");
         Console.WriteLine("Mara follow-up round: physical staffed registration, actual local finite bandage/clean water and resident injury improvement, normal remote care excluded, elapsed safe reassessment and history passed");

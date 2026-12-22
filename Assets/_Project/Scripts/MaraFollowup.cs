@@ -143,5 +143,77 @@ namespace Greywood
             if(maraFollowStatus!=MaraFollowFiled)maraFollowFiledAt=0;
             if(!MaraFollowActive&&tracking==MaraFollowTracking)tracking=0;
         }
+
+        // Fourth original story is a field-response receipt, not another
+        // make-believe patient or another free source of supplies.
+        public const int MaraFieldTracking=42;
+        public int maraFieldPatient=-1,maraFieldItem=-1;
+        public bool maraFieldBleedingStopped;
+        public float maraFieldAt,maraFieldFiledAt,maraFieldX,maraFieldZ;
+        bool MaraFieldEligible=>MaraFollowEligible&&maraFollowStatus==MaraFollowFiled;
+        public bool MaraFieldDiscovered=>MaraFieldEligible&&maraFieldAt>0;
+        public bool MaraFieldActive=>MaraFieldDiscovered&&maraFieldFiledAt<=0;
+        public bool MaraFieldCanFile=>MaraFieldActive&&MaraFollowAdmissionNear(MaraFollowAdmissions);
+        public int MaraFieldRow=>MorganReadingRow+(MorganReadingDiscovered?1:0);
+        public string MaraFieldPatientName=>maraFieldPatient>=0&&maraFieldPatient<camp.people.Count?camp.people[maraFieldPatient].Name:"";
+        public string MaraFieldLabel=>maraFieldFiledAt>0?"Field aid report filed":"RETURN";
+        public string MaraFieldObjective=>MaraFieldActive?"File the field-aid receipt at Mercy admissions":MaraFieldLabel;
+        public string MaraFieldInstruction=>maraFieldFiledAt>0?
+            "Mara recorded one genuine roadside treatment. The companion's later condition can change, but the paid care is part of the county's history.":
+            "Outside the safety of the settlement, Mara used real medical supplies to help an injured companion in person. Return to Mercy admissions to record the actual field treatment.";
+        void ObserveMaraFieldCare(Resident p,Item item,float oldHealth,float oldWound,float oldBleed)
+        {
+            if(!MaraFieldEligible||MaraFieldDiscovered||p==null||!p.team||p.hp<=0||level!=0||inside!=null||AtCamp||
+                Combat||LocalCampDanger(4)||driver!=0||boarding!=0||p.level!=level||Range(p.x,p.z)>=3||!Clear(X,Z,p.x,p.z)||
+                item is not (Item.Bandage or Item.Antiseptic or Item.Kit)||!(p.hp>oldHealth||p.woundSeverity<oldWound||p.bleedRate<oldBleed))return;
+            maraFieldPatient=p.id;maraFieldItem=(int)item;maraFieldBleedingStopped=oldBleed>0&&p.bleedRate==0;
+            maraFieldX=X;maraFieldZ=Z;maraFieldAt=MealNow;LogEntry("Mara treated a real wounded companion in the field");
+        }
+        public bool TrackMaraField()
+        {
+            if(!MaraFieldActive)return false;tracking=MaraFieldTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool MaraFieldDestination(out float x,out float z)
+        {
+            x=z=0;if(!MaraFieldActive)return false;
+            var o=level!=0?ByKey(level)?.Find(Fixture.Stairs):MaraFollowAdmissions;
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileMaraField()
+        {
+            if(maraFieldFiledAt>0)return "Field aid report already filed";
+            if(!MaraFieldCanFile)return "Return safely to Mercy admissions";
+            maraFieldFiledAt=MealNow;if(tracking==MaraFieldTracking)tracking=0;LogEntry(MaraFieldLabel);return MaraFieldLabel;
+        }
+        public void RestoreMaraField()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            if(!MaraFieldEligible||!Stamp(maraFieldAt)||maraFieldAt<maraFollowFiledAt||maraFieldPatient<0||maraFieldPatient>=camp.people.Count||
+                maraFieldItem!=(int)Item.Bandage&&maraFieldItem!=(int)Item.Antiseptic&&maraFieldItem!=(int)Item.Kit||
+                !(Math.Abs(maraFieldX)<=County.Edge&&Math.Abs(maraFieldZ)<=County.Edge))
+            {maraFieldAt=maraFieldX=maraFieldZ=0;maraFieldPatient=maraFieldItem=-1;maraFieldBleedingStopped=false;}
+            if(maraFieldAt<=0||!Stamp(maraFieldFiledAt)||maraFieldFiledAt<maraFieldAt)maraFieldFiledAt=0;
+            if(!MaraFieldActive&&tracking==MaraFieldTracking)tracking=0;
+        }
+    }
+    public static class MaraFieldChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Mara field: "+why);}
+        static void At(Expedition g,float x,float z){g.level=0;g.climb=0;g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Progress();}
+        public static void Observe(Expedition g)
+        {
+            Need(g.maraFollowStatus==Expedition.MaraFollowFiled&&!g.MaraFieldDiscovered,"fourth hidden before actual field care");
+            var patient=g.camp.people[g.maraFollowPatient];g.selectedCamp=0;g.scares=false;
+            g.health=100;g.hunger=g.thirst=g.fatigue=0;g.Energy=1;
+            At(g,8,20);patient.hp=100;patient.team=true;patient.order=Order.Stay;patient.level=0;patient.x=8;patient.z=24;
+            g.obstacles.Clear();g.enemies.Add(new Infected(999,8,24.6f){brute=true});g.Think(.05f,false);
+            Need(patient.hp<100&&patient.bleedRate>0&&!g.MaraFieldDiscovered,"actual hostile contact wounds existing companion without quest credit");
+            At(g,8.7f,24);g.bag.Add(Item.Bandage);int bandages=g.bag.Count(Item.Bandage);
+            Need(g.inside==null&&!g.AtCamp&&g.Range(patient.x,patient.z)<3&&g.Clear(g.X,g.Z,patient.x,patient.z),"actual nearby safe outdoor treatment point");
+            g.Supply(patient,Item.Bandage);
+            Need(g.bag.Count(Item.Bandage)==bandages-1&&patient.bleedRate==0,"actual finite paid field treatment and bleeding stopped");
+            Need(g.MaraFieldActive&&g.maraFieldPatient==patient.id&&g.maraFieldBleedingStopped&&g.TrackMaraField(),"actual nearby treatment triggers historical field receipt");
+            Need(ObjectiveInbox.Build(g).Exists(row=>row.Kind==ObjectiveInboxKind.MaraField&&row.Tracked&&row.Selection==g.MaraFieldRow)&&g.FileMaraField()=="Return safely to Mercy admissions","real tracked and no remote filing");
+        }
     }
 }

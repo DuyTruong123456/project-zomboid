@@ -2,6 +2,13 @@ using Greywood;
 using NUnit.Framework;
 public sealed class MaraFollowTests
 {
+    [Test] public void FourthFieldAidReceiptRejectsLegacyAndLocalizes()
+    {
+        var old=new Expedition{tracking=Expedition.MaraFieldTracking,maraFieldAt=400,maraFieldPatient=0,maraFieldItem=(int)Item.Bandage};
+        old.RestoreMaraField();Assert.False(old.MaraFieldDiscovered);Assert.Zero(old.tracking);Assert.False(old.TrackMaraField());
+        foreach(string k in new[]{"Away from the ward","Field aid report filed","Companion treated","Bleeding stopped","File field aid"})
+        {Assert.AreEqual(k,FieldLocalization.Translate(k,false));Assert.AreNotEqual(k,FieldLocalization.Translate(k,true));}
+    }
     [Test] public void ActualFirstAndSecondReportsThenSafeThirdAdmission()
     {
         var g=MaraLivingWardModelTests.Prepare();MaraLivingWardModelTests.Batch(g);MaraLivingWardModelTests.NearStation(g);

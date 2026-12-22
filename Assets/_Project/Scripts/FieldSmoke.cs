@@ -1391,6 +1391,16 @@ namespace Greywood
                     Require(g.FileMaraFollow()=="Follow-up round filed"&&g.MissionSkillPoints==points,"historical result, no reward");
                     yield return Capture("MaraFollowupHistorical",.12f);Require(SaveSlots.Write(path,g),"actual final save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.FileMaraFollow()=="Follow-up round already filed","actual terminal history restore");
+                    MaraFieldChecks.Observe(g);Require(g.MaraFieldActive&&g.maraFieldBleedingStopped,"actual fourth story from local paid field treatment");
+                    Show(ScreenMode.Play);zoom=3.45f;Present();yield return Capture("MaraFourthFieldTreatedCompanion",.12f);
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.MaraFieldRow,"actual fourth Chronicle revealed by care");
+                    prefs.vi=false;yield return Capture("MaraFourthFieldAidEN",.12f);prefs.vi=true;yield return Capture("MaraFourthFieldAidVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fourth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MaraFieldActive&&copy.maraFieldBleedingStopped&&copy.tracking==Expedition.MaraFieldTracking,"actual field aid receipt persisted");
+                    At(admissions.X+.65f,admissions.Z);Require(g.MaraFieldCanFile&&g.FileMaraField()=="Field aid report filed","actual fourth local Mercy filing");
+                    yield return Capture("MaraFourthFieldAidFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.MaraFieldDiscovered&&!copy.MaraFieldActive&&copy.FileMaraField()=="Field aid report already filed","actual durable fourth report");
+
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Mara follow-up smoke PASS: actual Living Ward report then third, real staffed local infirmary, resident injury and paid physical treatment, safe delayed followup, bilingual history and saves");inRun=false;Application.Quit();yield break;
             }

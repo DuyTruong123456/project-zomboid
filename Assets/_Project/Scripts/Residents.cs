@@ -130,7 +130,10 @@ namespace Greywood
             RelationshipPaidSupply(p,item,oldHunger,oldThirst,oldHealth,oldWound,oldBleed);
             ObserveMaraWardTreatment(p,item,oldHealth,oldWound,oldBleed);
             if(handsOnCare&&(p.hp>oldHealth||p.woundSeverity<oldWound||p.bleedRate<oldBleed))
+            {
                 GainSkill(PlayerSkill.Care,1);
+                ObserveMaraFieldCare(p,item,oldHealth,oldWound,oldBleed);
+            }
             return p.Name+" • "+Pack.Labels[(int)item];
         }
         void Walk(Resident p,float a,float b,float dt,float stop,bool formation=false)
