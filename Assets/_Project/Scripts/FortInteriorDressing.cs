@@ -79,7 +79,7 @@ namespace Greywood
         }
         public static Transform Attach(Fitting o,Transform furniture,Func<string,Transform> create)
             =>AttachPlan(o,furniture,create,Plan(o),RootName);
-        public static Transform AttachPlan(Fitting o,Transform furniture,Func<string,Transform> create,Detail[] specs,string rootName)
+        public static Transform AttachPlan(Fitting o,Transform furniture,Func<string,Transform> create,Detail[] specs,string rootName,float? supportY=null)
         {
             if(specs.Length==0||!furniture||!RelativeBounds(furniture,furniture,out var face))return null;
             var root=new GameObject(rootName).transform;root.SetParent(furniture,false);
@@ -92,7 +92,7 @@ namespace Greywood
                 {Dispose(item);continue;}
                 item.localScale=new Vector3(spec.size.x/original.size.x,spec.size.y/original.size.y,spec.size.z/original.size.z);
                 if(!RelativeBounds(root,item,out var fitted)){Dispose(item);continue;}
-                var at=new Vector3(face.center.x+face.size.x*spec.x,SupportHeight(o,face),face.center.z+face.size.z*spec.z);
+                var at=new Vector3(face.center.x+face.size.x*spec.x,supportY??SupportHeight(o,face),face.center.z+face.size.z*spec.z);
                 item.localPosition+=at-new Vector3(fitted.center.x,fitted.min.y,fitted.center.z);
                 // Never add live colliders. Disable imported ones before
                 // exposing this render-only detail to the active scene.

@@ -138,7 +138,7 @@ namespace Greywood
         [NonSerialized] public float scareTime;
         public bool RestoreCounty()
         {
-            if(!ValidFieldArsenal())return false;
+            if(!ValidFieldArsenal()||!RestoreResidentialIdentity())return false;
             if(!(cordonDose>=0 && cordonDose<=100 && cordonFilterWear>=0 && cordonFilterWear<1.001f))return false;
             if(enemies==null || enemies.Exists(e=>e==null || (uint)e.zooAnimal>7 || (uint)e.missing>31 || e.hp>0 && (e.missing&16)!=0))return false;
             if(camp?.people?.Count is 4 or 7 or 8 or 9)

@@ -3947,7 +3947,74 @@ namespace Greywood
                 Require(ResidentialFloorWear.Exposed(chair)&&trace.shadow.gameObject.activeSelf&&trace.shadow.position==at&&house.items.Count==objects&&g.drops.Count==drop,"actual moved chair exposes dust without fake item");yield return Capture("ResidentialChairMoved",.12f);
                 g.X=g.CameraX=chair.X+1;g.Z=g.CameraZ=chair.Z;g.Refresh(true);g.Act(chair,"Dismantle");Present();yield return null;
                 Require(chair.state.removed&&trace.shadow.gameObject.activeSelf&&trace.shadow.position==at,"actual dismantling retains historical floor wear");yield return Capture("ResidentialChairDismantled",.12f);
-                Debug.Log("Residential floor wear smoke PASS: actual occupied footprint, real move and dismantle, no invented objects");inRun=false;RequestOrderlyExit();yield break;
+                // Actual versioned new-game homes, varied floors and
+                // physically supported domestic detail; legacy above remains
+                // exactly the existing move/dismantle scenario.
+                var upgraded=new Expedition{scares=false,silence=999,minutes=800};
+                Require(upgraded.EnableResidentialIdentity(),"actual new-version layout opt-in");
+                upgraded.enemies.Clear();bool originalEconomy=economy;economy=false;Enter(upgraded);
+                bool oldLanguage=prefs.vi;int examples=0;
+                foreach(var id in new[]{23,21,46,19,172,593})
+                {
+                    var h=upgraded.ByKey(id);Require(h!=null&&h.residentialLayout==ResidentialIdentity.Version,"real versioned parcel "+id);
+                    var front=h.Find(Fixture.Table)??h.Find(Fixture.Desk)??h.Find(Fixture.Sofa);
+                    bool foundApproach=false;float px=0,pz=0;
+                    for(int n=0;n<3&&!foundApproach;n++)for(int k=0;k<24;k++)
+                    {
+                        float a=(float)(k*System.Math.PI/12),r=1.2f+n*.27f;
+                        px=front.X+Mathf.Cos(a)*r;pz=front.Z+Mathf.Sin(a)*r;
+                        if(h.Room(px,pz)==0&&ResidentialIdentity.Free(h,px,pz)&&h.Sight(px,pz,front.X,front.Z)){foundApproach=true;break;}
+                    }
+                    Require(foundApproach,"actual unobstructed front room approach "+id);
+                    upgraded.level=h.Level;upgraded.X=upgraded.CameraX=px;upgraded.Z=upgraded.CameraZ=pz;
+                    upgraded.Refresh(true);upgraded.Travel(0);upgraded.Plant();zoom=3.6f;upgraded.noticeTime=upgraded.eventTime=0;
+                    prefs.vi=examples%2!=0;
+                    if(examples>=4)
+                    {
+                        bool rain=false;
+                        for(int day=1;day<11&&!rain;day++)for(int minute=1170;minute<1440;minute+=30)
+                            if(WeatherCalendar.Raining(day,minute,upgraded.CalendarOffset))
+                            {upgraded.day=day;upgraded.minutes=minute;rain=true;break;}
+                        Require(upgraded.Raining&&upgraded.Night,"actual dark/rain county weather");
+                    }
+                    Present();yield return null;
+                    int key=h.below?.id??h.id;
+                    Require(chunks.TryGetValue(key,out var room)&&room.parcel==h&&room.residenceInterior&&room.residenceInterior.gameObject.activeSelf&&
+                        room.residenceFloorMeshes.Count>=2,"actual streamed residential floor and room mesh "+id);
+                    var renderers=room.residenceInterior.GetComponentsInChildren<MeshRenderer>();
+                    var names=new System.Collections.Generic.HashSet<string>();
+                    foreach(var r in renderers)names.Add(r.sharedMaterial.name);
+                    Require(names.Count>=2&&room.residenceInterior.GetComponentsInChildren<Collider>(true).Length==0,
+                        "actual distinct textured floors, no false physical surfaces "+id);
+                    Require(room.props.Exists(p=>p.residentialDressing&&p.residentialDressing.GetComponentsInChildren<Collider>(true).Length==0),
+                        "actual supported cosmetic household effects "+id);
+                    if(h.below!=null)
+                    {
+                        // The upper finish mesh must not occupy the walkable
+                        // opening shared with the actual authored staircase.
+                        var low=h.below.Find(Fixture.Stairs);var high=h.Find(Fixture.Stairs);
+                        var point=new Vector2(low.X-h.x,(low.Z+high.Z)*.5f-h.z);
+                        bool inside=false;
+                        foreach(var mesh in room.residenceFloorMeshes)
+                        {
+                            var verts=mesh.vertices;var tri=mesh.triangles;
+                            for(int j=0;j<tri.Length;j+=3)
+                            {
+                                var A=verts[tri[j]];var B=verts[tri[j+1]];var C=verts[tri[j+2]];
+                                float Min(float a,float b,float c)=>Mathf.Min(a,Mathf.Min(b,c));
+                                float Max(float a,float b,float c)=>Mathf.Max(a,Mathf.Max(b,c));
+                                if(point.x>Min(A.x,B.x,C.x)&&point.x<Max(A.x,B.x,C.x)&&point.y>Min(A.z,B.z,C.z)&&point.y<Max(A.z,B.z,C.z))inside=true;
+                            }
+                        }
+                        Require(!inside,"actual upper finish leaves physical stair opening");
+                    }
+                    yield return Capture("Residence_"+id+"_Interior",.12f);
+                    zoom=2.65f;Present();yield return Capture("Residence_"+id+"_Detail",.12f);
+                    examples++;
+                }
+                prefs.vi=oldLanguage;economy=originalEconomy;
+                Require(examples==6,"all ordinary plan archetypes and upper floor captured");
+                Debug.Log("Residential floor wear smoke PASS: legacy real movement and dismantle; actual versioned floor/fixture variation, supported clutter and stair opening");inRun=false;RequestOrderlyExit();yield break;
             }
             if(regentVigilSmoke)
             {

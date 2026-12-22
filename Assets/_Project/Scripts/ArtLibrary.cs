@@ -24,6 +24,7 @@ namespace Greywood
         public Material AircraftFloorFinish=>Surface("AirportCabinFloor",0);
         public Material TerminalFloorFinish=>Surface("AirportTerminalFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
+        public Material ResidenceFloorFinish(ResidenceFinish finish)=>Surface("ResidenceFloor"+finish,0);
         public Material ClinicalDispensingFloor=>Surface("MedicalDispensingFloor",0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
         public Material VergeGrowthFinish(CountySeason season)=>Surface("RoadVerges", (int)season);
@@ -123,6 +124,14 @@ namespace Greywood
                     map=variant==0?"old_wooden_floor_02":variant==1?"old_linoleum_flooring_01":
                         variant%2==0?"wood_planks_dirt":"cracked_concrete_02";
                     color=0xcdbda8;break;
+                case "ResidenceFloorHoneyBoards":map="old_wooden_floor_02";color=0xc6ad8b;gloss=.20f;break;
+                case "ResidenceFloorDarkBoards":map="wood_planks_dirt";color=0x95816b;gloss=.14f;break;
+                case "ResidenceFloorCabinBoards":map="old_wooden_floor_02";color=0xa98c6c;gloss=.08f;break;
+                case "ResidenceFloorBlueCarpet":map="dirty_carpet";color=0x718492;gloss=.055f;break;
+                case "ResidenceFloorOliveCarpet":map="dirty_carpet";color=0x879076;gloss=.055f;break;
+                case "ResidenceFloorRussetCarpet":map="dirty_carpet";color=0x986d64;gloss=.055f;break;
+                case "ResidenceFloorCreamVinyl":map="old_linoleum_flooring_01";color=0xe2d9c0;gloss=.27f;break;
+                case "ResidenceFloorSlateVinyl":map="medical_vinyl_sheet";color=0x8aaba9;gloss=.21f;break;
                 case "RailBallast":map="rail_ballast";color=0xbeb6a7;gloss=.10f;break;
                 case "RailTie":map="wood_planks_dirt";color=0x7c6855;gloss=.14f;break;
                 case "RailPaint":map="rusty_painted_metal";color=0xa96745;gloss=.23f;metal=.22f;break;
@@ -348,6 +357,21 @@ namespace Greywood
                 case "PH_grass_medium_01_0":case "PH_fern_02_0":case "PH_weed_plant_02_0":
                     cut=true;color=0xafaa85;break;
                 case "PH_pine_sapling_small_1":color=0x889b84;break;
+            }
+            if(variant>=ResidentialIdentity.PaletteBase&&variant<ResidentialIdentity.PaletteBase+ResidentialIdentity.PaletteCount)
+            {
+                int style=variant-ResidentialIdentity.PaletteBase;
+                if(key=="Plaster")
+                {
+                    map=style switch {0=>"plastered_wall_02",1=>"blue_plaster_weathered",2=>"peeling_painted_wall",3=>"plastered_wall_02",4=>"rough_plaster_brick",_=>"wood_plank_wall"};
+                    color=style switch {0=>0xe2d3b6,1=>0xb9c9c6,2=>0xcab7a1,3=>0xbbb7cd,4=>0xd0c5b8,_=>0xc3a58d};
+                }
+                else if(key is "Door" or "Panel" or "Trim")
+                    color=style switch {0=>0xb39a7a,1=>0x83958f,2=>0x756253,3=>0xcbc0ab,4=>0x8c7260,_=>0x9c7854};
+                else if(key is "Rug" or "SchoolPlastic" or "PoliceLaminate" or "PoliceVinyl")
+                    color=style switch {0=>0x787f69,1=>0x6b7f96,2=>0x845650,3=>0x92867e,4=>0x815a47,_=>0xa18769};
+                else if(key.StartsWith("PH_vintage_day_bed_")||key.StartsWith("PH_wooden_table_02_")||key.StartsWith("PH_wooden_bookshelf_worn_"))
+                    color=style switch {0=>0xe4c7a3,1=>0xc1d1d8,2=>0xba9b90,3=>0xe3dccc,4=>0xc7c9ae,_=>0xceae87};
             }
             if(variant<0){
                 if(key=="Skin")color=variant==-2?0xbb8366:variant==-11?0xc5a588:0xeac1a2;
