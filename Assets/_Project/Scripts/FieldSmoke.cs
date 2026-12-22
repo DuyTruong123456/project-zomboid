@@ -4182,7 +4182,11 @@ namespace Greywood
                         foreach(var rr in washerProp.moving.GetComponentsInChildren<MeshRenderer>())foreach(var mat in rr.sharedMaterials)
                             if(mat.name=="ResidenceWasherWindow")glazed=mat.renderQueue==(int)UnityEngine.Rendering.RenderQueue.Transparent&&Mathf.Abs(mat.GetColor("_BaseColor").a-.23f)<.001f;
                         Require(glazed,"actual fitted translucent washer glazing");
+                        Require(washerProp.model.GetComponentsInChildren<MeshFilter>(true).Any(m=>m.sharedMesh&&m.sharedMesh.triangles.Length/3==4908),"actual imported recessed rear detail and original fitted cabinet geometry");
                         yield return Capture("ResidenceHouseholdLaundryTrapped",.12f);
+                        var priorWasherCamera=view.transform.rotation;
+                        view.transform.rotation=Quaternion.Euler(35,washer.yaw+180,0);Present();yield return Capture("ResidenceHouseholdLaundryFront",.12f);
+                        view.transform.rotation=priorWasherCamera;Present();
                         int clothBefore=upgraded.bag.Count(Item.Cloth);float laundryStart=upgraded.MealNow;
                         upgraded.Act(washer,Expedition.SalvageWasherClothAction);
                         Require(washer.state.spent&&upgraded.bag.Count(Item.Cloth)==clothBefore+1&&upgraded.MealNow-laundryStart>=2.99f,
