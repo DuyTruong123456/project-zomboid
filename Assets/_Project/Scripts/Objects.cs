@@ -32,6 +32,7 @@ namespace Greywood
                 // One genuine full-length surgery table replaces the small
                 // generic table; retain its ID, stock, interactions and place.
                 if(MedicalCampusAppearance.TheatreTable(this)){w=2f;d=.70f;}
+                if(PoliceInteriorAppearance.PublicReception(this)){w=1.60f;d=.72f;}
                 return Math.Abs(yaw)==90?new Block(X,Z,d,w):new Block(X,Z,w,d);
             }
         }

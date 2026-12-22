@@ -233,6 +233,7 @@ namespace Greywood
         public static bool Upper(Parcel h)=>h!=null&&h.id==Parcel.PoliceFloor;
         public static string Finish(Parcel h)=>!Supports(h)?null:Upper(h)?"PoliceDetentionFloor":"PoliceReceptionFloor";
         public static float Repeat(bool upper)=>upper?4.5f:2.25f;
+        public static bool PublicReception(Fitting f)=>f?.house?.id==Parcel.Police&&f.kind==Fixture.Desk&&f.label=="Public reception";
         public static bool Clear(Parcel h,PoliceWallDetail plan)
         {
             if(!Upper(h)||plan.Wall<0||plan.Wall>=h.walls.Count)return false;

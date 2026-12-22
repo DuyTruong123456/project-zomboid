@@ -1,0 +1,26 @@
+using Greywood;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+public sealed class PoliceReceptionAssetTests
+{
+    [TestCase("PoliceReceptionDesk",1.59f,1.033f,.70f)]
+    [TestCase("DrawerPoliceReception",.79f,.2255f,.4845f)]
+    public void PublicLobbyFurnitureUsesRealOriginalImportedGeometry(string name,float w,float h,float d)
+    {
+        var path="Assets/_Project/Resources/Art/Models/"+name+".fbx";
+        var asset=AssetDatabase.LoadAssetAtPath<GameObject>(path);Assert.NotNull(asset);
+        var importer=(ModelImporter)AssetImporter.GetAtPath(path);
+        Assert.False(importer.addCollider);Assert.False(importer.importAnimation);
+        var go=Object.Instantiate(asset);
+        try
+        {
+            var renderers=go.GetComponentsInChildren<MeshRenderer>(true);
+            Assert.Greater(renderers.Length,0);var bounds=renderers[0].bounds;
+            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith("Police"));}}
+            Assert.That(bounds.size.x,Is.EqualTo(w).Within(.025f));Assert.That(bounds.size.y,Is.EqualTo(h).Within(.025f));Assert.That(bounds.size.z,Is.EqualTo(d).Within(.025f));
+            Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
+        }
+        finally{Object.DestroyImmediate(go);}
+    }
+}

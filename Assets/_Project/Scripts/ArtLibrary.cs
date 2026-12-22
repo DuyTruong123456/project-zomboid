@@ -132,6 +132,10 @@ namespace Greywood
                     metal=variant is 1 or 2 or 3 or 8?.11f:0;
                     break;
                 case "PoliceReceptionFloor":map="old_linoleum_flooring_01";color=0x9caba9;gloss=.15f;break;
+                case "PoliceLaminate":map=null;color=0x465963;gloss=.32f;break;
+                case "PoliceStone":map="plastered_wall_02";color=0x9daba8;gloss=.42f;break;
+                case "PoliceSteel":map=null;color=0x747e83;gloss=.43f;metal=.66f;break;
+                case "PoliceRubber":map=null;color=0x252d31;gloss=.12f;break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;

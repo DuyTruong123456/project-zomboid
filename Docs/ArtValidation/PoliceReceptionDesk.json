@@ -1,0 +1,131 @@
+{
+  "asset": "PoliceReceptionDesk",
+  "units": "metres",
+  "dims": [
+    1.5899999737739563,
+    0.699999988079071,
+    1.0329999923706055
+  ],
+  "minimum": [
+    -0.7900000214576721,
+    -0.3499999940395355,
+    0.0
+  ],
+  "maximum": [
+    0.7999999523162842,
+    0.3499999940395355,
+    1.0329999923706055
+  ],
+  "triangles": 1512,
+  "triangle_budget": 2600,
+  "materials": [
+    "PoliceLaminate",
+    "PoliceRubber",
+    "PoliceSteel",
+    "PoliceStone"
+  ],
+  "parts": [
+    {
+      "name": "Durable broad public worktop",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Staff-side modesty panel",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Durable side return",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Base protection",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Durable side return.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Base protection.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Partial lower cabinet divider",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Drawer guide",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Drawer guide.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Under-worktop drawer upper panel",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Worktop cable grommet",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    },
+    {
+      "name": "Raised public counter fascia",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Public ledge",
+      "triangles": 108,
+      "materials": [
+        "PoliceStone"
+      ]
+    },
+    {
+      "name": "Public signage insert",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9cb015b98ad1508e7d52983beb452b04298729dc3fcf29ff1ddd37438ab81cfd",
+  "fbx_bytes": 45180
+}

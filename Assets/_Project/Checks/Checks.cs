@@ -42,6 +42,9 @@ namespace Greywood
                 Require(drawers>0,"actual bedside storage remains in every clinical site");
             }
             Console.WriteLine("Clinical cabinet correction: actual medicine leaf faces accessible room, original drawers retain footprints");
+            var reception=medicalCounty.ByKey(Parcel.Police).Find(Fixture.Desk);
+            Require(PoliceInteriorAppearance.PublicReception(reception)&&reception.Container&&reception.Solid&&reception.label=="Public reception"&&reception.Bounds.w==.72f&&reception.Bounds.d==1.60f,"actual expanded police public reception footprint");
+            Console.WriteLine("Police public reception: dedicated counter footprint and original searchable fixture");
 
             FieldArsenalChecks.Run();
             PumpBlackoutChecks.Run();

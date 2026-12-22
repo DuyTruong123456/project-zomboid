@@ -1,0 +1,74 @@
+{
+  "asset": "DrawerPoliceReception",
+  "units": "metres",
+  "dims": [
+    0.7900000214576721,
+    0.484499990940094,
+    0.22550000250339508
+  ],
+  "minimum": [
+    -0.39500001072883606,
+    -0.242249995470047,
+    0.0
+  ],
+  "maximum": [
+    0.39500001072883606,
+    0.242249995470047,
+    0.22550000250339508
+  ],
+  "triangles": 648,
+  "triangle_budget": 1100,
+  "materials": [
+    "PoliceLaminate",
+    "PoliceRubber",
+    "PoliceSteel"
+  ],
+  "parts": [
+    {
+      "name": "Drawer floor",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Drawer facade",
+      "triangles": 108,
+      "materials": [
+        "PoliceLaminate"
+      ]
+    },
+    {
+      "name": "Drawer back",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Drawer sides",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Drawer sides.001",
+      "triangles": 108,
+      "materials": [
+        "PoliceSteel"
+      ]
+    },
+    {
+      "name": "Recessed pull",
+      "triangles": 108,
+      "materials": [
+        "PoliceRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4dbc067029023134ae7929d4bdd51c4353753839e9fe6768ad16966d8a4ad3d3",
+  "fbx_bytes": 28300
+}
