@@ -1,0 +1,53 @@
+{
+  "asset": "MallReceivingLid",
+  "units": "metres",
+  "dims": [
+    0.8399999737739563,
+    0.6200000047683716,
+    0.05249999836087227
+  ],
+  "minimum": [
+    -0.41999998688697815,
+    -0.3100000023841858,
+    0.0
+  ],
+  "maximum": [
+    0.41999998688697815,
+    0.3100000023841858,
+    0.05249999836087227
+  ],
+  "triangles": 324,
+  "triangle_budget": 400,
+  "materials": [
+    "MallBoard",
+    "MallDark",
+    "MallTape"
+  ],
+  "parts": [
+    {
+      "name": "Carton folded lid",
+      "triangles": 108,
+      "materials": [
+        "MallBoard"
+      ]
+    },
+    {
+      "name": "Split cardboard fold",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Old packing tape",
+      "triangles": 108,
+      "materials": [
+        "MallTape"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e609609fc420f9adf3329e888049a4801ff024b41daa94f354ddd4929a0d9324",
+  "fbx_bytes": 22700
+}

@@ -1,0 +1,102 @@
+{
+  "asset": "MallElectronicsCounter",
+  "units": "metres",
+  "dims": [
+    0.8759999871253967,
+    0.6420000195503235,
+    0.8759999871253967
+  ],
+  "minimum": [
+    -0.43799999356269836,
+    -0.32100000977516174,
+    0.0
+  ],
+  "maximum": [
+    0.43799999356269836,
+    0.32100000977516174,
+    0.8759999871253967
+  ],
+  "triangles": 1080,
+  "triangle_budget": 1600,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Retail countertop",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Inset display surface",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Store cabinet side",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Store cabinet side.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rear cabinet backing",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Low stock plinth",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Lower accessible storage divider",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Sliding stock guide",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Sliding stock guide.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Recessed front upper strip",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "81668e8517ea5be993a530f4e0b7628fe498254cea142e5f36356a71d76032b9",
+  "fbx_bytes": 36492
+}

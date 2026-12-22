@@ -446,6 +446,10 @@ namespace Greywood
                 SchoolAppearance.StudentDesk(o)?"SchoolStudentDesk":
                 SchoolAppearance.StudentChair(o)?"SchoolClassroomChair":
                 SchoolAppearance.Library(o)?"SchoolLibraryShelf":
+                MallAppearance.Electronics(o)?"MallElectronicsCounter":
+                MallAppearance.Outfitters(o)?"MallOutfittersCabinet":
+                MallAppearance.Housewares(o)?"MallHousewaresCabinet":
+                MallAppearance.Receiving(o)?"MallReceivingCarton":
                 FireStationAppearance.TurnoutLocker(o)?"FireTurnoutLocker":
                 FireStationAppearance.HoseRack(o)?"FireHoseRack":
                 CinemaAppearance.Seat(o)?"CinemaAuditoriumSeat":
@@ -480,6 +484,10 @@ namespace Greywood
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
             if(name=="SchoolStudentDesk")p.moving=Rent("DrawerSchoolDesk",Vector3.zero);
+            if(name=="MallElectronicsCounter")p.moving=Rent("DrawerMallElectronics",Vector3.zero);
+            if(name=="MallOutfittersCabinet")p.moving=Rent("MallOutfittersDoor",Vector3.zero);
+            if(name=="MallHousewaresCabinet")p.moving=Rent("MallHousewaresDoor",Vector3.zero);
+            if(name=="MallReceivingCarton")p.moving=Rent("MallReceivingLid",Vector3.zero);
             if(name=="FireTurnoutLocker")p.moving=Rent("FireTurnoutDoor",Vector3.zero);
             if(name=="AirportBaggageTransfer")p.moving=Rent("AirportBaggageServiceDoor",Vector3.zero);
             if(name=="AirportCheckinDesk")
@@ -511,7 +519,7 @@ namespace Greywood
         {
             var o=p.o;var s=o.state;var f=o.kind;
             var pos=new Vector3(o.X,.053f+o.height+o.house.Elevation,o.Z);
-            var q=Quaternion.Euler(0,SchoolAppearance.DisplayYaw(o),0);
+            var q=Quaternion.Euler(0,MallAppearance.DisplayYaw(o),0);
             bool open=s.open || s.broken && o.Passage;
             p.progress=Mathf.MoveTowards(p.progress,open?1:0,dt*4.3f);
             float t=Mathf.SmoothStep(0,1,p.progress);
@@ -570,12 +578,18 @@ namespace Greywood
             if(s.searched && o.Container && !p.moving && !MedicalCampusAppearance.DispensingRack(o) && !SchoolAppearance.Library(o) && !FireStationAppearance.HoseRack(o)) q*=Quaternion.Euler(0,12,0);
             if(o.Container && !p.moving && f!=Fixture.Bookcase && !FireStationAppearance.HoseRack(o))pos.y+=t*.077f;
             m.SetPositionAndRotation(pos,q);
-            if(p.moving)
+            if(p.moving&&MallAppearance.Receiving(o))
+            {
+                var lift=Quaternion.Euler(-100*t,0,0);
+                p.moving.SetPositionAndRotation(pos+q*(new Vector3(0,.438f,-.30f)+lift*Vector3.forward*.30f),q*lift);
+                p.moving.localScale=m.localScale;
+            }
+            else if(p.moving)
             {
                 bool drawer=p.moving.name.StartsWith("Drawer");
-                float width=AirportAppearance.BaggageTransfer(o)?.345f:m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
-                Vector3 offset=drawer?(SchoolAppearance.StudentDesk(o)?new Vector3(0,.50f,.055f+t*.19f):new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f)):
-                    new Vector3(AirportAppearance.BaggageTransfer(o)?.72f-width:-width,0,AirportAppearance.BaggageTransfer(o)?.38f:.345f)+hinge*Vector3.right*width;
+                float width=MallAppearance.Outfitters(o)||MallAppearance.Housewares(o)?.422f:AirportAppearance.BaggageTransfer(o)?.345f:m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
+                Vector3 offset=drawer?(SchoolAppearance.StudentDesk(o)?new Vector3(0,.50f,.055f+t*.19f):MallAppearance.Electronics(o)?new Vector3(0,.447f,.02f+t*.24f):new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f)):
+                    new Vector3(AirportAppearance.BaggageTransfer(o)?.72f-width:-width,0,AirportAppearance.BaggageTransfer(o)?.38f:MallAppearance.Outfitters(o)||MallAppearance.Housewares(o)?.30f:.345f)+hinge*Vector3.right*width;
                 p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);
                 p.moving.localScale=m.localScale;
                 if(game.scare==o && game.scareTime>0)p.moving.Rotate(Vector3.up,Mathf.Sin(clock*43)*8);
@@ -628,7 +642,7 @@ namespace Greywood
                 ClearWearContent(p);Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
                 CaptureWearContent(p);
             }
-            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):new Vector3(0,.42f,.45f));
+            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):new Vector3(0,.42f,.45f));
             AnimateFixtureWear(p);AnimatePassageCondition(p);
             if(f==Fixture.Sink)UpdateBasinFlow(p);
             if(f==Fixture.Bath)UpdateBathWater(p);

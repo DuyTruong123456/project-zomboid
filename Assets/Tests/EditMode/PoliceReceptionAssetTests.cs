@@ -15,6 +15,14 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("MallElectronicsCounter",0.8760f,0.8760f,0.6420f)]
+    [TestCase("DrawerMallElectronics",0.7900f,0.2220f,0.4785f)]
+    [TestCase("MallOutfittersCabinet",0.8750f,1.8205f,0.6350f)]
+    [TestCase("MallOutfittersDoor",0.8450f,1.8200f,0.1305f)]
+    [TestCase("MallHousewaresCabinet",0.8760f,1.6800f,0.6350f)]
+    [TestCase("MallHousewaresDoor",0.8400f,1.6775f,0.1210f)]
+    [TestCase("MallReceivingCarton",0.8400f,0.4380f,0.6275f)]
+    [TestCase("MallReceivingLid",0.8400f,0.0525f,0.6200f)]
     [TestCase("SchoolExteriorWall",8f,2.7f,.3115f)]
     [TestCase("SchoolExteriorWindow",8f,2.7f,.39f)]
     [TestCase("SchoolInteriorWall",8f,2.7f,.275f)]
@@ -49,7 +57,7 @@ public sealed class PoliceReceptionAssetTests
         {
             var renderers=go.GetComponentsInChildren<MeshRenderer>(true);
             Assert.Greater(renderers.Length,0);var bounds=renderers[0].bounds;
-            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.Contains("School")?"School":"Police"));}}
+            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.Contains("School")?"School":name.Contains("Mall")?"Mall":"Police"));}}
             Assert.That(bounds.size.x,Is.EqualTo(w).Within(.025f));Assert.That(bounds.size.y,Is.EqualTo(h).Within(.025f));Assert.That(bounds.size.z,Is.EqualTo(d).Within(.025f));
             Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
         }

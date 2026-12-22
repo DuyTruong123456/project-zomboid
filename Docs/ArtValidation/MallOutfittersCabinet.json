@@ -1,0 +1,102 @@
+{
+  "asset": "MallOutfittersCabinet",
+  "units": "metres",
+  "dims": [
+    0.875,
+    0.6349999904632568,
+    1.8205000162124634
+  ],
+  "minimum": [
+    -0.4375,
+    -0.3174999952316284,
+    0.0
+  ],
+  "maximum": [
+    0.4375,
+    0.3174999952316284,
+    1.8205000162124634
+  ],
+  "triangles": 1080,
+  "triangle_budget": 1500,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Floor cabinet retail side",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Floor cabinet retail side.001",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Back wall panel",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Low plinth",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Upper finish",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Actual empty lower shelf",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Upper accessory shelf",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Exposed clothes hanging rail",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rail attachment",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Rail attachment.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "5711b0e9589ed0276c7911a225c224c06f2386119933fec5539a4ae534f85990",
+  "fbx_bytes": 36156
+}

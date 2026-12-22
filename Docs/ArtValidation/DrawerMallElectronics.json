@@ -1,0 +1,74 @@
+{
+  "asset": "DrawerMallElectronics",
+  "units": "metres",
+  "dims": [
+    0.7900000214576721,
+    0.47849997878074646,
+    0.22200000286102295
+  ],
+  "minimum": [
+    -0.39500001072883606,
+    -0.23924998939037323,
+    0.0
+  ],
+  "maximum": [
+    0.39500001072883606,
+    0.23924998939037323,
+    0.22200000286102295
+  ],
+  "triangles": 648,
+  "triangle_budget": 900,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Drawer base",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Flush drawer face",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Drawer rear",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Drawer side",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Drawer side.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Recessed finger pull",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "006986274e7fc3fc4ddb4c2ac1351b7fe56f291e0815fe0654442ae1178dd7dc",
+  "fbx_bytes": 28172
+}

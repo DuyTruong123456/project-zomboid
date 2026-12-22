@@ -28,6 +28,15 @@ namespace Greywood
         public static bool Library(Fitting f)=>f?.house?.id==Parcel.School&&f.kind==Fixture.Bookcase&&f.label=="Library";
         public static float DisplayYaw(Fitting f)=>StudentDesk(f)?180:StudentChair(f)?0:MedicalCampusAppearance.DisplayYaw(f);
     }
+    public static class MallAppearance
+    {
+        public static bool Supports(Parcel h)=>h!=null&&h.Campus==Parcel.Mall;
+        public static bool Electronics(Fitting f)=>f?.house?.id==Parcel.Mall&&f.kind==Fixture.Drawer&&f.label=="Electronics";
+        public static bool Outfitters(Fitting f)=>f?.house?.id==Parcel.Mall&&f.kind==Fixture.Wardrobe&&f.label=="Outfitters";
+        public static bool Housewares(Fitting f)=>f?.house?.id==Parcel.Mall+400&&f.kind==Fixture.Cupboard&&f.label=="Housewares";
+        public static bool Receiving(Fitting f)=>f?.house?.id==Parcel.Mall+400&&f.kind==Fixture.Box&&f.label=="Receiving";
+        public static float DisplayYaw(Fitting f)=>Electronics(f)||Outfitters(f)||Housewares(f)?180:SchoolAppearance.DisplayYaw(f);
+    }
     public sealed partial class Parcel
     {
         public const int School=61,Prison=62,Mall=63;

@@ -1,0 +1,130 @@
+{
+  "asset": "MallHousewaresCabinet",
+  "units": "metres",
+  "dims": [
+    0.8759999871253967,
+    0.6349999904632568,
+    1.6799999475479126
+  ],
+  "minimum": [
+    -0.43799999356269836,
+    -0.3174999952316284,
+    0.0
+  ],
+  "maximum": [
+    0.43799999356269836,
+    0.3174999952316284,
+    1.6799999475479126
+  ],
+  "triangles": 1512,
+  "triangle_budget": 1800,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Store shelf end panel",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Store shelf end panel.001",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Cabinet backing",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Protected base",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Empty retail shelf",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Shelf label edge",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Empty retail shelf.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Shelf label edge.001",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Empty retail shelf.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Shelf label edge.002",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Empty retail shelf.003",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Shelf label edge.003",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Empty retail shelf.004",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Shelf label edge.004",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "f70b79df33156cbf5088257ab53ad016a2caa509bc3ec2d28b6d41704be0fd72",
+  "fbx_bytes": 42396
+}

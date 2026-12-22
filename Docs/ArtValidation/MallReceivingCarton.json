@@ -1,0 +1,81 @@
+{
+  "asset": "MallReceivingCarton",
+  "units": "metres",
+  "dims": [
+    0.8399999737739563,
+    0.6275000274181366,
+    0.43800002336502075
+  ],
+  "minimum": [
+    -0.41999998688697815,
+    -0.3137499988079071,
+    0.0
+  ],
+  "maximum": [
+    0.41999998688697815,
+    0.3137500286102295,
+    0.43800002336502075
+  ],
+  "triangles": 756,
+  "triangle_budget": 850,
+  "materials": [
+    "MallBoard",
+    "MallPaper",
+    "MallTape"
+  ],
+  "parts": [
+    {
+      "name": "Corrugated carton bottom",
+      "triangles": 108,
+      "materials": [
+        "MallBoard"
+      ]
+    },
+    {
+      "name": "Folded carton side",
+      "triangles": 108,
+      "materials": [
+        "MallBoard"
+      ]
+    },
+    {
+      "name": "Folded carton side.001",
+      "triangles": 108,
+      "materials": [
+        "MallBoard"
+      ]
+    },
+    {
+      "name": "Folded carton end",
+      "triangles": 108,
+      "materials": [
+        "MallBoard"
+      ]
+    },
+    {
+      "name": "Folded carton end.001",
+      "triangles": 108,
+      "materials": [
+        "MallBoard"
+      ]
+    },
+    {
+      "name": "Old shipping tape strip",
+      "triangles": 108,
+      "materials": [
+        "MallTape"
+      ]
+    },
+    {
+      "name": "Weathered stock label",
+      "triangles": 108,
+      "materials": [
+        "MallPaper"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "b8e4ce8a6985c1b55bc8d161ee37fc6c35cd7bb0acfb9d509cf05cdf53fca7e8",
+  "fbx_bytes": 30060
+}

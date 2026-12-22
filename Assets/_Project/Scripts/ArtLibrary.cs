@@ -135,6 +135,13 @@ namespace Greywood
                     gloss=variant is 1 or 2 or 3 or 8?.23f:.10f;
                     metal=variant is 1 or 2 or 3 or 8?.11f:0;
                     break;
+                case "MallLaminate":map=null;color=0x617f7d;gloss=.34f;break;
+                case "MallSteel":map=null;color=0x858e89;gloss=.44f;metal=.55f;break;
+                case "MallDark":map=null;color=0x29383a;gloss=.19f;break;
+                case "MallGlass":map=null;color=0x577c7d;gloss=.72f;break;
+                case "MallBoard":map=null;color=0xa58a64;gloss=.12f;break;
+                case "MallTape":map=null;color=0xc1b194;gloss=.43f;break;
+                case "MallPaper":map=null;color=0xcbc9b3;gloss=.11f;break;
                 case "SchoolBrick":map="school_brick";color=0xe8d9cf;gloss=.12f;break;
                 case "SchoolStone":map="concrete_pavement_02";color=0xc2bdb1;gloss=.14f;break;
                 case "SchoolWallPaint":map="plastered_wall_02";color=0xdbded0;gloss=.15f;break;

@@ -7215,6 +7215,14 @@ namespace Greywood
                             chunk.props.Exists(p=>p.o.kind==Fixture.Door&&p.model.name=="SchoolPublicDoor.0"),"actual school exterior, glazed classrooms and original moving entry");
                         else Require(chunk.props.Exists(p=>p.o.kind==Fixture.InnerDoor&&p.model.name=="SchoolClassroomDoor.0"),"actual classroom door with original barricade interaction");
                     }
+                    if(MallAppearance.Supports(parcel))
+                    {
+                        if(parcel.below==null)
+                            Require(chunk.props.FindAll(p=>MallAppearance.Electronics(p.o)).Count==4&&chunk.props.FindAll(p=>MallAppearance.Electronics(p.o)).TrueForAll(p=>p.model.name=="MallElectronicsCounter.0"&&p.moving.name=="DrawerMallElectronics.0")&&
+                                chunk.props.FindAll(p=>MallAppearance.Outfitters(p.o)).Count==4&&chunk.props.FindAll(p=>MallAppearance.Outfitters(p.o)).TrueForAll(p=>p.model.name=="MallOutfittersCabinet.0"&&p.moving.name=="MallOutfittersDoor.0"),"actual distinct eight existing retail fixtures");
+                        else Require(chunk.props.FindAll(p=>MallAppearance.Housewares(p.o)).Count==4&&chunk.props.FindAll(p=>MallAppearance.Housewares(p.o)).TrueForAll(p=>p.model.name=="MallHousewaresCabinet.0"&&p.moving.name=="MallHousewaresDoor.0")&&
+                            chunk.props.FindAll(p=>MallAppearance.Receiving(p.o)).Count==3&&chunk.props.FindAll(p=>MallAppearance.Receiving(p.o)).TrueForAll(p=>p.model.name=="MallReceivingCarton.0"&&p.moving.name=="MallReceivingLid.0"),"actual seven original gallery stock fixtures");
+                    }
                     yield return Capture(name);
                 }
                 yield return Visit(61,0,-g.ByKey(61).d-2.3f,"SchoolExterior");
@@ -7224,6 +7232,19 @@ namespace Greywood
                 yield return Visit(462,0,-1.4f,"Prison");
                 yield return Visit(63,1,-2.1f,"Mall");
                 yield return Visit(463,3,4,"Retail");
+                var receiving=g.ByKey(Parcel.Mall+400).items.Find(o=>MallAppearance.Receiving(o));bool approached=false;
+                for(int i=0;i<24&&!approached;i++)
+                {
+                    float a=i*Mathf.PI/12;g.X=g.CameraX=receiving.X+1.1f*Mathf.Cos(a);g.Z=g.CameraZ=receiving.Z+1.1f*Mathf.Sin(a);
+                    g.Refresh(true);g.Travel(0);g.Plant();approached=g.inside==receiving.house&&!g.obstacles.Exists(o=>o.Overlaps(g.X,g.Z))&&receiving.house.Sight(g.X,g.Z,receiving.X,receiving.Z);
+                }
+                Require(approached,"actual reachable receiving carton");Present();yield return null;
+                var carton=chunks[Parcel.Mall].props.Find(p=>p.o==receiving);int originalStock=receiving.state.stock;
+                var closed=carton.moving.rotation;g.Act(receiving,"Open");yield return new WaitForSecondsRealtime(.45f);Present();
+                Require(receiving.state.open&&Quaternion.Angle(closed,carton.moving.rotation)>70&&carton.content==null,"actual hinged carton lid opens without revealing unsearched stock");
+                g.Act(receiving,"Search");g.Travel(4);Present();yield return null;Require(receiving.state.searched&&receiving.state.stock==originalStock&&carton.content,"actual real finite receiving stock revealed");
+                yield return Capture("MallActualShippingCarton",.12f);
+                g.Act(receiving,"Close");
                 yield return Visit(61,0,10,"Playground");
                 yield return Visit(62,0,10,"Yard");
                 yield return Visit(63,0,13,"Garage");

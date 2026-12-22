@@ -1,0 +1,82 @@
+{
+  "asset": "MallOutfittersDoor",
+  "units": "metres",
+  "dims": [
+    0.8450000286102295,
+    0.13050000369548798,
+    1.8200000524520874
+  ],
+  "minimum": [
+    -0.42250001430511475,
+    -0.06525000184774399,
+    0.0
+  ],
+  "maximum": [
+    0.42250001430511475,
+    0.06525000184774399,
+    1.8200000524520874
+  ],
+  "triangles": 756,
+  "triangle_budget": 1100,
+  "materials": [
+    "MallDark",
+    "MallGlass",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Display door stiles",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Display door stiles.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Display door rails",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Display door rails.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Muted display glazing",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Lower opaque cabinet panel",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Ordinary display pull",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3b6a8a6bb0bc0702308ba4a91f757c138625fde302c17451bed82001f35f7f86",
+  "fbx_bytes": 31308
+}

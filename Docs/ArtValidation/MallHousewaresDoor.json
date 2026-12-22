@@ -1,0 +1,75 @@
+{
+  "asset": "MallHousewaresDoor",
+  "units": "metres",
+  "dims": [
+    0.8399999737739563,
+    0.12099999934434891,
+    1.6775000095367432
+  ],
+  "minimum": [
+    -0.41999998688697815,
+    -0.060499999672174454,
+    0.0
+  ],
+  "maximum": [
+    0.41999998688697815,
+    0.060499999672174454,
+    1.6775000095367432
+  ],
+  "triangles": 648,
+  "triangle_budget": 1100,
+  "materials": [
+    "MallDark",
+    "MallGlass",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Lower opaque door",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Top frame",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Upper door upright",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Upper door upright.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Large muted glazed panel",
+      "triangles": 108,
+      "materials": [
+        "MallGlass"
+      ]
+    },
+    {
+      "name": "Simple recessed pull",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "754a2ce77948b3d5acc4abdb0a2c0167399964bc87fe190f53ba2581b429dadc",
+  "fbx_bytes": 29740
+}
