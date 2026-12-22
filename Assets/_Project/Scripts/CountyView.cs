@@ -656,7 +656,7 @@ namespace Greywood
             else if(p.bulb)
             {
                 p.bulb.enabled=f==Fixture.Generator?GeneratorServiceAppearance.Running(GeneratorServiceAppearance.FixtureLook(o)):
-                    f==Fixture.Sink?BasinFlowAppearance.Flowing(o,game.pump):game.RadioLureActive(o)||s.on && o.house.Power;
+                    f==Fixture.Sink?BasinFlowAppearance.Flowing(o,game):game.RadioLureActive(o)||s.on && o.house.Power;
                 p.bulb.transform.position=pos+Vector3.up*(f==Fixture.Lamp?1.62f:.62f)+q*Vector3.forward*.31f;
                 if(f==Fixture.Sink&&m.name.StartsWith("MedicalWashBasin."))
                     p.bulb.transform.position=pos+Vector3.up*.93f+q*Vector3.forward*BasinFlowAppearance.ClinicalZ;

@@ -1,0 +1,278 @@
+{
+  "asset": "ResidenceKitchenSink",
+  "units": "metres",
+  "dims": [
+    1.0299999713897705,
+    0.8074999749660492,
+    1.281000018119812
+  ],
+  "minimum": [
+    -0.5149999856948853,
+    -0.4037499725818634,
+    0.0
+  ],
+  "maximum": [
+    0.5149999856948853,
+    0.4037500023841858,
+    1.281000018119812
+  ],
+  "triangles": 3156,
+  "triangle_budget": 6000,
+  "materials": [
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim",
+    "ResidenceChillerLiner",
+    "ResidenceKitchenCabinet"
+  ],
+  "parts": [
+    {
+      "name": "Cabinet side and base",
+      "triangles": 108,
+      "materials": [
+        "ResidenceKitchenCabinet"
+      ]
+    },
+    {
+      "name": "Recessed plinth",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Inset kitchen panel",
+      "triangles": 108,
+      "materials": [
+        "ResidenceKitchenCabinet"
+      ]
+    },
+    {
+      "name": "Door edging inset",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Painted center",
+      "triangles": 108,
+      "materials": [
+        "ResidenceKitchenCabinet"
+      ]
+    },
+    {
+      "name": "Worn pull",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Inset kitchen panel.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceKitchenCabinet"
+      ]
+    },
+    {
+      "name": "Door edging inset.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceChillerLiner"
+      ]
+    },
+    {
+      "name": "Painted center.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceKitchenCabinet"
+      ]
+    },
+    {
+      "name": "Worn pull.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Counter side strip",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Counter side strip.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Counter front back strip",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Counter front back strip.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Sloped bowl side",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Sloped bowl side.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Sloped bowl front back",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Sloped bowl front back.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Recessed bowl floor",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain rim",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dark drain face",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Drain opening mark",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain opening mark.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain opening mark.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain opening mark.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain opening mark.004",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Tap mount",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Upright tap",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Bent spout",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Downward outlet",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle base",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Worn cross handle",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle base.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Worn cross handle.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Counter rear splash edge",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "d08f77ad59ab207aef87753fa2a34e6b1133d609a91bd10eaaae031c67916544",
+  "fbx_bytes": 70124
+}

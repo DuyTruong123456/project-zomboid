@@ -33,6 +33,7 @@ namespace Greywood
             Need(available>0&&g.WaterTapCanFill(tap),"actual original cistern remains available");
             for(int i=0;i<available;i++)g.Act(tap,"Fill");
             Need(tap.state.stock==0&&g.bag.Count(Item.Water)==water+available&&!g.WaterTapCanFill(tap),"actual finite stock is consumed even after pump restored");
+            Need(!BasinFlowAppearance.Flowing(tap,g),"dry optional residential tap has no phantom flow");
             foreach(var action in tap.Actions(g))Need(action!="Fill","dry tap no longer offers collection");
             g.Act(tap,"Fill");Need(g.bag.Count(Item.Water)==water+available&&tap.state.stock==0,"direct repeated action cannot grant free water");
             g.Advance(30);Need(!g.WaterTapCanFill(tap),"time never refills the abandoned tap");
@@ -41,6 +42,7 @@ namespace Greywood
             if(protectedTap!=null)Need(!g.RestrictedResidentialTap(protectedTap),"authored medical site unchanged");
             g.finiteResidentialTaps=false;
             Need(g.WaterTapCanFill(tap),"legacy and standard expeditions retain original pump behavior");
+            Need(BasinFlowAppearance.Flowing(tap,g),"actual original running-water appearance restored under default policy");
             g.Act(tap,"Fill");Need(g.bag.Count(Item.Water)==water+available+1,"actual ordinary default post-pump fill preserved");
             Console.WriteLine("Finite home taps: actual Oak residence paid finite cistern, direct exhaustion, untouched shelter and default pump restored behavior passed");
         }

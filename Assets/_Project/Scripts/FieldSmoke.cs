@@ -4056,6 +4056,19 @@ namespace Greywood
                         yield return WaitObserved(()=>Quaternion.Angle(fridgeProp.model.rotation,fridgeProp.moving.rotation)>90,8,"actual open refrigerator door");
                         Require(fridge.state.open&&fridge.state.stock==beforeStock,"opening visual interior did not create or take stock");
                         yield return Capture("ResidenceDetailedChillerOpen",.12f);
+                        var sink=h.Find(Fixture.Sink);
+                        Require(sink!=null&&ResidentialIdentity.DetailedSink(sink),"actual ordinary Oak kitchen basin");
+                        BathWaterChecks.Stand(upgraded,sink);upgraded.enemies.Clear();
+                        if(!sink.state.on)upgraded.Act(sink,"Switch on");Present();yield return null;
+                        var sinkProp=chunks[h.id].props.Find(p=>p.o==sink);
+                        Require(sink.state.on&&sinkProp!=null&&sinkProp.model.name.StartsWith("ResidenceKitchenSink.")&&sinkProp.basinFlow!=null&&sinkProp.basinFlow.residence&&
+                            sinkProp.basinFlow.root.gameObject.activeSelf&&Mathf.Abs(sinkProp.basinFlow.ripple.localPosition.y-BasinFlowAppearance.ResidenceDrainY)<.001f,"actual imported recessed bowl and aligned real tap flow");
+                        int sinkStock=sink.state.stock,waterBefore=upgraded.bag.Count(Item.Water);
+                        Require(sinkStock>0,"original finite cistern present");upgraded.Act(sink,"Fill");
+                        Require(sink.state.stock==sinkStock-1&&upgraded.bag.Count(Item.Water)==waterBefore+1,"actual unchanged bottle draw and cistern");
+                        yield return Capture("ResidenceDetailedBasinFlow",.12f);
+                        upgraded.Act(sink,"Switch off");Present();yield return null;
+                        Require(!sinkProp.basinFlow.root.gameObject.activeSelf,"actual tap off hides flow");
                     }
                     examples++;
                 }

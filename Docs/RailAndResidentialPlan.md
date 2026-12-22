@@ -23,3 +23,6 @@ Original Blender stove cabinet, hob discs, fixed control fascia, actual decorati
 
 ### Detailed ordinary refrigerator
 Original rounded worn enamel, open cavity liner, actual decorative shelves, capped compartment and produce bins; the existing hinged door carries interior pockets, gaskets and raised handles. Same original fixture identity, stock and interaction state; no invented new loot or independent doors. Only confirmed ordinary residences, six actual house colors. Real native validation exercises opening and unchanged stock. Original Blender manifests verify each closed metric component and actual fitted size. Full Unity import and native visual acceptance pending.
+
+### Detailed ordinary kitchen basin
+Original fitted vanity, real recessed metal bowl, visible drain and faucet, same fixture capacity and collision. Distinct wall-palette cabinetry, explicit new source spout/drain anchor for existing actual flow/visual switch; the optional scarce-taps mode cannot show phantom running water once original cistern stock is exhausted. Protected story/institutional sinks retain their existing model and original flow anchors. Full model and actual source checks before release; native visual and finite water action acceptance queued.
