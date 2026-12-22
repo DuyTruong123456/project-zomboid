@@ -1,0 +1,53 @@
+floor 49 46 42 4.94 5.18 divider 0
+wall -4.939999 0 0.2 10.36
+wall 4.939999 0 0.2 10.36
+wall -2.970001 -5.18 3.94 0.2
+wall -2.860001 5.18 4.16 0.2
+wall 2.970001 -5.18 3.94 0.2
+wall 2.860001 5.18 4.16 0.2
+wall -3.119999 0 3.64 0.16
+wall 3.119999 0 3.64 0.16
+fixture 4901 Door 0 -5.18 2 0.16 yaw 0 height 0 room 0
+fixture 4902 Window 0 5.18 1.56 0.16 yaw 0 height 0 room 1
+fixture 4903 Curtain 0 5.02 0.88 0.65 yaw 0 height 1 room 1
+fixture 4904 Panel 4.699997 -3.779999 0.65 0.88 yaw -90 height 1 room 0
+fixture 4905 Note -4.73 -4.18 0.65 0.88 yaw 90 height 0.86 room 0
+fixture 4906 Desk -4.219997 -3.18 0.65 0.88 yaw 90 height 0 room 0
+fixture 4907 Phone -4.219997 -3.18 0.65 0.88 yaw 90 height 0.85 room 0
+fixture 4908 Chair -3.27 -3.18 0.65 0.52 yaw -90 height 0 room 0
+fixture 4909 Bookcase 4.359997 -1.209999 0.65 0.88 yaw -90 height 0 room 0
+fixture 4910 Box 1.540001 -4.5 0.88 0.65 yaw 0 height 0 room 0
+fixture 4911 Drawer 4.029999 4.560001 0.88 0.65 yaw 180 height 0 room 1
+fixture 4912 Radio 4.029999 4.560001 0.88 0.65 yaw 180 height 0.83 room 1
+fixture 4913 Drawer -3.879997 4.560001 0.88 0.65 yaw 180 height 0 room 1
+fixture 4914 Medicine 2.539997 4.510002 0.88 0.65 yaw 0 height 0 room 1
+fixture 4915 Bed -3.399998 1.560001 2.1 0.93 yaw 0 height 0 room 1
+fixture 4916 Sink 4.359997 1.139999 0.65 0.88 yaw -90 height 0 room 1
+fixture 4917 Cupboard -2.759998 -4.560001 0.88 0.65 yaw 0 height 0 room 0
+fixture 4918 Bin 1.490002 -2.32 0.65 0.88 yaw 90 height 0 room 0
+fixture 4919 Stairs 3.5 -4.119999 0.88 0.65 yaw 0 height 0 room 0
+fixture 4920 Lamp -2.599998 -0.8300018 0.88 0.65 yaw 0 height 0 room 0
+fixture 4921 Chair -1.639999 -1.209999 0.52 0.65 yaw 180 height 0 room 0
+floor 449 46 42 4.94 5.18 divider 0.5299988
+wall -4.939999 0 0.2 10.36
+wall 0 -5.18 9.88 0.2
+wall -2.970001 0.5299988 3.94 0.2
+wall 4.939999 0 0.2 10.36
+wall 0 5.18 9.88 0.2
+wall 2.970001 0.5299988 3.94 0.2
+fixture 44901 InnerDoor 0 0.5299988 2 0.16 yaw 0 height 0 room 1
+fixture 44902 Stairs 3.5 -0.6000023 0.88 0.65 yaw 0 height 0 room 0
+fixture 44903 Panel -4.73 -2.16 0.65 0.88 yaw 90 height 1.15 room 0
+fixture 44904 Note -4.75 -3.400002 0.65 0.88 yaw 90 height 1.21 room 0
+fixture 44905 Desk -2.310001 -4.380001 0.88 0.65 yaw 0 height 0 room 0
+fixture 44906 Radio -2.310001 -4.380001 0.88 0.65 yaw 0 height 0.86 room 0
+fixture 44907 Table -2.529999 -1.669998 1.16 0.65 yaw 0 height 0 room 0
+fixture 44908 Case -2.529999 -1.669998 0.88 0.65 yaw 0 height 0.81 room 0
+fixture 44909 Sink 1 -4.610001 0.88 0.65 yaw 0 height 0 room 0
+fixture 44910 Bed -3.240002 1.52 2.1 0.93 yaw 0 height 0 room 1
+fixture 44911 Bed -3.240002 3.68 2.1 0.93 yaw 0 height 0 room 1
+fixture 44912 Lamp -4.389999 2.580002 0.88 0.65 yaw 0 height 0 room 1
+fixture 44913 Medicine 4.290001 2.18 0.65 0.88 yaw -90 height 0 room 1
+fixture 44914 Fridge 4.290001 4 0.65 0.88 yaw -90 height 0 room 1
+fixture 44915 Drawer 1.799999 4.580002 0.88 0.65 yaw 180 height 0 room 1
+fixture 44995 Panel 4.040001 -4.939999 0.88 0.65 yaw 0 height 1.26 room 0

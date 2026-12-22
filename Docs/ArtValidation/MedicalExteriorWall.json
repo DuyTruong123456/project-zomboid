@@ -1,0 +1,123 @@
+{
+  "asset": "MedicalExteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.24799999594688416,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.12399999797344208,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.12399999797344208,
+    2.700000047683716
+  ],
+  "triangles": 1404,
+  "triangle_budget": 4000,
+  "materials": [
+    "MedicalExteriorBase",
+    "MedicalExteriorPanel",
+    "MedicalWallRail"
+  ],
+  "parts": [
+    {
+      "name": "Facade core",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Concrete base -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Service fascia -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Cladding seam -3 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Cladding seam -1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Cladding seam 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Cladding seam 3 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Concrete base 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Service fascia 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Cladding seam -3 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Cladding seam -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Cladding seam 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Cladding seam 3 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "21ba7a6bf177af7615c2618ccb0b34c0e65060613f2cb229c525708c130e4058",
+  "fbx_bytes": 40540
+}

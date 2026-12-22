@@ -1,0 +1,265 @@
+{
+  "asset": "MedicalExteriorWindow",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.32999998331069946,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.16499999165534973,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.16499999165534973,
+    2.700000047683716
+  ],
+  "triangles": 3564,
+  "triangle_budget": 7000,
+  "materials": [
+    "MedicalExteriorBase",
+    "MedicalExteriorPanel",
+    "MedicalSteel",
+    "MedicalWallRail",
+    "MedicalWindowGlass"
+  ],
+  "parts": [
+    {
+      "name": "Continuous sill wall",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Continuous lintel",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Pier -3.5",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Pier 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Pier 3.5",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Concrete base -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Service fascia -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Concrete base 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Service fascia 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Window jamb -2 -1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window jamb -2 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill -2 -1 0.8",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill -2 -1 2.34",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window jamb -2 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window jamb -2 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill -2 1 0.8",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill -2 1 2.34",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Deep window sill -2",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Glazing mullion -2",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Fixed glazing -2 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    },
+    {
+      "name": "Fixed glazing -2 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    },
+    {
+      "name": "Window jamb 2 -1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window jamb 2 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill 2 -1 0.8",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill 2 -1 2.34",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window jamb 2 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window jamb 2 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill 2 1 0.8",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Window head and sill 2 1 2.34",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Deep window sill 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorBase"
+      ]
+    },
+    {
+      "name": "Glazing mullion 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Fixed glazing 2 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    },
+    {
+      "name": "Fixed glazing 2 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "0a9b15186127356aa8965c1630f0fed0d53d796a44a70a303f9f96a3ed8ee2cf",
+  "fbx_bytes": 79292
+}

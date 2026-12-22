@@ -1,0 +1,251 @@
+{
+  "asset": "MedicalDoor",
+  "units": "metres",
+  "dims": [
+    1.8000000715255737,
+    0.21299999952316284,
+    2.109999895095825
+  ],
+  "minimum": [
+    -0.9000000357627869,
+    -0.10649999976158142,
+    0.0
+  ],
+  "maximum": [
+    0.9000000357627869,
+    0.10649999976158142,
+    2.109999895095825
+  ],
+  "triangles": 3348,
+  "triangle_budget": 6000,
+  "materials": [
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalWallGuard",
+    "MedicalWindowGlass"
+  ],
+  "parts": [
+    {
+      "name": "Door lower leaf",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Door upper leaf",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Leaf vertical -0.67",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Leaf vertical 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Leaf vertical 0.67",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Vision glass -0.365",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim -0.365 -1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim -0.365 -1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim -0.365 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim -0.365 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim -0.365 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim -0.365 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim -0.365 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim -0.365 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision glass 0.365",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim 0.365 -1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim 0.365 -1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim 0.365 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim 0.365 -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim 0.365 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim 0.365 1 -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel vertical trim 0.365 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Vision panel horizontal trim 0.365 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Kick plate -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Push protection -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Handle mount -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Handle -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Kick plate 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Push protection 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Handle mount 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Handle 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "c1a48148895ee00b323beeed29c8e6a2f2e24d6e26c46e31e40b69c06f91000b",
+  "fbx_bytes": 75388
+}

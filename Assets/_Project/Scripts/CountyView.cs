@@ -146,7 +146,7 @@ namespace Greywood
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
                 DressFixtureWear(c);DressPassageCondition(c);return c;
             }
-            int v=h.zone+2+h.id%3;
+            int v=h.zone+2+h.id%3;bool medical=h.id is Parcel.Mercy or Parcel.WardFloor;
             float baseY=h.Elevation;
             Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
             {
@@ -217,9 +217,9 @@ namespace Greywood
             {
                 foreach(int sign in new[]{-1,1})
                 {
-                    var front=Add("Sash",h.x,h.z+sign*h.d,2.84f,0,1,v);
+                    var front=Add(medical?"MedicalExteriorWindow":"Sash",h.x,h.z+sign*h.d,2.84f,0,1,medical?0:v);
                     front.localScale=new Vector3(h.w/4,1,1);c.facade.Add(front);
-                    var side=Add(h.plan==Plan.Flat?"Sash":"Wall",h.x+sign*h.w,h.z,2.84f,90,1,v);
+                    var side=Add(medical?"MedicalExteriorWindow":h.plan==Plan.Flat?"Sash":"Wall",h.x+sign*h.w,h.z,2.84f,90,1,medical?0:v);
                     side.localScale=new Vector3(h.d/4,1,1);c.facade.Add(side);
                 }
             }
@@ -277,17 +277,23 @@ namespace Greywood
             DressResidentialRoof(c);
             foreach(var b in h.walls)
             {
-                var wall=Add(h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,v);
+                bool perimeter=Mathf.Abs(b.x-h.x)>h.w-.05f||Mathf.Abs(b.z-h.z)>h.d-.05f;
+                var wall=Add(medical?(perimeter?"MedicalExteriorWall":"MedicalInteriorWall"):
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,b.d>b.w?90:0,1,medical?0:v);
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
             DressResidentialDrainage(c);
             if(h.below!=null)
             {
-                foreach(var o in h.items)if(o.kind!=Fixture.Stairs)c.props.Add(MakeProp(o));
+                foreach(var o in h.items)if(o.kind!=Fixture.Stairs)
+                {
+                    c.props.Add(MakeProp(o));
+                    if(medical&&o.kind==Fixture.InnerDoor)c.indoor.Add(Add("MedicalJamb",o.X,o.Z,.05f,o.yaw));
+                }
                 DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressFortInteriors(c);return c;
             }
             int firstTrim=c.models.Count;
-            Add("Jamb",h.x,h.z-h.d);
+            Add(medical?"MedicalJamb":"Jamb",h.x,h.z-h.d);
             Add("Sill",h.x,h.z+h.d).localScale=new Vector3(.20f,3.1f,1);
             Add("Sill",h.x,h.z+h.d,2.25f).localScale=new Vector3(.21f,1.65f,1);
             if(h.plan==Plan.Ward)Add("Cross",h.x-2.36f,h.z-h.d-.15f,1.64f,0,1.78f);
@@ -371,8 +377,10 @@ namespace Greywood
         {
             // Only real Mercy bed fixtures use the clinical variants. Their
             // stable IDs, interaction, collision and original room remain intact.
+            bool medical=o.house.id is Parcel.Mercy or Parcel.WardFloor;
             string name=o.kind==Fixture.Bed&&o.house.id==Parcel.Mercy?"MedicalBed":
-                o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":Model(o.kind);
+                o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":
+                medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire") p.moving=Rent(name+"Door",Vector3.zero);

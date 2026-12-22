@@ -6,6 +6,26 @@ using UnityEngine;
 using UnityEditor;
 public sealed class MedicalBedAssetTests
 {
+    [TestCase("MedicalInteriorWall",8f,2.7f,.293f)]
+    [TestCase("MedicalExteriorWall",8f,2.7f,.248f)]
+    [TestCase("MedicalExteriorWindow",8f,2.7f,.330f)]
+    [TestCase("MedicalDoor",1.8f,2.11f,.213f)]
+    [TestCase("MedicalJamb",2.08f,2.24f,.230f)]
+    public void ClinicalArchitectureImportsAtOriginalModuleScale(string name,float w,float h,float d)
+    {
+        var path="Assets/_Project/Resources/Art/Models/"+name+".fbx";
+        var asset=AssetDatabase.LoadAssetAtPath<GameObject>(path);Assert.NotNull(asset);
+        var importer=(ModelImporter)AssetImporter.GetAtPath(path);
+        Assert.False(importer.importAnimation);Assert.False(importer.addCollider);
+        var go=Object.Instantiate(asset);
+        try
+        {
+            var render=go.GetComponentsInChildren<MeshRenderer>(true);Assert.Greater(render.Length,0);
+            var bounds=render[0].bounds;foreach(var r in render){bounds.Encapsulate(r.bounds);foreach(var material in r.sharedMaterials){Assert.NotNull(material);Assert.True(material.name.StartsWith("Medical"));}}
+            Assert.That(bounds.size.x,Is.EqualTo(w).Within(.025f));Assert.That(bounds.size.y,Is.EqualTo(h).Within(.025f));Assert.That(bounds.size.z,Is.EqualTo(d).Within(.025f));
+            Assert.That(bounds.min.y,Is.EqualTo(0).Within(.025f));Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
+        }finally{Object.DestroyImmediate(go);}
+    }
     [TestCase("MedicalBed",.869f)]
     [TestCase("MedicalBedICU",.935f)]
     public void ImportedClinicalBedRespectsOriginalFixtureAndMaterialBudget(string name,float height)

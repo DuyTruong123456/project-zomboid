@@ -55,6 +55,33 @@ namespace Greywood
             }
             if(hospital)
             {
+                // Actual wayfinding is attached to this streamed floor. The
+                // existing entrance, ward and pharmacy directions remain true.
+                var root=c.details=new GameObject("Mercy clinical wayfinding").transform;
+                root.position=new Vector3(h.x,h.Elevation,h.z);c.tiles.SetParent(root,true);
+                void Sign(string title,float x,float atY,float z,float width,bool outside=false)
+                {
+                    var plaque=Structure(root,new Vector3(x,atY,z),new Vector3(width,.34f,.08f),0x315b61);
+                    plaque.name="Clinical plaque / "+title;
+                    var label=new GameObject(title).AddComponent<TextMesh>();label.transform.SetParent(root,false);
+                    label.transform.localPosition=new Vector3(x,atY,z-.052f);
+                    label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;
+                    label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;
+                    label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=Mathf.Min(.058f,width/(title.Length*4.9f));
+                    label.text=title;label.color=Tint(0xe9eade);
+                    var list=outside?c.facade:c.indoor;list.Add(plaque);list.Add(label.transform);
+                }
+                if(h.id==Parcel.Mercy)
+                {
+                    Sign("MERCY HOSPITAL",0,3.18f,-h.d-.20f,5.15f,true);
+                    Sign("ADMISSIONS", -2.35f,2.13f,h.Divider-h.z-.15f,2.2f);
+                    Sign("EMERGENCY WARD",2.22f,2.13f,h.Divider-h.z-.15f,3.12f);
+                }
+                else
+                {
+                    Sign("SURGERY", -2.40f,2.13f,h.Divider-h.z-.15f,2.2f);
+                    Sign("ICU / PHARMACY",2.38f,2.13f,h.Divider-h.z-.15f,3.15f);
+                }
                 foreach(var o in h.items)
                 {
                     if(o.kind==Fixture.Bed)

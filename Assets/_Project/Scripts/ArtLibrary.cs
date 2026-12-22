@@ -153,6 +153,12 @@ namespace Greywood
                 case "Pack": map="denim_fabric"; color=0x997c56;break;
                 case "Pipe":map="rusty_painted_metal";color=0x53838c;break;
                 // Medical surfaces share six purposeful physical finishes.
+                case "MedicalWallPaint":map="blue_plaster_weathered";color=0xd2d8cc;gloss=.18f;break;
+                case "MedicalWallGuard":map="plastered_wall_02";color=0xa1b7af;gloss=.30f;break;
+                case "MedicalWallRail":map=null;color=0x587f7e;gloss=.34f;break;
+                case "MedicalExteriorPanel":map="plastered_wall_02";color=0xb5b7af;gloss=.14f;break;
+                case "MedicalExteriorBase":map="cracked_concrete_02";color=0x878c89;gloss=.08f;break;
+                case "MedicalWindowGlass":map=null;color=0x53737a;gloss=.69f;break;
                 case "MedicalSteel":map=null;color=0x9ba6ab;gloss=.48f;metal=.72f;break;
                 case "MedicalPlastic":map=null;color=0xc6c9be;gloss=.54f;break;
                 case "MedicalVinyl":map=null;color=0x577d83;gloss=.42f;break;

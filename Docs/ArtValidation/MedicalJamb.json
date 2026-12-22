@@ -1,0 +1,73 @@
+{
+  "asset": "MedicalJamb",
+  "units": "metres",
+  "dims": [
+    2.080000162124634,
+    0.23000000417232513,
+    2.240000009536743
+  ],
+  "minimum": [
+    -1.040000081062317,
+    -0.11500000208616257,
+    0.0
+  ],
+  "maximum": [
+    1.040000081062317,
+    0.11500000208616257,
+    2.240000009536743
+  ],
+  "triangles": 648,
+  "triangle_budget": 1500,
+  "materials": [
+    "MedicalRubber",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Steel jamb -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber seal -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Steel jamb 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rubber seal 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Header",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Threshold",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "5b98f3f8ed1f8dbcef644bf855f7327c5de109ea4f6535a2e17d645b7e36894f",
+  "fbx_bytes": 27340
+}

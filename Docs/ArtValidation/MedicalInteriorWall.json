@@ -1,0 +1,222 @@
+{
+  "asset": "MedicalInteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2930000126361847,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.14650000631809235,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.14650000631809235,
+    2.700000047683716
+  ],
+  "triangles": 2916,
+  "triangle_budget": 6000,
+  "materials": [
+    "MedicalSteel",
+    "MedicalWallGuard",
+    "MedicalWallPaint",
+    "MedicalWallRail"
+  ],
+  "parts": [
+    {
+      "name": "Wall core",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallPaint"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel -1 7",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Coved skirting -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Buffer rail -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Rail cap -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Corner protector -1 -3.95",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Corner protector -1 3.95",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 6",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Wipeable wall panel 1 7",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallGuard"
+      ]
+    },
+    {
+      "name": "Coved skirting 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Buffer rail 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Rail cap 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Corner protector 1 -3.95",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Corner protector 1 3.95",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "f17182d5a843eb07f72ab59554bb416bfc447a0004d3f8476546818cba41c2f6",
+  "fbx_bytes": 64972
+}

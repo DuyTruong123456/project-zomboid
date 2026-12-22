@@ -855,6 +855,12 @@ namespace Greywood
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Mercy cubicle smoke failed: "+why);inRun=false;Application.Quit(1);throw new System.InvalidOperationException(why);}
                 var g=new Expedition{scares=false,silence=999,minutes=800};g.enemies.Clear();bool oldEconomy=economy;economy=false;
+                var mercy=g.ByKey(Parcel.Mercy);
+                g.X=g.CameraX=mercy.x;g.Z=g.CameraZ=mercy.z-mercy.d-2.15f;
+                g.level=0;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);g.noticeTime=0;zoom=8;Present();yield return null;
+                Require(chunks.TryGetValue(Parcel.Mercy,out var exterior)&&exterior.facade.Exists(t=>t&&t.name=="MERCY HOSPITAL")&&
+                    exterior.facade.Exists(t=>t&&t.name.StartsWith("MedicalExteriorWindow.")),"actual recognizable hospital exterior and upper clinical glazing");
+                yield return Capture("MercyPilotExterior",.18f);
                 foreach(int id in new[]{Parcel.Mercy,Parcel.WardFloor})
                 {
                     var h=g.ByKey(id);var layout=HospitalCubicleAppearance.Layout(h,false);
@@ -881,6 +887,14 @@ namespace Greywood
                         Require(bounds.size.x>2&&bounds.size.x<=2.1f&&bounds.size.z>.83f&&bounds.size.z<=.93f&&materialNames.Contains("MedicalSteel")&&materialNames.Contains("MedicalLinen")&&materialNames.Count==6,"actual visible new bed dimensions and six materials");
                     }
                     Require(bedCount==layout.Count,"actual bed fixtures preserved on this floor");
+                    Require(c.walls.Count==h.walls.Count,"same real collision-wall count");
+                    for(int wi=0;wi<c.walls.Count;wi++)
+                    {
+                        var wall=h.walls[wi];bool boundary=Mathf.Abs(wall.x-h.x)>h.w-.05f||Mathf.Abs(wall.z-h.z)>h.d-.05f;
+                        Require(c.walls[wi].name.StartsWith(boundary?"MedicalExteriorWall.":"MedicalInteriorWall.")&&c.walls[wi].GetComponentsInChildren<Collider>(true).Length==0,"actual clinical wall module, original physical route retained");
+                    }
+                    Require(c.props.Exists(p=>p.o.kind==(id==Parcel.Mercy?Fixture.Door:Fixture.InnerDoor)&&p.model.name.StartsWith("MedicalDoor.")),"actual clinical vision-panel door on original access");
+
 
                     yield return Capture(id==Parcel.Mercy?"MercyEmergencyCubicle":"MercyICUCubicles",.18f);
                 }
