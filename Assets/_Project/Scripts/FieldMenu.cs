@@ -15,7 +15,8 @@ namespace Greywood
         ArrivalClimate selectedClimate=ArrivalClimate.Original;
         ArrivalClimate MenuClimate=>(int)selectedStartChallenge>=ChallengeStarts.SupplyCount?ArrivalClimates.Legacy(selectedStartChallenge):selectedClimate;
         AmbientPopulation selectedPopulation=AmbientPopulation.Standard;
-        int selectedRenewalPolicy;
+        int selectedRenewalPolicy;bool selectedFiniteTaps;
+        void ToggleFiniteTaps()=>selectedFiniteTaps=!selectedFiniteTaps;
         void CycleRenewalPolicy()=>selectedRenewalPolicy=(selectedRenewalPolicy+1)%Expedition.RenewalPolicyCount;
         float custom=1;
         readonly string[] files=new string[4];
@@ -53,7 +54,7 @@ namespace Greywood
                 {
                     if(latest>0 && Button(x,337,361,"Continue",true,55,21)){slot=latest;Continue();}
                     if(latest==0)Text(x,350,357,"No living survivors",17,Green);
-                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedClimate=ArrivalClimate.Original;selectedPopulation=AmbientPopulation.Standard;selectedRenewalPolicy=0;scavengedCodeField="0";roamingCodeField="0";slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
+                    if(Button(x,402,361,"New game",latest==0)){selectedStartChallenge=StartChallenge.Standard;selectedClimate=ArrivalClimate.Original;selectedPopulation=AmbientPopulation.Standard;selectedRenewalPolicy=0;selectedFiniteTaps=false;scavengedCodeField="0";roamingCodeField="0";slot=1;while(slot<3 && File.Exists(SaveFile))slot++;Show(ScreenMode.New);}
                     if(Button(x,459,361,"Load game"))Show(ScreenMode.Load);
                     if(Button(x,516,361,"Settings"))Show(ScreenMode.Settings);
                     if(Button(x,573,361,"Controls"))Show(ScreenMode.Controls);
@@ -111,7 +112,8 @@ namespace Greywood
                 if(levelIndex==3)custom=GUI.HorizontalSlider(new Rect(x+572,366,339,33),custom,.6f,1.8f);
                 if(Button(x,405,442,hard?"One life":"Checkpoints",hard,40))hard=!hard;
                 if(Button(x+469,405,445,scareMode?"Scares on":"Scares off",scareMode,40))scareMode=!scareMode;
-                Text(x,448,548,"Ambient infected population",16,Gold,23);
+                Text(x,448,290,"Ambient infected population",16,Gold,23);
+                if(Button(x+300,443,274,selectedFiniteTaps?Expedition.TapsFinite:Expedition.TapsNormal,selectedFiniteTaps,27,14))ToggleFiniteTaps();
                 if(Button(x+580,443,334,Expedition.RenewalPolicyLabel(selectedRenewalPolicy),false,27,14))CycleRenewalPolicy();
                 for(int i=0;i<AmbientPopulationRules.Count;i++)
                 {

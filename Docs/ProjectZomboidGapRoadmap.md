@@ -103,3 +103,6 @@ Independent calendar and hardship choices, reproducible bounded roaming layouts,
 
 ## Implementation checkpoint: County Memories
 Further original interlocking survival and presentation: local environmental evidence, actual distinct fourth character stories, bounded animal care/behavior, real long-term structure maintenance, injury animation and individualized infected appearance. This is a playable and tested original increment, not a claim of parity with a mature reference game's sandbox, co-op or mod ecosystem.
+
+### Optional finite home taps
+New independent world option for survival expeditions: confirmed ordinary residential sinks keep their original finite cistern stock even after the municipal pump story milestone; their showers no longer offer running-water washes. The default and existing saves preserve original water behavior, starter shelter and named story or institutional sites are unchanged. The actual raw bathwater and treatment loop remains available. No new items, free water or artificial stock. The New Game option is compact and bilingual. Model tests exercise actual ordinary home fills through depletion, no direct-action refill, and original default behavior; native setup/save and EditMode persistence tests cover the independent option.

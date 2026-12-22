@@ -98,11 +98,11 @@ namespace Greywood
                 case Fixture.Bed:case Fixture.Sofa:yield return "Sleep";yield return Expedition.NapAction;if(Expedition.CanPadReliefCot(this))yield return Expedition.PadReliefCotAction;break;
                 case Fixture.Table:if(s.stock>0) yield return "Take";else yield return "Place";break;
                 case Fixture.Chair:yield return "Rest";break;
-                case Fixture.Shower:yield return "Wash";break;
+                case Fixture.Shower:if(!g.RestrictedResidentialTap(this))yield return "Wash";break;
                 case Fixture.Bath:if(g.BathWaterAvailable(this))yield return "Recover bathwater";break;
                 case Fixture.Workbench:yield return "Repair gear";yield return "Craft spear";break;
                 case Fixture.Generator:yield return "Refuel";goto case Fixture.Panel;
-                case Fixture.Sink:if(s.on) yield return "Fill";goto case Fixture.Panel;
+                case Fixture.Sink:if(s.on&&(!g.RestrictedResidentialTap(this)||g.WaterTapCanFill(this))) yield return "Fill";goto case Fixture.Panel;
                 case Fixture.TV:case Fixture.Radio:case Fixture.Lamp:case Fixture.Panel:yield return s.on?"Switch off":"Switch on";break;
             }
             if(g.playerGrime>=20&&g.CleanClothesFixture(this))yield return Expedition.CleanClothesAction;
@@ -412,7 +412,7 @@ namespace Greywood
                     Tell(s.item==0?"Channel 9 • Hold the shelter until dawn":s.item==1?"Channel 4 • Mercy annex still has medicine":"Static. Someone is breathing on the line.");LogEntry(notice);
                     break;
                 case "Fill":
-                    if(s.stock<=0 && !pump){Need("the pump restored");return;}
+                    if(!WaterTapCanFill(o)){if(RestrictedResidentialTap(o))Tell("The household cistern is dry");else Need("the pump restored");return;}
                     if(!bag.Add(Item.Water)){Tell("Pack full");return;}if(s.stock>0)s.stock--;break;
                 case "Cook fish":CookCaughtFish(o);break;
                 case "Cook game":CookVenison(o);break;
@@ -423,7 +423,7 @@ namespace Greywood
                     bag.Take(Item.Food);Advance(cookMinutes);GainCookingPractice();Noise(o.X,o.Z,5,"knock");break;
                 case "Recover bathwater":Tell(RecoverBathWater(o));return;
                 case CleanClothesAction:Tell(CleanClothes(o));return;
-                case "Wash":if(!pump){Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);CleanGrime(50);break;
+                case "Wash":if(!WaterTapCanWash(o)){if(RestrictedResidentialTap(o))Tell("No running water in this house");else Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);CleanGrime(50);break;
                 case "Rest":
                     if(Combat)return;
                     bool regentRest=RegentRestStart(o);float regentStart=MealNow;

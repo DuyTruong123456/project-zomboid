@@ -24,8 +24,29 @@ namespace Greywood
         }
         static bool Offers(Fitting o,Expedition g)
         {foreach(string action in o.Actions(g))if(action=="Recover bathwater")return true;return false;}
+        public static void LimitedTapChecks()
+        {
+            var g=new Expedition{scares=false,silence=999,minutes=600,finiteResidentialTaps=true};g.enemies.Clear();
+            var home=g.ByKey(21);var tap=home.Find(Fixture.Sink);Need(tap!=null&&g.RestrictedResidentialTap(tap),"actual ordinary eligible tap");
+            Stand(g,tap);g.enemies.Clear();g.pump=true;tap.state.on=true;
+            int available=tap.state.stock,water=g.bag.Count(Item.Water);
+            Need(available>0&&g.WaterTapCanFill(tap),"actual original cistern remains available");
+            for(int i=0;i<available;i++)g.Act(tap,"Fill");
+            Need(tap.state.stock==0&&g.bag.Count(Item.Water)==water+available&&!g.WaterTapCanFill(tap),"actual finite stock is consumed even after pump restored");
+            foreach(var action in tap.Actions(g))Need(action!="Fill","dry tap no longer offers collection");
+            g.Act(tap,"Fill");Need(g.bag.Count(Item.Water)==water+available&&tap.state.stock==0,"direct repeated action cannot grant free water");
+            g.Advance(30);Need(!g.WaterTapCanFill(tap),"time never refills the abandoned tap");
+            Need(g.WaterTapCanFill(g.shelter.Find(Fixture.Sink))&&!g.RestrictedResidentialTap(g.shelter.Find(Fixture.Sink)),"actual starting shelter unchanged");
+            var protectedTap=g.ByKey(Parcel.Mercy).Find(Fixture.Sink);
+            if(protectedTap!=null)Need(!g.RestrictedResidentialTap(protectedTap),"authored medical site unchanged");
+            g.finiteResidentialTaps=false;
+            Need(g.WaterTapCanFill(tap),"legacy and standard expeditions retain original pump behavior");
+            g.Act(tap,"Fill");Need(g.bag.Count(Item.Water)==water+available+1,"actual ordinary default post-pump fill preserved");
+            Console.WriteLine("Finite home taps: actual Oak residence paid finite cistern, direct exhaustion, untouched shelter and default pump restored behavior passed");
+        }
         public static void Run()
         {
+            LimitedTapChecks();
             var g=OakBath(out var bath);int inventory=g.bag.Count(Item.Water);float time=g.MealNow;int splashes=0;
             g.Sound=(name,x,z)=>{if(name=="splash"){Need(x==bath.X&&z==bath.Z,"actual fixed water source");splashes++;}};
             Need(Offers(bath,g)&&g.camp.jug==0&&BathWater.Remaining(bath)==3,"real available finite dirty water");

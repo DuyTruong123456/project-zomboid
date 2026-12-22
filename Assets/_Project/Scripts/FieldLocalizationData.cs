@@ -2181,6 +2181,8 @@ namespace Greywood
             ["Nest empty"]="Ổ trứng trống",["Need one plank and pack space"]="Cần một tấm ván và chỗ trống trong túi",
             ["Cooked orchard egg meal"]="Đã nấu bữa trứng nhà vườn",
             ["Ambient infected population"]="Mật độ xác sống lưu động",
+            ["Home taps: normal"]="Vòi nhà: thường",["Home taps: finite"]="Vòi nhà: hữu hạn",
+            ["The household cistern is dry"]="Bể nước trong nhà đã cạn",["No running water in this house"]="Nhà này không có nước máy",
             ["Renewal: 3 days"]="Tái xuất hiện: 3 ngày",["Renewal: 7 days"]="Tái xuất hiện: 7 ngày",["Renewal: off"]="Tái xuất hiện: tắt",
             ["Standard"]="Tiêu chuẩn",["Sparse"]="Thưa thớt",["Crowded"]="Đông đúc",
             ["Sparse: 138 ambient infected, with quiet outskirts and denser populated sites."]="Thưa thớt: 138 xác sống lưu động, ngoại ô yên tĩnh và các khu dân cư đông hơn.",

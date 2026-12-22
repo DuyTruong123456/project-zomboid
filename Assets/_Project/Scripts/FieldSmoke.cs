@@ -2585,6 +2585,7 @@ namespace Greywood
             }
             if(bathWaterSmoke)
             {
+                BathWaterChecks.LimitedTapChecks();
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Bath water smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
                 var g=BathWaterChecks.OakBath(out var bath);bool old=prefs.vi;
                 prefs.vi=false;Enter(g);zoom=4.3f;
@@ -3327,8 +3328,9 @@ namespace Greywood
                 string path=Path.Combine(output,"challenge-start-smoke-save.json");float hunger=g.hunger;
                 try{Require(SaveSlots.Write(path,g),"disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.StartPreset==StartChallenge.ExhaustedArrival&&Mathf.Abs(copy.hunger-hunger)<.001f&&!copy.ChooseStartChallenge(StartChallenge.LeanSupplies),"save persists identity without reapplying");}finally{if(File.Exists(path))File.Delete(path);}
                 Show(ScreenMode.Menu);Show(ScreenMode.New);selectedStartChallenge=StartChallenge.Standard;levelIndex=Expedition.BabyDifficulty;
-                Require(Tr("Baby")=="Baby"&&selectedRenewalPolicy==0,"actual English baby option and default three-day renewal");
+                Require(Tr("Baby")=="Baby"&&selectedRenewalPolicy==0&&!selectedFiniteTaps,"actual English baby option and default three-day renewal");
                 CycleRenewalPolicy();Require(selectedRenewalPolicy==1,"actual seven-day sandbox renewal selected");
+                ToggleFiniteTaps();Require(selectedFiniteTaps,"actual independently selected finite home taps");
                 yield return Capture("NewGameBabyModeEN",.12f);
                 ToggleLanguage();
                 Require(prefs.vi&&Tr("Baby")=="Tập chơi"&&files[slot]=="Trống"&&Tr(SurvivorBackground.Role(SurvivorOrigin.Morgan))=="Cư dân Greywood",
@@ -3336,7 +3338,7 @@ namespace Greywood
                 yield return Capture("NewGameBabyModeVI",.12f);
                 ToggleLanguage();Require(!prefs.vi&&files[slot]=="Empty","actual English slot summary restored");
                 Begin();var baby=game;
-                Require(baby.BabyMode&&baby.hunger==0&&baby.thirst==0&&baby.Stage==0&&baby.scares&&baby.RenewalPolicy==1&&baby.ConfiguredRenewalMinutes==7*1440,"actual baby run retains authored world, mission and selected renewal");
+                Require(baby.BabyMode&&baby.hunger==0&&baby.thirst==0&&baby.Stage==0&&baby.scares&&baby.RenewalPolicy==1&&baby.ConfiguredRenewalMinutes==7*1440&&baby.finiteResidentialTaps,"actual baby run retains authored world, mission and selected renewal");
                 baby.X=baby.CameraX=6.2f;baby.Z=baby.CameraZ=8.2f;baby.Refresh(true);baby.Travel(0);baby.Plant();
                 var passive=new Infected(50199,baby.X+.85f,baby.Z){intent=Intent.Hunt,wind=.01f,memory=8};
                 baby.enemies.Add(passive);float px=passive.x,pz=passive.z,hp=baby.health;
@@ -3345,7 +3347,7 @@ namespace Greywood
                 Require(passive.x==px&&passive.z==pz&&passive.intent==Intent.Idle&&baby.health==hp&&baby.hunger==0&&baby.thirst==0,"actual stationary infected and unchanged hunger/thirst during time and noise");
                 yield return Capture("BabyModeRealWorld",.12f);
                 path=Path.Combine(output,"baby-mode-smoke-save.json");
-                try{Require(SaveSlots.Write(path,baby),"actual disposable baby save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.BabyMode&&copy.hunger==0&&copy.thirst==0&&copy.RenewalPolicy==1,"new difficulty and renewal setting survive save/reload");}finally{if(File.Exists(path))File.Delete(path);}
+                try{Require(SaveSlots.Write(path,baby),"actual disposable baby save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.BabyMode&&copy.hunger==0&&copy.thirst==0&&copy.RenewalPolicy==1&&copy.finiteResidentialTaps,"new difficulty and renewal setting survive save/reload");}finally{if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Challenge starts smoke PASS: real bilingual presets and Baby menu, actual stationary nonattacking infected, free needs, origin/mission and disposable saves intact");inRun=false;RequestOrderlyExit();yield break;
             }
             if(countySeasonSmoke)

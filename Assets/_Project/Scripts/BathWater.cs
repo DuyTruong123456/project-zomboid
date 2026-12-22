@@ -23,6 +23,16 @@ namespace Greywood
     }
     public sealed partial class Expedition
     {
+        // Opt-in per-world utility hardship, absent from legacy saves means
+        // original behavior. Only confirmed ordinary residences lose their
+        // post-pump unlimited taps; starter, named stories and institutions
+        // retain their existing supplies and utility logic.
+        public bool finiteResidentialTaps;
+        public const string TapsNormal="Home taps: normal",TapsFinite="Home taps: finite";
+        public bool RestrictedResidentialTap(Fitting o)=>finiteResidentialTaps&&o?.house!=null&&o.label==null&&
+            o.kind is Fixture.Sink or Fixture.Shower&&ResidentialIdentity.LayoutEligible(o.house);
+        public bool WaterTapCanFill(Fitting o)=>o!=null&&(o.state.stock>0||pump&&!RestrictedResidentialTap(o));
+        public bool WaterTapCanWash(Fitting o)=>pump&&!RestrictedResidentialTap(o);
         public bool BathWaterAvailable(Fitting o)=>BathWater.Remaining(o)>0&&!o.state.broken;
         public string BathWaterInspect(Fitting o)
         {
