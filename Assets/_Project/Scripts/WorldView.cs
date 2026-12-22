@@ -97,7 +97,7 @@ namespace Greywood
             foreach(var rig in rigs.Values)foreach(var mesh in rig.meshes)Destroy(mesh);
             Destroy(fabric);Destroy(disc);Destroy(shade);art?.Release();
             weather?.Release();groundMist?.Release();FreeReedwater();
-            FreeBlazeAftermath();FreeApocalypse();FreeBloodTraces();FreeCombatImpactVisuals();FreeMudTracks();FreeGutterRunoff();sounds?.Release();
+            FreeBlazeAftermath();FreeApocalypse();FreeAftermath();FreeBloodTraces();FreeCombatImpactVisuals();FreeMudTracks();FreeGutterRunoff();sounds?.Release();
             if(grading) Destroy(grading);
         }
         void Quality()
@@ -238,7 +238,8 @@ namespace Greywood
                 if(walkers[i]!=null && (walkers[i].Identity!=e.id || walkers[i].Armored!=e.armored || walkers[i].Firefighter!=e.firefighter || walkers[i].Variant!=e.variant || walkers[i].Type!=kind && !walkers[i].ChangedGait(e))){walkers[i].Release();walkers[i]=null;}
                 walkers[i]??=new ResidentView(art,kind,e.id,e.armored,e.firefighter,e.variant);
                 if(e.FieldSearch)e.EnsureGaze();
-                var dir=e.intent==Intent.Hunt?new Vector3(e.tx-e.x,0,e.tz-e.z):
+                var dir=e.feeding!=FeedingPhase.None?new Vector3(e.feedingX-e.x,0,e.feedingZ-e.z):
+                    e.intent==Intent.Hunt?new Vector3(e.tx-e.x,0,e.tz-e.z):
                     e.FieldSearch?new Vector3(e.gazeX,0,e.gazeZ):Vector3.zero;
                 if(e.stair.Active)
                 {
@@ -250,7 +251,9 @@ namespace Greywood
                 Vector3 feet=e.stair.InFlight?new Vector3(e.x,game.AgentStairHeight(e.stair)+.054f,e.z):Footing(e.x,e.z);
                 walkers[i].Tick(feet,dt,false,e.hp<=0,Mathf.Max(e.stagger,e.ShadeShield?e.shadeRecoil*.4f:0),0,false,false,dir,
                     lunge,game,0,e.zone,null,e);
+                walkers[i].ApplyAftermathDetail(CurrentGore);
             }
+            DrawAftermath();
             DrawCombatImpactVisuals(dt);
             foreach(var m in masks)
             {

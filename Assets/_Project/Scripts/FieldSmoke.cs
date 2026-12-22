@@ -4103,6 +4103,23 @@ namespace Greywood
                 try{Require(SaveSlots.Write(impactPath,bitRun),"actual synthetic injury save");var copy=SaveSlots.Read(impactPath);Require(copy!=null&&copy.combatImpacts.Count==0&&copy.bleeding==bitRun.bleeding&&Mathf.Abs(copy.health-bitRun.health)<.01f,"actual injury retained without stale transient effects replay");}
                 finally{if(File.Exists(impactPath))File.Delete(impactPath);}
                 bitRun.Consume(Item.Bandage);bitRun.Advance(60);Present();Require(ActiveCombatStains==0&&ActiveCombatSurfaceMarks==0,"actual visual floor and body contact stains expire through game time");
+                var aftermath=AftermathChecks.Scene(out var feeder,out var sceneBody);aftermath.Think(.05f,true);
+                Require(feeder.Feeding&&feeder.feedingId==sceneBody.id,"actual authored body and local feeding");
+                int savedGore=prefs.gore;bool savedMotion=prefs.quietCamera;
+                prefs.gore=1;prefs.quietCamera=false;Enter(aftermath);zoom=7.2f;
+                aftermath.CameraX=(aftermath.X+sceneBody.x)*.5f;aftermath.CameraZ=(aftermath.Z+sceneBody.z)*.5f;
+                Present();yield return null;Present();
+                Require(VisibleAuthoredCorpses>0&&activeCorpseMarks>0&&activeCorpseDamage==0&&walkers[0].AppliedFeedingPose,
+                    "actual grounded body, limited stain and feeding pose");
+                yield return Capture("AftermathLimited",.08f);
+                prefs.gore=0;Present();Require(VisibleAuthoredCorpses>0&&activeCorpseMarks==0&&activeCorpseDamage==0,
+                    "gore off preserves actual inert bodies but hides graphic decoration");
+                prefs.gore=2;Present();Require(activeCorpseDamage>0&&activeCorpseMarks>0,"full setting adds actual restrained corpse damage");
+                prefs.quietCamera=true;Present();Require(CurrentGore==GoreDetail.Limited&&activeCorpseDamage==0,
+                    "reduced-motion accessibility caps full depiction");
+                aftermath.Noise(feeder.x+1,feeder.z,8,"clatter");Present();
+                Require(!feeder.Feeding&&!walkers[0].AppliedFeedingPose,"accepted real cue interrupts visual feeding");
+                prefs.gore=savedGore;prefs.quietCamera=savedMotion;
                 Debug.Log("Blood trace smoke PASS: actual bleeding footsteps, fair old clues, accepted melee/shot/bite contact, bone-based blood, bounded floor stains, finite care and expiry");inRun=false;RequestOrderlyExit();yield break;
             }
             if(prisonReviewSmoke)

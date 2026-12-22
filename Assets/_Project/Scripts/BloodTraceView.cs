@@ -22,6 +22,7 @@ namespace Greywood
                     float size=Mathf.Lerp(.07f,.18f,Mathf.Clamp01(mark.life/Expedition.BloodTraceLifetime));
                     var t=traceMarks[i];t.gameObject.SetActive(true);t.position=Footing(mark.x,mark.z)+Vector3.up*.014f;
                     t.localScale=new Vector3(size,.009f,size*.63f);
+                    t.GetComponent<Renderer>().sharedMaterial=CurrentGore==GoreDetail.Off?Enamel(0x645f55):Enamel(0x65352d);
                     t.rotation=Quaternion.Euler(0,mark.id*37%180,0);
                 }
                 else if(traceMarks[i])traceMarks[i].gameObject.SetActive(false);
@@ -168,6 +169,7 @@ namespace Greywood
                 ClearCombatImpactVisuals();impactViewRun=game;impactCursor=game.combatImpactSerial;lastImpactClock=game.MealNow;
             }
             if(!inRun){ClearCombatImpactVisuals();return;}
+            if(CurrentGore==GoreDetail.Off){ClearCombatImpactVisuals();impactCursor=game.combatImpactSerial;return;}
             if(mode!=ScreenMode.Play)return;
             if(impactCursor>game.combatImpactSerial){ClearCombatImpactVisuals();impactCursor=0;}
             foreach(var impact in game.combatImpacts)

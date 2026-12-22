@@ -17,6 +17,7 @@ namespace Greywood
         void FreezeBabyInfected(Infected actor)
         {
             if(!BabyPassive(actor)||actor.hp<=0)return;
+            actor.EndFeeding();
             actor.intent=Intent.Idle;actor.memory=actor.wind=actor.heardWeight=0;
             actor.tx=actor.x;actor.tz=actor.z;actor.rushTime=actor.callDelay=actor.breachInterest=actor.breachSwing=0;
             if(actor.stair.Active)actor.stair.Clear();

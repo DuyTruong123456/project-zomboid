@@ -232,6 +232,9 @@ namespace Greywood
                     if(Row(Tr("Language")+"   /   "+(prefs.vi?"Tiếng Việt":"English")))ToggleLanguage();
                     if(Row("High contrast",prefs.contrast))prefs.contrast=!prefs.contrast;
                     if(Row("Reduce motion",prefs.quietCamera))prefs.quietCamera=!prefs.quietCamera;
+                    var gore=AftermathAppearance.Detail(prefs.gore,prefs.quietCamera);
+                    if(Row(Tr("Gore detail")+"  /  "+Tr(gore==GoreDetail.Off?"Gore off":gore==GoreDetail.Full?"Gore full":"Limited")))
+                        prefs.gore=((int)gore+1)%(prefs.quietCamera?2:3);
                     Slider("Text size",ref prefs.type,.9f,1.18f);Slider("Interface scale",ref prefs.ui,.85f,1);Slider("Flash intensity",ref prefs.flash,0,1);break;
             }
         }

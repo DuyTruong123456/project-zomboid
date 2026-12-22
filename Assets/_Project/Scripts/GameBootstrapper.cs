@@ -79,7 +79,7 @@ namespace Greywood
         void Begin()
         {
             var run=new Expedition{hardcore=hard,callsign=string.IsNullOrWhiteSpace(nameField)?SurvivorBackground.Name(selectedOrigin):nameField.Trim(),difficulty=levelIndex,pressure=Pressure,scares=scareMode,ambientPopulation=selectedPopulation,roamingLayoutCode=SelectedRoamingCode};
-            run.EnableResidentialIdentity();run.ChooseOrigin(selectedOrigin);run.ChooseStartChallenge(selectedStartChallenge,SelectedScavengedCode,(int)selectedStartChallenge<ChallengeStarts.SupplyCount?selectedClimate:ArrivalClimate.Original);run.EnablePopulationRenewal();Enter(run);
+            run.EnableResidentialIdentity();run.ChooseOrigin(selectedOrigin);run.ChooseStartChallenge(selectedStartChallenge,SelectedScavengedCode,(int)selectedStartChallenge<ChallengeStarts.SupplyCount?selectedClimate:ArrivalClimate.Original);run.EnablePopulationRenewal();run.EnableAftermath();Enter(run);
             Save();
         }
         void Save()
@@ -92,7 +92,7 @@ namespace Greywood
         {
             var loaded=SaveSlots.Read(SaveFile);
             if(loaded==null) status="No living survivor in slot "+slot;
-            else {loaded.EnablePopulationRenewal();Enter(loaded);}
+            else {loaded.EnablePopulationRenewal();loaded.EnableAftermath();Enter(loaded);}
         }
         bool inRun,smoke=false;
         bool Running=>inRun && mode!=ScreenMode.Death;
