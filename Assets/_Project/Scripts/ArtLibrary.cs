@@ -135,6 +135,10 @@ namespace Greywood
                     gloss=variant is 1 or 2 or 3 or 8?.23f:.10f;
                     metal=variant is 1 or 2 or 3 or 8?.11f:0;
                     break;
+                case "SchoolBrick":map="school_brick";color=0xe8d9cf;gloss=.12f;break;
+                case "SchoolStone":map="concrete_pavement_02";color=0xc2bdb1;gloss=.14f;break;
+                case "SchoolWallPaint":map="plastered_wall_02";color=0xdbded0;gloss=.15f;break;
+                case "SchoolGlass":map=null;color=0x536e70;gloss=.72f;break;
                 case "SchoolLaminate":map=null;color=0x7f9b88;gloss=.31f;break;
                 case "SchoolBirch":map="wood_planks_dirt";color=0xc2b295;gloss=.28f;break;
                 case "SchoolSteel":map=null;color=0x707d78;gloss=.41f;metal=.58f;break;

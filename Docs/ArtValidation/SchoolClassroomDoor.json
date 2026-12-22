@@ -1,0 +1,124 @@
+{
+  "asset": "SchoolClassroomDoor",
+  "units": "metres",
+  "dims": [
+    1.800000011920929,
+    0.1850000023841858,
+    2.0999999046325684
+  ],
+  "minimum": [
+    -0.8999999761581421,
+    -0.0925000011920929,
+    0.0
+  ],
+  "maximum": [
+    0.9000000357627869,
+    0.0925000011920929,
+    2.0999999046325684
+  ],
+  "triangles": 1404,
+  "triangle_budget": 1600,
+  "materials": [
+    "SchoolGlass",
+    "SchoolLaminate",
+    "SchoolSteel",
+    "SchoolStone"
+  ],
+  "parts": [
+    {
+      "name": "Painted classroom lower leaf",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Painted classroom upper leaf",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Left solid mid panel",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Right solid mid panel",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Observation casing upright",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Observation casing upright.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Observation casing crosspiece",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Observation casing crosspiece.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Actual muted observation glazing",
+      "triangles": 108,
+      "materials": [
+        "SchoolGlass"
+      ]
+    },
+    {
+      "name": "Ordinary handle",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Toe protection",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Ordinary handle.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Toe protection.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "861e7d0dd252aa87f5ac250f9dfcc75a8da828c9f522b6cc2064e0e2b97ce982",
+  "fbx_bytes": 42348
+}

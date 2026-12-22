@@ -1,0 +1,109 @@
+{
+  "asset": "SchoolCanopy",
+  "units": "metres",
+  "dims": [
+    5.800000190734863,
+    1.6480000019073486,
+    0.37549999356269836
+  ],
+  "minimum": [
+    -2.9000000953674316,
+    -0.8240000009536743,
+    0.0
+  ],
+  "maximum": [
+    2.9000000953674316,
+    0.8240000009536743,
+    0.37549999356269836
+  ],
+  "triangles": 1188,
+  "triangle_budget": 1700,
+  "materials": [
+    "SchoolPlastic",
+    "SchoolSteel",
+    "SchoolStone"
+  ],
+  "parts": [
+    {
+      "name": "Shallow coated entrance roof",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Front fascia",
+      "triangles": 108,
+      "materials": [
+        "SchoolPlastic"
+      ]
+    },
+    {
+      "name": "Rear fascia",
+      "triangles": 108,
+      "materials": [
+        "SchoolPlastic"
+      ]
+    },
+    {
+      "name": "Canopy edge folded trim",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Canopy edge folded trim.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Bracing attachment",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Bracing attachment.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Bracing attachment.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Visible soffit beam",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Visible soffit beam.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Visible soffit beam.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e592353c0ffa9042d31cf59561ad531f7dd017dd759405388adc688253414733",
+  "fbx_bytes": 37404
+}

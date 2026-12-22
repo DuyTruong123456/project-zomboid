@@ -7206,8 +7206,18 @@ namespace Greywood
                     g.enemies.Clear();g.Refresh(true);g.Travel(0);g.revision++;zoom=4.65f;
                     yield return new WaitForSecondsRealtime(.4f);
                     Require(chunks.TryGetValue(parcel.Campus,out var chunk) && chunk.parcel==parcel && chunk.detailed,"streamed site "+name);
+                    if(SchoolAppearance.Supports(parcel))
+                    {
+                        Require(chunk.roof.name.StartsWith("MedicalRoof.")&&chunk.walls.Count==parcel.walls.Count&&chunk.walls.TrueForAll(t=>t.name.StartsWith("SchoolExteriorWall.")||t.name.StartsWith("SchoolInteriorWall."))&&
+                            chunk.steps.FindAll(t=>t.name.StartsWith("SchoolStairTread.")).Count==14,
+                            "actual distinct school masonry and painted interiors, concrete steps preserve original flight");
+                        if(parcel.below==null)Require(chunk.facade.Exists(t=>t.name.StartsWith("SchoolCanopy."))&&chunk.facade.Exists(t=>t.name.StartsWith("SchoolExteriorWindow."))&&
+                            chunk.props.Exists(p=>p.o.kind==Fixture.Door&&p.model.name=="SchoolPublicDoor.0"),"actual school exterior, glazed classrooms and original moving entry");
+                        else Require(chunk.props.Exists(p=>p.o.kind==Fixture.InnerDoor&&p.model.name=="SchoolClassroomDoor.0"),"actual classroom door with original barricade interaction");
+                    }
                     yield return Capture(name);
                 }
+                yield return Visit(61,0,-g.ByKey(61).d-2.3f,"SchoolExterior");
                 yield return Visit(61,0,-2,"School");
                 yield return Visit(461,-3.7f,3,"Classroom");
                 yield return Visit(62,-3,4,"Control");

@@ -1,0 +1,358 @@
+{
+  "asset": "SchoolExteriorWindow",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.38999998569488525,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.19499999284744263,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.19499999284744263,
+    2.700000047683716
+  ],
+  "triangles": 4968,
+  "triangle_budget": 5000,
+  "materials": [
+    "SchoolBrick",
+    "SchoolGlass",
+    "SchoolLaminate",
+    "SchoolRubber",
+    "SchoolSteel",
+    "SchoolStone",
+    "SchoolWallPaint"
+  ],
+  "parts": [
+    {
+      "name": "Masonry structural core",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Painted internal plaster facing",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Masonry structural core.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Painted internal plaster facing.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Masonry structural core.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Painted internal plaster facing.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Masonry structural core.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Painted internal plaster facing.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Masonry structural core.004",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Painted internal plaster facing.004",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Masonry structural core.005",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Painted internal plaster facing.005",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Wide classroom window frame",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Upper classroom window frame",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Muted architectural glazing",
+      "triangles": 108,
+      "materials": [
+        "SchoolGlass"
+      ]
+    },
+    {
+      "name": "Muted architectural glazing.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolGlass"
+      ]
+    },
+    {
+      "name": "Continuous fixed upper ventilation rail",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "External cast sill",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Internal window board",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Wide classroom window frame.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Upper classroom window frame.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.004",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.005",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Muted architectural glazing.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolGlass"
+      ]
+    },
+    {
+      "name": "Muted architectural glazing.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolGlass"
+      ]
+    },
+    {
+      "name": "Continuous fixed upper ventilation rail.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "External cast sill.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Internal window board.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Wide classroom window frame.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Upper classroom window frame.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.006",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.007",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Classroom window mullion.008",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Muted architectural glazing.004",
+      "triangles": 108,
+      "materials": [
+        "SchoolGlass"
+      ]
+    },
+    {
+      "name": "Muted architectural glazing.005",
+      "triangles": 108,
+      "materials": [
+        "SchoolGlass"
+      ]
+    },
+    {
+      "name": "Continuous fixed upper ventilation rail.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "External cast sill.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Internal window board.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Exterior concrete plinth",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "External lintel band",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Interior washable dado",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Interior resilient skirting",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4a9c5c43d24f7e25d6e32f3b3fb1a3232ac18a7f157997d65e18989ba5fd8878",
+  "fbx_bytes": 103564
+}

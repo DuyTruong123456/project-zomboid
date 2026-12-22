@@ -184,8 +184,8 @@ namespace Greywood
             if(!upper)
             {
                 Sign(school?"WILLOW   ACADEMY":jail?"BLACKRIDGE   /   INTAKE":"G A L L E R I A",0,3.36f,-h.d-.18f,6,false);
-                Block(0,2.68f,-h.d-.85f,6,.15f,1.76f,accent,false,false);
-                for(int i=-2;i<=2;i++)Block(i,2.57f,-h.d-1.51f,.69f,.046f,.11f,0xffdb92,true,false);
+                if(!school){Block(0,2.68f,-h.d-.85f,6,.15f,1.76f,accent,false,false);
+                    for(int i=-2;i<=2;i++)Block(i,2.57f,-h.d-1.51f,.69f,.046f,.11f,0xffdb92,true,false);}
             }
             // A separate interior surface keeps the roof cutaway and room masks intact.
             var floor=VisualMesh("Quad");c.tiles=floor.transform;

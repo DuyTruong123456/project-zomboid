@@ -15,6 +15,14 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("SchoolExteriorWall",8f,2.7f,.3115f)]
+    [TestCase("SchoolExteriorWindow",8f,2.7f,.39f)]
+    [TestCase("SchoolInteriorWall",8f,2.7f,.275f)]
+    [TestCase("SchoolCanopy",5.8f,.3755f,1.648f)]
+    [TestCase("SchoolParapet",8f,.354f,.31f)]
+    [TestCase("SchoolPublicDoor",1.8f,2.099f,.167f)]
+    [TestCase("SchoolClassroomDoor",1.8f,2.1f,.185f)]
+    [TestCase("SchoolStairTread",1.435f,.23f,1f)]
     [TestCase("SchoolStudentDesk",.877f,.817f,.64f)]
     [TestCase("DrawerSchoolDesk",.735f,.155f,.4555f)]
     [TestCase("SchoolClassroomChair",.475f,.8625f,.5395f)]

@@ -1,0 +1,76 @@
+{
+  "asset": "SchoolExteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3114999830722809,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.15574999153614044,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.15574999153614044,
+    2.700000047683716
+  ],
+  "triangles": 648,
+  "triangle_budget": 1800,
+  "materials": [
+    "SchoolBrick",
+    "SchoolLaminate",
+    "SchoolRubber",
+    "SchoolStone",
+    "SchoolWallPaint"
+  ],
+  "parts": [
+    {
+      "name": "Masonry structural core",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Painted internal plaster facing",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Exterior concrete plinth",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "External lintel band",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Interior washable dado",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Interior resilient skirting",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3f1bcd8acfa7ee0bfde53e076d9c8c322dfda468a812d3a2dd2576b4021e586d",
+  "fbx_bytes": 30684
+}

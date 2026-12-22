@@ -1,0 +1,74 @@
+{
+  "asset": "SchoolParapet",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3100000023841858,
+    0.3540000021457672
+  ],
+  "minimum": [
+    -4.0,
+    -0.1550000011920929,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1550000011920929,
+    0.3540000021457672
+  ],
+  "triangles": 648,
+  "triangle_budget": 1300,
+  "materials": [
+    "SchoolBrick",
+    "SchoolRubber",
+    "SchoolStone"
+  ],
+  "parts": [
+    {
+      "name": "Low continuous masonry parapet",
+      "triangles": 108,
+      "materials": [
+        "SchoolBrick"
+      ]
+    },
+    {
+      "name": "Cast concrete coping",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Coping joint",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Coping joint.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Coping joint.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Coping joint.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "2b623d62195430006fe2dbf43b1e8a665cdfebf1b8d3c4dc855c271e3b3c4185",
+  "fbx_bytes": 27788
+}

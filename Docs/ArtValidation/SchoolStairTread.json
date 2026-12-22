@@ -1,0 +1,45 @@
+{
+  "asset": "SchoolStairTread",
+  "units": "metres",
+  "dims": [
+    1.434999942779541,
+    1.0,
+    0.22999998927116394
+  ],
+  "minimum": [
+    -0.7174999713897705,
+    -0.5,
+    0.0
+  ],
+  "maximum": [
+    0.7174999713897705,
+    0.5,
+    0.22999998927116394
+  ],
+  "triangles": 216,
+  "triangle_budget": 400,
+  "materials": [
+    "SchoolRubber",
+    "SchoolStone"
+  ],
+  "parts": [
+    {
+      "name": "Concrete stair tread",
+      "triangles": 108,
+      "materials": [
+        "SchoolStone"
+      ]
+    },
+    {
+      "name": "Resilient non-slip nosing",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "91d135ed20aaefc950b1e656cefea4743880330a6cf9bf8c9284c9f1d76de87c",
+  "fbx_bytes": 19708
+}

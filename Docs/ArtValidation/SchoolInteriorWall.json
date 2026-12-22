@@ -1,0 +1,82 @@
+{
+  "asset": "SchoolInteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2750000059604645,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.13750000298023224,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.13750000298023224,
+    2.700000047683716
+  ],
+  "triangles": 756,
+  "triangle_budget": 1400,
+  "materials": [
+    "SchoolLaminate",
+    "SchoolPlastic",
+    "SchoolRubber",
+    "SchoolWallPaint"
+  ],
+  "parts": [
+    {
+      "name": "Institutional plaster wall core",
+      "triangles": 108,
+      "materials": [
+        "SchoolWallPaint"
+      ]
+    },
+    {
+      "name": "Resilient classroom dado",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Green transition cap",
+      "triangles": 108,
+      "materials": [
+        "SchoolPlastic"
+      ]
+    },
+    {
+      "name": "Rubber coved skirting",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Resilient classroom dado.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Green transition cap.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolPlastic"
+      ]
+    },
+    {
+      "name": "Rubber coved skirting.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "80d49d77c4a848a6e13916c1ba05c3478fcf2b3a4efd85494d0f71ef9efbff59",
+  "fbx_bytes": 31004
+}
