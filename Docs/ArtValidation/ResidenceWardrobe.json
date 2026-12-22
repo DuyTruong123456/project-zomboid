@@ -1,0 +1,371 @@
+{
+  "asset": "ResidenceWardrobe",
+  "units": "metres",
+  "dims": [
+    1.152999997138977,
+    0.6499999761581421,
+    1.8799999952316284
+  ],
+  "minimum": [
+    -0.5764999985694885,
+    -0.32499998807907104,
+    0.0
+  ],
+  "maximum": [
+    0.5764999985694885,
+    0.32499998807907104,
+    1.8799999952316284
+  ],
+  "triangles": 4676,
+  "triangle_budget": 8500,
+  "materials": [
+    "ResidenceApplianceSteel",
+    "ResidenceWardrobeFabricA",
+    "ResidenceWardrobeFabricB",
+    "ResidenceWardrobeFabricC",
+    "ResidenceWardrobePanel",
+    "ResidenceWardrobeWood"
+  ],
+  "parts": [
+    {
+      "name": "Solid upright",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Framed facing",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Solid upright.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Framed facing.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Paneled back",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Base",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Crown top",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Interior bottom",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Storage shelf",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Upper storage shelf",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Hanging rail",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Weathered garment",
+      "triangles": 160,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Folded sleeve",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Folded sleeve.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Collapsed collar",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Hanger stem",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Weathered garment.001",
+      "triangles": 160,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Folded sleeve.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Folded sleeve.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Collapsed collar.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Hanger stem.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Weathered garment.002",
+      "triangles": 160,
+      "materials": [
+        "ResidenceWardrobeFabricC"
+      ]
+    },
+    {
+      "name": "Folded sleeve.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricC"
+      ]
+    },
+    {
+      "name": "Folded sleeve.005",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricC"
+      ]
+    },
+    {
+      "name": "Collapsed collar.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricC"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.004",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.005",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Hanger stem.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Weathered garment.003",
+      "triangles": 160,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Folded sleeve.006",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Folded sleeve.007",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Collapsed collar.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricA"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.006",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.007",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Hanger stem.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Weathered garment.004",
+      "triangles": 160,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Folded sleeve.008",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Folded sleeve.009",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Collapsed collar.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeFabricB"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.008",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Visible hanger shoulder.009",
+      "triangles": 60,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Hanger stem.004",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Fixed hinge plate",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Fixed hinge plate.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "2cee0e744832576804b4be768db74490c7840cd375e7b8c43ca2b411fcd81866",
+  "fbx_bytes": 105948
+}

@@ -1,0 +1,138 @@
+{
+  "asset": "ResidenceWardrobeDoor",
+  "units": "metres",
+  "dims": [
+    1.149999976158142,
+    0.14100000262260437,
+    1.8799999952316284
+  ],
+  "minimum": [
+    -0.574999988079071,
+    -0.07050000131130219,
+    0.0
+  ],
+  "maximum": [
+    0.574999988079071,
+    0.07050000131130219,
+    1.8799999952316284
+  ],
+  "triangles": 1620,
+  "triangle_budget": 3500,
+  "materials": [
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim",
+    "ResidenceWardrobePanel",
+    "ResidenceWardrobeWood"
+  ],
+  "parts": [
+    {
+      "name": "Single real swinging wooden door",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Recessed raised panel",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Vertical panel border",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Vertical panel border.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Horizontal border",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Horizontal border.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Recessed raised panel.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobePanel"
+      ]
+    },
+    {
+      "name": "Vertical panel border.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Vertical panel border.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Horizontal border.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Horizontal border.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceWardrobeWood"
+      ]
+    },
+    {
+      "name": "Handle bracket",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle bracket.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Worn handle",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Blank key escutcheon",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "357cbeb1d9ef8506faac667899c8800100cdeb586b006bf3e96bbb13439a5fd7",
+  "fbx_bytes": 46508
+}

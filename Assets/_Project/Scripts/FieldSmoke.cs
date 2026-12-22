@@ -4079,6 +4079,21 @@ namespace Greywood
                         int waterAfter=upgraded.bag.Count(Item.Water);upgraded.Act(toilet,"Inspect");
                         Require(upgraded.notice=="The tank is dry."&&upgraded.bag.Count(Item.Water)==waterAfter,"actual original dry toilet inspection, no invented water");
                         yield return Capture("ResidenceDetailedPorcelainToilet",.12f);
+                        var wardrobe=h.Find(Fixture.Wardrobe);
+                        Require(ResidentialIdentity.DetailedWardrobe(wardrobe),"actual Oak wardrobe");
+                        BathWaterChecks.Stand(upgraded,wardrobe);upgraded.enemies.Clear();Present();yield return null;
+                        var wardrobeProp=chunks[h.id].props.Find(p=>p.o==wardrobe);
+                        Require(wardrobeProp!=null&&wardrobeProp.model.name.StartsWith("ResidenceWardrobe.")&&wardrobeProp.moving&&
+                            wardrobeProp.moving.name.StartsWith("ResidenceWardrobeDoor.")&&wardrobeProp.model.GetComponentsInChildren<Collider>(true).Length==0,
+                            "actual detailed housing and existing single hinged wardrobe door");
+                        int originalWardrobeStock=wardrobe.state.stock;
+                        if(wardrobe.state.open)upgraded.Act(wardrobe,"Close");
+                        yield return WaitObserved(()=>Quaternion.Angle(wardrobeProp.model.rotation,wardrobeProp.moving.rotation)<2,8,"actual closed wardrobe");
+                        yield return Capture("ResidenceDetailedWardrobeClosed",.12f);
+                        upgraded.Act(wardrobe,"Open");
+                        yield return WaitObserved(()=>Quaternion.Angle(wardrobeProp.model.rotation,wardrobeProp.moving.rotation)>90,8,"actual open wardrobe");
+                        Require(wardrobe.state.open&&wardrobe.state.stock==originalWardrobeStock,"actual unchanged finite wardrobe contents");
+                        yield return Capture("ResidenceDetailedWardrobeOpen",.12f);
                     }
                     examples++;
                 }
