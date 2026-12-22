@@ -2624,6 +2624,17 @@ namespace Greywood
                 var prop=BathProp();Require(prop!=null&&prop.bathWater&&prop.bathWater.gameObject.activeInHierarchy&&!prop.bathWater.GetComponent<Collider>(),"actual rendered shallow residue without collision");
                 Require(prop.model.name.StartsWith("ResidenceBathtub.")&&prop.bathWater.localPosition.y>.14f&&prop.bathWater.localPosition.y<.20f&&
                     prop.model.GetComponentsInChildren<Collider>(true).Length==0,"actual hollow residential bowl with real shallow interior residue");
+                var residueMesh=prop.bathWater.GetComponent<MeshFilter>().sharedMesh;
+                Require(residueMesh.name=="Contained bath residue disc"&&residueMesh.bounds.size.x<=1.001f&&residueMesh.bounds.size.z<=1.001f,
+                    "explicit actual planar residue bound, no unknown primitive extent");
+                foreach(var v in residueMesh.vertices)
+                {
+                    var local=prop.model.InverseTransformPoint(prop.bathWater.TransformPoint(v));
+                    // Entire actual surface lies inside the source bowl floor's
+                    // .605m/.205m inner half-radii, not through ceramic or on the ground.
+                    Require(local.y>.14f&&local.y<.20f&&Mathf.Pow(Mathf.Abs(local.x)/.605f,2)+Mathf.Pow(Mathf.Abs(local.z)/.205f,2)<1.001f,
+                        "actual rendered bathwater vertex contained inside imported bowl footprint: "+local);
+                }
                 float width=prop.bathWater.localScale.x,waterHeight=prop.bathWater.localPosition.y;
                 yield return Capture("BathwaterAvailableEN",.12f);
                 int bottles=g.bag.Count(Item.Water);float time=g.MealNow;
