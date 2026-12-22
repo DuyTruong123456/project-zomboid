@@ -26,3 +26,6 @@ Original rounded worn enamel, open cavity liner, actual decorative shelves, capp
 
 ### Detailed ordinary kitchen basin
 Original fitted vanity, real recessed metal bowl, visible drain and faucet, same fixture capacity and collision. Distinct wall-palette cabinetry, explicit new source spout/drain anchor for existing actual flow/visual switch; the optional scarce-taps mode cannot show phantom running water once original cistern stock is exhausted. Protected story/institutional sinks retain their existing model and original flow anchors. Full model and actual source checks before release; native visual and finite water action acceptance queued.
+
+### Detailed ordinary residential porcelain
+Original Blender elliptical closed-volume bowl with visible recessed hollow interior, separate closed annular seat and smooth ceramic sides, original-style cistern and cosmetic control. Validated physical envelope 0.638 × 0.650 × 0.9855 m, 1,440 triangles. The new model is within the existing toilet collision depth and preserves original dry-tank inspection and no new resource/interaction. Actual palette is tied to existing house identity; named and institutional toilet models unchanged. Full native capture and Unity import pending.

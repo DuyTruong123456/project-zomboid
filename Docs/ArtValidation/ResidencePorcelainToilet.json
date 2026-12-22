@@ -1,0 +1,104 @@
+{
+  "asset": "ResidencePorcelainToilet",
+  "units": "metres",
+  "dims": [
+    0.6380000114440918,
+    0.6499999761581421,
+    0.9854999780654907
+  ],
+  "minimum": [
+    -0.3190000057220459,
+    -0.32499998807907104,
+    0.0
+  ],
+  "maximum": [
+    0.3190000057220459,
+    0.32499998807907104,
+    0.9854999780654907
+  ],
+  "triangles": 1440,
+  "triangle_budget": 6500,
+  "materials": [
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim",
+    "ResidencePorcelain",
+    "ResidencePorcelainInner"
+  ],
+  "parts": [
+    {
+      "name": "Rounded floor pedestal",
+      "triangles": 108,
+      "materials": [
+        "ResidencePorcelain"
+      ]
+    },
+    {
+      "name": "Real recessed oval porcelain bowl",
+      "triangles": 384,
+      "materials": [
+        "ResidencePorcelain",
+        "ResidencePorcelainInner"
+      ]
+    },
+    {
+      "name": "Closed oval seat ring",
+      "triangles": 192,
+      "materials": [
+        "ResidencePorcelain"
+      ]
+    },
+    {
+      "name": "Rounded cistern",
+      "triangles": 108,
+      "materials": [
+        "ResidencePorcelain"
+      ]
+    },
+    {
+      "name": "Cistern cover",
+      "triangles": 108,
+      "materials": [
+        "ResidencePorcelain"
+      ]
+    },
+    {
+      "name": "Seat hinge",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Seat hinge.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Flush lever escutcheon",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Worn lever",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dark fixed footing",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3160dfcf401abd41acc337252eacebbfb3cafac87e993901723621d0196d6872",
+  "fbx_bytes": 45596
+}

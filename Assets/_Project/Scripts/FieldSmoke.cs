@@ -4069,6 +4069,14 @@ namespace Greywood
                         yield return Capture("ResidenceDetailedBasinFlow",.12f);
                         upgraded.Act(sink,"Switch off");Present();yield return null;
                         Require(!sinkProp.basinFlow.root.gameObject.activeSelf,"actual tap off hides flow");
+                        var toilet=h.Find(Fixture.Toilet);
+                        Require(toilet!=null&&ResidentialIdentity.DetailedToilet(toilet),"actual Oak residential toilet");
+                        BathWaterChecks.Stand(upgraded,toilet);upgraded.enemies.Clear();Present();yield return null;
+                        var toiletProp=chunks[h.id].props.Find(p=>p.o==toilet);
+                        Require(toiletProp!=null&&toiletProp.model.name.StartsWith("ResidencePorcelainToilet.")&&toiletProp.model.GetComponentsInChildren<Collider>(true).Length==0,"actual original fitted hollow porcelain, no added collision");
+                        int waterAfter=upgraded.bag.Count(Item.Water);upgraded.Act(toilet,"Inspect");
+                        Require(upgraded.notice=="The tank is dry."&&upgraded.bag.Count(Item.Water)==waterAfter,"actual original dry toilet inspection, no invented water");
+                        yield return Capture("ResidenceDetailedPorcelainToilet",.12f);
                     }
                     examples++;
                 }
