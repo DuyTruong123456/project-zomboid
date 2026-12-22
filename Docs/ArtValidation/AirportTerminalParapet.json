@@ -1,0 +1,74 @@
+{
+  "asset": "AirportTerminalParapet",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3100000023841858,
+    0.3879999816417694
+  ],
+  "minimum": [
+    -4.0,
+    -0.1550000011920929,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1550000011920929,
+    0.3879999816417694
+  ],
+  "triangles": 264,
+  "triangle_budget": 900,
+  "materials": [
+    "AirportAluminum",
+    "AirportDark",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Metal terminal parapet",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Metal coping",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Subtle seam",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Subtle seam.001",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Subtle seam.002",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Subtle seam.003",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "698260212bec8d7bb9e6109a55a5605bc5f3f08c1954a6410aad518d97b14e67",
+  "fbx_bytes": 21580
+}

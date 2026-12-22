@@ -85,8 +85,26 @@ namespace Greywood
             else if(h.id==Parcel.AirportTerminal)
             {
                 TextSign("GREYWOOD   /   AIRFIELD",0,3.35f,-h.d-.21f,7.8f,0x284951,true);
-                Add(0,2.59f,-h.d-.9f,8.5f,.16f,1.8f,0x42616a,true);
-                for(int i=-3;i<=3;i++)Add(i,2.50f,-h.d-1.60f,.38f,.08f,.12f,0xf7d08a,true);
+                var floor=VisualMesh("Quad");floor.name="Regional terminal durable floor";c.tiles=floor.transform;c.tiles.SetParent(group,false);
+                c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));
+                c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
+                floor.GetComponent<Renderer>().sharedMaterial=art.TerminalFloorFinish;
+                float divider=h.Divider-h.z;
+                var board=Rent("AirportFlightBoard",group.position+new Vector3(0,1.60f,divider-.20f),180);
+                c.models.Add(board);c.indoor.Add(board);
+                foreach(var rr in board.GetComponentsInChildren<Renderer>(true))
+                {
+                    var mats=rr.sharedMaterials;
+                    for(int j=0;j<mats.Length;j++)if(mats[j].name=="AirportScreen"){c.airportBoardScreen=rr;c.airportBoardSlot=j;}
+                }
+                var label=new GameObject("Grounded flight status board").AddComponent<TextMesh>();
+                label.transform.SetParent(group,false);label.transform.localPosition=new Vector3(0,1.94f,divider-.31f);
+                label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;label.fontSize=55;label.fontStyle=FontStyle.Bold;label.characterSize=.039f;label.color=Tint(0xcdedea);
+                label.text=Tr("EVACUATION FLIGHT • GROUNDED");c.airportBoardText=label;c.indoor.Add(label.transform);
+                TextSign("CHECK-IN",-6.35f,2.26f,-h.d+1.75f,2.5f,0x375b67,false);
+                TextSign("DEPARTURES",-6.35f,2.26f,-2.2f,2.5f,0x375b67,false);
+                TextSign("APRON / GATE",0,2.32f,h.d-.17f,3.3f,0x375b67,false);
                 TextSign("DISPATCH",-4.55f,2.34f,h.Divider-h.z-.15f,3.0f,0x2a4956,false);
                 TextSign("BAGGAGE",4.55f,2.34f,h.Divider-h.z-.15f,3.0f,0x2a4956,false);
                 for(int i=-3;i<=3;i++)Add(i*1.1f,.06f,-h.d-2.04f,.49f,.025f,.10f,0xe9be68,true);
@@ -148,6 +166,25 @@ namespace Greywood
             }
         }
 
+        void UpdateAirportBoard(Chunk c,bool inside)
+        {
+            if(!c.airportBoardText)return;
+            bool live=c.parcel.Power;
+            bool visible=live&&inside&&game.Revealed(c.parcel,c.airportBoardText.transform.position.x,c.airportBoardText.transform.position.z);
+            var txt=c.airportBoardText;txt.gameObject.SetActive(visible);
+            if(visible)
+            {
+                string label=Tr("EVACUATION FLIGHT • GROUNDED");if(txt.text!=label)txt.text=label;
+            }
+            if(c.airportBoardScreen&&c.airportBoardPower!=live)
+            {
+                c.airportBoardPower=live;var block=new MaterialPropertyBlock();
+                c.airportBoardScreen.GetPropertyBlock(block,c.airportBoardSlot);
+                block.SetColor("_BaseColor",live?Tint(0x3e7076):Tint(0x26383a));
+                block.SetColor("_EmissionColor",live?new Color(.07f,.18f,.20f):Color.black);
+                c.airportBoardScreen.SetPropertyBlock(block,c.airportBoardSlot);
+            }
+        }
         void UpdateCinemaMarquee(Chunk c)
         {
             if(c.cinemaMarquee.Count==0)return;

@@ -1,0 +1,110 @@
+{
+  "asset": "AirportTerminalDoor",
+  "units": "metres",
+  "dims": [
+    1.8000000715255737,
+    0.17000000178813934,
+    2.0999999046325684
+  ],
+  "minimum": [
+    -0.9000000357627869,
+    -0.08500000089406967,
+    0.0
+  ],
+  "maximum": [
+    0.9000000357627869,
+    0.08500000089406967,
+    2.0999999046325684
+  ],
+  "triangles": 1188,
+  "triangle_budget": 1400,
+  "materials": [
+    "AirportAluminum",
+    "AirportDark",
+    "AirportGlass",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Lower metal door leaf",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Upper leaf rail",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Dark door frame",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Dark door frame.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Dark door frame.002",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Public entrance glazing",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Public entrance glazing.001",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Public push rail",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Large bottom wear plate",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Public push rail.001",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Large bottom wear plate.001",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "ccdc55f2cc658c3451764c9edacd0f7db5ffda91cb394b9db2be669716dae2e0",
+  "fbx_bytes": 38236
+}

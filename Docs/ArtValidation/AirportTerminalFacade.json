@@ -1,0 +1,447 @@
+{
+  "asset": "AirportTerminalFacade",
+  "units": "metres",
+  "dims": [
+    8.000999450683594,
+    0.25200000405311584,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.000499725341797,
+    -0.12600000202655792,
+    0.0
+  ],
+  "maximum": [
+    4.000499725341797,
+    0.12600000202655792,
+    2.700000047683716
+  ],
+  "triangles": 5412,
+  "triangle_budget": 5900,
+  "materials": [
+    "AirportAluminum",
+    "AirportConcrete",
+    "AirportDark",
+    "AirportGlass",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Terminal low base",
+      "triangles": 108,
+      "materials": [
+        "AirportConcrete"
+      ]
+    },
+    {
+      "name": "Upper panel support",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Recessed dark glass pane",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window frame",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical window frame.002",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.003",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.002",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.003",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.001",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Recessed dark glass pane.001",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window frame.004",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.005",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.004",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.005",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.002",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical window frame.006",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.007",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.006",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.007",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.003",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Recessed dark glass pane.002",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window frame.008",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.009",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.008",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.009",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.004",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical window frame.010",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.011",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.010",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.011",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.005",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Recessed dark glass pane.003",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window frame.012",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.013",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.012",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.013",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.006",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical window frame.014",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.015",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.014",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.015",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.007",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Recessed dark glass pane.004",
+      "triangles": 108,
+      "materials": [
+        "AirportGlass"
+      ]
+    },
+    {
+      "name": "Vertical window frame.016",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.017",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.016",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.017",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.008",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical window frame.018",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Vertical window frame.019",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.018",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Horizontal window frame.019",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Mid-height visual mullion.009",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Terminal structural jamb",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Terminal structural jamb.001",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e025707562883b540cfc128f07d8177e7a70780c140394ef96396304c698935e",
+  "fbx_bytes": 105564
+}

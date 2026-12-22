@@ -6905,11 +6905,18 @@ namespace Greywood
                 Require(g.level==0 && terrainRoot.gameObject.activeSelf,"return to exterior");
 
                 var terminal=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
-                Stand(terminal,terminal.x,terminal.z-terminal.d-1.3f);yield return Capture("AirportTerminal");
+                Stand(terminal,terminal.x,terminal.z-terminal.d-1.3f);Present();yield return null;
+                Require(chunks.TryGetValue(terminal.id,out var airfieldExterior)&&airfieldExterior.roof.name.StartsWith("MedicalRoof.")&&airfieldExterior.facade.Exists(t=>t.name.StartsWith("AirportTerminalCanopy."))&&airfieldExterior.walls.Exists(t=>t.name.StartsWith("AirportTerminalFacade.")),"actual regional terminal exterior, glass and nonresidential roof");
+                yield return Capture("AirportTerminal");
                 Use(terminal.Find(Fixture.Panel),"Switch on");Use(Get(terminal,Parcel.AirportDispatch),Parcel.AirportBroadcast);
                 var checkin=terminal.items.Find(AirportAppearance.Checkin);Stand(terminal,checkin.X,checkin.Z+1.25f);Present();yield return null;
                 Require(chunks.TryGetValue(terminal.id,out var terminalView)&&terminalView.props.Exists(p=>p.o==checkin&&p.model.name=="AirportCheckinDesk.0"&&p.moving.name=="DrawerAirportCheckin.0"&&p.airportScreenPower==true)&&terminalView.props.FindAll(p=>AirportAppearance.DepartureSeat(p.o)).Count==3&&terminalView.props.FindAll(p=>AirportAppearance.DepartureSeat(p.o)).TrueForAll(p=>p.model.name=="AirportDepartureSeat.0"),"actual powered check-in screen and real original airport departure seating");
+                Require(terminalView.airportBoardText&&terminalView.airportBoardPower==terminal.Power&&terminalView.tiles&&terminalView.tiles.GetComponent<Renderer>().sharedMaterial.name=="AirportTerminalFloor","actual powered grounded flight board and terminal flooring");
                 yield return Capture("AirportActualCheckin",.16f);
+                bool terminalOn=terminal.Find(Fixture.Panel).state.on;terminal.Find(Fixture.Panel).state.on=false;UpdateAirportBoard(terminalView,true);
+                Require(terminalView.airportBoardPower==false&&!terminalView.airportBoardText.gameObject.activeSelf,"actual terminal blackout hides grounded flight display");
+                terminal.Find(Fixture.Panel).state.on=terminalOn;UpdateAirportBoard(terminalView,true);
+                Require(terminalView.airportBoardPower==terminal.Power,"actual terminal circuit restores flight board");
                 var transfer=terminal.items.Find(AirportAppearance.BaggageTransfer);Stand(terminal,transfer.X,transfer.Z+1.15f);Present();yield return null;
                 Require(chunks.TryGetValue(terminal.id,out terminalView)&&terminalView.props.Exists(p=>p.o==transfer&&p.model.name=="AirportBaggageTransfer.0"&&p.moving.name=="AirportBaggageServiceDoor.0")&&transfer.state.stock==1&&transfer.loot==Item.Fuel,"actual baggage transfer service compartment and original finite fuel");
                 g.Act(transfer,"Open");Require(transfer.state.open,"actual original baggage service compartment opened");

@@ -1,0 +1,166 @@
+{
+  "asset": "AirportTerminalWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2529999911785126,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1264999955892563,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1264999955892563,
+    2.700000047683716
+  ],
+  "triangles": 708,
+  "triangle_budget": 1500,
+  "materials": [
+    "AirportAluminum",
+    "AirportConcrete",
+    "AirportDark",
+    "AirportHullStripe"
+  ],
+  "parts": [
+    {
+      "name": "Terminal panel core",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Durable concrete base",
+      "triangles": 108,
+      "materials": [
+        "AirportConcrete"
+      ]
+    },
+    {
+      "name": "Weathered transit accent band",
+      "triangles": 108,
+      "materials": [
+        "AirportHullStripe"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.001",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.002",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.003",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.004",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.005",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.006",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Durable concrete base.001",
+      "triangles": 108,
+      "materials": [
+        "AirportConcrete"
+      ]
+    },
+    {
+      "name": "Weathered transit accent band.001",
+      "triangles": 108,
+      "materials": [
+        "AirportHullStripe"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.007",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.008",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.009",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.010",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.011",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.012",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Vertical cladding seam.013",
+      "triangles": 12,
+      "materials": [
+        "AirportDark"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "77f1a828b7285df5c280896fd39f2b718fa7c1f6fee20085408fa4b1097fb8d7",
+  "fbx_bytes": 29596
+}

@@ -5,6 +5,13 @@ using UnityEngine;
 public sealed class AirportFittingAssetTests
 {
     [TestCase("AirportCheckinDesk",1.992f,1.24f,.709f)]
+    [TestCase("AirportFlightBoard",2.42f,.68f,.18f)]
+    [TestCase("AirportTerminalCanopy",8.5f,.48f,1.81f)]
+    [TestCase("AirportTerminalDoor",1.8f,2.1f,.17f)]
+    [TestCase("AirportTerminalFacade",8.001f,2.7f,.252f)]
+    [TestCase("AirportTerminalInterior",8f,2.7f,.245f)]
+    [TestCase("AirportTerminalParapet",8f,.388f,.31f)]
+    [TestCase("AirportTerminalWall",8f,2.7f,.253f)]
     [TestCase("AirportCabinSide",8f,2.7f,.212f)]
     [TestCase("AirportCabinWall",8f,2.7f,.218f)]
     [TestCase("AirportCabinRoof",8f,.73f,8f)]

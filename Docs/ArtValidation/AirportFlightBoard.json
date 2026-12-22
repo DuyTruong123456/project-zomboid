@@ -1,0 +1,67 @@
+{
+  "asset": "AirportFlightBoard",
+  "units": "metres",
+  "dims": [
+    2.4200000762939453,
+    0.17999999970197678,
+    0.6800000071525574
+  ],
+  "minimum": [
+    -1.2100000381469727,
+    -0.09000000357627869,
+    0.0
+  ],
+  "maximum": [
+    1.2100000381469727,
+    0.08999999612569809,
+    0.6800000071525574
+  ],
+  "triangles": 540,
+  "triangle_budget": 750,
+  "materials": [
+    "AirportDark",
+    "AirportScreen",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Wall-mounted display casing",
+      "triangles": 108,
+      "materials": [
+        "AirportDark"
+      ]
+    },
+    {
+      "name": "Inset display bezel",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Blank display face",
+      "triangles": 108,
+      "materials": [
+        "AirportScreen"
+      ]
+    },
+    {
+      "name": "Wall support",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Wall support.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3b7b0f1f0f10689ba44eb59344864f5a73b9f7a2be64fdcd7fa6d8e53aee5201",
+  "fbx_bytes": 26732
+}

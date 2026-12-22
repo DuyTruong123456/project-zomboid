@@ -19,6 +19,7 @@ namespace Greywood
         public Material FireFloorFinish(bool upper)=>Surface(upper?"FireTrainingFloor":"FireServiceFloor",0);
         public Material CinemaFloorFinish(bool booth)=>Surface(booth?"CinemaBoothFloor":"CinemaAuditoriumFloor",0);
         public Material AircraftFloorFinish=>Surface("AirportCabinFloor",0);
+        public Material TerminalFloorFinish=>Surface("AirportTerminalFloor",0);
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material ClinicalDispensingFloor=>Surface("MedicalDispensingFloor",0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
@@ -176,6 +177,9 @@ namespace Greywood
                 case "AirportHullStripe":map=null;color=0x436f7e;gloss=.34f;break;
                 case "AirportGlass":map=null;color=0x536c77;gloss=.66f;break;
                 case "AirportCabinFloor":map="dirty_carpet";color=0x536577;gloss=.09f;break;
+                case "AirportTerminalFloor":map="concrete_pavement_02";color=0xb1b8b2;gloss=.24f;break;
+                case "AirportWallPaint":map="plastered_wall_02";color=0xd1d6cf;gloss=.18f;break;
+                case "AirportConcrete":map="cracked_concrete_02";color=0x9ca7a5;gloss=.14f;break;
                 case "PoliceDetentionFloor":map="cracked_concrete_02";color=0x929c9b;gloss=.09f;break;
                 case "WoodlandCedarBark":map="PH_pine_sapling_small_0";color=0xb3a58d;gloss=.08f;break;
                 case "WoodlandBirchBark":map="woodland_birch_bark";color=0xf0f0e4;gloss=.08f;break;
@@ -317,7 +321,7 @@ namespace Greywood
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
                 mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
-            if(key is "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor")
+            if(key is "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {
                 var repeat=Vector2.one*4f;mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }

@@ -1,0 +1,165 @@
+{
+  "asset": "AirportTerminalCanopy",
+  "units": "metres",
+  "dims": [
+    8.5,
+    1.8100000619888306,
+    0.48000001907348633
+  ],
+  "minimum": [
+    -4.25,
+    -0.9050000309944153,
+    0.0
+  ],
+  "maximum": [
+    4.25,
+    0.9050000309944153,
+    0.48000001907348633
+  ],
+  "triangles": 1860,
+  "triangle_budget": 2400,
+  "materials": [
+    "AirportAluminum",
+    "AirportHullStripe",
+    "AirportSteel"
+  ],
+  "parts": [
+    {
+      "name": "Public terminal overhead slab",
+      "triangles": 108,
+      "materials": [
+        "AirportAluminum"
+      ]
+    },
+    {
+      "name": "Front terminal fascia",
+      "triangles": 108,
+      "materials": [
+        "AirportHullStripe"
+      ]
+    },
+    {
+      "name": "Rear frame",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Canopy return",
+      "triangles": 108,
+      "materials": [
+        "AirportHullStripe"
+      ]
+    },
+    {
+      "name": "Canopy return.001",
+      "triangles": 108,
+      "materials": [
+        "AirportHullStripe"
+      ]
+    },
+    {
+      "name": "Overhead support mount",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Overhead canopy brace",
+      "triangles": 60,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Overhead support mount.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Overhead canopy brace.001",
+      "triangles": 60,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Overhead support mount.002",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Overhead canopy brace.002",
+      "triangles": 60,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Overhead support mount.003",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Overhead canopy brace.003",
+      "triangles": 60,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Under-roof linear trim",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Under-roof linear trim.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Under-roof linear trim.002",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Under-roof linear trim.003",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Under-roof linear trim.004",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Under-roof linear trim.005",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "350bdcd640fb523f2eeb05aa15c1b124ad25a99e3e0efe1d7a507cb3e02370ea",
+  "fbx_bytes": 47452
+}

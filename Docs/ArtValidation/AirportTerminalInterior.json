@@ -1,0 +1,67 @@
+{
+  "asset": "AirportTerminalInterior",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2449999898672104,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1224999949336052,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1224999949336052,
+    2.700000047683716
+  ],
+  "triangles": 540,
+  "triangle_budget": 1000,
+  "materials": [
+    "AirportConcrete",
+    "AirportSteel",
+    "AirportWallPaint"
+  ],
+  "parts": [
+    {
+      "name": "Warm terminal interior wall",
+      "triangles": 108,
+      "materials": [
+        "AirportWallPaint"
+      ]
+    },
+    {
+      "name": "Protective terminal skirting",
+      "triangles": 108,
+      "materials": [
+        "AirportConcrete"
+      ]
+    },
+    {
+      "name": "Public wall guard",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    },
+    {
+      "name": "Protective terminal skirting.001",
+      "triangles": 108,
+      "materials": [
+        "AirportConcrete"
+      ]
+    },
+    {
+      "name": "Public wall guard.001",
+      "triangles": 108,
+      "materials": [
+        "AirportSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "01117ca6017d5da011861856c57dc6f6bb75a64053490330f9814afd9f4dc1d9",
+  "fbx_bytes": 26428
+}

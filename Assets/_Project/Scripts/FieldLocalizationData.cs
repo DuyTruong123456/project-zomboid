@@ -501,6 +501,7 @@ namespace Greywood
             ["Compost • 2 stale apples"]="Ủ phân • 2 táo hỏng",
             ["Mulch • 2 herbs"]="Phủ gốc • 2 thảo mộc",
             ["Mulch • moisture protected"]="Phủ gốc • giữ ẩm",
+            ["EVACUATION FLIGHT • GROUNDED"]="CHUYẾN BAY SƠ TÁN • NẰM ĐẤT",
             ["Apply garden mulch"]="Phủ gốc giữ ẩm",
             ["Mulch is still effective"]="Lớp phủ vẫn còn tác dụng",
             ["Need 2 herbs for mulch"]="Cần 2 thảo mộc để phủ gốc",
