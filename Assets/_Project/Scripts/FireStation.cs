@@ -49,6 +49,8 @@ namespace Greywood
     }
     public static class FireStationAppearance
     {
+        public static bool Supports(Parcel h)=>h!=null&&h.id is Parcel.FireStation or Parcel.FireTower;
+        public static bool ServiceShutter(Fitting f)=>f?.house?.id==Parcel.FireStation&&f.label==Parcel.BayShutter&&f.kind==Fixture.InnerDoor;
         public static bool TurnoutLocker(Fitting f)=>f?.house?.id==Parcel.FireTower&&f.kind==Fixture.Wardrobe&&f.label=="Turnout locker";
     }
     public sealed partial class Expedition

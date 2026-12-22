@@ -1,0 +1,81 @@
+{
+  "asset": "FireExteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2670000195503235,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.13350000977516174,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.13350000977516174,
+    2.700000047683716
+  ],
+  "triangles": 756,
+  "triangle_budget": 1800,
+  "materials": [
+    "FireBrick",
+    "FireConcrete",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Fire brick core",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Concrete service plinth",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Industrial lintel band",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Red cornice cap",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Concrete service plinth.001",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Industrial lintel band.001",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Red cornice cap.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "750878b2813d99a3f176475ea9d6c5a7b480bb0ff8744ee03aed93d867ee0662",
+  "fbx_bytes": 29740
+}

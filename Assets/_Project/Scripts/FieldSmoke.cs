@@ -6956,6 +6956,9 @@ namespace Greywood
                     Stand(o.X,o.Z-.7f);g.Act(o,action);
                 }
                 Stand(site.x,site.z-site.d-1.85f);Enter(g);zoom=5.0f;
+                Present();yield return null;yield return null;
+                Require(chunks.TryGetValue(Parcel.FireStation,out var fireExterior)&&fireExterior.roof.name.StartsWith("MedicalRoof.")&&fireExterior.facade.Exists(t=>t.name.StartsWith("FireCanopy."))&&fireExterior.facade.Exists(t=>t.name.StartsWith("FireExteriorWindow."))&&fireExterior.facade.Exists(t=>t.name.StartsWith("FireParapet.")),"actual firehouse facade and original footprint");
+                Require(fireExterior.props.Exists(p=>p.o.kind==Fixture.Door&&p.model.name=="FirePublicDoor.0"),"actual ordinary public entrance");
                 yield return Capture("FireExterior");
                 Require(GameObject.Find("GREYWOOD FIRE & RESCUE")!=null,"exterior sign");
                 Use(site.Find(Fixture.Door),"Open");Use(site.Find(Fixture.Note),"Inspect");
@@ -6965,6 +6968,15 @@ namespace Greywood
                 Use(site.Find(Fixture.Panel),"Switch on");
                 Use(site.items.Find(o=>o.label==Parcel.WaterManifold),"Charge water main");
                 Require(!fire.Active && g.fireWaterOnline,"suppression");
+                var shutter=site.items.Find(FireStationAppearance.ServiceShutter);
+                Stand(shutter.X,shutter.Z-.95f);Present();yield return null;yield return null;
+                Require(chunks.TryGetValue(Parcel.FireStation,out var serviceBay)&&serviceBay.parcel==site&&serviceBay.props.Exists(p=>p.o==shutter&&p.gate&&p.gate.name=="FireServiceShutter")&&!shutter.state.open&&shutter.Bounds.w==2,"actual original narrow service shutter and correct physical aperture");
+                yield return Capture("FireServiceBayClosed",.15f);
+                Use(shutter,"Open");Require(shutter.state.open,"actual original shutter opens");
+                yield return new WaitForSecondsRealtime(.45f);Present();
+                Require(serviceBay.props.Find(p=>p.o==shutter).gate.localScale.y<.15f,"actual service shutter folds clear after real open");
+                yield return Capture("FireServiceBayOpen",.10f);
+                Use(shutter,"Close");Require(!shutter.state.open,"original closure restored");
                 Use(site.Find(Fixture.Stairs),"Climb");
                 yield return new WaitForSecondsRealtime(1.55f);
                 Require(g.level==Parcel.FireTower,"training tower");

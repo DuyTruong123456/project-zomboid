@@ -1,0 +1,270 @@
+{
+  "asset": "FireServiceShutter",
+  "units": "metres",
+  "dims": [
+    1.9800000190734863,
+    0.12049999833106995,
+    2.180000066757202
+  ],
+  "minimum": [
+    -0.9900000095367432,
+    -0.06024999916553497,
+    0.0
+  ],
+  "maximum": [
+    0.9900000095367432,
+    0.06024999916553497,
+    2.180000066757202
+  ],
+  "triangles": 792,
+  "triangle_budget": 1900,
+  "materials": [
+    "FireDarkRubber",
+    "FirePowderSteel",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Workshop shutter shell",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.001",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.001",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.002",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.002",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.003",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.003",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.004",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.004",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.005",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.005",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.006",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.006",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.007",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.007",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.008",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.008",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.009",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.009",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.010",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.010",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.011",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.011",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.012",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.012",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.013",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.013",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Pressed horizontal service panel.014",
+      "triangles": 12,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Shallow panel shadow.014",
+      "triangles": 12,
+      "materials": [
+        "FireDarkRubber"
+      ]
+    },
+    {
+      "name": "Shutter foot bar",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Simple edge trim",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Simple edge trim.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "52e7a84ef575fb48b43cd1f93b5b62a2a22f559bb7d8a2ce07782d7809989cc2",
+  "fbx_bytes": 30012
+}

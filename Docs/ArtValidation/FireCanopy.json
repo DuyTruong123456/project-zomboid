@@ -1,0 +1,94 @@
+{
+  "asset": "FireCanopy",
+  "units": "metres",
+  "dims": [
+    3.200000047683716,
+    0.8274999856948853,
+    0.3799999952316284
+  ],
+  "minimum": [
+    -1.600000023841858,
+    -0.4137499928474426,
+    0.0
+  ],
+  "maximum": [
+    1.600000023841858,
+    0.4137499928474426,
+    0.3799999952316284
+  ],
+  "triangles": 876,
+  "triangle_budget": 1800,
+  "materials": [
+    "FirePowderSteel",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Overhead painted frame",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Red entrance fascia",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Rear frame",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Mounted canopy return",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Wall plate",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Overhead canopy brace",
+      "triangles": 60,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Mounted canopy return.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Wall plate.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Overhead canopy brace.001",
+      "triangles": 60,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "2de857555217fa21ad0b2583ff57aff8ffceda731daae311924a255ac918543b",
+  "fbx_bytes": 32220
+}

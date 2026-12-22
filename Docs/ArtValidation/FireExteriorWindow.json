@@ -1,0 +1,370 @@
+{
+  "asset": "FireExteriorWindow",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3100000023841858,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1550000011920929,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1550000011920929,
+    2.700000047683716
+  ],
+  "triangles": 5184,
+  "triangle_budget": 5600,
+  "materials": [
+    "FireBrick",
+    "FireConcrete",
+    "FireGlass",
+    "FirePowderSteel",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Brick sill",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Brick lintel course",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Vertical structural pier",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Vertical structural pier.001",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Vertical structural pier.002",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Vertical structural pier.003",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Concrete service plinth",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Industrial lintel band",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Red cornice cap",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Concrete service plinth.001",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Industrial lintel band.001",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Red cornice cap.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Tall dark window frame",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.002",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.003",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.002",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.003",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Deep sill",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Glazing divider",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Ordinary dark window pane",
+      "triangles": 108,
+      "materials": [
+        "FireGlass"
+      ]
+    },
+    {
+      "name": "Ordinary dark window pane.001",
+      "triangles": 108,
+      "materials": [
+        "FireGlass"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.004",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.005",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.004",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.005",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.006",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.007",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.006",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.007",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Deep sill.001",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Glazing divider.001",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Ordinary dark window pane.002",
+      "triangles": 108,
+      "materials": [
+        "FireGlass"
+      ]
+    },
+    {
+      "name": "Ordinary dark window pane.003",
+      "triangles": 108,
+      "materials": [
+        "FireGlass"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.008",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.009",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.008",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.009",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.010",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall dark window frame.011",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.010",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Tall window horizontal frame.011",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Deep sill.002",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Glazing divider.002",
+      "triangles": 108,
+      "materials": [
+        "FirePowderSteel"
+      ]
+    },
+    {
+      "name": "Ordinary dark window pane.004",
+      "triangles": 108,
+      "materials": [
+        "FireGlass"
+      ]
+    },
+    {
+      "name": "Ordinary dark window pane.005",
+      "triangles": 108,
+      "materials": [
+        "FireGlass"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "e74be373582a11307282f82c91bd7b4a5fe98495dffe3e13ac44510db293b413",
+  "fbx_bytes": 104444
+}

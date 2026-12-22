@@ -15,6 +15,10 @@ namespace Greywood
         void Gate(Prop prop)
         {
             var h=prop.o.house;
+            if(FireStationAppearance.ServiceShutter(prop.o))
+            {
+                prop.gate=art.Place("FireServiceShutter",Vector3.zero);return;
+            }
             var gate=new GameObject(prop.o.Title).transform;
             prop.gate=gate;
             void Bar(float x,float y,float w,float d,int color)=>Structure(gate,new Vector3(x,y,0),new Vector3(w,d,.076f),color);
@@ -108,12 +112,6 @@ namespace Greywood
             sign.GetComponent<MeshRenderer>().sharedMaterial=sign.font.material;
             sign.fontSize=54;sign.fontStyle=FontStyle.Bold;sign.characterSize=upper?.076f:.057f;
             sign.text=sign.name;sign.color=Tint(0xffebcd);group.Add(sign.transform);
-            if(!upper)
-            {
-                for(int side=-1;side<=1;side+=2)
-                    group.Add(Structure(root,new Vector3(side*1.45f,1.33f,-h.d-.17f),new Vector3(.17f,2.66f,.15f),0x853e32));
-                group.Add(Structure(root,new Vector3(0,2.56f,-h.d-.38f),new Vector3(3.22f,.15f,.55f),0x55332c));
-            }
         }
         void PoliceDesign(Chunk c)
         {

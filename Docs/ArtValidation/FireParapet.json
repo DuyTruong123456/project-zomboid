@@ -1,0 +1,74 @@
+{
+  "asset": "FireParapet",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.3100000023841858,
+    0.3915000259876251
+  ],
+  "minimum": [
+    -4.0,
+    -0.1550000011920929,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1550000011920929,
+    0.3915000259876251
+  ],
+  "triangles": 648,
+  "triangle_budget": 1300,
+  "materials": [
+    "FireBrick",
+    "FireConcrete",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Firebrick parapet",
+      "triangles": 108,
+      "materials": [
+        "FireBrick"
+      ]
+    },
+    {
+      "name": "Durable concrete coping",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Coping seams",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Coping seams.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Coping seams.002",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Coping seams.003",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "b9d4f2eb88fd39fbaf089be3601094526acc38ebdd878768ad33e656daa9c2d1",
+  "fbx_bytes": 27692
+}

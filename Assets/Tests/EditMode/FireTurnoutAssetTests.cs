@@ -5,6 +5,13 @@ using UnityEngine;
 public sealed class FireTurnoutAssetTests
 {
     [TestCase("FireTurnoutLocker",.88f,1.89f,.625f)]
+    [TestCase("FireExteriorWall",8f,2.7f,.267f)]
+    [TestCase("FireExteriorWindow",8f,2.7f,.31f)]
+    [TestCase("FireInteriorWall",8f,2.7f,.25f)]
+    [TestCase("FireCanopy",3.2f,.38f,.827f)]
+    [TestCase("FireParapet",8f,.392f,.31f)]
+    [TestCase("FirePublicDoor",1.8f,2.1f,.196f)]
+    [TestCase("FireServiceShutter",1.98f,2.18f,.12f)]
     [TestCase("FireTurnoutDoor",.88f,1.87f,.154f)]
     public void TurnoutStorageImportsAsBoundedOriginalMesh(string name,float w,float h,float d)
     {

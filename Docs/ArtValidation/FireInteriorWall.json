@@ -1,0 +1,81 @@
+{
+  "asset": "FireInteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.25,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.125,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.125,
+    2.700000047683716
+  ],
+  "triangles": 756,
+  "triangle_budget": 1500,
+  "materials": [
+    "FireConcrete",
+    "FireInteriorPaint",
+    "FireRedPaint"
+  ],
+  "parts": [
+    {
+      "name": "Painted interior wall",
+      "triangles": 108,
+      "materials": [
+        "FireInteriorPaint"
+      ]
+    },
+    {
+      "name": "Concrete wash-down plinth",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Durable off-white lower panel",
+      "triangles": 108,
+      "materials": [
+        "FireInteriorPaint"
+      ]
+    },
+    {
+      "name": "Firehouse accent stripe",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    },
+    {
+      "name": "Concrete wash-down plinth.001",
+      "triangles": 108,
+      "materials": [
+        "FireConcrete"
+      ]
+    },
+    {
+      "name": "Durable off-white lower panel.001",
+      "triangles": 108,
+      "materials": [
+        "FireInteriorPaint"
+      ]
+    },
+    {
+      "name": "Firehouse accent stripe.001",
+      "triangles": 108,
+      "materials": [
+        "FireRedPaint"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "cae54085436e5d9a029647cf274d4477fc29ea71c432bf33bdf2b88db63b75d1",
+  "fbx_bytes": 30268
+}
