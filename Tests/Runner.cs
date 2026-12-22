@@ -7,6 +7,7 @@ public static class Runner
     public static void Main()
     {
         Checks.Run();
+        Console.WriteLine("Residential identity: "+ResidentialIdentityChecks.Run());
         var baby=new Expedition{difficulty=Expedition.BabyDifficulty,scares=true,minutes=720,silence=999};
         if(!baby.ChooseOrigin(SurvivorOrigin.RailTechnician)||!baby.ChooseStartChallenge(StartChallenge.ExhaustedArrival)||baby.hunger!=0||baby.thirst!=0)throw new Exception("Baby starting needs");
         baby.X=baby.CameraX=6.2f;baby.Z=baby.CameraZ=8.2f;baby.Refresh(true);baby.Travel(0);baby.Plant();

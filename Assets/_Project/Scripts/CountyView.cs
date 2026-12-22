@@ -34,7 +34,8 @@ namespace Greywood
             public bool? clinicalPower;
             public readonly List<ClinicalLampRig> clinicalLamps=new();
             public bool detailed;
-            public Transform tiles,details,grounds,deck,stairDetails;
+            public Transform tiles,details,grounds,deck,stairDetails,residenceInterior;
+            public readonly List<Mesh> residenceFloorMeshes=new();
             public Mesh tileOpening;
             public DecayDecor decay;
             public List<ResidentialFloorRig> residentialFloor;
@@ -90,7 +91,7 @@ namespace Greywood
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
             public Transform bathWater;
-            public Transform fortDressing,schoolDressing,alderPaper,cotPadding;
+            public Transform fortDressing,schoolDressing,alderPaper,cotPadding,residentialDressing;
             public Renderer cinemaLens;
             public int cinemaLensIndex;
             public bool? cinemaLensPower;
@@ -129,7 +130,7 @@ namespace Greywood
         }
         void ReleaseChunk(Chunk c)
         {
-            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialDrainage(c);ReleaseResidentialRoof(c);
+            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialDrainage(c);ReleaseResidentialRoof(c);ReleaseResidentialIdentity(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             foreach(var binding in c.clinicalDisplays)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
             foreach(var binding in c.cinemaMarquee)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
@@ -147,7 +148,7 @@ namespace Greywood
             foreach(var t in c.models) Return(t);
             foreach(var p in c.props)
             {
-                ReleaseFortInterior(p);ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
+                ReleaseFortInterior(p);FortInteriorDressing.Dispose(p.residentialDressing);p.residentialDressing=null;ReleaseInteriorLamp(p);ReleasePassageCondition(p);ReleaseFixtureWear(p);ReleaseGeneratorService(p.generatorService);p.generatorService=null;ReleaseBasinFlow(p);ReleaseBathWater(p);
                 if(p.cinemaLens)p.cinemaLens.SetPropertyBlock(null,p.cinemaLensIndex);
                 if(p.airportScreen)p.airportScreen.SetPropertyBlock(null,p.airportScreenIndex);
                 if(p.alderPaper)Destroy(p.alderPaper.gameObject);if(p.gate)Destroy(p.gate.gameObject);if(p.alarmLens)Destroy(p.alarmLens.gameObject);Return(p.model);Return(p.moving);Return(p.board);Return(p.content);
@@ -210,6 +211,7 @@ namespace Greywood
             if(h.id==GasStopAppearance.ParcelId)DressGasStation(c);
             if(detailed && (h.LocalExpansion || h.id is Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
+            DressResidentialIdentity(c,stairwell);
             bool parapet=!aircraft&&!fort&&(firehouse||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
             c.roof=aircraft?Add("AirportCabinRoof",h.x,h.z,cornice-.12f):fort?Add("FortPrefabRoof",h.x,h.z,cornice-.12f):(medical||police||firehouse||cinema||airterminal||school||mall)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
@@ -331,7 +333,7 @@ namespace Greywood
                     mall?(perimeter?"MallExteriorWall":"MallInteriorWall"):
                     blackridge?(perimeter?"BlackridgeExteriorWall":"BlackridgeInteriorWall"):
                     fort?"FortPrefabWall":
-                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort||blackridge?0:v);
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort||blackridge?0:(!perimeter&&ResidentialIdentity.ArtEligible(h)?ResidentialIdentity.WallVariant(h):v));
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
             DressResidentialDrainage(c);DressPublicLighting(c);
@@ -342,7 +344,7 @@ namespace Greywood
                     c.props.Add(MakeProp(o));
                     if(medical&&o.kind==Fixture.InnerDoor)c.indoor.Add(Add("MedicalJamb",o.X,o.Z,.05f,o.yaw));
                 }
-                DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressFortInteriors(c);return c;
+                DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressFortInteriors(c);DressResidentialFurnishings(c);return c;
             }
             int firstTrim=c.models.Count;
             Add(medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort?"MedicalJamb":"Jamb",h.x,h.z-h.d);
@@ -405,7 +407,7 @@ namespace Greywood
                         for(int index=0;index<mats.Length;index++)
                             if(mats[index].name=="MedicalDisplay")c.clinicalDisplays.Add((renderer,index));
                     }
-            DressMilitaryCompound(c);DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);DressFortInteriors(c);return c;
+            DressMilitaryCompound(c);DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressRecoveryMarker(c);DressFortInteriors(c);DressResidentialFurnishings(c);return c;
         }
         // Tile overlays use the same opening as the foundation. Preserve their UVs
         // so tiled landmarks don't visually cover the stairs with a floating floor.
@@ -493,7 +495,8 @@ namespace Greywood
                 medical&&o.kind==Fixture.Sink?"MedicalWashBasin":
                 MedicalCampusAppearance.TheatreTable(o)?"MedicalOperatingTable":
                 MedicalCampusAppearance.TheatreCase(o)?"medical_box":Model(o.kind);
-            var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
+            name=ResidentialIdentity.FurnitureModel(o,name);
+            var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw,1,ResidentialIdentity.FurnitureVariant(o))};
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(CinemaAppearance.Projector(o))
                 foreach(var rr in p.model.GetComponentsInChildren<Renderer>(true))
@@ -502,8 +505,8 @@ namespace Greywood
                     for(int j=0;j<mats.Length;j++)
                         if(mats[j].name=="CinemaLens"){p.cinemaLens=rr;p.cinemaLensIndex=j;}
                 }
-            if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero);
-            if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
+            if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
+            if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name is "MedicalReceptionDesk" or "MedicalLabBench" or "MedicalBedsideCabinet")p.moving=Rent("DrawerMedicalReception",Vector3.zero);
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
             if(name=="SchoolStudentDesk")p.moving=Rent("DrawerSchoolDesk",Vector3.zero);
@@ -738,6 +741,7 @@ namespace Greywood
                 foreach(var part in c.trim)part.gameObject.SetActive(!occluded);
                 foreach(var part in c.facade)part.gameObject.SetActive(!cut);
                 if(c.tiles)c.tiles.gameObject.SetActive(inside);
+                if(c.residenceInterior)c.residenceInterior.gameObject.SetActive(inside);
                 if(c.stageScreen)
                     c.stageScreen.sharedMaterial=game.cinemaProjection && h.Power?Enamel(0xdebf99,true):Enamel(0x928473);
                 foreach(var part in c.indoor)part.gameObject.SetActive(inside && game.Revealed(h,part.position.x,part.position.z));

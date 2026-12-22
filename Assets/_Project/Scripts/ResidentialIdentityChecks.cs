@@ -1,0 +1,122 @@
+using System;
+using System.Collections.Generic;
+
+namespace Greywood
+{
+    public static class ResidentialIdentityChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Residential identity: "+why);}
+        static bool Close(float a,float b)=>Math.Abs(a-b)<.0002f;
+        static bool Same(Fitting a,Fitting b)=>a.id==b.id&&a.kind==b.kind&&a.loot==b.loot&&a.state.stock==b.state.stock&&a.state.item==b.state.item&&
+            a.state.on==b.state.on&&a.state.locked==b.state.locked&&a.state.broken==b.state.broken&&a.label==b.label&&Close(a.height,b.height);
+        public static string Run()
+        {
+            var legacy=new Expedition{scares=false};var fresh=new Expedition{scares=false};var repeated=new Expedition{scares=false};
+            Need(fresh.EnableResidentialIdentity()&&repeated.EnableResidentialIdentity(),"new games opt into current version");
+            Need(!fresh.EnableResidentialIdentity(),"do not apply twice");
+            var variants=new HashSet<int>();var plans=new HashSet<Plan>();var finishes=new HashSet<ResidenceFinish>();
+            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0;
+            foreach(var root in legacy.parcels)foreach(var old in new[]{root,root.above})
+            {
+                if(old==null)continue;var a=fresh.ByKey(old.id);var b=repeated.ByKey(old.id);
+                Need(a!=null&&b!=null&&a.items.Count==old.items.Count&&a.walls.Count==old.walls.Count,"complete same parcel/fixture identity "+old.id);
+                bool changed=false;
+                for(int i=0;i<a.items.Count;i++)
+                {
+                    var f=a.items[i];var prev=old.items[i];var same=b.items[i];
+                    Need(Same(f,prev)&&Same(f,same)&&Close(f.x,same.x)&&Close(f.z,same.z)&&f.yaw==same.yaw,"stable items, stock and deterministic transforms "+f.id);
+                    if(!Close(f.x,prev.x)||!Close(f.z,prev.z)||f.yaw!=prev.yaw)changed=true;
+                }
+                if(a.residentialLayout==0)
+                {
+                    protectedCount++;Need(!changed,"legacy or protected site unchanged "+a.id);
+                    for(int i=0;i<a.walls.Count;i++)
+                        Need(Close(a.walls[i].x,old.walls[i].x)&&Close(a.walls[i].z,old.walls[i].z),"protected walls unchanged "+a.id);
+                }
+                else
+                {
+                    updated++;if(a.residentialMirrored)mirrored++;
+                    changedGroups+=a.residentialArrangements;if(a.residentialArrangements>0)rearranged++;
+                    Need(a.residentialLayout==ResidentialIdentity.Version&&ResidentialIdentity.LayoutEligible(a),"only eligible versioned floor "+a.id);
+                    plans.Add(a.plan);
+                    var before=ResidentialIdentity.Reachable(old);var after=ResidentialIdentity.Reachable(a);
+                    Need(before.IsSubsetOf(after),"no lost circulation/interaction approach "+a.id);
+                    if(a.above!=null)
+                    {
+                        var low=a.Find(Fixture.Stairs);var high=a.above.Find(Fixture.Stairs);
+                        Need(low!=null&&high!=null&&Close(low.X,high.X),"aligned physical stairs on both floors");
+                    }
+                    foreach(var f in a.items)
+                    {
+                        var previous=old.items.Find(o=>o.id==f.id);
+                        if(f.kind==Fixture.FoodTin)
+                        {
+                            var table=a.items.Find(o=>o.kind==Fixture.Table&&Close(o.x,f.x)&&Close(o.z,f.z));
+                            Need(table!=null,"real food tin follows table support "+f.id);
+                        }
+                        if(f.kind==Fixture.Microwave||f.kind==Fixture.Radio||f.kind==Fixture.Computer||f.kind==Fixture.Clock||f.kind==Fixture.TV)
+                        {
+                            bool supported=false;
+                            foreach(var o in old.items)if(o.height==0&&Close(o.x,previous.x)&&Close(o.z,previous.z))supported=true;
+                            if(supported)Need(a.items.Exists(o=>o.height==0&&Close(o.x,f.x)&&Close(o.z,f.z)),"preserves elevated item support "+f.id);
+                        }
+                    }
+                }
+                if(!ResidentialIdentity.ArtEligible(a))continue;
+                art++;variants.Add(ResidentialIdentity.Palette(a));var patches=ResidentialIdentity.FloorPlan(a);
+                float area=0;
+                foreach(var p in patches)
+                {
+                    Need(p.Area>0&&a.Contains(p.left,p.back)&&a.Contains(p.right,p.front),"room floor geometry inside actual building "+a.id);
+                    area+=p.Area;finishes.Add(p.finish);
+                    foreach(var q in patches)
+                    {
+                        float overlap=Math.Min(p.right,q.right)-Math.Max(p.left,q.left);
+                        float depth=Math.Min(p.front,q.front)-Math.Max(p.back,q.back);
+                        if(Close(p.left,q.left)&&Close(p.right,q.right)&&Close(p.back,q.back)&&Close(p.front,q.front))continue;
+                        Need(overlap<=.0002f||depth<=.0002f,"no overlapping room panels "+a.id);
+                    }
+                }
+                Need(Math.Abs(area-(a.w*2-.2f)*(a.d*2-.2f))<.02f,"full real room area covered "+a.id);
+                var fridge=a.Find(Fixture.Fridge);
+                if(fridge!=null&&fridge.z<a.Divider)
+                    Need(patches.Exists(p=>fridge.x>=p.left&&fridge.x<=p.right&&fridge.z>=p.back&&fridge.z<=p.front&&
+                        p.finish is ResidenceFinish.CreamVinyl or ResidenceFinish.SlateVinyl),"kitchen actual wet finish "+a.id);
+            }
+            Need(updated>=45&&mirrored>=12&&rearranged>=20&&changedGroups>=25&&plans.Count==5,"meaningful diversity across all five residence types");
+            Need(art>=70&&variants.Count==6&&finishes.Count==8,"complete county floor/palette variation");
+            // Mirror the exact native capture approach selection in pure
+            // model checks so all six screenshot cases are navigably valid.
+            foreach(int id in new[]{23,21,46,19,172,593})
+            {
+                var h=fresh.ByKey(id);Need(h!=null&&h.residentialLayout==ResidentialIdentity.Version,"authored capture fixture "+id);
+                var f=h.Find(Fixture.Table)??h.Find(Fixture.Desk)??h.Find(Fixture.Sofa);bool found=false;
+                for(int n=0;n<3&&!found;n++)for(int k=0;k<24;k++)
+                {
+                    float angle=(float)(k*Math.PI/12),r=1.2f+n*.27f;
+                    float x=f.X+(float)Math.Cos(angle)*r,z=f.Z+(float)Math.Sin(angle)*r;
+                    if(h.Room(x,z)==0&&ResidentialIdentity.Free(h,x,z)&&h.Sight(x,z,f.X,f.Z)){found=true;break;}
+                }
+                Need(found,"native capture position is physically clear "+id);
+            }
+            // New-game challenge still operates by the unchanged fixture IDs.
+            var scavenged=new Expedition();Need(scavenged.EnableResidentialIdentity()&&scavenged.ChooseOrigin(SurvivorOrigin.Morgan)&&
+                scavenged.ChooseStartChallenge(StartChallenge.ScavengedHomes),"new layout and scavenged stock preset coexist");
+            var baseline=fresh.ByKey(19).Find(Fixture.Fridge);var less=scavenged.ByKey(19).Find(Fixture.Fridge);
+            Need(baseline.id==less.id&&baseline.x==less.x&&baseline.z==less.z&&less.state.stock==baseline.state.stock-1,"actual preset changes stock not layout or IDs");
+            // Ordinary moved furniture offsets restore on its NEW authored
+            // base coordinates. Legacy saves keep the original version.
+            var house=fresh.ByKey(23);var chair=house.Find(Fixture.Chair);
+            var loaded=new Expedition{residentialLayoutVersion=ResidentialIdentity.Version,scares=false};
+            chair.state.x=.44f;chair.state.z=-.32f;chair.state.condition=62;loaded.changes.Add(chair.state);
+            Need(loaded.RestoreCounty(),"current county restore before saved state");var copied=loaded.ByKey(23).Find(Fixture.Chair);
+            Need(Close(copied.x,chair.x)&&Close(copied.z,chair.z)&&Close(copied.X,chair.X)&&Close(copied.Z,chair.Z)&&copied.state.condition==62,"new-version base and offset/condition restored");
+            Need(loaded.RestoreCounty()&&Close(copied.x,chair.x),"idempotent actual county restore");
+            var originalChair=legacy.ByKey(23).Find(Fixture.Chair);
+            Need(legacy.RestoreCounty()&&legacy.residentialLayoutVersion==0&&originalChair.x==legacy.ByKey(23).Find(Fixture.Chair).x,"legacy default no relocation");
+            var invalid=new Expedition{residentialLayoutVersion=2};Need(!invalid.RestoreCounty(),"unknown future version rejects instead of relocating");
+            return updated+" versioned floors, "+mirrored+" mirrored, "+rearranged+" rearranged ("+changedGroups+" accepted real groups), "+protectedCount+
+                " protected original floors, "+art+" differentiated art floors, "+finishes.Count+" finishes, "+variants.Count+" palettes";
+        }
+    }
+}
