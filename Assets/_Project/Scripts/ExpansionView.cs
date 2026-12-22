@@ -204,70 +204,18 @@ namespace Greywood
             public Transform root,body,jaw,tail,neck,head;
             public readonly Transform[] limb=new Transform[4],knee=new Transform[4];
             public Vector3 previous;
-            public float phase;
+            public float phase,motion,carcassSupport,deathPoseTime;
+            public bool detailedDeer,deerPoseInitialized;
+            public CountySeason deerSeason;
+            public readonly Transform[] hoof=new Transform[4],ears=new Transform[2];
+            public readonly float[] deerAnkleY=new float[4],deerAnkleZ=new float[4];
+            public readonly List<DeerBinding> deerBindings=new();
         }
         readonly Dictionary<Infected,ZooRig> zooRigs=new();
         readonly List<Infected> zooRetire=new();
-        ZooRig MakeWildDeerRig(Infected e)
-        {
-            bool buck=e.id==Expedition.FirstWildDeer;
-            var r=new ZooRig{root=new GameObject("Woodland deer").transform};r.root.localScale=Vector3.one*(buck?1.05f:.93f);
-            Transform Joint(string name,Transform parent,Vector3 pos)
-            {var t=new GameObject(name).transform;t.SetParent(parent,false);t.localPosition=pos;return t;}
-            r.body=Joint("Deer articulated body",r.root,Vector3.zero);
-            int coat=buck?0x876548:e.id%2==0?0x9f7f59:0x76604a,light=0xc4af8c,black=0x312d28;
-            Transform Part(string name,Transform parent,Vector3 pos,Vector3 dimensions,int color,string shape="Sphere")
-            {
-                var o=VisualMesh(shape);o.name=name;var t=o.transform;t.SetParent(parent,false);t.localPosition=pos;t.localScale=dimensions;
-                var renderer=o.GetComponent<Renderer>();renderer.sharedMaterial=Enamel(color);
-                var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",Tint(color));block.SetFloat("_Metallic",0);block.SetFloat("_Smoothness",.09f);renderer.SetPropertyBlock(block);return t;
-            }
-            void Link(string name,Transform parent,Vector3 from,Vector3 to,float width,int color)
-            {var axis=to-from;var part=Part(name,parent,(from+to)*.5f,new Vector3(width,axis.magnitude*.5f,width),color,"Cylinder");part.localRotation=Quaternion.FromToRotation(Vector3.up,axis);}
-            Part("Lean torso",r.body,new Vector3(0,.85f,0),new Vector3(.43f,.38f,1.06f),coat);
-            Part("Chest",r.body,new Vector3(0,.88f,.33f),new Vector3(.40f,.43f,.44f),coat);
-            Part("Hind haunch",r.body,new Vector3(0,.84f,-.33f),new Vector3(.42f,.42f,.43f),coat);
-            Part("Pale belly",r.body,new Vector3(0,.72f,-.01f),new Vector3(.31f,.17f,.73f),light);
-            r.neck=Joint("Wild deer articulated neck",r.body,new Vector3(0,.91f,.28f));
-            var neck=Part("Slender raised neck",r.neck,new Vector3(0,.17f,.16f),new Vector3(.25f,.49f,.27f),coat);
-            neck.localRotation=Quaternion.Euler(35,0,0);
-            r.head=Joint("Deer head and ears",r.neck,new Vector3(0,.34f,.26f));
-            Part("Deer head",r.head,new Vector3(0,.008f,.05f),new Vector3(.25f,.23f,.32f),coat);
-            r.jaw=Joint("Muzzle",r.head,new Vector3(0,-.06f,.15f));
-            Part("Narrow muzzle",r.jaw,new Vector3(0,0,.043f),new Vector3(.17f,.115f,.23f),light);
-            Part("Dark nose",r.jaw,new Vector3(0,.012f,.144f),new Vector3(.105f,.068f,.055f),black);
-            foreach(int side in new[]{-1,1})
-            {
-                var ear=Part("Pointed ear",r.head,new Vector3(side*.12f,.13f,-.04f),new Vector3(.080f,.23f,.09f),coat);
-                ear.localRotation=Quaternion.Euler(-20,0,side*-31);
-                Part("Inner ear",ear,new Vector3(0,0,.036f),new Vector3(.61f,.7f,.22f),light);
-                Part("Eye",r.head,new Vector3(side*.117f,.033f,.11f),new Vector3(.039f,.041f,.047f),black);
-                if(buck)
-                {
-                    var a=new Vector3(side*.075f,.10f,-.035f);var b=new Vector3(side*.20f,.36f,-.12f);
-                    var end=new Vector3(side*.29f,.51f,-.19f);
-                    Link("Antler beam",r.head,a,b,.045f,0xc8b59a);Link("Antler upper",r.head,b,end,.032f,0xc8b59a);
-                    Link("Antler branch",r.head,Vector3.Lerp(a,b,.55f),new Vector3(side*.15f,.40f,.035f),.028f,0xc8b59a);
-                    Link("Antler tine",r.head,b,new Vector3(side*.31f,.42f,-.02f),.025f,0xc8b59a);
-                }
-            }
-            r.tail=Joint("Short deer tail",r.body,new Vector3(0,.92f,-.53f));
-            Part("White tail tuft",r.tail,new Vector3(0,-.035f,-.08f),new Vector3(.19f,.16f,.25f),light).localRotation=Quaternion.Euler(-25,0,0);
-            for(int i=0;i<4;i++)
-            {
-                int side=i%2==0?-1:1;bool front=i<2;
-                var thigh=r.limb[i]=Joint("Deer upper leg",r.body,new Vector3(side*.155f,.79f,front?.30f:-.32f));
-                var upper=Part("Upper leg",thigh,new Vector3(0,-.17f,front?0:.035f),new Vector3(front?.11f:.15f,.39f,.13f),coat);
-                if(!front)upper.localRotation=Quaternion.Euler(-12,0,0);
-                var knee=r.knee[i]=Joint("Deer knee",thigh,new Vector3(0,-.35f,front?0:.065f));
-                Part("Lower slender leg",knee,new Vector3(0,-.17f,-.022f),new Vector3(.071f,.37f,.079f),coat);
-                Part("Cloven hoof",knee,new Vector3(0,-.365f,.027f),new Vector3(.10f,.095f,.16f),black);
-            }
-            return r;
-        }
         ZooRig MakeZooRig(Infected e)
         {
-            if(e.wildDeer)return MakeWildDeerRig(e);
+            if(e.zooAnimal==3)return MakeWildDeerRig(e);
             bool wolf=e.zooAnimal==1,croc=e.zooAnimal==2,deer=e.zooAnimal==3,lion=e.zooAnimal==4,
                 chimp=e.zooAnimal==5,bear=e.zooAnimal==6,snake=e.zooAnimal==7;
             bool upright=wolf || deer || lion || chimp || bear;
@@ -334,33 +282,24 @@ namespace Greywood
             {
                 if(e.zooAnimal==0 || e.level!=game.level || game.Range(e.x,e.z)>20 || !game.VisibleAt(e.x,e.z)||!game.WildCarcassVisible(e))continue;
                 if(!zooRigs.TryGetValue(e,out var r))zooRigs[e]=r=MakeZooRig(e);
+                bool reappearing=!r.root.gameObject.activeSelf;
                 r.root.gameObject.SetActive(true);
                 var pos=Footing(e.x,e.z);
+                if(reappearing){r.previous=pos;r.motion=0;}
                 var shift=pos-r.previous;shift.y=0;
                 float travel=shift.magnitude;
                 if(travel>1)travel=0;
                 if(travel>.002f)r.root.rotation=Quaternion.RotateTowards(r.root.rotation,Quaternion.LookRotation(shift),360*dt);
-                r.root.position=pos+Vector3.up*(e.zooAnimal==5 && e.Hidden?.59f:0);r.previous=pos;r.phase+=travel*(e.zooAnimal==1?9.5f:6);
+                r.root.position=pos+Vector3.up*(e.zooAnimal==5 && e.Hidden?.59f:0);r.previous=pos;
+                if(r.detailedDeer){PoseDetailedDeer(r,e,dt,travel);continue;}
+                r.phase+=travel*(e.zooAnimal==1?9.5f:6);
                 float stride=travel>.002f?1:0;
                 r.body.localPosition=Vector3.up*(.026f*stride*Mathf.Sin(r.phase*2));
                 r.body.localRotation=Quaternion.RotateTowards(r.body.localRotation,e.hp<=0?Quaternion.Euler(0,0,79):Quaternion.identity,dt*170);
                 if(e.hp<=0)r.body.localPosition+=Vector3.down*(e.zooAnimal==1?.09f:.04f);
                 r.tail.localRotation=Quaternion.Euler(0,19*Mathf.Sin(r.phase),0);
                 r.jaw.localRotation=Quaternion.Euler(e.wind>0?24:0,0,0);
-                if(e.wildDeer)
-                {
-                    float amplitude=e.wildFear>0?43:24;
-                    for(int i=0;i<4;i++)
-                    {
-                        float offset=(i==0||i==3?0:Mathf.PI),phase=r.phase+offset;
-                        r.limb[i].localRotation=Quaternion.Euler(stride*amplitude*Mathf.Sin(phase),0,0);
-                        r.knee[i].localRotation=Quaternion.Euler(-stride*Mathf.Max(0,Mathf.Sin(phase+.8f))*31,0,0);
-                    }
-                    bool graze=e.hp>0&&e.wildFear<=0&&stride==0&&e.wildPause>1;
-                    r.neck.localRotation=Quaternion.RotateTowards(r.neck.localRotation,Quaternion.Euler(graze?38:e.wildFear>0?-8:0,0,0),dt*85);
-                    r.head.localRotation=Quaternion.Euler(graze?12:0,stride==0&&e.hp>0?Mathf.Sin(clock*.72f+e.id)*9:0,0);
-                }
-                else for(int i=0;i<4;i++)r.limb[i].localRotation=Quaternion.Euler((i==0 || i==3?1:-1)*stride*31*Mathf.Sin(r.phase),0,e.zooAnimal is 2 or 7?(i%2==0?-38:38):0);
+                for(int i=0;i<4;i++)r.limb[i].localRotation=Quaternion.Euler((i==0 || i==3?1:-1)*stride*31*Mathf.Sin(r.phase),0,e.zooAnimal is 2 or 7?(i%2==0?-38:38):0);
             }
         }
     }
