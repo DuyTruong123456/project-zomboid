@@ -19,10 +19,12 @@ public sealed class VehicleConditionSceneTests
         var root=(Transform)rt.GetField("root").GetValue(rig);var glass=(Transform)rt.GetField("glass").GetValue(rig);
         var update=klass.GetMethod("UpdateGlassFrost",Private);var draw=glass.GetComponent<Renderer>();
         var shared=draw.sharedMaterial;Color baseColor=shared.GetColor("_BaseColor");
+        var pattern=(Transform)rt.GetField("frostPattern").GetValue(rig);Assert.NotNull(pattern);Assert.True(pattern.gameObject.activeSelf);
+        Assert.IsNull(pattern.GetComponent<Collider>());Assert.That(pattern.GetComponent<MeshFilter>().sharedMesh.vertexCount,Is.InRange(150,250));
         var block=new MaterialPropertyBlock();update.Invoke(controller,new object[]{rig,v});draw.GetPropertyBlock(block);
         Assert.False(block.isEmpty);Assert.Greater(block.GetColor("_BaseColor").r,baseColor.r);Assert.AreSame(shared,draw.sharedMaterial);
         Assert.AreEqual(baseColor,shared.GetColor("_BaseColor"));g.Ignition();g.Advance(18);
-        update.Invoke(controller,new object[]{rig,v});draw.GetPropertyBlock(block);Assert.True(block.isEmpty);Assert.AreSame(shared,draw.sharedMaterial);
+        update.Invoke(controller,new object[]{rig,v});draw.GetPropertyBlock(block);Assert.True(block.isEmpty);Assert.AreSame(shared,draw.sharedMaterial);Assert.False(pattern.gameObject.activeSelf);
         Object.Destroy(root.gameObject);foreach(var mesh in (List<Mesh>)rt.GetField("meshes").GetValue(rig))Object.Destroy(mesh);
         yield return null;LogAssert.NoUnexpectedReceived();
     }

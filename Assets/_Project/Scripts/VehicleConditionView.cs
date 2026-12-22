@@ -87,6 +87,43 @@ namespace Greywood
                 var mesh=go.AddComponent<MeshRenderer>();mesh.sharedMaterial=Enamel(stage==2?0x57767a:0x82999a);
                 mesh.shadowCastingMode=ShadowCastingMode.Off;go.SetActive(false);
             }
+            BuildGlassFrostPattern(rig,vehicle,rear,back,roof);
+        }
+        void BuildGlassFrostPattern(CarRig rig,Vehicle v,float rear,float back,float roof)
+        {
+            if((v.type!=0&&v.type!=1)||v.Ruined)return;
+            var points=new List<Vector3>();var triangles=new List<int>();
+            float variation=VehicleConditionAppearance.Pattern(v.id);
+            void Panel(Vector3 a,Vector3 b,Vector3 c,Vector3 d,int side)
+            {
+                Vector3 At(float u,float t)=>Vector3.Lerp(Vector3.Lerp(a,b,u),Vector3.Lerp(c,d,u),t);
+                void Shard(float x,float y,float w,float h)
+                {
+                    int n=points.Count;
+                    points.Add(At(x,y));points.Add(At(x+w,y+.008f));points.Add(At(x+w*.4f,y+h));
+                    bool reverse=Vector3.Cross(points[n+1]-points[n],points[n+2]-points[n]).y<0;
+                    triangles.Add(n);triangles.Add(n+(reverse?2:1));triangles.Add(n+(reverse?1:2));
+                }
+                for(int i=0;i<12;i++)
+                {
+                    float x=.045f+i*.075f;
+                    float h=.025f+.06f*((int)(i*7+variation+side*3)%5)/4f;
+                    Shard(x,.025f,.028f,h);Shard(x,.97f,-.022f,-h);
+                }
+                for(int i=0;i<6;i++)
+                {
+                    float y=.11f+i*.14f,extent=.025f+.045f*((int)(i*11+variation)%4)/3f;
+                    Shard(.02f,y,extent,.029f);Shard(.98f,y,-extent,.031f);
+                }
+            }
+            // Match the original sloping windshield and rear loft geometry.
+            Panel(new Vector3(-.69f*.9f,roof-.045f+.014f,.42f),new Vector3(.69f*.9f,roof-.045f+.014f,.42f),
+                new Vector3(-.78f*.9f,.84f+.014f,1.17f),new Vector3(.78f*.9f,.84f+.014f,1.17f),0);
+            Panel(new Vector3(-.707f*.9f,roof-.04f+.014f,back),new Vector3(.707f*.9f,roof-.04f+.014f,back),
+                new Vector3(-.8f*.9f,.89f+.014f,rear),new Vector3(.8f*.9f,.89f+.014f,rear),1);
+            var obj=new GameObject("Crystalline frost at glass edges");var t=rig.frostPattern=obj.transform;t.SetParent(rig.shell,false);t.localScale=rig.glass.localScale;
+            var mesh=new Mesh{name=obj.name};mesh.SetVertices(points);mesh.SetTriangles(triangles,0);mesh.RecalculateNormals();mesh.RecalculateBounds();rig.meshes.Add(mesh);
+            obj.AddComponent<MeshFilter>().sharedMesh=mesh;var view=obj.AddComponent<MeshRenderer>();view.sharedMaterial=Enamel(0xbacccb);view.shadowCastingMode=ShadowCastingMode.Off;obj.SetActive(false);
         }
         void UpdateGlassFrost(CarRig rig,Vehicle vehicle)
         {
@@ -94,12 +131,18 @@ namespace Greywood
             if(Mathf.Abs(rig.frostWeight-frost)<.008f&&frost!=0)return;
             if(rig.frostWeight==0&&frost==0)return;
             rig.frostWeight=frost;var r=rig.glass.GetComponent<Renderer>();
+            if(rig.frostPattern)rig.frostPattern.gameObject.SetActive(frost>.18f);
             if(frost<=0){r.SetPropertyBlock(null);return;}
             rig.frostBlock??=new MaterialPropertyBlock();
             var block=rig.frostBlock;var material=r.sharedMaterial;
             block.SetColor("_BaseColor",Color.Lerp(material.GetColor("_BaseColor"),Tint(0xb8ced0),frost*.82f));
             block.SetFloat("_Smoothness",Mathf.Lerp(material.GetFloat("_Smoothness"),.12f,frost));
             r.SetPropertyBlock(block);
+            if(rig.frostPattern&&rig.frostPattern.gameObject.activeSelf)
+            {
+                block.SetColor("_BaseColor",Color.Lerp(Tint(0x657b80),Tint(0xd5e4df),frost));block.SetFloat("_Smoothness",.10f);
+                rig.frostPattern.GetComponent<Renderer>().SetPropertyBlock(block);
+            }
         }
         void UpdateWindowCondition(CarRig rig,Vehicle vehicle)
         {

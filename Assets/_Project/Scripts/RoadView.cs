@@ -14,7 +14,7 @@ namespace Greywood
             public MeshFilter[] fittedWheel;public Material[] wheelMaterials;public bool wheelEconomy;
             public Light beams;public bool ruined;
             public Transform[] windowStages;public WindowLook windowLook;public bool windowLookInitialized;
-            public MaterialPropertyBlock frostBlock;public float frostWeight=-1;
+            public MaterialPropertyBlock frostBlock;public float frostWeight=-1;public Transform frostPattern;
             public Transform[] bodyWeather;public VehicleBodyLook bodyLook;public bool bodyLookInitialized;
         }
         readonly Dictionary<Vehicle,CarRig> rigs=new();

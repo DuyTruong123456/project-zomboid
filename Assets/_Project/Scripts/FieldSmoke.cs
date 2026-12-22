@@ -3344,9 +3344,9 @@ namespace Greywood
                 var icy=VehicleRainChecks.WinterGlass();var icedCar=icy.Car;Enter(icy);zoom=3.1f;icy.noticeTime=icy.eventTime=0;Present();yield return null;
                 Require(icedCar.windshieldFrost>.45f&&icy.VehicleGlassFrostLabel=="Frost on glazing","actual outdoor intact glass froze through elapsed winter time");
                 var iceGlass=rigs[icedCar].glass.GetComponent<Renderer>();var block=new MaterialPropertyBlock();iceGlass.GetPropertyBlock(block);
-                Require(!block.isEmpty&&block.GetColor("_BaseColor").r>iceGlass.sharedMaterial.GetColor("_BaseColor").r,"actual frosted glass material on existing vehicle");
+                Require(!block.isEmpty&&block.GetColor("_BaseColor").r>iceGlass.sharedMaterial.GetColor("_BaseColor").r&&rigs[icedCar].frostPattern.gameObject.activeSelf,"actual frosted glass material and crystal edge on existing vehicle");
                 yield return Capture("WinterActualFrostedGlass",.12f);icy.Ignition();icy.Advance(18);Present();yield return null;iceGlass.GetPropertyBlock(block);
-                Require(icedCar.windshieldFrost==0&&block.isEmpty,"actual running engine cleared original glass");
+                Require(icedCar.windshieldFrost==0&&block.isEmpty&&!rigs[icedCar].frostPattern.gameObject.activeSelf,"actual running engine cleared original glass and edge");
                 yield return Capture("WinterActualDefrostedGlass",.12f);
                 VehicleRainChecks.GlassFrostChecks();
                 Debug.Log("Vehicle rain smoke PASS: actual broken glazing weather, paid repair, renewed shelter and bilingual driver HUD");inRun=false;Application.Quit();yield break;
