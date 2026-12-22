@@ -14,7 +14,7 @@ public static class GameIcon
         AssetDatabase.ImportAsset(IconPath, ImportAssetOptions.ForceSynchronousImport);
         var importer = AssetImporter.GetAtPath(IconPath) as TextureImporter;
         if (importer == null)
-            throw new InvalidOperationException("After the Fall icon asset is missing.");
+            throw new InvalidOperationException("Greywood Silent County icon asset is missing.");
         if (importer.textureType != TextureImporterType.Default ||
             importer.mipmapEnabled || importer.maxTextureSize < 1024 ||
             importer.textureCompression != TextureImporterCompression.Uncompressed)
@@ -28,7 +28,7 @@ public static class GameIcon
 
         var icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
         if (icon == null || icon.width != 1024 || icon.height != 1024)
-            throw new InvalidOperationException("Expected a square 1024px After the Fall icon.");
+            throw new InvalidOperationException("Expected a square 1024px Greywood Silent County icon.");
 
         // Generic default covers platforms that do not define their own icon set.
         SetStandardIcons(NamedBuildTarget.Unknown, icon);
