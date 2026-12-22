@@ -2923,6 +2923,45 @@ namespace Greywood
                 Require(crowdVisible>=3&&g.enemies.Count==populationBeforeView,"actual crowded view of already spawned actors");
                 zoom=10;Present();yield return Capture("CrowdedCountyRealGroup",.12f);
                 Debug.Log("Actual crowded group viewpoint: "+crowdVisible+" existing visible ground-level actors");
+                // Validate actual existing supplemental actor material blocks,
+                // not just the stable palette calculation or a synthetic actor.
+                int VisibleContextRenderers()
+                {
+                    int count=0;
+                    for(int i=0;i<g.enemies.Count&&i<walkers.Count;i++)
+                    {
+                        var e=g.enemies[i];var actor=walkers[i];
+                        if(e.hp<=0||e.level!=0||g.Range(e.x,e.z)>21||!g.VisibleAt(e.x,e.z)||actor==null||actor.Identity!=e.id||
+                            InfectedAppearance.CrowdTopTint(e.id)<0||actor.Attire!=InfectedAttire.Civilian)continue;
+                        foreach(var material in new[]{"Cloth_shirt","Cloth_hoodie","Cloth_jacket","Cloth_tshirt"})
+                            if(actor.GarmentTintMatches(material,InfectedAppearance.CrowdTopTint(e.id))){count++;break;}
+                    }
+                    return count;
+                }
+                int actualContext=VisibleContextRenderers();
+                if(actualContext==0)
+                {
+                    // If this genuine group happens to contain only the
+                    // everyday slots, use another actual existing actor and
+                    // navigate the viewpoint, without moving or adding actors.
+                    bool approached=false;
+                    foreach(var e in g.enemies.ToArray())
+                    {
+                        if(e.hp<=0||e.level!=0||County.Zone(e.x,e.z)!=2||InfectedAppearance.CrowdTopTint(e.id)<0||e.variant!=InfectedVariant.Classic||e.armored||e.firefighter)continue;
+                        for(int n=0;n<16&&!approached;n++)
+                        {
+                            float a=n*Mathf.PI/8;g.X=g.CameraX=e.x+4.3f*Mathf.Cos(a);g.Z=g.CameraZ=e.z+4.3f*Mathf.Sin(a);
+                            g.Refresh(true);g.Travel(0);g.Plant();
+                            approached=!g.RainCover&&!g.obstacles.Exists(o=>o.Overlaps(g.X,g.Z))&&g.VisibleAt(e.x,e.z)&&g.Clear(g.X,g.Z,e.x,e.z);
+                        }
+                        if(approached)break;
+                    }
+                    Require(approached,"actual existing contextual source actor has safe roadside viewpoint");
+                    zoom=5.2f;Present();yield return null;actualContext=VisibleContextRenderers();
+                }
+                Require(actualContext>0,"actual existing contextual crowd actor renderer shows stable origin palette");
+                Debug.Log("Actual contextual crowd clothing renderers: "+actualContext);
+                yield return Capture("CrowdedCountyContextClothing",.12f);
                 string path=Path.Combine(output,"ambient-population-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.ExpandedPopulation&&copy.PopulationPreset==AmbientPopulation.Crowded&&AmbientPopulationChecks.DistrictCount(copy,2)==12&&copy.SupplementalCount(2)==24&&copy.DistrictReserveRemaining(2)==0,"actual population and spent reserve save");}finally{if(File.Exists(path))File.Delete(path);}
                 var sparse=AmbientPopulationChecks.Start(AmbientPopulation.Sparse);AmbientPopulationChecks.Discover(sparse,2);Require(AmbientPopulationChecks.DistrictCount(sparse,2)==7,"actual sparse configured district");AmbientPopulationChecks.Run();AmbientPopulationChecks.ExpandedRenewal();

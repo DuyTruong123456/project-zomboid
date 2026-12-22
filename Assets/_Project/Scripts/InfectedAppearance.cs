@@ -7,6 +7,7 @@ namespace Greywood
     public enum CivilianHeadwear { None, KnitCap, WorkCap, ClothBand }
     public enum CivilianWear { MendedPatch, DiagonalStrap, BreastPocket, KnitCollar, TornHem, NameStrip, ShoulderRepair, ZipGuard }
     public enum InfectedFabricPattern { Plain, Stripes, Checks }
+    public enum CrowdClothingContext { Everyday, Rural, Civic, Evacuation, Market, Industrial, Woodland, Medical }
     public static class InfectedFabricAppearance
     {
         public static bool Supported(string material)=>material is "Cloth_shirt" or "Cloth_hoodie" or "Cloth_tshirt";
@@ -93,6 +94,40 @@ namespace Greywood
             unchecked{return (int)(Hash(id^salt)%((uint)count));}
         }
         static int Pick(int[] colors,int id,int salt)=>colors[Swatch(id,salt,colors.Length)];
+        // A restrained third of the *existing* supplemental cohort wears
+        // faded colours reminiscent of its original county district. This is
+        // ordinary civilian styling, not a new type, armor, or role mechanic.
+        // Identity is encoded in the original spawn ID, never current location.
+        public static CrowdClothingContext CrowdContext(int id)
+        {
+            if(!Expedition.SupplementalIdentity(id))return CrowdClothingContext.Everyday;
+            int key=id-Expedition.CrowdIdentityBase,slot=key%64;
+            if(slot%3!=1)return CrowdClothingContext.Everyday;
+            return (key/64) switch
+            {
+                0=>CrowdClothingContext.Rural,1=>CrowdClothingContext.Civic,2=>CrowdClothingContext.Evacuation,
+                5=>CrowdClothingContext.Market,6=>CrowdClothingContext.Industrial,7=>CrowdClothingContext.Woodland,
+                8=>CrowdClothingContext.Medical,_=>CrowdClothingContext.Everyday
+            };
+        }
+        static readonly int[] RuralCrowd={0x9b956f,0x8e765e,0x77918a,0x9b8669};
+        static readonly int[] CivicCrowd={0x91a3af,0xa29aaf,0x9d9285,0x767e97};
+        static readonly int[] EvacuationCrowd={0xad8b62,0x89928a,0xa76b67,0x7f889d};
+        static readonly int[] MarketCrowd={0xa07883,0x679b94,0x9f9171,0x8d738e};
+        static readonly int[] IndustrialCrowd={0x9a704d,0x748ca4,0xb69a60,0x717e76};
+        static readonly int[] WoodlandCrowd={0x8d9a71,0x90967f,0x9c8170,0x758d8a};
+        static readonly int[] MedicalCrowd={0x91b6b0,0xbac4b3,0x879eb4,0xa1aaa0};
+        public static int CrowdTopTint(int id)
+        {
+            var colors=CrowdContext(id) switch
+            {
+                CrowdClothingContext.Rural=>RuralCrowd,CrowdClothingContext.Civic=>CivicCrowd,
+                CrowdClothingContext.Evacuation=>EvacuationCrowd,CrowdClothingContext.Market=>MarketCrowd,
+                CrowdClothingContext.Industrial=>IndustrialCrowd,CrowdClothingContext.Woodland=>WoodlandCrowd,
+                CrowdClothingContext.Medical=>MedicalCrowd,_=>null
+            };
+            return colors==null?-1:Pick(colors,id,0x405ae639);
+        }
         static readonly int[] Civilian={0x837667,0x75868b,0x78645d,0x727c66,0x555e70,0x9a8669,0x6b5360,0x4f6663,0x96928a,0x7f8d78};
         // Occasional faded everyday colors remain readable at normal
         // gameplay zoom, rather than dressing every former civilian in
@@ -167,6 +202,8 @@ namespace Greywood
             {
                 // Distinct actual garment materials rather than one flat
                 // outfit color; new source silhouettes use these same names.
+                int regionTint=CrowdTopTint(id);
+                if(regionTint>=0&&(material is "Cloth_shirt" or "Cloth_hoodie" or "Cloth_jacket" or "Cloth_tshirt"))return regionTint;
                 int contrast=ContrastIndex(id);
                 if(contrast>=0&&(material is "Cloth_shirt" or "Cloth_hoodie" or "Cloth_jacket"))
                     return CivilianContrast[contrast];

@@ -32,9 +32,37 @@ namespace Greywood
                 !InfectedPostureAppearance.Eligible(1,120,InfectedVariant.Classic,true,false,false),"actual injury, special and crawl exclusion");
             Console.WriteLine("Infected individual posture: four stable same-kind looks, bounded visual only, actual action/injury and specialized exclusions passed");
         }
+        static void RegionalCrowdClothing()
+        {
+            var contexts=new HashSet<CrowdClothingContext>();int contextual=0;
+            var g=new Expedition{ambientPopulation=AmbientPopulation.Crowded,scares=false};
+            g.EnablePopulationRenewal();
+            for(int d=0;d<9;d++)
+            {
+                int budget=g.SupplementalBudget(d),count=0;var colors=new HashSet<int>();
+                for(int slot=0;slot<budget;slot++)
+                {
+                    int id=Expedition.SupplementalId(d,slot);var ctx=InfectedAppearance.CrowdContext(id);
+                    int color=InfectedAppearance.CrowdTopTint(id);
+                    if(ctx==CrowdClothingContext.Everyday){Need(color==-1,"ordinary fallback retains original palette");continue;}
+                    contextual++;count++;contexts.Add(ctx);colors.Add(color);
+                    Need(slot%3==1&&InfectedAppearance.Attire(id,false,false,InfectedVariant.Classic)==InfectedAttire.Civilian&&
+                        InfectedAppearance.TrimCount(InfectedAttire.Civilian)==1,"same type and existing individual trim");
+                    foreach(string channel in new[]{"Cloth_shirt","Cloth_hoodie","Cloth_jacket","Cloth_tshirt"})
+                        Need(InfectedAppearance.Tint(InfectedAttire.Civilian,id,channel)==color,"stable same garment accent");
+                    var actor=new Infected(id,1,2);string before=Signature(InfectedAttire.Civilian,id);
+                    actor.x=130;actor.z=-150;actor.hp=2;
+                    Need(Signature(InfectedAppearance.Attire(actor.id,false,false,actor.variant),actor.id)==before,"actual immutable identity despite travel and damage");
+                }
+                Need(d is 3 or 4?count==0:count>0&&count<=budget/3+1&&colors.Count>=Math.Min(2,count),"each eligible district bounded contextual variety");
+            }
+            Need(contexts.Count==7&&contextual==35&&InfectedAppearance.CrowdTopTint(100)==-1&&InfectedAppearance.CrowdTopTint(Parcel.CinderSoldier)==-1,
+                "all seven actual originating district palettes and protected existing identities");
+            Console.WriteLine("Regional crowd clothing: "+contextual+" actual configured ordinary IDs receive seven original district palettes; other actors and special roles unchanged");
+        }
         public static void Run()
         {
-            Postures();
+            Postures();RegionalCrowdClothing();
             var signatures=new HashSet<string>();var trims=new HashSet<CivilianWear>();
             var top=new HashSet<int>();var skin=new HashSet<int>();var hair=new HashSet<int>();var trousers=new HashSet<int>();var shoes=new HashSet<int>();
             foreach(int id in GroupIds())
