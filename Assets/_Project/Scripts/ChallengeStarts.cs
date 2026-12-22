@@ -97,7 +97,7 @@ namespace Greywood
                     }
                     break;
             }
-            return true;
+            MaintainBabyNeeds();return true;
         }
         // Existing saves have no preset; loading any save closes the only
         // creation-time hook. Loading never applies starter effects a second time.

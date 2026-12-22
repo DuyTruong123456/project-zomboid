@@ -292,7 +292,7 @@ namespace Greywood
             if(remote>=2)
             {
                 remote=0;
-                foreach(var e in enemies) if(e.id>=1000 && e.id<2000 && e.hp>0 && !e.regional.Active && Range(e.x,e.z)>24)
+                foreach(var e in enemies) if(!BabyPassive(e)&&e.id>=1000 && e.id<2000 && e.hp>0 && !e.regional.Active && Range(e.x,e.z)>24)
                 {
                     e.memory=Math.Max(0,e.memory-2);e.cooldown=Math.Max(0,e.cooldown-2);e.stagger=0;
                     if(e.memory==0) e.intent=Intent.Idle;

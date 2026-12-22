@@ -238,6 +238,8 @@ namespace Greywood
             ["Crouch"]="Cúi",
             ["Cupboard"]="Tủ bếp",
             ["Custom"]="Tùy chỉnh",
+            ["Baby"]="Tập chơi",
+            ["Zombies stand still • no hunger or thirst"]="Zombie đứng yên, không tấn công • Không đói hoặc khát",
             ["DAWN"]="BÌNH MINH",
             ["DAY"]="NGÀY",
             ["DUSK"]="HOÀNG HÔN",

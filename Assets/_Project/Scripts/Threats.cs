@@ -222,6 +222,7 @@ namespace Greywood
             weaponDelay=Math.Max(0,weaponDelay-dt);
             foreach(var e in enemies)
             {
+                FreezeBabyInfected(e);
                 if(e.stair.Active)continue;
                 if(e.struck>0 && e.level==level)Knockback(e,dt);
                 float range=Range(e.x,e.z);
@@ -231,6 +232,13 @@ namespace Greywood
                     e.burning=Math.Max(0,e.burning-dt);e.scorch+=dt*9;
                     e.hp-=(int)e.scorch;e.scorch-=(int)e.scorch;
                     if(e.hp<=0){e.intent=Intent.Dead;continue;}
+                }
+                if(BabyPassive(e))
+                {
+                    // Preserve accepted player hit/fire reactions, but no
+                    // autonomous roaming, pursuit, calls, biting or sieges.
+                    e.stagger=Math.Max(0,e.stagger-dt);e.prone=Math.Max(0,e.prone-dt);
+                    e.cooldown=Math.Max(0,e.cooldown-dt);continue;
                 }
                 e.cooldown-=dt; e.stagger-=dt;e.breachInterest=Math.Max(0,e.breachInterest-dt);e.breachSwing=Math.Max(0,e.breachSwing-dt);if(e.FieldSearch)e.EnsureGaze();
                 e.heardWeight=Math.Max(0,e.heardWeight-dt*.77f);

@@ -10,7 +10,7 @@ namespace Greywood
         {
             get
             {
-                foreach(var e in enemies) if(e.level==level && e.hp>0 && e.intent==Intent.Hunt && Range(e.x,e.z)<6) return true;
+                foreach(var e in enemies) if(!BabyPassive(e)&&e.level==level && e.hp>0 && e.intent==Intent.Hunt && Range(e.x,e.z)<6) return true;
                 return false;
             }
         }

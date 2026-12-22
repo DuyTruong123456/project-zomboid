@@ -79,7 +79,7 @@ namespace Greywood
                     bag.Add(Item.Bandage);bag.Add(Item.Water);rounds=3;hunger=45;
                     skillExperience[(int)PlayerSkill.Care]=4;break;
             }
-            return true;
+            MaintainBabyNeeds();return true;
         }
         public string PersonalStepLabel(int stage)
         {
