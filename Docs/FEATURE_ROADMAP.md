@@ -1,5 +1,11 @@
 # Long-term feature roadmap
 
+## Current top priorities (Dec 23)
+
+- **P0 Baby difficulty**: optional new-run difficulty before Normal; stationary and nonattacking infected, player hunger/thirst fixed at zero, no hostile remote migrations or raids. Physical combat reactions, finite supplies, other hazards and survivor needs remain. Existing difficulties retain their original save ordinals. Source/model/compiler verified; actual native acceptance is queued.
+- **P0 UI containment**: correct world-mission filing and Marcus watch controls overlapping the map footer; fit translated single/multiline text to measured width and height, preserve full desktop hover text if ellipsis is necessary, validate max accessibility text size. Source compiled; native bilingual screenshots pending.
+- **P0 macOS exit safety**: actual graphics shutdown crash mitigation using a CPU-synchronizing fence, real exit status and preserved saves; native acceptance pending.
+
 Sequence is dependency-led; phases can overlap. Status is tracked in [IMPLEMENTATION_STATUS](IMPLEMENTATION_STATUS.md). Each batch must be independently playable and tested.
 
 1. **P0 Foundation**: physical movement (stairs first), collision/landing transitions, camera and animations, reliable save/load, input, UI, frame and memory profiling, reliable regression gates.
