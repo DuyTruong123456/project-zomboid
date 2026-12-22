@@ -1,0 +1,152 @@
+{
+  "asset": "MedicalCabinetDoor",
+  "units": "metres",
+  "dims": [
+    0.8799999952316284,
+    0.1509999930858612,
+    1.0800000429153442
+  ],
+  "minimum": [
+    -0.4399999976158142,
+    -0.0754999965429306,
+    0.0
+  ],
+  "maximum": [
+    0.4399999976158142,
+    0.0754999965429306,
+    1.0800000429153442
+  ],
+  "triangles": 1836,
+  "triangle_budget": 2500,
+  "materials": [
+    "MedicalControl",
+    "MedicalPlastic",
+    "MedicalSteel",
+    "MedicalWindowGlass"
+  ],
+  "parts": [
+    {
+      "name": "Lower door section",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Top header",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Door side frame -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Door side frame 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Glazing",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    },
+    {
+      "name": "Glass frame -1 -0.33",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glass frame -1 0.33",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glass edge -1 0.444",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glass edge -1 0.907",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Handle mount -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Handle pull -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Glass frame 1 -0.33",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glass frame 1 0.33",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glass edge 1 0.444",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glass edge 1 0.907",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Handle mount 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Handle pull 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "a13f4aeb0d938e1fb1c6eb12e78cfe3fe0ef366afce5a2d4dc32c359eecdb5f6",
+  "fbx_bytes": 48524
+}

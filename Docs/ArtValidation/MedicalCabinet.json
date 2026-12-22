@@ -1,0 +1,158 @@
+{
+  "asset": "MedicalCabinet",
+  "units": "metres",
+  "dims": [
+    0.8799999952316284,
+    0.6399999856948853,
+    1.0800000429153442
+  ],
+  "minimum": [
+    -0.4399999976158142,
+    -0.3199999928474426,
+    0.0
+  ],
+  "maximum": [
+    0.4399999976158142,
+    0.3199999928474426,
+    1.0800000429153442
+  ],
+  "triangles": 1944,
+  "triangle_budget": 3000,
+  "materials": [
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Powder coated cabinet side -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Internal shelf support -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Powder coated cabinet side 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Internal shelf support 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Cabinet back",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Fitted shelf 0.05",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Raised front shelf lip 0.05",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Fitted shelf 0.34",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Raised front shelf lip 0.34",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Fitted shelf 0.63",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Raised front shelf lip 0.63",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Fitted shelf 0.92",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Raised front shelf lip 0.92",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Fitted shelf 1.055",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Plinth support -0.33 -0.22",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Plinth support -0.33 0.22",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Plinth support 0.33 -0.22",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Plinth support 0.33 0.22",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "cdbba9fd49856bc6910cfbab5c366e9852d40d06b0a0102bbbf8109dee4216a1",
+  "fbx_bytes": 49660
+}

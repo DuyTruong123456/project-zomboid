@@ -911,6 +911,10 @@ namespace Greywood
                         Require(c.walls[wi].name.StartsWith(boundary?"MedicalExteriorWall.":"MedicalInteriorWall.")&&c.walls[wi].GetComponentsInChildren<Collider>(true).Length==0,"actual clinical wall module, original physical route retained");
                     }
                     Require(c.props.Exists(p=>p.o.kind==(id==Parcel.Mercy?Fixture.Door:Fixture.InnerDoor)&&p.model.name.StartsWith("MedicalDoor.")),"actual clinical vision-panel door on original access");
+                    var medicine=c.props.Find(p=>p.o.kind==Fixture.Medicine);
+                    Require(medicine!=null&&medicine.model.name=="MedicalCabinet.0"&&medicine.moving&&medicine.moving.name=="MedicalCabinetDoor.0"&&medicine.o.Container&&medicine.o==h.Find(Fixture.Medicine),"real medicine fixture and independently hinged clinical storage");
+                    Require(id!=Parcel.WardFloor||medicine.o.state.locked,"actual original pharmacy access restriction unchanged");
+
 
 
                     yield return Capture(id==Parcel.Mercy?"MercyEmergencyCubicle":"MercyICUCubicles",.18f);

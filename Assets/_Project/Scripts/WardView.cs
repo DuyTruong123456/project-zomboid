@@ -117,8 +117,9 @@ namespace Greywood
                     }
                     if(o.kind==Fixture.Medicine)
                     {
-                        Detail("Cross",o.X-h.x-.38f,o.Z-h.z,1.34f,90,.09f,.48f,.48f);
-                        Detail("medical_box",o.X-h.x,o.Z-h.z,1.19f,90,.32f,.23f,.46f);
+                        // Abandoned empty outer case on the real cabinet top; its
+                        // actual stock and locked/open state remain the game fixture.
+                        Detail("medical_box",o.X-h.x,o.Z-h.z,1.083f,o.yaw,.32f,.23f,.38f);
                     }
                 }
                 Detail("Cross",0,5.03f,1.25f,180,.9f,.9f,.1f);

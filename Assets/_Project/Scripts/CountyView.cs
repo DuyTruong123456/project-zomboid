@@ -383,10 +383,11 @@ namespace Greywood
             bool medical=o.house.id is Parcel.Mercy or Parcel.WardFloor;
             string name=o.kind==Fixture.Bed&&o.house.id==Parcel.Mercy?"MedicalBed":
                 o.kind==Fixture.Bed&&o.house.id==Parcel.WardFloor?"MedicalBedICU":
-                medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":Model(o.kind);
+                medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
+                medical&&o.kind==Fixture.Medicine?"MedicalCabinet":Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
-            if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire") p.moving=Rent(name+"Door",Vector3.zero);
+            if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero);
             if(name=="Chest")p.moving=Rent("Drawer",Vector3.zero);
             if((o.house.Institution || o.house.id==Parcel.PoliceFloor || o.label==Parcel.BayShutter) && o.kind==Fixture.InnerDoor)Gate(p);
             if(o.Passage)p.board=Rent("Boards",Vector3.zero);
@@ -456,7 +457,7 @@ namespace Greywood
             if(p.moving)
             {
                 bool drawer=p.moving.name.StartsWith("Drawer");
-                float width=f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
+                float width=m.name.StartsWith("MedicalCabinet.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
                 Vector3 offset=drawer?new Vector3(0,.42f,.16f+t*.39f):
                     new Vector3(-width,0,.345f)+hinge*Vector3.right*width;
                 p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);
