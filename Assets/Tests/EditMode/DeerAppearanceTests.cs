@@ -114,6 +114,8 @@ public class DeerAppearanceTests
             Assert.That(torso.Mesh.bounds.size.x,Is.InRange(.70f,.76f));
             Assert.That(torso.Mesh.bounds.max.y,Is.InRange(1.07f,1.16f));
             Assert.That(head.Mesh.bounds.size.z,Is.InRange(.49f,.54f));
+            Assert.That(head.Mesh.bounds.min.z,Is.InRange(-.175f,-.15f),"rear skull fits the actual head joint");
+            Assert.That(head.Mesh.bounds.max.z,Is.InRange(.36f,.38f),"muzzle end retains the actual nasal anchor");
             Assert.That(head.Mesh.bounds.size.x,Is.InRange(.39f,.44f));
             foreach(var mesh in new[]{torso,head})
             {
