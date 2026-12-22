@@ -160,10 +160,22 @@ namespace Greywood
                 foreach(var p in c.props)
                     p.schoolDressing=FortInteriorDressing.AttachPlan(p.o,p.model,name=>art.HasModel(name)?art.Place(name,Vector3.zero):null,SchoolPersonalDressing.Plan(p.o,economy),SchoolPersonalDressing.RootName);
         }
+        void UpdateFortCotPadding(Prop p)
+        {
+            if(!(MilitaryCompoundAppearance.BarracksBunk(p.o)||MilitaryCompoundAppearance.AidCot(p.o)))return;
+            if(!p.o.state.padded){FortInteriorDressing.Dispose(p.cotPadding);p.cotPadding=null;return;}
+            if(p.cotPadding)return;
+            p.cotPadding=art.Place("FortCotPadding",Vector3.zero);
+            p.cotPadding.name="Actual relief cot padding";
+            p.cotPadding.SetParent(p.model,false);
+            p.cotPadding.localPosition=new Vector3(0,MilitaryCompoundAppearance.BarracksBunk(p.o)?.516f:.626f,0);
+            foreach(var collider in p.cotPadding.GetComponentsInChildren<Collider>(true)){collider.enabled=false;Destroy(collider);}
+        }
         void ReleaseFortInterior(Prop p)
         {
             FortInteriorDressing.Dispose(p.fortDressing);p.fortDressing=null;
             FortInteriorDressing.Dispose(p.schoolDressing);p.schoolDressing=null;
+            FortInteriorDressing.Dispose(p.cotPadding);p.cotPadding=null;
         }
     }
 }

@@ -95,7 +95,7 @@ namespace Greywood
             switch(kind)
             {
                 case Fixture.Oven:case Fixture.Microwave:if(!s.open){if(g.bag.Count(Item.Fish)>0)yield return "Cook fish";if(g.bag.Count(Item.Venison)>0)yield return "Cook game";yield return "Cook";}break;
-                case Fixture.Bed:case Fixture.Sofa:yield return "Sleep";yield return Expedition.NapAction;break;
+                case Fixture.Bed:case Fixture.Sofa:yield return "Sleep";yield return Expedition.NapAction;if(Expedition.CanPadReliefCot(this))yield return Expedition.PadReliefCotAction;break;
                 case Fixture.Table:if(s.stock>0) yield return "Take";else yield return "Place";break;
                 case Fixture.Chair:yield return "Rest";break;
                 case Fixture.Shower:yield return "Wash";break;
@@ -428,10 +428,11 @@ namespace Greywood
                     bool regentRest=RegentRestStart(o);float regentStart=MealNow;
                     AdvanceStressRest(10);Energy=1;RegentRestFinished(o,regentRest,regentStart);break;
                 case NapAction:Tell(TakeNap(o));return;
+                case PadReliefCotAction:Tell(PadReliefCot(o));return;
                 case "Sleep":
                     if(o.kind==Fixture.Sofa && h==shelter){Sleep();return;}
                     if(!(h.below??h).Safe || Combat || bleeding>0 || enemies.Exists(e=>e.hp>0 && e.level==level && h.Contains(e.x,e.z))){Tell("Board door and window. Clear threats and bleeding");return;}
-                    FullSleep(240,o.kind==Fixture.Sofa);Tell(lastSleepQuality==1?"Rested four hours":"Rested, but sleep was uncomfortable");break;
+                    FullSleep(240,o.kind==Fixture.Sofa,o);Tell(lastSleepQuality==1?"Rested four hours":"Rested, but sleep was uncomfortable");break;
                 case "Craft spear":
                     if(bag.Count(Item.Wood)<1 || bag.Count(Item.Parts)<1 || !bag.Add(Item.Spear)){Need("plank, scrap and room");return;}
                     bag.Take(Item.Wood);bag.Take(Item.Parts);Advance(10);GainSkill(PlayerSkill.Workshop,1);break;

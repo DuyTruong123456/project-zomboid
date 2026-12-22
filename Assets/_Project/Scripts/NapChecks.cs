@@ -21,8 +21,30 @@ namespace Greywood
             }
             return false;
         }
+        public static Expedition FortCot(out Fitting cot)
+        {
+            var g=Shelter();var site=g.ByKey(Parcel.MilitaryAidStore);cot=site.Find(Fixture.Bed);
+            site.Find(Fixture.Door).state.boarded=true;site.Find(Fixture.Window).state.boarded=true;
+            Need(Stand(g,cot),"actual safe reachable Fort aid cot");g.fatigue=65;g.wetness=g.chill=0;
+            return g;
+        }
+        static void FortPadding()
+        {
+            var baseline=FortCot(out var raw);float before=baseline.MealNow;
+            Need(Expedition.NapBaseRelief(raw)==26&&baseline.TakeNap(raw)=="One-hour nap complete"&&Math.Abs(baseline.MealNow-before-60)<.01f,"actual unpadded aid cot rest");
+            var g=FortCot(out var cot);g.bag=new Pack();before=g.MealNow;
+            Need(g.PadReliefCot(cot)=="Need one cloth for padding"&&g.MealNow==before&&!cot.state.padded,"missing material no mutation");
+            g.bag.Add(Item.Cloth);int points=g.SkillPointsEarned;
+            Need(g.PadReliefCot(cot)=="Relief cot padded"&&cot.state.padded&&g.bag.Count(Item.Cloth)==0&&Math.Abs(g.MealNow-before-8)<.01f&&g.SkillPointsEarned==points,"actual paid local cot upgrade");
+            before=g.MealNow;Need(g.PadReliefCot(cot)=="Cot already padded or unavailable"&&g.MealNow==before,"no repeated padding");
+            g.fatigue=65;g.wetness=g.chill=0;
+            Need(Expedition.NapBaseRelief(cot)==32&&g.TakeNap(cot)=="One-hour nap complete"&&g.fatigue<baseline.fatigue-5&&g.health==78,"actual padded mattress improves finite rest only");
+            Need(g.RestoreCounty()&&g.ByKey(Parcel.MilitaryAidStore).Find(Fixture.Bed).state.padded,"existing fixture change restored exactly");
+            Console.WriteLine("Fort relief cot padding: one actual cloth, eight safe minutes, visible-state save, no duplicate, real improved rest and original health economy passed");
+        }
         public static void Run()
         {
+            FortPadding();
             var dry=Shelter();var wet=Shelter(true);
             float before=dry.MealNow;
             Need(dry.TakeNap()=="One-hour nap complete"&&Math.Abs(dry.MealNow-before-60)<.01f,"actual one-hour safe nap");

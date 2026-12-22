@@ -90,7 +90,7 @@ namespace Greywood
             public GeneratorServiceRig generatorService;
             public BasinFlowRig basinFlow;
             public Transform bathWater;
-            public Transform fortDressing,schoolDressing,alderPaper;
+            public Transform fortDressing,schoolDressing,alderPaper,cotPadding;
             public Renderer cinemaLens;
             public int cinemaLensIndex;
             public bool? cinemaLensPower;
@@ -662,7 +662,7 @@ namespace Greywood
                 CaptureWearContent(p);
             }
             if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):MilitaryCompoundAppearance.WorkDesk(o)?new Vector3(0,.48f,.05f+t*.27f):new Vector3(0,.42f,.45f));
-            AnimateFixtureWear(p);AnimatePassageCondition(p);
+            UpdateFortCotPadding(p);AnimateFixtureWear(p);AnimatePassageCondition(p);
             if(f==Fixture.Sink)UpdateBasinFlow(p);
             if(f==Fixture.Bath)UpdateBathWater(p);
             if(f==Fixture.Generator)

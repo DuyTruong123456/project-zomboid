@@ -18,12 +18,13 @@ namespace Greywood
         }
         // The real existing clock and exposure slices are measured, never a
         // second simulation or an invented penalty for cold rooms alone.
-        void FullSleep(float amount,bool sofa)
+        void FullSleep(float amount,bool sofa,Fitting bedding=null)
         {
             sleepBurden=sleepObserved=0;observingSleep=true;
             try{AdvanceStressRest(amount);}finally{observingSleep=false;}
             float discomfort=sleepObserved>0?sleepBurden/sleepObserved:0;
             if(sofa)discomfort*=1.12f;
+            discomfort+=BeddingPenalty(bedding);
             lastSleepQuality=discomfort<.16f?1:discomfort<.43f?2:3;
             fatigue=lastSleepQuality==1?0:Math.Min(fatigue,Math.Min(28,8+discomfort*20));
             Energy=1; // preserve existing stamina, tutorial and healing behavior
@@ -113,12 +114,27 @@ namespace Greywood
             return !enemies.Exists(e=>e.hp>0&&e.level==level&&!e.zooHealthy&&!e.wildDeer&&h.Contains(e.x,e.z));
         }
         static float HomeDistance(Infected e)=>Math.Max(Math.Abs(e.x),Math.Abs(e.z));
+        public const string PadReliefCotAction="Pad relief cot (cloth)";
+        static bool ReliefCot(Fitting f)=>MilitaryCompoundAppearance.BarracksBunk(f)||MilitaryCompoundAppearance.AidCot(f);
+        public static bool CanPadReliefCot(Fitting f)=>ReliefCot(f)&&!f.state.padded&&!f.state.removed;
+        static float BeddingPenalty(Fitting f)=>!ReliefCot(f)||f.state.padded?0:MilitaryCompoundAppearance.AidCot(f)?.10f:.06f;
+        public static float NapBaseRelief(Fitting f)=>f?.kind==Fixture.Sofa?24:!ReliefCot(f)||f.state.padded?32:MilitaryCompoundAppearance.AidCot(f)?26:28;
+        public string PadReliefCot(Fitting f)
+        {
+            if(!ReliefCot(f)||f.state.padded||f.state.removed)return "Cot already padded or unavailable";
+            if(!NapPlace(f))return "Secure the cot and clear threats first";
+            if(bag.Count(Item.Cloth)<1)return "Need one cloth for padding";
+            Advance(8);
+            if(!NapPlace(f))return "Padding interrupted by danger";
+            if(!bag.Take(Item.Cloth))return "Need one cloth for padding";
+            f.state.padded=true;Changed(f);Refresh(true);return "Relief cot padded";
+        }
         public string TakeNap(Fitting f=null)
         {
             if(!NapPlace(f))return "Secure a reachable bed and clear threats before napping";
             if(fatigue<20)return "Not tired enough to nap";
             if(hunger+pressure*hungerPerHour>=95||thirst+pressure*thirstPerHour>=95)return "Eat and drink before napping";
-            float relief=f?.kind==Fixture.Sofa?24:32;
+            float relief=NapBaseRelief(f);
             if(wetness>=50||chill>=50)relief*=.65f;
             AdvanceStressRest(60);
             if(!NapPlace(f))return "Nap interrupted by danger";

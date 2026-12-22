@@ -15,6 +15,7 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("FortCotPadding",.77f,.034f,.82f)]
     [TestCase("FortPrefabWall",8.0000f,2.7000f,0.2995f)]
     [TestCase("FortPrefabRoof",8.0000f,0.2035f,8.0000f)]
     [TestCase("FortPublicDoor",1.8040f,2.1000f,0.2150f)]

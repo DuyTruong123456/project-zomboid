@@ -1,0 +1,52 @@
+{
+  "asset": "FortCotPadding",
+  "units": "metres",
+  "dims": [
+    0.7699999809265137,
+    0.8199999928474426,
+    0.03400000184774399
+  ],
+  "minimum": [
+    -0.38499999046325684,
+    -0.4099999964237213,
+    0.0
+  ],
+  "maximum": [
+    0.38499999046325684,
+    0.4099999964237213,
+    0.03400000184774399
+  ],
+  "triangles": 324,
+  "triangle_budget": 400,
+  "materials": [
+    "FortBedding",
+    "FortCanvas"
+  ],
+  "parts": [
+    {
+      "name": "Folded padding layer",
+      "triangles": 108,
+      "materials": [
+        "FortBedding"
+      ]
+    },
+    {
+      "name": "Visible folded fabric edge",
+      "triangles": 108,
+      "materials": [
+        "FortCanvas"
+      ]
+    },
+    {
+      "name": "Visible folded fabric edge.001",
+      "triangles": 108,
+      "materials": [
+        "FortCanvas"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "7d9642e16e87e10d8ed5d1672fc5b0feb3397337f84f4d1e36eb138d7d9e21cd",
+  "fbx_bytes": 21388
+}

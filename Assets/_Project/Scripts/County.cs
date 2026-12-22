@@ -12,7 +12,7 @@ namespace Greywood
     public sealed class Change
     {
         public int level,id,stock,condition=100,fuel=1,barricadeIntegrity=100;
-        public bool open,on,searched,broken,locked,boarded,removed,spent;
+        public bool open,on,searched,broken,locked,boarded,removed,spent,padded;
         public float x,z;
         public int item,rawWaterRecovered;public float expires,mealDeadline;
     }

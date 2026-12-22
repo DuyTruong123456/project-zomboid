@@ -2327,6 +2327,15 @@ namespace Greywood
                 Show(ScreenMode.Play);var h=g.ByKey(19);var bed=h.Find(Fixture.Bed);h.Find(Fixture.Door).state.boarded=true;h.Find(Fixture.Window).state.boarded=true;
                 Require(NapChecks.Stand(g,bed),"actual interior bed in ordinary house");Present();yield return null;Require(choices.Contains(bed),"actual reachable context bed");choice=choices.IndexOf(bed);context=true;prefs.vi=true;yield return Capture("ActualBedNapVI",.12f);prefs.vi=old;
                 g.fatigue=65;g.Act(bed,Expedition.NapAction);Require(g.notice=="One-hour nap complete"&&g.fatigue<40,"actual finite-time furniture nap");
+                var cotGame=NapChecks.FortCot(out var actualCot);cotGame.bag=new Pack();cotGame.bag.Add(Item.Cloth);
+                Enter(cotGame);zoom=4.2f;Present();yield return null;
+                var cotProp=chunks[Parcel.MilitaryAidStore].props.Find(p=>p.o==actualCot);
+                Require(cotProp!=null&&cotProp.cotPadding==null,"actual original unpadded relief cot");
+                yield return Capture("ReliefCotBeforePadding",.12f);
+                cotGame.Act(actualCot,Expedition.PadReliefCotAction);Present();yield return null;
+                Require(actualCot.state.padded&&cotGame.bag.Count(Item.Cloth)==0&&cotProp.cotPadding&&cotProp.cotPadding.parent==cotProp.model&&
+                    cotProp.cotPadding.GetComponentsInChildren<Collider>(true).Length==0&&Expedition.NapBaseRelief(actualCot)==32,"actual visible pad attached, finite cost, no collision");
+                yield return Capture("ReliefCotAfterPadding",.12f);
                 NapChecks.Run();Debug.Log("Nap smoke PASS: actual starter UI, original dawn behavior preserved, actual ordinary secured bed, bilingual and finite fatigue/metabolism");inRun=false;Application.Quit();yield break;
             }
             if(eliBackupShiftSmoke)
