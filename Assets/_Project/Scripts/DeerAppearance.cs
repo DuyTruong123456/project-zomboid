@@ -83,7 +83,17 @@ namespace Greywood
             Vector2 perp=new Vector2(-dir.y,dir.x);
             Vector2 k=dir*along+perp*Mathf.Sqrt(Mathf.Max(0,a*a-along*along)),f=dir*d;
             Vector3 u=new Vector3(0,k.x,k.y),l=new Vector3(0,f.x-k.x,f.y-k.y);
-            Quaternion upper=Quaternion.FromToRotation(Vector3.down,u.normalized),worldLower=Quaternion.FromToRotation(Vector3.down,l.normalized);
+            // The entire solution lies in the sagittal Y/Z plane. Unity's
+            // general FromToRotation can snap almost parallel vectors to
+            // identity, visibly breaking the exact lower-joint endpoint.
+            // Construct the exact signed X rotation instead, including tiny
+            // angles, preserving the already solved lengths and hoof contact.
+            Quaternion Sagittal(Vector3 v)
+            {
+                float half=Mathf.Atan2(-v.z,-v.y)*.5f;
+                return new Quaternion(Mathf.Sin(half),0,0,Mathf.Cos(half));
+            }
+            Quaternion upper=Sagittal(u),worldLower=Sagittal(l);
             return new LegPose(hip+u,hip+new Vector3(0,f.x,f.y),upper,Quaternion.Inverse(upper)*worldLower,Quaternion.Inverse(worldLower),reachable);
         }
         public readonly struct FittedMesh

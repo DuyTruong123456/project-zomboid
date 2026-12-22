@@ -99,7 +99,7 @@ public class DeerAppearanceTests
                 var knee=hip+fit.Upper*Vector3.down*a;
                 var foot=knee+fit.Upper*fit.Lower*Vector3.down*b;
                 Assert.Less(Vector3.Distance(knee,fit.UpperEnd),.0001f);
-                Assert.Less(Vector3.Distance(foot,fit.FootEnd),.0001f);
+                Assert.Less(Vector3.Distance(foot,fit.FootEnd),.0001f,$"actual solved transform endpoint: flee={flee}, motion={motion}, frame={frame}, leg={i}");
                 Assert.Less(Vector3.Distance(fit.Upper*fit.Lower*fit.Hoof*Vector3.up,Vector3.up),.0001f);
             }
         }
