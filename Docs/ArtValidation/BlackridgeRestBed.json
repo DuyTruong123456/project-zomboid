@@ -1,0 +1,145 @@
+{
+  "asset": "BlackridgeRestBed",
+  "units": "metres",
+  "dims": [
+    1.999000072479248,
+    0.8140000104904175,
+    0.7015233039855957
+  ],
+  "minimum": [
+    -0.999500036239624,
+    -0.40700000524520874,
+    0.0
+  ],
+  "maximum": [
+    0.999500036239624,
+    0.40700000524520874,
+    0.7015233039855957
+  ],
+  "triangles": 2440,
+  "triangle_budget": 2600,
+  "materials": [
+    "BlackridgeLinen",
+    "BlackridgeMattress",
+    "BlackridgeRubber",
+    "BlackridgeSteel"
+  ],
+  "parts": [
+    {
+      "name": "Plain bed leg",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Floor foot pad",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeRubber"
+      ]
+    },
+    {
+      "name": "Plain bed leg.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Floor foot pad.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeRubber"
+      ]
+    },
+    {
+      "name": "Bed end crossbar",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Plain bed leg.002",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Floor foot pad.002",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeRubber"
+      ]
+    },
+    {
+      "name": "Plain bed leg.003",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Floor foot pad.003",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeRubber"
+      ]
+    },
+    {
+      "name": "Bed end crossbar.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Low ordinary bed support",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Worn mattress",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeMattress"
+      ]
+    },
+    {
+      "name": "Flattened pillow",
+      "triangles": 464,
+      "materials": [
+        "BlackridgeLinen"
+      ]
+    },
+    {
+      "name": "Folded worn blanket",
+      "triangles": 464,
+      "materials": [
+        "BlackridgeLinen"
+      ]
+    },
+    {
+      "name": "Ordinary end rail",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Ordinary end rail.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9128649775e4afe8945ed2112f1e2528bf758f1540080f253ab0b6cd3a580eb6",
+  "fbx_bytes": 64988
+}

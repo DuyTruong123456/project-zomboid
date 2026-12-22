@@ -207,7 +207,7 @@ namespace Greywood
             var floor=VisualMesh("Quad");c.tiles=floor.transform;
             c.tiles.SetParent(root,false);c.tiles.localRotation=Quaternion.Euler(90,0,0);
             c.tiles.localScale=new Vector3(2*h.w-.2f,2*h.d-.2f,1);
-            floor.GetComponent<Renderer>().sharedMaterial=TiledFloor(jail?3:school?2:4);
+            floor.GetComponent<Renderer>().sharedMaterial=jail?art.BlackridgeFloorFinish(upper):TiledFloor(school?2:4);
             for(int side=-1;side<=1;side+=2)
             {
                 float x=side*h.w*.5f;

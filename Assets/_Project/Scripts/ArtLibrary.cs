@@ -15,6 +15,7 @@ namespace Greywood
         public Mesh CivilianSeam(CivilianWear style)=>civilianSeamMeshes[(int)style]??=CivilianWearMesh.Build(style);
         public Material CivilianCloth=>Surface("Pack",0);
         public Material CollectorHardware=>Surface("Pipe",0);
+        public Material BlackridgeFloorFinish(bool upper)=>Surface(upper?"BlackridgeCellFloor":"BlackridgeIntakeFloor",0);
         public Material FortFloorFinish(bool aid)=>Surface(aid?"FortAidFloor":"FortUtilityFloor",0);
         public Material MallGarageFinish(bool deck)=>Surface(deck?"MallGarageDeck":"MallGarageAsphalt",0);
         public Material PoliceFloorFinish(bool upper)=>Surface(upper?"PoliceDetentionFloor":"PoliceReceptionFloor",0);
@@ -266,6 +267,17 @@ namespace Greywood
                 case "MedicalLinen":map="medical_linen";color=0xe1ded0;gloss=.13f;break;
                 case "MedicalRubber":map=null;color=0x30363b;gloss=.15f;break;
                 case "MedicalControl":map=null;color=0x39494e;gloss=.38f;break;
+                case "BlackridgeIntakeFloor":map="civic_terrazzo";color=0xa8aea7;gloss=.21f;break;
+                case "BlackridgeCellFloor":map="cracked_concrete_02";color=0x929b91;gloss=.13f;break;
+                case "BlackridgeConcrete":map="cracked_concrete_02";color=0xb2afa5;gloss=.11f;break;
+                case "BlackridgePaint":map="plastered_wall_02";color=0xc3c4b4;gloss=.17f;break;
+                case "BlackridgeLower":map="peeling_painted_wall";color=0x7f9186;gloss=.15f;break;
+                case "BlackridgeTrim":map="plastered_wall_02";color=0x777b70;gloss=.14f;break;
+                case "BlackridgeSteel":map="rusty_painted_metal";color=0x69746e;gloss=.29f;metal=.28f;break;
+                case "BlackridgeMattress":map="medical_linen";color=0xa5aa92;gloss=.19f;break;
+                case "BlackridgeLinen":map="medical_linen";color=0xc0b39a;gloss=.13f;break;
+                case "BlackridgeLaminate":map="old_wooden_floor_02";color=0xa18a66;gloss=.22f;break;
+                case "BlackridgeRubber":map=null;color=0x303a34;gloss=.14f;break;
                 case "PublicLightSteel":map=null;color=0x79817d;gloss=.25f;break;
                 case "PublicLightShell":map=null;color=0xb9bbaa;gloss=.28f;break;
                 case "PublicLightDark":map=null;color=0x323d3d;gloss=.18f;break;
@@ -355,7 +367,7 @@ namespace Greywood
                 return tex;
             }
             var baseMap=Load(map);
-            var normal=map==null||key=="RoadVerges"?null:Load(key=="MedicalLinen"?"denim_fabric_N":key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
+            var normal=map==null||key=="RoadVerges"?null:Load((key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?"denim_fabric_N":key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
             if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
             int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
             if(!templates.TryGetValue(flags,out var template))
@@ -370,9 +382,9 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",(key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?.30f:key is "FortCanvas" or "FortBedding" or "MallBoard" or "MallFabricOchre" or "MallFabricMoss" or "PoliceReceptionFloor" or "MedicalDispensingFloor" or "FireTrainingFloor" or "CinemaBoothFloor" or "CinemaFabric" or "CinemaCurtain"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
             }
-            if(key is "FortUtilityFloor" or "FortAidFloor" or "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
+            if(key is "BlackridgeCellFloor" or "BlackridgeIntakeFloor" or "FortUtilityFloor" or "FortAidFloor" or "MedicalDispensingFloor" or "FireServiceFloor" or "FireTrainingFloor" or "CinemaAuditoriumFloor" or "CinemaBoothFloor" or "AirportCabinFloor" or "AirportTerminalFloor")
             {
                 var repeat=Vector2.one*4f;mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }

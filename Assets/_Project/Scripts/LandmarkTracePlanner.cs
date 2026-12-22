@@ -317,7 +317,7 @@ namespace Greywood
             if(h==null)return PublicLightStyle.None;
             if(SchoolAppearance.Supports(h)||h.PoliceStation)return PublicLightStyle.School;
             if(MallAppearance.Supports(h)||h.id==Parcel.AirportTerminal)return PublicLightStyle.Shop;
-            if(FireStationAppearance.Supports(h)||h.MilitarySite)return PublicLightStyle.Utility;
+            if(FireStationAppearance.Supports(h)||h.MilitarySite||BlackridgeAppearance.Supports(h))return PublicLightStyle.Utility;
             if(CinemaAppearance.Supports(h))return PublicLightStyle.Theatre;
             return PublicLightStyle.None;
         }

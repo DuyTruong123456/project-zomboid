@@ -4,6 +4,17 @@ using UnityEditor;
 using UnityEngine;
 public sealed class PoliceReceptionAssetTests
 {
+    [Test] public void BlackridgeArtUsesOnlyRealAuthoredRestAndIntakeFixtures()
+    {
+        var h=County.Generate().Find(p=>p.id==Parcel.Prison);
+        Assert.NotNull(h);Assert.NotNull(h.above);
+        Assert.AreEqual(2,h.above.items.FindAll(BlackridgeAppearance.RestBed).Count);
+        Assert.AreEqual(1,h.items.FindAll(BlackridgeAppearance.InfirmaryBed).Count);
+        Assert.AreEqual(1,h.items.FindAll(BlackridgeAppearance.IntakeDesk).Count);
+        Assert.AreEqual(1,h.items.FindAll(BlackridgeAppearance.InfirmaryCabinet).Count);
+        Assert.AreEqual(3,PublicLightingPlan.Layout(h).Count);Assert.AreEqual(3,PublicLightingPlan.Layout(h.above).Count);
+        Assert.True(h.above.items.FindAll(f=>f.kind==Fixture.InnerDoor).TrueForAll(f=>f.state.locked));
+    }
     [Test] public void PublicMountedLightingFollowsActualWalls(){Assert.Greater(PublicLightingChecks.Run(),20);}
     [Test] public void OriginalTerrazzoColourAndNormalImportMatch()
     {
@@ -16,6 +27,11 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("BlackridgeExteriorWall",8.0000f,2.7000f,0.2810f)]
+    [TestCase("BlackridgeIntakeDesk",0.8760f,0.8240f,0.6400f)]
+    [TestCase("BlackridgeInteriorWall",8.0000f,2.7000f,0.2540f)]
+    [TestCase("BlackridgeRestBed",1.9990f,0.7015f,0.8140f)]
+    [TestCase("DrawerBlackridgeIntake",0.7900f,0.2190f,0.4790f)]
     [TestCase("PublicSchoolStrip",0.9930f,0.1690f,0.2210f)]
     [TestCase("PublicShopPanel",0.7200f,0.3760f,0.2450f)]
     [TestCase("PublicTheatreSconce",0.3200f,0.4095f,0.2400f)]
@@ -84,7 +100,7 @@ public sealed class PoliceReceptionAssetTests
         {
             var renderers=go.GetComponentsInChildren<MeshRenderer>(true);
             Assert.Greater(renderers.Length,0);var bounds=renderers[0].bounds;
-            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.StartsWith("Public")?"Public":name.Contains("School")?"School":name.Contains("Mall")?"Mall":name.Contains("Fort")?"Fort":"Police"));}}
+            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.Contains("Blackridge")?"Blackridge":name.StartsWith("Public")?"Public":name.Contains("School")?"School":name.Contains("Mall")?"Mall":name.Contains("Fort")?"Fort":"Police"));}}
             Assert.That(bounds.size.x,Is.EqualTo(w).Within(.025f));Assert.That(bounds.size.y,Is.EqualTo(h).Within(.025f));Assert.That(bounds.size.z,Is.EqualTo(d).Within(.025f));
             Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
         }

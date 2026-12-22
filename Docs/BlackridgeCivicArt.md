@@ -1,0 +1,6 @@
+# Blackridge civic interior detail
+Five original Blender-exported FBX assets replace generic furnishings and wall appearances in the fictional Blackridge parcel: ordinary concrete exterior, painted lower interior band, two original rest beds with worn fabric, and an intake desk with independent moving drawer. The existing downstairs infirmary uses the already-validated medical cot and cabinet. Two durable floor finishes and six existing-circuit utility fixtures distinguish the actual ground and upper rooms.
+
+No layout, barrier, collision, security state, stair, item stock, mission, or save schema change. The original individual toilet service details remain attached to the real authored wall and are visible only in their respective rooms. All materials use existing credited surfaces and appropriate normal maps; no new collision meshes.
+
+Five strict Blender export validations and separate actual FBX reimports passed; original preview montage reviewed. Standalone model passes 5644/5644 county fixture approaches and 41 wall-mounted public lights. All four actual Unity source compilers pass. Native smoke now checks the two cell beds, original walls, unchanged locks/inventory, lights, intake desk/drawer and infirmary. Actual Unity asset import, runtime, native screenshots and signed final regression remain pending in the release queue.

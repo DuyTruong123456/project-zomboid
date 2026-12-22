@@ -849,12 +849,22 @@ namespace Greywood
                 {
                     g.level=floor.Level;g.X=g.CameraX=toilet.X;g.Z=g.CameraZ=toilet.Z-1.15f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);g.noticeTime=0;zoom=4.3f;Present();yield return null;yield return null;
                     Require(chunks.TryGetValue(Parcel.Prison,out var c)&&c.parcel==floor&&c.decay!=null,"actual streamed detention floor");
+                    Require(c.walls.Count==floor.walls.Count&&c.walls.TrueForAll(t=>t.name=="BlackridgeExteriorWall.0"||t.name=="BlackridgeInteriorWall.0")&&
+                        c.tiles.GetComponent<Renderer>().sharedMaterial.name=="BlackridgeCellFloor","actual original concrete and painted wall meshes on unchanged parcel and stair opening");
+                    Require(c.props.FindAll(p=>BlackridgeAppearance.RestBed(p.o)).Count==2&&c.props.FindAll(p=>BlackridgeAppearance.RestBed(p.o)).TrueForAll(p=>p.model.name=="BlackridgeRestBed.0"),"two actual original ordinary rest beds at existing fixtures");
+                    Require(c.clinicalLamps.Count==3&&c.clinicalLamps.TrueForAll(l=>l.root.name=="PublicUtilityLamp.0"),"three ordinary actual circuit-linked lamps");
                     var root=c.decay.roots.Find(t=>t&&t.name=="Blackridge fixed cell service "+toilet.id);
                     var other=c.decay.roots.Find(t=>t&&t.name.StartsWith("Blackridge fixed cell service ")&&t!=root);
                     Require(root&&root.gameObject.activeInHierarchy&&root.parent==c.walls[BlackridgeServiceAppearance.RearWall(floor)]&&other&&!other.gameObject.activeInHierarchy,"actual cell-side visibility and rear wall attachment");
                     Require(floor.items.Count==count&&floor.items.FindAll(o=>o.kind==Fixture.InnerDoor).TrueForAll(o=>o.state.locked),"actual locks and inventory unchanged");
                     yield return Capture(toilet.X<floor.x?"BlackridgeWestCellService":"BlackridgeEastCellService",.16f);
                 }
+                var intake=floor.below;var desk=intake.items.Find(BlackridgeAppearance.IntakeDesk);
+                g.level=0;g.X=g.CameraX=desk.X;g.Z=g.CameraZ=desk.Z+1.16f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Present();yield return null;
+                Require(chunks.TryGetValue(Parcel.Prison,out var entry)&&entry.parcel==intake&&entry.tiles.GetComponent<Renderer>().sharedMaterial.name=="BlackridgeIntakeFloor"&&
+                    entry.props.Exists(p=>p.o==desk&&p.model.name=="BlackridgeIntakeDesk.0"&&p.moving&&p.moving.name=="DrawerBlackridgeIntake.0"),"original intake desk and moving drawer at actual fixture");
+                Require(entry.props.Exists(p=>BlackridgeAppearance.InfirmaryBed(p.o)&&p.model.name=="MedicalStaffCot.0")&&entry.props.Exists(p=>BlackridgeAppearance.InfirmaryCabinet(p.o)&&p.model.name=="MedicalCabinet.0"&&p.o.state.stock==2),"actual ordinary infirmary fittings and unchanged finite contents");
+                yield return Capture("BlackridgeActualIntake",.16f);
                 g.level=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;Require(!chunks.ContainsKey(Parcel.Prison),"actual stream-out");
                 economy=old;Debug.Log("Blackridge service smoke PASS: two actual porcelain locations, separate cell reveal, bounded wall details and stream retirement");inRun=false;Application.Quit();yield break;
             }

@@ -1,0 +1,81 @@
+{
+  "asset": "BlackridgeInteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2540000081062317,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.12700000405311584,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.12700000405311584,
+    2.700000047683716
+  ],
+  "triangles": 756,
+  "triangle_budget": 1800,
+  "materials": [
+    "BlackridgeLower",
+    "BlackridgePaint",
+    "BlackridgeTrim"
+  ],
+  "parts": [
+    {
+      "name": "Pale institutional paint",
+      "triangles": 108,
+      "materials": [
+        "BlackridgePaint"
+      ]
+    },
+    {
+      "name": "Weathered lower painted band",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeLower"
+      ]
+    },
+    {
+      "name": "Narrow painted skirting",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Paint transition line",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Weathered lower painted band.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeLower"
+      ]
+    },
+    {
+      "name": "Narrow painted skirting.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Paint transition line.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "15d7e8ddc2fd64e27358ff963b426fa59819a72b3623a0e24e372ca02e16712b",
+  "fbx_bytes": 30396
+}

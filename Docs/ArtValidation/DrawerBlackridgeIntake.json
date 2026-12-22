@@ -1,0 +1,74 @@
+{
+  "asset": "DrawerBlackridgeIntake",
+  "units": "metres",
+  "dims": [
+    0.7900000214576721,
+    0.4790000021457672,
+    0.21899999678134918
+  ],
+  "minimum": [
+    -0.39500001072883606,
+    -0.2395000010728836,
+    0.0
+  ],
+  "maximum": [
+    0.39500001072883606,
+    0.2395000010728836,
+    0.21899999678134918
+  ],
+  "triangles": 648,
+  "triangle_budget": 900,
+  "materials": [
+    "BlackridgeLaminate",
+    "BlackridgeRubber",
+    "BlackridgeSteel"
+  ],
+  "parts": [
+    {
+      "name": "Drawer bottom",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Drawer front",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeLaminate"
+      ]
+    },
+    {
+      "name": "Drawer rear",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Drawer side",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Drawer side.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeSteel"
+      ]
+    },
+    {
+      "name": "Dark ordinary pull",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "f52c577354bca9daa7463bca7c90533d491fb78959c04407d0ff31011ec2bbe9",
+  "fbx_bytes": 28204
+}

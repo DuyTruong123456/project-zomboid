@@ -1,0 +1,122 @@
+{
+  "asset": "BlackridgeExteriorWall",
+  "units": "metres",
+  "dims": [
+    8.0,
+    0.2809999883174896,
+    2.700000047683716
+  ],
+  "minimum": [
+    -4.0,
+    -0.1404999941587448,
+    0.0
+  ],
+  "maximum": [
+    4.0,
+    0.1404999941587448,
+    2.700000047683716
+  ],
+  "triangles": 1404,
+  "triangle_budget": 2200,
+  "materials": [
+    "BlackridgeConcrete",
+    "BlackridgeTrim"
+  ],
+  "parts": [
+    {
+      "name": "Plain concrete core",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeConcrete"
+      ]
+    },
+    {
+      "name": "Low worn base",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Upper projecting masonry course",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam.002",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam.003",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Low worn base.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Upper projecting masonry course.001",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam.004",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam.005",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam.006",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    },
+    {
+      "name": "Visual panel seam.007",
+      "triangles": 108,
+      "materials": [
+        "BlackridgeTrim"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "11590025884c6401dd2fd6e62407595b7136f73c3b3a326fa675c47f27a12b53",
+  "fbx_bytes": 39452
+}

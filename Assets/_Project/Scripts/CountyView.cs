@@ -169,7 +169,7 @@ namespace Greywood
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
                 DressFixtureWear(c);DressPassageCondition(c);return c;
             }
-            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h),cinema=CinemaAppearance.Supports(h),aircraft=h.id==Parcel.AirportCabin,airterminal=h.id==Parcel.AirportTerminal,school=SchoolAppearance.Supports(h),mall=MallAppearance.Supports(h),fort=h.MilitarySite;
+            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h),cinema=CinemaAppearance.Supports(h),aircraft=h.id==Parcel.AirportCabin,airterminal=h.id==Parcel.AirportTerminal,school=SchoolAppearance.Supports(h),mall=MallAppearance.Supports(h),blackridge=BlackridgeAppearance.Supports(h),fort=h.MilitarySite;
             float baseY=h.Elevation;
             Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
             {
@@ -320,7 +320,7 @@ namespace Greywood
             foreach(var b in h.walls)
             {
                 bool perimeter=Mathf.Abs(b.x-h.x)>h.w-.05f||Mathf.Abs(b.z-h.z)>h.d-.05f;
-                float wallYaw=(school||mall||fort)&&perimeter?(Mathf.Abs(b.x-h.x)>h.w-.05f?(b.x>h.x?90:-90):(b.z>h.z?0:180)):(b.d>b.w?90:0);
+                float wallYaw=(school||mall||fort||blackridge)&&perimeter?(Mathf.Abs(b.x-h.x)>h.w-.05f?(b.x>h.x?90:-90):(b.z>h.z?0:180)):(b.d>b.w?90:0);
                 var wall=Add(medical?(perimeter?"MedicalExteriorWall":"MedicalInteriorWall"):
                     police?(perimeter?"PoliceExteriorWall":"PoliceInteriorWall"):
                     firehouse?(perimeter?"FireExteriorWall":"FireInteriorWall"):
@@ -329,8 +329,9 @@ namespace Greywood
                     airterminal?(perimeter?(Mathf.Abs(b.z-h.z)>h.d-.05f?"AirportTerminalFacade":"AirportTerminalWall"):"AirportTerminalInterior"):
                     school?(perimeter?"SchoolExteriorWall":"SchoolInteriorWall"):
                     mall?(perimeter?"MallExteriorWall":"MallInteriorWall"):
+                    blackridge?(perimeter?"BlackridgeExteriorWall":"BlackridgeInteriorWall"):
                     fort?"FortPrefabWall":
-                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort?0:v);
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort||blackridge?0:v);
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
             DressResidentialDrainage(c);DressPublicLighting(c);
@@ -446,6 +447,10 @@ namespace Greywood
                 o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(o.house.id)?"MedicalBed":
                 o.kind==Fixture.Bed&&MedicalCampusAppearance.StaffFinish(o.house.id)?"MedicalStaffCot":
                 o.kind==Fixture.Bed&&o.house.id==Parcel.PoliceFloor?"PoliceRestCot":
+                BlackridgeAppearance.RestBed(o)?"BlackridgeRestBed":
+                BlackridgeAppearance.InfirmaryBed(o)?"MedicalStaffCot":
+                BlackridgeAppearance.InfirmaryCabinet(o)?"MedicalCabinet":
+                BlackridgeAppearance.IntakeDesk(o)?"BlackridgeIntakeDesk":
                 MilitaryCompoundAppearance.BarracksBunk(o)?"FortBarracksBunk":
                 MilitaryCompoundAppearance.AidCot(o)?"FortAidCot":
                 MilitaryCompoundAppearance.WorkDesk(o)?"FortWorkDesk":
@@ -503,6 +508,7 @@ namespace Greywood
             if(name=="PoliceReceptionDesk")p.moving=Rent("DrawerPoliceReception",Vector3.zero);
             if(name=="SchoolStudentDesk")p.moving=Rent("DrawerSchoolDesk",Vector3.zero);
             if(name=="MallElectronicsCounter")p.moving=Rent("DrawerMallElectronics",Vector3.zero);
+            if(name=="BlackridgeIntakeDesk")p.moving=Rent("DrawerBlackridgeIntake",Vector3.zero);
             if(name=="FortWorkDesk")p.moving=Rent("DrawerFortDesk",Vector3.zero);
             if(name=="MallOutfittersCabinet")p.moving=Rent("MallOutfittersDoor",Vector3.zero);
             if(name=="MallHousewaresCabinet")p.moving=Rent("MallHousewaresDoor",Vector3.zero);
@@ -607,7 +613,7 @@ namespace Greywood
             {
                 bool drawer=p.moving.name.StartsWith("Drawer");
                 float width=MallAppearance.Outfitters(o)||MallAppearance.Housewares(o)?.422f:AirportAppearance.BaggageTransfer(o)?.345f:m.name.StartsWith("MedicalCabinet.")||m.name.StartsWith("FireTurnoutLocker.")?.44f:f==Fixture.Wardrobe?.575f:f==Fixture.Microwave?.345f:.45f;
-                Vector3 offset=drawer?(SchoolAppearance.StudentDesk(o)?new Vector3(0,.50f,.055f+t*.19f):MallAppearance.Electronics(o)?new Vector3(0,.447f,.02f+t*.24f):MilitaryCompoundAppearance.WorkDesk(o)?new Vector3(0,.42f,.05f+t*.27f):new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f)):
+                Vector3 offset=drawer?(SchoolAppearance.StudentDesk(o)?new Vector3(0,.50f,.055f+t*.19f):MallAppearance.Electronics(o)?new Vector3(0,.447f,.02f+t*.24f):(MilitaryCompoundAppearance.WorkDesk(o)||BlackridgeAppearance.IntakeDesk(o))?new Vector3(0,.42f,.05f+t*.27f):new Vector3(AirportAppearance.Checkin(o)?-.29f:0,.42f,.16f+t*.39f)):
                     new Vector3(AirportAppearance.BaggageTransfer(o)?.72f-width:-width,0,AirportAppearance.BaggageTransfer(o)?.38f:MallAppearance.Outfitters(o)||MallAppearance.Housewares(o)?.30f:.345f)+hinge*Vector3.right*width;
                 p.moving.SetPositionAndRotation(pos+q*offset,drawer?q:q*hinge);
                 p.moving.localScale=m.localScale;
@@ -661,7 +667,7 @@ namespace Greywood
                 ClearWearContent(p);Return(p.content);p.content=show<0?null:Rent(ItemCatalog.Models[show],pos,0,.78f);p.shown=show;
                 CaptureWearContent(p);
             }
-            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):MilitaryCompoundAppearance.WorkDesk(o)?new Vector3(0,.48f,.05f+t*.27f):new Vector3(0,.42f,.45f));
+            if(p.content)p.content.position=pos+q*(f==Fixture.Table?new Vector3(.26f,.81f,0):AirportAppearance.BaggageTransfer(o)?new Vector3(.72f,.49f,.40f):SchoolAppearance.StudentDesk(o)?new Vector3(0,.55f,.055f+t*.19f):SchoolAppearance.Library(o)?new Vector3(0,.51f,.13f):MallAppearance.Electronics(o)?new Vector3(0,.50f,.02f+t*.24f):MallAppearance.Outfitters(o)?new Vector3(0,.405f,.13f):MallAppearance.Housewares(o)?new Vector3(0,.69f,.13f):MallAppearance.Receiving(o)?new Vector3(0,.18f,0):(MilitaryCompoundAppearance.WorkDesk(o)||BlackridgeAppearance.IntakeDesk(o))?new Vector3(0,.48f,.05f+t*.27f):new Vector3(0,.42f,.45f));
             UpdateFortCotPadding(p);AnimateFixtureWear(p);AnimatePassageCondition(p);
             if(f==Fixture.Sink)UpdateBasinFlow(p);
             if(f==Fixture.Bath)UpdateBathWater(p);
