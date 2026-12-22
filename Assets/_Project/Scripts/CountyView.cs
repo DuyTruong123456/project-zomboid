@@ -27,6 +27,7 @@ namespace Greywood
             public List<Prop> props=new();
             public readonly List<(Renderer renderer,int index)> clinicalDisplays=new();
             public bool? clinicalPower;
+            public readonly List<ClinicalLampRig> clinicalLamps=new();
             public bool detailed;
             public Transform tiles,details,grounds,deck,stairDetails;
             public Mesh tileOpening;
@@ -122,6 +123,11 @@ namespace Greywood
             ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialDrainage(c);ReleaseResidentialRoof(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             foreach(var binding in c.clinicalDisplays)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
+            foreach(var lamp in c.clinicalLamps)
+            {
+                if(lamp.renderer)lamp.renderer.SetPropertyBlock(null,lamp.index);
+                if(lamp.light)Destroy(lamp.light.gameObject);
+            }
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
             if(c.tileOpening)Destroy(c.tileOpening);
@@ -594,7 +600,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
-                UpdateClinicalDisplays(c);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
+                UpdateClinicalDisplays(c);UpdateClinicalLighting(c,inside);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
                 foreach(var p in c.props)
                 {
                     var o=p.o;

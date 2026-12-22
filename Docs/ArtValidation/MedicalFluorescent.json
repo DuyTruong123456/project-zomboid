@@ -1,0 +1,117 @@
+{
+  "asset": "MedicalFluorescent",
+  "units": "metres",
+  "dims": [
+    0.9200000166893005,
+    0.1784999966621399,
+    0.12600000202655792
+  ],
+  "minimum": [
+    -0.46000000834465027,
+    -0.08924999833106995,
+    0.0
+  ],
+  "maximum": [
+    0.46000000834465027,
+    0.08924999833106995,
+    0.12600000202655792
+  ],
+  "triangles": 1296,
+  "triangle_budget": 1500,
+  "materials": [
+    "MedicalControl",
+    "MedicalLampDiffuser",
+    "MedicalPlastic",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Wall mounting plate",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Face housing",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Diffuser with inset edge",
+      "triangles": 108,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "End cap -0.43",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Mount fastening -0.43",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "End cap 0.43",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Mount fastening 0.43",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Diffuser retaining rib -0.3",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Diffuser retaining rib -0.15",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Diffuser retaining rib 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Diffuser retaining rib 0.15",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Diffuser retaining rib 0.3",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "55a5c7ae1ba5043a142a4df64d08283ed4b52092f9c8509c9a6305d57a4d9ac8",
+  "fbx_bytes": 39772
+}

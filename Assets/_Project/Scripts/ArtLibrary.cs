@@ -167,6 +167,7 @@ namespace Greywood
                 case "MedicalLinen":map="medical_linen";color=0xe1ded0;gloss=.13f;break;
                 case "MedicalRubber":map=null;color=0x30363b;gloss=.15f;break;
                 case "MedicalControl":map=null;color=0x39494e;gloss=.38f;break;
+                case "MedicalLampDiffuser":map=null;color=0xb9c5c1;gloss=.36f;glow=new Color(.02f,.03f,.03f);break;
                 case "MedicalDisplay":map=null;color=0x223a38;gloss=.51f;glow=new Color(.012f,.035f,.028f);break;
                 case "HospitalRail":map="rusty_painted_metal";color=0xb0b6af;gloss=.19f;metal=.13f;break;
                 case "HospitalPleat":map="denim_fabric";color=0x91aaa3;gloss=.05f;break;

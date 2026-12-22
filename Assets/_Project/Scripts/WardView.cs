@@ -69,6 +69,45 @@ namespace Greywood
             ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.1f,2.05f,-h.d+1.45f,2.35f,false,0x455b59);
             ClinicalSign(c,root,MedicalCampusAppearance.RearLabel(h.id),2.0f,2.05f,h.d-.18f,3.05f,false,0x455b59);
         }
+        sealed class ClinicalLampRig
+        {
+            public Transform root;
+            public Renderer renderer;
+            public int index,seed;
+            public Light light;
+            public float last=-1;
+        }
+        // Cool institutional lighting uses the actual parcel circuit and revealed
+        // room. Only the nearest enabled fixture gets a real point light.
+        void UpdateClinicalLighting(Chunk c,bool inside)
+        {
+            if(c.clinicalLamps.Count==0)return;
+            bool powered=c.parcel.Power;ClinicalLampRig nearest=null;float best=8;
+            if(powered&&inside)foreach(var rig in c.clinicalLamps)
+            {
+                if(!rig.root||!rig.root.gameObject.activeInHierarchy||
+                    !game.Revealed(c.parcel,rig.root.position.x,rig.root.position.z))continue;
+                float distance=game.Range(rig.root.position.x,rig.root.position.z);
+                if(distance<best){best=distance;nearest=rig;}
+            }
+            foreach(var rig in c.clinicalLamps)
+            {
+                bool lit=powered&&inside&&rig.root&&rig.root.gameObject.activeInHierarchy;
+                // One damaged fixture in some locations has modest continuous
+                // flicker, never a rapid strobe. Respect existing accessibility.
+                float intensity=lit?1:0;
+                if(lit&&rig.seed%5==1&&prefs.flash>0&&!prefs.quietCamera&&!economy)
+                    intensity=1-.12f*Mathf.Clamp01(prefs.flash)*(.5f+.5f*Mathf.Sin(clock*1.7f+rig.seed));
+                rig.light.enabled=rig==nearest;
+                rig.light.intensity=(game.Night?3.2f:1.35f)*intensity;
+                if(Mathf.Abs(rig.last-intensity)<.018f)continue;
+                rig.last=intensity;
+                var block=new MaterialPropertyBlock();rig.renderer.GetPropertyBlock(block,rig.index);
+                block.SetColor("_BaseColor",Color.Lerp(Tint(0x667776),Tint(0xd7eee9),intensity));
+                block.SetColor("_EmissionColor",new Color(.24f,.43f,.41f)*intensity);
+                rig.renderer.SetPropertyBlock(block,rig.index);
+            }
+        }
         void DressLandmark(Chunk c)
         {
             var h=c.parcel;bool hospital=h.id!=Parcel.Market;
@@ -102,6 +141,21 @@ namespace Greywood
                 if(h.Level==0)ClinicalSign(c,root,MedicalCampusAppearance.ExteriorName(h.id),0,3.18f,-h.d-.20f,5.15f,true,plaque);
                 ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.40f,2.13f,h.Divider-h.z-.15f,2.75f,false,plaque);
                 ClinicalSign(c,root,MedicalCampusAppearance.RearLabel(h.id),2.22f,2.13f,h.Divider-h.z-.15f,3.28f,false,plaque);
+                for(int room=0;room<2;room++)
+                {
+                    float divide=h.Divider-h.z,along=room==0?(-h.d+divide)*.5f:(h.d+divide)*.5f;
+                    var fitting=Detail("MedicalFluorescent",-h.w+.16f,along,2.17f,90,.178f,.126f,.92f);
+                    foreach(var renderer in fitting.GetComponentsInChildren<Renderer>(true))
+                    {
+                        var mats=renderer.sharedMaterials;
+                        for(int index=0;index<mats.Length;index++)if(mats[index].name=="MedicalLampDiffuser")
+                        {
+                            var lamp=Bulb("Clinical wall luminaire",fitting.position+Vector3.right*.20f+Vector3.down*.05f,Tint(0xcdeff0),5.6f,0);
+                            lamp.enabled=false;
+                            c.clinicalLamps.Add(new ClinicalLampRig{root=fitting,renderer=renderer,index=index,light=lamp,seed=h.id*2+room});
+                        }
+                    }
+                }
                 foreach(var o in h.items)
                 {
                     if(o.kind==Fixture.Bed&&MedicalCampusAppearance.PatientBay(h.id))
