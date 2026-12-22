@@ -2896,14 +2896,17 @@ namespace Greywood
                 Show(ScreenMode.New);scareMode=false;selectedPopulation=AmbientPopulation.Crowded;selectedOrigin=SurvivorOrigin.ClinicAide;nameField=SurvivorBackground.Name(selectedOrigin);selectedStartChallenge=StartChallenge.LeanSupplies;
                 yield return Capture("NewGameCrowdedPopulation",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("NewGameCrowdedPopulationVI",.12f);prefs.vi=old;
                 Begin();var g=game;Require(g.PopulationPreset==AmbientPopulation.Crowded&&g.Origin==SurvivorOrigin.ClinicAide&&g.callsign==SurvivorBackground.Name(SurvivorOrigin.ClinicAide)&&g.StartPreset==StartChallenge.LeanSupplies,"actual independent origin, callsign, challenge and population");
-                Require(g.ConfiguredReserveCount(2)==12,"actual configured crowded district reserve");
-                AmbientPopulationChecks.Discover(g,2);Require(AmbientPopulationChecks.DistrictCount(g,2)==12&&g.DistrictReserveRemaining(2)==0,"actual finite first-visit crowded reserve");
-                int actors=g.enemies.Count;AmbientPopulationChecks.Discover(g,4);AmbientPopulationChecks.Discover(g,2);Require(AmbientPopulationChecks.DistrictCount(g,2)==12&&g.enemies.Count==actors,"actual revisit never duplicates reserve");
+                Require(g.ExpandedPopulation&&g.ConfiguredReserveCount(2)==12&&g.ConfiguredExpandedPopulation==210,"actual configured tripled crowded budget");
+                AmbientPopulationChecks.Discover(g,2);g.PopulateSupplementalDistrict(2);
+                Require(AmbientPopulationChecks.DistrictCount(g,2)==12&&g.SupplementalCount(2)==24&&g.DistrictReserveRemaining(2)==0,"actual triple first-visit crowded reserve and supplemental actors");
+                Require(g.enemies.Exists(e=>e.id>=Expedition.SupplementalId(2,0)&&e.id<Expedition.SupplementalId(2,64)&&e.crawler),"actual crawler cohort exists");
+                int actors=g.enemies.Count;AmbientPopulationChecks.Discover(g,4);AmbientPopulationChecks.Discover(g,2);
+                Require(AmbientPopulationChecks.DistrictCount(g,2)==12&&g.SupplementalCount(2)==24&&g.enemies.Count==actors,"actual revisit never duplicates reserve");
                 Present();yield return Capture("CrowdedCountyActualVisit",.12f);
                 string path=Path.Combine(output,"ambient-population-smoke-save.json");
-                try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.PopulationPreset==AmbientPopulation.Crowded&&AmbientPopulationChecks.DistrictCount(copy,2)==12&&copy.DistrictReserveRemaining(2)==0,"actual population and spent reserve save");}finally{if(File.Exists(path))File.Delete(path);}
-                var sparse=AmbientPopulationChecks.Start(AmbientPopulation.Sparse);AmbientPopulationChecks.Discover(sparse,2);Require(AmbientPopulationChecks.DistrictCount(sparse,2)==7,"actual sparse configured district");AmbientPopulationChecks.Run();
-                Debug.Log("Ambient population smoke PASS: actual independent New Game option, real finite district actors, no replacement and save");inRun=false;RequestOrderlyExit();yield break;
+                try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.ExpandedPopulation&&copy.PopulationPreset==AmbientPopulation.Crowded&&AmbientPopulationChecks.DistrictCount(copy,2)==12&&copy.SupplementalCount(2)==24&&copy.DistrictReserveRemaining(2)==0,"actual population and spent reserve save");}finally{if(File.Exists(path))File.Delete(path);}
+                var sparse=AmbientPopulationChecks.Start(AmbientPopulation.Sparse);AmbientPopulationChecks.Discover(sparse,2);Require(AmbientPopulationChecks.DistrictCount(sparse,2)==7,"actual sparse configured district");AmbientPopulationChecks.Run();AmbientPopulationChecks.ExpandedRenewal();
+                Debug.Log("Ambient population smoke PASS: new-game tripled actual groups, crawling subset, safe three-day ordinary renewal, Baby passivity and preserved unique encounters/save");inRun=false;RequestOrderlyExit();yield break;
             }
             if(morganSurfaceSmoke)
             {

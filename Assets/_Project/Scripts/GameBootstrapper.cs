@@ -55,6 +55,10 @@ namespace Greywood
             view.orthographicSize=!inRun && !Application.isEditor?4.35f+(prefs.quietCamera?0:.18f*Mathf.Sin(clock*.21f)):zoom;
             roadZoom=Mathf.Lerp(roadZoom,game.Car is Vehicle v?1.55f+.129f*Mathf.Abs(v.speed):0,1-Mathf.Exp(-4*Time.deltaTime));
             view.orthographicSize+=roadZoom;
+            // Conservative ground-plane radius encloses even a wide/zoomed
+            // isometric camera and camera-follow lag before new actors appear.
+            float halfWidth=view.orthographicSize*view.aspect,halfGround=view.orthographicSize/Mathf.Sin(38*Mathf.Deg2Rad);
+            game.SetPopulationSightDistance(Mathf.Sqrt(halfWidth*halfWidth+halfGround*halfGround)+game.Range(game.CameraX,game.CameraZ)+3);
             view.transform.position=new Vector3(game.CameraX,.78f+FloorHeight,game.CameraZ)-view.transform.forward*32;
             RenderWorld();
         }
@@ -75,7 +79,7 @@ namespace Greywood
         void Begin()
         {
             var run=new Expedition{hardcore=hard,callsign=string.IsNullOrWhiteSpace(nameField)?SurvivorBackground.Name(selectedOrigin):nameField.Trim(),difficulty=levelIndex,pressure=Pressure,scares=scareMode,ambientPopulation=selectedPopulation,roamingLayoutCode=SelectedRoamingCode};
-            run.ChooseOrigin(selectedOrigin);run.ChooseStartChallenge(selectedStartChallenge,SelectedScavengedCode,(int)selectedStartChallenge<ChallengeStarts.SupplyCount?selectedClimate:ArrivalClimate.Original);Enter(run);
+            run.ChooseOrigin(selectedOrigin);run.ChooseStartChallenge(selectedStartChallenge,SelectedScavengedCode,(int)selectedStartChallenge<ChallengeStarts.SupplyCount?selectedClimate:ArrivalClimate.Original);run.EnablePopulationRenewal();Enter(run);
             Save();
         }
         void Save()
@@ -88,7 +92,7 @@ namespace Greywood
         {
             var loaded=SaveSlots.Read(SaveFile);
             if(loaded==null) status="No living survivor in slot "+slot;
-            else Enter(loaded);
+            else {loaded.EnablePopulationRenewal();Enter(loaded);}
         }
         bool inRun,smoke=false;
         bool Running=>inRun && mode!=ScreenMode.Death;

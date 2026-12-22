@@ -164,7 +164,7 @@ namespace Greywood
             if(zone==ZoneHit.Leg)victim.limp=4;
             Sound?.Invoke("hit",victim.x,victim.z);
             Displace(victim,(gun?.23f:weapon.push)*(victim.brute?.42f:1));
-            if(victim.hp<=0){victim.intent=Intent.Dead;if(victim.wildDeer)WildDeerDied(victim);else kills++;}
+            if(victim.hp<=0){victim.intent=Intent.Dead;if(victim.wildDeer)WildDeerDied(victim);else kills++;RecordAmbientDeath(victim);}
         }
 
         // A bounded grid is shared across walkers. Only replan when a direct route is blocked.
@@ -231,7 +231,7 @@ namespace Greywood
                 {
                     e.burning=Math.Max(0,e.burning-dt);e.scorch+=dt*9;
                     e.hp-=(int)e.scorch;e.scorch-=(int)e.scorch;
-                    if(e.hp<=0){e.intent=Intent.Dead;continue;}
+                    if(e.hp<=0){e.intent=Intent.Dead;RecordAmbientDeath(e);continue;}
                 }
                 if(BabyPassive(e))
                 {

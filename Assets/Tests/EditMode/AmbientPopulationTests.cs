@@ -35,4 +35,19 @@ public sealed class AmbientPopulationTests
         }
         Assert.AreEqual(AmbientPopulation.Standard,JsonUtility.FromJson<Expedition>("{\"day\":1}").PopulationPreset);
     }
+    [Test] public void ExpandedWorldActualBudgetsAndRenewal()=>AmbientPopulationChecks.ExpandedRenewal();
+    [Test] public void ActualKilledSupplementalActorCooldownSurvivesReload()
+    {
+        var g=AmbientPopulationChecks.Start(AmbientPopulation.Standard);g.EnablePopulationRenewal();
+        var actor=g.enemies.Find(e=>Expedition.SupplementalIdentity(e.id));
+        Assert.NotNull(actor);actor.hp=0;g.RecordAmbientDeath(actor);
+        string path=System.IO.Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try
+        {
+            Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.True(copy.ExpandedPopulation);
+            var after=copy.enemies.Find(e=>e.id==actor.id);Assert.NotNull(after);Assert.AreEqual(actor.ambientRespawnDue,after.ambientRespawnDue);
+            Assert.AreEqual(actor.ambientRespawnDistrict,after.ambientRespawnDistrict);Assert.AreEqual(26,copy.SupplementalCount(4));Assert.AreEqual(0,copy.RenewAmbientPopulation());
+        }
+        finally{if(System.IO.File.Exists(path))System.IO.File.Delete(path);}
+    }
 }

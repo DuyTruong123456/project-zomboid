@@ -334,7 +334,7 @@ namespace Greywood
             else MaintainBabyNeeds();
             fatigue=Math.Min(100,fatigue+amount*fatiguePerHour/60);
             health=Math.Max(0,health-amount*(bleeding*.14f+(hunger>=100?.08f:0)+(thirst>=100?.15f:0)));
-            ThreatStressClock(amount,stressHealthAtStart);
+            ThreatStressClock(amount,stressHealthAtStart);PopulationRenewalClock();
         }
         public float MealNow=>day*1440+minutes;
         public string MealStatus(Pack pack,int slot)

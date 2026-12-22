@@ -28,7 +28,7 @@ namespace Greywood
             {
                 if(e.hp<=0 || e.level!=level || e.wildDeer || e.zooAnimal!=0 || e.stair.InFlight || Distance(tx,tz,e.x,e.z)>ChargePulseRadius || !Clear(tx,tz,e.x,e.z))continue;
                 e.stagger=2.1f;e.wind=0;e.hp-=e.armored?24:42;
-                if(e.hp<=0){e.intent=Intent.Dead;kills++;}
+                if(e.hp<=0){e.intent=Intent.Dead;kills++;RecordAmbientDeath(e);}
                 else Sound?.Invoke("hit",e.x,e.z);
             }
             Tell("Signal charge discharged");return true;

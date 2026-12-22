@@ -240,7 +240,7 @@ namespace Greywood
                 if(p.pistol)p.ammo--;
                 Noise(p.x,p.z,p.pistol?28:5,p.pistol?"gun":"swing");
                 target.hp-=(int)((p.pistol?56:19+6*p.Skill(Duty.Guard))*(p.hp<50?.65f:1));target.stagger=.24f;target.wind=0;
-                if(target.hp<=0)target.intent=Intent.Dead;
+                if(target.hp<=0){target.intent=Intent.Dead;RecordAmbientDeath(target);}
                 if(guard)PracticeDuty(p,Duty.Guard);
             }
             return true;

@@ -103,5 +103,54 @@ namespace Greywood
             RoamingCodes();
             Console.WriteLine("Ambient population: actual Standard 43 / Sparse 33 / Crowded 57 outlying reserves, initial/special actors unchanged, safe extra positions, no replacement, real offscreen migration and legacy default passed");
         }
+        public static void ExpandedRenewal()
+        {
+            foreach(AmbientPopulation mode in Enum.GetValues(typeof(AmbientPopulation)))
+            {
+                var g=Start(mode);g.EnablePopulationRenewal();
+                int crawlers=0,landmarkCrowds=0;
+                var ids=new HashSet<int>();
+                for(int d=0;d<9;d++)
+                {
+                    Discover(g,d);g.PopulateSupplementalDistrict(d);
+                    Need(g.SupplementalCount(d)==g.SupplementalBudget(d),"actual full supplemental district "+d+" "+mode+" "+g.SupplementalCount(d)+"/"+g.SupplementalBudget(d));
+                    foreach(var e in g.enemies)
+                        if(e.id>=Expedition.SupplementalId(d,0)&&e.id<Expedition.SupplementalId(d,64))
+                        {
+                            Need(County.Zone(e.x,e.z)==d&&ids.Add(e.id),"actual unique authored district placement");
+                            if(e.crawler)crawlers++;
+                            foreach(int landmark in new[]{88,Parcel.Police,Parcel.Mercy,Parcel.School,Parcel.Prison,Parcel.Mall,Parcel.Market,RailYard.Id,Parcel.MilitaryCheckpoint,Parcel.AirportTerminal})
+                            {
+                                var h=g.ByKey(landmark);if(h!=null&&Expedition.Distance(e.x,e.z,h.x,h.z)<=Math.Max(h.w,h.d)+11){landmarkCrowds++;break;}
+                            }
+                        }
+                }
+                Need(g.enemies.Count==g.ConfiguredExpandedPopulation,"actual total triple "+mode+" "+g.enemies.Count+"/"+g.ConfiguredExpandedPopulation);
+                Need(crawlers>=10,"actual visibly increased crawler count");
+                Need(landmarkCrowds>=12,"actual crowded approaches to landmarks: "+landmarkCrowds);
+                int total=g.enemies.Count;for(int d=0;d<9;d++){Discover(g,d);g.PopulateSupplementalDistrict(d);}
+                Need(g.enemies.Count==total,"visited supplemental actors do not duplicate");
+                Console.WriteLine("Expanded "+mode+": "+total+" ambient infected, "+crawlers+" supplemental crawlers, "+landmarkCrowds+" near actual landmarks");
+            }
+            var world=new Expedition{scares=false,minutes=720,silence=999,difficulty=Expedition.BabyDifficulty};
+            world.EnablePopulationRenewal();
+            var dead=world.enemies.Find(e=>Expedition.SupplementalIdentity(e.id));
+            Need(dead!=null,"actual supplemental actor");
+            int id=dead.id,kills=world.kills;dead.hp=0;dead.intent=Intent.Dead;world.RecordAmbientDeath(dead);
+            double due=dead.ambientRespawnDue;
+            Need(Math.Abs(due-(world.day*1440d+world.minutes+world.clockResidual+Expedition.RenewalMinutes))<.01,"three full days from accepted death");
+            world.X=world.CameraX=dead.x;world.Z=world.CameraZ=dead.z;world.Refresh(true);world.Travel(0);
+            world.Advance(Expedition.RenewalMinutes-1);
+            Need(world.enemies.Find(e=>e.id==id)==dead&&dead.hp<=0,"no early renewal");
+            world.Advance(2);
+            Need(world.enemies.Find(e=>e.id==id)==dead&&dead.hp<=0,"no corpse disappearance while player nearby");
+            world.X=world.CameraX=0;world.Z=world.CameraZ=0;world.Refresh(true);world.Travel(0);
+            world.RenewAmbientPopulation();var renewed=world.enemies.Find(e=>e.id==id);
+            Need(renewed!=dead&&renewed.hp>0&&renewed.ambientRespawnGeneration==1&&renewed.ambientRespawnDue==0&&world.kills==kills&&world.Range(renewed.x,renewed.z)>=28,"actual safe renewal and no new kill credit");
+            float x=renewed.x,z=renewed.z;world.Noise(x,z,30,"door");world.Think(.05f,false);Need(renewed.x==x&&renewed.z==z&&renewed.intent==Intent.Idle,"Baby mode still passive after renewal");
+            var unique=new Infected(Parcel.PoliceOfficer,0,0){hp=0};world.enemies.Add(unique);world.RecordAmbientDeath(unique);
+            Need(unique.ambientRespawnDue==0,"unique authored mission never respawns");
+            Console.WriteLine("Population renewal: triple real budgets, unique IDs, actual crawler cohorts, full three-day delay, no nearby pop or mission revival, Baby passivity.");
+        }
     }
 }

@@ -28,7 +28,7 @@ namespace Greywood
                 e.hp-=damage;
                 e.impulseX=v.Sin*Math.Sign(v.speed);e.impulseZ=v.Cos*Math.Sign(v.speed);
                 if(speed>9)e.Sever(side>0?4:8);
-                if(e.hp<=0){e.intent=Intent.Dead;if(e.wildDeer)WildDeerDied(e);else kills++;}
+                if(e.hp<=0){e.intent=Intent.Dead;if(e.wildDeer)WildDeerDied(e);else kills++;RecordAmbientDeath(e);}
                 else e.limp=2.2f;
                 float loss=(e.brute?170:73)/v.Spec.mass;
                 v.speed*=1-loss;
@@ -70,7 +70,7 @@ namespace Greywood
                     if(e.hp>0)
                     {
                         e.hp-=(int)((21+Math.Abs(v.speed)*5)*v.Spec.mass/1290);
-                        if(e.hp<=0){e.intent=Intent.Dead;if(e.wildDeer)WildDeerDied(e);else kills++;}else e.prone=2;
+                        if(e.hp<=0){e.intent=Intent.Dead;if(e.wildDeer)WildDeerDied(e);else kills++;RecordAmbientDeath(e);}else e.prone=2;
                     }
                     v.speed=Towards(v.speed,0,.22f*1290/v.Spec.mass);
                     Sound?.Invoke("thump",e.x,e.z);

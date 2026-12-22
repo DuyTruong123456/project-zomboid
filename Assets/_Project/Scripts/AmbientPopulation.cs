@@ -46,9 +46,9 @@ namespace Greywood
         public static string Name(AmbientPopulation population)=>Normalize(population) switch {
             AmbientPopulation.Sparse=>"Sparse",AmbientPopulation.Crowded=>"Crowded",_=>"Standard"};
         public static string Description(AmbientPopulation population)=>Normalize(population) switch {
-            AmbientPopulation.Sparse=>"Fewer ordinary roaming walkers outside the starting district. Story encounters unchanged.",
-            AmbientPopulation.Crowded=>"One or two extra ordinary walkers per outlying district. Story encounters unchanged.",
-            _=>"Original roaming population. Story and special encounters are unchanged."};
+            AmbientPopulation.Sparse=>"Sparse: 138 ambient infected, with quiet outskirts and denser populated sites.",
+            AmbientPopulation.Crowded=>"Crowded: 210 ambient infected, including large landmark groups and crawlers.",
+            _=>"Standard: 168 ambient infected, with quiet stretches and crowded landmarks."};
     }
     public sealed partial class Expedition
     {
