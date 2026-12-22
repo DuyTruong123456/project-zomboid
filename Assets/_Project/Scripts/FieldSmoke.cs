@@ -5007,6 +5007,20 @@ namespace Greywood
                 int meals=g.bag.Count(Item.Ration);fireResponse=g.TendFieldFire("Cook game");
                 Require(g.bag.Count(Item.Venison)==1&&g.bag.Count(Item.Ration)==meals+1,"actual finite cooking");
                 yield return Capture("AlderbreakVenisonMeal",.1f);
+                var trail=FootstepSurfaceChecks.DeerTracks();var mark=trail.deerTracks[trail.deerTracks.Count-1];
+                bool clearTrack=false;
+                for(int i=0;i<24;i++)
+                {
+                    float angle=i*Mathf.PI/12;trail.X=trail.CameraX=mark.x+1.1f*Mathf.Cos(angle);trail.Z=trail.CameraZ=mark.z+1.1f*Mathf.Sin(angle);trail.Refresh(true);trail.Travel(0);trail.Plant();
+                    if(trail.inside==null&&trail.Clear(trail.X,trail.Z,trail.X,trail.Z,movement:true,padding:.25f)&&trail.VisibleAt(mark.x,mark.z)&&trail.Clear(trail.X,trail.Z,mark.x,mark.z)){clearTrack=true;break;}
+                }
+                Require(clearTrack,"actual accessible outdoor viewpoint to physical hoof trail");
+                Enter(trail);zoom=2.7f;Present();yield return null;
+                var hoof=GameObject.Find("Fading wild deer hoof impression");Require(hoof!=null&&hoof.GetComponent<MeshFilter>().sharedMesh.name=="Shared paired cloven hoof impression"&&hoof.GetComponent<Collider>()==null,"actual visible separate paired hoof geometry with no collision");
+                Require(hoof.GetComponent<MeshFilter>().sharedMesh.normals[0].y>.95f,"actual upward visible hoof surface");
+                yield return Capture("AlderbreakWetHoofTrail",.12f);
+                string trackPath=Path.Combine(output,"deer-track-smoke-save.json");try{int n=trail.deerTracks.Count;Require(SaveSlots.Write(trackPath,trail),"actual track save");var copy=SaveSlots.Read(trackPath);Require(copy!=null&&copy.deerTracks.Count==n,"actual physical trail survives save");}finally{if(File.Exists(trackPath))File.Delete(trackPath);}
+                FootstepSurfaceChecks.DeerTrackChecks();
                 Debug.Log("Forest wildlife smoke PASS: real deer herd/rigs, gunshot flight, explicit hunt, E harvest, new inventory art and field cooking");
                 inRun=false;Application.Quit();yield break;
             }

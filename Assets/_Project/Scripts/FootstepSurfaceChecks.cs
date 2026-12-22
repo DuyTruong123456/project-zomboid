@@ -98,9 +98,31 @@ namespace Greywood
             var dry=At(8,10);OneStep(dry);Need(dry.mudTracks.Count==0,"dry boots never generate marks");
             Console.WriteLine("Mud tracks: actual wet-ground footstep, no teleport/idle marks, real indoor carry and weather fading, bounded pool and dry exclusion passed");
         }
+        public static Expedition DeerTracks()
+        {
+            var g=new Expedition{scares=true,silence=999,minutes=500,X=-124,Z=73,CameraX=-124,CameraZ=73};
+            g.enemies.Clear();for(int i=0;i<9;i++)if(!g.explored.Contains(i))g.explored.Add(i);g.Refresh(true);g.Travel(0);
+            g.enemies.RemoveAll(e=>!e.wildDeer);
+            Need(g.enemies.Count==3&&g.Raining&&g.deerTracks.Count==0,"three living deer and actual rain, no initial marks");
+            var deer=g.enemies[0];float x=deer.x,z=deer.z;
+            g.X=g.CameraX=x+4;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);
+            g.Noise(g.X,g.Z,28,"rustle");for(int i=0;i<35;i++)g.Think(.05f,false);
+            Need(Expedition.Distance(x,z,deer.x,deer.z)>2&&g.deerTracks.Count>2&&g.deerTracks.Count<=Expedition.DeerTrackCap&&g.mudTracks.Count==0,"actual locomotion leaves bounded distinct deer trails");
+            foreach(var m in g.deerTracks)Need(m.floor==0&&m.exposed&&Reedwater.InForest(m.x,m.z)&&County.StreetDistance(m.x,m.z)>3.90f&&!g.PondWet(m.x,m.z),"hoof mark on actual soft forest surface");
+            return g;
+        }
+        public static void DeerTrackChecks()
+        {
+            var g=DeerTracks();float life=g.deerTracks[0].life;g.Advance(4);
+            Need(g.deerTracks.Count>0&&g.deerTracks[0].life<life-4,"rain washes real tracks more quickly");
+            g.Advance(22);Need(g.deerTracks.Count==0,"finite tracks expire on actual time");
+            g.minutes=740;g.Noise(g.X,g.Z,28,"rustle");for(int i=0;i<35;i++)g.Think(.05f,false);
+            Need(g.deerTracks.Count==0,"dry ordinary earth does not fabricate visible trail");
+            Console.WriteLine("Wild deer hoof trails: actual accepted wet forest locomotion, bounded separate physical marks, rain fading, expiration and dry ground exclusion passed");
+        }
         public static void Run()
         {
-            FrostChecks();FrostPrintChecks();MudChecks();
+            FrostChecks();FrostPrintChecks();MudChecks();DeerTrackChecks();
             var g=At(8,10);Need(g.CurrentFootGround==FootGround.Pavement&&OneStep(g)=="step","actual dry road keeps base cue");
             g=At(-90,49);Need(g.CurrentFootGround==FootGround.Grass&&OneStep(g)=="stepGrass","actual soft outdoor ground");
             g=At(8,10,450);Need(g.CurrentFootGround==FootGround.WetPavement&&OneStep(g)=="stepWet","actual rain on roadway");

@@ -4,6 +4,7 @@ namespace Greywood
     public sealed partial class Infected
     {
         public bool wildDeer,wildHarvested,wildSeen;
+        [NonSerialized] public float wildTrackStride;
         public float wildFear,wildFearX,wildFearZ,wildGoalX,wildGoalZ,wildPause,wildDeathTime,wildTrackX,wildTrackZ,wildTrackTime;
     }
     public sealed partial class Expedition
@@ -114,7 +115,7 @@ namespace Greywood
                 float d=Distance(e.x,e.z,other.x,other.z);
                 if(d>.001f&&d<.8f){float push=(.8f-d)*dt*2/d;x+=(e.x-other.x)*push;z+=(e.z-other.z)*push;}
             }
-            if(WildSafe(x,z)){e.x=x;e.z=z;e.phase+=dt*(flee?8:2);}
+            if(WildSafe(x,z)){LeaveWildTrack(e,x,z);e.x=x;e.z=z;e.phase+=dt*(flee?8:2);}
             else {e.wildGoalX=e.x;e.wildGoalZ=e.z;e.wildPause=0;}
             return true;
         }

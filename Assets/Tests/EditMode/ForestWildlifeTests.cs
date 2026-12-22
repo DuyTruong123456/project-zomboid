@@ -15,6 +15,14 @@ public class ForestWildlifeTests
     {g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);g.Plant();}
     static void Harvest(Expedition g)
     {g.Step(0,0,false,false,true,.016f);Assert.True(g.WildlifeHarvesting);for(int i=0;i<125;i++)g.Step(0,0,false,false,false,.05f);}
+    [Test] public void ActualWetHoofTrailsAndSave()
+    {
+        FootstepSurfaceChecks.DeerTrackChecks();
+        var g=FootstepSurfaceChecks.DeerTracks();int n=g.deerTracks.Count;
+        string path=Path.Combine(Application.temporaryCachePath,System.Guid.NewGuid()+".json");
+        try{Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);Assert.AreEqual(n,copy.deerTracks.Count);Assert.AreEqual(g.deerTracks[0].x,copy.deerTracks[0].x,.001f);}
+        finally{if(File.Exists(path))File.Delete(path);}
+    }
     [Test] public void HerdSpawnsOnceAndRealMovementRespondsToNoiseWithoutHuntingPlayer()
     {
         var g=Setup();var deer=g.enemies[0];float x=deer.x,z=deer.z;
