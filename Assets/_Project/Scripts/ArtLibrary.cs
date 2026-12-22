@@ -154,7 +154,7 @@ namespace Greywood
                 case "Pack": map="denim_fabric"; color=0x997c56;break;
                 case "Pipe":map="rusty_painted_metal";color=0x53838c;break;
                 // Medical surfaces share six purposeful physical finishes.
-                case "MedicalDispensingFloor":map="old_linoleum_flooring_01";color=0xc1cbc1;gloss=.23f;break;
+                case "MedicalDispensingFloor":map="medical_vinyl_sheet";color=0xe4e9e3;gloss=.28f;break;
                 case "MedicalWallPaint":map="blue_plaster_weathered";color=0xd2d8cc;gloss=.18f;break;
                 case "MedicalWallGuard":map="plastered_wall_02";color=0xa1b7af;gloss=.30f;break;
                 case "MedicalWallRail":map=null;color=0x587f7e;gloss=.34f;break;
@@ -271,7 +271,11 @@ namespace Greywood
             if(normal)
             {
                 mat.SetTexture("_BumpMap",normal); mat.EnableKeyword("_NORMALMAP");
-                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+                mat.SetFloat("_BumpScale",key=="MedicalLinen"?.30f:key=="MedicalDispensingFloor"?.33f:key is "WoodlandBirchBark" or "WoodlandTrail"?.48f:.8f);
+            }
+            if(key=="MedicalDispensingFloor")
+            {
+                var repeat=Vector2.one*4f;mat.SetTextureScale("_BaseMap",repeat);if(normal)mat.SetTextureScale("_BumpMap",repeat);
             }
             if(key=="WillowYard"&&variant==0)
             {

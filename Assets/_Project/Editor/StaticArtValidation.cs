@@ -168,6 +168,14 @@ public static class StaticArtValidation
                     item.validation=item.errors.Length==0&&item.warnings.Length==0?"PASS":"FAIL";
                 }
             }
+            if(runtime!=null)
+            {
+                var floor=artType.GetProperty("ClinicalDispensingFloor")?.GetValue(runtime) as Material;
+                if(floor)transientMaterials.Add(floor);
+                Check(floor&&floor.GetTexture("_BaseMap")?.name=="medical_vinyl_sheet","Clinical vinyl runtime color map is missing or wrong",globals);
+                Check(floor&&floor.GetTexture("_BumpMap")?.name=="medical_vinyl_sheet_N"&&floor.IsKeywordEnabled("_NORMALMAP"),"Clinical vinyl runtime normal is missing or wrong",globals);
+                Check(floor&&Mathf.Abs(floor.GetFloat("_BumpScale")-.33f)<.001f&&floor.GetTextureScale("_BaseMap")==Vector2.one*4,"Clinical vinyl runtime relief or repeat differs",globals);
+            }
         }
         finally{foreach(var mat in transientMaterials)if(mat)Object.DestroyImmediate(mat);}
         // Explicit pilot asset family must have a pre-export manifest. Legacy

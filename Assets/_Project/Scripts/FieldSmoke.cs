@@ -965,7 +965,7 @@ namespace Greywood
                     Require(clinicalChunk.props.Exists(p=>p.o==med&&p.model.name=="MedicalCabinet.0"&&p.moving.name=="MedicalCabinetDoor.0"),"actual medicine stock cabinet");
                     if(site is MedicalCampusAppearance.Dispensary or MedicalCampusAppearance.Pharmacy)
                     {
-                        Require(clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="MedicalDispensingFloor","actual distinct dispensary flooring");
+                        Require(clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.name=="MedicalDispensingFloor"&&clinicalChunk.tiles.GetComponent<Renderer>().sharedMaterial.GetTexture("_BaseMap").name=="medical_vinyl_sheet","actual distinct dispensary flooring");
                         var shelf=h.Find(Fixture.Bookcase);var rack=clinicalChunk.props.Find(p=>p.o==shelf);
                         Require(MedicalCampusAppearance.DispensingRack(shelf)&&shelf.Container&&rack!=null&&rack.model.name=="MedicalDispensingRack.0"&&shelf.Title=="Dispensing records rack","actual dedicated dispensing records rack and original searchable fixture");
                         var stock=shelf.state.stock;var bounds=shelf.Bounds;var previous=shelf.state.searched;

@@ -6,6 +6,19 @@ using UnityEngine;
 using UnityEditor;
 public sealed class MedicalBedAssetTests
 {
+    [Test]
+    public void ClinicalVinylIsSeamlessMaterialWithoutDomesticTileTexture()
+    {
+        string root="Assets/_Project/Resources/Art/Maps/";
+        var color=AssetDatabase.LoadAssetAtPath<Texture2D>(root+"medical_vinyl_sheet.png");
+        var normal=AssetDatabase.LoadAssetAtPath<Texture2D>(root+"medical_vinyl_sheet_N.png");
+        Assert.NotNull(color);Assert.NotNull(normal);Assert.AreEqual(512,color.width);Assert.AreEqual(512,normal.width);
+        var ci=(TextureImporter)AssetImporter.GetAtPath(root+"medical_vinyl_sheet.png");
+        var ni=(TextureImporter)AssetImporter.GetAtPath(root+"medical_vinyl_sheet_N.png");
+        Assert.True(ci.sRGBTexture);Assert.False(ni.sRGBTexture);
+        Assert.AreEqual(TextureImporterType.NormalMap,ni.textureType);
+        Assert.True(ci.mipmapEnabled&&ni.mipmapEnabled);
+    }
     [TestCase("MedicalOperatingTable",1.95f,.814f,.646f)]
     [TestCase("MedicalOperatingLight",1.12f,.57f,.68f)]
     [TestCase("MedicalReceptionDesk",.881f,.8405f,.64f)]
