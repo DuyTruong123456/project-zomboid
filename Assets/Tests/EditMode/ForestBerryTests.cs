@@ -34,6 +34,7 @@ public sealed class ForestBerryTests
         {
             Assert.True(SaveSlots.Write(path,g));var copy=SaveSlots.Read(path);Assert.NotNull(copy);
             Assert.False(copy.BerriesReady(0));Assert.AreEqual(g.berryReady[0],copy.berryReady[0]);
+            Assert.True(copy.BerryPatchKnown(0));Assert.False(copy.BerryPatchKnown(1));Assert.AreEqual("Berry patch • picked",copy.BerryMapLabel(0));
             int slot=System.Array.IndexOf(copy.bag.ids,(int)Item.Berries);Assert.GreaterOrEqual(slot,0);
             Assert.AreEqual(g.bag.PerishableDeadline(slot),copy.bag.PerishableDeadline(slot),.001f);
             Assert.AreEqual(2,copy.bag.FreshPerishableCount(Item.Berries,copy.MealNow));

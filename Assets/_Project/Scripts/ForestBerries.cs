@@ -26,10 +26,26 @@ namespace Greywood
     {
         public const int BerryLifetime=1440;
         public int[] berryReady=new int[ForestBerries.Nodes.Length];
+        public bool[] berryKnown=new bool[ForestBerries.Nodes.Length];
+        public bool BerryPatchKnown(int i)=>berryKnown!=null&&i>=0&&i<berryKnown.Length&&berryKnown[i];
+        public string BerryMapLabel(int i)=>!BerryPatchKnown(i)?"":!ForestBerries.InSeason(CalendarDate.Season)?"Berry patch • dormant":BerriesReady(i)?"Berry patch • ripe":"Berry patch • picked";
+        public int BerryMapColor(int i)=>!ForestBerries.InSeason(CalendarDate.Season)?0x77816b:BerriesReady(i)?0x953e52:0x927b67;
+        void ObserveBerryPatches()
+        {
+            if(!ForestArea||health<=0)return;
+            for(int i=0;i<ForestBerries.Nodes.Length;i++)
+            {
+                if(BerryPatchKnown(i))continue;
+                var n=ForestBerries.Nodes[i];
+                if(Range(n.x,n.z)<=4.25f&&Clear(X,Z,n.x,n.z))berryKnown[i]=true;
+            }
+        }
         public bool BerryGathering=>ForestBusy&&ForestBerries.IsTask(forestTask);
         public bool BerriesReady(int i)=>i>=0&&i<ForestBerries.Nodes.Length&&berryReady!=null&&i<berryReady.Length&&day>=berryReady[i]&&ForestBerries.InSeason(CalendarDate.Season);
         void RestoreBerryPatches()
         {
+            if(berryKnown==null)berryKnown=new bool[ForestBerries.Nodes.Length];
+            if(berryKnown.Length!=ForestBerries.Nodes.Length)Array.Resize(ref berryKnown,ForestBerries.Nodes.Length);
             if(berryReady==null)berryReady=new int[ForestBerries.Nodes.Length];
             if(berryReady.Length!=ForestBerries.Nodes.Length)Array.Resize(ref berryReady,ForestBerries.Nodes.Length);
             for(int i=0;i<berryReady.Length;i++)berryReady[i]=Math.Clamp(berryReady[i],0,day+3);

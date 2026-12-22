@@ -208,6 +208,7 @@ namespace Greywood
         }
         void ForestTick(float dt,float magnitude)
         {
+            ObserveBerryPatches();
             if(!ForestBusy)return;
             if(magnitude>.28f || Combat || damageFlash>.12f || grab>0 || ForestNear()!=forestTask || ForestRestWork && (!TentRestSafe||!RestSupplies) || HenActionBusy&&!HenSafe || ShorelineStationWork&&!ShorelineStationSafe || AlderCacheWorking&&!AlderCacheSafe)
             {CancelForestWork();return;}

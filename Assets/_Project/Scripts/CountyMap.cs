@@ -128,6 +128,12 @@ namespace Greywood
                     var f=ForestGoods.All[i];
                     Dot(f.x,f.z,chartScale>8?(f.Herb?"Herbs":"Trail boards"):"",game.ForestNodeReady(i)?0x4e7641:0x8a755d);
                 }
+                if(chartScale>=3)for(int i=0;i<ForestBerries.Nodes.Length;i++)
+                {
+                    if(!game.BerryPatchKnown(i))continue;
+                    var patch=ForestBerries.Nodes[i];
+                    Dot(patch.x,patch.z,chartScale>8?game.BerryMapLabel(i):"",game.BerryMapColor(i));
+                }
                 if(chartScale>=3 && game.visited.Contains(Reedwater.PondVisit))
                 {
                     Dot(ForestGoods.WaterX,ForestGoods.WaterZ,chartScale>8?"Raw water":"",0x255777);

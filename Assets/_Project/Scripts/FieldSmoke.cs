@@ -6547,6 +6547,9 @@ namespace Greywood
                 for(int i=0;i<110&&berryGame.BerryGathering;i++)berryGame.Step(0,0,false,false,false,.05f);
                 UpdateWildBerryPatches();Require(berryGame.bag.Count(Item.Berries)==2&&!wildBerryFruitViews[0].activeSelf&&catalog.icons[(int)Item.Berries]!=null,"actual picked fruit disappears and inventory icon is valid");
                 Present();yield return Capture("ForestWildBerryPicked",.13f);
+                Require(berryGame.BerryPatchKnown(0)&&!berryGame.BerryPatchKnown(1)&&berryGame.BerryMapLabel(0)=="Berry patch • picked","only physically observed berry patch mapped and picked state");
+                Show(ScreenMode.Map);ZoomChart(9);pan=new Vector2(-ForestBerries.Nodes[0].x,ForestBerries.Nodes[0].z)*chartScale;
+                yield return Capture("ForestKnownBerryPatchMap",.16f);
                 Debug.Log("Forest goods smoke PASS: actual E gathering, changing plant props, boards, pond jug and map");
                 inRun=false;Application.Quit();yield break;
             }
