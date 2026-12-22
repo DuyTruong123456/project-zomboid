@@ -15,7 +15,7 @@ namespace Greywood
             Need(fresh.EnableResidentialIdentity()&&repeated.EnableResidentialIdentity(),"new games opt into current version");
             Need(!fresh.EnableResidentialIdentity(),"do not apply twice");
             var variants=new HashSet<int>();var plans=new HashSet<Plan>();var finishes=new HashSet<ResidenceFinish>();
-            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0,chillers=0,sinks=0,toilets=0;
+            int updated=0,mirrored=0,rearranged=0,art=0,protectedCount=0,changedGroups=0,cookers=0,chillers=0,sinks=0,toilets=0,baths=0;
             foreach(var root in legacy.parcels)foreach(var old in new[]{root,root.above})
             {
                 if(old==null)continue;var a=fresh.ByKey(old.id);var b=repeated.ByKey(old.id);
@@ -58,6 +58,17 @@ namespace Greywood
                             toilets++;Need(f.label==null&&ResidentialIdentity.FurnitureModel(f,"Porcelain")=="ResidencePorcelainToilet"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a),"actual ordinary toilet finish retains fixture");
                         }
                         else Need(ResidentialIdentity.FurnitureModel(f,"Porcelain")=="Porcelain","protected institutional toilet retained");
+                    }
+                    if(f.kind==Fixture.Bath)
+                    {
+                        bool expected=f.label==null&&(a.residentialLayout==ResidentialIdentity.Version||BathWater.Eligible(f)&&ResidentialIdentity.ArtEligible(a));
+                        Need(ResidentialIdentity.DetailedBath(f)==expected,"every existing eligible bathtub gets its new art, protected others do not");
+                        if(ResidentialIdentity.DetailedBath(f))
+                        {
+                            baths++;Need(f.label==null&&ResidentialIdentity.FurnitureModel(f,"Bath")=="ResidenceBathtub"&&ResidentialIdentity.FurnitureVariant(f)==ResidentialIdentity.WallVariant(a)&&
+                                BathWater.Capacity(f)==BathWater.Capacity(prev),"actual fitted bath retains finite raw residue and identity");
+                        }
+                        else Need(ResidentialIdentity.FurnitureModel(f,"Bath")=="Bath","protected bathtub unchanged");
                     }
                     if(!Close(f.x,prev.x)||!Close(f.z,prev.z)||f.yaw!=prev.yaw)changed=true;
                 }
@@ -127,6 +138,8 @@ namespace Greywood
             Console.WriteLine("Detailed residence sinks: "+sinks+" existing fixtures, original water and collision unchanged");
             Need(toilets>=20,"actual ordinary bathroom coverage");
             Console.WriteLine("Detailed residence toilets: "+toilets+" original dry fixtures, no resource or collision change");
+            Console.WriteLine("Detailed residence baths: "+baths+" original fixtures with unchanged finite residue and collision");
+            Need(baths==10,"all ten actual eligible ordinary bathtubs, not an invented extra fixture count: "+baths);
             // Mirror the exact native capture approach selection in pure
             // model checks so all six screenshot cases are navigably valid.
             foreach(int id in new[]{23,21,46,19,172,593})

@@ -20,6 +20,13 @@ namespace Greywood
         }
         public static int Remaining(Fitting o)=>o==null||o.state.removed?0:
             Math.Max(0,Capacity(o)-Math.Max(0,o.state.rawWaterRecovered));
+        // The new hollow bowl's visual floor is .14m; a shallow finite
+        // residue shrinks and lowers within it as actual litres are drawn.
+        // Old protected tubs retain their original surface and scale.
+        public static float ResidueHeight(int remaining,bool recessed)=>recessed?.143f+.006f*Math.Clamp(remaining,0,3):.528f;
+        public static float ResidueWidth(int remaining,int capacity,bool recessed)
+            =>recessed?.54f+.63f*remaining/Math.Max(1,capacity):.64f+.78f*remaining/Math.Max(1,capacity);
+
     }
     public sealed partial class Expedition
     {

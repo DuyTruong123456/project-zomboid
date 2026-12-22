@@ -80,6 +80,10 @@ namespace Greywood
                 if(BathWater.Eligible(o))counts.Add(BathWater.Capacity(o));
             Need(counts.Count==4&&counts.Contains(0)&&counts.Contains(3),"actual residential fixture distribution includes dry, one, two, three litres");
             Need(BathWater.Capacity(g.shelter.Find(Fixture.Sink))==0,"existing safe-camp sink not altered");
+            Need(BathWater.ResidueHeight(3,true)>BathWater.ResidueHeight(1,true)&&BathWater.ResidueHeight(1,true)>.14f&&
+                BathWater.ResidueHeight(3,true)<.20f&&BathWater.ResidueWidth(3,3,true)<1.22f&&
+                BathWater.ResidueWidth(1,3,true)<BathWater.ResidueWidth(3,3,true)&&BathWater.ResidueHeight(3,false)==.528f,
+                "actual fitted shallow residue shrinks and lowers within hollow bowl; original protected surface remains");
             Console.WriteLine("Bathwater: actual Oak townhouse finite raw water/reachable action, partial/full jug, danger/distance, no refills, real existing treatment, four deterministic fixture amounts passed");
         }
     }

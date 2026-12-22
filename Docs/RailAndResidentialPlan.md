@@ -29,3 +29,6 @@ Original fitted vanity, real recessed metal bowl, visible drain and faucet, same
 
 ### Detailed ordinary residential porcelain
 Original Blender elliptical closed-volume bowl with visible recessed hollow interior, separate closed annular seat and smooth ceramic sides, original-style cistern and cosmetic control. Validated physical envelope 0.638 × 0.650 × 0.9855 m, 1,440 triangles. The new model is within the existing toilet collision depth and preserves original dry-tank inspection and no new resource/interaction. Actual palette is tied to existing house identity; named and institutional toilet models unchanged. Full native capture and Unity import pending.
+
+### Recessed ordinary bathtub
+Original validated closed porcelain shell with genuinely curved hollow interior, fixed ornamental tap and drain. Original exterior extent and fixture collision unchanged. The finite standing raw-water visual now lies inside the actual bowl at a shallow level; it shrinks and lowers on genuine paid collection, and disappears when empty. Existing named and nonordinary bathtub art and legacy surface behavior remain. No clean water generated, no new resources or usable fixture. Real native collection and rendering checks cover the new fitted model.

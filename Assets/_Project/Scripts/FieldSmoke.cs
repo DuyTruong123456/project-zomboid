@@ -2622,14 +2622,16 @@ namespace Greywood
                 Require(HasAction(bath,"Recover bathwater")&&g.BathWaterInspect(bath)=="Raw bathwater left • 3 L","actual three-litre available fixture");
                 yield return SelectFixture(bath);
                 var prop=BathProp();Require(prop!=null&&prop.bathWater&&prop.bathWater.gameObject.activeInHierarchy&&!prop.bathWater.GetComponent<Collider>(),"actual rendered shallow residue without collision");
-                float width=prop.bathWater.localScale.x;
+                Require(prop.model.name.StartsWith("ResidenceBathtub.")&&prop.bathWater.localPosition.y>.14f&&prop.bathWater.localPosition.y<.20f&&
+                    prop.model.GetComponentsInChildren<Collider>(true).Length==0,"actual hollow residential bowl with real shallow interior residue");
+                float width=prop.bathWater.localScale.x,waterHeight=prop.bathWater.localPosition.y;
                 yield return Capture("BathwaterAvailableEN",.12f);
                 int bottles=g.bag.Count(Item.Water);float time=g.MealNow;
                 yield return KeyUntil(Key.E,()=>g.camp.jug==2);
                 Require(g.camp.jug==2&&BathWater.Remaining(bath)==1&&g.bag.Count(Item.Water)==bottles&&
                     g.MealNow-time>=3.99f,"actual E recovers two untreated litres and advances four game minutes");
                 Present();yield return null;prop=BathProp();
-                Require(prop!=null&&prop.bathWater&&prop.bathWater.gameObject.activeInHierarchy&&prop.bathWater.localScale.x<width,"actual residue shrinks with paid water");
+                Require(prop!=null&&prop.bathWater&&prop.bathWater.gameObject.activeInHierarchy&&prop.bathWater.localScale.x<width&&prop.bathWater.localPosition.y<waterHeight,"actual residue shrinks and lowers with paid water");
                 yield return SelectFixture(bath);prefs.vi=true;
                 Require(Tr("Recover bathwater")!="Recover bathwater"&&Tr(g.BathWaterInspect(bath))!=g.BathWaterInspect(bath),"actual Vietnamese action and remaining amount");
                 Require(Tr(g.notice)=="Đã lấy 2 L nước bồn tắm • chưa xử lý","actual fully localized recovery receipt");

@@ -1,0 +1,146 @@
+{
+  "asset": "ResidenceBathtub",
+  "units": "metres",
+  "dims": [
+    1.75,
+    0.7799999713897705,
+    0.8059999942779541
+  ],
+  "minimum": [
+    -0.875,
+    -0.38999998569488525,
+    0.0
+  ],
+  "maximum": [
+    0.875,
+    0.38999998569488525,
+    0.8059999942779541
+  ],
+  "triangles": 1684,
+  "triangle_budget": 6500,
+  "materials": [
+    "ResidenceApplianceSteel",
+    "ResidenceApplianceTrim",
+    "ResidencePorcelain",
+    "ResidencePorcelainInner"
+  ],
+  "parts": [
+    {
+      "name": "Actual hollow porcelain tub",
+      "triangles": 640,
+      "materials": [
+        "ResidencePorcelain",
+        "ResidencePorcelainInner"
+      ]
+    },
+    {
+      "name": "Level footing",
+      "triangles": 108,
+      "materials": [
+        "ResidencePorcelain"
+      ]
+    },
+    {
+      "name": "Existing capped outlet surface",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Dark drain details",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Drain opening marks",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain opening marks.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain opening marks.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Drain opening marks.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Tap base",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Original dry fitting upright",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Visual dry spout",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Cap end",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle mount",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Cross handle",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Handle mount.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Cross handle.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "138c5e56ae65f8e45ccdd59042e84cff29c1fb84df3a00b4eac2c3ca4d12c86d",
+  "fbx_bytes": 46044
+}
