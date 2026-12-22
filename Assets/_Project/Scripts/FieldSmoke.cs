@@ -1023,14 +1023,15 @@ namespace Greywood
                         g.Refresh(true);g.Travel(0);g.Plant();
                         if(g.inside==item.house&&item.house.Sight(g.X,g.Z,item.X,item.Z)&&g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.22f)){approached=true;break;}
                     }
-                    Require(approached,"actual free indoor viewpoint to real school furniture");g.noticeTime=g.eventTime=0;Present();
+                    Require(approached,"actual free indoor viewpoint to real school furniture");g.revision++;g.noticeTime=g.eventTime=0;Present();
                 }
                 foreach(var h in new[]{school,school.above})
                 {
                     var item=h.items.Find(o=>SchoolPersonalDressing.Plan(o).Length>0);
                     Require(item!=null,"actual authored eligible table or student desk");At(item);yield return null;
-                    Require(chunks.ContainsKey(h.id),"actual streamed original school floor");
-                    var dressed=chunks[h.id].props.FindAll(p=>p.schoolDressing!=null);
+                    // Streaming intentionally keys both floors by the ground parcel ID.
+                    Require(chunks.TryGetValue(school.id,out var schoolChunk)&&schoolChunk.parcel==h,"actual streamed original school floor");
+                    var dressed=schoolChunk.props.FindAll(p=>p.schoolDressing!=null);
                     Require(dressed.Count==(h.id==school.id?3:6),"actual distinct original cafeteria or classroom fixtures detailed");
                     foreach(var p in dressed)
                     {
