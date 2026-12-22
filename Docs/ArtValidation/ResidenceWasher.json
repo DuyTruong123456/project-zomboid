@@ -16,7 +16,7 @@
     0.34325000643730164,
     0.9000000357627869
   ],
-  "triangles": 3456,
+  "triangles": 4908,
   "triangle_budget": 7600,
   "materials": [
     "ResidenceApplianceEnamel",
@@ -39,10 +39,129 @@
       ]
     },
     {
-      "name": "Original back plate",
+      "name": "Recessed original back plate",
       "triangles": 108,
       "materials": [
         "ResidenceApplianceEnamel"
+      ]
+    },
+    {
+      "name": "Rear pressed service plate",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Rear inset data plate",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear service fastener",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear service fastener.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear service fastener.002",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear service fastener.003",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear stamped vent seam",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear stamped vent seam.001",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear stamped vent seam.002",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear stamped vent seam.003",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear stamped vent seam.004",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Rear stamped vent seam.005",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Capped water service connection",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Unconnected dark service cap",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Capped water service connection.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceSteel"
+      ]
+    },
+    {
+      "name": "Unconnected dark service cap.001",
+      "triangles": 60,
+      "materials": [
+        "ResidenceApplianceTrim"
+      ]
+    },
+    {
+      "name": "Upper rear cabinet join",
+      "triangles": 108,
+      "materials": [
+        "ResidenceApplianceTrim"
       ]
     },
     {
@@ -251,6 +370,6 @@
   ],
   "validation": "PASS",
   "errors": [],
-  "fbx_sha256": "dd518d966452b3ae018972aee3017b4a116ab507d2ba19e13f958596701550ef",
-  "fbx_bytes": 70028
+  "fbx_sha256": "fd453b0cc3f83102768e06b3b4d4583e1d0ff9f3af0a45af4dfbc96c31451160",
+  "fbx_bytes": 92252
 }

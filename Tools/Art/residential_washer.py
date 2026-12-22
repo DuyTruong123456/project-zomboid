@@ -28,7 +28,20 @@ def ring(name,outer,inner,front,back,cz,m,square=False):
  obj=b.data.objects.new(name,mesh);b.context.collection.objects.link(obj)
 def washer():
  for x in (-.349,.349):B("Pressed enamel side",x,0,.45,.062,.63,.90,en,.013)
- B("Original back plate",0,.288,.45,.636,.054,.90,en,.011)
+ B("Recessed original back plate",0,.263,.45,.636,.045,.90,en,.011)
+ # The fixed rear often faces Greywood's isometric camera. Add original
+ # stamped service-panel detail and visible capped sockets without altering
+ # the cabinet footprint, actual front hinge or gameplay state.
+ B("Rear pressed service plate",0,.290,.413,.476,.016,.566,steel,.012)
+ B("Rear inset data plate",-.153,.301,.650,.124,.008,.057,trim,.004)
+ for x in (-.204,.204):
+  for z in (.158,.668):C("Rear service fastener",x,.301,z,.009,.009,trim)
+ for i in range(6):B("Rear stamped vent seam",0,.301,.247+i*.038,.295,.007,.013,trim,.002)
+ for x in (-.13,.13):
+  C("Capped water service connection",x,.297,.778,.040,.025,steel)
+  C("Unconnected dark service cap",x,.309,.778,.026,.009,trim)
+ B("Upper rear cabinet join",0,.303,.847,.56,.012,.015,trim,.003)
+
  B("Base plinth",0,0,.045,.76,.63,.09,trim,.010)
  B("Rounded top",0,0,.869,.76,.63,.062,en,.016)
  B("Front control panel",0,-.298,.778,.66,.035,.147,en,.010)

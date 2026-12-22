@@ -54,6 +54,18 @@ namespace Greywood
             g.X=g.CameraX=window.X;g.Z=g.CameraZ=window.Z-1.12f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.Energy=1;
             for(int f=0;f<30&&g.Z<window.Z+.42f;f++)g.Step(.707107f,.707107f,true,false,false,.05f);
             Need(g.Z>window.Z+.35f&&g.health<before&&g.bleeding>0&&g.legWound>0,"actual accepted sprint crossing causes minor nonbite leg wound");
+            var coast=new Expedition{scares=false,silence=999,minutes=800,Open=true};Need(coast.EnableResidentialIdentity(),"actual independent coasting layout");
+            var drift=coast.ByKey(window.house.id).items.Find(f=>f.id==window.id);
+            coast.X=coast.CameraX=drift.X;coast.Z=coast.CameraZ=drift.Z-.97f;coast.Refresh(true);coast.Travel(0);coast.Plant();coast.enemies.Clear();coast.Act(drift,"Break");
+            for(int n=0;n<4;n++){coast.Step(.707107f,.707107f,true,false,false,.05f);coast.enemies.Clear();}
+            Need(coast.Z<drift.Z&&coast.health==100,"actually accelerated immediately before window, before contact");
+            float last=coast.Z;coast.Step(0,0,false,false,false,.0167f);
+            Need(coast.Z>drift.Z&&(coast.Z-last)/.0167f>3.35f&&coast.health<100&&coast.legWound>0&&coast.bleeding>0,"released sprint input still crosses at actual running momentum and gets one genuine cut");
+            var walk=new Expedition{scares=false,silence=999,minutes=800,Open=true};Need(walk.EnableResidentialIdentity(),"actual separate normal walking layout");
+            var walkWindow=walk.ByKey(window.house.id).items.Find(f=>f.id==window.id);
+            walk.X=walk.CameraX=walkWindow.X;walk.Z=walk.CameraZ=walkWindow.Z-1.12f;walk.Refresh(true);walk.Travel(0);walk.Plant();walk.enemies.Clear();walk.Act(walkWindow,"Break");
+            for(int n=0;n<45&&walk.Z<walkWindow.Z+.42f;n++){walk.Step(.707107f,.707107f,false,false,false,.05f);walk.enemies.Clear();}
+            Need(walk.Z>walkWindow.Z+.35f&&walk.health==100&&walk.legWound==0&&walk.bleeding==0,"normal actual walking crossing stays under running momentum threshold and safe");
             float wounded=g.legWound,pausedAt=g.MealNow;float bleedAfterCut=g.bleeding;
             for(int n=0;n<30;n++){g.enemies.Clear();g.Step(0,0,false,false,false,.05f);}
             // The existing wound clock correctly increases untreated bleeding

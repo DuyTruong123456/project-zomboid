@@ -4214,7 +4214,11 @@ namespace Greywood
                         foreach(var rr in washerProp.moving.GetComponentsInChildren<MeshRenderer>())foreach(var mat in rr.sharedMaterials)
                             if(mat.name=="ResidenceWasherWindow")glazed=mat.renderQueue==(int)UnityEngine.Rendering.RenderQueue.Transparent&&Mathf.Abs(mat.GetColor("_BaseColor").a-.23f)<.001f;
                         Require(glazed,"actual fitted translucent washer glazing");
+                        Require(washerProp.model.GetComponentsInChildren<MeshFilter>(true).Any(m=>m.sharedMesh&&m.sharedMesh.triangles.Length/3==4908),"actual imported recessed rear detail and original fitted cabinet geometry");
                         yield return Capture("ResidenceHouseholdLaundryTrapped",.12f);
+                        var priorWasherCamera=view.transform.rotation;
+                        view.transform.rotation=Quaternion.Euler(35,washer.yaw+180,0);Present();yield return Capture("ResidenceHouseholdLaundryFront",.12f);
+                        view.transform.rotation=priorWasherCamera;Present();
                         int clothBefore=upgraded.bag.Count(Item.Cloth);float laundryStart=upgraded.MealNow;
                         upgraded.Act(washer,Expedition.SalvageWasherClothAction);
                         Require(washer.state.spent&&upgraded.bag.Count(Item.Cloth)==clothBefore+1&&upgraded.MealNow-laundryStart>=2.99f,
@@ -5517,8 +5521,15 @@ namespace Greywood
                 g.Act(w,"Break");Present();yield return Capture("FacadeWindowBroken",.12f);Require(w.state.broken&&!w.Solid&&!prop.model.gameObject.activeSelf&&rig.remnant!=null&&rig.remnant.root.gameObject.activeSelf&&!rig.remnant.root.GetComponent<Collider>(),"real broken frame visible and nonblocking");
                 var remnant=rig.remnant.root;
                 // Real Dale window 1902, as in the physical model regression.
-                g.Energy=1;float beforeGlassHealth=g.health;
-                for(int frame=0;frame<30&&g.Z<w.Z+.42f;frame++){g.Step(.707107f,.707107f,true,false,false,.05f);g.enemies.Clear();Present();yield return null;}
+                g.Energy=1;float beforeGlassHealth=g.health;g.Plant();g.enemies.Clear();
+                // Do not interleave manually advanced sprint frames with the
+                // normal Update's neutral keyboard frames: that can cross the
+                // aperture after momentum has already slowed below a run.
+                // Hold the actual virtual keyboard through the real crossing.
+                kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(Key.W,Key.D,Key.LeftShift));
+                yield return WaitObserved(()=>g.Z>w.Z+.42f,8,"actual held sprint crosses ordinary broken window");
+                InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+                Debug.Log("Actual Dale glass crossing z="+g.Z+" plane="+w.Z+" health="+g.health+" leg="+g.legWound+" bleeding="+g.bleeding);
                 Require(g.Z>w.Z+.35f&&g.health<beforeGlassHealth&&g.legWound>0&&g.bleeding>0,"actual accepted sprint through Dale window causes minor lower-body cut");
                 yield return Capture("FacadeWindowSprintCut",.12f);
                 g.Consume(Item.Bandage);
