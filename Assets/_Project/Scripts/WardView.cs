@@ -171,6 +171,22 @@ namespace Greywood
                             for(int i=0;i<mats.Length;i++)if(mats[i].name=="MedicalDisplay")c.clinicalDisplays.Add((renderer,i));
                         }
                     }
+                    if(MedicalCampusAppearance.TheatreTable(o))
+                    {
+                        // Actual theatre table and suspended broad examination
+                        // lens with mounting plate above cutaway head height.
+                        var suspended=Detail("MedicalOperatingLight",o.X-h.x+.22f,o.Z-h.z,2.11f,0,1.12f,.57f,.68f);
+                        foreach(var renderer in suspended.GetComponentsInChildren<Renderer>(true))
+                        {
+                            var mats=renderer.sharedMaterials;
+                            for(int index=0;index<mats.Length;index++)if(mats[index].name=="MedicalLampDiffuser")
+                            {
+                                var lamp=Bulb("Clinical theatre overhead light",suspended.position+Vector3.left*.22f+Vector3.down*.05f,Tint(0xcdeff0),5.6f,0);
+                                lamp.enabled=false;
+                                c.clinicalLamps.Add(new ClinicalLampRig{root=suspended,renderer=renderer,index=index,light=lamp,seed=0});
+                            }
+                        }
+                    }
                     if(o.kind==Fixture.Medicine)
                     {
                         // Abandoned empty outer case on the real cabinet top; its

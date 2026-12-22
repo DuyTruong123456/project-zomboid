@@ -14,7 +14,7 @@ namespace Greywood
         public float X=>x+state.x;
         public float Z=>z+state.z;
         public string label;
-        public string Title=>label??( kind==Fixture.Drop?Pack.Labels[state.item]:kind switch {
+        public string Title=>label??( MedicalCampusAppearance.TheatreTable(this)?"Operating table":MedicalCampusAppearance.TheatreCase(this)?"Surgical supply case":kind==Fixture.Drop?Pack.Labels[state.item]:kind switch {
             Fixture.InnerDoor=>"Room door",Fixture.Stairs=>house.above==null?"Go downstairs":"Go upstairs",Fixture.TV=>"Television",Fixture.Panel=>"Circuit breaker",Fixture.Medicine=>"Medicine cabinet",
             Fixture.Box=>"Supply crate",Fixture.Microwave=>"Microwave",Fixture.Note=>"Handwritten note",Fixture.FoodTin=>"Lunch tin",
             Fixture.Radio=>"Emergency radio",Fixture.Case=>"Suitcase",Fixture.Desk=>"Writing desk",Fixture.Tools=>"Toolbox",
@@ -29,6 +29,9 @@ namespace Greywood
             {
                 float w=kind switch {Fixture.Door or Fixture.InnerDoor=>2,Fixture.Window=>1.56f,Fixture.Sofa or Fixture.Bed=>2.1f,Fixture.Table=>1.16f,Fixture.Workbench or Fixture.Bath=>1.78f,Fixture.Chair=>.52f,_=>.88f};
                 float d=Passage?.16f:kind is Fixture.Bed or Fixture.Sofa?.93f:.65f;
+                // One genuine full-length surgery table replaces the small
+                // generic table; retain its ID, stock, interactions and place.
+                if(MedicalCampusAppearance.TheatreTable(this)){w=2f;d=.70f;}
                 return Math.Abs(yaw)==90?new Block(X,Z,d,w):new Block(X,Z,w,d);
             }
         }

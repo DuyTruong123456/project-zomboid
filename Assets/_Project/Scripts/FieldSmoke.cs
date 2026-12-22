@@ -900,7 +900,7 @@ namespace Greywood
                     Require(headwalls.Count==bedCount&&monitors.Count==bedCount&&c.clinicalDisplays.Count==bedCount,"actual bedside clinical assets and distinct display material slots");
                     foreach(var t in headwalls)Require(t.position.x<h.x-h.w+.35f&&t.GetComponentsInChildren<Collider>(true).Length==0&&t.position.y>h.Elevation+1.1f,"wall-mounted real service rail above collision height");
                     UpdateClinicalDisplays(c);Require(c.clinicalPower==h.Power,"actual original circuit controls standby");
-                    Require(c.clinicalLamps.Count==2,"actual distinct high wall-mounted clinical fixtures");
+                    Require(c.clinicalLamps.Count==(id==Parcel.WardFloor?3:2),"actual distinct high wall-mounted fixtures and theatre light");
                     foreach(var lamp in c.clinicalLamps)Require(lamp.root.position.y>h.Elevation+2.1f&&lamp.root.GetComponentsInChildren<Collider>(true).Length==0,"actual mounted linear luminaire with no collision");
 
                     var panel=h.Find(Fixture.Panel);bool wasOn=panel.state.on;
@@ -940,6 +940,13 @@ namespace Greywood
 
                     yield return Capture(id==Parcel.Mercy?"MercyEmergencyCubicle":"MercyICUCubicles",.18f);
                 }
+                var surgery=g.ByKey(Parcel.WardFloor);var table=surgery.Find(Fixture.Table);var medicalCase=surgery.Find(Fixture.Case);
+                Require(MedicalCampusAppearance.TheatreTable(table)&&MedicalCampusAppearance.TheatreCase(medicalCase)&&table.Bounds.w==2&&table.Bounds.d==.70f&&table.Solid&&medicalCase.state.stock==2,"actual full-sized surgery table and finite supply case on original IDs");
+                g.level=surgery.Level;g.X=g.CameraX=table.X+1.5f;g.Z=g.CameraZ=table.Z;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();Enter(g);zoom=5.15f;Present();yield return null;
+                Require(chunks.TryGetValue(Parcel.Mercy,out var theatre)&&theatre.parcel==surgery&&
+                    theatre.props.Exists(p=>p.o==table&&p.model.name=="MedicalOperatingTable.0")&&theatre.props.Exists(p=>p.o==medicalCase&&p.model.name=="medical_box.0")&&
+                    theatre.models.Exists(t=>t&&t.name.StartsWith("MedicalOperatingLight.")),"actual dedicated operating theatre with original interactions and elevated surgical fixture");
+                yield return Capture("MercyActualOperatingTheatre",.16f);
                 foreach(int site in new[]{50,51,52,53,54})
                 {
                     var h=g.ByKey(site);int count=h.items.Count;

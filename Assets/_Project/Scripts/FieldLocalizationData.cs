@@ -1272,6 +1272,8 @@ namespace Greywood
             ["Corner shop"]="Cửa hàng góc phố",
             ["Mercy hospital"]="Bệnh viện Mercy",
             ["Mercy Hospital"]="Bệnh viện Mercy",
+            ["Operating table"]="Bàn mổ",
+            ["Surgical supply case"]="Hộp vật tư phẫu thuật",
             ["West relay"]="Trạm tiếp sóng phía tây",
             ["Willow Academy"]="Học viện Willow",
             ["Blackridge Prison"]="Nhà tù Blackridge",

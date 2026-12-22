@@ -1,0 +1,138 @@
+{
+  "asset": "MedicalOperatingLight",
+  "units": "metres",
+  "dims": [
+    1.1200000047683716,
+    0.6800000071525574,
+    0.5699999928474426
+  ],
+  "minimum": [
+    -0.5600000023841858,
+    -0.3400000035762787,
+    0.0
+  ],
+  "maximum": [
+    0.5600000023841858,
+    0.3400000035762787,
+    0.5699999928474426
+  ],
+  "triangles": 1348,
+  "triangle_budget": 2500,
+  "materials": [
+    "MedicalControl",
+    "MedicalLampDiffuser",
+    "MedicalPlastic",
+    "MedicalSteel"
+  ],
+  "parts": [
+    {
+      "name": "Rounded light housing",
+      "triangles": 124,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Inset lens surround",
+      "triangles": 124,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Diffuse lens",
+      "triangles": 124,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed diffuser 0",
+      "triangles": 92,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed diffuser 1",
+      "triangles": 92,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed diffuser 2",
+      "triangles": 92,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed diffuser 3",
+      "triangles": 92,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed diffuser 4",
+      "triangles": 92,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed diffuser 5",
+      "triangles": 92,
+      "materials": [
+        "MedicalLampDiffuser"
+      ]
+    },
+    {
+      "name": "Retaining handle -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Retaining handle 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Light head spindle",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Pendant arm",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Secondary arm",
+      "triangles": 60,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Ceiling plate",
+      "triangles": 124,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "b3aa3e7ba59b6575d8fef7f5777a4b544679877386c61b0fc310126a0c45b44f",
+  "fbx_bytes": 34140
+}

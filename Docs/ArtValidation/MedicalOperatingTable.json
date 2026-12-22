@@ -1,0 +1,244 @@
+{
+  "asset": "MedicalOperatingTable",
+  "units": "metres",
+  "dims": [
+    1.949999988079071,
+    0.6459999680519104,
+    0.8140000113865009
+  ],
+  "minimum": [
+    -0.9799999594688416,
+    -0.3229999840259552,
+    -8.960834851912125e-10
+  ],
+  "maximum": [
+    0.9700000286102295,
+    0.3229999840259552,
+    0.8140000104904175
+  ],
+  "triangles": 2760,
+  "triangle_budget": 4000,
+  "materials": [
+    "MedicalControl",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalVinyl"
+  ],
+  "parts": [
+    {
+      "name": "Central base",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Wheel -0.43 -0.19",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Wheel -0.43 0.19",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Wheel 0.43 -0.19",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Wheel 0.43 0.19",
+      "triangles": 60,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Stabilizer plate -1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Stabilizer plate 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Central lift column",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Lift bellows 0",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lift bellows 1",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lift bellows 2",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lift bellows 3",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lift bellows 4",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lift bellows 5",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Articulation carriage",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Support section -0.77",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Sanitizable pad -0.77",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Support section -0.27",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Sanitizable pad -0.27",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Support section 0.25",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Sanitizable pad 0.25",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Support section 0.72",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Sanitizable pad 0.72",
+      "triangles": 108,
+      "materials": [
+        "MedicalVinyl"
+      ]
+    },
+    {
+      "name": "Accessory rail -1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rail mount -1 -0.75",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rail mount -1 0.72",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Accessory rail 1",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rail mount 1 -0.75",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Rail mount 1 0.72",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Foot control housing",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "4932ffc3bb8202be19c71b00777592905e995f470bb9b37dbe37c88bd63093f1",
+  "fbx_bytes": 63068
+}

@@ -12,7 +12,9 @@ for path in sorted(source.glob("*.fbx")):
  if s.world is None:s.world=b.data.worlds.new("Neutral studio")
  s.world.color=(.23,.23,.23);s.render.resolution_x=1000;s.render.resolution_y=760;s.render.resolution_percentage=100
  b.ops.object.camera_add();cam=b.context.object;s.camera=cam;cam.data.type="ORTHO";cam.data.ortho_scale=extent*1.7
- for name,offset in [("isometric",Vector((1.1,-1.7,1.9))),("top",Vector((0,0,2.5)))]:
+ views=[("isometric",Vector((1.1,-1.7,1.9))),("top",Vector((0,0,2.5)))]
+ if path.stem=="MedicalOperatingLight":views.append(("underside",Vector((.5,-1.4,-1.8))))
+ for name,offset in views:
   cam.location=center+offset*extent;cam.rotation_euler=(center-cam.location).to_track_quat("-Z","Y").to_euler()
   cam.data.ortho_scale=extent*(1.7 if name=="isometric" else 1.55)
   s.render.filepath=str(out/(path.stem+"-"+name+".png"));b.ops.render.render(write_still=True)

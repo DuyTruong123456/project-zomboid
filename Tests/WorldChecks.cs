@@ -135,6 +135,11 @@ public static class WorldChecks
         }
         Check(!MedicalCampusAppearance.Clinical(Parcel.Police)&&!MedicalCampusAppearance.Clinical(163)&&!MedicalCampusAppearance.Clinical(66)&&!MedicalCampusAppearance.Clinical(54),"medical campus kit never relabels unrelated residences, airfield or warehouse");
         Console.WriteLine("Mercy campus: six authentic existing pavilion roles, five real patient beds on four clinical floors, explicit nonclinical exclusions");
+        var operating=g.ByKey(Parcel.WardFloor).Find(Fixture.Table);var supply=g.ByKey(Parcel.WardFloor).Find(Fixture.Case);
+        Check(MedicalCampusAppearance.TheatreTable(operating)&&operating.Bounds.w==2&&operating.Bounds.d==.70f&&operating.Solid&&
+            operating.Title=="Operating table"&&MedicalCampusAppearance.TheatreCase(supply)&&supply.state.stock==2,"actual enlarged surgery table and unchanged finite case stock");
+        Check(!MedicalCampusAppearance.TheatreTable(g.shelter.Find(Fixture.Table)),"no global table size changes");
+
 
     }
     static void PoliceInteriors()

@@ -151,6 +151,10 @@ namespace Greywood
     public static class MedicalCampusAppearance
     {
         public const int Dispensary=50,WestClinic=51,Pharmacy=52,EmergencyWard=53,MedicalStores=54;
+        public const int OperatingTable=Parcel.WardFloor*100+7,SurgicalCase=Parcel.WardFloor*100+8;
+        public static bool TheatreTable(Fitting f)=>f?.house?.id==Parcel.WardFloor&&f.id==OperatingTable&&f.kind==Fixture.Table;
+        public static bool TheatreCase(Fitting f)=>f?.house?.id==Parcel.WardFloor&&f.id==SurgicalCase&&f.kind==Fixture.Case;
+
         public static bool Clinical(int id)=>id is Parcel.Mercy or Parcel.WardFloor or Dispensary or WestClinic or Pharmacy or EmergencyWard;
         public static bool PatientBay(int id)=>id is Parcel.Mercy or Parcel.WardFloor or WestClinic or EmergencyWard;
         public static bool StaffFinish(int id)=>id is Dispensary or Pharmacy;

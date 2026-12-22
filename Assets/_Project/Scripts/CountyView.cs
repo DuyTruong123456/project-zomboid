@@ -407,7 +407,9 @@ namespace Greywood
                 medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
                 medical&&o.kind==Fixture.Desk?"MedicalReceptionDesk":
                 medical&&o.kind==Fixture.Chair?"MedicalWaitingChair":
-                medical&&o.kind==Fixture.Sink?"MedicalWashBasin":Model(o.kind);
+                medical&&o.kind==Fixture.Sink?"MedicalWashBasin":
+                MedicalCampusAppearance.TheatreTable(o)?"MedicalOperatingTable":
+                MedicalCampusAppearance.TheatreCase(o)?"medical_box":Model(o.kind);
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw)};
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(name is "Cupboard" or "Chiller" or "Range" or "Micro" or "Armoire" or "MedicalCabinet") p.moving=Rent(name+"Door",Vector3.zero);
