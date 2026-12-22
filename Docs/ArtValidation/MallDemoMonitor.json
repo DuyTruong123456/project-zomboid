@@ -1,0 +1,67 @@
+{
+  "asset": "MallDemoMonitor",
+  "units": "metres",
+  "dims": [
+    0.49000000953674316,
+    0.2199999988079071,
+    0.48649999499320984
+  ],
+  "minimum": [
+    -0.24500000476837158,
+    -0.10999999940395355,
+    0.0
+  ],
+  "maximum": [
+    0.24500000476837158,
+    0.10999999940395355,
+    0.48649999499320984
+  ],
+  "triangles": 540,
+  "triangle_budget": 950,
+  "materials": [
+    "MallDark",
+    "MallScreen",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Stable display stand foot",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Monitor neck",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Terminal monitor shell",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Dark recessed bezel",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Blank standby panel",
+      "triangles": 108,
+      "materials": [
+        "MallScreen"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "d392ae5bf89d823da26186270464561db1b747975db5268157f27e9039a83b1f",
+  "fbx_bytes": 26588
+}

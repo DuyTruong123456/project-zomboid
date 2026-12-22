@@ -16,6 +16,8 @@ namespace Greywood
             public Renderer stageScreen;
             public readonly List<(Renderer renderer,int index)> cinemaMarquee=new();
             public bool? cinemaMarqueeOn;
+            public readonly List<(Renderer renderer,int index,bool light)> mallDisplays=new();
+            public bool? mallDisplayPower;
             public TextMesh airportBoardText;public Renderer airportBoardScreen;public int airportBoardSlot;public bool? airportBoardPower;
             public Light rainLamp,watchLamp,railLamp;
             public Transform railLens;
@@ -131,6 +133,7 @@ namespace Greywood
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             foreach(var binding in c.clinicalDisplays)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
             foreach(var binding in c.cinemaMarquee)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
+            foreach(var binding in c.mallDisplays)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
             if(c.airportBoardScreen)c.airportBoardScreen.SetPropertyBlock(null,c.airportBoardSlot);
             foreach(var lamp in c.clinicalLamps)
             {
@@ -733,7 +736,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
-                UpdateAirportBoard(c,inside);UpdateCinemaMarquee(c);UpdateClinicalDisplays(c);UpdateClinicalLighting(c,inside);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
+                UpdateAirportBoard(c,inside);UpdateCinemaMarquee(c);UpdateMallDisplays(c);UpdateClinicalDisplays(c);UpdateClinicalLighting(c,inside);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
                 foreach(var p in c.props)
                 {
                     var o=p.o;

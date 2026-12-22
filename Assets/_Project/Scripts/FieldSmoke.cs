@@ -7217,6 +7217,17 @@ namespace Greywood
                     }
                     if(MallAppearance.Supports(parcel))
                     {
+                        Require(chunk.models.FindAll(t=>t.name.StartsWith("MallDisplayPanel.")).Count==4&&chunk.mallDisplays.Count>=4&&
+                            chunk.models.Exists(t=>t.name.StartsWith("MallDisplayBust")),"actual framed original retail displays and distinct featureless clothing forms");
+                        if(parcel.below==null)
+                        {
+                            Require(chunk.models.Exists(t=>t.name.StartsWith("MallDemoMonitor.")),"actual electronics demonstration monitors");
+                            var breaker=parcel.Find(Fixture.Panel);bool prior=breaker.state.on;
+                            breaker.state.on=false;UpdateMallDisplays(chunk);Require(chunk.mallDisplayPower==false,"actual power outage darkens display and strip light");
+                            breaker.state.on=true;UpdateMallDisplays(chunk);Require(chunk.mallDisplayPower==parcel.Power,"actual circuit controls display standby");
+                            breaker.state.on=prior;UpdateMallDisplays(chunk);
+                        }
+
                         if(parcel.below==null)
                             Require(chunk.props.FindAll(p=>MallAppearance.Electronics(p.o)).Count==4&&chunk.props.FindAll(p=>MallAppearance.Electronics(p.o)).TrueForAll(p=>p.model.name=="MallElectronicsCounter.0"&&p.moving.name=="DrawerMallElectronics.0")&&
                                 chunk.props.FindAll(p=>MallAppearance.Outfitters(p.o)).Count==4&&chunk.props.FindAll(p=>MallAppearance.Outfitters(p.o)).TrueForAll(p=>p.model.name=="MallOutfittersCabinet.0"&&p.moving.name=="MallOutfittersDoor.0"),"actual distinct eight existing retail fixtures");

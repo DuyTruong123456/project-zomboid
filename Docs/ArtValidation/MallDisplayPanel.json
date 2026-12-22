@@ -1,0 +1,96 @@
+{
+  "asset": "MallDisplayPanel",
+  "units": "metres",
+  "dims": [
+    3.4700000286102295,
+    0.38999998569488525,
+    2.000999927520752
+  ],
+  "minimum": [
+    -1.7350000143051147,
+    -0.19499999284744263,
+    0.0
+  ],
+  "maximum": [
+    1.7350000143051147,
+    0.19499999284744263,
+    2.000999927520752
+  ],
+  "triangles": 972,
+  "triangle_budget": 1300,
+  "materials": [
+    "MallDark",
+    "MallDisplayLight",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Recessed display dark backdrop",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Vertical brushed metal frame",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Vertical brushed metal frame.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Top display fascia",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Lower display platform",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Platform kick plate",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Fitted display shelf surface",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Blank strip light housing",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Actual display strip diffuser",
+      "triangles": 108,
+      "materials": [
+        "MallDisplayLight"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "7d6e09d4bb347b550e61c3a3c6d4d057c0ed2fead6a021a2f031e36b9d8b3583",
+  "fbx_bytes": 35372
+}

@@ -1,0 +1,90 @@
+{
+  "asset": "MallDisplayBustOchre",
+  "units": "metres",
+  "dims": [
+    0.5270000398159027,
+    0.27000001072883606,
+    1.2705000638961792
+  ],
+  "minimum": [
+    -0.26350003480911255,
+    -0.13500000536441803,
+    0.0
+  ],
+  "maximum": [
+    0.26350000500679016,
+    0.13500000536441803,
+    1.2705000638961792
+  ],
+  "triangles": 2020,
+  "triangle_budget": 3000,
+  "materials": [
+    "MallDark",
+    "MallFabricMoss",
+    "MallFabricOchre",
+    "MallForm",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Molded clothed torso",
+      "triangles": 316,
+      "materials": [
+        "MallFabricOchre"
+      ]
+    },
+    {
+      "name": "Rounded sleeve cap",
+      "triangles": 440,
+      "materials": [
+        "MallFabricOchre"
+      ]
+    },
+    {
+      "name": "Rounded sleeve cap.001",
+      "triangles": 440,
+      "materials": [
+        "MallFabricOchre"
+      ]
+    },
+    {
+      "name": "Featureless neck",
+      "triangles": 60,
+      "materials": [
+        "MallForm"
+      ]
+    },
+    {
+      "name": "Featureless oval display head",
+      "triangles": 440,
+      "materials": [
+        "MallForm"
+      ]
+    },
+    {
+      "name": "Display stand base",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Display stand upright",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Fitted lower pocket detail",
+      "triangles": 108,
+      "materials": [
+        "MallFabricMoss"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "d623ff79a17d7a9aea302aafaa29111d3b07a3c5b7b8ef1f9092d20d6e3742a6",
+  "fbx_bytes": 60524
+}

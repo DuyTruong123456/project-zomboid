@@ -15,6 +15,10 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("MallDisplayPanel",3.4700f,2.0010f,0.3900f)]
+    [TestCase("MallDemoMonitor",0.4900f,0.4865f,0.2200f)]
+    [TestCase("MallDisplayBustOchre",0.5270f,1.2705f,0.2700f)]
+    [TestCase("MallDisplayBustMoss",0.5270f,1.2705f,0.2700f)]
     [TestCase("MallElectronicsCounter",0.8760f,0.8760f,0.6420f)]
     [TestCase("DrawerMallElectronics",0.7900f,0.2220f,0.4785f)]
     [TestCase("MallOutfittersCabinet",0.8750f,1.8205f,0.6350f)]

@@ -135,6 +135,11 @@ namespace Greywood
                     gloss=variant is 1 or 2 or 3 or 8?.23f:.10f;
                     metal=variant is 1 or 2 or 3 or 8?.11f:0;
                     break;
+                case "MallScreen":map=null;color=0x354b4d;gloss=.54f;glow=new Color(.035f,.09f,.09f);break;
+                case "MallDisplayLight":map=null;color=0x8c8065;gloss=.28f;glow=new Color(.18f,.13f,.065f);break;
+                case "MallForm":map=null;color=0xb4aa93;gloss=.19f;break;
+                case "MallFabricOchre":map=null;color=0x98633c;gloss=.08f;break;
+                case "MallFabricMoss":map=null;color=0x657a5b;gloss=.08f;break;
                 case "MallLaminate":map=null;color=0x617f7d;gloss=.34f;break;
                 case "MallSteel":map=null;color=0x858e89;gloss=.44f;metal=.55f;break;
                 case "MallDark":map=null;color=0x29383a;gloss=.19f;break;

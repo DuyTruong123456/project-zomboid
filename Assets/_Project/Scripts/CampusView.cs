@@ -152,6 +152,20 @@ namespace Greywood
                     c.indoor.Add(Structure(root,new Vector3(side*(h.w-1),.91f,divider-.14f),new Vector3(1.35f,.12f,.09f),0xd69942));
             }
         }
+        void UpdateMallDisplays(Chunk c)
+        {
+            if(c.mallDisplays.Count==0||c.mallDisplayPower==c.parcel.Power)return;
+            bool live=c.parcel.Power;c.mallDisplayPower=live;
+            var block=new MaterialPropertyBlock();
+            foreach(var binding in c.mallDisplays)
+            {
+                if(!binding.renderer)continue;
+                binding.renderer.GetPropertyBlock(block,binding.index);
+                block.SetColor("_BaseColor",live?Tint(binding.light?0xc8b78a:0x5f8081):Tint(binding.light?0x6e6b57:0x26393a));
+                block.SetColor("_EmissionColor",live?(binding.light?new Color(.18f,.13f,.065f):new Color(.035f,.09f,.09f)):Color.black);
+                binding.renderer.SetPropertyBlock(block,binding.index);block.Clear();
+            }
+        }
         void CampusDesign(Chunk c)
         {
             var h=c.parcel;
@@ -206,18 +220,30 @@ namespace Greywood
                     if(jail)for(int j=-3;j<=3;j++)Block(a+j*.29f,.15f,border-.17f,.13f,.27f,.015f,bright).localRotation=Quaternion.Euler(0,0,-34);
                     if(!school && !jail)
                     {
-                        Block(a,1.18f,border-.146f,3.47f,1.94f,.095f,0x142c34);
-                        Block(a,2.09f,border-.22f,3.42f,.042f,.14f,0xffddaa,true);
-                        for(int j=-2;j<=2;j++)
+                        // Real static storefront component inside the old
+                        // decorative bounds, not extra collision or inventory.
+                        Transform Display(string model,float at,float y,float z)
                         {
-                            float b=a+j*.61f;
-                            Block(b,.49f,border-.32f,.56f,.54f,.4f,accent);
-                            if(side<0)Block(b,1.08f,border-.36f,.42f,.39f,.09f,j%2==0?0x498995:0x914e40,true);
-                            else
+                            var t=Rent(model,root.position+new Vector3(at,y,z),180);
+                            c.models.Add(t);c.indoor.Add(t);
+                            foreach(var renderer in t.GetComponentsInChildren<Renderer>(true))
                             {
-                                Block(b,1.16f,border-.36f,.37f,.63f,.21f,j%2==0?0xb47147:0xa69b7e);
-                                Block(b,1.61f,border-.36f,.2f,.22f,.19f,0xe5d7bd);
+                                var mats=renderer.sharedMaterials;
+                                for(int index=0;index<mats.Length;index++)
+                                {
+                                    if(mats[index].name=="MallScreen")c.mallDisplays.Add((renderer,index,false));
+                                    else if(mats[index].name=="MallDisplayLight")c.mallDisplays.Add((renderer,index,true));
+                                }
                             }
+                            return t;
+                        }
+                        Display("MallDisplayPanel",a,0,border-.29f);
+                        int displayCount=economy?2:3;
+                        for(int j=0;j<displayCount;j++)
+                        {
+                            float b=a+(j-(displayCount-1)*.5f)*.91f;
+                            if(!upper&&side<0)Display("MallDemoMonitor",b,.536f,border-.34f);
+                            else if(side>0)Display((j+k+side)%2==0?"MallDisplayBustOchre":"MallDisplayBustMoss",b,.536f,border-.34f);
                         }
                     }
                 }
