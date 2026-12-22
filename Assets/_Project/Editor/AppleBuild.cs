@@ -9,6 +9,7 @@ public static class AppleBuild
     static void Export(bool simulator)
     {
         MacBuild.Test();
+        PlayerSettings.productName="Greywood Silent County";
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS,"com.greywood.afterthefall");
         GameIcon.Apply(NamedBuildTarget.iOS);
         PlayerSettings.defaultInterfaceOrientation=UIOrientation.LandscapeLeft;
