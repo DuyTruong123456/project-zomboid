@@ -162,7 +162,7 @@ namespace Greywood
                 GraphicsFence fence=default;bool created=false;
                 try
                 {
-                    fence=Graphics.CreateGraphicsFence(GraphicsFenceType.AsyncQueueSynchronisation,SynchronisationStageFlags.AllGPUOperations);
+                    fence=Graphics.CreateGraphicsFence(GraphicsFenceType.CPUSynchronisation,SynchronisationStageFlags.AllGPUOperations);
                     created=true;
                 }
                 catch(System.Exception e){Debug.LogWarning("Greywood graphics fence "+phase+": "+e.Message);}
