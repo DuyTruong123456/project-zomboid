@@ -28,9 +28,12 @@ public sealed class InfectedWearSceneTests
             else
             {
                 Assert.NotNull(headwear);Assert.AreEqual("head",headwear.transform.parent.name);Assert.IsNull(headwear.GetComponent<Collider>());
-                var mesh=headwear.sharedMesh;var bounds=headwear.GetComponent<Renderer>().bounds;
+                var mesh=headwear.sharedMesh;var vertices=mesh.vertices;
+                // Renderer.bounds is the transformed local AABB, not the actual geometry.
+                var bounds=new Bounds(headwear.transform.TransformPoint(vertices[0]),Vector3.zero);
+                foreach(var vertex in vertices)bounds.Encapsulate(headwear.transform.TransformPoint(vertex));
                 Assert.That(mesh.vertexCount,Is.InRange(60,161));Assert.AreEqual(2,mesh.subMeshCount);
-                Assert.That(bounds.size.x,Is.InRange(.16f,.40f));Assert.That(bounds.size.y,Is.InRange(.04f,.23f));Assert.That(bounds.size.z,Is.InRange(.17f,.48f));
+                Assert.That(bounds.size.x,Is.InRange(.16f,.40f),style.ToString());Assert.That(bounds.size.y,Is.InRange(.04f,.23f),style.ToString());Assert.That(bounds.size.z,Is.InRange(.17f,.48f),style.ToString());
                 Assert.That(bounds.center.y-headwear.transform.parent.position.y,Is.InRange(.015f,.40f));
             }
             type.GetMethod("Release").Invoke(actor,null);yield return null;Assert.True(root==null);

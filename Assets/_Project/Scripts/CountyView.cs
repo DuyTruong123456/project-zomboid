@@ -284,7 +284,7 @@ namespace Greywood
             if(h.below!=null)
             {
                 foreach(var o in h.items)if(o.kind!=Fixture.Stairs)c.props.Add(MakeProp(o));
-                DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);return c;
+                DressApocalypse(c);DressFixtureWear(c);DressPassageCondition(c);DressFortInteriors(c);return c;
             }
             int firstTrim=c.models.Count;
             Add("Jamb",h.x,h.z-h.d);

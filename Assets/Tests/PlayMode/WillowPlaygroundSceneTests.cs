@@ -27,7 +27,7 @@ public sealed class WillowPlaygroundSceneTests
                 var fitting=(Fitting)F(raw,"o");var dressing=(Transform)F(raw,"schoolDressing");
                 var specs=SchoolPersonalDressing.Plan(fitting);Assert.AreEqual(stock[fitting.id],fitting.state.stock);
                 if(specs.Length==0){Assert.IsTrue(dressing==null);continue;}
-                Assert.NotNull(dressing);Assert.AreSame(F(raw,"model"),dressing.parent);Assert.AreEqual(specs.Length,dressing.childCount);
+                Assert.NotNull(dressing,$"actual school {h.id} fixture {fitting.id}");Assert.AreSame(F(raw,"model"),dressing.parent);Assert.AreEqual(specs.Length,dressing.childCount);
                 Assert.Zero(dressing.GetComponentsInChildren<Collider>(true).Length);
                 foreach(Transform item in dressing)
                 {
