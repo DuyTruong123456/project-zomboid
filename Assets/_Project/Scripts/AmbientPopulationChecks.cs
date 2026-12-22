@@ -12,6 +12,35 @@ namespace Greywood
             g.Refresh(true);g.Travel(0);g.Plant();
         }
         public static int DistrictCount(Expedition g,int d)=>g.enemies.FindAll(e=>e.id>=1000+d*20&&e.id<1020+d*20).Count;
+        // Camera audit uses existing spawned actors and unchanged authored terrain.
+        // Find an actual standing point with a dense group within view; no actor
+        // is relocated or created for the screenshot.
+        public static int CrowdView(Expedition g,int district)
+        {
+            var group=g.enemies.FindAll(e=>e.level==0&&e.hp>0&&County.Zone(e.x,e.z)==district);
+            var ordered=new List<(float x,float z,int count)>();
+            foreach(var e in group)
+            {
+                if(!Expedition.SupplementalIdentity(e.id))continue;
+                for(int i=0;i<8;i++)
+                {
+                    double a=i*Math.PI/4;float x=e.x+3.0f*(float)Math.Cos(a),z=e.z+3.0f*(float)Math.Sin(a);
+                    if(County.Zone(x,z)!=district)continue;
+                    int n=group.FindAll(q=>Expedition.Distance(x,z,q.x,q.z)<8.5f).Count;
+                    if(n>=3)ordered.Add((x,z,n));
+                }
+            }
+            ordered.Sort((a,b)=>b.count.CompareTo(a.count));
+            foreach(var v in ordered)
+            {
+                g.X=g.CameraX=v.x;g.Z=g.CameraZ=v.z;g.Refresh(true);
+                if(!g.Clear(v.x,v.z,v.x,v.z,movement:true,padding:.25f)||g.PondWet(v.x,v.z)||g.inside!=null)continue;
+                int visible=group.FindAll(e=>Expedition.Distance(v.x,v.z,e.x,e.z)<8.5f&&g.Clear(v.x,v.z,e.x,e.z)).Count;
+                if(visible<3)continue;
+                g.Travel(0);g.Plant();return visible;
+            }
+            return 0;
+        }
         public static Expedition Distant(AmbientPopulation population,out int source,int code=0)
         {
             var g=new Expedition{ambientPopulation=population,roamingLayoutCode=code,scares=true,silence=999,minutes=740};g.enemies.Clear();
@@ -128,6 +157,13 @@ namespace Greywood
                 Need(g.enemies.Count==g.ConfiguredExpandedPopulation,"actual total triple "+mode+" "+g.enemies.Count+"/"+g.ConfiguredExpandedPopulation);
                 Need(crawlers>=10,"actual visibly increased crawler count");
                 Need(landmarkCrowds>=12,"actual crowded approaches to landmarks: "+landmarkCrowds);
+                if(mode==AmbientPopulation.Crowded)
+                {
+                    int existing=g.enemies.Count;
+                    int visible=CrowdView(g,2);
+                    Need(visible>=3&&g.enemies.Count==existing,"real dense crowd viewpoint without altering actors");
+                    Console.WriteLine("Crowded actual viewpoint: "+visible+" visible existing ground-level actors within 8.5m");
+                }
                 int total=g.enemies.Count;for(int d=0;d<9;d++){Discover(g,d);g.PopulateSupplementalDistrict(d);}
                 Need(g.enemies.Count==total,"visited supplemental actors do not duplicate");
                 Console.WriteLine("Expanded "+mode+": "+total+" ambient infected, "+crawlers+" supplemental crawlers, "+landmarkCrowds+" near actual landmarks");

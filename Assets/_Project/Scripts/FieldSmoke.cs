@@ -2904,6 +2904,11 @@ namespace Greywood
                 int actors=g.enemies.Count;AmbientPopulationChecks.Discover(g,4);AmbientPopulationChecks.Discover(g,2);
                 Require(AmbientPopulationChecks.DistrictCount(g,2)==12&&g.SupplementalCount(2)==24&&g.enemies.Count==actors,"actual revisit never duplicates reserve");
                 Present();yield return Capture("CrowdedCountyActualVisit",.12f);
+                int populationBeforeView=g.enemies.Count;
+                int crowdVisible=AmbientPopulationChecks.CrowdView(g,2);
+                Require(crowdVisible>=3&&g.enemies.Count==populationBeforeView,"actual crowded view of already spawned actors");
+                zoom=10;Present();yield return Capture("CrowdedCountyRealGroup",.12f);
+                Debug.Log("Actual crowded group viewpoint: "+crowdVisible+" existing visible ground-level actors");
                 string path=Path.Combine(output,"ambient-population-smoke-save.json");
                 try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.ExpandedPopulation&&copy.PopulationPreset==AmbientPopulation.Crowded&&AmbientPopulationChecks.DistrictCount(copy,2)==12&&copy.SupplementalCount(2)==24&&copy.DistrictReserveRemaining(2)==0,"actual population and spent reserve save");}finally{if(File.Exists(path))File.Delete(path);}
                 var sparse=AmbientPopulationChecks.Start(AmbientPopulation.Sparse);AmbientPopulationChecks.Discover(sparse,2);Require(AmbientPopulationChecks.DistrictCount(sparse,2)==7,"actual sparse configured district");AmbientPopulationChecks.Run();AmbientPopulationChecks.ExpandedRenewal();
@@ -4856,7 +4861,15 @@ namespace Greywood
                     var site=g.ByKey(Parcel.Mercy);g.X=g.CameraX=site.x;g.Z=g.CameraZ=site.z-site.d-3;g.Refresh(true);g.Travel(0);Enter(g);zoom=8.2f;
                     yield return Measure("FittedRoleRenderSample_"+id);
                 }
-                Debug.Log("Streaming performance smoke PASS: actual hospital, rainy woodland and fitted-role render-frame measurements; no hardware-dependent pass threshold");inRun=false;RequestOrderlyExit();yield break;
+                // Keep the four original comparative samples unchanged and
+                // add a real expanded-world sample rather than benchmarking
+                // only legacy populations.
+                g=new Expedition{ambientPopulation=AmbientPopulation.Crowded,scares=false,silence=999,minutes=800};
+                g.EnablePopulationRenewal();AmbientPopulationChecks.Discover(g,2);g.PopulateSupplementalDistrict(2);
+                int visibleCrowd=AmbientPopulationChecks.CrowdView(g,2);
+                Require(visibleCrowd>=3&&g.ConfiguredExpandedPopulation==210,"actual crowded populated scene for render measure");
+                Enter(g);zoom=10;yield return Measure("CrowdedPopulationRenderSample");
+                Debug.Log("Streaming performance smoke PASS: actual hospital, rainy woodland, fitted-role and expanded crowd render-frame measurements; no hardware-dependent pass threshold");inRun=false;RequestOrderlyExit();yield break;
             }
             if(specializationsSmoke)
             {
