@@ -296,7 +296,7 @@ namespace Greywood
         }
         void RegionalClock(float minutesPassed,bool skipping=false)
         {
-            if(!scares || minutesPassed<=0)return;
+            if(BabyMode||!scares || minutesPassed<=0)return;
             double end=day*1440d+minutes+clockResidual;
             double cursor=end-minutesPassed;
             if(regionalPulse<0)regionalPulse=(int)Math.Floor(cursor/20);

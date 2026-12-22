@@ -7,6 +7,19 @@ public static class Runner
     public static void Main()
     {
         Checks.Run();
+        var baby=new Expedition{difficulty=Expedition.BabyDifficulty,scares=true,minutes=720,silence=999};
+        if(!baby.ChooseOrigin(SurvivorOrigin.RailTechnician)||!baby.ChooseStartChallenge(StartChallenge.ExhaustedArrival)||baby.hunger!=0||baby.thirst!=0)throw new Exception("Baby starting needs");
+        baby.X=baby.CameraX=6.2f;baby.Z=baby.CameraZ=8.2f;baby.Refresh(true);baby.Travel(0);baby.Plant();
+        var idleBabyEnemy=new Infected(50198,baby.X+.85f,baby.Z){intent=Intent.Hunt,wind=.01f,memory=8};
+        var remoteBabyEnemy=new Infected(1000,-57,-60){intent=Intent.Roam};
+        baby.enemies.Add(idleBabyEnemy);baby.enemies.Add(remoteBabyEnemy);
+        float bx=idleBabyEnemy.x,bz=idleBabyEnemy.z,remoteX=remoteBabyEnemy.x,remoteZ=remoteBabyEnemy.z,bh=baby.health;
+        baby.Noise(baby.X,baby.Z,30,"door");
+        for(int i=0;i<80;i++)baby.Step(0,0,false,false,false,.05f);
+        baby.Advance(360);
+        if(idleBabyEnemy.x!=bx||idleBabyEnemy.z!=bz||remoteBabyEnemy.x!=remoteX||remoteBabyEnemy.z!=remoteZ||idleBabyEnemy.intent!=Intent.Idle||baby.health!=bh||baby.hunger!=0||baby.thirst!=0)throw new Exception("Baby stationary threats and unchanged needs");
+        for(int d=0;d<4;d++){var normal=new Expedition{difficulty=d,scares=false,minutes=720};float h=normal.hunger,t=normal.thirst;normal.Advance(60);if(normal.BabyMode||normal.hunger<=h||normal.thirst<=t)throw new Exception("Old difficulty behavior changed");}
+        Console.WriteLine("Baby difficulty checks passed: stationary real local and offscreen enemies, no hunger/thirst, legacy modes unaffected.");
         ColdChainReportChecks.Run();GardenDroughtChecks.Run();MorganLunchChecks.Run();MaraFollowChecks.Run();IrisExitChecks.Run();CalderMillChecks.Run();EliWeatherChecks.Run();NoaWinterChecks.Run();AlderPaperMapChecks.Run();InezRouteChecks.Run();CalderStationChecks.Run();NoaWaystationChecks.Run();IrisDeliveryChecks.Run();MorganRefugeChecks.Run();EliBackupShiftChecks.Run();StoryMissionChecks.Run();StaggeredFeederChecks.Run();ResidentialMainsChecks.Run();PalisadeBracingChecks.Run();CraftingLedgerChecks.Run();PlayerStressChecks.Run();FortAshfallChecks.Run();MarcusWatchChecks.Run();IrisAuditChecks.Run();LinhGardenChecks.Run();RegentVigilChecks.Run();PrisonReviewChecks.Run();PondSurveyChecks.Run();ResponseEngineChecks.Run();ReadingCornerChecks.Run();RecoveryEpilogueChecks.Run();FlightReliefChecks.Run();CommunityAidChecks.Run();TriageAppealChecks.Run();AutoReliefChecks.Run();MealFreshnessChecks.Run();RaidRecoveryChecks.Run();CourierMissionChecks.Run();CharacterStoryChecks.Run();SkillPointChecks.Run();
         MotorChecks.Run();WorldChecks.Run();ReedwaterChecks.Run();FieldBehaviorChecks.Run();FieldLeadChecks.Run();DistractionChecks.Run();RainbreakChecks.Run(); CompanionTacticsChecks.Run();CompanionFormationChecks.Run(); WeatherExposureChecks.Run(); ColdRoomChecks.Run(); ExposureStrainChecks.Run();GarmentConditionChecks.Run(); CrewSalvageChecks.Run(); CrowChecks.Run(); WoundChecks.Run(); WoundRegionChecks.Run(); BloodTraceChecks.CombatImpactEvents(); NapChecks.Run();SleepQualityChecks.Run();MoodChatChecks.Run(); ScavengedHomesChecks.Run(); SecurityAlarmChecks.Run(); ForestGoodsChecks.Run(); UrbanInfectedChecks.Run(); FoxgloveChecks.Run(); PlayerSkillsChecks.Run(); ResidentGrowthChecks.Run(); RailYardChecks.Run(); FishingChecks.Run();OrchardTradeChecks.Run();FieldCampChecks.Run();MerchantBehaviorChecks.Run();InfectedGazeChecks.Run();TrailGuideChecks.Run();NightProcessionChecks.Run();NightWatchChecks.Run();OrchardFruitChecks.Run();MorningMistChecks.Run();NightShadeChecks.Run();MireCrawlerChecks.Run();CompanionNeedsChecks.Run();ResidentRelationshipChecks.Run();CampusChecks.Run();
         SettlementChecks.Outposts();SettlementChecks.Workers();SettlementChecks.Run(); Console.WriteLine("Settlement loop passed");

@@ -164,7 +164,7 @@ namespace Greywood
             // Long translated localities and new weather cues need dedicated
             // readable rows rather than truncating the final condition label.
             Text(cx+12,21,box-24,location,14,Green,19,localize:false);
-            Text(cx+12,40,box-24,conditions,13,Green,17,localize:false);
+            Text(cx+12,40,box-24,conditions+(game.BabyMode?" • "+Tr("Baby"):""),13,Green,17,localize:false);
             Text(cx+12,57,box-24,(game.HasCustomPin?game.Objective:Message(game.Objective))+Bearing(),18,Gold,localize:!game.HasCustomPin);
             if(!context && !prefs.compact)Minimap();
             if(Mobile && !context)
