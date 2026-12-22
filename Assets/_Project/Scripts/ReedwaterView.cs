@@ -68,7 +68,9 @@ namespace Greywood
                 v.Add(new Vector3(Reedwater.X+Mathf.Cos(a)*s*Reedwater.RX,y,Reedwater.Z+Mathf.Sin(a)*s*Reedwater.RZ));
             }
             for(int i=0;i<count;i++){t.Add(0);t.Add((i+1)%count+1);t.Add(i+1);}
-            return WoodlandMesh(name,v,t);
+            var uv=new List<Vector2>(v.Count);
+            foreach(var point in v)uv.Add(new Vector2((point.x-Reedwater.X)*.2f,(point.z-Reedwater.Z)*.2f));
+            return WoodlandMesh(name,v,t,false,uv);
         }
         Mesh WoodlandCircle(string name,int count=16)
         {
@@ -128,6 +130,14 @@ namespace Greywood
             var wet=WoodlandFinish("Waterlogged clay",0x4b624c,.32f);
             var shelf=WoodlandFinish("Reedwater shallow water",0x335f57,.63f);
             reedwaterWater=WoodlandFinish("Reedwater open water",0x294c50,.84f);
+            // Only the open-water material is changed; shore meshes, hydrology
+            // and the fishing/wading collision model remain untouched.
+            var pondNormal=Resources.Load<Texture2D>("Art/Maps/pond_ripple_N");
+            if(pondNormal&&reedwaterWater.HasProperty("_BumpMap"))
+            {
+                reedwaterWater.SetTexture("_BumpMap",pondNormal);
+                reedwaterWater.EnableKeyword("_NORMALMAP");
+            }
             reedwaterRipple=WoodlandFinish("Reedwater moving ripples",0x567e77,.67f);
             var trail=art.WoodlandDetail("WoodlandTrail");
             var leaf=art.WoodlandDetail("WoodlandDuff");
@@ -330,7 +340,17 @@ namespace Greywood
             UpdateBirchLitter();
             UpdateNaturalWoodlandLods();
             UpdateWoodlandWeather(true);
-            if(economy||prefs.quietCamera)
+            bool still=economy||prefs.quietCamera;
+            if(reedwaterWater.IsKeywordEnabled("_NORMALMAP"))
+            {
+                // URP Lit samples its normal using the shared transformed base
+                // UV. Wrap time to keep offsets bounded in long sessions.
+                var offset=still?Vector2.zero:new Vector2(Mathf.Repeat(clock*.016f,1),Mathf.Repeat(clock*.009f,1));
+                reedwaterWater.SetTextureOffset("_BaseMap",offset);
+                reedwaterWater.SetFloat("_BumpScale",game.Raining?.65f:.38f);
+                reedwaterWater.SetFloat("_Smoothness",game.Raining?.69f:.86f);
+            }
+            if(still)
             {
                 foreach(var (wave,x,z,phase) in reedwaterWaves)wave.localPosition=new Vector3(x,wave.localPosition.y,z);
                 reedwaterWater.color=Color.Lerp(Tint(0x243b48),Tint(0x376568),daylight);

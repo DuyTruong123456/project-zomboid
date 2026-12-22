@@ -5506,6 +5506,11 @@ namespace Greywood
                 Stand(Reedwater.X+3.6f,Reedwater.Z);Enter(g);zoom=10.5f;
                 Require(g.PondLevelLabel=="Low water"&&Reedwater.Pier(g.X,g.Z)&&!g.ShoreWading,"low water and safe boardwalk");
                 yield return Capture("ReedwaterLowWater",.15f);
+                var waterObject=GameObject.Find("Reedwater Pond surface");var waterMesh=waterObject.GetComponent<MeshFilter>().sharedMesh;
+                Require(waterMesh.uv.Length==waterMesh.vertexCount&&waterMesh.tangents.Length==waterMesh.vertexCount&&
+                    reedwaterWater.GetTexture("_BumpMap")!=null&&reedwaterWater.GetTexture("_BumpMap").name=="pond_ripple_N"&&reedwaterWater.IsKeywordEnabled("_NORMALMAP"),
+                    "actual imported ripple normal on world-space water UV and tangents");
+                Require(g.Raining&&Mathf.Abs(reedwaterWater.GetFloat("_BumpScale")-.65f)<.01f,"rain ripples use actual weather");
                 float oldScale=reedwaterWetFringe.localScale.x;
                 g.pondLevel=70;g.Advance(135);Require(g.pondLevel>=75&&g.PondLevelLabel=="High water","actual sustained rain raises the pond");
                 yield return Capture("ReedwaterHighWater",.15f);
@@ -5523,6 +5528,13 @@ namespace Greywood
                 Show(ScreenMode.Map);chartScale=8;pan=new Vector2(-Reedwater.X,Reedwater.Z)*chartScale;
                 yield return Capture("ReedwaterHighWaterSurvey",.12f);
                 float before=g.pondLevel;g.Advance(120);Require(g.pondLevel<before-3,"dry weather lowers water");
+                Show(ScreenMode.Play);Stand(Reedwater.X+3.6f,Reedwater.Z);zoom=10.5f;ReedwaterScene(.7f);
+                Require(!g.Raining&&Mathf.Abs(reedwaterWater.GetFloat("_BumpScale")-.38f)<.01f&&
+                    Mathf.Abs(reedwaterWater.GetFloat("_Smoothness")-.86f)<.01f,"actual dry pond surface settles");
+                yield return Capture("ReedwaterDryRipples",.15f);
+                var priorQuiet=prefs.quietCamera;prefs.quietCamera=true;ReedwaterScene(.7f);
+                Require(reedwaterWater.GetTextureOffset("_BaseMap")==Vector2.zero,"quiet camera disables ripple texture motion");
+                prefs.quietCamera=priorQuiet;
                 Debug.Log("Pond hydrology smoke PASS: visible rising shore, working gauge, new wetness and mud, dry boardwalk and weather time passage");
                 inRun=false;Application.Quit();yield break;
             }

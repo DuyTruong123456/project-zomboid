@@ -4,6 +4,16 @@ using UnityEditor;
 using UnityEngine;
 public sealed class ForestBerryTests
 {
+    [Test] public void ActualPeriodicPondNormalImportsAsLinearRepeatTexture()
+    {
+        const string path="Assets/_Project/Resources/Art/Maps/pond_ripple_N.png";
+        var texture=Resources.Load<Texture2D>("Art/Maps/pond_ripple_N");
+        Assert.NotNull(texture);Assert.AreEqual(256,texture.width);Assert.AreEqual(256,texture.height);
+        var importer=(TextureImporter)AssetImporter.GetAtPath(path);Assert.NotNull(importer);
+        Assert.AreEqual(TextureImporterType.NormalMap,importer.textureType);
+        Assert.False(importer.sRGBTexture);Assert.AreEqual(TextureWrapMode.Repeat,texture.wrapMode);
+        Assert.Greater(texture.mipmapCount,1);
+    }
     [Test] public void PhysicalSeasonalPatchAndPerishableInventory()
     {
         ForestBerryChecks.Run();
