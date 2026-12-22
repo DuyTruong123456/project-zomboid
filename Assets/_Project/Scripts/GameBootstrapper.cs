@@ -193,6 +193,15 @@ namespace Greywood
             PersistExitState();
             // Do not render another camera or IMGUI frame once quitting.
             foreach(var camera in Camera.allCameras)if(camera)camera.enabled=false;
+            // A macOS graphics-driver callback may still be scheduled after
+            // the camera stops. Switch this process to software frame pacing
+            // before releasing its render resources, then leave a bounded
+            // quiet interval. The persisted vsync preference is not changed.
+            int previousVsync=QualitySettings.vSyncCount;
+            QualitySettings.vSyncCount=0;
+            Application.targetFrameRate=30;
+            Debug.Log("Greywood exit presentation pacing: vSync "+previousVsync+" -> "+QualitySettings.vSyncCount+", target "+Application.targetFrameRate);
+            yield return new WaitForSecondsRealtime(.35f);
             yield return DrainGraphics("before resource release");
             bool releasedEarly=graphicsDrained;
             if(releasedEarly)
@@ -202,7 +211,7 @@ namespace Greywood
             }
             // Avoid forcing or suppressing crash reporting; the normal Unity
             // process shutdown still runs and its real exit code is checked.
-            yield return new WaitForSecondsRealtime(.18f);
+            yield return new WaitForSecondsRealtime(.45f);
             Debug.Log("Greywood orderly exit code="+requestedExitCode+" earlyRelease="+releasedEarly+" finalGpuDrain="+graphicsDrained);
             finalQuitAllowed=true;Application.Quit(requestedExitCode);
         }
