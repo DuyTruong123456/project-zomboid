@@ -1509,6 +1509,15 @@ namespace Greywood
                     yield return Capture("EliWeatherHistoricalReport",.12f);
                     Require(SaveSlots.Write(path,g),"actual completed save");copy=SaveSlots.Read(path);
                     Require(copy!=null&&copy.EliWeatherVerified&&copy.FileEliWeather()=="Weather handover already filed","actual durable one-time report");
+                    EliGridChecks.Observe(g);Require(g.EliGridActive&&g.EliGridReady,"actual distinct regional feeder records");
+                    Show(ScreenMode.Journal);yield return null;Require(chroniclePage&&chronicleChoice==g.EliGridRow,"actual fourth Chronicle opened by local panel readings");
+                    prefs.vi=false;yield return Capture("EliFourthFeederEN",.12f);prefs.vi=true;yield return Capture("EliFourthFeederVI",.12f);prefs.vi=old;
+                    Require(SaveSlots.Write(path,g),"actual fourth active save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.EliGridActive&&copy.EliGridReady&&copy.tracking==Expedition.EliGridTracking,"actual active fourth receipt persists");
+                    Use(log,"Inspect");Require(g.EliGridCanFile&&g.FileEliGrid()=="Feeder comparison filed","actual local fourth report");
+                    yield return Capture("EliFourthFeederFiled",.12f);Require(SaveSlots.Write(path,g),"actual fourth filed save");copy=SaveSlots.Read(path);
+                    Require(copy!=null&&copy.EliGridDiscovered&&!copy.EliGridActive&&copy.FileEliGrid()=="Feeder comparison already filed","actual historical fourth preserved");
+
                 }finally{prefs.vi=old;if(File.Exists(path))File.Delete(path);}
                 Debug.Log("Eli weather smoke PASS: true second backup, original observation post, real finite battery and weather boundary, bilingual map and two exterior readings with mid/final saves");inRun=false;Application.Quit();yield break;
             }

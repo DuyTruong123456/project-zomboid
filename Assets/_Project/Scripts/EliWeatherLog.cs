@@ -106,5 +106,106 @@ namespace Greywood
             if(eliWeatherStatus!=EliWeatherFiled)eliWeatherFiledAt=0;
             if(!EliWeatherActive&&tracking==EliWeatherTracking)tracking=0;
         }
+
+        // Fourth original chapter opens only on a locally verified real
+        // regional mains outage, after Eli's earlier completed handover.
+        public const int EliGridTracking=39;
+        public int eliGridOutagePanel,eliGridLivePanel;
+        public float eliGridOutageAt,eliGridLiveAt,eliGridFiledAt;
+        bool EliGridEligible=>EliWeatherEligible&&eliWeatherStatus==EliWeatherFiled;
+        public bool EliGridDiscovered=>EliGridEligible&&eliGridOutageAt>0;
+        public bool EliGridActive=>EliGridDiscovered&&eliGridFiledAt<=0;
+        public bool EliGridReady=>eliGridLiveAt>0;
+        public bool EliGridCanFile=>EliGridActive&&EliGridReady&&EliWeatherNear(EliObservationLog);
+        public int EliGridRow=>NoaWildRow+(NoaWildDiscovered?1:0);
+        Fitting EliGridPanel(int id)=>id>0?ByKey(id/100)?.items.Find(o=>o.id==id&&o.kind==Fixture.Panel):null;
+        int EliGridFeeder(Fitting o)=>o?.house!=null?ResidentialMains.Feeder(o.house.id):ResidentialMains.Unrestricted;
+        bool EliGridRegional(Fitting o)=>EliGridFeeder(o) is ResidentialMains.AshTerracesFeeder or ResidentialMains.WillowFeeder;
+        public string EliGridLabel=>eliGridFiledAt>0?"Feeder comparison filed":EliGridReady?"RETURN":"Active";
+        public string EliGridObjective=>!EliGridActive?EliGridLabel:EliGridReady?"File both feeder readings at the observation log":"Inspect a live panel on the other residential feeder";
+        public string EliGridInstruction=>eliGridFiledAt>0?
+            "Eli recorded an outage and a live reading on different residential feeders. Both are dated observations; the rolling schedule continues independently.":
+            EliGridReady?"Both readings are genuine and dated. Return to the Red Cordon observation post to file the comparison.":
+            "A switched-on panel has lost mains supply. Eli recognized the staggered failures from the old freight network. Inspect a switched-on, powered panel in the other neighborhood. Turning off a switch is not evidence of a grid outage.";
+        public string EliGridNeighborhood(int panel)=>EliGridFeeder(EliGridPanel(panel))==ResidentialMains.AshTerracesFeeder?"Ash terraces":"Willow park";
+        void ObserveEliGridPanel(Fitting o)
+        {
+            if(!EliGridEligible||eliGridFiledAt>0||o?.kind!=Fixture.Panel||!EliGridRegional(o)||!EliWeatherNear(o)||
+                o.state.broken||o.state.removed||!o.state.on||ByKey(o.house.id)?.items.Contains(o)!=true)return;
+            if(eliGridOutageAt<=0&&!o.house.MainsAvailable)
+            {
+                eliGridOutagePanel=o.id;eliGridOutageAt=MealNow;
+                LogEntry("Eli recorded an actual residential feeder outage");
+            }
+            else if(eliGridOutageAt>0&&eliGridLiveAt<=0&&EliGridFeeder(o)!=EliGridFeeder(EliGridPanel(eliGridOutagePanel))&&o.house.MainsAvailable&&o.house.Power)
+            {
+                eliGridLivePanel=o.id;eliGridLiveAt=MealNow;
+                LogEntry("Eli recorded a live reading on the other feeder");
+            }
+        }
+        public bool TrackEliGrid()
+        {
+            if(!EliGridActive)return false;tracking=EliGridTracking;pin=-1;ClearGuide();return true;
+        }
+        public bool EliGridDestination(out float x,out float z)
+        {
+            x=z=0;if(!EliGridActive)return false;
+            Fitting o=level!=0?ByKey(level)?.Find(Fixture.Stairs):EliGridReady?EliObservationLog:
+                ByKey(EliGridFeeder(EliGridPanel(eliGridOutagePanel))==ResidentialMains.AshTerracesFeeder?43:19)?.Find(Fixture.Panel);
+            if(o==null)return false;x=o.X;z=o.Z;return true;
+        }
+        public string FileEliGrid()
+        {
+            if(eliGridFiledAt>0)return "Feeder comparison already filed";
+            if(!EliGridCanFile)return "Return safely to the observation log";
+            eliGridFiledAt=MealNow;if(tracking==EliGridTracking)tracking=0;LogEntry(EliGridLabel);return EliGridLabel;
+        }
+        public void RestoreEliGrid()
+        {
+            bool Stamp(float t)=>t>0&&t<=MealNow+1;
+            var first=EliGridPanel(eliGridOutagePanel);var second=EliGridPanel(eliGridLivePanel);
+            if(!EliGridEligible||!Stamp(eliGridOutageAt)||eliGridOutageAt<eliWeatherFiledAt||!EliGridRegional(first)||
+                ResidentialMains.Available(EliGridFeeder(first),eliGridOutageAt))
+            {eliGridOutagePanel=0;eliGridOutageAt=0;}
+            if(eliGridOutageAt<=0||!Stamp(eliGridLiveAt)||eliGridLiveAt<eliGridOutageAt||!EliGridRegional(second)||
+                EliGridFeeder(first)==EliGridFeeder(second)||!ResidentialMains.Available(EliGridFeeder(second),eliGridLiveAt))
+            {eliGridLivePanel=0;eliGridLiveAt=0;}
+            if(eliGridLiveAt<=0||!Stamp(eliGridFiledAt)||eliGridFiledAt<eliGridLiveAt)eliGridFiledAt=0;
+            if(!EliGridActive&&tracking==EliGridTracking)tracking=0;
+        }
+    }
+    public static class EliGridChecks
+    {
+        static void Need(bool ok,string why){if(!ok)throw new Exception("Eli grid: "+why);}
+        static void At(Expedition g,Fitting o)
+        {
+            g.level=o.house.Level;g.climb=0;
+            for(int i=0;i<16;i++)
+            {
+                double a=i*Math.PI/8;g.X=g.CameraX=o.X+.85f*(float)Math.Cos(a);g.Z=g.CameraZ=o.Z+.85f*(float)Math.Sin(a);
+                g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+                if(o.house.Contains(g.X,g.Z)&&o.house.Sight(g.X,g.Z,o.X,o.Z)&&g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.22f))return;
+            }
+            throw new Exception("Eli grid: actual fitting approach unavailable");
+        }
+        public static void Observe(Expedition g)
+        {
+            Need(g.eliWeatherStatus==Expedition.EliWeatherFiled&&!g.EliGridDiscovered,"fourth chapter hidden until actual outage");
+            g.scares=false;g.health=100;g.hunger=g.thirst=g.fatigue=0;g.Energy=1;
+            g.day=Math.Max(31,g.day+1);g.minutes=450;g.clockResidual=0;
+            var a=g.ByKey(19).Find(Fixture.Panel);var other=g.ByKey(21).Find(Fixture.Panel);var w=g.ByKey(43).Find(Fixture.Panel);
+            Need(!a.house.MainsAvailable&&w.house.MainsAvailable&&a.state.on&&w.state.on,"real staggered neighborhood supplies");
+            At(g,w);g.Act(w,"Inspect");Need(!g.EliGridDiscovered,"working panel alone does not trigger outage record");
+            At(g,a);g.Act(a,"Switch off");g.Act(a,"Inspect");Need(!g.EliGridDiscovered,"manually switched-off panel no evidence");
+            g.Act(a,"Switch on");g.Act(a,"Inspect");
+            Need(g.EliGridActive&&g.eliGridOutagePanel==a.id&&!g.EliGridReady&&g.TrackEliGrid(),"actual local outage first reading");
+            Need(g.Destination(out float x,out float z)&&Expedition.Distance(x,z,w.X,w.Z)<.01f,"known other residential feeder destination");
+            At(g,other);g.Act(other,"Inspect");Need(!g.EliGridReady,"same feeder another house not a distinct reading");
+            At(g,w);g.Act(w,"Switch off");g.Act(w,"Inspect");Need(!g.EliGridReady,"live feeder with panel switched off cannot be certified");
+            g.Act(w,"Switch on");g.Act(w,"Inspect");
+            Need(g.EliGridReady&&g.eliGridLivePanel==w.id&&g.eliGridLiveAt>=g.eliGridOutageAt,"actual other live feeder reading");
+            Need(ObjectiveInbox.Build(g).Exists(r=>r.Kind==ObjectiveInboxKind.EliGrid&&r.Tracked&&r.Selection==g.EliGridRow),"real tracked fourth story");
+            Need(g.FileEliGrid()=="Return safely to the observation log","no remote record");
+        }
     }
 }

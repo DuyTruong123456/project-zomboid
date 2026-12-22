@@ -5,6 +5,13 @@ using NUnit.Framework;
 using UnityEngine;
 public sealed class EliWeatherTests
 {
+    [Test] public void FourthFeederEvidenceRejectsLegacyAndHasLocalizedReceipt()
+    {
+        var old=new Expedition{tracking=Expedition.EliGridTracking,eliGridOutageAt=100,eliGridOutagePanel=1901};
+        old.RestoreEliGrid();Assert.False(old.EliGridDiscovered);Assert.Zero(old.tracking);Assert.False(old.TrackEliGrid());
+        foreach(string k in new[]{"Across the rolling outages","Feeder comparison filed","Inspect a live panel on the other residential feeder","File feeder comparison","Ash terraces","Willow park"})
+        {Assert.AreEqual(k,FieldLocalization.Translate(k,false));Assert.AreNotEqual(k,FieldLocalization.Translate(k,true));}
+    }
     [Test] public void LegacyAndPrematureReportAreUnavailable()
     {
         var g=new Expedition();g.RestoreEliWeather();Assert.False(g.EliWeatherDiscovered);
