@@ -7352,6 +7352,21 @@ namespace Greywood
                 Require(zooRigs.TryGetValue(parkDeer,out var parkRig)&&parkRig.detailedDeer&&parkRig.deerBindings.Count>=19,
                     "actual zoo deer uses the same anatomical fitted mesh rig");
                 yield return Capture("ZooActualDetailedDeer",.08f);
+                var parkBear=g.enemies.Find(x=>x.id==Parcel.ZooBear);
+                Require(parkBear!=null&&parkBear.zooAnimal==6,"actual authored existing woodland bear");
+                bool bearView=false;
+                for(int a=0;a<24;a++)
+                {
+                    float ang=a*Mathf.PI/12;Stand(habitats,parkBear.x+Mathf.Cos(ang)*2.15f,parkBear.z+Mathf.Sin(ang)*2.15f);
+                    if(g.VisibleAt(parkBear.x,parkBear.z)&&g.Clear(g.X,g.Z,g.X,g.Z,movement:true,padding:.25f)){bearView=true;break;}
+                }
+                Require(bearView,"actual bear habitat sightline");Present();yield return null;
+                Require(zooRigs.TryGetValue(parkBear,out var bearRig)&&bearRig.detailedBear&&bearRig.limb.Length==4&&
+                    bearRig.hoof[0]&&bearRig.root.GetComponentsInChildren<Collider>(true).Length==0,"actual original bear torso and articulated paw rig");
+                var bearTorso=bearRig.body.Find("Continuous bear torso and shoulder");Require(bearTorso&&bearTorso.GetComponent<MeshFilter>().sharedMesh==bearBodyMesh.Mesh,"actual original fitted bear mesh");
+                var coatBlock=new MaterialPropertyBlock();bearTorso.GetComponent<MeshRenderer>().GetPropertyBlock(coatBlock,0);
+                Require(coatBlock.GetFloat("_Metallic")==0&&coatBlock.GetFloat("_Smoothness")<.15f,"actual matte non-vehicle bear coat");
+                yield return Capture("ZooActualDetailedBear",.12f);
                 var cordon=g.ByKey(Parcel.TestZone);var annex=cordon.above;
                 Stand(cordon,cordon.x+7.6f,cordon.z-.9f);
                 g.Advance(6);Require(g.CordonHot && g.cordonDose>3,"fictional cordon exposure");

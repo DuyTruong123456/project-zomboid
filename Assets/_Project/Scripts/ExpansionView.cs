@@ -205,7 +205,7 @@ namespace Greywood
             public readonly Transform[] limb=new Transform[4],knee=new Transform[4];
             public Vector3 previous;
             public float phase,motion,carcassSupport,deathPoseTime;
-            public bool detailedDeer,deerPoseInitialized;
+            public bool detailedDeer,deerPoseInitialized,detailedBear;
             public CountySeason deerSeason;
             public readonly Transform[] hoof=new Transform[4],ears=new Transform[2];
             public readonly float[] deerAnkleY=new float[4],deerAnkleZ=new float[4];
@@ -216,6 +216,7 @@ namespace Greywood
         ZooRig MakeZooRig(Infected e)
         {
             if(e.zooAnimal==3)return MakeWildDeerRig(e);
+            if(e.zooAnimal==6)return MakeDetailedBear();
             bool wolf=e.zooAnimal==1,croc=e.zooAnimal==2,deer=e.zooAnimal==3,lion=e.zooAnimal==4,
                 chimp=e.zooAnimal==5,bear=e.zooAnimal==6,snake=e.zooAnimal==7;
             bool upright=wolf || deer || lion || chimp || bear;
@@ -226,7 +227,8 @@ namespace Greywood
                 var mesh=VisualMesh(rounded?"Sphere":"Cube");
                 mesh.name=name;var t=mesh.transform;t.SetParent(parent,false);
                 t.localPosition=new Vector3(x,y,z);t.localScale=new Vector3(w,h,d);
-                mesh.GetComponent<Renderer>().sharedMaterial=Enamel(color);
+                var rr=mesh.GetComponent<Renderer>();PrepareDeerFinish();rr.sharedMaterial=deerFinish;
+                ZooFinish(rr,color,wolf||lion||chimp||bear);
                 return t;
             }
             int coat=wolf?0x594e46:croc?0x555b3c:deer?0x81664d:lion?0x97683e:chimp?0x4f4844:bear?0x4a3c31:0x776346;
@@ -292,6 +294,7 @@ namespace Greywood
                 if(travel>.002f)r.root.rotation=Quaternion.RotateTowards(r.root.rotation,Quaternion.LookRotation(shift),360*dt);
                 r.root.position=pos+Vector3.up*(e.zooAnimal==5 && e.Hidden?.59f:0);r.previous=pos;
                 if(r.detailedDeer){PoseDetailedDeer(r,e,dt,travel);continue;}
+                if(r.detailedBear){PoseDetailedBear(r,e,dt,travel);continue;}
                 r.phase+=travel*(e.zooAnimal==1?9.5f:6);
                 float stride=travel>.002f?1:0;
                 r.body.localPosition=Vector3.up*(.026f*stride*Mathf.Sin(r.phase*2));

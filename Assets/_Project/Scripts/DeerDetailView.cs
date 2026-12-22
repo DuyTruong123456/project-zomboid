@@ -14,6 +14,7 @@ namespace Greywood
         readonly Dictionary<DeerPart,DeerAppearance.FittedMesh> detailedDeerMeshes=new();
         Material deerFinish;
         Texture2D deerFur;
+        DeerAppearance.FittedMesh bearBodyMesh,bearHeadMesh;
         DeerAppearance.FittedMesh FittedDeerMesh(DeerPart part)
         {
             if(!detailedDeerMeshes.TryGetValue(part,out var asset))
@@ -44,6 +45,8 @@ namespace Greywood
         {
             foreach(var mesh in detailedDeerMeshes.Values)if(mesh.Mesh)Destroy(mesh.Mesh);
             detailedDeerMeshes.Clear();
+            if(bearBodyMesh.Mesh)Destroy(bearBodyMesh.Mesh);
+            if(bearHeadMesh.Mesh)Destroy(bearHeadMesh.Mesh);
             if(deerFinish)Destroy(deerFinish);
             if(deerFur)Destroy(deerFur);
         }
@@ -75,6 +78,110 @@ namespace Greywood
                 }
             }
             r.deerSeason=season;
+        }
+        // Fur uses the existing bounded original texture, never the metallic
+        // vehicle paint material used by the previous primitive zoo rig.
+        void ZooFinish(Renderer renderer,int color,bool fur,int slot=0)
+        {
+            PrepareDeerFinish();
+            var block=new MaterialPropertyBlock();block.SetColor("_BaseColor",Tint(color));
+            block.SetFloat("_Metallic",0);block.SetFloat("_Smoothness",fur?.075f:.22f);
+            block.SetTexture("_BaseMap",fur?deerFur:Texture2D.whiteTexture);
+            renderer.SetPropertyBlock(block,slot);
+        }
+        void BearSection(DeerAppearance.FittedMesh asset,Transform parent,string name)
+        {
+            var t=DeerJoint(name,parent,Vector3.zero);t.gameObject.AddComponent<MeshFilter>().sharedMesh=asset.Mesh;
+            var rr=t.gameObject.AddComponent<MeshRenderer>();var mats=new Material[asset.Slots.Length];
+            for(int i=0;i<mats.Length;i++)mats[i]=deerFinish;
+            rr.sharedMaterials=mats;
+            for(int i=0;i<mats.Length;i++)ZooFinish(rr,asset.Slots[i] switch {DeerTone.Back=>0x423328,DeerTone.Pale=>0x7d6855,_=>0x544438},true,i);
+        }
+        ZooRig MakeDetailedBear()
+        {
+            PrepareDeerFinish();if(!bearBodyMesh.Mesh)bearBodyMesh=DeerAppearance.BuildBearBody();if(!bearHeadMesh.Mesh)bearHeadMesh=DeerAppearance.BuildBearHead();
+            var r=new ZooRig{root=new GameObject("Woodland bear").transform,detailedBear=true};
+            r.body=DeerJoint("Articulated bear trunk",r.root,Vector3.zero);
+            BearSection(bearBodyMesh,r.body,"Continuous bear torso and shoulder");
+            r.head=DeerJoint("Bear head joint",r.body,new Vector3(0,.745f,.585f));BearSection(bearHeadMesh,r.head,"Continuous bear skull and muzzle");
+            Transform Shape(string name,Transform parent,Vector3 p,Vector3 scale,int tone,bool fur=true)
+            {
+                var obj=VisualMesh("Sphere");obj.name=name;var t=obj.transform;t.SetParent(parent,false);t.localPosition=p;t.localScale=scale;
+                var renderer=obj.GetComponent<Renderer>();renderer.sharedMaterial=deerFinish;ZooFinish(renderer,tone,fur);return t;
+            }
+            foreach(int side in new[]{-1,1})
+            {
+                Shape("Rounded bear ear",r.head,new Vector3(side*.147f,.178f,-.018f),new Vector3(.139f,.146f,.091f),0x4f3c33);
+                Shape("Ear inner",r.head,new Vector3(side*.151f,.184f,.016f),new Vector3(.085f,.09f,.031f),0x7f6857);
+                Shape("Small dark bear eye",r.head,new Vector3(side*.151f,.075f,.148f),new Vector3(.036f,.037f,.036f),0x201b18,false);
+            }
+            Shape("Bear nasal pad",r.head,new Vector3(0,-.031f,.35f),new Vector3(.122f,.081f,.085f),0x292322,false);
+            r.jaw=DeerJoint("Bear lower jaw",r.head,new Vector3(0,-.075f,.14f));
+            Shape("Lower bear muzzle",r.jaw,new Vector3(0,-.035f,.115f),new Vector3(.17f,.107f,.242f),0x735c49);
+            r.tail=DeerJoint("Short bear tail",r.body,new Vector3(0,.60f,-.75f));
+            Shape("Short fur tail",r.tail,new Vector3(0,-.03f,-.045f),new Vector3(.12f,.135f,.15f),0x4b392d);
+            for(int i=0;i<4;i++)
+            {
+                r.limb[i]=DeerJoint("Bear limb joint",r.body,DeerAppearance.BearHip(i));
+                Shape("Sturdy upper bear limb",r.limb[i],new Vector3(0,-.135f,0),new Vector3(.255f,.365f,.32f),0x4e3d32);
+                r.knee[i]=DeerJoint("Bear knee joint",r.limb[i],Vector3.down*DeerAppearance.BearUpper);
+                Shape("Bear lower limb",r.knee[i],new Vector3(0,-.10f,0),new Vector3(.184f,.26f,.215f),0x59483a);
+                r.hoof[i]=DeerJoint("Ground-fitted bear paw",r.knee[i],Vector3.down*DeerAppearance.BearLower);
+                Shape("Broad bear paw",r.hoof[i],new Vector3(0,-.025f,.036f),new Vector3(.222f,.10f,.27f),0x3b2f26);
+            }
+            return r;
+        }
+        void PoseDetailedBear(ZooRig r,Infected e,float dt,float travel)
+        {
+            if(e.hp<=0)
+            {
+                // Settle on the true rendered surfaces, not a guessed large
+                // downward offset. Recompute only while the bounded fall
+                // is animating, then reuse the support value.
+                if(r.deathPoseTime<1.2f)
+                {
+                    r.deathPoseTime+=dt;r.body.localPosition=Vector3.zero;
+                    r.body.localRotation=Quaternion.RotateTowards(r.body.localRotation,Quaternion.Euler(0,0,79),dt*180);
+                    for(int i=0;i<4;i++)
+                    {
+                        r.limb[i].localRotation=Quaternion.RotateTowards(r.limb[i].localRotation,Quaternion.Euler(i<2?46:-38,0,0),dt*180);
+                        r.knee[i].localRotation=Quaternion.RotateTowards(r.knee[i].localRotation,Quaternion.Euler(58,0,0),dt*180);
+                        r.hoof[i].localRotation=Quaternion.RotateTowards(r.hoof[i].localRotation,Quaternion.identity,dt*180);
+                    }
+                    r.jaw.localRotation=Quaternion.identity;
+                    float low=float.PositiveInfinity;var local=r.root.worldToLocalMatrix;
+                    foreach(var filter in r.body.GetComponentsInChildren<MeshFilter>())
+                    {
+                        if(!filter.sharedMesh)continue;
+                        var matrix=local*filter.transform.localToWorldMatrix;
+                        foreach(var v in filter.sharedMesh.vertices)low=Mathf.Min(low,matrix.MultiplyPoint3x4(v).y);
+                    }
+                    r.carcassSupport=float.IsInfinity(low)?0:-low;
+                }
+                r.body.localPosition=Vector3.up*r.carcassSupport;return;
+            }
+            r.deathPoseTime=0;
+            r.body.localRotation=Quaternion.identity;
+            float moving=travel>.001f?Mathf.Clamp01(travel/Mathf.Max(.001f,dt)/.65f):0;
+            r.motion=Mathf.MoveTowards(r.motion,moving,dt*4);
+            r.phase=Mathf.Repeat(r.phase+travel/DeerAppearance.BearCycle,1);
+            float bob=r.motion*(-.026f+.013f*Mathf.Sin(r.phase*Mathf.PI*4));
+            for(int i=0;i<4;i++)
+            {
+                var hip=DeerAppearance.BearHip(i);var step=DeerAppearance.BearFootTravel(i,r.phase,r.motion);
+                float z=hip.z+step.x;var world=r.root.TransformPoint(new Vector3(hip.x,0,z));
+                float dy=Mathf.Clamp(Footing(world.x,world.z).y-r.root.position.y,-.10f,.10f);
+                r.deerAnkleY[i]=DeerAppearance.BearPawHeight+step.y+dy;r.deerAnkleZ[i]=z;
+                bob=Mathf.Min(bob,DeerAppearance.BearMaximumBob(i,r.deerAnkleY[i],z));
+            }
+            r.body.localPosition=Vector3.up*bob;
+            for(int i=0;i<4;i++)
+            {
+                var fit=DeerAppearance.SolveBearLeg(i,r.deerAnkleY[i]-bob,r.deerAnkleZ[i]);
+                r.limb[i].localRotation=fit.Upper;r.knee[i].localRotation=fit.Lower;r.hoof[i].localRotation=fit.Hoof;
+            }
+            r.head.localRotation=Quaternion.Euler(e.wind>0?-7:Mathf.Sin(clock*.8f)*4,Mathf.Sin(clock*.57f)*6,0);
+            r.jaw.localRotation=Quaternion.Euler(e.wind>0?21:0,0,0);
         }
         ZooRig MakeWildDeerRig(Infected e)
         {

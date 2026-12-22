@@ -105,6 +105,61 @@ public class DeerAppearanceTests
         }
         Assert.AreEqual(Vector2.zero,DeerAppearance.FootTravel(0,.36f,false,0));
     }
+    [Test] public void OriginalBearAnatomyAndGroundFittedLegsAreBounded()
+    {
+        var torso=DeerAppearance.BuildBearBody();var head=DeerAppearance.BuildBearHead();
+        try
+        {
+            Assert.That(torso.Mesh.bounds.size.z,Is.InRange(1.42f,1.48f));
+            Assert.That(torso.Mesh.bounds.size.x,Is.InRange(.70f,.76f));
+            Assert.That(torso.Mesh.bounds.max.y,Is.InRange(1.07f,1.16f));
+            Assert.That(head.Mesh.bounds.size.z,Is.InRange(.49f,.54f));
+            Assert.That(head.Mesh.bounds.size.x,Is.InRange(.39f,.44f));
+            foreach(var mesh in new[]{torso,head})
+            {
+                Assert.True(mesh.Vertices.All(p=>!float.IsNaN(p.x+p.y+p.z)&&!float.IsInfinity(p.x+p.y+p.z)));
+                Assert.True(mesh.Mesh.normals.All(n=>Mathf.Abs(n.magnitude-1)<.01f));
+                // The same closed loft manifold audit as the deer.
+                var coords=new Dictionary<Vector3Int,int>();int[] welded=new int[mesh.Vertices.Length];
+                for(int i=0;i<welded.Length;i++)
+                {
+                    var v=mesh.Vertices[i];var key=new Vector3Int(Mathf.RoundToInt(v.x*100000),Mathf.RoundToInt(v.y*100000),Mathf.RoundToInt(v.z*100000));
+                    if(!coords.TryGetValue(key,out int id))coords[key]=id=coords.Count;
+                    welded[i]=id;
+                }
+                var edges=new Dictionary<(int,int),int>();
+                void Edge(int a,int b){var k=(Math.Min(a,b),Math.Max(a,b));edges.TryGetValue(k,out int n);edges[k]=n+1;}
+                for(int slot=0;slot<mesh.Mesh.subMeshCount;slot++)
+                {
+                    var tris=mesh.Mesh.GetTriangles(slot);
+                    for(int j=0;j<tris.Length;j+=3){Edge(welded[tris[j]],welded[tris[j+1]]);Edge(welded[tris[j+1]],welded[tris[j+2]]);Edge(welded[tris[j+2]],welded[tris[j]]);}
+                }
+                Assert.True(edges.Values.All(n=>n==2));
+            }
+            foreach(float motion in new[]{0f,.4f,1f})for(int frame=0;frame<120;frame++)
+            {
+                float phase=frame/120f,bob=motion*(-.026f+.013f*Mathf.Sin(phase*Mathf.PI*4));
+                float[] y=new float[4],z=new float[4];
+                for(int i=0;i<4;i++)
+                {
+                    var step=DeerAppearance.BearFootTravel(i,phase,motion);y[i]=DeerAppearance.BearPawHeight+step.y+(i%2==0?-.08f:.05f);z[i]=DeerAppearance.BearHip(i).z+step.x;
+                    bob=Mathf.Min(bob,DeerAppearance.BearMaximumBob(i,y[i],z[i]));
+                }
+                for(int i=0;i<4;i++)
+                {
+                    var hip=DeerAppearance.BearHip(i);var fit=DeerAppearance.SolveBearLeg(i,y[i]-bob,z[i]);
+                    Assert.True(fit.Reachable);
+                    var knee=hip+fit.Upper*Vector3.down*DeerAppearance.BearUpper;
+                    var foot=knee+fit.Upper*fit.Lower*Vector3.down*DeerAppearance.BearLower;
+                    Assert.Less(Vector3.Distance(foot,fit.FootEnd),.0001f);
+                    Assert.AreEqual(y[i]-bob,fit.FootEnd.y,.0001f);
+                    Assert.AreEqual(z[i],fit.FootEnd.z,.0001f);
+                    Assert.Less(Vector3.Distance(fit.Upper*fit.Lower*fit.Hoof*Vector3.up,Vector3.up),.0001f);
+                }
+            }
+        }
+        finally{UnityEngine.Object.DestroyImmediate(torso.Mesh);UnityEngine.Object.DestroyImmediate(head.Mesh);}
+    }
     [Test] public void FiniteHerdGetsStableDistinctCoatsAndBuckWithoutChangingIdentity()
     {
         int id=Expedition.FirstWildDeer;

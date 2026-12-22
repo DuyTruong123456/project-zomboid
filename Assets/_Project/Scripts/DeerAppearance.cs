@@ -190,6 +190,56 @@ namespace Greywood
         static DeerTone SolidCoat(int i,float a)=>DeerTone.Coat;
         static DeerTone Dark(int i,float a)=>DeerTone.Dark;
         static DeerTone Antler(int i,float a)=>DeerTone.Antler;
+        // Independent original bear anatomy uses the same proven closed
+        // loft builder, not the deer silhouette or an enlarged primitive.
+        public static FittedMesh BuildBearBody()
+        {
+            var m=new Builder();
+            m.Loft(new[]{R(.64f,-.79f,.095f,.115f),R(.66f,-.67f,.232f,.235f),
+                R(.67f,-.44f,.326f,.294f),R(.69f,-.19f,.357f,.318f),
+                R(.755f,.07f,.366f,.344f),R(.79f,.29f,.335f,.334f),
+                R(.76f,.49f,.257f,.263f),R(.745f,.655f,.115f,.137f)},24,Coat);
+            return m.Finish("Original bear ribcage shoulder and haunch");
+        }
+        public static FittedMesh BuildBearHead()
+        {
+            var m=new Builder();
+            m.Loft(new[]{R(.01f,-.155f,.095f,.12f),R(.065f,-.08f,.195f,.175f),
+                R(.055f,.056f,.207f,.163f),R(.018f,.17f,.162f,.126f),
+                R(-.022f,.252f,.121f,.09f),R(-.035f,.338f,.091f,.062f),
+                R(-.032f,.365f,.046f,.036f)},22,
+                (i,a)=>i>=4?DeerTone.Pale:Mathf.Sin(a)>.70f?DeerTone.Back:DeerTone.Coat);
+            return m.Finish("Original bear broad skull and tapered muzzle");
+        }
+        public const float BearUpper=.32f,BearLower=.25f,BearPawHeight=.075f,BearCycle=.68f;
+        public static Vector3 BearHip(int i)=>new((i%2==0?-1:1)*.235f,.60f,i<2?.365f:-.43f);
+        public static Vector2 BearFootTravel(int leg,float cycles,float motion)
+        {
+            float p=Mathf.Repeat(cycles+(leg==0||leg==3?0:.5f),1),stance=.69f,distance=BearCycle*stance;
+            if(p<stance)return new Vector2(distance*(.5f-p/stance)*motion,0);
+            float s=(p-stance)/(1-stance);
+            return new Vector2(Mathf.Lerp(-distance*.5f,distance*.5f,Mathf.SmoothStep(0,1,s))*motion,.085f*Mathf.Sin(s*Mathf.PI)*motion);
+        }
+        public static float BearMaximumBob(int leg,float footY,float ankleZ)
+        {
+            var hip=BearHip(leg);float len=BearUpper+BearLower-.001f,dz=ankleZ-hip.z;
+            return footY-hip.y+Mathf.Sqrt(Mathf.Max(0,len*len-dz*dz));
+        }
+        public static LegPose SolveBearLeg(int i,float ankleY,float ankleZ)
+        {
+            var hip=BearHip(i);float a=BearUpper,b=BearLower;
+            var requested=new Vector2(ankleY-hip.y,ankleZ-hip.z);
+            float raw=requested.magnitude,max=a+b-.0005f,min=Mathf.Abs(a-b)+.0005f;
+            bool reachable=raw>=min&&raw<=max;
+            var dir=raw>.0001f?requested/raw:Vector2.left;
+            float d=Mathf.Clamp(raw,min,max),along=(a*a+d*d-b*b)/(2*d);
+            var perp=new Vector2(-dir.y,dir.x);
+            var k=dir*along+perp*Mathf.Sqrt(Mathf.Max(0,a*a-along*along));var f=dir*d;
+            var u=new Vector3(0,k.x,k.y);var l=new Vector3(0,f.x-k.x,f.y-k.y);
+            Quaternion Rot(Vector3 v){float half=Mathf.Atan2(-v.z,-v.y)*.5f;return new Quaternion(Mathf.Sin(half),0,0,Mathf.Cos(half));}
+            var upper=Rot(u);var lower=Rot(l);
+            return new LegPose(hip+u,hip+new Vector3(0,f.x,f.y),upper,Quaternion.Inverse(upper)*lower,Quaternion.Inverse(lower),reachable);
+        }
         public static FittedMesh Build(DeerPart part)
         {
             var m=new Builder();
