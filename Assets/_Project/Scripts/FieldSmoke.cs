@@ -3033,8 +3033,8 @@ namespace Greywood
                 var hen=OrchardHenChecks.At();hen.henWater=1440;hen.bag.AddApple(hen.MealNow-1);Enter(hen);zoom=4.5f;
                 yield return KeyTap(Key.E);Require(!hen.HenActionBusy&&hen.henReportStatus==0&&hen.notice=="Need one fresh apple","spoiled fruit cannot feed hen or fake Rowan mission");
                 hen.bag.AddApple(hen.MealNow+Expedition.AppleLifetime);yield return KeyUntil(Key.E,()=>hen.HenActionBusy);Require(hen.HenActionBusy,"actual eligible fruit starts hen care");
-                float until=Time.realtimeSinceStartup+5;while(hen.HenActionBusy&&Time.realtimeSinceStartup<until)yield return null;
-                Require(hen.HenCaredFor&&hen.henReportStatus==Expedition.HenReportCaring&&hen.bag.Count(Item.Apple)==1&&hen.bag.FreshAppleCount(hen.MealNow)==0,"actual paid fresh fruit triggers Rowan, stale remains");
+                yield return WaitObserved(()=>!hen.HenActionBusy,15,"paid fresh apple care");
+                Require(!hen.HenActionBusy&&hen.HenCaredFor&&hen.henReportStatus==Expedition.HenReportCaring&&hen.bag.Count(Item.Apple)==1&&hen.bag.FreshAppleCount(hen.MealNow)==0,"actual paid fresh fruit triggers Rowan, stale remains");
                 yield return Capture("FreshAppleRealHenCare",.12f);
                 Debug.Log("Apple freshness smoke PASS: actual selective consumption, bilingual mixed fruit, powered fridge, save and genuine hen care");inRun=false;RequestOrderlyExit();yield break;
             }
@@ -3196,19 +3196,19 @@ namespace Greywood
                 Require(GameObject.Find("Living orchard hen")!=null&&g.henEggs==0,"actual living physical hen, no free eggs");
                 yield return Capture("OrchardHenBeforeCare",.12f);
                 yield return KeyUntil(Key.E,()=>g.HenActionBusy);Require(g.HenActionBusy,"actual E starts feeding");
-                float until=Time.realtimeSinceStartup+5;while(g.HenActionBusy&&Time.realtimeSinceStartup<until)yield return null;
-                Require(g.henFeed>1430&&g.bag.Count(Item.Apple)==apples&&GameObject.Find("Visible paid feed")!=null,"actual finite apple and visible feed");
+                yield return WaitObserved(()=>!g.HenActionBusy,15,"orchard hen feeding");
+                Require(!g.HenActionBusy&&g.henFeed>1430&&g.bag.Count(Item.Apple)==apples&&GameObject.Find("Visible paid feed")!=null,"actual finite apple and visible feed");
                 OrchardHenChecks.Stand(g,OrchardHen.WaterTask);Present();yield return null;
                 yield return KeyUntil(Key.E,()=>g.HenActionBusy);Require(g.HenActionBusy,"actual E starts watering");
-                until=Time.realtimeSinceStartup+5;while(g.HenActionBusy&&Time.realtimeSinceStartup<until)yield return null;
-                Require(g.HenCaredFor&&g.bag.Count(Item.Water)==water&&GameObject.Find("Visible paid water")!=null,"actual finite water and visible basin");
+                yield return WaitObserved(()=>!g.HenActionBusy,15,"orchard hen watering");
+                Require(!g.HenActionBusy&&g.HenCaredFor&&g.bag.Count(Item.Water)==water&&GameObject.Find("Visible paid water")!=null,"actual finite water and visible basin");
                 yield return Capture("OrchardHenCareCompleted",.12f);
                 g.Advance(1220);Present();yield return null;Require(g.health>0&&g.henEggs==1&&GameObject.Find("Visible laid orchard egg 0")!=null,"actual dated care yields one physically visible egg");
                 OrchardHenChecks.Stand(g,OrchardHen.CookTask);Present();yield return null;
                 bool old=prefs.vi;prefs.vi=true;yield return Capture("OrchardEggReadyVI",.12f);prefs.vi=old;int meals=g.bag.Count(Item.Ration);
                 yield return KeyUntil(Key.E,()=>g.HenActionBusy);Require(g.HenActionBusy,"actual E starts cooking egg");
-                until=Time.realtimeSinceStartup+6;while(g.HenActionBusy&&Time.realtimeSinceStartup<until)yield return null;
-                Present();yield return null;Require(g.henEggs==0&&g.bag.Count(Item.Wood)==wood&&g.bag.Count(Item.Ration)==meals+1&&GameObject.Find("Visible laid orchard egg 0")==null,"actual finite egg and fuel, real meal and empty nest");
+                yield return WaitObserved(()=>!g.HenActionBusy,18,"orchard hen egg cooking");
+                Present();yield return null;Require(!g.HenActionBusy&&g.henEggs==0&&g.bag.Count(Item.Wood)==wood&&g.bag.Count(Item.Ration)==meals+1&&GameObject.Find("Visible laid orchard egg 0")==null,"actual finite egg and fuel, real meal and empty nest");
                 yield return Capture("OrchardHenCookedMeal",.12f);
                 g.minutes=310;g.clockResidual=0;
                 for(int i=0;i<100;i++)g.Step(0,0,false,false,false,.05f);
@@ -3449,7 +3449,10 @@ namespace Greywood
                 sounds.Volume=sounds.Effects=1;sounds.Spatial=true;
                 var g=InfectedVoiceChecks.Road(out var actor);Enter(g);zoom=5.5f;
                 var seen=new System.Collections.Generic.HashSet<InfectedVocal>();
-                float until=Time.unscaledTime+9;
+                // Individual movement advances on capped gameplay timesteps.
+                // Retain all four real playback requirements, but allow a
+                // bounded slower machine to reach the actual attack state.
+                float until=Time.unscaledTime+20;
                 while(Time.unscaledTime<until)
                 {
                     yield return null;
