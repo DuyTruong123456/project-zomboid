@@ -1,0 +1,74 @@
+{
+  "asset": "DrawerSchoolDesk",
+  "units": "metres",
+  "dims": [
+    0.7350000143051147,
+    0.4555000066757202,
+    0.1550000011920929
+  ],
+  "minimum": [
+    -0.3675000071525574,
+    -0.2277500033378601,
+    0.0
+  ],
+  "maximum": [
+    0.3675000071525574,
+    0.2277500033378601,
+    0.1550000011920929
+  ],
+  "triangles": 648,
+  "triangle_budget": 1000,
+  "materials": [
+    "SchoolLaminate",
+    "SchoolRubber",
+    "SchoolSteel"
+  ],
+  "parts": [
+    {
+      "name": "Tray bottom",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Student drawer front",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Drawer book stop",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Drawer sides",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Drawer sides.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Recessed pull",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9b10cccd3347aa724683c090cee03fc9590636989a351e251df2c1b560c22d71",
+  "fbx_bytes": 28220
+}

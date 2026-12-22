@@ -1211,6 +1211,22 @@ namespace Greywood
                         Require(p.schoolDressing.parent==p.model&&p.schoolDressing.GetComponentsInChildren<Collider>(true).Length==0&&p.schoolDressing.childCount==SchoolPersonalDressing.Plan(p.o).Length,"actual fitted render-only school belongings");
                         Require(p.o.state.stock==stock[p.o.id],"original finite loot unchanged");
                     }
+                    if(h.id!=school.id)
+                    {
+                        Require(dressed.TrueForAll(p=>SchoolAppearance.StudentDesk(p.o)&&p.model.name=="SchoolStudentDesk.0"&&p.moving.name=="DrawerSchoolDesk.0"),
+                            "actual six student desks with original independent tray and fitted belongings");
+                        var chairs=schoolChunk.props.FindAll(p=>SchoolAppearance.StudentChair(p.o));
+                        Require(chairs.Count==6&&chairs.TrueForAll(p=>p.model.name=="SchoolClassroomChair.0"&&Quaternion.Angle(p.model.rotation,Quaternion.identity)<.15f),
+                            "actual six classroom chairs face their authored desks");
+                        var desk=dressed[0];At(desk.o);Present();float initial=(desk.moving.position-desk.model.position).magnitude;
+                        g.Act(desk.o,"Open");yield return new WaitForSecondsRealtime(.4f);Present();
+                        Require(desk.o.state.open&&desk.o.state.stock==stock[desk.o.id]&&(desk.moving.position-desk.model.position).magnitude>initial+.025f,
+                            "actual opened independent student tray retains original stock");
+                        yield return Capture("WillowActualStudentDrawerOpen",.13f);
+                        g.Act(desk.o,"Close");
+                    }
+                    else
+                        Require(schoolChunk.props.FindAll(p=>SchoolAppearance.Library(p.o)).Count==3&&schoolChunk.props.FindAll(p=>SchoolAppearance.Library(p.o)).TrueForAll(p=>p.model.name=="SchoolLibraryShelf.0"&&p.o.state.stock==stock[p.o.id]),"actual three original finite library shelves");
                     yield return Capture(h.id==school.id?"WillowAbandonedLunchTables":"WillowAbandonedStudentDesks",.12f);
                 }
                 economy=old;

@@ -234,12 +234,9 @@ namespace Greywood
                     Block(3.8f,1.8f,h.d-.18f,1.5f,.85f,.11f,0xf6eace);
                     Block(3.8f,1.41f,h.d-.49f,.53f,.052f,.58f,0xc14921);
                 }
-                foreach(var o in h.items)if(o.label=="Student desk")
-                {
-                    float x=o.X-h.x,z=o.Z-h.z;
-                    Block(x,.87f,z,.46f,.05f,.32f,accent).localRotation=Quaternion.Euler(0,13,0);
-                    Block(x,.91f,z,.4f,.025f,.28f,0xffedcd);
-                }
+                // Actual fitted original school belongings are authored on
+                // each desk's mesh by DressFortInteriors. No duplicate fake
+                // book blocks floating over the new writing surface.
             }
             else if(jail)
             {

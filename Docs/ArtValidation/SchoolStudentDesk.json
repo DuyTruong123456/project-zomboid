@@ -1,0 +1,145 @@
+{
+  "asset": "SchoolStudentDesk",
+  "units": "metres",
+  "dims": [
+    0.8769999742507935,
+    0.6399999856948853,
+    0.8170000314712524
+  ],
+  "minimum": [
+    -0.43849998712539673,
+    -0.3199999928474426,
+    0.0
+  ],
+  "maximum": [
+    0.43849998712539673,
+    0.3199999928474426,
+    0.8170000314712524
+  ],
+  "triangles": 1728,
+  "triangle_budget": 2000,
+  "materials": [
+    "SchoolBirch",
+    "SchoolLaminate",
+    "SchoolRubber",
+    "SchoolSteel"
+  ],
+  "parts": [
+    {
+      "name": "Rounded laminate writing top",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Writing surface edge band",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Powder-coated classroom leg",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet rubber foot",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Powder-coated classroom leg.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet rubber foot.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Side cross bracing",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Powder-coated classroom leg.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet rubber foot.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Powder-coated classroom leg.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet rubber foot.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Side cross bracing.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Rear under-desk modesty",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Under-desk tray upper panel",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Independent tray slide guide",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Independent tray slide guide.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "a42f526a374fc06b06a898e60d5e7c74962f6d9559350b2055e1da9e1d0d72d0",
+  "fbx_bytes": 47212
+}

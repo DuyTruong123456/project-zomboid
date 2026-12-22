@@ -1,0 +1,138 @@
+{
+  "asset": "SchoolClassroomChair",
+  "units": "metres",
+  "dims": [
+    0.4749999940395355,
+    0.5394999980926514,
+    0.862500011920929
+  ],
+  "minimum": [
+    -0.23749999701976776,
+    -0.2697499990463257,
+    0.0
+  ],
+  "maximum": [
+    0.23749999701976776,
+    0.2697499990463257,
+    0.862500011920929
+  ],
+  "triangles": 1620,
+  "triangle_budget": 2000,
+  "materials": [
+    "SchoolLaminate",
+    "SchoolPlastic",
+    "SchoolRubber",
+    "SchoolSteel"
+  ],
+  "parts": [
+    {
+      "name": "Tubular classroom chair leg",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet foot cap",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Tubular classroom chair leg.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet foot cap.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Seat support tube",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Back support rod",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Tubular classroom chair leg.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet foot cap.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Tubular classroom chair leg.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Quiet foot cap.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolRubber"
+      ]
+    },
+    {
+      "name": "Seat support tube.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Back support rod.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Rounded molded seat",
+      "triangles": 108,
+      "materials": [
+        "SchoolPlastic"
+      ]
+    },
+    {
+      "name": "Molded classroom back",
+      "triangles": 108,
+      "materials": [
+        "SchoolPlastic"
+      ]
+    },
+    {
+      "name": "Hand grip molding",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "ec80d1037b70d1051383848bd8d406a5b433654cd98fe7d243ba1799aba98913",
+  "fbx_bytes": 44780
+}

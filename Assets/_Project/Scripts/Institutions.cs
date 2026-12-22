@@ -19,6 +19,15 @@ namespace Greywood
             return false;
         }
     }
+    public static class SchoolAppearance
+    {
+        public static bool Supports(Parcel h)=>h!=null&&h.Campus==Parcel.School;
+        public static bool StudentDesk(Fitting f)=>f?.house!=null&&Supports(f.house)&&f.kind==Fixture.Desk&&f.label=="Student desk";
+        public static bool StudentChair(Fitting f)=>f?.house!=null&&Supports(f.house)&&f.house.below!=null&&f.kind==Fixture.Chair&&
+            f.house.items.Exists(d=>StudentDesk(d)&&Math.Abs(d.x-f.x)<.025f&&Math.Abs(d.z-f.z-.76f)<.025f);
+        public static bool Library(Fitting f)=>f?.house?.id==Parcel.School&&f.kind==Fixture.Bookcase&&f.label=="Library";
+        public static float DisplayYaw(Fitting f)=>StudentDesk(f)?180:StudentChair(f)?0:MedicalCampusAppearance.DisplayYaw(f);
+    }
     public sealed partial class Parcel
     {
         public const int School=61,Prison=62,Mall=63;

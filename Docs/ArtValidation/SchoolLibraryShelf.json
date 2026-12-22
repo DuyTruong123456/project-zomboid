@@ -1,0 +1,173 @@
+{
+  "asset": "SchoolLibraryShelf",
+  "units": "metres",
+  "dims": [
+    0.8759999871253967,
+    0.6365000009536743,
+    1.7645000219345093
+  ],
+  "minimum": [
+    -0.43799999356269836,
+    -0.31825000047683716,
+    0.0
+  ],
+  "maximum": [
+    0.43799999356269836,
+    0.31825000047683716,
+    1.7645000219345093
+  ],
+  "triangles": 2160,
+  "triangle_budget": 2700,
+  "materials": [
+    "SchoolBirch",
+    "SchoolLaminate",
+    "SchoolPlastic",
+    "SchoolSteel"
+  ],
+  "parts": [
+    {
+      "name": "Durable library plywood end",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Durable library plywood end.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Shelf backing",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Shelf board",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Edge label strip",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Shelf board.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Edge label strip.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Shelf board.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Edge label strip.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Shelf board.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Edge label strip.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Shelf board.004",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Edge label strip.004",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Shelf board.005",
+      "triangles": 108,
+      "materials": [
+        "SchoolBirch"
+      ]
+    },
+    {
+      "name": "Edge label strip.005",
+      "triangles": 108,
+      "materials": [
+        "SchoolLaminate"
+      ]
+    },
+    {
+      "name": "Fixed low bookend",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Fixed low bookend.001",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Fixed low bookend.002",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Fixed low bookend.003",
+      "triangles": 108,
+      "materials": [
+        "SchoolSteel"
+      ]
+    },
+    {
+      "name": "Upper library index label",
+      "triangles": 108,
+      "materials": [
+        "SchoolPlastic"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "71caa936d069a39149373a7de7df38915845b2c8e5c7be8182c9307bbaa09afc",
+  "fbx_bytes": 53324
+}

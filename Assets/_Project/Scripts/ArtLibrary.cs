@@ -135,6 +135,11 @@ namespace Greywood
                     gloss=variant is 1 or 2 or 3 or 8?.23f:.10f;
                     metal=variant is 1 or 2 or 3 or 8?.11f:0;
                     break;
+                case "SchoolLaminate":map=null;color=0x7f9b88;gloss=.31f;break;
+                case "SchoolBirch":map="wood_planks_dirt";color=0xc2b295;gloss=.28f;break;
+                case "SchoolSteel":map=null;color=0x707d78;gloss=.41f;metal=.58f;break;
+                case "SchoolRubber":map=null;color=0x2d3532;gloss=.17f;break;
+                case "SchoolPlastic":map=null;color=0x5d836d;gloss=.33f;break;
                 case "PoliceReceptionFloor":map="civic_terrazzo";color=0xd5d9d6;gloss=.29f;break;
                 case "PoliceLaminate":map=null;color=0x465963;gloss=.32f;break;
                 case "PoliceStone":map="plastered_wall_02";color=0x9daba8;gloss=.42f;break;
