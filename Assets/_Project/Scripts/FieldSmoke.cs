@@ -4219,7 +4219,14 @@ namespace Greywood
                 g.Advance(45);Present();yield return Capture("NoaSoakedFabric",.15f);Require(g.wetness>=55&&survivor.PlayerWetLook==FabricWetLook.Soaked&&survivor.OriginAccessoriesMatch(SurvivorOrigin.ForestSurveyor),"actual soaked fabric preserves role accessories");
                 g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);g.Advance(160);Present();yield return Capture("NoaDriedFabric",.15f);
                 Require(g.RainCover&&g.wetness<15&&survivor.PlayerWetLook==FabricWetLook.Dry&&survivor.OriginAccessoriesMatch(SurvivorOrigin.ForestSurveyor),"actual covered drying restores original look");
-                Debug.Log("Player wet look smoke PASS: actual forest rain dry/damp/soaked, real shelter drying and preserved personal rig");inRun=false;Application.Quit();yield break;
+                g=FootstepSurfaceChecks.DirtyClothes();Enter(g);Present();yield return null;
+                Require(g.playerGrime>=20&&survivor.PlayerGrimeLook>0,"actual wet-ground walking creates visible persistent clothes grime");yield return Capture("PlayerActualDirtyFabric",.12f);
+                string grimePath=Path.Combine(output,"player-grime-save.json");
+                try{Require(SaveSlots.Write(grimePath,g),"actual grime save");var copy=SaveSlots.Read(grimePath);Require(copy!=null&&Mathf.Abs(copy.playerGrime-g.playerGrime)<.001f,"actual saved dirt");}finally{if(File.Exists(grimePath))File.Delete(grimePath);}
+                var sink=g.shelter.Find(Fixture.Sink);g.X=g.CameraX=sink.X;g.Z=g.CameraZ=sink.Z+.7f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();g.bag.Add(Item.Water);
+                Require(g.CleanClothes(sink)=="Clothes cleaned"&&g.playerGrime<20,"actual nearby paid clothes wash");Present();yield return null;
+                Require(survivor.PlayerGrimeLook==0,"actual original fabric palette restored");yield return Capture("PlayerClothesWashed",.12f);
+                Debug.Log("Player wet look smoke PASS: actual forest rain dry/damp/soaked, real shelter drying and preserved personal rig, persistent grime and actual paid wash");inRun=false;Application.Quit();yield break;
             }
             if(curtainSightSmoke)
             {

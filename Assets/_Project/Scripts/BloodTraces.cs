@@ -46,7 +46,7 @@ namespace Greywood
                 foreach(var e in enemies)e.lastBloodTrace=0;
             }
             if(bloodTraces.Count>=MaxBloodTraces)bloodTraces.RemoveAt(0);
-            bloodTraces.Add(new BloodTrace{id=++bloodTraceSerial,floor=level,x=X,z=Z,life=BloodTraceLifetime,exposed=!SoundRoofed(X,Z,level)});
+            bloodTraces.Add(new BloodTrace{id=++bloodTraceSerial,floor=level,x=X,z=Z,life=BloodTraceLifetime,exposed=!SoundRoofed(X,Z,level)});GrimeBloodMark();
             if(!traceWarned&&noticeTime<=.1f)
             {Tell("Bleeding • infected notice tracks");traceWarned=true;}
         }

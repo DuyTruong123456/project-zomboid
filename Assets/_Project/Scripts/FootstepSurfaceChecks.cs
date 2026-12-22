@@ -144,8 +144,24 @@ namespace Greywood
 
             Console.WriteLine("Infected trails: accepted nearby walking, separate bounded wet soil marks, real rain decay, expiry and dry exclusion passed");
         }
+        public static Expedition DirtyClothes()
+        {
+            var g=At(-90,49,450);for(int i=0;i<180;i++)g.Step((i/30)%2==0?1:-1,(i/30)%2==0?1:-1,false,false,false,.05f);
+            Need(g.playerGrime>=20,"actual repeated wet soil walking soils clothing");
+            return g;
+        }
+        public static void GrimeChecks()
+        {
+            var g=DirtyClothes();float dirt=g.playerGrime;g.Advance(35);Need(g.playerGrime==dirt&&g.mudBootSteps==0,"lasting garment dirt independent of fading bootprints");
+            var sink=g.shelter.Find(Fixture.Sink);Need(g.CleanClothes(sink)=="Find a safe reachable wash fixture","no remote washing");
+            g.X=g.CameraX=sink.X;g.Z=g.CameraZ=sink.Z+.7f;g.Refresh(true);g.Travel(0);g.Plant();g.enemies.Clear();
+            while(g.bag.Take(Item.Water)){}Need(g.CleanClothes(sink)=="Need one clean water"&&g.playerGrime==dirt,"no free cleaning");
+            g.bag.Add(Item.Water);float time=g.MealNow;Need(g.CleanClothes(sink)=="Clothes cleaned"&&g.bag.Count(Item.Water)==0&&g.playerGrime<dirt&&g.MealNow==time+8,"actual local paid washing and elapsed time");
+            Console.WriteLine("Garment grime: actual wet walking, persistent dirt, safe local paid clean water and original boot carry passed");
+        }
         public static void Run()
         {
+            GrimeChecks();
             FrostChecks();FrostPrintChecks();MudChecks();DeerTrackChecks();InfectedTrackChecks();
             var g=At(8,10);Need(g.CurrentFootGround==FootGround.Pavement&&OneStep(g)=="step","actual dry road keeps base cue");
             g=At(-90,49);Need(g.CurrentFootGround==FootGround.Grass&&OneStep(g)=="stepGrass","actual soft outdoor ground");

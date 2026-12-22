@@ -1203,7 +1203,8 @@ namespace Greywood
                 var item=i==0?Item.Bandage:i==1?Item.Kit:Item.Antiseptic;int n=game.bag.Count(item);
                 if(n>0 && Button(x+i*145,596,139,Tr(Pack.Labels[(int)item])+" ×"+n))game.Consume(item);}
             string coldRoom=game.ColdRoomStatus;
-            Text(x,643,465,$"{Tr("Wetness")}  {game.wetness:0}%   /   {Tr(game.ChillState)}"+(coldRoom.Length>0?" • "+Tr(coldRoom):""),coldRoom.Length>0?14:17,0x96cadd);
+            Text(x,643,465,$"{Tr("Wetness")}  {game.wetness:0}%   /   {Tr(game.ChillState)}"+(coldRoom.Length>0?" • "+Tr(coldRoom):"")+(game.playerGrime>=20?" • "+Tr(game.GrimeState)+" "+game.playerGrime.ToString("0")+"%":""),coldRoom.Length>0||game.playerGrime>=20?12:17,0x96cadd);
+
             if(game.exposureStrain>=1)Text(x,666,465,Tr(game.ExposureState)+" "+game.exposureStrain.ToString("0")+"%"+(game.ExposureRecovery<.999f?" • "+Tr("Stamina recovery")+" −"+((1-game.ExposureRecovery)*100).ToString("0")+"%":""),13,Gold,17,localize:false);
             if(game.LastSleepQuality.Length>0)Text(x,684,465,Tr("Last sleep")+" • "+Tr(game.LastSleepQuality),14,game.lastSleepQuality==1?Green:Gold,20,localize:false);
             if(game.mealUpset>=.1f)Text(x,704,465,Tr("Stomach upset")+" "+game.mealUpset.ToString("0")+"% • "+Tr("Extra thirst and fatigue, temporary"),13,Gold,20,localize:false);

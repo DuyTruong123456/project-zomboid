@@ -4,7 +4,29 @@ namespace Greywood
 {
     public sealed partial class Expedition
     {
-        public float wetness, chill;
+        public float wetness, chill,playerGrime;
+        public const string CleanClothesAction="Clean clothes • 1 L";
+        public string GrimeState=>playerGrime<20?"Clean clothes":playerGrime<50?"Dusty clothes":playerGrime<80?"Dirty clothes":"Heavily soiled clothes";
+        void GrimeFootstep(FootGround ground)
+        {
+            float add=ground is FootGround.Mud or FootGround.WetGrass?1.8f:ground==FootGround.Water?.55f:0;
+            playerGrime=ValidPercent(playerGrime+add);
+        }
+        void GrimeBloodMark()=>playerGrime=ValidPercent(playerGrime+1.1f);
+        public bool CleanClothesFixture(Fitting o)=>o?.house!=null&&o.kind is Fixture.Sink or Fixture.Shower or Fixture.Bath&&!o.state.removed&&!o.state.broken;
+        public string CleanClothes(Fitting o)
+        {
+            if(!CleanClothesFixture(o)||health<=0||driver!=0||boarding!=0||WalkingStairs||HandsBusy||Combat||LocalCampDanger(4)||
+                ByKey(o.house.id)!=o.house||!o.house.items.Contains(o)||o.house.Level!=level||!o.house.Contains(X,Z)||Range(o.X,o.Z)>1.95f||!o.house.Sight(X,Z,o.X,o.Z))return "Find a safe reachable wash fixture";
+            if(playerGrime<20)return "Clothes are clean enough";
+            if(!bag.Take(Item.Water))return "Need one clean water";
+            Advance(8);if(health<=0)return "Cleaning interrupted";
+            CleanGrime(65);Noise(o.X,o.Z,3,"splash");return "Clothes cleaned";
+        }
+        void CleanGrime(float amount)
+        {
+            playerGrime=ValidPercent(playerGrime-amount);mudBootSteps=0;mudBootUntil=0;
+        }
         // Original fictional exposure fatigue, distinct from infection and
         // ordinary chill. Existing saves start neutral; severe effects require
         // real sustained wet winter exposure rather than a single rainy step.
@@ -31,7 +53,7 @@ namespace Greywood
         }
         internal void RestoreWeather()
         {
-            wetness=ValidPercent(wetness);chill=ValidPercent(chill);exposureStrain=ValidPercent(exposureStrain);
+            wetness=ValidPercent(wetness);chill=ValidPercent(chill);playerGrime=ValidPercent(playerGrime);exposureStrain=ValidPercent(exposureStrain);
             exposureCoughAt=float.IsNaN(exposureCoughAt)||exposureCoughAt<0?0:Math.Min(MealNow+90,exposureCoughAt);RestoreGarmentWear();
         }
         static float ValidPercent(float v)=>float.IsNaN(v)||v<0?0:Math.Min(100,v);

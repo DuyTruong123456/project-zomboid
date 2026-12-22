@@ -99,6 +99,7 @@ namespace Greywood
                 case Fixture.Sink:if(s.on) yield return "Fill";goto case Fixture.Panel;
                 case Fixture.TV:case Fixture.Radio:case Fixture.Lamp:case Fixture.Panel:yield return s.on?"Switch off":"Switch on";break;
             }
+            if(g.playerGrime>=20&&g.CleanClothesFixture(this))yield return Expedition.CleanClothesAction;
             if(kind==Fixture.Radio && s.on) yield return "Tune";
             if(g.BatteryRadio(this)&&!s.on)yield return "Start battery lure";
             if(kind is Fixture.Chair or Fixture.Sofa or Fixture.Table or Fixture.Box)
@@ -414,7 +415,8 @@ namespace Greywood
                     if(bag.Count(Item.Food)<1 || !bag.AddMeal(MealNow+720+cookMinutes)){Need("beans and a free slot");return;}
                     bag.Take(Item.Food);Advance(cookMinutes);GainCookingPractice();Noise(o.X,o.Z,5,"knock");break;
                 case "Recover bathwater":Tell(RecoverBathWater(o));return;
-                case "Wash":if(!pump){Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);break;
+                case CleanClothesAction:Tell(CleanClothes(o));return;
+                case "Wash":if(!pump){Need("running water");return;}fatigue=Math.Max(0,fatigue-15);Advance(6);CleanGrime(50);break;
                 case "Rest":
                     if(Combat)return;
                     bool regentRest=RegentRestStart(o);float regentStart=MealNow;

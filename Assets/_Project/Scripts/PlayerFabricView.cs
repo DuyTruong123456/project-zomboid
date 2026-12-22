@@ -15,6 +15,7 @@ namespace Greywood
         List<WetFabricSlot> wetFabric;
         public FabricWetLook PlayerWetLook {get;private set;}
         public int PlayerMudLook {get;private set;}
+        public int PlayerGrimeLook {get;private set;}
         public int PlayerFabricSlots=>wetFabric?.Count??0;
         // Only the real player's skinned clothing slots. Do not attach any
         // effects to bare skin/hair or metal origin accessories; preserve their
@@ -49,19 +50,21 @@ namespace Greywood
                 slot.gloss=slot.material.GetFloat("_Smoothness");
                 if(appliedOrigin>=0&&!slot.dry.isEmpty)slot.gloss=slot.dry.GetFloat("_Smoothness");
             }
-            PlayerWetLook=FabricWetLook.Dry;PlayerMudLook=0;
+            PlayerWetLook=FabricWetLook.Dry;PlayerMudLook=0;PlayerGrimeLook=0;
         }
         public void UpdatePlayerWetLook(float wetness)=>UpdatePlayerFabric(wetness,0);
-        public void UpdatePlayerFabric(float wetness,int mudSteps)
+        public void UpdatePlayerFabric(float wetness,int mudSteps)=>UpdatePlayerCondition(wetness,mudSteps,0);
+        public void UpdatePlayerCondition(float wetness,int mudSteps,float grime)
         {
             if(originWear==null)return; // actual player only, not NPC or infected
             if(wetFabric==null)CachePlayerFabric();
             var next=PlayerFabricAppearance.Look(wetness);int mud=PlayerFabricAppearance.MudLevel(mudSteps);
-            if(next==PlayerWetLook&&mud==PlayerMudLook)return;
+            int dirt=grime<20?0:grime<50?1:grime<80?2:3;
+            if(next==PlayerWetLook&&mud==PlayerMudLook&&dirt==PlayerGrimeLook)return;
             foreach(var slot in wetFabric)
             {
                 int sole=slot.boots?mud:0;
-                if(next==FabricWetLook.Dry&&sole==0)
+                if(next==FabricWetLook.Dry&&sole==0&&dirt==0)
                 {
                     slot.renderer.SetPropertyBlock(slot.dry.isEmpty?null:slot.dry,slot.index);
                     continue;
@@ -71,13 +74,14 @@ namespace Greywood
                 // Existing actual carried mud loads only the original boot
                 // material. Retain source texture, normals and all body slots.
                 if(sole>0)wet=Color.Lerp(wet,new Color(.45f,.30f,.17f,c.a),PlayerFabricAppearance.MudBlend(sole));
+                if(dirt>0)wet=Color.Lerp(wet,new Color(.35f,.28f,.18f,c.a),dirt*.085f);
                 slot.effect.SetColor("_BaseColor",wet);
                 float gloss=PlayerFabricAppearance.Gloss(next,slot.gloss,slot.boots);
                 if(sole>0)gloss=Mathf.Max(0,gloss-.025f*sole);
                 slot.effect.SetFloat("_Smoothness",gloss);
                 slot.renderer.SetPropertyBlock(slot.effect,slot.index);
             }
-            PlayerWetLook=next;PlayerMudLook=mud;
+            PlayerWetLook=next;PlayerMudLook=mud;PlayerGrimeLook=dirt;
         }
     }
 }

@@ -212,7 +212,7 @@ namespace Greywood
                 actor=Vector3.Lerp(actor,Footing(car.x,car.z),Mathf.SmoothStep(0,1,(f-.53f)*2));
                 seat=f>.78f;
             }
-            survivor.UpdatePlayerFabric(game.wetness,game.mudBootSteps);
+            survivor.UpdatePlayerCondition(game.wetness,game.mudBootSteps,game.playerGrime);
             if(seat)survivor.Hide();
             else survivor.Tick(actor,dt,transit||controls.Crouch||touchCrouch||(game.ForestBusy&&!game.OrchardGathering),game.health<=0,
                 game.damageFlash,Swing,game.FirearmDrawn || gunTime>0,game.Primary==Item.Axe,
