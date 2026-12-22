@@ -44,27 +44,38 @@ namespace Greywood
             public float life,size;
             public bool exposed;
         }
-        const int CombatDropCapacity=96,CombatStainCapacity=36;
+        sealed class ImpactSurfaceMark
+        {
+            public Transform root;
+            public float life;
+            public int floor;
+            public bool stairs;
+        }
+        const int CombatDropCapacity=96,CombatStainCapacity=36,CombatSurfaceCapacity=24;
         readonly ImpactDrop[] combatDrops=new ImpactDrop[CombatDropCapacity];
         readonly ImpactStain[] combatStains=new ImpactStain[CombatStainCapacity];
+        readonly ImpactSurfaceMark[] combatSurfaceMarks=new ImpactSurfaceMark[CombatSurfaceCapacity];
         Mesh combatBlotMesh;
         Expedition impactViewRun;
-        int impactCursor,dropCursor,stainCursor;
+        int impactCursor,dropCursor,stainCursor,surfaceCursor;
         float lastImpactClock;
         CombatImpactKind lastVisibleImpactKind;
         Vector3 lastVisibleImpactPoint;
         int ActiveCombatDrops=>System.Array.FindAll(combatDrops,d=>d!=null&&d.active&&d.root&&d.root.gameObject.activeSelf).Length;
         int ActiveCombatStains=>System.Array.FindAll(combatStains,d=>d!=null&&d.life>0&&d.root&&d.root.gameObject.activeSelf).Length;
+        int ActiveCombatSurfaceMarks=>System.Array.FindAll(combatSurfaceMarks,d=>d!=null&&d.life>0&&d.root&&d.root.gameObject.activeInHierarchy).Length;
         void ClearCombatImpactVisuals()
         {
             foreach(var d in combatDrops)if(d!=null){d.active=false;if(d.root)d.root.gameObject.SetActive(false);}
             foreach(var s in combatStains)if(s!=null){s.life=0;if(s.root)s.root.gameObject.SetActive(false);}
-            dropCursor=stainCursor=0;
+            foreach(var m in combatSurfaceMarks)if(m!=null){m.life=0;if(m.root){m.root.gameObject.SetActive(false);m.root.SetParent(null,true);}}
+            dropCursor=stainCursor=surfaceCursor=0;
         }
         void FreeCombatImpactVisuals()
         {
             foreach(var d in combatDrops)if(d?.root)Destroy(d.root.gameObject);
             foreach(var s in combatStains)if(s?.root)Destroy(s.root.gameObject);
+            foreach(var m in combatSurfaceMarks)if(m?.root)Destroy(m.root.gameObject);
             if(combatBlotMesh)Destroy(combatBlotMesh);
         }
         Mesh CombatBlot()
@@ -103,23 +114,38 @@ namespace Greywood
             s.root.position=Footing(at.x,at.z)+Vector3.up*.013f;s.root.rotation=Quaternion.Euler(0,seed*37%360,0);
             s.root.localScale=new Vector3(size,1,size);s.root.gameObject.SetActive(true);
         }
+        void SpawnActorContactMark(Transform anchor,Vector3 point,Vector3 direction,CombatImpact impact)
+        {
+            if(!anchor||direction.sqrMagnitude<.001f)return;
+            var mark=combatSurfaceMarks[surfaceCursor++%CombatSurfaceCapacity]??=new ImpactSurfaceMark();
+            if(!mark.root)mark.root=CombatRenderObject("Temporary bone-attached blood mark",CombatBlot(),Enamel(0x812b30));
+            var t=mark.root;t.SetParent(null,true);
+            var normal=-direction.normalized;
+            t.SetPositionAndRotation(point+normal*.012f,Quaternion.FromToRotation(Vector3.up,normal)*Quaternion.Euler(0,impact.Id*47%360,0));
+            float size=impact.Zone==ZoneHit.Torso?.23f:.16f;t.localScale=new Vector3(size,1,size);
+            // Follows the actual animated bone, never modifies shared skinned
+            // meshes/materials or adds collision. Retired with the actor/run.
+            t.SetParent(anchor,true);t.gameObject.SetActive(true);
+            mark.life=22;mark.floor=impact.Floor;mark.stairs=impact.OnStairs;
+        }
         void SpawnCombatBurst(CombatImpact impact)
         {
             if(impact.Floor!=game.level&&!(impact.OnStairs&&game.WalkingStairs)||
                 !impact.OnStairs&&!game.VisibleAt(impact.X,impact.Z)||game.Range(impact.X,impact.Z)>21)return;
             var direction=new Vector3(impact.DirX,0,impact.DirZ).normalized;
-            Vector3 point=Vector3.zero;
+            Vector3 point=Vector3.zero;Transform anchor=null;
             bool found=false;
-            if(impact.Kind==CombatImpactKind.PlayerBite)found=survivor.TryCombatContact(impact.Zone,direction,out point);
+            if(impact.Kind==CombatImpactKind.PlayerBite)found=survivor.TryCombatContact(impact.Zone,direction,out point,out anchor);
             else
             {
                 int index=game.enemies.FindIndex(e=>e.id==impact.TargetId);
-                if(index>=0&&index<walkers.Count&&walkers[index]!=null)found=walkers[index].TryCombatContact(impact.Zone,direction,out point);
+                if(index>=0&&index<walkers.Count&&walkers[index]!=null)found=walkers[index].TryCombatContact(impact.Zone,direction,out point,out anchor);
             }
             // A removed/streamed actor cannot create an invisible remote cue.
             if(!found)return;
             if(Vector2.Distance(new Vector2(point.x,point.z),new Vector2(impact.X,impact.Z))>1.35f)return;
             lastVisibleImpactKind=impact.Kind;lastVisibleImpactPoint=point;
+            SpawnActorContactMark(anchor,point,direction,impact);
             int count=economy||prefs.quietCamera?5:impact.Kind==CombatImpactKind.Shot?13:impact.Kind==CombatImpactKind.Melee?10:9;
             var rng=new System.Random(impact.Id*161+17);float R(float a,float b)=>a+(b-a)*(float)rng.NextDouble();
             for(int i=0;i<count;i++)
@@ -172,6 +198,14 @@ namespace Greywood
                 d.position=next;d.root.position=next;
                 if(d.velocity.sqrMagnitude>.01f)d.root.rotation=Quaternion.FromToRotation(Vector3.up,d.velocity.normalized);
                 d.root.gameObject.SetActive(d.stairs||game.VisibleAt(next.x,next.z));
+            }
+            foreach(var m in combatSurfaceMarks)
+            {
+                if(m==null||m.life<=0||!m.root)continue;
+                m.life-=clockChange;
+                if(m.life<=0){m.root.gameObject.SetActive(false);m.root.SetParent(null,true);continue;}
+                m.root.gameObject.SetActive((m.floor==game.level||(m.stairs&&game.WalkingStairs))&&game.Range(m.root.position.x,m.root.position.z)<22&&
+                    (m.stairs||game.VisibleAt(m.root.position.x,m.root.position.z)));
             }
             foreach(var s in combatStains)
             {

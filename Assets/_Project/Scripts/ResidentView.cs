@@ -386,16 +386,16 @@ namespace Greywood
         }
         public InfectedPosture VisualPosture=>InfectedPostureAppearance.Profile(Identity);
         public InfectedPosturePose AppliedPosture{get;private set;}
-        public bool TryCombatContact(ZoneHit zone,Vector3 direction,out Vector3 at)
+        public bool TryCombatContact(ZoneHit zone,Vector3 direction,out Vector3 at,out Transform anchor)
         {
-            at=Vector3.zero;if(!root||!root.gameObject.activeInHierarchy)return false;
+            at=Vector3.zero;anchor=null;if(!root||!root.gameObject.activeInHierarchy)return false;
             int side=Vector3.Dot(root.right,-direction)>=0?1:0;
             switch(zone)
             {
-                case ZoneHit.Head:at=head.position;break;
-                case ZoneHit.Arm:at=Vector3.Lerp(arms[side].position,elbows[side].position,.48f);break;
-                case ZoneHit.Leg:at=Vector3.Lerp(thighs[side].position,knees[side].position,.55f);break;
-                default:at=Vector3.Lerp(spine.position,(arms[0].position+arms[1].position)*.5f,.52f);break;
+                case ZoneHit.Head:anchor=head;at=head.position;break;
+                case ZoneHit.Arm:anchor=arms[side];at=Vector3.Lerp(arms[side].position,elbows[side].position,.48f);break;
+                case ZoneHit.Leg:anchor=thighs[side];at=Vector3.Lerp(thighs[side].position,knees[side].position,.55f);break;
+                default:anchor=spine;at=Vector3.Lerp(spine.position,(arms[0].position+arms[1].position)*.5f,.52f);break;
             }
             // The actual animated bone provides the point; a small surface
             // offset toward the contacting direction is render-only.
