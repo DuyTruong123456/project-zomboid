@@ -1,0 +1,7 @@
+# Circuit-linked public-building lighting
+
+Four original metre-scale wall-mounted fixtures distinguish Willow Academy and police reception (fluorescent strip), Galleria and municipal terminal (commercial panel), fire service and Fort Ashfall humanitarian relief areas (utility lamp), and the Regent cinema (warm Deco sconce).
+
+- 35 deterministic mounts across the actual county ground parcels and authored upper floors. Each fits an existing side wall, remains in the correct room, introduces no collider, and uses the actual building circuit. A camera cutaway hides the housing without falsely removing its real light contribution.
+- Existing revealed-room streaming rules and the bounded one nearest physical point light per visible parcel are retained. Modest, slow fixture wear dimming respects flash intensity, quiet camera and economy settings; theatre light remains warm and dim. No change to survival power, fuel, loot, save format, or medical lighting.
+- Four original Blender FBX models passed strict pre-export envelopes and independent actual re-import checks. All four actual previews reviewed. Runtime materials have separate diffusers and warm glass. Whole model passes 5,644/5,644 interaction approaches; placement checks include each authored upper floor; all four installed Unity source compilers passed. Actual Unity import/runtime and native gameplay/visual performance gate remain queued, not installed yet.

@@ -73,7 +73,8 @@ namespace Greywood
         {
             public Transform root;
             public Renderer renderer;
-            public int index,seed;
+            public int index,seed,wall=-1;
+            public PublicLightStyle style;
             public Light light;
             public float last=-1;
         }
@@ -99,13 +100,41 @@ namespace Greywood
                 if(lit&&rig.seed%5==1&&prefs.flash>0&&!prefs.quietCamera&&!economy)
                     intensity=1-.12f*Mathf.Clamp01(prefs.flash)*(.5f+.5f*Mathf.Sin(clock*1.7f+rig.seed));
                 rig.light.enabled=rig==nearest;
-                rig.light.intensity=(game.Night?3.2f:1.35f)*intensity;
+                bool warm=rig.style==PublicLightStyle.Theatre;
+                float brightness=rig.style switch {PublicLightStyle.Theatre=>.54f,PublicLightStyle.Utility=>.72f,PublicLightStyle.Shop=>.90f,_=>1f};
+                rig.light.intensity=(game.Night?3.2f:1.35f)*intensity*brightness;
+                // A cutaway wall is a camera convention, not a power failure.
+                // Keep the actual light contribution but never float its housing.
+                if(rig.wall>=0&&c.walls[rig.wall].position.y<c.parcel.Elevation-.04f)
+                    rig.root.gameObject.SetActive(false);
                 if(Mathf.Abs(rig.last-intensity)<.018f)continue;
                 rig.last=intensity;
                 var block=new MaterialPropertyBlock();rig.renderer.GetPropertyBlock(block,rig.index);
-                block.SetColor("_BaseColor",Color.Lerp(Tint(0x667776),Tint(0xd7eee9),intensity));
-                block.SetColor("_EmissionColor",new Color(.24f,.43f,.41f)*intensity);
+                block.SetColor("_BaseColor",Color.Lerp(Tint(warm?0x786d58:0x667776),Tint(warm?0xffe3af:0xd7eee9),intensity));
+                block.SetColor("_EmissionColor",(warm?new Color(.46f,.29f,.13f):new Color(.24f,.43f,.41f))*intensity);
                 rig.renderer.SetPropertyBlock(block,rig.index);
+            }
+        }
+        void DressPublicLighting(Chunk c)
+        {
+            if(!c.detailed)return;
+            var h=c.parcel;
+            foreach(var mount in PublicLightingPlan.Layout(h))
+            {
+                var t=Rent(PublicLightingPlan.Model(mount.style),new Vector3(mount.x,h.Elevation+2.13f,mount.z),mount.yaw);
+                c.models.Add(t);c.indoor.Add(t);
+                bool warm=mount.style==PublicLightStyle.Theatre;
+                foreach(var renderer in t.GetComponentsInChildren<Renderer>(true))
+                {
+                    var mats=renderer.sharedMaterials;
+                    for(int index=0;index<mats.Length;index++)if(mats[index].name==(warm?"PublicLightWarm":"PublicLightDiffuser"))
+                    {
+                        var lamp=Bulb("Public wall luminaire",t.position+t.forward*.31f+Vector3.down*.09f,
+                            Tint(warm?0xffd09c:0xd4efea),warm?4.2f:5.6f,0);
+                        lamp.enabled=false;
+                        c.clinicalLamps.Add(new ClinicalLampRig{root=t,renderer=renderer,index=index,light=lamp,seed=mount.seed,style=mount.style,wall=mount.wall});
+                    }
+                }
             }
         }
         void DressLandmark(Chunk c)

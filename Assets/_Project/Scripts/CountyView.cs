@@ -333,7 +333,7 @@ namespace Greywood
                     h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort?0:v);
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
-            DressResidentialDrainage(c);
+            DressResidentialDrainage(c);DressPublicLighting(c);
             if(h.below!=null)
             {
                 foreach(var o in h.items)if(o.kind!=Fixture.Stairs)

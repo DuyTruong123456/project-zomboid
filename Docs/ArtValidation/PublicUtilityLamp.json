@@ -1,0 +1,74 @@
+{
+  "asset": "PublicUtilityLamp",
+  "units": "metres",
+  "dims": [
+    0.6800000071525574,
+    0.24300000071525574,
+    0.1915000081062317
+  ],
+  "minimum": [
+    -0.3400000035762787,
+    -0.12150000035762787,
+    0.0
+  ],
+  "maximum": [
+    0.3400000035762787,
+    0.12150000035762787,
+    0.1915000081062317
+  ],
+  "triangles": 648,
+  "triangle_budget": 1000,
+  "materials": [
+    "PublicLightDark",
+    "PublicLightDiffuser",
+    "PublicLightSteel"
+  ],
+  "parts": [
+    {
+      "name": "Simple industrial mounting rail",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    },
+    {
+      "name": "Sealed utility lamp casing",
+      "triangles": 108,
+      "materials": [
+        "PublicLightDark"
+      ]
+    },
+    {
+      "name": "Recessed frosted utility lens",
+      "triangles": 108,
+      "materials": [
+        "PublicLightDiffuser"
+      ]
+    },
+    {
+      "name": "Simple lens retaining band",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    },
+    {
+      "name": "Simple lens retaining band.001",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    },
+    {
+      "name": "Simple lens retaining band.002",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "2f13459f11bdfcbfe0ed6132c29753b479de9979b0dc0bc012f25f8739b85834",
+  "fbx_bytes": 28124
+}

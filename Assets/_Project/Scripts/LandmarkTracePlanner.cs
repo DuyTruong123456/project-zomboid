@@ -301,4 +301,86 @@ namespace Greywood
             return true;
         }
     }
+    public enum PublicLightStyle { None, School, Shop, Utility, Theatre }
+    public readonly struct PublicLightMount
+    {
+        public readonly PublicLightStyle style;
+        public readonly int wall,room,seed;
+        public readonly float x,z,yaw;
+        public PublicLightMount(PublicLightStyle style,int wall,int room,int seed,float x,float z,float yaw)
+        {this.style=style;this.wall=wall;this.room=room;this.seed=seed;this.x=x;this.z=z;this.yaw=yaw;}
+    }
+    public static class PublicLightingPlan
+    {
+        public static PublicLightStyle Style(Parcel h)
+        {
+            if(h==null)return PublicLightStyle.None;
+            if(SchoolAppearance.Supports(h)||h.PoliceStation)return PublicLightStyle.School;
+            if(MallAppearance.Supports(h)||h.id==Parcel.AirportTerminal)return PublicLightStyle.Shop;
+            if(FireStationAppearance.Supports(h)||h.MilitarySite)return PublicLightStyle.Utility;
+            if(CinemaAppearance.Supports(h))return PublicLightStyle.Theatre;
+            return PublicLightStyle.None;
+        }
+        public static string Model(PublicLightStyle style)=>style switch
+        {
+            PublicLightStyle.School=>"PublicSchoolStrip",PublicLightStyle.Shop=>"PublicShopPanel",
+            PublicLightStyle.Utility=>"PublicUtilityLamp",PublicLightStyle.Theatre=>"PublicTheatreSconce",_=>null
+        };
+        public static List<PublicLightMount> Layout(Parcel h)
+        {
+            var result=new List<PublicLightMount>(3);var style=Style(h);
+            if(style==PublicLightStyle.None)return result;
+            void Mount(int side,float along,int room)
+            {
+                for(int index=0;index<h.walls.Count;index++)
+                {
+                    var b=h.walls[index];
+                    if(Math.Abs(b.x-h.x-side*h.w)>.05f || b.d<=b.w ||
+                        Math.Abs(along-b.z)+.57f>b.d*.5f)continue;
+                    float x=b.x-side*Math.Max(.20f,b.w*.5f+.07f);
+                    if(!h.Contains(x,along)||h.Room(x,along)!=room)continue;
+                    result.Add(new PublicLightMount(style,index,room,h.id*4+result.Count,x,along,side<0?90:-90));return;
+                }
+            }
+            if(!h.Split)
+            {
+                Mount(-1,h.z-h.d*.43f,0);Mount(1,h.z+h.d*.43f,0);
+            }
+            else
+            {
+                float front=(h.z-h.d+h.Divider)*.5f,rear=(h.z+h.d+h.Divider)*.5f;
+                Mount(-1,front,0);Mount(-1,rear,1);
+                if(h.w>5||h.Suite)Mount(1,rear,2);
+            }
+            return result;
+        }
+    }
+    public static class PublicLightingChecks
+    {
+        public static int Run()
+        {
+            int count=0;
+            foreach(var ground in County.Generate())
+            for(var h=ground;h!=null;h=h.above)
+            {
+                var style=PublicLightingPlan.Style(h);var mounts=PublicLightingPlan.Layout(h);
+                if(style==PublicLightStyle.None)
+                {
+                    if(mounts.Count!=0)throw new Exception("Unexpected public lighting "+h.id);
+                    continue;
+                }
+                if(mounts.Count<2||mounts.Count>3)throw new Exception("Incomplete public lighting "+h.id);
+                foreach(var m in mounts)
+                {
+                    var wall=h.walls[m.wall];
+                    if(!h.Contains(m.x,m.z)||h.Room(m.x,m.z)!=m.room||
+                        Math.Abs(m.z-wall.z)+.57f>wall.d*.5f||Math.Abs(m.x-wall.x)<wall.w*.5f||
+                        m.style!=style||PublicLightingPlan.Model(m.style)==null)
+                        throw new Exception("Invalid wall mounted fitting "+h.id);
+                    count++;
+                }
+            }
+            return count;
+        }
+    }
 }

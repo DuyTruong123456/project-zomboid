@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 public sealed class PoliceReceptionAssetTests
 {
+    [Test] public void PublicMountedLightingFollowsActualWalls(){Assert.Greater(PublicLightingChecks.Run(),20);}
     [Test] public void OriginalTerrazzoColourAndNormalImportMatch()
     {
         foreach(string suffix in new[]{"","_N"})
@@ -15,6 +16,10 @@ public sealed class PoliceReceptionAssetTests
             Assert.AreEqual(suffix=="",importer.sRGBTexture);
         }
     }
+    [TestCase("PublicSchoolStrip",0.9930f,0.1690f,0.2210f)]
+    [TestCase("PublicShopPanel",0.7200f,0.3760f,0.2450f)]
+    [TestCase("PublicTheatreSconce",0.3200f,0.4095f,0.2400f)]
+    [TestCase("PublicUtilityLamp",0.6800f,0.1915f,0.2430f)]
     [TestCase("FortCotPadding",.77f,.034f,.82f)]
     [TestCase("FortPrefabWall",8.0000f,2.7000f,0.2995f)]
     [TestCase("FortPrefabRoof",8.0000f,0.2035f,8.0000f)]
@@ -79,7 +84,7 @@ public sealed class PoliceReceptionAssetTests
         {
             var renderers=go.GetComponentsInChildren<MeshRenderer>(true);
             Assert.Greater(renderers.Length,0);var bounds=renderers[0].bounds;
-            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.Contains("School")?"School":name.Contains("Mall")?"Mall":name.Contains("Fort")?"Fort":"Police"));}}
+            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.StartsWith("Public")?"Public":name.Contains("School")?"School":name.Contains("Mall")?"Mall":name.Contains("Fort")?"Fort":"Police"));}}
             Assert.That(bounds.size.x,Is.EqualTo(w).Within(.025f));Assert.That(bounds.size.y,Is.EqualTo(h).Within(.025f));Assert.That(bounds.size.z,Is.EqualTo(d).Within(.025f));
             Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
         }

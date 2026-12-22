@@ -1,0 +1,75 @@
+{
+  "asset": "PublicSchoolStrip",
+  "units": "metres",
+  "dims": [
+    0.9930000305175781,
+    0.22100000083446503,
+    0.16899999976158142
+  ],
+  "minimum": [
+    -0.49650001525878906,
+    -0.11050000041723251,
+    0.0
+  ],
+  "maximum": [
+    0.49650001525878906,
+    0.11050000041723251,
+    0.16899999976158142
+  ],
+  "triangles": 648,
+  "triangle_budget": 900,
+  "materials": [
+    "PublicLightDark",
+    "PublicLightDiffuser",
+    "PublicLightShell",
+    "PublicLightSteel"
+  ],
+  "parts": [
+    {
+      "name": "Mounting plate",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    },
+    {
+      "name": "Molded fluorescent housing",
+      "triangles": 108,
+      "materials": [
+        "PublicLightShell"
+      ]
+    },
+    {
+      "name": "Inset frosted tube lens",
+      "triangles": 108,
+      "materials": [
+        "PublicLightDiffuser"
+      ]
+    },
+    {
+      "name": "End cap",
+      "triangles": 108,
+      "materials": [
+        "PublicLightDark"
+      ]
+    },
+    {
+      "name": "End cap.001",
+      "triangles": 108,
+      "materials": [
+        "PublicLightDark"
+      ]
+    },
+    {
+      "name": "Upper seam",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "fa13d9dafe7b5c94fa7c2dc3756446227fd398c57da961f837aded9bbeea8da9",
+  "fbx_bytes": 29244
+}

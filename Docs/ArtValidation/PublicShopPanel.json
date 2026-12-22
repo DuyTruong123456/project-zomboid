@@ -1,0 +1,67 @@
+{
+  "asset": "PublicShopPanel",
+  "units": "metres",
+  "dims": [
+    0.7200000286102295,
+    0.24500000476837158,
+    0.37599998712539673
+  ],
+  "minimum": [
+    -0.36000001430511475,
+    -0.12250000238418579,
+    0.0
+  ],
+  "maximum": [
+    0.36000001430511475,
+    0.12250000238418579,
+    0.37599998712539673
+  ],
+  "triangles": 540,
+  "triangle_budget": 900,
+  "materials": [
+    "PublicLightDiffuser",
+    "PublicLightShell",
+    "PublicLightSteel"
+  ],
+  "parts": [
+    {
+      "name": "Recessed wall mounting face",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    },
+    {
+      "name": "Commercial formed frame",
+      "triangles": 108,
+      "materials": [
+        "PublicLightShell"
+      ]
+    },
+    {
+      "name": "Frosted panel lens",
+      "triangles": 108,
+      "materials": [
+        "PublicLightDiffuser"
+      ]
+    },
+    {
+      "name": "Commercial edge trim",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    },
+    {
+      "name": "Commercial edge trim.001",
+      "triangles": 108,
+      "materials": [
+        "PublicLightSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "77a721622a15adb10a03ea56307dc87f18bd2a80eb84abaf793429b371f642db",
+  "fbx_bytes": 26284
+}

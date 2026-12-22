@@ -7255,6 +7255,29 @@ namespace Greywood
                     g.enemies.Clear();g.Refresh(true);g.Travel(0);g.revision++;zoom=4.65f;
                     yield return new WaitForSecondsRealtime(.4f);
                     Require(chunks.TryGetValue(parcel.Campus,out var chunk) && chunk.parcel==parcel && chunk.detailed,"streamed site "+name);
+                    if(PublicLightingPlan.Style(parcel)!=PublicLightStyle.None)
+                    {
+                        var mounts=PublicLightingPlan.Layout(parcel);
+                        Require(chunk.clinicalLamps.Count==mounts.Count&&chunk.clinicalLamps.TrueForAll(l=>
+                            l.root.name==PublicLightingPlan.Model(l.style)+".0"&&l.root.position.y>parcel.Elevation+2.1f&&
+                            l.root.GetComponentsInChildren<Collider>(true).Length==0),"actual imported ordinary public wall lamps with no new colliders");
+                        if(parcel.Contains(g.X,g.Z))
+                        {
+                            var panel=parcel.Find(Fixture.Panel);var gen=parcel.Find(Fixture.Generator);
+                            bool prior=panel.state.on,genPrior=gen?.state.on??false;
+                            panel.state.on=false;if(gen!=null)gen.state.on=false;
+                            UpdateClinicalLighting(chunk,true);
+                            Require(chunk.clinicalLamps.TrueForAll(l=>!l.light.enabled&&l.last==0),"actual circuit outage extinguishes public room lamps");
+                            panel.state.on=true;if(gen!=null)gen.state.on=genPrior;
+                            foreach(var lamp in chunk.clinicalLamps)lamp.root.gameObject.SetActive(g.Revealed(parcel,lamp.root.position.x,lamp.root.position.z));
+                            bool expect=parcel.Power&&chunk.clinicalLamps.Exists(l=>l.root.gameObject.activeInHierarchy&&g.Range(l.root.position.x,l.root.position.z)<8);
+                            UpdateClinicalLighting(chunk,true);
+                            Require(chunk.clinicalLamps.FindAll(l=>l.light.enabled).Count==(expect?1:0),"nearest revealed public point light only; actual parcel supply");
+                            if(expect)Require(chunk.clinicalLamps.Exists(l=>l.light.enabled&&l.light.intensity>0),"actual powered light contribution");
+                            if(expect)yield return Capture(name+"PublicLightingPowered",.12f);
+                            panel.state.on=prior;UpdateClinicalLighting(chunk,true);
+                        }
+                    }
                     if(SchoolAppearance.Supports(parcel))
                     {
                         Require(chunk.roof.name.StartsWith("MedicalRoof.")&&chunk.walls.Count==parcel.walls.Count&&chunk.walls.TrueForAll(t=>t.name.StartsWith("SchoolExteriorWall.")||t.name.StartsWith("SchoolInteriorWall."))&&
