@@ -309,6 +309,7 @@ namespace Greywood
         {
             float stressHealthAtStart=health;
             ColdStorageClock(delta);
+            int henFromDay=day;double henFromMinute=minutes+clockResidual;
             double exact=minutes+clockResidual+delta;
             // Round only the midnight boundary, before day-dependent effects run.
             while(exact>=1440-1e-8){exact=Math.Max(0,exact-1440);day++;}
@@ -323,7 +324,7 @@ namespace Greywood
                     c.fuel=Math.Max(0,c.fuel-used);
                     c.on=c.fuel>0;c.expires=c.on?c.expires+used*180:0;
                 }
-            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();HenClock(amount);ShorelineStationClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);CheckResponseEngine(false);CheckPrisonReview(false);CheckLinhGarden(false);CheckIrisAudit(false);CheckIrisDispatch(false);CheckMarcusWatch();
+            Heat(amount);FieldFireClock(amount);MerchantClock(amount);CordonExposure(amount);WeatherExposure(amount);PondClock(amount);WoundClock(amount);ResidentTraumaClock(amount);MotorTime(amount);WaterGridClock(amount);MercyClinicClock(amount);CampMinutes(amount,skipping);MedicalAppealTick(amount);PumpBlackoutAfterClock();CourierClock(amount,skipping);RegionalClock(amount,skipping);HikerClock(amount);WildlifeClock();HenClock(amount,henFromDay,henFromMinute);ShorelineStationClock();RecoveryClock(amount);RainMissionTick();CheckReadingCorner(false);CheckResponseEngine(false);CheckPrisonReview(false);CheckLinhGarden(false);CheckIrisAudit(false);CheckIrisDispatch(false);CheckMarcusWatch();
             MealUpsetClock(amount);
             hunger=Math.Min(100,hunger+pressure*amount*hungerPerHour/60);
             thirst=Math.Min(100,thirst+pressure*amount*thirstPerHour/60);

@@ -2785,6 +2785,12 @@ namespace Greywood
                 until=Time.realtimeSinceStartup+6;while(g.HenActionBusy&&Time.realtimeSinceStartup<until)yield return null;
                 Present();yield return null;Require(g.henEggs==0&&g.bag.Count(Item.Wood)==wood&&g.bag.Count(Item.Ration)==meals+1&&GameObject.Find("Visible laid orchard egg 0")==null,"actual finite egg and fuel, real meal and empty nest");
                 yield return Capture("OrchardHenCookedMeal",.12f);
+                g.minutes=310;g.clockResidual=0;
+                for(int i=0;i<100;i++)g.Step(0,0,false,false,false,.05f);
+                Present();yield return null;
+                Require(g.HenAtRoost&&!g.henPecking&&GameObject.Find("Hen roost rain cover")!=null,"actual hen shelters inside rendered lean-to");
+                yield return Capture("OrchardHenNightRoost",.12f);
+                OrchardHenChecks.SeasonalRoost();
                 Debug.Log("Orchard hen smoke PASS: actual physical animal, real timed E care and visible resources, finite dated egg and cooking");inRun=false;Application.Quit();yield break;
             }
             if(residentialMainsSmoke)

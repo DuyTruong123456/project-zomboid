@@ -2006,6 +2006,7 @@ namespace Greywood
             ["E   Feed hen (1 apple)"]="E   Cho gà ăn (1 quả táo)",
             ["E   Water hen (1 bottle)"]="E   Cho gà uống (1 chai nước)",
             ["E   Cook egg meal (1 plank)"]="E   Nấu bữa trứng (1 tấm ván)",
+            ["Cold slows laying • keep feed and water supplied"]="Trời lạnh làm gà đẻ chậm • cần bổ sung thức ăn và nước",
             ["Hen laying • check nest tomorrow"]="Gà đang đẻ • xem ổ ngày mai",
             ["Hen needs apple and water to lay"]="Gà cần táo và nước để đẻ trứng",
             ["E   Cancel hen care"]="E   Hủy chăm sóc gà",

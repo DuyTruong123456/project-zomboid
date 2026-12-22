@@ -22,6 +22,30 @@ namespace Greywood
             for(int i=0;i<100&&g.HenActionBusy;i++)g.Step(0,0,false,false,false,.05f);
             Need(!g.HenActionBusy,"actual timed action completes");
         }
+        public static void SeasonalRoost()
+        {
+            var g=At();g.minutes=310;
+            for(int i=0;i<100;i++)g.Step(0,0,false,false,false,.05f);
+            Need(g.HenSeeksRoost&&g.HenAtRoost&&!g.henPecking&&OrchardHen.InPen(g.henX,g.henZ),"living hen walks into real roost at night");
+            g.minutes=600;
+            for(int i=0;i<100;i++)g.Step(0,0,false,false,false,.05f);
+            Need(!g.HenSeeksRoost&&!g.HenAtRoost&&OrchardHen.InPen(g.henX,g.henZ),"hen leaves shelter for dry daytime forage");
+            g.minutes=500;
+            for(int i=0;i<100;i++)g.Step(0,0,false,false,false,.05f);
+            Need(g.Raining&&g.HenSeeksRoost&&g.HenAtRoost&&!g.henPecking,"actual rain drives sheltered animal behavior during daylight");
+            var a=At(OrchardHen.CookTask);var b=At(OrchardHen.CookTask);
+            a.startClimate=b.startClimate=(int)ArrivalClimate.Winter;
+            a.henFeed=a.henWater=b.henFeed=b.henWater=1440;
+            Need(a.HenLayingRate<.84f&&a.Prompt=="Cold slows laying • keep feed and water supplied","honest winter care prompt");
+            a.Advance(1220);for(int i=0;i<244;i++)b.Advance(5);
+            Need(a.henEggs==0&&b.henEggs==0&&a.henProgress>900&&Math.Abs(a.henProgress-b.henProgress)<.03f,"winter paid care slows laying and agrees through midnight");
+            Need(a.bag.AddApple(a.MealNow+Expedition.AppleLifetime)&&a.bag.Add(Item.Water),"actual renewal supplies");
+            int apples=a.bag.Count(Item.Apple),water=a.bag.Count(Item.Water);
+            Stand(a,OrchardHen.FeedTask);Use(a);
+            Stand(a,OrchardHen.WaterTask);Use(a);
+            a.Advance(400);
+            Need(a.henEggs==1&&a.henFeed>1030&&a.henWater>=1039&&a.bag.Count(Item.Apple)==apples-1&&a.bag.Count(Item.Water)==water-1,"renewed finite winter care can produce one egg");
+        }
         public static void Run()
         {
             var g=At();int apples=g.bag.Count(Item.Apple),water=g.bag.Count(Item.Water),wood=g.bag.Count(Item.Wood);
@@ -66,6 +90,7 @@ namespace Greywood
             var a=At();var b=At();a.henFeed=a.henWater=b.henFeed=b.henWater=1440;
             a.Advance(1210);for(int i=0;i<242;i++)b.Advance(5);
             Need(a.henEggs==b.henEggs&&Math.Abs(a.henProgress-b.henProgress)<.01f&&Math.Abs(a.henWater-b.henWater)<.01f,"time skip and short clocks agree");
+            SeasonalRoost();
             Console.WriteLine("Orchard hen: actual fenced movement, reachable E care, finite apple/water, timed capped eggs, fresh cooked meal, no repeat, cancellation/danger/full pack/restore/time skip passed");
         }
     }

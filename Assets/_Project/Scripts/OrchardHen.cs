@@ -4,6 +4,7 @@ namespace Greywood
     public static class OrchardHen
     {
         public const float X=-55.5f,Z=-68f,Half=1.24f,DayCare=1440,LayMinutes=1200;
+        public const float RoostX=X-.66f,RoostZ=Z+.64f;
         public const int FeedTask=120,WaterTask=121,CookTask=122;
         public static readonly Block[] Fence={
             new(X-Half,Z,.10f,2*Half,true),new(X+Half,Z,.10f,2*Half,true),
@@ -24,6 +25,10 @@ namespace Greywood
         public int henEggs;
         [NonSerialized] public float henFacingX=0,henFacingZ=1;
         [NonSerialized] public bool henPecking;
+        public float HenLayingRate=>HenRate(day);
+        float HenRate(int d)=>1-.24f*CountySeasons.ColdLoad(CalendarDay(d));
+        public bool HenSeeksRoost=>Raining||minutes<330||minutes>=1320;
+        public bool HenAtRoost=>Distance(henX,henZ,OrchardHen.RoostX,OrchardHen.RoostZ)<.12f;
         public bool HenCaredFor=>henFeed>0&&henWater>0;
         public bool HenActionBusy=>ForestBusy&&OrchardHen.Task(forestTask);
         public void RestoreHen()
@@ -38,17 +43,27 @@ namespace Greywood
         {
             if(level==0&&Range(OrchardHen.X,OrchardHen.Z)<48)obstacles.AddRange(OrchardHen.Fence);
         }
-        void HenClock(float amount)
+        void HenClock(float amount,int fromDay,double fromMinute)
         {
             if(amount<=0)return;
             float productive=Math.Min(amount,Math.Min(henFeed,henWater));
             henFeed=Math.Max(0,henFeed-amount);henWater=Math.Max(0,henWater-amount);
             if(henEggs>=2){henProgress=0;return;}
-            henProgress+=productive;
-            while(henProgress>=OrchardHen.LayMinutes-.001f&&henEggs<2)
-            {henProgress=Math.Max(0,henProgress-OrchardHen.LayMinutes);henEggs++;ObserveHenReportEgg();}
-            if(henEggs==2)henProgress=0;
-            else henProgress=Math.Max(0,henProgress-(amount-productive)*.20f);
+            // Paid care stays finite. Integrate the actual day boundaries
+            // instead of using the season at the end of a long sleep/skip.
+            double left=productive,at=Math.Max(0,Math.Min(1440,fromMinute));
+            int d=fromDay;
+            while(left>1e-7)
+            {
+                if(at>=1440){d++;at=0;}
+                double part=Math.Min(left,1440-at);
+                henProgress+=(float)(part*HenRate(d));
+                left-=part;at+=part;
+                while(henProgress>=OrchardHen.LayMinutes-.001f&&henEggs<2)
+                {henProgress=Math.Max(0,henProgress-OrchardHen.LayMinutes);henEggs++;ObserveHenReportEgg();}
+                if(henEggs==2){henProgress=0;return;}
+            }
+            henProgress=Math.Max(0,henProgress-(amount-productive)*.20f);
         }
         void HenStep(float dt)
         {
@@ -56,7 +71,8 @@ namespace Greywood
             // Stable physical spot choice, no random/wildlife or enemy changes.
             int phase=(int)(MealNow/12)%5;
             float tx=OrchardHen.X,tz=OrchardHen.Z;
-            switch(phase)
+            if(HenSeeksRoost){tx=OrchardHen.RoostX;tz=OrchardHen.RoostZ;}
+            else switch(phase)
             {
                 case 0:tx-=.67f;break;
                 case 1:tz-=.68f;break;
@@ -65,8 +81,8 @@ namespace Greywood
                 default:tx+=.56f;tz-=.31f;break;
             }
             float dx=tx-henX,dz=tz-henZ,d=Distance(0,0,dx,dz);
-            henPecking=d<.09f;
-            if(henPecking)return;
+            henPecking=d<.09f&&!HenSeeksRoost;
+            if(d<.09f)return;
             henFacingX=dx/d;henFacingZ=dz/d;
             float k=Math.Min(d,dt*.63f);
             float x=henX+henFacingX*k,z=henZ+henFacingZ*k;
@@ -90,7 +106,7 @@ namespace Greywood
             if(task==OrchardHen.FeedTask)return henFeed>240?"Hen has feed":"E   Feed hen (1 apple)";
             if(task==OrchardHen.WaterTask)return henWater>240?"Hen has water":"E   Water hen (1 bottle)";
             if(henEggs>0)return "E   Cook egg meal (1 plank)";
-            return HenCaredFor?"Hen laying • check nest tomorrow":"Hen needs apple and water to lay";
+            return HenCaredFor?(HenLayingRate<.94f?"Cold slows laying • keep feed and water supplied":"Hen laying • check nest tomorrow"):"Hen needs apple and water to lay";
         }
         void StartHenAction(int task)
         {

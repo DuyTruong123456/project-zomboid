@@ -53,6 +53,17 @@ namespace Greywood
                     Part("Wire pen rail",root,PrimitiveType.Cube,new Vector3(0,y,side*wall),new Vector3(2.48f,.025f,.025f),wire);
                 }
             }
+            // A separate low lean-to on the north-west side is the animal's
+            // rain/night destination, not a new accessible storage fixture.
+            var roof=RainMaterial("Hen patched roofing",0x585951,.19f);
+            Part("Hen roost straw mat",root,PrimitiveType.Cube,new Vector3(-.66f,.035f,.64f),new Vector3(.72f,.04f,.73f),straw);
+            foreach(float x in new[]{-1.05f,-.27f})
+            {
+                Part("Hen roost upright",root,PrimitiveType.Cube,new Vector3(x,.40f,.25f),new Vector3(.055f,.80f,.055f),wood);
+                Part("Hen roost upright",root,PrimitiveType.Cube,new Vector3(x,.33f,1.04f),new Vector3(.055f,.66f,.055f),wood);
+            }
+            Part("Hen roost rain cover",root,PrimitiveType.Cube,new Vector3(-.66f,.75f,.64f),new Vector3(.91f,.06f,.90f),roof).localRotation=Quaternion.Euler(10,0,0);
+            Part("Hen roost back board",root,PrimitiveType.Cube,new Vector3(-.66f,.27f,1.04f),new Vector3(.79f,.52f,.045f),wood);
             // Covered fixed nest beside the accessible east-side hatch.
             Part("Nest timber box",root,PrimitiveType.Cube,new Vector3(.84f,.15f,.68f),new Vector3(.54f,.30f,.62f),wood);
             Part("Nest rain cover",root,PrimitiveType.Cube,new Vector3(.84f,.68f,.96f),new Vector3(.66f,.065f,.29f),wood).localRotation=Quaternion.Euler(-8,0,0);

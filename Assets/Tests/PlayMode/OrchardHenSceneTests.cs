@@ -38,6 +38,12 @@ public sealed class OrchardHenSceneTests
         Spend(g);present.Invoke(controller,null);yield return null;
         Assert.AreEqual(meals+1,g.bag.Count(Item.Ration));Assert.IsNull(GameObject.Find("Visible laid orchard egg 0"));
         Assert.NotNull(GameObject.Find("Living orchard hen"));
+        Assert.NotNull(GameObject.Find("Hen roost rain cover"));
+        g.minutes=310;g.clockResidual=0;
+        for(int i=0;i<100;i++)g.Step(0,0,false,false,false,.05f);
+        present.Invoke(controller,null);yield return null;
+        Assert.True(g.HenAtRoost);Assert.False(g.henPecking);
+        Assert.Less(Vector3.Distance(bird.transform.position,new Vector3(OrchardHen.RoostX,0,OrchardHen.RoostZ)),.13f);
         LogAssert.NoUnexpectedReceived();
     }
 }

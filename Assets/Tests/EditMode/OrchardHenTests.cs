@@ -4,6 +4,7 @@ using UnityEngine;
 public sealed class OrchardHenTests
 {
     [Test] public void ActualCareAndMeal()=>OrchardHenChecks.Run();
+    [Test] public void SeasonalAnimalBehavior()=>OrchardHenChecks.SeasonalRoost();
     [Test] public void ExistingSaveAndPaidCare()
     {
         var g=new Expedition{henFeed=700,henWater=600,henProgress=450,henEggs=1,henX=OrchardHen.X+.2f};
