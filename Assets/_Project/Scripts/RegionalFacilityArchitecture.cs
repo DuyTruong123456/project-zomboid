@@ -10,11 +10,11 @@ namespace Greywood
         public readonly FacilityPartShape Shape;
         public readonly float X,Y,Z,W,H,D,EndX,EndY,EndZ;
         public readonly int Tone;
-        public readonly bool Detail,Indoor;
+        public readonly bool Detail,Indoor,GroundPaint;
         public FacilityArchitecturePart(string name,FacilityPartShape shape,float x,float y,float z,float w,float h,float d,int tone,
-            bool detail=false,float endX=0,float endY=0,float endZ=0,bool indoor=false)
+            bool detail=false,float endX=0,float endY=0,float endZ=0,bool indoor=false,bool groundPaint=false)
         {
-            Name=name;Shape=shape;X=x;Y=y;Z=z;W=w;H=h;D=d;Tone=tone;Detail=detail;Indoor=indoor;
+            Name=name;Shape=shape;X=x;Y=y;Z=z;W=w;H=h;D=d;Tone=tone;Detail=detail;Indoor=indoor;GroundPaint=groundPaint;
             EndX=endX;EndY=endY;EndZ=endZ;
         }
         public float MinX=>Shape==FacilityPartShape.Beam?Math.Min(X,EndX)-W*.5f:X-W*.5f;
@@ -30,14 +30,16 @@ namespace Greywood
     // structure never creates a new climb, tank resource, door or loot cache.
     public static class RegionalFacilityArchitecture
     {
-        public const int RidgeWaterTower=91,MarketWarehouse=96,EastSchoolAnnex=97;
+        public const int RidgeWaterTower=91,MarketWarehouse=96,EastSchoolAnnex=97,AshPlayground=104;
         public const float FlatRoofHeight=2.84f;
         public static bool Supports(Parcel p)=>p!=null&&p.below==null&&p.above==null&&
-            p.id is RidgeWaterTower or MarketWarehouse or EastSchoolAnnex;
+            p.id is RidgeWaterTower or MarketWarehouse or EastSchoolAnnex or AshPlayground;
+        public static bool FlatRoof(Parcel p)=>Supports(p)&&p.id!=AshPlayground;
+        public static bool Playground(Parcel p)=>Supports(p)&&p.id==AshPlayground;
         public static bool SchoolExterior(Parcel p)=>Supports(p)&&p.id==EastSchoolAnnex;
         public static bool ServiceFloor(Parcel p,ResidenceFloorPatch patch)=>
             Supports(p)&&patch.front<=p.Divider+.01f;
-        public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":p.id==EastSchoolAnnex?"EAST SCHOOL / ANNEX":"MARKET / STORAGE DEPOT";
+        public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":p.id==EastSchoolAnnex?"EAST SCHOOL / ANNEX":p.id==AshPlayground?"ASH / PLAYGROUND CLUB":"MARKET / STORAGE DEPOT";
         public static float SignWidth(Parcel p)=>p.id==RidgeWaterTower?3.52f:4.30f;
 
         public static List<FacilityArchitecturePart> Parts(Parcel p)
@@ -131,7 +133,7 @@ namespace Greywood
                     for(int j=0;j<5;j++)Box("Vent grille",x-.37f+j*.185f,3.07f,.25f,.07f,.14f,.025f,trim,true);
                 }
             }
-            else
+            else if(p.id==EastSchoolAnnex)
             {
                 // A scale-appropriate village school annex, retaining real
                 // classroom/caretaker-room fixtures and the original door.
@@ -167,6 +169,41 @@ namespace Greywood
                         Box("Faded chalk marks",x-w*.22f+line*.5f,1.83f-i*.108f,z-.06f,line,.013f,.008f,cream,true,true);
                     }
                 }
+            }
+            else
+            {
+                // A former public play-yard clubhouse with original family/
+                // caretaker layout. Do not add fake swings that characters
+                // could traverse, nor move saved enemies or path geometry.
+                // A real flat paint-only game court uses the rear lawn clear
+                // of the existing middle window/door and vehicular roads.
+                const int ochre=0xab956e,red=0x866457,blue=0x617f82,cream=0xb1ae8d;
+                foreach(int side in new[]{-1,1})
+                {
+                    for(int i=0;i<4;i++)
+                    {
+                        int tone=i%3==0?ochre:i%3==1?red:blue;
+                        Box("Faded clubhouse mural segment",side*(1.74f+i*.75f),.77f+((i+side+3)%3)*.21f,front-.071f,.53f,.54f,.035f,tone,i%2==1);
+                    }
+                }
+                // Chalk fragments on an existing rear lawn, no raised asphalt
+                // or collision. Each mark is projected onto actual terrain.
+                void Paint(string title,float x,float z,float w,float d,int color,bool detail=false)
+                    =>parts.Add(new FacilityArchitecturePart(title,FacilityPartShape.Box,x,.008f,z,w,.008f,d,color,detail,groundPaint:true));
+                float center=-3.24f,first=p.d+1.80f,cell=.67f,thick=.036f;
+                void Square(float x,float z,int row)
+                {
+                    int c=row%2==0?cream:ochre;
+                    Paint("Faded hopscotch side",x-cell*.5f,z,thick,cell*.78f,c);
+                    Paint("Faded hopscotch side",x+cell*.5f,z+.025f,thick,cell*.79f,c,true);
+                    Paint("Faded hopscotch cross line",x,z-cell*.5f,cell*.77f,thick,c);
+                    Paint("Faded hopscotch cross line",x+.023f,z+cell*.5f,cell*.78f,thick,c,true);
+                }
+                Square(center,first,0);Square(center,first+cell,1);
+                Square(center-cell*.5f,first+2*cell,2);Square(center+cell*.5f,first+2*cell,2);
+                Square(center,first+3*cell,3);
+                Square(center-cell*.5f,first+4*cell,4);Square(center+cell*.5f,first+4*cell,4);
+                Paint("Faded starting mark",center,first-.52f,.42f,.041f,red);
             }
             return parts;
         }

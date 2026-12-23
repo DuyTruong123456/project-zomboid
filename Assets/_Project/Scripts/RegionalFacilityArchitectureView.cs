@@ -65,6 +65,15 @@ namespace Greywood
                     }
                     t.SetParent(c.regionalIndoor,false);c.indoor.Add(t);
                 }
+                else if(spec.GroundPaint)
+                {
+                    if(!c.regionalGround)
+                    {
+                        c.regionalGround=new GameObject("Playground painted rear court").transform;
+                        c.regionalGround.position=root.position;
+                    }
+                    t.SetParent(c.regionalGround,false);
+                }
                 else t.SetParent(root,false);
                 var size=new Vector3(spec.W,spec.H,spec.D);
                 if(spec.Shape==FacilityPartShape.Beam)
@@ -73,7 +82,7 @@ namespace Greywood
                     t.localPosition=(a+b)*.5f;t.localRotation=Quaternion.FromToRotation(Vector3.up,b-a);
                     size=new Vector3(spec.W,Vector3.Distance(a,b),spec.W);
                 }
-                else t.localPosition=new Vector3(spec.X,spec.Y,spec.Z);
+                else t.localPosition=new Vector3(spec.X,spec.GroundPaint?Footing(h.x+spec.X,h.z+spec.Z).y-h.Elevation+spec.Y:spec.Y,spec.Z);
                 var filter=part.GetComponent<MeshFilter>();
                 // Fit to actual mesh bounds. The authored low-poly unit
                 // cylinder is chunk-owned and shared for tank segments.

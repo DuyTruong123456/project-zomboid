@@ -44,7 +44,7 @@ namespace Greywood
                 mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateBounds();c.residenceFloorMeshes.Add(mesh);
                 var panel=new GameObject(mesh.name);panel.transform.SetParent(root,false);
                 panel.AddComponent<MeshFilter>().sharedMesh=mesh;
-                var renderer=panel.AddComponent<MeshRenderer>();renderer.sharedMaterial=RegionalFacilityArchitecture.ServiceFloor(h,patch)?(RegionalFacilityArchitecture.SchoolExterior(h)?TiledFloor(2):art.FireFloorFinish(false)):art.ResidenceFloorFinish(patch.finish);
+                var renderer=panel.AddComponent<MeshRenderer>();renderer.sharedMaterial=RegionalFacilityArchitecture.ServiceFloor(h,patch)?(RegionalFacilityArchitecture.SchoolExterior(h)?TiledFloor(2):RegionalFacilityArchitecture.Playground(h)?art.ResidenceFloorFinish(ResidenceFinish.CreamVinyl):art.FireFloorFinish(false)):art.ResidenceFloorFinish(patch.finish);
                 renderer.shadowCastingMode=ShadowCastingMode.Off;
             }
             root.gameObject.SetActive(false);

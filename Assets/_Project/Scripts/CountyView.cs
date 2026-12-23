@@ -34,7 +34,7 @@ namespace Greywood
             public bool? clinicalPower;
             public readonly List<ClinicalLampRig> clinicalLamps=new();
             public bool detailed;
-            public Transform tiles,details,grounds,deck,stairDetails,residenceInterior,regionalArchitecture,regionalIndoor;
+            public Transform tiles,details,grounds,deck,stairDetails,residenceInterior,regionalArchitecture,regionalIndoor,regionalGround;
             public readonly List<Mesh> residenceFloorMeshes=new();
             public Mesh tileOpening,regionalCylinder;
             public DecayDecor decay;
@@ -156,6 +156,7 @@ namespace Greywood
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
             if(c.regionalArchitecture)Destroy(c.regionalArchitecture.gameObject);
             if(c.regionalIndoor)Destroy(c.regionalIndoor.gameObject);
+            if(c.regionalGround)Destroy(c.regionalGround.gameObject);
             if(c.regionalCylinder)Destroy(c.regionalCylinder);
             if(c.tileOpening)Destroy(c.tileOpening);
             if(c.details)Destroy(c.details.gameObject);else if(c.tiles)Destroy(c.tiles.gameObject);
@@ -229,11 +230,11 @@ namespace Greywood
             if(detailed && (h.LocalExpansion || h.id is Parcel.AirportCargo or Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             DressResidentialIdentity(c,stairwell);
-            bool regionalStructure=RegionalFacilityArchitecture.Supports(h),regionalSchool=RegionalFacilityArchitecture.SchoolExterior(h);
-            bool parapet=!aircraft&&!fort&&(firehouse||regionalStructure||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
+            bool regionalStructure=RegionalFacilityArchitecture.Supports(h),regionalSchool=RegionalFacilityArchitecture.SchoolExterior(h),regionalFlat=RegionalFacilityArchitecture.FlatRoof(h);
+            bool parapet=!aircraft&&!fort&&(firehouse||regionalFlat||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
-            c.roof=aircraft?Add("AirportCabinRoof",h.x,h.z,cornice-.12f):fort?Add("FortPrefabRoof",h.x,h.z,cornice-.12f):(medical||police||firehouse||cinema||airterminal||school||mall||regionalStructure)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
-            if(parapet&&!regionalStructure)
+            c.roof=aircraft?Add("AirportCabinRoof",h.x,h.z,cornice-.12f):fort?Add("FortPrefabRoof",h.x,h.z,cornice-.12f):(medical||police||firehouse||cinema||airterminal||school||mall||regionalFlat)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
+            if(parapet&&!regionalFlat)
             {
                 foreach(int sign in new[]{-1,1})
                 {
