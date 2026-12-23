@@ -45,3 +45,12 @@ Actual Unity 6000.3.31f1 modern compiler source and new EditMode wrapper compile
 - 265 model/prefab keys still require metadata before future placement.
 - Future weighted placement must implement neighbor/road class/utility/density/terrain rules in staged integrations.
 - Actual native Unity verification: top-down master map comparison, each region player-height, interiors, borders, day/night, road and asset coherence; full Unity/243+ Mac scenarios, performance and old-save checks. Source-only plan and renderer change do not yet satisfy ultimate acceptance criteria.
+
+## Subsequent targeted visual envelope phases
+On the isolated geography branch, all five named-plan high-priority sites now have source-tested purpose-specific visual envelope/front service finishes while preserving every functional fixture and ID:
+- 91 Ridge water tower: 54 bounded render-only parts, elevated cistern, real service-entry and 31 original fittings.
+- 96 Market warehouse: 54 parts, service roof/loading frontage, 35 original fittings.
+- 97 East school annex: 24 parts, actual school wall art, existing divider-mounted board; 35 fittings.
+- 104 Ash playground: 39 parts incl. 29 flat projected chalk fragments in clear rear lawn; pitched clubhouse and 35 fittings.
+- 105 South terrace shops: 43 parts, opaque closed display panels/high striped canopy, real door, price board; 35 fittings.
+All 10 original passages preserved and tested with actual Open/Close; all five sets of walls, coordinates, stock and floor semantics unchanged. Native art approval and genuine functional-layout redesign remain pending, so findings stay 29 High, 21 Medium, 10 Low, 0 Critical. No fake new interactive resource, door, swing or stock. [Architecture phase details](WorldGeography/REGIONAL_FACILITY_ARCHITECTURE_PHASE.md) · [Exact tests](WorldGeography/RegionalFacilityArchitecture-test-evidence.txt).

@@ -8,10 +8,10 @@ namespace Greywood
         static void Need(bool ok,string why){if(!ok)throw new Exception("Regional facility architecture: "+why);}
         public static void Run()
         {
-            var g=new Expedition();var tower=g.ByKey(RegionalFacilityArchitecture.RidgeWaterTower);var depot=g.ByKey(RegionalFacilityArchitecture.MarketWarehouse);var school=g.ByKey(RegionalFacilityArchitecture.EastSchoolAnnex);var playground=g.ByKey(RegionalFacilityArchitecture.AshPlayground);
-            Need(tower?.name=="Ridge water tower"&&tower.plan==Plan.Cabin&&depot?.name=="Market warehouse"&&depot.plan==Plan.Family&&school?.name=="East school annex"&&school.plan==Plan.Family&&playground?.name=="Ash playground"&&playground.plan==Plan.Family,"exact existing IDs and legacy plans");
-            Need(g.parcels.Count(p=>RegionalFacilityArchitecture.Supports(p))==4,"only four actual authored parcels");
-            foreach(var h in new[]{tower,depot,school,playground})
+            var g=new Expedition();var tower=g.ByKey(RegionalFacilityArchitecture.RidgeWaterTower);var depot=g.ByKey(RegionalFacilityArchitecture.MarketWarehouse);var school=g.ByKey(RegionalFacilityArchitecture.EastSchoolAnnex);var playground=g.ByKey(RegionalFacilityArchitecture.AshPlayground);var shops=g.ByKey(RegionalFacilityArchitecture.SouthTerraceShops);
+            Need(tower?.name=="Ridge water tower"&&tower.plan==Plan.Cabin&&depot?.name=="Market warehouse"&&depot.plan==Plan.Family&&school?.name=="East school annex"&&school.plan==Plan.Family&&playground?.name=="Ash playground"&&playground.plan==Plan.Family&&shops?.name=="South terrace shops"&&shops.plan==Plan.Family,"exact existing IDs and legacy plans");
+            Need(g.parcels.Count(p=>RegionalFacilityArchitecture.Supports(p))==5,"only five actual authored parcels");
+            foreach(var h in new[]{tower,depot,school,playground,shops})
             {
                 float x=h.x,z=h.z,w=h.w,d=h.d;var doors=h.items.Where(f=>f.Passage).Select(f=>(f.id,f.x,f.z,f.state.open,f.state.stock)).ToArray();
                 var stock=h.items.Select(f=>(f.id,f.kind,f.state.stock,f.state.condition,f.x,f.z)).ToArray();
@@ -68,10 +68,16 @@ namespace Greywood
             var playParts=RegionalFacilityArchitecture.Parts(playground);
             Need(RegionalFacilityArchitecture.Playground(playground)&&!RegionalFacilityArchitecture.FlatRoof(playground)&&
                 playParts.Count(p=>p.GroundPaint)==29,"actual transparent chalk-only rear playground and pitched clubhouse shell");
-            Need(RegionalFacilityArchitecture.Parts(g.ByKey(105)).Count==0,"not yet applied to unrelated family layout");
+            var shopParts=RegionalFacilityArchitecture.Parts(shops);
+            Need(RegionalFacilityArchitecture.TerraceShop(shops)&&!RegionalFacilityArchitecture.FlatRoof(shops)&&
+                shopParts.Count(p=>p.Name=="Old closed display panel")==2&&shopParts.Count(p=>p.Name=="Weathered local-store awning strip")==9&&
+                shopParts.Any(p=>p.Name=="Faded paper price board"&&p.Indoor),"real low-rise storefront context and faded price board");
+            foreach(var part in shopParts.Where(p=>p.Indoor))
+                Need(part.MinY>=.8f&&Math.Abs(part.Z-(shops.Divider-shops.z))<.19f&&part.MaxX<-1.1f,"price board mounted clear of actual divider door");
+            Need(RegionalFacilityArchitecture.Parts(g.ByKey(103)).Count==0,"not applied to unrelated family layout");
             var findings=WorldGeographyValidation.Audit(g.parcels);
-            Need(findings.Count(f=>f.Code=="NAMED_PLAN_MISMATCH"&&(f.ParcelId==91||f.ParcelId==96||f.ParcelId==97||f.ParcelId==104)&&f.Severity==GeoSeverity.High)==4,"functional/native gate remains high pending visual review");
-            Console.WriteLine("Regional facilities: distinct tower/depot/school/playground architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.");
+            Need(findings.Count(f=>f.Code=="NAMED_PLAN_MISMATCH"&&(f.ParcelId==91||f.ParcelId==96||f.ParcelId==97||f.ParcelId==104||f.ParcelId==105)&&f.Severity==GeoSeverity.High)==5,"functional/native gate remains high pending visual review");
+            Console.WriteLine("Regional facilities: distinct tower/depot/school/playground/terrace architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.");
         }
     }
 }

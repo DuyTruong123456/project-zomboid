@@ -38,7 +38,7 @@ namespace Greywood
                 else if(door!=null&&County.StreetDistance(door.X,door.Z)-County.StreetHalfWidth>17)
                     Add(GeoSeverity.Medium,"FRONTAGE_LINK",p.id,"Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).");
                 if(p.id is 91 or 96 or 97 or 104 or 105)
-                    Add(GeoSeverity.High,"NAMED_PLAN_MISMATCH",p.id,RegionalFacilityArchitecture.Supports(p)?"Purpose-specific exterior/roof and service-floor proposal present; generic "+p.plan+" functional fixtures intentionally preserved, native visual + functional review required.":"Authored function/name does not match generic "+p.plan+" plan; preserve gameplay and redesign purpose-specific exterior/interior.");
+                    Add(GeoSeverity.High,"NAMED_PLAN_MISMATCH",p.id,RegionalFacilityArchitecture.Supports(p)?"Purpose-specific visual envelope and service-floor proposal present; generic "+p.plan+" functional fixtures intentionally preserved, native visual + functional review required.":"Authored function/name does not match generic "+p.plan+" plan; preserve gameplay and redesign purpose-specific exterior/interior.");
                 if(p.id is 95 or 116 or 230 or 231 or 232 or 233 or 234 or 235 or 236)
                     Add(GeoSeverity.Medium,"CONTEXT_REVIEW",p.id,"Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.");
                 if(p.id is 267 or 286 or 304 or 307)

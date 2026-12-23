@@ -30,16 +30,17 @@ namespace Greywood
     // structure never creates a new climb, tank resource, door or loot cache.
     public static class RegionalFacilityArchitecture
     {
-        public const int RidgeWaterTower=91,MarketWarehouse=96,EastSchoolAnnex=97,AshPlayground=104;
+        public const int RidgeWaterTower=91,MarketWarehouse=96,EastSchoolAnnex=97,AshPlayground=104,SouthTerraceShops=105;
         public const float FlatRoofHeight=2.84f;
         public static bool Supports(Parcel p)=>p!=null&&p.below==null&&p.above==null&&
-            p.id is RidgeWaterTower or MarketWarehouse or EastSchoolAnnex or AshPlayground;
-        public static bool FlatRoof(Parcel p)=>Supports(p)&&p.id!=AshPlayground;
+            p.id is RidgeWaterTower or MarketWarehouse or EastSchoolAnnex or AshPlayground or SouthTerraceShops;
+        public static bool FlatRoof(Parcel p)=>Supports(p)&&p.id is not (AshPlayground or SouthTerraceShops);
         public static bool Playground(Parcel p)=>Supports(p)&&p.id==AshPlayground;
+        public static bool TerraceShop(Parcel p)=>Supports(p)&&p.id==SouthTerraceShops;
         public static bool SchoolExterior(Parcel p)=>Supports(p)&&p.id==EastSchoolAnnex;
         public static bool ServiceFloor(Parcel p,ResidenceFloorPatch patch)=>
             Supports(p)&&patch.front<=p.Divider+.01f;
-        public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":p.id==EastSchoolAnnex?"EAST SCHOOL / ANNEX":p.id==AshPlayground?"ASH / PLAYGROUND CLUB":"MARKET / STORAGE DEPOT";
+        public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":p.id==EastSchoolAnnex?"EAST SCHOOL / ANNEX":p.id==AshPlayground?"ASH / PLAYGROUND CLUB":p.id==SouthTerraceShops?"SOUTH TERRACE / LOCAL STORES":"MARKET / STORAGE DEPOT";
         public static float SignWidth(Parcel p)=>p.id==RidgeWaterTower?3.52f:4.30f;
 
         public static List<FacilityArchitecturePart> Parts(Parcel p)
@@ -170,7 +171,7 @@ namespace Greywood
                     }
                 }
             }
-            else
+            else if(p.id==AshPlayground)
             {
                 // A former public play-yard clubhouse with original family/
                 // caretaker layout. Do not add fake swings that characters
@@ -204,6 +205,47 @@ namespace Greywood
                 Square(center,first+3*cell,3);
                 Square(center-cell*.5f,first+4*cell,4);Square(center+cell*.5f,first+4*cell,4);
                 Paint("Faded starting mark",center,first-.52f,.42f,.041f,red);
+            }
+            else
+            {
+                // Small local terrace stores, not a new urban shopping mall.
+                // Existing pitched caretaker shell and single true door stay.
+                // Opaque closed display panels are mounted on actual masonry;
+                // no fake door/window passage or new stock is implied.
+                const int burgundy=0x79574e,ivory=0xb2aa92,green=0x53685f,wood=0x746856;
+                foreach(int side in new[]{-1,1})
+                {
+                    float x=side*3.12f;
+                    Box("Old closed display panel",x,1.36f,front-.067f,2.93f,1.77f,.061f,green);
+                    Box("Display lower timber rail",x,.43f,front-.112f,3.01f,.12f,.046f,wood);
+                    Box("Display upper timber rail",x,2.29f,front-.112f,3.01f,.13f,.046f,wood);
+                    for(int j=0;j<7;j++)
+                        Box("Weathered display shutter slat",x, .66f+j*.214f,front-.113f,2.73f,.049f,.032f,j%2==0?wood:ivory,true);
+                    Box("True door painted side jamb",side*1.14f,1.12f,front-.093f,.11f,2.24f,.08f,wood);
+                    Beam("Terrace awning bracket",side*1.72f,2.40f,front-.09f,side*1.72f,2.62f,front-.60f,.055f,steel,true);
+                }
+                // Striped high awning on real public entrance only.
+                for(int i=0;i<9;i++)
+                {
+                    float x=(i-4)*.44f;
+                    Box("Weathered local-store awning strip",x,2.70f,front-.34f,.45f,.10f,.68f,i%2==0?burgundy:ivory);
+                }
+                Box("Awning valance",0,2.63f,front-.71f,4.03f,.14f,.059f,burgundy);
+                // Inert faded price board on the actual inner divider wall:
+                // original cupboard/case/table interactions remain unchanged.
+                Block? mount=null;
+                foreach(var wall in p.walls)
+                    if(wall.w>wall.d&&Math.Abs(wall.z-p.Divider)<.08f&&wall.x<p.x&&
+                       (!mount.HasValue||wall.w>mount.Value.w))mount=wall;
+                if(mount.HasValue)
+                {
+                    var wall=mount.Value;float x=wall.x-p.x,z=wall.z-p.z-wall.d*.5f-.045f;
+                    float w=Math.Min(1.95f,wall.w-.39f);
+                    Box("Former store price board backing",x,1.62f,z,w,.91f,.06f,wood,true,true);
+                    Box("Faded paper price board",x,1.62f,z-.039f,w-.12f,.80f,.021f,ivory,true,true);
+                    for(int j=0;j<5;j++)
+                        Box("Illegible price-list mark",x-.18f,1.88f-j*.12f,z-.056f,w*.61f,.018f,.006f,j%2==0?green:wood,true,true);
+                }
             }
             return parts;
         }
