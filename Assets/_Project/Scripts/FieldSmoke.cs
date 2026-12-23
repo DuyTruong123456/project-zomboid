@@ -4365,6 +4365,17 @@ namespace Greywood
                 Require(g.bloodTraces.Count>=6&&g.bloodTraces.Count<=Expedition.MaxBloodTraces&&g.Range(wx,wz)>4.5f,"real bleeding player's actual earlier footprints and remote idle walker");
                 g.Think(.05f,true);var mark=g.bloodTraces.Find(m=>m.id==walker.lastBloodTrace);Require(mark!=null&&walker.intent==Intent.Investigate&&walker.heardWeight==0&&Expedition.Distance(wx,wz,mark.x,mark.z)<2.8f&&Expedition.Distance(walker.tx,walker.tz,mark.x,mark.z)>.3f&&Expedition.Distance(walker.tx,walker.tz,mark.x,mark.z)<.7f,"actual approximate old clue, not current player location");
                 g.CameraX=(g.X+wx)*.5f;g.CameraZ=(g.Z+wz)*.5f;Enter(g);zoom=6.9f;Present();yield return Capture("OldBleedingTraceInvestigation",.12f);
+                var shapes=new System.Collections.Generic.HashSet<Mesh>();
+                foreach(StainFamily family in System.Enum.GetValues(typeof(StainFamily)))for(int i=0;i<StainVariants;i++)
+                {
+                    var mesh=StainMeshVariant(family,i);
+                    Require(shapes.Add(mesh)&&mesh.vertexCount>20&&mesh.vertexCount<160&&mesh.bounds.size.y<.001f&&mesh.bounds.size.x<1.8f&&mesh.bounds.size.z<1.8f,
+                        "actual bounded distinct flat source-shaped irregular mark "+family+"/"+i);
+                    var vs=mesh.vertices;
+                    Require(vs.Length==mesh.vertexCount&&vs[1]!=vs[2]&&StainMeshVariant(family,i)==mesh,"actual distinctive mesh and stable bounded reuse");
+                }
+                Require(shapes.Count==24&&System.Array.Exists(traceMarks,t=>t&&t.gameObject.activeSelf&&t.GetComponent<MeshFilter>().sharedMesh.name.StartsWith("Original irregular Trace")&&
+                    !t.GetComponent<Collider>()&&t.GetComponent<Renderer>().sharedMaterial.GetFloat("_Metallic")==0),"actual bleeding player uses irregular matte trace geometry instead of a round sphere");
                 int serial=g.bloodTraceSerial;g.enemies.Clear();int bandages=g.bag.Count(Item.Bandage);g.Consume(Item.Bandage);for(int i=0;i<30;i++)g.Step(1,1,false,false,false,.05f);
                 Require(g.bleeding==0&&g.bag.Count(Item.Bandage)==bandages-1&&g.bloodTraceSerial==serial,"real bandage stops new visible traces");
                 g.Advance(20);Require(g.bloodTraces.Count==0,"real short-lived cues expire");Present();yield return Capture("ExpiredTraceAfterCare",.12f);
@@ -4386,6 +4397,11 @@ namespace Greywood
                 Present();
                 Debug.Log("Melee landing: active="+System.Array.FindAll(combatDrops,d=>d!=null&&d.active).Length+" stains="+ActiveCombatStains+" traces="+hitRun.bloodTraces.Count);
                 Require(!System.Array.Exists(combatDrops,d=>d!=null&&d.active)&&ActiveCombatStains>0&&ActiveCombatStains<=CombatStainCapacity&&hitRun.bloodTraces.Count==0,"actual droplets land on visible free floor, no artificial player scent marks");
+                Require(System.Array.Exists(combatStains,t=>t!=null&&t.life>0&&t.root&&t.root.gameObject.activeSelf&&
+                    t.root.GetComponent<MeshFilter>().sharedMesh.name.StartsWith("Original irregular Contact")&&
+                    t.root.GetComponent<Renderer>().sharedMaterial.GetFloat("_Metallic")==0&&
+                    Mathf.Abs(t.root.localScale.z-t.root.localScale.x*t.stretch)<.001f&&t.stretch>=.85f),
+                    "actual accepted combat contact uses irregular nonmetallic ground marks and directional stretch");
                 yield return Capture("ActualMeleeGroundStain",.08f);
                 hitRun.weaponDelay=0;target.stagger=0;beforeHealth=target.hp;int shots=hitRun.rounds;
                 hitRun.Attack(true,0,1,ZoneHit.Torso);Present();
@@ -4415,6 +4431,8 @@ namespace Greywood
                 Present();yield return null;Present();
                 Require(VisibleAuthoredCorpses>0&&activeCorpseMarks>0&&activeCorpseDamage==0&&walkers[0].AppliedFeedingPose,
                     "actual grounded body, limited stain and feeding pose");
+                Require(System.Array.Exists(corpseMarks,t=>t&&t.gameObject.activeSelf&&t.GetComponent<MeshFilter>().sharedMesh.name.StartsWith("Original irregular Pool")&&
+                    t.GetComponent<Renderer>().sharedMaterial.GetFloat("_Metallic")==0),"actual grounded body uses asymmetric matte pool");
                 yield return Capture("AftermathLimited",.08f);
                 prefs.gore=0;Present();Require(VisibleAuthoredCorpses>0&&activeCorpseMarks==0&&activeCorpseDamage==0,
                     "gore off preserves actual inert bodies but hides graphic decoration");

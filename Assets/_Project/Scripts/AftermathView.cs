@@ -99,11 +99,12 @@ namespace Greywood
                 if(p.y<at-.06f||p.y>at+.57f)return;
                 int slot=activeCorpseMarks++;
                 var t=corpseMarks[slot];
-                if(!t)t=corpseMarks[slot]=CombatRenderObject("Persistent corpse floor stain",CombatBlot(),Enamel(0x54352c));
+                if(!t)t=corpseMarks[slot]=CombatRenderObject("Persistent corpse floor stain",StainMesh(StainFamily.Pool,seed),StainFinish(StainFamily.Pool,seed));
+                ApplyStain(t,StainFamily.Pool,seed);
                 t.position=new Vector3(p.x,at+.017f,p.z);
-                t.rotation=Quaternion.Euler(0,seed%360,0);
+                t.rotation=Quaternion.Euler(0,(seed*137)%360,0);
                 float size=(detail==GoreDetail.Full?.91f:.51f)+Mathf.Abs(seed%9)*.025f;
-                t.localScale=new Vector3(size,1,size*.85f);t.gameObject.SetActive(true);
+                t.localScale=new Vector3(size,1,size*(.78f+.37f*StainUnit(seed,7)));t.gameObject.SetActive(true);
                 // Full alone shows small stylized relief under torn cloth.
                 // Require a real grounded torso surface and eligible actual
                 // damage, never attach it to a living or suspended actor.
