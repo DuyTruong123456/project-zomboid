@@ -58,7 +58,7 @@ namespace Greywood
             label.transform.localRotation=Quaternion.Euler(0,-side*90,0);
             label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;
             label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;
-            label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=.033f;label.text="RX";label.color=Tint(0x304b4b);
+            label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=.024f;label.text="RX";label.color=Tint(0x304b4b);
             return label.transform;
         }
         void UpdateWardMedicineStatus(Prop p)
@@ -201,7 +201,7 @@ namespace Greywood
                     // Wayfinding at actual openings, not additional doors or
                     // imaginary ambulance access. Keep all plaques wall-mounted.
                     var entry=h.Find(Fixture.Door);var rear=h.Find(Fixture.Window);
-                    if(entry!=null)ClinicalSign(c,root,"WALK-IN",entry.X-h.x-2.4f,1.94f,-h.d-.20f,2.6f,true,0x315b61);
+                    if(entry!=null)ClinicalSign(c,root,"WALK-IN",entry.X-h.x-3.65f,1.94f,-h.d-.20f,1.85f,true,0x315b61);
                     if(rear!=null)ClinicalSign(c,root,"WARD WINDOWS",h.w+.20f,1.94f,h.d-1.4f,2.2f,true,0x455b59,false,-90);
                 }
                 ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.40f,2.13f,h.Divider-h.z-.15f,2.75f,false,plaque);

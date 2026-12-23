@@ -120,10 +120,15 @@ namespace Greywood {
    prop=Find();Need(med.state.searched&&med.state.stock==original&&prop.content&&prop.content.gameObject.activeInHierarchy,"actual searched finite supply appears");
    var offset=prop.model.InverseTransformPoint(prop.content.position);
    Need(Mathf.Abs(offset.x)<.1f&&Mathf.Abs(offset.y-.44f)<.06f&&Mathf.Abs(offset.z-.05f)<.08f,"searched medicine positioned inside real shelf");
+   yield return Shot("MercyWardCabinetSearchMenu");
+   Need(mode==ScreenMode.Loot&&lootSource==med,"actual loot UI opened for this cabinet");
+   Show(ScreenMode.Play);Present();yield return null;
    yield return Shot("MercyWardCabinetSearched");
    int bag=g.bag.Count(Item.Kit);
    for(int n=0;n<original;n++){g.Act(med,"Take");yield return null;Need(med.state.stock==original-n-1,"actual one-stock debit "+n);}
-   prop=Find();Need(g.bag.Count(Item.Kit)==bag+original&&prop.content==null,"empty cabinet hides stock");
+   Present();yield return null;prop=Find();
+   Debug.Log("Ward art empty stock="+med.state.stock+" bag="+g.bag.Count(Item.Kit)+" before="+bag+" content="+(bool)prop.content+" shown="+prop.shown+" mode="+mode);
+   Need(g.bag.Count(Item.Kit)==bag+original&&med.state.stock==0&&prop.content==null,"empty cabinet hides stock after returning to play");
    yield return Shot("MercyWardCabinetEmpty");
    // Actual chunk retirement/re-entry, without changing player save files.
    var oldLens=prop.wardStatus;var oldSlot=prop.wardStatusIndex;
