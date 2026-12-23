@@ -1,0 +1,190 @@
+{
+  "asset": "MercyWardCabinetDoor",
+  "units": "metres",
+  "dims": [
+    0.8799999952316284,
+    0.13599999994039536,
+    1.540000081062317
+  ],
+  "minimum": [
+    -0.4399999976158142,
+    -0.06799999624490738,
+    0.0
+  ],
+  "maximum": [
+    0.4399999976158142,
+    0.06800000369548798,
+    1.540000081062317
+  ],
+  "triangles": 1800,
+  "triangle_budget": 4500,
+  "materials": [
+    "MedicalControl",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalWallRail",
+    "MedicalWardStatus",
+    "MedicalWindowGlass"
+  ],
+  "parts": [
+    {
+      "name": "Lower opaque powder coated leaf",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Upper door header",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Intermediate reinforced door rail",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glazed door perimeter stile",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Frame rail edge",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Frame rail edge.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Frame rail edge.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Glazed door perimeter stile.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Frame rail edge.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Frame rail edge.004",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Frame rail edge.005",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Tinted worn upper glazing",
+      "triangles": 108,
+      "materials": [
+        "MedicalWindowGlass"
+      ]
+    },
+    {
+      "name": "Lower panel horizontal ventilation impression",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lower panel horizontal ventilation impression.001",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lower panel horizontal ventilation impression.002",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lower panel horizontal ventilation impression.003",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Lower panel horizontal ventilation impression.004",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Recessed status plate",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Inset blank status lens",
+      "triangles": 108,
+      "materials": [
+        "MedicalWardStatus"
+      ]
+    },
+    {
+      "name": "Simple vertical pull",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Label bracket",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Blank faded identification card",
+      "triangles": 12,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "3a62bc81265589d2e4dfc29e0fc0ce2126288e12fde1986c182467b8c59077fc",
+  "fbx_bytes": 52300
+}

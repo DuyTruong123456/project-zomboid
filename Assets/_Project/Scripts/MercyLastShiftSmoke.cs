@@ -78,6 +78,61 @@ namespace Greywood {
    Debug.Log("Mercy Last Shift smoke PASS: two real keyboard entries, bilingual discovery, real timed manual release, alarm restores, distinct actual outcome records and save reload");
    inRun=false;RequestOrderlyExit();
   }
+  IEnumerator MercyWardArtSmoke()
+  {
+   Application.runInBackground=true;smoke=true;
+   string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");Directory.CreateDirectory(output);Debug.Log("Field captures "+output);
+   void Need(bool ok,string what){if(ok)return;Debug.LogError("Mercy ward art smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
+   IEnumerator Shot(string n){yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,n+".png"),tex.EncodeToPNG());Destroy(tex);Debug.Log("Field check "+n+" "+mode+" "+game.Drawn);}
+   // Controlled, disposable presentation and actual original fixture actions.
+   var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
+   var ground=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);var med=ward.Find(Fixture.Medicine);
+   var panel=ward.Find(Fixture.Panel);var note=ground.Find(Fixture.Note);int original=med.state.stock;
+   void At(Fitting f){g.level=f.house.Level;g.X=g.CameraX=f.X+(f.X>f.house.x?-.85f:.85f);g.Z=g.CameraZ=f.Z;g.Refresh(true);g.Travel(0);g.Plant();Present();}
+   Enter(g);
+   var door=ground.Find(Fixture.Door);var window=ground.Find(Fixture.Window);
+   foreach(var f in new[]{door,window}){
+    g.level=0;g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z+(f==door?-2.1f:2.1f);g.Refresh(true);g.Travel(0);g.Plant();zoom=6.1f;Present();yield return null;
+    Need(chunks[Parcel.Mercy].facade.Any(t=>t&&t.name==(f==door?"WALK-IN":"WARD WINDOWS")),"original route has dedicated plaque");
+    yield return Shot(f==door?"MercyWalkInApproach":"MercyWardWindowsApproach");
+   }
+   At(note);g.Act(note,Expedition.LastShiftRead);Need(g.staffPass,"admissions preserves staff access");
+   At(med);zoom=4.6f;Present();yield return null;yield return null;
+   Prop Find()=>chunks[Parcel.Mercy].props.Find(p=>p.o==med);
+   var prop=Find();
+   Need(prop!=null&&prop.model.name=="MercyWardCabinet.0"&&prop.moving.name=="MercyWardCabinetDoor.0"&&prop.wardStatus&&prop.wardLabelLeft&&prop.wardLabelRight,"original secured fixture, unique asset, moving door and markers");
+   Color Emission(Prop p){var b=new MaterialPropertyBlock();p.wardStatus.GetPropertyBlock(b,p.wardStatusIndex);return b.GetColor("_EmissionColor");}
+   Need(!ward.Power&&med.state.locked&&prop.wardStatusState==0&&Emission(prop)==Color.black&&prop.content==null,"unpowered locked visual, no phantom stock");
+   Need(prop.model.GetComponentsInChildren<Collider>(true).Length==0&&prop.moving.GetComponentsInChildren<Collider>(true).Length==0&&med.Solid,"unchanged gameplay collision");
+   var closed=prop.moving.rotation;yield return Shot("MercyWardCabinetUnpowered");
+   At(panel);g.Act(panel,"Switch on");Need(ward.Power,"actual breaker restored");At(med);yield return null;prop=Find();
+   Need(prop.wardStatusState==1&&Emission(prop).r>Emission(prop).g&&prop.content==null,"powered locked amber, finite stock still concealed");
+   yield return Shot("MercyWardCabinetLocked");
+   g.Act(med,"Release");Need(med.state.open&&!med.state.locked&&g.pharmacyOpened&&g.AlarmLive(g.AlarmAt(ward.id))&&med.state.stock==original,"actual powered release, original alarm and no debit");
+   yield return new WaitForSecondsRealtime(.65f);prop=Find();
+   Need(prop.wardStatusState==2&&Emission(prop).g>0&&Quaternion.Angle(closed,prop.moving.rotation)>45&&prop.content==null,"actual moving door and released lens, stock not yet inspected");
+   yield return Shot("MercyWardCabinetReleased");
+   g.Act(med,"Search");Need(g.searching==med,"actual timed search");
+   float end=Time.realtimeSinceStartup+25;while(g.searching!=null&&Time.realtimeSinceStartup<end)yield return null;
+   prop=Find();Need(med.state.searched&&med.state.stock==original&&prop.content&&prop.content.gameObject.activeInHierarchy,"actual searched finite supply appears");
+   var offset=prop.model.InverseTransformPoint(prop.content.position);
+   Need(Mathf.Abs(offset.x)<.1f&&Mathf.Abs(offset.y-.44f)<.06f&&Mathf.Abs(offset.z-.05f)<.08f,"searched medicine positioned inside real shelf");
+   yield return Shot("MercyWardCabinetSearched");
+   int bag=g.bag.Count(Item.Kit);
+   for(int n=0;n<original;n++){g.Act(med,"Take");yield return null;Need(med.state.stock==original-n-1,"actual one-stock debit "+n);}
+   prop=Find();Need(g.bag.Count(Item.Kit)==bag+original&&prop.content==null,"empty cabinet hides stock");
+   yield return Shot("MercyWardCabinetEmpty");
+   // Actual chunk retirement/re-entry, without changing player save files.
+   var oldLens=prop.wardStatus;var oldSlot=prop.wardStatusIndex;
+   g.level=0;g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Present();yield return null;
+   Need(!chunks.ContainsKey(Parcel.Mercy),"ward chunk retired");
+   if(oldLens){var block=new MaterialPropertyBlock();oldLens.GetPropertyBlock(block,oldSlot);Need(block.isEmpty,"retired pooled lens property block cleared");}
+   At(med);yield return null;prop=Find();
+   Need(prop.wardStatusState==2&&prop.content==null&&med.state.stock==0&&prop.model.GetComponentsInChildren<TextMesh>(true).Count(t=>t.name=="Ward Rx identity")==2,"streamed state preserved, no duplicate labels or stock");
+   g.minutes=1300;Present();yield return Shot("MercyWardCabinetNight");
+   Debug.Log("Mercy ward art smoke PASS: actual entrances, cabinet lock/power/door, timed search, finite stock, pooled retirement and night rendering");
+   inRun=false;RequestOrderlyExit();
+  }
   IEnumerator MercyReserveSmoke()
   {
    Application.runInBackground=true;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;smoke=true;

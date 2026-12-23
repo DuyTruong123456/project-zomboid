@@ -1,0 +1,321 @@
+{
+  "asset": "MercyWardCabinet",
+  "units": "metres",
+  "dims": [
+    0.8880000114440918,
+    0.6404999792575836,
+    1.5410000085830688
+  ],
+  "minimum": [
+    -0.4440000057220459,
+    -0.3202499747276306,
+    0.0
+  ],
+  "maximum": [
+    0.4440000057220459,
+    0.320250004529953,
+    1.5410000085830688
+  ],
+  "triangles": 2988,
+  "triangle_budget": 4500,
+  "materials": [
+    "MedicalControl",
+    "MedicalPlastic",
+    "MedicalRubber",
+    "MedicalSteel",
+    "MedicalWallRail"
+  ],
+  "parts": [
+    {
+      "name": "Powder-coated side panel",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Teal ward identification side plate",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Side plate recessed pale inset",
+      "triangles": 12,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Side lower dented reinforcing strip",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Internal slotted shelf support",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.001",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.002",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.003",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.004",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.005",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Powder-coated side panel.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Teal ward identification side plate.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Side plate recessed pale inset.001",
+      "triangles": 12,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Side lower dented reinforcing strip.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Internal slotted shelf support.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.006",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.007",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.008",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.009",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.010",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark shelf rail perforation.011",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Continuous back sheet",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Empty removable formed steel shelf",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Shelf retaining edge",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Empty removable formed steel shelf.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Shelf retaining edge.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Empty removable formed steel shelf.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Shelf retaining edge.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Empty removable formed steel shelf.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Shelf retaining edge.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Empty removable formed steel shelf.004",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Anchored plinth foot",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Anchored plinth foot.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Anchored plinth foot.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Anchored plinth foot.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Faded teal upper crown",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Top joint seam",
+      "triangles": 12,
+      "materials": [
+        "MedicalRubber"
+      ]
+    },
+    {
+      "name": "Dark recessed lower fascia",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Fixed pharmacy room identification strip",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Empty label holder",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "8270f06fb48c74432d35b9902258273b712152111c3aa451f9b21ffedf1ab1ba",
+  "fbx_bytes": 69388
+}

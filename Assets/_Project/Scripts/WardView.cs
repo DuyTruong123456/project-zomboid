@@ -48,13 +48,40 @@ namespace Greywood
                 binding.renderer.SetPropertyBlock(block,binding.index);block.Clear();
             }
         }
-        void ClinicalSign(Chunk c,Transform root,string title,float x,float atY,float z,float width,bool outside=false,int color=0x315b61)
+        // Only the fitted ward cabinet gets these small original identifying marks.
+        // Keep them on the pooled body and destroy them on chunk retirement.
+        Transform WardMedicineLabel(Transform body,int side)
+        {
+            var label=new GameObject("Ward Rx identity").AddComponent<TextMesh>();
+            label.transform.SetParent(body,false);
+            label.transform.localPosition=new Vector3(side*.446f,1.17f,.09f);
+            label.transform.localRotation=Quaternion.Euler(0,-side*90,0);
+            label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;
+            label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;
+            label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=.033f;label.text="RX";label.color=Tint(0x304b4b);
+            return label.transform;
+        }
+        void UpdateWardMedicineStatus(Prop p)
+        {
+            if(!p.wardStatus)return;
+            int state=!p.o.house.Power?0:p.o.state.locked?1:2;
+            if(p.wardStatusState==state)return;
+            p.wardStatusState=state;
+            var block=new MaterialPropertyBlock();p.wardStatus.GetPropertyBlock(block,p.wardStatusIndex);
+            // This is cabinet access only, not an all-clear signal. The
+            // existing real alarm circuit/isolator remains authoritative.
+            block.SetColor("_BaseColor",Tint(state==0?0x303b3c:state==1?0xb69a43:0xb2c9c0));
+            block.SetColor("_EmissionColor",state==0?Color.black:state==1?new Color(.16f,.09f,.015f):new Color(.07f,.10f,.09f));
+            p.wardStatus.SetPropertyBlock(block,p.wardStatusIndex);
+        }
+        void ClinicalSign(Chunk c,Transform root,string title,float x,float atY,float z,float width,bool outside=false,int color=0x315b61,bool rearFacing=false)
         {
             if(string.IsNullOrEmpty(title))return;
             var plaque=Structure(root,new Vector3(x,atY,z),new Vector3(width,.34f,.08f),color);
             plaque.name="Clinical plaque / "+title;
             var label=new GameObject(title).AddComponent<TextMesh>();label.transform.SetParent(root,false);
-            label.transform.localPosition=new Vector3(x,atY,z-.052f);
+            label.transform.localPosition=new Vector3(x,atY,z+(rearFacing?.052f:-.052f));
+            if(rearFacing)label.transform.localRotation=Quaternion.Euler(0,180,0);
             label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;
             label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;
             label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=Mathf.Min(.058f,width/(title.Length*4.9f));
@@ -168,6 +195,14 @@ namespace Greywood
                 root.position=new Vector3(h.x,h.Elevation,h.z);c.tiles.SetParent(root,true);
                 int plaque=MedicalCampusAppearance.StaffFinish(h.id)?0x536d69:0x315b61;
                 if(h.Level==0)ClinicalSign(c,root,MedicalCampusAppearance.ExteriorName(h.id),0,3.18f,-h.d-.20f,5.15f,true,plaque);
+                if(h.id==Parcel.Mercy)
+                {
+                    // Wayfinding at actual openings, not additional doors or
+                    // imaginary ambulance access. Keep all plaques wall-mounted.
+                    var entry=h.Find(Fixture.Door);var rear=h.Find(Fixture.Window);
+                    if(entry!=null)ClinicalSign(c,root,"WALK-IN",entry.X-h.x+2.4f,1.94f,-h.d-.20f,2.6f,true,0x315b61);
+                    if(rear!=null)ClinicalSign(c,root,"WARD WINDOWS",rear.X-h.x+2.2f,1.94f,h.d+.20f,2.2f,true,0x455b59,true);
+                }
                 ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.40f,2.13f,h.Divider-h.z-.15f,2.75f,false,plaque);
                 ClinicalSign(c,root,MedicalCampusAppearance.RearLabel(h.id),2.22f,2.13f,h.Divider-h.z-.15f,3.28f,false,plaque);
                 for(int room=0;room<2;room++)

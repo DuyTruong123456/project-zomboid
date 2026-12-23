@@ -13,6 +13,7 @@ namespace Greywood
         {
             if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyLastShiftSmoke")){yield return MercyLastShiftSmoke();yield break;}
             if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyReserveSmoke")){yield return MercyReserveSmoke();yield break;}
+            if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyWardArtSmoke")){yield return MercyWardArtSmoke();yield break;}
             bool cookingPracticeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-cookingPracticeSmoke");
             bool morganRefugeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-morganRefugeSmoke");
             bool originFabricDetailSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-originFabricDetailSmoke");
@@ -959,7 +960,9 @@ namespace Greywood
                     }
                     Require(c.props.Exists(p=>p.o.kind==(id==Parcel.Mercy?Fixture.Door:Fixture.InnerDoor)&&p.model.name.StartsWith("MedicalDoor.")),"actual clinical vision-panel door on original access");
                     var medicine=c.props.Find(p=>p.o.kind==Fixture.Medicine);
-                    Require(medicine!=null&&medicine.model.name=="MedicalCabinet.0"&&medicine.moving&&medicine.moving.name=="MedicalCabinetDoor.0"&&medicine.o.Container&&medicine.o==h.Find(Fixture.Medicine),"real medicine fixture and independently hinged clinical storage");
+                    string expectedCabinet=id==Parcel.WardFloor?"MercyWardCabinet":"MedicalCabinet";
+                    Require(medicine!=null&&medicine.model.name==expectedCabinet+".0"&&medicine.moving&&medicine.moving.name==expectedCabinet+"Door.0"&&medicine.o.Container&&medicine.o==h.Find(Fixture.Medicine),"real medicine fixture and independently hinged clinical storage");
+                    if(id==Parcel.WardFloor)Require(medicine.wardStatus&&medicine.wardLabelLeft&&medicine.wardLabelRight&&MedicalCampusAppearance.SecuredWardMedicine(medicine.o),"exact secured pharmacy state binding and identity");
                     Require(id!=Parcel.WardFloor||medicine.o.state.locked,"actual original pharmacy access restriction unchanged");
                     Require(Quaternion.Angle(medicine.model.rotation,Quaternion.Euler(0,MedicalCampusAppearance.DisplayYaw(medicine.o),0))<.2f,"actual clinical cabinet faces accessible aisle");
                     Require(c.props.FindAll(p=>MedicalCampusAppearance.BedsideCabinet(p.o)).TrueForAll(p=>p.model.name=="MedicalBedsideCabinet.0"&&p.moving.name=="DrawerMedicalReception.0"),"actual clinical bedside drawers and independent moving storage");

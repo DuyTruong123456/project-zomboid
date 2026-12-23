@@ -155,6 +155,7 @@ namespace Greywood
         public static bool TheatreTable(Fitting f)=>f?.house?.id==Parcel.WardFloor&&f.id==OperatingTable&&f.kind==Fixture.Table;
         public static bool TheatreCase(Fitting f)=>f?.house?.id==Parcel.WardFloor&&f.id==SurgicalCase&&f.kind==Fixture.Case;
 
+        public static bool SecuredWardMedicine(Fitting f)=>f?.house?.id==Parcel.WardFloor&&f.id==Parcel.WardFloor*100+13&&f.kind==Fixture.Medicine;
         public static bool Clinical(int id)=>id is Parcel.Mercy or Parcel.WardFloor or Dispensary or WestClinic or Pharmacy or EmergencyWard or OxygenLab;
         public static bool PatientBay(int id)=>id is Parcel.Mercy or Parcel.WardFloor or WestClinic or EmergencyWard;
         public static bool StaffFinish(int id)=>id is Dispensary or Pharmacy or OxygenLab;
