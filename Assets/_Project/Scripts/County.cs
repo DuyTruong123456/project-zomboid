@@ -37,7 +37,7 @@ namespace Greywood
         public readonly List<Fitting> items=new List<Fitting>();
         public bool Contains(float a,float b)=>Math.Abs(a-x)<w && Math.Abs(b-z)<d;
         public Fitting Find(Fixture f)=>items.Find(o=>o.kind==f);
-        public bool Parking=>id!=AirportCabin && !MilitarySite && !Institution && zone!=0 && zone!=4 && (plan==Plan.Garage || plan==Plan.Office || plan==Plan.Shop || plan==Plan.Ward && id%2==0);
+        public bool Parking=>id is not (AirportCabin or ZooAnnex or 17 or 48 or 160 or 180) && !MilitarySite && !Institution && zone!=0 && zone!=4 && (plan==Plan.Garage || plan==Plan.Office || plan==Plan.Shop || plan==Plan.Ward && id%2==0);
         [NonSerialized] internal Func<bool> mainsAvailable;
         public bool MainsAvailable=>mainsAvailable?.Invoke()??true;
         public bool Power=>(MainsAvailable && Find(Fixture.Panel)?.state.on==true) || (Find(Fixture.Generator)?.state.on==true && Find(Fixture.Generator).state.fuel>0);
@@ -361,6 +361,73 @@ namespace Greywood
             "Garden bungalow|Mill cottage|Ivy house|Walnut villa|Hillside home|Coach garage",
             "Mercy hospital|Dispensary|West clinic|Pharmacy|Emergency ward|Medical stores"};
         static readonly string[] Plans={"GHHCGH","JJJJJJ","GIIJJG","DDBKAC","","EHGEEE","HHGJHG","AABCAK","IJEIII"};
+        // Street.fbx spans 2.50 m of asphalt and 1.40 m of curb and sidewalk per side.
+        public const float StreetHalfWidth=3.9f;
+        // Hand-placed setbacks from the original save coordinates. Keep the same
+        // IDs and room-local geometry, including upper floors and courtyards.
+        internal static (float x,float z) Setback(int id)=>id switch
+        {
+            5=>(-2.0f,0.0f),
+            8=>(5.0f,-7.0f),
+            10=>(2.6f,6.0f),
+            12=>(1.0f,1.0f),
+            41=>(-2.0f,0.0f),
+            44=>(5.0f,0.0f),
+            46=>(5.0f,0.0f),
+            48=>(1.0f,0.0f),
+            64=>(0.0f,3.0f),
+            65=>(0.0f,4.0f),
+            69=>(0.0f,2.0f),
+            70=>(0.0f,-5.0f),
+            71=>(-14.0f,0.0f),
+            72=>(0.0f,-11.0f),
+            74=>(0.45f,0.0f),
+            96=>(0.0f,2.0f),
+            97=>(0.0f,2.0f),
+            102=>(0.0f,-8.0f),
+            103=>(0.0f,-8.0f),
+            104=>(0.0f,8.0f),
+            105=>(0.0f,8.0f),
+            106=>(0.0f,-8.0f),
+            107=>(0.0f,-8.0f),
+            108=>(0.0f,8.0f),
+            109=>(0.0f,8.0f),
+            131=>(5.5f,0.0f),
+            132=>(3.0f,0.0f),
+            153=>(-1.3f,0.0f),
+            154=>(-1.25f,0.0f),
+            193=>(0.0f,2.0f),
+            195=>(0.0f,-2.0f),
+            300=>(0.0f,-6.0f),
+            305=>(0.0f,5.0f),
+            306=>(0.0f,-6.0f),
+            311=>(0.0f,6.0f),
+            320=>(0.0f,-6.0f),
+            325=>(0.0f,5.0f),
+            326=>(0.0f,-6.0f),
+            331=>(0.0f,6.0f),
+            _=>(0,0)
+        };
+        static void SetBack(Parcel lot)
+        {
+            var (dx,dz)=Setback(lot.id);
+            // Foxglove also uses its center for authored wilderness encounters.
+            if(lot.id==Foxglove.Hut || (dx==0 && dz==0))return;
+            void Shift(List<Block> blocks)
+            {
+                for(int i=0;i<blocks.Count;i++)
+                {
+                    var b=blocks[i];
+                    blocks[i]=new Block(b.x+dx,b.z+dz,b.w,b.d,b.movementOnly);
+                }
+            }
+            for(var h=lot;h!=null;h=h.above)
+            {
+                h.x+=dx;h.z+=dz;
+                Shift(h.walls);Shift(h.grounds);
+                foreach(var f in h.items){f.x+=dx;f.z+=dz;}
+            }
+        }
         public static List<Parcel> Generate()
         {
             var all=new List<Parcel>();
@@ -397,7 +464,7 @@ namespace Greywood
             Parcel.AddMilitaryZone(all);
             Rainbreak.Install(all);
             DuskWatch.Install(all);
-            foreach(var h in all)h.FitLandmark();
+            foreach(var h in all){h.FitLandmark();SetBack(h);}
             return all;
         }
         static List<Parcel> OuterRing()

@@ -6,7 +6,7 @@ namespace Greywood
     public static class Foxglove
     {
         public const int Hut=74,Cache=7495,Encounter=16320,First=16321;
-        public const float X=-143,Z=85,W=3.15f,D=2.70f;
+        public const float X=-142.55f,Z=85,W=3.15f,D=2.70f;
         public const float TentX=-146.0f,TentZ=80.25f,Tent2X=-138.6f,Tent2Z=87.2f,TarpX=-138.6f,TarpZ=80.65f;
         public const float RingX=-140.65f,RingZ=80.25f;
         public static bool Clearing(float x,float z)=>x>-149 && x< -136 && z>77.4f && z<89.7f;

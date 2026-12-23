@@ -5,7 +5,7 @@ namespace Greywood
     {
         // Append-only survivor ID. Foxglove hut has a measured free spot by the bed.
         public const int Index=9;
-        public const float X=-144.15f,Z=85.8f;
+        public const float X=Foxglove.X-1.15f,Z=85.8f;
         public const int AidWindow=18*60;
     }
     public sealed partial class Expedition

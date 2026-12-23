@@ -10,7 +10,7 @@ namespace Greywood
         {
             public int version;
             public string data;
-            public bool ended;
+            public bool ended,streetSetbacks;
         }
         const string LegacyMacProduct="After the Fall";
         public static string ResolveSaveRoot(string current,string legacy)
@@ -61,7 +61,7 @@ namespace Greywood
             {
                 bool ended=run.hardcore && run.health<=0;
                 if(!ended && run.health<=0) return false;
-                var record=new Record{version=1,data=ended?"":JsonUtility.ToJson(run),ended=ended};
+                var record=new Record{version=1,streetSetbacks=true,data=ended?"":JsonUtility.ToJson(run),ended=ended};
                 string temp=path+".writing";
                 File.WriteAllText(temp,JsonUtility.ToJson(record));
                 if(File.Exists(path)) File.Replace(temp,path,null);
@@ -69,6 +69,30 @@ namespace Greywood
                 return true;
             }
             catch(Exception ex) { Debug.LogWarning(ex.Message); return false; }
+        }
+        // Fixture changes are relative to their authored base, but people,
+        // loose items and settlement installations use absolute coordinates.
+        static void MoveLegacyInteriors(Expedition g)
+        {
+            void Move(ref float x,ref float z,int floor)
+            {
+                foreach(var h in g.parcels)
+                {
+                    if(floor!=0 && h.above?.id!=floor)continue;
+                    var (dx,dz)=County.Setback(h.id);
+                    if((dx==0&&dz==0)||!h.Contains(x+dx,z+dz))continue;
+                    x+=dx;z+=dz;return;
+                }
+            }
+            Move(ref g.X,ref g.Z,g.level);
+            foreach(var e in g.enemies)Move(ref e.x,ref e.z,e.level);
+            foreach(var p in g.camp.people)Move(ref p.x,ref p.z,p.level);
+            foreach(var c in g.changes)if(c.id>=100000)Move(ref c.x,ref c.z,c.level);
+            foreach(var b in g.outposts)
+            {
+                var (dx,dz)=County.Setback(b.id);
+                foreach(var site in b.sites)if(site.placed){site.worldX+=dx;site.worldZ+=dz;}
+            }
         }
         public static Expedition Read(string path)
         {
@@ -80,6 +104,7 @@ namespace Greywood
                     !record.data.Contains("\"collected\"") || !record.data.Contains("\"enemies\"")) return null;
                 var g=new Expedition();
                 JsonUtility.FromJsonOverwrite(record.data,g);
+                if(!record.streetSetbacks)MoveLegacyInteriors(g);
                 if(g.entries==null || !Expedition.ValidDifficulty(g.difficulty) || !(g.pressure>=.6f && g.pressure<=1.8f) || g.pistolWear<0 || g.pistolWear>100)return null;
                 if(!(g.health>0 && g.health<=100 && Math.Abs(g.X)<=County.Edge && Math.Abs(g.Z)<=County.Edge &&
                     g.minutes>=0 && g.minutes<1440 && g.day>0 && g.bag.Valid() && g.locker.Valid()) ||
