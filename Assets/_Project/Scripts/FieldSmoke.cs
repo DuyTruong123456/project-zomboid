@@ -7777,11 +7777,32 @@ namespace Greywood
                 Stand(grave,grave.x,grave.z-grave.d-1.4f);yield return Capture("CemeteryExterior");
                 Use(Get(grave,Parcel.GraveLedger),"Inspect");Use(grave.Find(Fixture.Stairs),"Descend");
                 Require(g.level==Parcel.Crypt && g.climb>0,"crypt stairs");
-                yield return WaitObserved(()=>g.climb==0,8,"crypt descent");Require(g.climb==0,"actual crypt descent completes");
+                // Both original and regional players can render fewer than the
+                // 26 capped simulation steps needed for assisted stairs in an
+                // eight-second wall-clock window on a loaded Mac. Observe real
+                // simulation progress, never drive the model or skip the landing.
+                IEnumerator ObserveCryptClimb(int targetLevel,bool exterior,string name)
+                {
+                    Require(g.level==targetLevel&&g.climb>0,"actual "+name+" started");
+                    float start=Time.realtimeSinceStartup,initial=g.climb,last=initial,simulated=0;
+                    int frames=0,stalled=0,progressFrames=0;
+                    while((g.climb>0||terrainRoot.gameObject.activeSelf!=exterior)&&Time.realtimeSinceStartup-start<25f&&frames<180)
+                    {
+                        yield return null;frames++;simulated+=Mathf.Min(.05f,Mathf.Max(0,Time.deltaTime));
+                        Require(g.level==targetLevel&&g.climb<=last+.001f,"actual "+name+" monotonic level and progress");
+                        if(g.climb<last-.00001f){progressFrames++;stalled=0;}
+                        else if(g.climb>0)stalled++;
+                        Require(stalled<12,"actual "+name+" advances in presented frames");
+                        last=g.climb;
+                    }
+                    Debug.Log($"Field assisted stair observation {name}: real frames {frames}, progress frames {progressFrames}, capped simulation {simulated:F2}s, wall {Time.realtimeSinceStartup-start:F2}s, remaining {g.climb:F3}, level {g.level}, terrain {terrainRoot.gameObject.activeSelf}");
+                    Require(progressFrames>0&&g.climb==0&&g.level==targetLevel&&terrainRoot.gameObject.activeSelf==exterior,"actual "+name+" completes on rendered landing");
+                }
+                yield return ObserveCryptClimb(Parcel.Crypt,false,"crypt descent");Require(g.climb==0,"actual crypt descent completes");
                 Spawn(vault);Use(Get(vault,Parcel.CryptGate),"Release");Use(Get(vault,Parcel.CryptRecord),"Inspect");
                 Require(g.cryptDocument && FloorHeight<0 && !terrainRoot.gameObject.activeSelf,"below-ground crypt");
                 yield return Capture("CemeteryCrypt");
-                Use(vault.Find(Fixture.Stairs),"Climb");yield return WaitObserved(()=>g.climb==0&&terrainRoot.gameObject.activeSelf,8,"crypt return");
+                Use(vault.Find(Fixture.Stairs),"Climb");yield return ObserveCryptClimb(0,true,"crypt return");
                 Require(g.climb==0&&g.level==0 && terrainRoot.gameObject.activeSelf,"return to exterior");
 
                 var terminal=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
