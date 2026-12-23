@@ -1,0 +1,14 @@
+Ridge raw service: actual municipal pump output, natural outage storage, distinct actions, local jug transport, no free resource, capacity, safety, reload, absent legacy state and unrelated taps passed.
+Pump blackout: genuine fuel exhaustion, radio/local reveal, physical refuel, real water delivery, finite reward and restore passed
+Finite home taps: actual Oak residence paid finite cistern, direct exhaustion, untouched shelter and default pump restored behavior passed
+Bathwater: actual Oak townhouse finite raw water/reachable action, partial/full jug, danger/distance, no refills, real existing treatment, four deterministic fixture amounts passed
+Shelter to outer doorsteps 220/220
+4400 doorstep visits with open/close in 547.30 ms, 56 infected, 220 deltas
+Two identical tools retained separate wear
+County interior interaction approaches 5660/5660
+221 parcels, 36 upper floors, 634 upstairs objects
+
+Runtime Roslyn exit 0
+EditMode Roslyn exit 0
+Eight English/Vietnamese resolver probes: PASS
+Native smoke/actual Unity SaveSlots tests: compiled only, pending actual execution
