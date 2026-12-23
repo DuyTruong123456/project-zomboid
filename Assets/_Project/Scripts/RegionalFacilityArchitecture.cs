@@ -33,11 +33,11 @@ namespace Greywood
         public const int RidgeWaterTower=91,MarketWarehouse=96;
         public const float FlatRoofHeight=2.84f;
         public static bool Supports(Parcel p)=>p!=null&&p.below==null&&p.above==null&&
-            p.id==RidgeWaterTower;
+            p.id is RidgeWaterTower or MarketWarehouse;
         public static bool ServiceFloor(Parcel p,ResidenceFloorPatch patch)=>
             Supports(p)&&patch.front<=p.Divider+.01f;
-        public static string Sign(Parcel p)=>"RIDGE / WATER SERVICE";
-        public static float SignWidth(Parcel p)=>3.52f;
+        public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":"MARKET / STORAGE DEPOT";
+        public static float SignWidth(Parcel p)=>p.id==RidgeWaterTower?3.52f:4.30f;
 
         public static List<FacilityArchitecturePart> Parts(Parcel p)
         {
@@ -94,6 +94,41 @@ namespace Greywood
                 float pipeX=p.w-.69f;
                 Cylinder("Inert rear downpipe",pipeX,1.54f,p.d+.058f,.10f,2.79f,rust);
                 for(int i=0;i<3;i++)Box("Pipe wall clamp",pipeX,.57f+i*.89f,p.d+.058f,.17f,.055f,.10f,trim,true);
+            }
+            else
+            {
+                // Old small wholesale depot, with caretaker quarters in the
+                // original rear rooms. Real existing door is the loading
+                // personnel entry; do not draw false operable cargo shutters.
+                const int cladding=0x716c62,edge=0x555953,oxidized=0x937759;
+                float panelWidth=Math.Min(3.52f,p.w-1.88f),panelCenter=1.30f+panelWidth*.5f;
+                foreach(int side in new[]{-1,1})
+                {
+                    Box("Corrugated metal facade panel",side*panelCenter,1.37f,front-.067f,panelWidth,2.05f,.065f,cladding);
+                    Box("Cladding kick flashing",side*panelCenter,.33f,front-.106f,panelWidth,.10f,.032f,edge);
+                    Box("Cladding head flashing",side*panelCenter,2.42f,front-.107f,panelWidth,.10f,.032f,edge);
+                    for(int j=0;j<11;j++)
+                    {
+                        float x=side*panelCenter+(j/10f-.5f)*(panelWidth-.18f);
+                        Box("Oxidized cladding rib",x,1.37f,front-.112f,.044f,1.92f,.025f,j%3==0?oxidized:edge,true);
+                    }
+                    Box("Existing personnel door steel jamb",side*1.13f,1.15f,front-.095f,.10f,2.30f,.08f,edge);
+                    Beam("Cantilever awning bracket",side*1.79f,2.39f,front-.09f,side*1.79f,2.70f,front-.67f,.067f,steel,true);
+                }
+                Box("Personnel entry canopy",0,2.77f,front-.36f,4.08f,.13f,.72f,steel);
+                Box("Canopy front trim",0,2.73f,front-.76f,4.12f,.14f,.066f,edge);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Box("Warehouse roof perimeter flashing",0,2.91f,side*(p.d-.055f),p.w*2-.025f,.15f,.11f,edge);
+                    Box("Warehouse roof side flashing",side*(p.w-.055f),2.91f,0,.11f,.15f,p.d*2-.025f,edge);
+                }
+                for(int i=0;i<2;i++)
+                {
+                    float x=-1.26f+i*2.52f;
+                    Box("Roof passive vent plinth",x,3.04f,.72f,1.04f,.29f,.89f,cladding);
+                    Box("Roof vent cap",x,3.25f,.72f,1.16f,.12f,1.02f,edge);
+                    for(int j=0;j<5;j++)Box("Vent grille",x-.37f+j*.185f,3.07f,.25f,.07f,.14f,.025f,trim,true);
+                }
             }
             return parts;
         }

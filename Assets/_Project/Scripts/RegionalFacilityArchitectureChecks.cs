@@ -8,10 +8,10 @@ namespace Greywood
         static void Need(bool ok,string why){if(!ok)throw new Exception("Regional facility architecture: "+why);}
         public static void Run()
         {
-            var g=new Expedition();var tower=g.ByKey(RegionalFacilityArchitecture.RidgeWaterTower);
-            Need(tower?.name=="Ridge water tower"&&tower.plan==Plan.Cabin,"exact existing IDs and legacy plans");
-            Need(g.parcels.Count(p=>RegionalFacilityArchitecture.Supports(p))==1,"only one actual authored parcel");
-            foreach(var h in new[]{tower})
+            var g=new Expedition();var tower=g.ByKey(RegionalFacilityArchitecture.RidgeWaterTower);var depot=g.ByKey(RegionalFacilityArchitecture.MarketWarehouse);
+            Need(tower?.name=="Ridge water tower"&&tower.plan==Plan.Cabin&&depot?.name=="Market warehouse"&&depot.plan==Plan.Family,"exact existing IDs and legacy plans");
+            Need(g.parcels.Count(p=>RegionalFacilityArchitecture.Supports(p))==2,"only two actual authored parcels");
+            foreach(var h in new[]{tower,depot})
             {
                 float x=h.x,z=h.z,w=h.w,d=h.d;var doors=h.items.Where(f=>f.Passage).Select(f=>(f.id,f.x,f.z,f.state.open,f.state.stock)).ToArray();
                 var stock=h.items.Select(f=>(f.id,f.kind,f.state.stock,f.state.condition,f.x,f.z)).ToArray();
@@ -50,10 +50,13 @@ namespace Greywood
             Need(tank.Count(p=>p.Name=="Steel bearing pad")==4&&tank.Count(p=>p.Name=="Cistern steel column")==4&&
                 tank.Any(p=>p.Name=="Raised municipal storage tank"&&p.Shape==FacilityPartShape.Cylinder&&p.W>3&&p.MinY>5&&p.MaxY>7),"real raised tank with four supports");
             Need(tank.Where(p=>p.Name=="Steel bearing pad").All(p=>Math.Abs(p.MinY-RegionalFacilityArchitecture.FlatRoofHeight)<.015f),"bearing supports seat on roof");
+            var depotParts=RegionalFacilityArchitecture.Parts(depot);
+            Need(depotParts.Count(p=>p.Name=="Corrugated metal facade panel")==2&&depotParts.Any(p=>p.Name=="Personnel entry canopy")&&
+                depotParts.Count(p=>p.Name=="Roof passive vent plinth")==2,"real utilitarian warehouse envelope");
             Need(RegionalFacilityArchitecture.Parts(g.ByKey(97)).Count==0,"not applied to another family layout");
             var findings=WorldGeographyValidation.Audit(g.parcels);
-            Need(findings.Count(f=>f.Code=="NAMED_PLAN_MISMATCH"&&f.ParcelId==91&&f.Severity==GeoSeverity.High)==1,"functional/native gate remains high pending visual review");
-            Console.WriteLine("Regional facilities: distinct tower architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.");
+            Need(findings.Count(f=>f.Code=="NAMED_PLAN_MISMATCH"&&(f.ParcelId==91||f.ParcelId==96)&&f.Severity==GeoSeverity.High)==2,"functional/native gate remains high pending visual review");
+            Console.WriteLine("Regional facilities: distinct tower/depot architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.");
         }
     }
 }
