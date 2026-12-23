@@ -1,0 +1,61 @@
+severity	code	parcelId	message
+High	REGION_COMPATIBILITY	18	research in UrbanResidential needs relocation, reclassification or authored exception.
+Low	HISTORIC_EXCEPTION	81	Historic small-town timber workshop retained on the old core service street; not a heavy factory. Review actual exterior narrative.
+Medium	FRONTAGE_LINK	85	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Low	HISTORIC_EXCEPTION	86	Original ranger service lodge survives as an old town office at the historic core. Review actual exterior narrative.
+High	NAMED_PLAN_MISMATCH	91	Authored function/name does not match generic Cabin plan; preserve gameplay and redesign purpose-specific exterior/interior.
+Medium	CONTEXT_REVIEW	95	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+High	NAMED_PLAN_MISMATCH	96	Authored function/name does not match generic Family plan; preserve gameplay and redesign purpose-specific exterior/interior.
+High	NAMED_PLAN_MISMATCH	97	Authored function/name does not match generic Family plan; preserve gameplay and redesign purpose-specific exterior/interior.
+High	REGION_COMPATIBILITY	100	research in Farmland needs relocation, reclassification or authored exception.
+High	NAMED_PLAN_MISMATCH	104	Authored function/name does not match generic Family plan; preserve gameplay and redesign purpose-specific exterior/interior.
+High	NAMED_PLAN_MISMATCH	105	Authored function/name does not match generic Family plan; preserve gameplay and redesign purpose-specific exterior/interior.
+High	REGION_COMPATIBILITY	106	freight-depot in Suburban needs relocation, reclassification or authored exception.
+Medium	FRONTAGE_LINK	112	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	FRONTAGE_LINK	113	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	FRONTAGE_LINK	116	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	CONTEXT_REVIEW	116	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+Medium	FRONTAGE_LINK	120	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	FRONTAGE_LINK	121	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	FRONTAGE_LINK	131	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	FRONTAGE_LINK	132	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+High	REGION_COMPATIBILITY	176	flat-apartment in Village needs relocation, reclassification or authored exception.
+High	REGION_COMPATIBILITY	183	research in Village needs relocation, reclassification or authored exception.
+High	REGION_COMPATIBILITY	184	research in Farmland needs relocation, reclassification or authored exception.
+High	REGION_COMPATIBILITY	304	flat-apartment in Farmland needs relocation, reclassification or authored exception.
+High	REMOTE_FLATS	304	Remote two-storey flats: explain historic worker/refuge housing and local access, or change the architecture with save migration.
+High	REGION_COMPATIBILITY	286	flat-apartment in Village needs relocation, reclassification or authored exception.
+High	REMOTE_FLATS	286	Remote two-storey flats: explain historic worker/refuge housing and local access, or change the architecture with save migration.
+High	REGION_COMPATIBILITY	267	flat-apartment in Village needs relocation, reclassification or authored exception.
+High	REMOTE_FLATS	267	Remote two-storey flats: explain historic worker/refuge housing and local access, or change the architecture with save migration.
+High	REGION_COMPATIBILITY	307	flat-apartment in Farmland needs relocation, reclassification or authored exception.
+High	REMOTE_FLATS	307	Remote two-storey flats: explain historic worker/refuge housing and local access, or change the architecture with save migration.
+High	REGION_COMPATIBILITY	308	freight-depot in Farmland needs relocation, reclassification or authored exception.
+Medium	CONTEXT_REVIEW	230	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+Low	GENERIC_ADDRESS	240	Generic South road name; plan a specific village role and environmental story.
+Medium	CONTEXT_REVIEW	231	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+Low	GENERIC_ADDRESS	241	Generic South road name; plan a specific village role and environmental story.
+High	REGION_COMPATIBILITY	232	detached-homes in DeepForest needs relocation, reclassification or authored exception.
+Medium	CONTEXT_REVIEW	232	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+Low	GENERIC_ADDRESS	242	Generic South road name; plan a specific village role and environmental story.
+Medium	CONTEXT_REVIEW	233	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+High	REGION_COMPATIBILITY	243	office in Village needs relocation, reclassification or authored exception.
+Low	GENERIC_ADDRESS	243	Generic South road name; plan a specific village role and environmental story.
+Medium	CONTEXT_REVIEW	234	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+Low	GENERIC_ADDRESS	244	Generic South road name; plan a specific village role and environmental story.
+High	REGION_COMPATIBILITY	235	flat-apartment in Farmland needs relocation, reclassification or authored exception.
+Medium	CONTEXT_REVIEW	235	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+Low	GENERIC_ADDRESS	245	Generic South road name; plan a specific village role and environmental story.
+High	REGION_COMPATIBILITY	236	medical in Farmland needs relocation, reclassification or authored exception.
+Medium	CONTEXT_REVIEW	236	Inspect institutional/water-name context; no matching full-purpose exterior or mapped reservoir established.
+High	REGION_COMPATIBILITY	246	freight-depot in Farmland needs relocation, reclassification or authored exception.
+Low	GENERIC_ADDRESS	246	Generic South road name; plan a specific village role and environmental story.
+Medium	FRONTAGE_LINK	61	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	FRONTAGE_LINK	63	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Medium	FRONTAGE_LINK	67	Door lies >17m from nearest rendered sidewalk; review a believable access path (not a proof of inaccessibility).
+Low	HISTORIC_EXCEPTION	80	Starter home is a surviving original town house in the old core; preserve its story/save geometry. Review actual exterior narrative.
+High	UNIFORM_ROAD_NETWORK	0	All 19 existing paved axes use the same Street module; target rural/local/arterial/freight/facility hierarchy is not built.
+High	UNIFORM_TERRAIN	0	49 repeating flat Land tiles; no hill/valley/river network or elevation-aware bridges authored beyond Reedwater pond/pier.
+High	URBAN_SCALE_GAP	0	No authored surface building above two storeys; urban residential/city density and services require future staged work.
+Medium	VEGETATION_BLEND_GAP	0	Outer random pine scattering and a separate Reedwater patch are not continuous land-use-aware vegetation.
+High	AIRFIELD_SCALE_GAP	66	Actual apron and aircraft runway are strongly abbreviated; add dedicated access/perimeter/airfield context without moving gameplay keys.

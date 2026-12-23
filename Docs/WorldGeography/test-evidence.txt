@@ -1,0 +1,7 @@
+Exact source baseline caea28e77359913c56fcdd3715debadb7fcf8275; isolated proposed source changes.
+
+World geography: 14,641 full-map samples, bounded continuous fields, actual landmarks, compatible/invalid profiles, critical injection, 222 stable footprints, pine zoning and preserved 75 authored trees passed.
+
+Actual Unity 6000.3.31f1 modern runtime + new NUnit wrapper compile: PASS (cached reference RSP, all outputs /tmp, no Unity launch).
+Native Unity test execution and visual release review: NOT RUN.
+SVG: xmllint PASS, full 1110x880 preview inspected (planning map, not game screenshot).
