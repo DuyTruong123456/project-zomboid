@@ -128,6 +128,45 @@ namespace Greywood
         public static bool BaggageTransfer(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Case&&f.label=="Ground-service supplies";
         public static bool Checkin(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Desk&&f.label=="Check-in desk";
         public static bool DepartureSeat(Fitting f)=>f?.house?.id==Parcel.AirportTerminal&&f.kind==Fixture.Chair&&f.label=="Departure seat";
+        // Signs are derived from the real fitting layout, never floating above walkable floor.
+        // Board depth and fastening tabs are cosmetic; all passage/stock/power data stays unchanged.
+        public readonly struct Wayfinding
+        {
+            public readonly string title;public readonly float x,y,z,yaw,width;public readonly int tint;
+            public Wayfinding(string title,float x,float y,float z,float yaw,float width,int tint)
+            {this.title=title;this.x=x;this.y=y;this.z=z;this.yaw=yaw;this.width=width;this.tint=tint;}
+        }
+        public static bool Airfield(Parcel h)=>h!=null&&(h.id==Parcel.AirportTerminal||h.id==Parcel.AirportCargo||h.id==Parcel.AirportCabin);
+        public static IEnumerable<Wayfinding> Signs(Parcel h)
+        {
+            if(h==null)yield break;
+            if(h.id==Parcel.AirportTerminal)
+            {
+                var desk=h.items.Find(Checkin);var seats=h.items.FindAll(DepartureSeat);
+                if(desk!=null)yield return new Wayfinding("CHECK-IN",-h.w+.185f,2.085f,desk.Z-h.z,-90,1.72f,0x375b67);
+                if(seats.Count>0)
+                {
+                    float z=0;foreach(var seat in seats)z+=seat.Z-h.z;
+                    yield return new Wayfinding("DEPARTURES",-h.w+.185f,2.085f,z/seats.Count,-90,1.92f,0x375b67);
+                }
+            }
+            foreach(var f in h.items)
+            {
+                string title=null;int col=0x2a4956;float width=2.36f;
+                if(h.id==Parcel.AirportTerminal)
+                {
+                    if(f.label=="Dispatch office")title="DISPATCH";
+                    if(f.label=="Baggage claim")title="BAGGAGE";
+                    if(f.label=="Apron exit")title="APRON / GATE";
+                }
+                else if(h.id==Parcel.AirportCargo)
+                {
+                    if(f.label=="Cold store"){title="COLD STORE";col=0x286787;}
+                    if(f.label=="Repair bay"){title="REPAIR BAY";col=0xa35a23;}
+                }
+                if(title!=null&&f.Passage)yield return new Wayfinding(title,f.X-h.x,2.40f,f.Z-h.z-.185f,0,width,col);
+            }
+        }
         public static bool CabinSeat(Fitting f)=>f?.house?.id==Parcel.AirportCabin&&f.kind==Fixture.Chair&&f.label=="Passenger seat";
     }
     public sealed partial class Expedition

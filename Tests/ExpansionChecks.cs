@@ -48,6 +48,24 @@ public static class ExpansionChecks
         Console.WriteLine("Graveyard key, below-ground crypt, crawler and return passed");
 
         var term=g.ByKey(Parcel.AirportTerminal);var cabin=g.ByKey(Parcel.AirportCabin);
+        var cargo=g.ByKey(Parcel.AirportCargo);
+        int mounts=0;
+        foreach(var h in new[]{term,cargo,cabin})
+        foreach(var sign in AirportAppearance.Signs(h))
+        {
+            mounts++;
+            foreach(int side in new[]{-1,1})
+            {
+                // Actual fastening tabs extend to the model wall/jamb face.
+                float offset=side*(sign.width*.5f-.075f);
+                float x=h.x+sign.x+(sign.yaw==0?offset:-.095f);
+                float z=h.z+sign.z+(sign.yaw==0?.095f:offset);
+                Check(h.walls.Exists(b=>Math.Abs(x-b.x)<=b.w*.5f+.001f&&Math.Abs(z-b.z)<=b.d*.5f+.001f),"Wayfinding mount misses physical wall: "+sign.title);
+            }
+            Check(sign.yaw==-90||sign.y-.15f>2.1f,"Wayfinding sign obstructs original doorway");
+        }
+        Check(mounts==7&&AirportAppearance.Airfield(term)&&AirportAppearance.Airfield(cabin)&&AirportAppearance.Airfield(cargo)&&!AirportAppearance.Airfield(cinema),"Seven airfield signs and airfield-specific infrastructure");
+        Console.WriteLine("Airport wall and portal wayfinding: 14/14 physical mounting tabs, seven signs, other parcels unaffected");
         var radio=Get(term,Parcel.AirportDispatch);
         Use(radio,Parcel.AirportBroadcast);Check(!g.airportBroadcast,"Airport broadcast bypassed power");
         Use(term.Find(Fixture.Panel),"Switch on");int marks=g.marks.Count;

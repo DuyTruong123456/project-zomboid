@@ -30,6 +30,27 @@ namespace Greywood
                 words.fontSize=57;words.fontStyle=FontStyle.Bold;words.characterSize=Mathf.Min(.074f,width/Mathf.Max(1,title.Length*4.6f));
                 words.text=title;words.color=Tint(0xffecd4);items.Add(words.transform);
             }
+            void MountedAirportSigns()
+            {
+                foreach(var sign in AirportAppearance.Signs(h))
+                {
+                    var mount=new GameObject("Airport mounted / "+sign.title).transform;
+                    mount.SetParent(group,false);mount.localPosition=new Vector3(sign.x,sign.y,sign.z);
+                    mount.localRotation=Quaternion.Euler(0,sign.yaw,0);
+                    c.indoor.Add(mount);
+                    Structure(mount,Vector3.zero,new Vector3(sign.width,.30f,.065f),sign.tint);
+                    // Rear tabs meet the real wall/jamb faces rather than hanging in open circulation.
+                    for(int i=-1;i<=1;i+=2)
+                        Structure(mount,new Vector3(i*(sign.width*.5f-.075f),0,.045f),new Vector3(.15f,.22f,.10f),0x65747a);
+                    var words=new GameObject(sign.title).AddComponent<TextMesh>();
+                    words.transform.SetParent(mount,false);words.transform.localPosition=new Vector3(0,0,-.036f);
+                    words.anchor=TextAnchor.MiddleCenter;words.alignment=TextAlignment.Center;
+                    words.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                    words.GetComponent<MeshRenderer>().sharedMaterial=words.font.material;
+                    words.fontSize=57;words.fontStyle=FontStyle.Bold;words.characterSize=Mathf.Min(.046f,sign.width/Mathf.Max(1,sign.title.Length*5.8f));
+                    words.color=Tint(0xffecd4);words.text=sign.title;
+                }
+            }
             Transform Add(float x,float y,float z,float w,float b,float d,int tone,bool outdoor=false)
             {
                 var m=Structure(group,new Vector3(x,y,z),new Vector3(w,b,d),tone);
@@ -85,8 +106,7 @@ namespace Greywood
             else if(h.id==Parcel.AirportCargo)
             {
                 TextSign("AIR CARGO   /   02",0,3.28f,-h.d-.23f,6.8f,0x174453,true);
-                TextSign("COLD STORE",-3.25f,2.32f,h.Divider-h.z-.17f,2.9f,0x286787,false);
-                TextSign("REPAIR BAY",3.25f,2.32f,h.Divider-h.z-.17f,2.9f,0xa35a23,false);
+                MountedAirportSigns();
                 c.tiles=VisualMesh("Quad").transform;c.tiles.SetParent(group,false);
                 c.tiles.localPosition=Vector3.up*.003f;c.tiles.localRotation=Quaternion.Euler(90,0,0);
                 c.tiles.localScale=new Vector3(2*h.w-.21f,2*h.d-.21f,1);
@@ -100,6 +120,7 @@ namespace Greywood
             else if(h.id==Parcel.AirportTerminal)
             {
                 TextSign("GREYWOOD   /   AIRPORT",0,3.35f,-h.d-.21f,7.8f,0x284951,true);
+                MountedAirportSigns();
                 var floor=VisualMesh("Quad");floor.name="Regional terminal durable floor";c.tiles=floor.transform;c.tiles.SetParent(group,false);
                 c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));
                 c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
@@ -117,11 +138,6 @@ namespace Greywood
                 label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
                 label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;label.fontSize=55;label.fontStyle=FontStyle.Bold;label.characterSize=.039f;label.color=Tint(0xcdedea);
                 label.text=Tr("EVACUATION FLIGHT • GROUNDED");c.airportBoardText=label;c.indoor.Add(label.transform);
-                TextSign("CHECK-IN",-6.35f,2.26f,-h.d+1.75f,2.5f,0x375b67,false);
-                TextSign("DEPARTURES",-6.35f,2.26f,-2.2f,2.5f,0x375b67,false);
-                TextSign("APRON / GATE",0,2.32f,h.d-.17f,3.3f,0x375b67,false);
-                TextSign("DISPATCH",-4.55f,2.34f,h.Divider-h.z-.15f,3.0f,0x2a4956,false);
-                TextSign("BAGGAGE",4.55f,2.34f,h.Divider-h.z-.15f,3.0f,0x2a4956,false);
                 for(int i=-3;i<=3;i++)Add(i*1.1f,.06f,-h.d-2.04f,.49f,.025f,.10f,0xe9be68,true);
             }
             else if(h.id==Parcel.AirportCabin)
@@ -158,7 +174,19 @@ namespace Greywood
                         c.models.Add(bin);c.indoor.Add(bin);
                     }
                 }
-                TextSign("RELIEF FLIGHT",0,2.69f,-h.d-.15f,3.54f,0x34595f,true);
+                // Small flush side paint on the real upper shoulder above the cabin windows.
+                for(int side=-1;side<=1;side+=2)
+                {
+                    var words=new GameObject("Aircraft relief livery").AddComponent<TextMesh>();
+                    words.transform.SetParent(group,false);
+                    words.transform.localPosition=new Vector3(side*(h.w+.15f),2.17f,-3.35f);
+                    words.transform.localRotation=Quaternion.Euler(0,-side*90,0);
+                    words.anchor=TextAnchor.MiddleCenter;words.alignment=TextAlignment.Center;
+                    words.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                    words.GetComponent<MeshRenderer>().sharedMaterial=words.font.material;words.fontSize=57;
+                    words.characterSize=.046f;words.fontStyle=FontStyle.Bold;words.color=Tint(0x344c56);
+                    words.text="GREYWOOD / RELIEF 07";c.facade.Add(words.transform);
+                }
                 TextSign("COCKPIT",0,2.29f,4.56f,1.62f,0x344c56,false);
             }
             else if(h.id==Parcel.ZooAnnex)

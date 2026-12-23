@@ -427,7 +427,7 @@ namespace Greywood
                     Add(j%3==0?"fern_02":"weed_plant_02",h.x+side*(1.3f+.44f*j),h.z+h.d+.46f+.18f*(j%3),-.105f,j*83+h.id,1.4f+.35f*(j%3));
                 }
             }
-            if(h.id%3==1)Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
+            if(h.id%3==1&&!AirportAppearance.Airfield(h))Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
             foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
             foreach(var prop in c.props)
