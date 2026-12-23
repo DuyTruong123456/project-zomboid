@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Run actual Mac player smoke scenarios serially; preserve every attempt."""
-import argparse, datetime, hashlib, json, pathlib, re, shutil, subprocess, sys, time
+import argparse, datetime, os, hashlib, json, pathlib, re, shutil, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'Assets/_Project/Scripts/FieldSmoke.cs'
@@ -68,7 +68,7 @@ def main():
     p.add_argument('--report', type=pathlib.Path, required=False)
     p.add_argument('--case', action='append', choices=scenarios())
     p.add_argument('--list', action='store_true')
-    p.add_argument('--timeout', type=int, default=100)
+    p.add_argument('--timeout', type=int, default=None, help='Hard per-process limit in seconds, including native shutdown')
     p.add_argument('--attempts', type=int, default=1, choices=[1, 2])
     p.add_argument('--capture-mode', choices=['all','fail','none'], default='all', help='Keep all, only failed-attempt, or no copied screenshots.')
     p.add_argument('--resume', action='store_true', help='Resume only a report with the same player code fingerprint; skip verified cases.')
@@ -80,6 +80,11 @@ def main():
     exe = player_executable(app)
     if not exe.is_file(): p.error(f'Player not found: {exe}')
     out = (a.report or ROOT / 'Builds/Reports' / datetime.datetime.now().strftime('Smoke-%Y%m%d-%H%M%S')).resolve()
+    # A suspended Mac can strand the drawable and turn active frame waits into
+    # timeouts. Keep this runner awake only for its lifetime, without changing
+    # any system settings. Explicit sleep and closing the lid remain possible.
+    if sys.platform == 'darwin':
+        subprocess.Popen(['/usr/bin/caffeinate','-di','-w',str(os.getpid())])
     fingerprint=player_fingerprint(app)
     out.mkdir(parents=True, exist_ok=a.resume)
     identity=out/'player.json'; results_file=out/'results.json'
@@ -115,7 +120,10 @@ def main():
             # Do not write global preferences or change the user's save root.
             command=[str(exe), '-ApplePersistenceIgnoreState', 'YES', '-' + name, '-screen-fullscreen', '0', '-screen-width', '1280', '-screen-height', '800', '-logFile', str(log_path)]
             with console.open('wb') as stream:
-                code,timed_out,startup_stall=run_player(command,stream,log_path,a.timeout)
+                # The hiker escort walks several hundred frames. Preserve a bounded
+                # Metal teardown window even on slow machines and require a true exit.
+                limit=a.timeout if a.timeout is not None else (180 if name=='hikerSmoke' else 100)
+                code,timed_out,startup_stall=run_player(command,stream,log_path,limit)
             log = log_path.read_text(errors='replace') if log_path.exists() else ''
             passed = verified(name, log, code)
             # Capture only screenshots explicitly produced by this run; don't copy

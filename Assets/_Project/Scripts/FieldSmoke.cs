@@ -3917,7 +3917,8 @@ namespace Greywood
                 Require(mapRoute!=null&&mapRoute.Ready&&mapRoute.Length>14.2f&&mapRoute.Points.Length>=6,"actual obstacle-aware route drawn in map");
                 Require(g.X==-7&&g.Z==0&&g.pin==0&&g.marks.Count==1,"no movement, no new notes or tracking");
                 yield return Capture("SurveyedRouteHomeDetour",.10f);
-                g.marks[0].x=60;g.marks[0].z=95;mapRouteDirty=true;bool old=prefs.vi;prefs.vi=true;yield return new WaitForSecondsRealtime(.20f);
+                g.marks[0].x=60;g.marks[0].z=95;mapRouteDirty=true;bool old=prefs.vi;prefs.vi=true;
+                yield return WaitObserved(()=>!mapRouteDirty,5,"map repainted for unsurveyed destination");
                 Require(mapRoute!=null&&!mapRoute.Ready&&mapRoute.Status=="Destination is not surveyed","actual UI refuses unsurveyed route");
                 yield return Capture("SurveyedRouteUnknownVI",.10f);prefs.vi=old;
                 Debug.Log("Surveyed route smoke PASS: actual drawn map route around shelter, read-only tracking, unexplored refusal and bilingual display");inRun=false;RequestOrderlyExit();yield break;
@@ -6487,7 +6488,7 @@ namespace Greywood
                 // Move the disposable smoke survivor behind the approaching group.
                 g.X=g.CameraX=e.x-10;g.Z=g.CameraZ=e.z;g.Refresh(true);g.Travel(0);g.Plant();
                 zoom=9.1f;x=e.x;z=e.z;
-                yield return new WaitForSecondsRealtime(1.15f);
+                yield return WaitObserved(()=>Expedition.Distance(x,z,e.x,e.z)>.5f && e.regional.observed,8,"visible road movement");
                 Require(Expedition.Distance(x,z,e.x,e.z)>.5f && e.regional.Active,"actual local movement resumes");
                 Require(e.regional.observed,"visible movement cue");
                 yield return Capture("RegionalRoadMigration",.1f);
@@ -6667,8 +6668,7 @@ namespace Greywood
                 yield return Capture("ShadeFlashlightShield",.12f);
                 Require(GameObject.Find("Shade faded beanie")!=null&&shadeEnemy.shadeCooldown>0,"actual distinct skinned outfit and cooldown");
                 yield return KeyUntil(Key.F,()=>!g.flashlight);Require(!g.flashlight,"actual light switches off");g.FaceX=-beam.x;g.FaceZ=-beam.y;
-                float shadeDeadline=Time.realtimeSinceStartup+3;
-                while(shadeEnemy.ShadeShield&&Time.realtimeSinceStartup<shadeDeadline)yield return null;
+                yield return WaitObserved(()=>!shadeEnemy.ShadeShield,10,"retreat after switching off light");
                 Require(!shadeEnemy.ShadeShield&&shadeEnemy.shadeCooldown>0,"retreat ends without stun lock");
                 if(shadeEnemy.intent!=Intent.Hunt)
                 {
@@ -6723,8 +6723,7 @@ namespace Greywood
                 Require(GameObject.Find("Ripe orchard apple 0 A")!=null&&g.ForestPrompt.Contains("apples"),"real fruit and approach");
                 yield return KeyTap(Key.E);Require(g.OrchardGathering,"actual E timed picking");
                 yield return Capture("OrchardPicking",.28f);
-                float appleDeadline=Time.realtimeSinceStartup+6;
-                while(g.ForestBusy&&Time.realtimeSinceStartup<appleDeadline)yield return null;
+                yield return WaitObserved(()=>!g.ForestBusy,18,"timed apple harvest");
                 Require(g.bag.Count(Item.Apple)==2&&!g.AppleAvailable(0),"actual two apples");
                 yield return Capture("OrchardPicked",.14f);Require(GameObject.Find("Ripe orchard apple 0 A")==null,"real fruit visual depletion");
                 Show(ScreenMode.Pack);selected=System.Array.FindIndex(g.bag.ids,id=>id==(int)Item.Apple);
@@ -6767,11 +6766,10 @@ namespace Greywood
                 }
                 Require(spot,"safe real observation viewpoint");
                 InputSystem.QueueStateEvent(kb,new KeyboardState(Key.LeftCtrl));yield return null;yield return null;
-                float watchDeadline=Time.realtimeSinceStartup+6;
-                while(g.WatchProgress<.18f&&!g.FieldLeadReady&&Time.realtimeSinceStartup<watchDeadline)yield return null;
+                yield return WaitObserved(()=>g.WatchProgress>=.18f||g.FieldLeadReady,8,"observation started");
                 Require(g.WatchProgress>0||g.FieldLeadReady,"real crouch starts observation");
                 yield return Capture("NightWatchObservation",.14f);
-                while(!g.FieldLeadReady&&Time.realtimeSinceStartup<watchDeadline)yield return null;
+                yield return WaitObserved(()=>g.FieldLeadReady,18,"field lead after observation");
                 Require(g.FieldLeadReady&&!g.TurnInFieldLead(),"actual completed observation, shelter still required");
                 yield return Capture("NightWatchReportReady",.12f);
                 InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
@@ -7331,7 +7329,8 @@ namespace Greywood
                 }
                 g.Think(.02f,false);
                 Require(added&&g.CrowFlight(0)>2.4f,"infected startles the flock");
-                yield return Capture("CrowFlight",.42f);
+                yield return WaitObserved(()=>crowRigs[0][0].root.position.y>.30f,5,"rendered flock lift");
+                yield return Capture("CrowFlight",0);
                 Require(crowRigs[0][0].root.position.y>.30f,"actual flock taking flight");
                 g.enemies.Clear();var b=CrowRoosts.All[2];
                 g.X=g.CameraX=b.x+3.35f;g.Z=g.CameraZ=b.z-2.6f;
