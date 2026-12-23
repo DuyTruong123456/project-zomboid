@@ -114,6 +114,7 @@ namespace Greywood
                 case Fixture.Sink:if(s.on&&(!g.RestrictedResidentialTap(this)||g.WaterTapCanFill(this))) yield return "Fill";goto case Fixture.Panel;
                 case Fixture.TV:case Fixture.Radio:case Fixture.Lamp:case Fixture.Panel:yield return s.on?"Switch off":"Switch on";break;
             }
+            foreach(string action in g.RidgeWaterActions(this))yield return action;
             if(g.playerGrime>=20&&g.CleanClothesFixture(this))yield return Expedition.CleanClothesAction;
             if(Expedition.SalvageableCurtain(this))yield return Expedition.SalvageCurtainAction;
             if(kind==Fixture.Radio && s.on) yield return "Tune";
@@ -189,7 +190,7 @@ namespace Greywood
             }
             if(climb<0 || climb>1)return false;
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
-            RestoreHiker();RestoreWaterGrid();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
+            RestoreHiker();RestoreWaterGrid();RestoreRidgeRawReserve();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
             RestorePondHydrology();RestoreWildlife();Refresh(true);RestoreFortPosition();ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestorePalisadeWeather();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestorePrisonReview();RestoreRegentVigil();RestoreLinhGarden();RestoreIrisAudit();RestoreMarcusWatch();RestoreFortMission();RestoreSkillPoints();RestoreRadioLure();RestoreBloodTraces();RestoreMudTracks();return true;
         }
@@ -431,6 +432,8 @@ namespace Greywood
                     if(!UtilityCookingPower(o,cookMinutes))return;
                     if(bag.Count(Item.Food)<1 || !bag.AddMeal(MealNow+720+cookMinutes)){Need("beans and a free slot");return;}
                     bag.Take(Item.Food);Advance(cookMinutes);GainCookingPractice();Noise(o.X,o.Z,5,"knock");break;
+                case RidgeWaterService.Inspect:case RidgeWaterService.PumpDraw:case RidgeWaterService.Store:case RidgeWaterService.Draw:
+                    Tell(RidgeWaterAction(o,action));return;
                 case "Recover bathwater":Tell(RecoverBathWater(o));return;
                 case CleanClothesAction:Tell(CleanClothes(o));return;
                 case ClearWindowGlassAction:Tell(ClearWindowGlass(o));return;
