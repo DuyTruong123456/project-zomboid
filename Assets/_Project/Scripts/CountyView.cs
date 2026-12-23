@@ -34,7 +34,7 @@ namespace Greywood
             public bool? clinicalPower;
             public readonly List<ClinicalLampRig> clinicalLamps=new();
             public bool detailed;
-            public Transform tiles,details,grounds,deck,stairDetails,residenceInterior,regionalArchitecture;
+            public Transform tiles,details,grounds,deck,stairDetails,residenceInterior,regionalArchitecture,regionalIndoor;
             public readonly List<Mesh> residenceFloorMeshes=new();
             public Mesh tileOpening,regionalCylinder;
             public DecayDecor decay;
@@ -155,6 +155,7 @@ namespace Greywood
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
             if(c.regionalArchitecture)Destroy(c.regionalArchitecture.gameObject);
+            if(c.regionalIndoor)Destroy(c.regionalIndoor.gameObject);
             if(c.regionalCylinder)Destroy(c.regionalCylinder);
             if(c.tileOpening)Destroy(c.tileOpening);
             if(c.details)Destroy(c.details.gameObject);else if(c.tiles)Destroy(c.tiles.gameObject);
@@ -228,7 +229,7 @@ namespace Greywood
             if(detailed && (h.LocalExpansion || h.id is Parcel.AirportCargo or Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             DressResidentialIdentity(c,stairwell);
-            bool regionalStructure=RegionalFacilityArchitecture.Supports(h);
+            bool regionalStructure=RegionalFacilityArchitecture.Supports(h),regionalSchool=RegionalFacilityArchitecture.SchoolExterior(h);
             bool parapet=!aircraft&&!fort&&(firehouse||regionalStructure||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
             c.roof=aircraft?Add("AirportCabinRoof",h.x,h.z,cornice-.12f):fort?Add("FortPrefabRoof",h.x,h.z,cornice-.12f):(medical||police||firehouse||cinema||airterminal||school||mall||regionalStructure)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
@@ -350,18 +351,18 @@ namespace Greywood
             foreach(var b in h.walls)
             {
                 bool perimeter=Mathf.Abs(b.x-h.x)>h.w-.05f||Mathf.Abs(b.z-h.z)>h.d-.05f;
-                float wallYaw=(school||mall||fort||blackridge)&&perimeter?(Mathf.Abs(b.x-h.x)>h.w-.05f?(b.x>h.x?90:-90):(b.z>h.z?0:180)):(b.d>b.w?90:0);
+                float wallYaw=(school||regionalSchool||mall||fort||blackridge)&&perimeter?(Mathf.Abs(b.x-h.x)>h.w-.05f?(b.x>h.x?90:-90):(b.z>h.z?0:180)):(b.d>b.w?90:0);
                 var wall=Add(medical?(perimeter?"MedicalExteriorWall":"MedicalInteriorWall"):
                     police?(perimeter?"PoliceExteriorWall":"PoliceInteriorWall"):
                     firehouse?(perimeter?"FireExteriorWall":"FireInteriorWall"):
                     cinema?(perimeter?"CinemaExteriorWall":"CinemaInteriorWall"):
                     aircraft?(perimeter&&Mathf.Abs(b.x-h.x)>h.w-.05f?"AirportCabinSide":"AirportCabinWall"):
                     airterminal?(perimeter?(Mathf.Abs(b.z-h.z)>h.d-.05f?"AirportTerminalFacade":"AirportTerminalWall"):"AirportTerminalInterior"):
-                    school?(perimeter?"SchoolExteriorWall":"SchoolInteriorWall"):
+                    (school||regionalSchool)?(perimeter?"SchoolExteriorWall":"SchoolInteriorWall"):
                     mall?(perimeter?"MallExteriorWall":"MallInteriorWall"):
                     blackridge?(perimeter?"BlackridgeExteriorWall":"BlackridgeInteriorWall"):
                     fort?"FortPrefabWall":
-                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort||blackridge?0:(ResidentialIdentity.ArtEligible(h)?
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||regionalSchool||mall||fort||blackridge?0:(ResidentialIdentity.ArtEligible(h)?
                         (perimeter?110+ResidentialIdentity.Mix(h.below?.id??h.id,17,6):ResidentialIdentity.WallVariant(h)):v));
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }

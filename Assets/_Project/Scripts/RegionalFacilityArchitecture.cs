@@ -10,11 +10,11 @@ namespace Greywood
         public readonly FacilityPartShape Shape;
         public readonly float X,Y,Z,W,H,D,EndX,EndY,EndZ;
         public readonly int Tone;
-        public readonly bool Detail;
+        public readonly bool Detail,Indoor;
         public FacilityArchitecturePart(string name,FacilityPartShape shape,float x,float y,float z,float w,float h,float d,int tone,
-            bool detail=false,float endX=0,float endY=0,float endZ=0)
+            bool detail=false,float endX=0,float endY=0,float endZ=0,bool indoor=false)
         {
-            Name=name;Shape=shape;X=x;Y=y;Z=z;W=w;H=h;D=d;Tone=tone;Detail=detail;
+            Name=name;Shape=shape;X=x;Y=y;Z=z;W=w;H=h;D=d;Tone=tone;Detail=detail;Indoor=indoor;
             EndX=endX;EndY=endY;EndZ=endZ;
         }
         public float MinX=>Shape==FacilityPartShape.Beam?Math.Min(X,EndX)-W*.5f:X-W*.5f;
@@ -30,21 +30,22 @@ namespace Greywood
     // structure never creates a new climb, tank resource, door or loot cache.
     public static class RegionalFacilityArchitecture
     {
-        public const int RidgeWaterTower=91,MarketWarehouse=96;
+        public const int RidgeWaterTower=91,MarketWarehouse=96,EastSchoolAnnex=97;
         public const float FlatRoofHeight=2.84f;
         public static bool Supports(Parcel p)=>p!=null&&p.below==null&&p.above==null&&
-            p.id is RidgeWaterTower or MarketWarehouse;
+            p.id is RidgeWaterTower or MarketWarehouse or EastSchoolAnnex;
+        public static bool SchoolExterior(Parcel p)=>Supports(p)&&p.id==EastSchoolAnnex;
         public static bool ServiceFloor(Parcel p,ResidenceFloorPatch patch)=>
             Supports(p)&&patch.front<=p.Divider+.01f;
-        public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":"MARKET / STORAGE DEPOT";
+        public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":p.id==EastSchoolAnnex?"EAST SCHOOL / ANNEX":"MARKET / STORAGE DEPOT";
         public static float SignWidth(Parcel p)=>p.id==RidgeWaterTower?3.52f:4.30f;
 
         public static List<FacilityArchitecturePart> Parts(Parcel p)
         {
             var parts=new List<FacilityArchitecturePart>();
             if(!Supports(p))return parts;
-            void Box(string name,float x,float y,float z,float w,float h,float d,int color,bool detail=false)
-                =>parts.Add(new FacilityArchitecturePart(name,FacilityPartShape.Box,x,y,z,w,h,d,color,detail));
+            void Box(string name,float x,float y,float z,float w,float h,float d,int color,bool detail=false,bool indoor=false)
+                =>parts.Add(new FacilityArchitecturePart(name,FacilityPartShape.Box,x,y,z,w,h,d,color,detail,indoor:indoor));
             void Cylinder(string name,float x,float y,float z,float diameter,float height,int color,bool detail=false)
                 =>parts.Add(new FacilityArchitecturePart(name,FacilityPartShape.Cylinder,x,y,z,diameter,height,diameter,color,detail));
             void Beam(string name,float x,float y,float z,float u,float v,float t,float thickness,int color,bool detail=false)
@@ -95,7 +96,7 @@ namespace Greywood
                 Cylinder("Inert rear downpipe",pipeX,1.54f,p.d+.058f,.10f,2.79f,rust);
                 for(int i=0;i<3;i++)Box("Pipe wall clamp",pipeX,.57f+i*.89f,p.d+.058f,.17f,.055f,.10f,trim,true);
             }
-            else
+            else if(p.id==MarketWarehouse)
             {
                 // Old small wholesale depot, with caretaker quarters in the
                 // original rear rooms. Real existing door is the loading
@@ -128,6 +129,43 @@ namespace Greywood
                     Box("Roof passive vent plinth",x,3.04f,.72f,1.04f,.29f,.89f,cladding);
                     Box("Roof vent cap",x,3.25f,.72f,1.16f,.12f,1.02f,edge);
                     for(int j=0;j<5;j++)Box("Vent grille",x-.37f+j*.185f,3.07f,.25f,.07f,.14f,.025f,trim,true);
+                }
+            }
+            else
+            {
+                // A scale-appropriate village school annex, retaining real
+                // classroom/caretaker-room fixtures and the original door.
+                // Use the actual school's masonry wall asset in CountyView.
+                const int brick=0x8b7a67,blue=0x516a73,cream=0xb9b5a1,board=0x32473f;
+                foreach(int side in new[]{-1,1})
+                {
+                    Box("Annex painted lower facade band",side*3.21f,.55f,front-.072f,3.80f,.16f,.051f,blue);
+                    Box("Annex masonry entrance pilaster",side*1.14f,1.10f,front-.082f,.12f,2.20f,.09f,cream);
+                    Box("Annex overhead canopy support",side*1.68f,2.52f,front-.18f,.11f,.24f,.30f,steel);
+                    Beam("Annex cantilever brace",side*1.68f,2.40f,front-.08f,side*1.68f,2.68f,front-.66f,.055f,steel,true);
+                    Box("Annex roof front parapet",side*p.w*.5f,2.91f,front+.07f,p.w-.04f,.16f,.14f,brick);
+                    Box("Annex roof-side coping",side*(p.w-.07f),2.91f,0,.14f,.16f,p.d*2-.04f,brick);
+                }
+                Box("School blue canopy",0,2.77f,front-.34f,3.86f,.14f,.68f,blue);
+                Box("School canopy weathered lip",0,2.71f,front-.70f,3.91f,.14f,.054f,cream);
+                // Board belongs on the ACTUAL classroom front divider, not
+                // across a door or on an invented room. Wall mounted, no loot.
+                Block? mount=null;
+                foreach(var wall in p.walls)
+                    if(wall.w>wall.d&&Math.Abs(wall.z-p.Divider)<.08f&&wall.x<p.x&&
+                       (!mount.HasValue||wall.w>mount.Value.w))mount=wall;
+                if(mount.HasValue)
+                {
+                    var wall=mount.Value;float x=wall.x-p.x,z=wall.z-p.z-wall.d*.5f-.05f;
+                    float w=Math.Min(2.72f,wall.w-.38f);
+                    Box("Classroom chalk board backing",x,1.57f,z,w,1.08f,.063f,cream,true,true);
+                    Box("Classroom worn chalk board",x,1.57f,z-.042f,w-.14f,.94f,.025f,board,true,true);
+                    Box("Classroom chalk tray",x,1.035f,z-.105f,w*.86f,.059f,.15f,brick,true,true);
+                    for(int i=0;i<5;i++)
+                    {
+                        float line=w*.50f-i*.12f;
+                        Box("Faded chalk marks",x-w*.22f+line*.5f,1.83f-i*.108f,z-.06f,line,.013f,.008f,cream,true,true);
+                    }
                 }
             }
             return parts;

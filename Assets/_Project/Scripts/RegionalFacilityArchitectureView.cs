@@ -46,6 +46,7 @@ namespace Greywood
             foreach(var spec in RegionalFacilityArchitecture.Parts(h))
             {
                 if(spec.Detail&&(!c.detailed||economy))continue;
+                if(spec.Indoor&&!c.detailed)continue;
                 GameObject part;
                 if(spec.Shape==FacilityPartShape.Cylinder)
                 {
@@ -54,7 +55,17 @@ namespace Greywood
                 }
                 else part=VisualMesh("Cube");
                 part.name=spec.Name;
-                var t=part.transform;t.SetParent(root,false);
+                var t=part.transform;
+                if(spec.Indoor)
+                {
+                    if(!c.regionalIndoor)
+                    {
+                        c.regionalIndoor=new GameObject("Historic school/retail interior fittings").transform;
+                        c.regionalIndoor.position=root.position;
+                    }
+                    t.SetParent(c.regionalIndoor,false);c.indoor.Add(t);
+                }
+                else t.SetParent(root,false);
                 var size=new Vector3(spec.W,spec.H,spec.D);
                 if(spec.Shape==FacilityPartShape.Beam)
                 {

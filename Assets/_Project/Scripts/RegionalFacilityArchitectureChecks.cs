@@ -8,10 +8,10 @@ namespace Greywood
         static void Need(bool ok,string why){if(!ok)throw new Exception("Regional facility architecture: "+why);}
         public static void Run()
         {
-            var g=new Expedition();var tower=g.ByKey(RegionalFacilityArchitecture.RidgeWaterTower);var depot=g.ByKey(RegionalFacilityArchitecture.MarketWarehouse);
-            Need(tower?.name=="Ridge water tower"&&tower.plan==Plan.Cabin&&depot?.name=="Market warehouse"&&depot.plan==Plan.Family,"exact existing IDs and legacy plans");
-            Need(g.parcels.Count(p=>RegionalFacilityArchitecture.Supports(p))==2,"only two actual authored parcels");
-            foreach(var h in new[]{tower,depot})
+            var g=new Expedition();var tower=g.ByKey(RegionalFacilityArchitecture.RidgeWaterTower);var depot=g.ByKey(RegionalFacilityArchitecture.MarketWarehouse);var school=g.ByKey(RegionalFacilityArchitecture.EastSchoolAnnex);
+            Need(tower?.name=="Ridge water tower"&&tower.plan==Plan.Cabin&&depot?.name=="Market warehouse"&&depot.plan==Plan.Family&&school?.name=="East school annex"&&school.plan==Plan.Family,"exact existing IDs and legacy plans");
+            Need(g.parcels.Count(p=>RegionalFacilityArchitecture.Supports(p))==3,"only three actual authored parcels");
+            foreach(var h in new[]{tower,depot,school})
             {
                 float x=h.x,z=h.z,w=h.w,d=h.d;var doors=h.items.Where(f=>f.Passage).Select(f=>(f.id,f.x,f.z,f.state.open,f.state.stock)).ToArray();
                 var stock=h.items.Select(f=>(f.id,f.kind,f.state.stock,f.state.condition,f.x,f.z)).ToArray();
@@ -53,10 +53,15 @@ namespace Greywood
             var depotParts=RegionalFacilityArchitecture.Parts(depot);
             Need(depotParts.Count(p=>p.Name=="Corrugated metal facade panel")==2&&depotParts.Any(p=>p.Name=="Personnel entry canopy")&&
                 depotParts.Count(p=>p.Name=="Roof passive vent plinth")==2,"real utilitarian warehouse envelope");
-            Need(RegionalFacilityArchitecture.Parts(g.ByKey(97)).Count==0,"not applied to another family layout");
+            var schoolParts=RegionalFacilityArchitecture.Parts(school);
+            Need(RegionalFacilityArchitecture.SchoolExterior(school)&&schoolParts.Any(p=>p.Name=="School blue canopy")&&
+                schoolParts.Any(p=>p.Name=="Classroom worn chalk board"&&p.Indoor),"school exterior and actual wall-mounted classroom board");
+            foreach(var part in schoolParts.Where(p=>p.Indoor))
+                Need(part.MinY>=.8f&&Math.Abs(part.Z-(school.Divider-school.z))<.25f&&part.MaxX<-1.1f,"board mounted clear of actual front-room divider opening");
+            Need(RegionalFacilityArchitecture.Parts(g.ByKey(104)).Count==0,"not applied to unrelated family layout");
             var findings=WorldGeographyValidation.Audit(g.parcels);
-            Need(findings.Count(f=>f.Code=="NAMED_PLAN_MISMATCH"&&(f.ParcelId==91||f.ParcelId==96)&&f.Severity==GeoSeverity.High)==2,"functional/native gate remains high pending visual review");
-            Console.WriteLine("Regional facilities: distinct tower/depot architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.");
+            Need(findings.Count(f=>f.Code=="NAMED_PLAN_MISMATCH"&&(f.ParcelId==91||f.ParcelId==96||f.ParcelId==97)&&f.Severity==GeoSeverity.High)==3,"functional/native gate remains high pending visual review");
+            Console.WriteLine("Regional facilities: distinct tower/depot/school architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.");
         }
     }
 }
