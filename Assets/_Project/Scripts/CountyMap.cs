@@ -16,13 +16,22 @@ namespace Greywood
         float routeTargetX,routeTargetZ;
         bool routeHadTarget;
         Expedition mapIndexRun;
+        static bool MinimapContains(float x,float y,float r)=>r>0&&x*x+y*y<=r*r;
+        static float MinimapChord(float offset,float r)=>MinimapContains(offset,0,r)?Mathf.Sqrt(Mathf.Max(0,r*r-offset*offset)):0;
         void Minimap()
         {
-            float size=148, left=w-size-20, top=164;
-            Panel(new Rect(left,top,size,size),ink);
+            const float size=148,diameter=132,radius=63;
+            float left=w-size-20,top=164,cx=left+size/2,cy=top+diameter/2;
+            Circle(new Rect(cx-diameter/2,top,diameter,diameter),Tint(0x807954));
+            Circle(new Rect(cx-radius,cy-radius,2*radius,2*radius),Tint(0x152123));
+            void Label(string text)
+            {
+                Panel(new Rect(left+3,top+diameter+2,size-6,24),ink);
+                Text(left+7,top+diameter+2,size-14,text,12,Gold,24,TextAnchor.MiddleCenter);
+            }
             if(game.inside is Parcel site && site.Split)
             {
-                float s=55/Mathf.Max(site.w,site.d),cx=left+74,cz=top+65;
+                float s=40/Mathf.Max(site.w,site.d),cz=cy;
                 int current=site.Room(game.X,game.Z);
                 void Tile(int id,float l,float r,float b,float t)
                 {
@@ -34,20 +43,30 @@ namespace Greywood
                 if(site.Suite || site.w>5){Tile(1,-site.w,0,split,site.d);Tile(2,0,site.w,split,site.d);}
                 else Tile(1,-site.w,site.w,split,site.d);
                 if(game.CurrentAlarm is Fitting alarm && alarm.state.on && !alarm.state.spent)
-                    Panel(new Rect(cx+(alarm.X-site.x)*s-3,cz-(alarm.Z-site.z)*s-3,7,7),Tint(0xef5150));
-                Panel(new Rect(cx+(game.X-site.x)*s-3,cz-(game.Z-site.z)*s-3,7,7),Tint(Gold));
-                Text(left+9,top+119,130,game.level==0?"Ground floor":Elevation<0?"Underground":"Upper floor",14,Gold);
+                    Circle(new Rect(cx+(alarm.X-site.x)*s-3,cz-(alarm.Z-site.z)*s-3,7,7),Tint(0xef5150));
+                Circle(new Rect(cx+(game.X-site.x)*s-4,cz-(game.Z-site.z)*s-4,8,8),Tint(Gold));
+                Label(game.level==0?"Ground floor":Elevation<0?"Underground":"Upper floor");
                 return;
             }
-            float scale=2;
-            Vector2 Point(float a,float b)=>new Vector2(left+size/2+(a-game.X)*scale, top+size/2-(b-game.Z)*scale);
+            const float scale=1.8f;
+            Vector2 Point(float a,float b)=>new Vector2(cx+(a-game.X)*scale,cy-(b-game.Z)*scale);
             void Dot(float a,float b,int color,float s=5)
             {
                 var p=Point(a,b);
-                if(p.x<left+3||p.y<top+3||p.x>left+size-3||p.y>top+size-3)return;
-                Panel(new Rect(p.x-s/2,p.y-s/2,s,s),Tint(color));
+                if(!MinimapContains(p.x-cx,p.y-cy,radius-s/2-1))return;
+                Circle(new Rect(p.x-s/2,p.y-s/2,s,s),Tint(color));
             }
-            foreach(int lane in County.RoadsX)if(Mathf.Abs(lane-game.X)<36)Panel(new Rect(Point(lane,0).x-2,top,4,121),Tint(0x54594c));
+            // Draw each road as a clipped chord inside the circular face.
+            foreach(int lane in County.RoadsX)
+            {
+                float dx=(lane-game.X)*scale,half=MinimapChord(dx,radius-4);
+                if(half>0)Panel(new Rect(cx+dx-1.5f,cy-half,3,half*2),Tint(0x54594c));
+            }
+            foreach(int lane in County.RoadsZ)
+            {
+                float dz=-(lane-game.Z)*scale,half=MinimapChord(dz,radius-4);
+                if(half>0)Panel(new Rect(cx-half,cy+dz-1.5f,half*2,3),Tint(0x54594c));
+            }
             if(game.visited.Contains(Reedwater.PondVisit))Dot(Reedwater.X,Reedwater.Z,0x65a798,11);
             if(game.visited.Contains(Reedwater.ForestVisit))Dot(-135,80,0x829a60,6);
             if(game.RainbreakSupplies)Dot(Rainbreak.X,Rainbreak.Z,0xe3af58,8);
@@ -62,8 +81,10 @@ namespace Greywood
             foreach(var h in game.parcels) if(game.visited.Contains(h.id)) Dot(h.x,h.z,h.Safe?Green:Ivory,4);
             if(game.FieldLeadDestination(out float fx,out float fz))Dot(fx,fz,0x8fe2d6,8);
             foreach(var mark in game.marks)if(mark.Category!=MapNoteKind.Plain)Dot(mark.x,mark.z,MapNoteCategory.Accent(mark.Category),5);
-            Dot(game.X,game.Z,Red,7);
-            Text(left+8,top+size-29,size-16,game.Locality,11,Gold,29);
+                        Circle(new Rect(cx-5,cy-5,10,10),Tint(0xd9d2bb));
+            Circle(new Rect(cx-3,cy-3,6,6),Tint(Red));
+            Text(cx-12,top+5,24,"N",12,Gold,19,TextAnchor.MiddleCenter,false);
+            Label(game.Locality);
         }
         void ZoomChart(float next)
         {
