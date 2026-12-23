@@ -1,0 +1,399 @@
+{
+  "asset": "MercyAdmissionsLedger",
+  "units": "metres",
+  "dims": [
+    0.3799999952316284,
+    0.14300000667572021,
+    0.49399998784065247
+  ],
+  "minimum": [
+    -0.1899999976158142,
+    -0.07150000333786011,
+    0.0
+  ],
+  "maximum": [
+    0.1899999976158142,
+    0.07150000333786011,
+    0.49399998784065247
+  ],
+  "triangles": 1776,
+  "triangle_budget": 3500,
+  "materials": [
+    "MedicalControl",
+    "MedicalLedgerInk",
+    "MedicalLedgerPaper",
+    "MedicalLedgerTab",
+    "MedicalSteel",
+    "MedicalWallRail"
+  ],
+  "parts": [
+    {
+      "name": "Wall mounting plate",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Wall mounting flange",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Wall mounting flange.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Clip board",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Aged rear page stack",
+      "triangles": 108,
+      "materials": [
+        "MedicalLedgerPaper"
+      ]
+    },
+    {
+      "name": "Offset folded lower page",
+      "triangles": 108,
+      "materials": [
+        "MedicalLedgerPaper"
+      ]
+    },
+    {
+      "name": "Main admissions form",
+      "triangles": 108,
+      "materials": [
+        "MedicalLedgerPaper"
+      ]
+    },
+    {
+      "name": "Header ink rule",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Header narrow left crease",
+      "triangles": 108,
+      "materials": [
+        "MedicalLedgerTab"
+      ]
+    },
+    {
+      "name": "Metal top pressure clip",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Pressed clip release",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Ruled line",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.001",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.001",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Faded handwritten tick",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerTab"
+      ]
+    },
+    {
+      "name": "Ruled line.001",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.002",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.003",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.002",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.003",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Faded handwritten tick.001",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerTab"
+      ]
+    },
+    {
+      "name": "Ruled line.002",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.004",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.005",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.004",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.005",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Ruled line.003",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.006",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.007",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.006",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.007",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Faded handwritten tick.002",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerTab"
+      ]
+    },
+    {
+      "name": "Ruled line.004",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.008",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.009",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.008",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.009",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Ruled line.005",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.010",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.011",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.010",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.011",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Ruled line.006",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.012",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box top or bottom.013",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.012",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Box side.013",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Blank lower signature rule",
+      "triangles": 12,
+      "materials": [
+        "MedicalLedgerInk"
+      ]
+    },
+    {
+      "name": "Emergency folio red tab",
+      "triangles": 108,
+      "materials": [
+        "MedicalLedgerTab"
+      ]
+    },
+    {
+      "name": "Corner lift",
+      "triangles": 108,
+      "materials": [
+        "MedicalLedgerPaper"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "7d6c806af542efc00dbc14c091eaf9416e412f3721f1ee27d59c38f5cb17019e",
+  "fbx_bytes": 50380
+}

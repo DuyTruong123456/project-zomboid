@@ -499,6 +499,7 @@ namespace Greywood
                 o.kind==Fixture.Table&&o.house.id==Parcel.Police?"PoliceWritingTable":
                 o.kind==Fixture.Chair&&o.house.id==Parcel.Police?"PolicePublicChair":
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
+                game.LastShiftNote(o)&&o.id==Parcel.Mercy*100+5?"MercyAdmissionsLedger":
                 MedicalCampusAppearance.SecuredWardMedicine(o)?"MercyWardCabinet":
                 medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
                 MedicalCampusAppearance.DispensingRack(o)?"MedicalDispensingRack":
@@ -654,7 +655,13 @@ namespace Greywood
                 m.localScale=new Vector3(1.57f-1.34f*t,1,1);
                 pos.x+=.66f*t+(game.scare?.house==o.house && game.scareTime>0?.1f*Mathf.Sin(clock*31):0);
             }
-            if(f==Fixture.Note){q*=Quaternion.Euler(-90,0,0);m.localScale=Vector3.one*1.85f;}
+            if(f==Fixture.Note)
+            {
+                // Exact wall clipboard: front (+Z) follows the existing west
+                // wall yaw90, not the tabletop journal's horizontal rotation.
+                if(game.LastShiftNote(o)&&o.id==Parcel.Mercy*100+5)m.localScale=Vector3.one;
+                else{q*=Quaternion.Euler(-90,0,0);m.localScale=Vector3.one*1.85f;}
+            }
             if(f==Fixture.Radio)pos.y+=.05f;
             if(f==Fixture.Bin)m.localScale=Vector3.one*.55f;
 

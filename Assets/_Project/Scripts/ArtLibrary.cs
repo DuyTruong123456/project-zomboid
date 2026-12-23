@@ -335,6 +335,9 @@ namespace Greywood
                 case "MedicalPaper":map=null;color=0xb7b09a;gloss=.08f;break;
                 case "MedicalLinen":map="medical_linen";color=0xe1ded0;gloss=.13f;break;
                 case "MedicalRubber":map=null;color=0x30363b;gloss=.15f;break;
+                case "MedicalLedgerPaper":map=null;color=0xc5bca2;gloss=.08f;break;
+                case "MedicalLedgerInk":map=null;color=0x3d4847;gloss=.07f;break;
+                case "MedicalLedgerTab":map=null;color=0x81352d;gloss=.16f;break;
                 case "MedicalControl":map=null;color=0x39494e;gloss=.38f;break;
                 case "BlackridgeIntakeFloor":map="civic_terrazzo";color=0xa8aea7;gloss=.21f;break;
                 case "BlackridgeCellFloor":map="cracked_concrete_02";color=0x929b91;gloss=.13f;break;

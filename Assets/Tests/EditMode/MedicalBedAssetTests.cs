@@ -86,6 +86,29 @@ public sealed class MedicalBedAssetTests
         }
         finally{Object.DestroyImmediate(go);}
     }
+    [Test] public void MercyAdmissionsLedgerHasOriginalWallScaleAndNoCollider()
+    {
+        string path="Assets/_Project/Resources/Art/Models/MercyAdmissionsLedger.fbx";
+        var asset=AssetDatabase.LoadAssetAtPath<GameObject>(path);Assert.NotNull(asset);
+        var importer=(ModelImporter)AssetImporter.GetAtPath(path);
+        Assert.False(importer.importAnimation);Assert.False(importer.addCollider);
+        var go=Object.Instantiate(asset);
+        try
+        {
+            var render=go.GetComponentsInChildren<MeshRenderer>(true);Assert.Greater(render.Length,0);
+            var b=render[0].bounds;var names=new HashSet<string>();int triangles=0;
+            foreach(var r in render){b.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);names.Add(m.name);}}
+            foreach(var f in go.GetComponentsInChildren<MeshFilter>(true))
+                for(int i=0;i<f.sharedMesh.subMeshCount;i++)triangles+=(int)f.sharedMesh.GetIndexCount(i)/3;
+            Assert.That(b.size.x,Is.EqualTo(.38f).Within(.025f));
+            Assert.That(b.size.y,Is.EqualTo(.494f).Within(.025f));
+            Assert.That(b.size.z,Is.EqualTo(.143f).Within(.025f));
+            Assert.That(b.min.y,Is.EqualTo(0).Within(.025f));Assert.That(triangles,Is.EqualTo(1776));
+            CollectionAssert.AreEquivalent(new[]{"MedicalControl","MedicalSteel","MedicalWallRail","MedicalLedgerPaper","MedicalLedgerInk","MedicalLedgerTab"},names);
+            Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
+        }
+        finally{Object.DestroyImmediate(go);}
+    }
     [TestCase("MedicalBed",.869f)]
     [TestCase("MedicalBedICU",.935f)]
     public void ImportedClinicalBedRespectsOriginalFixtureAndMaterialBudget(string name,float height)

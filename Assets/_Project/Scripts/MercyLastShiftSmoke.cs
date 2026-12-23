@@ -177,6 +177,38 @@ namespace Greywood {
    Debug.Log("Mercy entry art smoke PASS: actual main-only canopy, original door collision, daylight/night power, streamed cleanup and unchanged other site");
    inRun=false;RequestOrderlyExit();
   }
+  IEnumerator MercyAdmissionsArtSmoke()
+  {
+   Application.runInBackground=true;smoke=true;
+   string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");Directory.CreateDirectory(output);Debug.Log("Field captures "+output);
+   void Need(bool ok,string what){if(ok)return;Debug.LogError("Mercy admissions art smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
+   IEnumerator Shot(string n){yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,n+".png"),tex.EncodeToPNG());Destroy(tex);Debug.Log("Field check "+n+" "+mode+" "+game.Drawn);}
+   var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
+   var hospital=g.ByKey(Parcel.Mercy);var note=hospital.Find(Fixture.Note);
+   Enter(g);
+   void At(Fitting f){g.level=f.house.Level;g.X=g.CameraX=f.X+(f.X>f.house.x?-.82f:.82f);g.Z=g.CameraZ=f.Z;g.Plant();g.Refresh(true);g.Travel(0);zoom=5.1f;Present();}
+   At(note);yield return null;
+   Prop Find()=>chunks[Parcel.Mercy].props.Find(p=>p.o==note);
+   var prop=Find();Need(prop!=null&&prop.model.name=="MercyAdmissionsLedger.0"&&prop.model.gameObject.activeInHierarchy&&note.id==Parcel.Mercy*100+5,"original actual note and clipped wall document visible");
+   Need(Vector3.Dot(prop.model.forward,Vector3.right)>.99f&&Vector3.Dot(prop.model.up,Vector3.up)>.99f&&prop.model.localScale==Vector3.one&&prop.model.GetComponentsInChildren<Collider>(true).Length==0,"actual upright interior-facing document, no artificial collider");
+   Need(!g.LastShiftDiscovered&&!g.staffPass&&!ObjectiveInbox.Build(g).Any(x=>x.Kind==ObjectiveInboxKind.LastShift),"no premature objective or discovery before interaction");
+   Need(choices.Contains(note)&&note.Actions(g).Contains(Expedition.LastShiftRead),"normal local context offers reading original note");
+   yield return Shot("MercyAdmissionsUndiscovered");
+   // Explicit synthetic selection of a genuine action from the actual local
+   // context; unlike continuous expedition audit, this is controlled setup.
+   g.Act(note,Expedition.LastShiftRead);Need(g.LastShiftDiscovered&&g.staffPass&&g.LastShiftActive&&ObjectiveInbox.Build(g).Any(x=>x.Kind==ObjectiveInboxKind.LastShift),"actual ledger reading preserves original staff access and reveals real story");
+   Present();yield return Shot("MercyAdmissionsDiscovered");
+   g.minutes=1300;Present();yield return Shot("MercyAdmissionsNight");
+   var other=g.ByKey(Parcel.Police).Find(Fixture.Note);At(other);yield return null;
+   var otherProp=chunks[Parcel.Police].props.Find(p=>p.o==other);
+   Need(otherProp!=null&&otherProp.model.name.StartsWith("Journal.")&&otherProp.model.localScale==Vector3.one*1.85f,"other original note keeps ordinary presentation");
+   g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Present();yield return null;
+   Need(!chunks.ContainsKey(Parcel.Mercy),"actual chunk retirement");
+   At(note);yield return null;prop=Find();
+   Need(prop!=null&&prop.model.name=="MercyAdmissionsLedger.0"&&g.LastShiftDiscovered&&g.staffPass&&chunks[Parcel.Mercy].props.Count(p=>p.o==note)==1,"real discovery persists and one original document after streaming");
+   Debug.Log("Mercy admissions art smoke PASS: exact original note, natural local discovery, unchanged other journal, day/night and streamed persistent history");
+   inRun=false;RequestOrderlyExit();
+  }
   IEnumerator MercyReserveSmoke()
   {
    Application.runInBackground=true;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;smoke=true;
