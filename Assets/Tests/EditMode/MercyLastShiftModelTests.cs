@@ -22,4 +22,23 @@ public class MercyLastShiftModelTests
    }finally{File.Delete(f);}
   }
  }
+ [Test] public void LaterInfectedInjuryUsesOnlyMatchingHistoricalReserve(){MercyLastShiftChecks.ReserveCare(false);}
+ [Test] public void OutpostReserveAndKeptSuppliesStayDistinct(){MercyLastShiftChecks.ReserveCare(true);MercyLastShiftChecks.ReserveRetained();}
+ [Test] public void LegacyAndHistoricalReserveSaveRoundTrip()
+ {
+  var g=MercyLastShiftChecks.ReserveAppeal(false);string f=Path.GetTempFileName();
+  try
+  {
+   float stamp=g.medicalAppealOpenedAt;int stock=g.locker.Count(Item.Kit);
+   Assert.True(SaveSlots.Write(f,g));var pending=SaveSlots.Read(f);
+   Assert.NotNull(pending);Assert.True(pending.LastShiftReserveAvailable);Assert.AreEqual(stamp,pending.medicalAppealOpenedAt);
+   g.medicalAppealOpenedAt=0;Assert.True(SaveSlots.Write(f,g));var legacy=SaveSlots.Read(f);
+   Assert.NotNull(legacy);Assert.True(legacy.MedicalAppealActive);Assert.False(legacy.LastShiftReserveAvailable);Assert.AreEqual(stock,legacy.locker.Count(Item.Kit));
+   var paid=MercyLastShiftChecks.ReserveCare(false);Assert.True(SaveSlots.Write(f,paid));var restored=SaveSlots.Read(f);
+   Assert.NotNull(restored);Assert.True(restored.LastShiftReserveUsed);Assert.False(restored.LastShiftReserveAvailable);
+   Assert.AreEqual(paid.lastShiftReservePatient,restored.lastShiftReservePatient);
+   Assert.AreEqual(paid.lastShiftReserveUsedAt,restored.lastShiftReserveUsedAt);
+   Assert.AreEqual(paid.locker.Count(Item.Kit),restored.locker.Count(Item.Kit));
+  }finally{File.Delete(f);}
+ }
 }

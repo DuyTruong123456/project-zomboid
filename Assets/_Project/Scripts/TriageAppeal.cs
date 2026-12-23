@@ -12,6 +12,9 @@ namespace Greywood
         public const int MedicalOpen=1,MedicalStabilized=2,MedicalLost=3,MedicalWithdrawn=4,MedicalIndependent=5;
         public int medicalAppealStatus,medicalAppealPatient=-1,medicalAppealBase=-1,medicalAppealCompleted;
         public bool medicalAppealTreated;
+        // A legacy open appeal with no timestamp remains treatable, but cannot
+        // be presented as a known later Last Shift consequence.
+        public float medicalAppealOpenedAt;
         int MedicalNow=>(int)(day*1440+minutes);
         public Resident MedicalPatient=>medicalAppealPatient>=0&&medicalAppealPatient<camp.people.Count?camp.people[medicalAppealPatient]:null;
         public bool MedicalAppealActive=>medicalAppealStatus==MedicalOpen;
@@ -75,7 +78,7 @@ namespace Greywood
                 best=p;urgency=score;
             }
             if(best==null)return;
-            medicalAppealStatus=MedicalOpen;medicalAppealPatient=best.id;medicalAppealBase=best.homeId;medicalAppealTreated=false;
+            medicalAppealStatus=MedicalOpen;medicalAppealPatient=best.id;medicalAppealBase=best.homeId;medicalAppealTreated=false;medicalAppealOpenedAt=MealNow;
             if(notify)Milestone("Medical appeal • "+best.Name);
         }
         void MedicalAppealTick(float elapsed)
@@ -125,13 +128,14 @@ namespace Greywood
         internal void RestoreMedicalAppeal()
         {
             medicalAppealCompleted=Math.Max(0,Math.Min(999999,medicalAppealCompleted));
+            if(float.IsNaN(medicalAppealOpenedAt)||float.IsInfinity(medicalAppealOpenedAt)||medicalAppealOpenedAt<0||medicalAppealOpenedAt>MealNow)medicalAppealOpenedAt=0;
             foreach(var p in camp.people)
             {
                 p.medicalCriticalMinutes=float.IsNaN(p.medicalCriticalMinutes)?0:Math.Max(0,Math.Min(MedicalAppealThreshold,p.medicalCriticalMinutes));
                 if(p.medicalAppealCooldown<0||p.medicalAppealCooldown>MedicalNow+MedicalAppealCooldown+1)p.medicalAppealCooldown=0;
             }
             if(medicalAppealStatus<0||medicalAppealStatus>MedicalIndependent||MedicalPatient==null||MedicalAppealBase==null)
-            {medicalAppealStatus=0;medicalAppealPatient=medicalAppealBase=-1;medicalAppealTreated=false;}
+            {medicalAppealStatus=0;medicalAppealPatient=medicalAppealBase=-1;medicalAppealTreated=false;medicalAppealOpenedAt=0;}
             // Restore only verifies the persisted appeal; no new event or morale
             // is issued merely because the game was loaded.
             CheckMedicalAppeal(false,false);

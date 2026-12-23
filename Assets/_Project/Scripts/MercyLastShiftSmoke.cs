@@ -78,6 +78,43 @@ namespace Greywood {
    Debug.Log("Mercy Last Shift smoke PASS: two real keyboard entries, bilingual discovery, real timed manual release, alarm restores, distinct actual outcome records and save reload");
    inRun=false;RequestOrderlyExit();
   }
+  IEnumerator MercyReserveSmoke()
+  {
+   Application.runInBackground=true;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;smoke=true;
+   string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");Directory.CreateDirectory(output);Debug.Log("Field captures "+output);
+   var kb=InputSystem.AddDevice<Keyboard>();smokeKeyboard=kb;InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;yield return null;
+   void Need(bool ok,string what){if(ok)return;Debug.LogError("Mercy reserve smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
+   IEnumerator Shot(string n){yield return new WaitForSecondsRealtime(.15f);yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,n+".png"),tex.EncodeToPNG());Destroy(tex);Debug.Log("Field check "+n+" "+mode+" "+game.Drawn);}
+   // Fixture setup derives from original paid outcomes and an actual infected
+   // strike at the primary shelter, plus real sustained-injury appeal timing.
+   var g=MercyLastShiftChecks.ReserveAppeal(false);var patient=g.MedicalPatient;int stock=g.locker.Count(Item.Kit);
+   Enter(g);g.TrackMedicalAppeal();kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(Key.J));yield return null;InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;
+   Need(mode==ScreenMode.Journal,"real keyboard opens journal");chroniclePage=true;personalPage=false;chronicleChoice=9;
+   bool old=prefs.vi;prefs.vi=false;yield return Shot("MercyReserveRemoteEN");
+   Need(g.UseLastShiftReserve()=="Return to the settlement to use its reserve"&&g.locker.Count(Item.Kit)==stock,"remote no debit");
+   Show(ScreenMode.Play);g.X=g.CameraX=patient.x+.8f;g.Z=g.CameraZ=patient.z;g.level=0;g.selectedCamp=0;g.Refresh(true);g.Travel(0);g.Progress();Present();
+   yield return Shot("MercyReservePatient");
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=9;prefs.vi=true;
+   yield return Shot("MercyReserveBeforeVI");
+   Need(g.LastShiftReserveAvailable,"genuine contextual action in the rendered notebook");
+   // Select the same model action as the visible IMGUI button. This is a
+   // test-owned selection, not a claim of a physical mouse click.
+   float hp=patient.hp;int pack=g.bag.Count(Item.Kit);
+   Need(g.UseLastShiftReserve()=="Last Shift reserve used"&&patient.hp>hp&&g.locker.Count(Item.Kit)==stock-1&&g.bag.Count(Item.Kit)==pack&&g.LastShiftReserveUsed,"actual paid treatment and historical consequence");
+   yield return Shot("MercyReserveAfterVI");
+   chronicleChoice=g.LastShiftRow;yield return Shot("MercyReserveHistoryVI");prefs.vi=false;yield return Shot("MercyReserveHistoryEN");prefs.vi=old;
+   string path=Path.Combine(output,"mercy-reserve-disposable.json");
+   try {
+    Need(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);
+    Need(copy!=null&&copy.LastShiftReserveUsed&&copy.lastShiftReservePatient==patient.id&&!copy.LastShiftReserveAvailable&&copy.locker.Count(Item.Kit)==stock-1,"actual history and debit persists");
+    Need(copy.UseLastShiftReserve()=="Last Shift reserve unavailable"&&copy.locker.Count(Item.Kit)==stock-1,"no replay after reload");
+   }finally{if(File.Exists(path))File.Delete(path);}
+   var ward=MercyLastShiftChecks.ReserveCare(true);
+   Need(ward.LastShiftReserveUsed&&ward.lastShiftBase==Parcel.Mercy,"secondary store and same historical outcome");
+   MercyLastShiftChecks.ReserveRetained();
+   Debug.Log("Mercy reserve smoke PASS: actual infected injury and threshold, contextual bilingual notebook and one real store debit, no remote or repeat use, restored historical consequence and outpost/retain checks");
+   inRun=false;RequestOrderlyExit();
+  }
  }
 }
 #endif

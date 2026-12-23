@@ -9,7 +9,8 @@ namespace Greywood
         public const string LastShiftRead="Read the last shift ledger",LastShiftEvacuate="Plan quiet evacuation",LastShiftWard="Plan local ward recovery",LastShiftManual="Manual pharmacy release";
         public int lastShiftPlan,lastShiftReleasePath,lastShiftOutcome,lastShiftBase=-1;
         public bool lastShiftDiscovered,lastShiftReservedKit;
-        public float lastShiftFiledAt;
+        public float lastShiftFiledAt,lastShiftReserveUsedAt;
+        public int lastShiftReservePatient=-1;
         [NonSerialized] bool lastShiftManualWorking;
         public bool LastShiftDiscovered=>lastShiftDiscovered;
         public bool LastShiftActive=>lastShiftDiscovered&&lastShiftOutcome==0;
@@ -22,10 +23,10 @@ namespace Greywood
         public string LastShiftLabel=>lastShiftOutcome switch{1=>"Emily evacuated to a settlement",2=>"Emily supports the Mercy ward",_=>lastShiftPlan==1?"Evacuation planned":lastShiftPlan==2?"Ward recovery planned":"Open"};
         public string LastShiftObjective=>!LastShiftActive?LastShiftLabel:lastShiftPlan==0?"Choose a response at Mercy admissions":
             LastShiftCanFile?"Record the shift with Emily":lastShiftPlan==1?"Escort Emily to a safe claimed settlement":"Recover the pharmacy and staff Mercy";
-        public string LastShiftInstruction=>lastShiftOutcome!=0?(lastShiftReservedKit?"One actual kit was transferred to the settlement reserve. The record preserves what happened, not a promise of future safety.":"Emily's actual settlement and the decision to keep supplies were recorded. You can return or relocate later."):
+        public string LastShiftInstruction=>lastShiftOutcome!=0?(lastShiftReservedKit?"Emily made it to shelter. You left a medical kit in the settlement supplies for the next emergency.":"Emily made it to shelter. You kept the medical supplies for the road ahead."):
             lastShiftPlan==0?"The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.":
-            lastShiftPlan==1?"Use the rear window or front entrance, help Emily with real supplies and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
-            "Read admissions, reach the upstairs pharmacy and choose powered release or an emergency manual release in darkness. Manage the alarm, secure the hospital and restore actual staffed medical production before recording the shift.";
+            lastShiftPlan==1?"Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
+            "Read admissions, reach the upstairs pharmacy and choose powered release or an emergency manual release in darkness. Manage the alarm, secure the hospital and get the staffed medical workbench running before recording the shift.";
         public string LastShiftReleaseLabel=>lastShiftReleasePath==2?"Manual release used":lastShiftReleasePath==1?"Powered release used":"Pharmacy route not recorded";
         bool LastShiftNear(Fitting o)=>o!=null&&o.house?.Level==level&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0&&Range(o.X,o.Z)<2&&!o.state.removed;
         void ReadLastShift(Fitting o)
@@ -76,7 +77,7 @@ namespace Greywood
         public string FileLastShift(bool reserve)
         {
             if(lastShiftOutcome!=0)return "Last shift already recorded";
-            int result=LastShiftReadyOutcome();if(result==0)return "Meet Emily safely at her actual settlement";
+            int result=LastShiftReadyOutcome();if(result==0)return "Meet Emily safely at her shelter";
             var b=Base(LastShiftEmily.homeId);
             if(reserve)
             {
@@ -90,8 +91,46 @@ namespace Greywood
             lastShiftOutcome=result;lastShiftBase=b.id;lastShiftReservedKit=reserve;lastShiftFiledAt=MealNow;
             if(tracking==LastShiftTracking)tracking=0;
             LogEntry(LastShiftLabel);
-            if(reserve)LogEntry("One medical kit placed in the real settlement reserve");
+            if(reserve)LogEntry("Left a medical kit in the settlement supplies");
             return reserve?"Last shift recorded • medical kit reserved":"Last shift recorded • supplies kept";
+        }
+        // The contribution is fungible stock, not an independently spawned item.
+        // Only a later, real appeal in the same settlement can use this choice.
+        Pack LastShiftReserveStore
+        {
+            get
+            {
+                var b=Base(lastShiftBase);
+                return b==null||!b.claimed?null:b==camp?locker:b.stores;
+            }
+        }
+        public bool LastShiftReserveUsed=>lastShiftReserveUsedAt>0&&lastShiftReservePatient>=0&&lastShiftReservePatient<camp.people.Count;
+        public string LastShiftReserveResident=>LastShiftReserveUsed?camp.people[lastShiftReservePatient].Name:"";
+        public bool LastShiftReserveAvailable=>lastShiftOutcome!=0&&lastShiftReservedKit&&!LastShiftReserveUsed&&
+            medicalAppealOpenedAt>lastShiftFiledAt&&medicalAppealOpenedAt<=MealNow&&MedicalAppealActive&&
+            medicalAppealBase==lastShiftBase&&MedicalSettled(MedicalPatient,MedicalAppealBase)&&MedicalCritical(MedicalPatient)&&
+            LastShiftReserveStore?.Count(Item.Kit)>0;
+        public string UseLastShiftReserve()
+        {
+            if(!LastShiftReserveAvailable)return "Last Shift reserve unavailable";
+            var p=MedicalPatient;var b=MedicalAppealBase;var store=LastShiftReserveStore;
+            // The ordinary appeal also permits pack-funded care outside camp.
+            // A reserve action must instead debit this exact local settlement.
+            if(simulation!=null||!AtCamp||Current!=b||Stores!=store||health<=0||HandsBusy)
+                return "Return to the settlement to use its reserve";
+            if(level!=p.level||driver!=0||boarding!=0||WalkingStairs||climb>0||Range(p.x,p.z)>2.6f||!Clear(X,Z,p.x,p.z))
+                return "Approach the injured resident";
+            if(Combat||CourierThreat(p.x,p.z,3))return "Clear threats before treating the resident";
+            int stock=store.Count(Item.Kit),pack=bag.Count(Item.Kit);
+            float hp=p.hp,wound=p.woundSeverity,bleed=p.bleedRate;
+            string result=TreatMedicalAppeal(Item.Kit);
+            // Reuse the usual paid care/relationship/practice path; never award
+            // a new resource or an extra quest reward for the historical record.
+            if(store.Count(Item.Kit)!=stock-1||bag.Count(Item.Kit)!=pack||
+                !(p.hp>hp||p.woundSeverity<wound||p.bleedRate<bleed))return result;
+            lastShiftReservePatient=p.id;lastShiftReserveUsedAt=MealNow;
+            LogEntry("Mercy reserve helped an injured resident");
+            return "Last Shift reserve used";
         }
         public bool TrackLastShift(){if(!LastShiftActive)return false;tracking=LastShiftTracking;pin=-1;ClearGuide();return true;}
         public bool LastShiftDestination(out float x,out float z)
@@ -118,6 +157,10 @@ namespace Greywood
                 lastShiftOutcome!=0&&(lastShiftBase<0||float.IsNaN(lastShiftFiledAt)||float.IsInfinity(lastShiftFiledAt)||lastShiftFiledAt<=0))
             {lastShiftDiscovered=false;lastShiftPlan=lastShiftReleasePath=lastShiftOutcome=0;lastShiftBase=-1;lastShiftReservedKit=false;lastShiftFiledAt=0;}
             if(lastShiftOutcome==0){lastShiftBase=-1;lastShiftReservedKit=false;lastShiftFiledAt=0;}
+            if(lastShiftOutcome==0||!lastShiftReservedKit||lastShiftReservePatient<0||lastShiftReservePatient>=camp.people.Count||
+                float.IsNaN(lastShiftReserveUsedAt)||float.IsInfinity(lastShiftReserveUsedAt)||
+                lastShiftReserveUsedAt<=lastShiftFiledAt||lastShiftReserveUsedAt>MealNow)
+            {lastShiftReserveUsedAt=0;lastShiftReservePatient=-1;}
             if(!LastShiftActive&&tracking==LastShiftTracking)tracking=0;
         }
     }

@@ -616,6 +616,7 @@ namespace Greywood
             Text(x,432,410,game.LastShiftObjective,17,Gold,35);
             Text(x,470,405,game.LastShiftInstruction,16,Ivory,110);
             Text(x,584,405,game.LastShiftReleaseLabel,15,Green,28);
+            if(game.LastShiftReserveUsed)Text(x,612,405,Tr("Reserve used")+" • "+game.LastShiftReserveResident,15,Green,30,localize:false);
             if(game.LastShiftCanFile)
             {
                 if(Button(x,653,198,"Keep supplies",false,48,15))game.Tell(game.FileLastShift(false));
@@ -926,12 +927,13 @@ namespace Greywood
             Text(x,402,410,"MEDICAL APPEAL",18,Gold,28);
             var patient=game.MedicalPatient;
             if(patient!=null)Text(x,432,410,patient.Name+"   /   "+(game.MedicalAppealBase?.Name??Tr("Settlements")),17,Gold,28,localize:false);
-            Text(x,462,405,game.MedicalAppealInstruction,16,Ivory,103);
+            Text(x,462,405,game.LastShiftReserveAvailable?"A kit remains from the Last Shift. Reach the patient to decide whether to use it.":game.MedicalAppealInstruction,16,Ivory,game.LastShiftReserveAvailable?58:103);
             if(game.MedicalAppealActive&&patient!=null)
             {
                 Text(x,565,405,Tr("Health")+" "+Mathf.CeilToInt(patient.hp)+"%   •   "+Tr(patient.TraumaLabel),16,Red,30);
                 if(Button(x,599,128,"Track",game.tracking==Expedition.MedicalAppealTracking,42,16))game.TrackMedicalAppeal();
                 if(Button(x+137,599,130,"Bandage",true,42,15))game.Tell(game.TreatMedicalAppeal(Item.Bandage));
+                if(game.LastShiftReserveAvailable&&Button(x,524,200,"Use reserve kit",true,35,15))game.Tell(game.UseLastShiftReserve());
                 if(Button(x+276,599,142,"Med kit",true,42,15))game.Tell(game.TreatMedicalAppeal(Item.Kit));
                 if(game.noticeTime>0)Text(x,641,405,Message(game.notice),13,Green,15);
             }

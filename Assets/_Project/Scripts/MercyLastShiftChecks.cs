@@ -94,6 +94,70 @@ namespace Greywood
     Need(g.FileLastShift(true)=="Last shift recorded • medical kit reserved"&&g.lastShiftOutcome==2&&g.lastShiftBase==b.id&&b.stores.Count(Item.Kit)==before+1&&g.bag.Count(Item.Kit)==0,"real local service outcome and finite delivery");
     return g;
   }
-  public static void Run(){Manual();Powered();Evacuated(false);Evacuated(true);Ward();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation passed");}
+  // Controlled QA setup starts from genuine filed Last Shift outcomes. The
+  // main-shelter case gets its wound from an actual infected sim strike, and
+  // the outpost fixture uses the real saved wound fields (not a spawned event).
+  public static Expedition ReserveAppeal(bool ward,bool reserve=true,bool realHit=true)
+  {
+    var g=ward?Ward():Evacuated(reserve);var p=g.camp.people[2];var b=g.Base(p.homeId);
+    b.nextRaid=99;g.transmitted=true;p.job=Duty.Rest;p.hunger=p.thirst=5;b.water=0;
+    g.enemies.Clear();g.selectedCamp=b.id;
+    Need(!g.MedicalAppealActive&&!g.LastShiftReserveAvailable,"no invented later appeal after filing");
+    if(realHit&&!ward)
+    {
+      p.team=true;p.order=Order.Stay;p.x=8;p.z=24;At(g,8,20);g.obstacles.Clear();
+      g.enemies.Add(new Infected(999,8,24.6f){brute=true});g.Think(.05f,false);
+      Need(p.hp<100&&p.bleedRate>=.75f,"actual infected strike creates persistent injury");
+      g.enemies.Clear();p.team=false;
+    }
+    else {p.hp=50;p.woundSeverity=75;p.bleedRate=1.2f;}
+    p.x=ward?35.5f:5.5f;p.z=ward?35:1;
+    At(g,80,80);g.Advance(5);Need(!g.MedicalAppealActive,"real ten-minute threshold not yet met");
+    g.Advance(5);Need(g.MedicalAppealActive&&g.MedicalPatient==p&&g.medicalAppealOpenedAt>g.lastShiftFiledAt,"actual later appeal at historical settlement");
+    Need(g.LastShiftReserveAvailable==(ward||reserve),"true historical contribution gates reserve action");
+    return g;
+  }
+  public static Expedition ReserveCare(bool ward)
+  {
+    var g=ReserveAppeal(ward);var p=g.MedicalPatient;var b=g.MedicalAppealBase;
+    var store=b==g.camp?g.locker:b.stores;
+    int stock=store.Count(Item.Kit);Need(stock>=1,"existing donated kit");
+    Need(g.bag.Add(Item.Kit),"separate test pack kit to detect wrong debit");
+    int pack=g.bag.Count(Item.Kit);float stamp=g.medicalAppealOpenedAt;
+    Need(g.UseLastShiftReserve()=="Return to the settlement to use its reserve"&&store.Count(Item.Kit)==stock,"remote contribution cannot be spent");
+    At(g,p.x+.8f,p.z);g.selectedCamp=b.id;
+    // Unknown legacy opening and a known pre-filing event must both be
+    // ineligible without breaking the existing medical appeal.
+    g.medicalAppealOpenedAt=0;
+    Need(!g.LastShiftReserveAvailable&&g.MedicalAppealActive&&g.UseLastShiftReserve()=="Last Shift reserve unavailable","legacy active appeal remains ordinary");
+    g.medicalAppealOpenedAt=g.lastShiftFiledAt;
+    Need(!g.LastShiftReserveAvailable&&g.MedicalAppealActive,"pre-existing appeal not a later consequence");
+    g.medicalAppealOpenedAt=stamp;
+    if(ward){g.selectedCamp=0;Need(g.UseLastShiftReserve()=="Return to the settlement to use its reserve"&&store.Count(Item.Kit)==stock,"wrong selected base");g.selectedCamp=b.id;}
+    g.enemies.Add(new Infected(998,p.x,p.z+.6f));
+    Need(g.UseLastShiftReserve()=="Clear threats before treating the resident"&&store.Count(Item.Kit)==stock,"unsafe care no debit");
+    g.enemies.Clear();
+    while(store.Take(Item.Kit)){}
+    Need(!g.LastShiftReserveAvailable&&g.UseLastShiftReserve()=="Last Shift reserve unavailable"&&g.bag.Count(Item.Kit)==pack,"no pack substitution or replenishment");
+    Need(store.Add(Item.Kit,stock),"restore test fixture stock");
+    float hp=p.hp,wound=p.woundSeverity,bleed=p.bleedRate;
+    int xp=g.SkillXP(PlayerSkill.Care),points=g.MissionSkillPoints;
+    Need(g.UseLastShiftReserve()=="Last Shift reserve used","actual paid contextual reserve");
+    Need(store.Count(Item.Kit)==stock-1&&g.bag.Count(Item.Kit)==pack&&(p.hp>hp||p.woundSeverity<wound||p.bleedRate<bleed),"actual store-first debit and injury improvement");
+    Need(g.LastShiftReserveUsed&&g.lastShiftReservePatient==p.id&&g.lastShiftReserveUsedAt>=stamp&&g.medicalAppealStatus==Expedition.MedicalStabilized&&g.medicalAppealCompleted==1,"both actual treatment and historical record");
+    Need(g.SkillXP(PlayerSkill.Care)==xp+1&&g.MissionSkillPoints==points,"ordinary care XP only; no extra mission points");
+    Need(g.UseLastShiftReserve()=="Last Shift reserve unavailable"&&store.Count(Item.Kit)==stock-1,"no repeated debit");
+    p.medicalAppealCooldown=0;p.hp=55;p.woundSeverity=75;p.bleedRate=1.2f;
+    g.Advance(10);Need(g.MedicalAppealActive&&!g.LastShiftReserveAvailable&&g.LastShiftReserveUsed,"later independent appeal cannot duplicate old contribution");
+    return g;
+  }
+  public static void ReserveRetained()
+  {
+    var g=ReserveAppeal(false,false,false);var p=g.MedicalPatient;
+    Need(!g.LastShiftReserveAvailable&&g.UseLastShiftReserve()=="Last Shift reserve unavailable","kept kit never becomes claimed contribution");
+    At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
+    Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
+  }
+  public static void Run(){Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

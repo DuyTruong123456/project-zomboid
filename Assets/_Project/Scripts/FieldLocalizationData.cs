@@ -5,6 +5,19 @@ namespace Greywood
     {
         static readonly Dictionary<string,string> supplement=new()
         {
+            ["Emily made it to shelter. You left a medical kit in the settlement supplies for the next emergency."]="Emily đã đến nơi trú ẩn. Bạn để lại một bộ sơ cứu trong kho cho tình huống khẩn cấp tiếp theo.",
+            ["Emily made it to shelter. You kept the medical supplies for the road ahead."]="Emily đã đến nơi trú ẩn. Bạn giữ lại vật tư y tế cho chặng đường phía trước.",
+            ["Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit."]="Vào bằng cửa sổ sau hoặc cửa trước, băng bó cho Emily rồi hộ tống cô ấy đến khu trú ẩn. Gặp cô ấy tại đó để ghi chép; có thể giữ hoặc tặng bộ sơ cứu.",
+            ["Read admissions, reach the upstairs pharmacy and choose powered release or an emergency manual release in darkness. Manage the alarm, secure the hospital and get the staffed medical workbench running before recording the shift."]="Đọc sổ tiếp nhận, lên kho thuốc và chọn mở bằng điện hoặc mở tay trong bóng tối. Xử lý báo động, bảo vệ bệnh viện và vận hành bàn y tế có người phụ trách trước khi ghi lại ca trực.",
+            ["Meet Emily safely at her shelter"]="Gặp Emily an toàn tại khu trú ẩn",
+            ["Left a medical kit in the settlement supplies"]="Để lại một bộ sơ cứu trong kho khu trú ẩn",
+            ["Last Shift reserve unavailable"]="Không còn thuốc dự trữ ca trực cuối",
+            ["Return to the settlement to use its reserve"]="Về khu trú ẩn để dùng thuốc dự trữ",
+            ["Mercy reserve helped an injured resident"]="Thuốc dự trữ Mercy đã giúp một người bị thương",
+            ["Last Shift reserve used"]="Đã dùng thuốc dự trữ ca trực cuối",
+            ["Reserve used"]="Đã dùng thuốc dự trữ",
+            ["Use reserve kit"]="Dùng thuốc dự trữ",
+            ["A kit remains from the Last Shift. Reach the patient to decide whether to use it."]="Còn một bộ sơ cứu từ ca trực cuối. Đến gần người bị thương để quyết định có dùng hay không.",
             ["Mercy: Last Shift"]="Mercy: Ca trực cuối",
             ["Read the last shift ledger"]="Đọc sổ ca trực cuối",
             ["Plan quiet evacuation"]="Lên kế hoạch sơ tán yên lặng",

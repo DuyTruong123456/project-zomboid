@@ -12,6 +12,7 @@ namespace Greywood
         IEnumerator Start()
         {
             if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyLastShiftSmoke")){yield return MercyLastShiftSmoke();yield break;}
+            if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyReserveSmoke")){yield return MercyReserveSmoke();yield break;}
             bool cookingPracticeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-cookingPracticeSmoke");
             bool morganRefugeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-morganRefugeSmoke");
             bool originFabricDetailSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-originFabricDetailSmoke");
