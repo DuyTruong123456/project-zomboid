@@ -32,6 +32,7 @@ namespace Greywood
             public List<Prop> props=new();
             public readonly List<(Renderer renderer,int index)> clinicalDisplays=new();
             public bool? clinicalPower;
+            public MercyEntryRig mercyEntry;
             public readonly List<ClinicalLampRig> clinicalLamps=new();
             public bool detailed;
             public Transform tiles,details,grounds,deck,stairDetails,residenceInterior,regionalArchitecture,regionalIndoor,regionalGround;
@@ -143,7 +144,7 @@ namespace Greywood
         }
         void ReleaseChunk(Chunk c)
         {
-            ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialDrainage(c);ReleaseResidentialRoof(c);ReleaseResidentialIdentity(c);
+            ReleaseMercyEntry(c);ReleaseRecoveryMarker(c);ReleaseDecay(c);ReleaseMilitaryCompound(c);ReleaseResidentialDrainage(c);ReleaseResidentialRoof(c);ReleaseResidentialIdentity(c);
             foreach(var cover in c.covers)foreach(var r in cover.mask.GetComponentsInChildren<Renderer>())r.SetPropertyBlock(null);
             foreach(var binding in c.clinicalDisplays)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
             foreach(var binding in c.cinemaMarquee)if(binding.renderer)binding.renderer.SetPropertyBlock(null,binding.index);
@@ -261,8 +262,10 @@ namespace Greywood
             }
             if(medical&&h.below==null)
             {
-                var canopy=Add("MedicalCanopy",h.x,h.z-h.d-.75f,2.16f);
+                bool main=h.id==Parcel.Mercy;
+                var canopy=Add(main?"MercyEntryCanopy":"MedicalCanopy",h.x,h.z-h.d-.75f,2.16f,main?180:0);
                 c.facade.Add(canopy);
+                if(main&&detailed)DressMercyEntry(c,canopy);
             }
             else if(police&&h.below==null)c.facade.Add(Add("PoliceCanopy",h.x,h.z-h.d-.54f,2.30f));
             else if(firehouse&&h.below==null)c.facade.Add(Add("FireCanopy",h.x,h.z-h.d-.32f,2.35f));
@@ -873,7 +876,7 @@ namespace Greywood
                     m.gameObject.SetActive(true);
                     var p=m.position;p.y=Mathf.MoveTowards(p.y,h.Elevation+(low?-2.32f:.05f),dt*18);m.position=p;
                 }
-                UpdateAirportBoard(c,inside);UpdateCinemaMarquee(c);UpdateMallDisplays(c);UpdateClinicalDisplays(c);UpdateClinicalLighting(c,inside);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
+                UpdateAirportBoard(c,inside);UpdateCinemaMarquee(c);UpdateMallDisplays(c);UpdateClinicalDisplays(c);UpdateClinicalLighting(c,inside);UpdateMercyEntry(c);UpdateDecayLighting(c,inside);UpdateFacadeStory(c);UpdateRecoveryMarker(c);UpdateResidentialFloor(c,inside);
                 foreach(var p in c.props)
                 {
                     var o=p.o;

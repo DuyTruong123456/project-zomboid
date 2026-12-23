@@ -60,6 +60,32 @@ public sealed class MedicalBedAssetTests
             Assert.That(bounds.min.y,Is.EqualTo(0).Within(.025f));Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
         }finally{Object.DestroyImmediate(go);}
     }
+    [Test]
+    public void MercyWalkInCanopyHasRealScaleOriginalDoorClearanceAndDarkDiffuser()
+    {
+        string path="Assets/_Project/Resources/Art/Models/MercyEntryCanopy.fbx";
+        var asset=AssetDatabase.LoadAssetAtPath<GameObject>(path);Assert.NotNull(asset);
+        var importer=(ModelImporter)AssetImporter.GetAtPath(path);
+        Assert.False(importer.importAnimation);Assert.False(importer.addCollider);
+        var go=Object.Instantiate(asset);
+        try
+        {
+            var render=go.GetComponentsInChildren<MeshRenderer>(true);Assert.Greater(render.Length,0);
+            var bounds=render[0].bounds;var names=new HashSet<string>();int triangles=0;
+            foreach(var r in render){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);names.Add(m.name);}}
+            foreach(var f in go.GetComponentsInChildren<MeshFilter>(true))
+                for(int i=0;i<f.sharedMesh.subMeshCount;i++)triangles+=(int)f.sharedMesh.GetIndexCount(i)/3;
+            Assert.That(bounds.size.x,Is.EqualTo(5.563f).Within(.025f));
+            Assert.That(bounds.size.y,Is.EqualTo(.57215f).Within(.025f));
+            Assert.That(bounds.size.z,Is.EqualTo(1.5905f).Within(.025f));
+            Assert.That(bounds.min.y,Is.EqualTo(0).Within(.025f));
+            Assert.That(2.16f+bounds.min.y,Is.GreaterThan(2.11f));
+            Assert.That(triangles,Is.EqualTo(4980));
+            CollectionAssert.AreEquivalent(new[]{"MedicalControl","MedicalExteriorPanel","MedicalPlastic","MedicalRoofSeam","MedicalRoofSurface","MedicalSteel","MedicalWallRail","MercyEntryDiffuser"},names);
+            Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
+        }
+        finally{Object.DestroyImmediate(go);}
+    }
     [TestCase("MedicalBed",.869f)]
     [TestCase("MedicalBedICU",.935f)]
     public void ImportedClinicalBedRespectsOriginalFixtureAndMaterialBudget(string name,float height)

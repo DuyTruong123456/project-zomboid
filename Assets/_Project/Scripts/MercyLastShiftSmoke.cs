@@ -141,6 +141,42 @@ namespace Greywood {
    Debug.Log("Mercy ward art smoke PASS: actual entrances, cabinet lock/power/door, timed search, finite stock, pooled retirement and night rendering");
    inRun=false;RequestOrderlyExit();
   }
+  IEnumerator MercyEntryArtSmoke()
+  {
+   Application.runInBackground=true;smoke=true;
+   string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");Directory.CreateDirectory(output);Debug.Log("Field captures "+output);
+   void Need(bool ok,string what){if(ok)return;Debug.LogError("Mercy entry art smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
+   IEnumerator Shot(string n){yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,n+".png"),tex.EncodeToPNG());Destroy(tex);Debug.Log("Field check "+n+" "+mode+" "+game.Drawn);}
+   var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
+   var ground=g.ByKey(Parcel.Mercy);var entry=ground.Find(Fixture.Door);var panel=ground.Find(Fixture.Panel);
+   Enter(g);
+   void Outside(){g.level=0;g.X=g.CameraX=entry.X;g.Z=g.CameraZ=entry.Z-2.1f;g.Refresh(true);g.Travel(0);g.Plant();g.noticeTime=0;zoom=6.1f;Present();}
+   void Panel(){g.level=0;g.X=g.CameraX=panel.X+(panel.X>ground.x?-.85f:.85f);g.Z=g.CameraZ=panel.Z;g.Refresh(true);g.Travel(0);g.Plant();Present();}
+   MercyEntryRig Rig()=>chunks[Parcel.Mercy].mercyEntry;
+   Color Emission(MercyEntryRig rig){var b=new MaterialPropertyBlock();rig.diffuser.GetPropertyBlock(b,rig.index);return b.GetColor("_EmissionColor");}
+   Outside();yield return null;
+   var r=Rig();Need(r!=null&&r.canopy.name=="MercyEntryCanopy.0"&&r.diffuser&&r.light&&r.canopy.gameObject.activeInHierarchy,"actual dedicated main canopy, physical fixture and material binding");
+   Need(r.canopy.GetComponentsInChildren<Collider>(true).Length==0&&entry.Solid&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="WALK-IN")==1,"original closed door collision preserved and exactly one actual sign");
+   Need(r.active==false&&!r.light.enabled&&Emission(r).maxColorComponent<.0001f,"actual daylight no fake exterior glow");
+   yield return Shot("MercyEntryDay");
+   // Controlled illumination scenario changes clock through test setup only.
+   g.minutes=1300;Panel();if(ground.Power)g.Act(panel,"Switch off");Need(!ground.Power,"real ground floor breaker off");
+   Outside();yield return null;r=Rig();Need(r.active==false&&!r.light.enabled&&Emission(r).maxColorComponent<.0001f,"actual night blackout dark lens and no light");
+   yield return Shot("MercyEntryNightBlackout");
+   Panel();g.Act(panel,"Switch on");Need(ground.Power,"real ground floor breaker restored");
+   Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&Emission(r).g>.1f,"actual night powered lens and bounded entrance light");
+   yield return Shot("MercyEntryNightPowered");
+   var oldRenderer=r.diffuser;int oldSlot=r.index;var oldLight=r.light;
+   g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Present();yield return null;
+   Need(!chunks.ContainsKey(Parcel.Mercy),"original main chunk retired");
+   if(oldRenderer){var block=new MaterialPropertyBlock();oldRenderer.GetPropertyBlock(block,oldSlot);Need(block.isEmpty,"actual retired lens property block cleared");}
+   Need(!oldLight,"old exterior light destroyed on retirement");
+   Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="WALK-IN")==1,"real restored circuit and no duplicate sign after streaming");
+   var other=g.ByKey(MedicalCampusAppearance.WestClinic);g.X=g.CameraX=other.x;g.Z=g.CameraZ=other.z-other.d-2;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
+   Need(chunks.TryGetValue(other.id,out var oc)&&oc.mercyEntry==null&&oc.facade.Exists(t=>t&&t.name.StartsWith("MedicalCanopy.")),"other real medical site retains original generic canopy");
+   Debug.Log("Mercy entry art smoke PASS: actual main-only canopy, original door collision, daylight/night power, streamed cleanup and unchanged other site");
+   inRun=false;RequestOrderlyExit();
+  }
   IEnumerator MercyReserveSmoke()
   {
    Application.runInBackground=true;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;smoke=true;

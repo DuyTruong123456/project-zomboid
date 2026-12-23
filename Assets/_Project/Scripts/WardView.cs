@@ -89,6 +89,69 @@ namespace Greywood
             label.text=title;label.color=Tint(0xe9eade);
             var list=outside?c.facade:c.indoor;list.Add(plaque);list.Add(label.transform);
         }
+        // A distinct main walk-in canopy only. It uses the real existing
+        // ground floor breaker and a single bounded exterior point light.
+        // No new circuit, movement obstacle, accessibility gate or item.
+        sealed class MercyEntryRig
+        {
+            public Transform canopy;
+            public Renderer diffuser;
+            public int index;
+            public Light light;
+            public bool? active;
+        }
+        void DressMercyEntry(Chunk c,Transform canopy)
+        {
+            var h=c.parcel;
+            if(h.id!=Parcel.Mercy||h.Find(Fixture.Door)==null||!canopy)return;
+            var rig=c.mercyEntry=new MercyEntryRig{canopy=canopy};
+            foreach(var renderer in canopy.GetComponentsInChildren<Renderer>(true))
+            {
+                var mats=renderer.sharedMaterials;
+                for(int j=0;j<mats.Length;j++)if(mats[j].name=="MercyEntryDiffuser"){rig.diffuser=renderer;rig.index=j;break;}
+                if(rig.diffuser)break;
+            }
+            if(rig.diffuser)
+            {
+                rig.light=Bulb("Mercy walk-in canopy courtesy light",canopy.position+Vector3.down*.028f+Vector3.back*.28f,Tint(0xd0e8e5),5.2f,0);
+                rig.light.enabled=false;
+            }
+            // Sign uses the actual original inset on FBX; no second floating
+            // plaque. Adjust exact face-plane after validated Blender bounds.
+            var text=new GameObject("WALK-IN").AddComponent<TextMesh>();
+            text.transform.SetParent(c.details,false);
+            text.transform.localPosition=new Vector3(0,2.51f,-h.d-1.553f);
+            text.anchor=TextAnchor.MiddleCenter;text.alignment=TextAlignment.Center;
+            text.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.GetComponent<MeshRenderer>().sharedMaterial=text.font.material;
+            text.fontSize=56;text.fontStyle=FontStyle.Bold;text.characterSize=.041f;
+            text.text="WALK-IN";text.color=Tint(0x304b4b);
+            c.facade.Add(text.transform);
+            UpdateMercyEntry(c);
+        }
+        void UpdateMercyEntry(Chunk c)
+        {
+            var rig=c.mercyEntry;if(rig==null||!rig.diffuser)return;
+            bool active=c.parcel.Power&&(game.Night||game.Dusk)&&rig.canopy.gameObject.activeInHierarchy;
+            if(rig.light)
+            {
+                rig.light.enabled=active&&game.Range(rig.canopy.position.x,rig.canopy.position.z)<10;
+                rig.light.intensity=rig.light.enabled?2.8f:0;
+            }
+            if(rig.active==active)return;
+            rig.active=active;
+            var block=new MaterialPropertyBlock();rig.diffuser.GetPropertyBlock(block,rig.index);
+            block.SetColor("_BaseColor",Tint(active?0xd4eee9:0x4d615f));
+            block.SetColor("_EmissionColor",active?new Color(.20f,.34f,.31f):Color.black);
+            rig.diffuser.SetPropertyBlock(block,rig.index);
+        }
+        void ReleaseMercyEntry(Chunk c)
+        {
+            var rig=c.mercyEntry;if(rig==null)return;
+            if(rig.diffuser)rig.diffuser.SetPropertyBlock(null,rig.index);
+            if(rig.light)Destroy(rig.light.gameObject);
+            c.mercyEntry=null;
+        }
         void DressMedicalStores(Chunk c)
         {
             var h=c.parcel;var root=c.details=new GameObject("Medical stores wayfinding").transform;
@@ -201,7 +264,7 @@ namespace Greywood
                     // Wayfinding at actual openings, not additional doors or
                     // imaginary ambulance access. Keep all plaques wall-mounted.
                     var entry=h.Find(Fixture.Door);var rear=h.Find(Fixture.Window);
-                    if(entry!=null)ClinicalSign(c,root,"WALK-IN",entry.X-h.x-3.65f,1.94f,-h.d-.20f,1.85f,true,0x315b61);
+                    // The front walk-in text is now mounted directly on the original dedicated canopy sign field.
                     if(rear!=null)ClinicalSign(c,root,"WARD WINDOWS",h.w+.20f,1.94f,h.d-1.4f,2.2f,true,0x455b59,false,-90);
                 }
                 ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.40f,2.13f,h.Divider-h.z-.15f,2.75f,false,plaque);

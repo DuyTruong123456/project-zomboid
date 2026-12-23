@@ -1,0 +1,366 @@
+{
+  "asset": "MercyEntryCanopy",
+  "units": "metres",
+  "dims": [
+    5.563000202178955,
+    1.5905000567436218,
+    0.5721525512635708
+  ],
+  "minimum": [
+    -2.7815001010894775,
+    -0.7952499985694885,
+    3.725290298461914e-09
+  ],
+  "maximum": [
+    2.7815001010894775,
+    0.7952500581741333,
+    0.5721525549888611
+  ],
+  "triangles": 4980,
+  "triangle_budget": 6000,
+  "materials": [
+    "MedicalControl",
+    "MedicalExteriorPanel",
+    "MedicalPlastic",
+    "MedicalRoofSeam",
+    "MedicalRoofSurface",
+    "MedicalSteel",
+    "MedicalWallRail",
+    "MercyEntryDiffuser"
+  ],
+  "parts": [
+    {
+      "name": "Reinforced canopy deck",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Weathered folded roof membrane",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSurface"
+      ]
+    },
+    {
+      "name": "Standing seam",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.004",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.005",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.006",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.007",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.008",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Standing seam.009",
+      "triangles": 108,
+      "materials": [
+        "MedicalRoofSeam"
+      ]
+    },
+    {
+      "name": "Deep side teal fascia",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Side lower bright aluminum hem",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side weathered stripe",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Wall receiver plate",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Wall-supported canopy brace",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Deep side teal fascia.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Side lower bright aluminum hem.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Side weathered stripe.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Wall receiver plate.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Wall-supported canopy brace.001",
+      "triangles": 60,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Continuous structural fascia",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Front/back lower hem",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Raised drip edge",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Continuous structural fascia.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Front/back lower hem.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Raised drip edge.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Recessed forward wayfinding field",
+      "triangles": 108,
+      "materials": [
+        "MedicalExteriorPanel"
+      ]
+    },
+    {
+      "name": "Teal inset edge",
+      "triangles": 108,
+      "materials": [
+        "MedicalWallRail"
+      ]
+    },
+    {
+      "name": "Sign field end cap",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Sign field end cap.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel.003",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel.004",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel.005",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel.006",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Underside folded ceiling panel.007",
+      "triangles": 108,
+      "materials": [
+        "MedicalPlastic"
+      ]
+    },
+    {
+      "name": "Recessed ceiling luminaire blank enclosure",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Unlit luminaire diffuser",
+      "triangles": 108,
+      "materials": [
+        "MercyEntryDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed ceiling luminaire blank enclosure.001",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Unlit luminaire diffuser.001",
+      "triangles": 108,
+      "materials": [
+        "MercyEntryDiffuser"
+      ]
+    },
+    {
+      "name": "Recessed ceiling luminaire blank enclosure.002",
+      "triangles": 108,
+      "materials": [
+        "MedicalControl"
+      ]
+    },
+    {
+      "name": "Unlit luminaire diffuser.002",
+      "triangles": 108,
+      "materials": [
+        "MercyEntryDiffuser"
+      ]
+    },
+    {
+      "name": "Back edge wall flange",
+      "triangles": 108,
+      "materials": [
+        "MedicalSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "9dbf0ca211b377a4e25852cd37adb722942f981e37b96f67e4c43baa1b1a62c2",
+  "fbx_bytes": 106156
+}

@@ -325,6 +325,7 @@ namespace Greywood
                 case "MedicalExteriorBase":map="cracked_concrete_02";color=0x878c89;gloss=.08f;break;
                 case "MedicalWindowGlass":map=null;color=0x53737a;gloss=.69f;break;
                 case "MedicalWardStatus":map=null;color=0x303b3c;gloss=.41f;break;
+                case "MercyEntryDiffuser":map=null;color=0x4d615f;gloss=.34f;break;
                 case "MedicalSteel":map=null;color=0x9ba6ab;gloss=.48f;metal=.72f;break;
                 case "MedicalPlastic":map=null;color=0xc6c9be;gloss=.54f;break;
                 case "MedicalCeramic":map=null;color=0xd8dcd2;gloss=.68f;break;
@@ -537,7 +538,7 @@ namespace Greywood
             }
             if(cut || key=="FishFin" || key.StartsWith("Cloth_") || key.StartsWith("PH_pine") || key=="WoodlandPineFoliage")
                 mat.SetFloat("_Cull",(int)CullMode.Off);
-            if(glow!=Color.black||key=="MedicalWardStatus") { mat.SetColor("_EmissionColor",glow);mat.EnableKeyword("_EMISSION"); }
+            if(glow!=Color.black||key=="MedicalWardStatus"||key=="MercyEntryDiffuser") { mat.SetColor("_EmissionColor",glow);mat.EnableKeyword("_EMISSION"); }
             finishes[(key,variant)]=mat;
             if(RegionalRoadAppearance.IsVariant(variant)&&
                 (key=="worn_asphalt"||key=="concrete_pavement_02")&&streetCondition!=(StreetSurfaceCondition)(-1))
