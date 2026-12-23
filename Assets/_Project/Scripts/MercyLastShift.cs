@@ -1,0 +1,124 @@
+using System;
+namespace Greywood
+{
+    // Optional, local scenario. Actual actors, doors, alarms, supplies and
+    // settlement services remain the authoritative existing game state.
+    public sealed partial class Expedition
+    {
+        public const int LastShiftTracking=50;
+        public const string LastShiftRead="Read the last shift ledger",LastShiftEvacuate="Plan quiet evacuation",LastShiftWard="Plan local ward recovery",LastShiftManual="Manual pharmacy release";
+        public int lastShiftPlan,lastShiftReleasePath,lastShiftOutcome,lastShiftBase=-1;
+        public bool lastShiftDiscovered,lastShiftReservedKit;
+        public float lastShiftFiledAt;
+        [NonSerialized] bool lastShiftManualWorking;
+        public bool LastShiftDiscovered=>lastShiftDiscovered;
+        public bool LastShiftActive=>lastShiftDiscovered&&lastShiftOutcome==0;
+        public bool LastShiftManualWorking=>lastShiftManualWorking&&searching!=null;
+        public int LastShiftRow=>IrisReturnRow+(IrisReturnDiscovered?1:0);
+        Fitting LastShiftAdmissions=>ByKey(Parcel.Mercy)?.Find(Fixture.Note);
+        Resident LastShiftEmily=>camp.people.Find(p=>p.id==2);
+        public bool LastShiftNote(Fitting o)=>o!=null&&o.kind==Fixture.Note&&o.house?.id==Parcel.Mercy&&o==LastShiftAdmissions;
+        public bool LastShiftManualOffered(Fitting o)=>LastShiftActive&&staffPass&&o!=null&&o==ByKey(Parcel.WardFloor)?.Find(Fixture.Medicine)&&o.state.locked&&!o.state.removed&&!o.house.Power;
+        public string LastShiftLabel=>lastShiftOutcome switch{1=>"Emily evacuated to a settlement",2=>"Emily supports the Mercy ward",_=>lastShiftPlan==1?"Evacuation planned":lastShiftPlan==2?"Ward recovery planned":"Open"};
+        public string LastShiftObjective=>!LastShiftActive?LastShiftLabel:lastShiftPlan==0?"Choose a response at Mercy admissions":
+            LastShiftCanFile?"Record the shift with Emily":lastShiftPlan==1?"Escort Emily to a safe claimed settlement":"Recover the pharmacy and staff Mercy";
+        public string LastShiftInstruction=>lastShiftOutcome!=0?(lastShiftReservedKit?"One actual kit was transferred to the settlement reserve. The record preserves what happened, not a promise of future safety.":"Emily's actual settlement and the decision to keep supplies were recorded. You can return or relocate later."):
+            lastShiftPlan==0?"The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.":
+            lastShiftPlan==1?"Use the rear window or front entrance, help Emily with real supplies and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
+            "Read admissions, reach the upstairs pharmacy and choose powered release or an emergency manual release in darkness. Manage the alarm, secure the hospital and restore actual staffed medical production before recording the shift.";
+        public string LastShiftReleaseLabel=>lastShiftReleasePath==2?"Manual release used":lastShiftReleasePath==1?"Powered release used":"Pharmacy route not recorded";
+        bool LastShiftNear(Fitting o)=>o!=null&&o.house?.Level==level&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0&&Range(o.X,o.Z)<2&&!o.state.removed;
+        void ReadLastShift(Fitting o)
+        {
+            if(!LastShiftNote(o)||!LastShiftNear(o)||lastShiftDiscovered)return;
+            Act(o,"Inspect"); // preserve the existing staff pass, personal and field-lead hooks
+            lastShiftDiscovered=true;
+            LogEntry("Mercy last shift • Emily was sheltering near the rear ward");
+            Tell("Mercy last shift • choose evacuation or ward recovery");
+        }
+        void PlanLastShift(Fitting o,int plan)
+        {
+            if(!LastShiftActive||!LastShiftNote(o)||!LastShiftNear(o)||(plan!=1&&plan!=2))return;
+            lastShiftPlan=plan;Tell(LastShiftLabel);
+        }
+        void BeginLastShiftManual(Fitting o)
+        {
+            if(!LastShiftManualOffered(o)||!LastShiftNear(o)||HandsBusy)return;
+            if(bag.Count(Item.Parts)<1){Tell("Need one scrap for the manual release");return;}
+            lastShiftManualWorking=true;searching=o;period=remaining=4.5f;
+            // Local mechanical disturbance: no free quiet lock bypass.
+            Noise(o.X,o.Z,10,"knock");Tell("Working on the manual pharmacy release");
+        }
+        void CompleteLastShiftManual(Fitting o)
+        {
+            lastShiftManualWorking=false;
+            if(!LastShiftManualOffered(o)||!LastShiftNear(o)||damageFlash>0){Tell("Manual release interrupted");return;}
+            if(!bag.Take(Item.Parts)){Tell("Need one scrap for the manual release");return;}
+            o.state.locked=false;o.state.open=true;Changed(o);Refresh(true);
+            pharmacyOpened=true;lastShiftReleasePath=2;
+            // The same alarm circuit is armed. It is silent only as long as
+            // this real ward stays unpowered; restoring power can wake it.
+            ArmAlarm(Parcel.WardFloor);Noise(o.X,o.Z,12,"knock");
+            LogEntry("Mercy pharmacy manually released • alarm armed, power off");
+            Tell("Manual release complete • one scrap used");
+        }
+        void ObserveLastShiftPoweredRelease(){if(LastShiftActive&&lastShiftReleasePath==0)lastShiftReleasePath=1;}
+        int LastShiftReadyOutcome()
+        {
+            if(!LastShiftActive||HandsBusy||Combat||level!=0||driver!=0||boarding!=0||WalkingStairs)return 0;
+            var p=LastShiftEmily;var b=p==null?null:Base(p.homeId);
+            if(p==null||!p.joined||p.hp<=0||p.level!=0||p.team||p.escort||p.ride.Active||p.courier.Active||
+                b==null||!b.claimed||p.Gap(b.X,b.Z)>13||Range(p.x,p.z)>=2.6f||!Clear(X,Z,p.x,p.z))return 0;
+            if(b.id!=Parcel.Mercy)return 1;
+            return mercyClinicBatches>0&&MercyClinicBlocker.Length==0?2:0;
+        }
+        public bool LastShiftCanFile=>LastShiftReadyOutcome()!=0;
+        public string FileLastShift(bool reserve)
+        {
+            if(lastShiftOutcome!=0)return "Last shift already recorded";
+            int result=LastShiftReadyOutcome();if(result==0)return "Meet Emily safely at her actual settlement";
+            var b=Base(LastShiftEmily.homeId);
+            if(reserve)
+            {
+                // Copy both real stores before any debit; never duplicate loot,
+                // assume a different settlement, or eat the item on failure.
+                var dst=b==camp?locker:b.stores;var from=bag.Copy();var to=dst.Copy();
+                if(!from.Take(Item.Kit))return "Need a medical kit to reserve";
+                if(!to.Add(Item.Kit))return "Make room in the settlement locker";
+                bag.Apply(from);dst.Apply(to);
+            }
+            lastShiftOutcome=result;lastShiftBase=b.id;lastShiftReservedKit=reserve;lastShiftFiledAt=MealNow;
+            if(tracking==LastShiftTracking)tracking=0;
+            LogEntry(LastShiftLabel);
+            if(reserve)LogEntry("One medical kit placed in the real settlement reserve");
+            return reserve?"Last shift recorded • medical kit reserved":"Last shift recorded • supplies kept";
+        }
+        public bool TrackLastShift(){if(!LastShiftActive)return false;tracking=LastShiftTracking;pin=-1;ClearGuide();return true;}
+        public bool LastShiftDestination(out float x,out float z)
+        {
+            x=z=0;if(!LastShiftActive)return false;
+            var p=LastShiftEmily;var h=ByKey(Parcel.Mercy);var ward=ByKey(Parcel.WardFloor);
+            if(lastShiftPlan==0){var note=LastShiftAdmissions;x=note.X;z=note.Z;return true;}
+            if(lastShiftPlan==2&&(!pharmacyOpened||ward?.Power!=true||AlarmLive(AlarmAt(Parcel.WardFloor))))
+            {
+                var f=level==Parcel.WardFloor?(!pharmacyOpened?ward.Find(Fixture.Medicine):!ward.Power?ward.Find(Fixture.Panel):AlarmAt(Parcel.WardFloor)):h.Find(Fixture.Stairs);
+                if(f==null)return false;x=f.X;z=f.Z;return true;
+            }
+            if(level!=0){var f=ByKey(level)?.Find(Fixture.Stairs);if(f==null)return false;x=f.X;z=f.Z;return true;}
+            if(lastShiftPlan==2&&p?.joined==true&&p.homeId==Parcel.Mercy&&!LastShiftCanFile){x=h.x;z=h.z;return true;}
+            if(p==null||p.hp<=0)return false;
+            if(p.joined||p.escort){var b=Base(p.homeId);if(b==null)return false;x=b.GateX;z=b.GateZ;if(p.joined&&Range(p.x,p.z)<16){x=p.x;z=p.z;}return true;}
+            // Ledger gives authored rear-ward clue, not omniscient tracking.
+            x=p.seen?p.x:h.x-1.3f;z=p.seen?p.z:h.z+2.58f;return true;
+        }
+        void RestoreLastShift()
+        {
+            lastShiftManualWorking=false;
+            if(!lastShiftDiscovered||lastShiftPlan<0||lastShiftPlan>2||lastShiftReleasePath<0||lastShiftReleasePath>2||lastShiftOutcome<0||lastShiftOutcome>2||
+                lastShiftOutcome!=0&&(lastShiftBase<0||float.IsNaN(lastShiftFiledAt)||float.IsInfinity(lastShiftFiledAt)||lastShiftFiledAt<=0))
+            {lastShiftDiscovered=false;lastShiftPlan=lastShiftReleasePath=lastShiftOutcome=0;lastShiftBase=-1;lastShiftReservedKit=false;lastShiftFiledAt=0;}
+            if(lastShiftOutcome==0){lastShiftBase=-1;lastShiftReservedKit=false;lastShiftFiledAt=0;}
+            if(!LastShiftActive&&tracking==LastShiftTracking)tracking=0;
+        }
+    }
+}

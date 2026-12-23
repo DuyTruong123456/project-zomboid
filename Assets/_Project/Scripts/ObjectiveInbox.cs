@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace Greywood
 {
-    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow, MorganLunch, GardenDrought, ColdChain, NoaWild, EliGrid, CalderWeather, MorganReading, MaraField, IrisHandover, CalderRoad, NoaTrace, MorganGarden, EliBackup, MaraSupply, IrisReturn }
+    public enum ObjectiveInboxKind { Campaign, Personal, FieldLead, Storm, Courier, Pump, Community, Raid, Medical, Flight, Epilogue, Reading, ResponseEngine, PondSurvey, PrisonReview, RegentVigil, LinhGarden, IrisAudit, MarcusWatch, FortMission, HenReport, MaraWard, EliShift, MorganRefuge, IrisDispatch, NoaWaystation, CalderStation, InezRoute, AlderMap, NoaWinter, EliWeather, CalderMill, IrisExit, MaraFollow, MorganLunch, GardenDrought, ColdChain, NoaWild, EliGrid, CalderWeather, MorganReading, MaraField, IrisHandover, CalderRoad, NoaTrace, MorganGarden, EliBackup, MaraSupply, IrisReturn, LastShift }
     public enum ObjectiveInboxFilter { All, Story, Calls, Reports }
     public readonly struct ObjectiveInboxEntry
     {
@@ -20,7 +20,7 @@ namespace Greywood
         public static ObjectiveInboxFilter Category(ObjectiveInboxKind kind)=>kind switch
         {
             ObjectiveInboxKind.Campaign or ObjectiveInboxKind.Personal or ObjectiveInboxKind.Epilogue or ObjectiveInboxKind.MaraWard or ObjectiveInboxKind.EliShift or ObjectiveInboxKind.MorganRefuge or ObjectiveInboxKind.NoaWaystation or ObjectiveInboxKind.CalderStation or ObjectiveInboxKind.InezRoute or ObjectiveInboxKind.NoaWinter or ObjectiveInboxKind.EliWeather or ObjectiveInboxKind.NoaWild or ObjectiveInboxKind.EliGrid or ObjectiveInboxKind.CalderWeather or ObjectiveInboxKind.MorganReading or ObjectiveInboxKind.MaraField or ObjectiveInboxKind.IrisHandover or ObjectiveInboxKind.CalderRoad or ObjectiveInboxKind.NoaTrace or ObjectiveInboxKind.MorganGarden or ObjectiveInboxKind.EliBackup or ObjectiveInboxKind.MaraSupply or ObjectiveInboxKind.IrisReturn=>ObjectiveInboxFilter.Story,
-            ObjectiveInboxKind.Medical or ObjectiveInboxKind.Courier or ObjectiveInboxKind.Storm or ObjectiveInboxKind.Community or ObjectiveInboxKind.Pump or ObjectiveInboxKind.Raid or ObjectiveInboxKind.Flight or ObjectiveInboxKind.GardenDrought or ObjectiveInboxKind.ColdChain=>ObjectiveInboxFilter.Calls,
+            ObjectiveInboxKind.Medical or ObjectiveInboxKind.Courier or ObjectiveInboxKind.Storm or ObjectiveInboxKind.Community or ObjectiveInboxKind.Pump or ObjectiveInboxKind.Raid or ObjectiveInboxKind.Flight or ObjectiveInboxKind.GardenDrought or ObjectiveInboxKind.ColdChain or ObjectiveInboxKind.LastShift=>ObjectiveInboxFilter.Calls,
             _=>ObjectiveInboxFilter.Reports
         };
         public static int FilterCount(IReadOnlyList<ObjectiveInboxEntry> rows,ObjectiveInboxFilter filter)
@@ -116,6 +116,7 @@ namespace Greywood
             if(g.MaraWardActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MaraWard,"The living ward",g.MaraWardLabel,Tracked(Expedition.MaraWardTracking)));
             if(g.PersonalStoryActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Personal,g.PersonalStoryTitle,g.PersonalStoryStage==3?"RETURN":"Active",Tracked(Expedition.PersonalStoryTracking)));
+            if(g.LastShiftActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.LastShift,"Mercy: Last Shift",g.LastShiftCanFile?"RETURN":g.LastShiftLabel,Tracked(Expedition.LastShiftTracking),selection:g.LastShiftRow));
             int chapter=g.CampaignChapter;
             if(chapter>=0&&chapter<9)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Campaign,chapter<5?InitialChapter(chapter):Expedition.CampaignTitle(chapter),

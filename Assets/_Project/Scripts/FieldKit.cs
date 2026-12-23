@@ -240,7 +240,7 @@ namespace Greywood
             if(game.searching!=null)
             {
                 Panel(new Rect(w/2-171,490,342,58),ink);
-                Text(w/2-148,497,300,Tr("Searching")+" "+Tr(game.searching.Title),17);
+                Text(w/2-148,497,300,game.LastShiftManualWorking?Tr("Working on the manual pharmacy release"):Tr("Searching")+" "+Tr(game.searching.Title),17);
                 Panel(new Rect(w/2-150,535,300*(1-game.remaining/game.period),5),Tint(Gold));return;
             }
             if(!context)

@@ -41,7 +41,7 @@ namespace Greywood
         public IEnumerable<string> Actions(Expedition g)
         {
             var s=state;
-            if(g.Secured(this)){yield return "Release";yield break;}
+            if(g.Secured(this)){yield return "Release";if(g.LastShiftManualOffered(this))yield return Expedition.LastShiftManual;yield break;}
             if(kind==Fixture.Stairs)
             {
                 yield return house.id is Parcel.Graveyard or Parcel.TestBunker?"Descend":house.id is Parcel.Crypt or Parcel.CinderBunker?"Climb":house.above==null?"Descend":"Climb";
@@ -125,6 +125,10 @@ namespace Greywood
             if(g.TrainingNoteAvailable(this))yield return "Study training notes";
             if(g.NoaWinterCanPrepare(this))yield return Expedition.NoaWinterPrepareAction;
             yield return "Inspect";
+            if(g.LastShiftNote(this)){
+                if(!g.LastShiftDiscovered)yield return Expedition.LastShiftRead;
+                else if(g.LastShiftActive){yield return Expedition.LastShiftEvacuate;yield return Expedition.LastShiftWard;}
+            }
         }
     }
     public sealed partial class Expedition
@@ -192,7 +196,7 @@ namespace Greywood
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreRidgeRawReserve();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
-            RestorePondHydrology();RestoreWildlife();Refresh(true);RestoreFortPosition();ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestorePalisadeWeather();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestorePrisonReview();RestoreRegentVigil();RestoreLinhGarden();RestoreIrisAudit();RestoreMarcusWatch();RestoreFortMission();RestoreSkillPoints();RestoreRadioLure();RestoreBloodTraces();RestoreMudTracks();return true;
+            RestorePondHydrology();RestoreWildlife();Refresh(true);RestoreFortPosition();ReedwaterRestore();RestoreRailYard();RestoreTrader();RestoreFieldCamp();RestoreDistrictReserves();RestoreRegional();RestorePhysicalRaids();RestoreRecovery();RestoreProcessions();RestoreStoryMissions();RestoreLastShift();if(!RestorePersonalStory()||!RestorePumpBlackout())return false;RestoreCommunityAid();RestoreAutoRelief();RestoreRaidRecovery();RestorePalisadeWeather();RestoreFlightRelief();RestoreRecoveryEpilogue();RestoreReadingCorner();RestoreResponseEngine();RestorePondSurvey();RestorePrisonReview();RestoreRegentVigil();RestoreLinhGarden();RestoreIrisAudit();RestoreMarcusWatch();RestoreFortMission();RestoreSkillPoints();RestoreRadioLure();RestoreBloodTraces();RestoreMudTracks();return true;
         }
         void ApplyLegacySites()
         {
@@ -314,11 +318,12 @@ namespace Greywood
                 }
             }
             scareTime=Math.Max(0,scareTime-dt);
-            if(searching==null) return;
-            if(Range(searching.X,searching.Z)>2 || damageFlash>0 || health<=0) { searching=null;Tell("Search interrupted");return; }
+            if(searching==null){lastShiftManualWorking=false;return;}
+            if(Range(searching.X,searching.Z)>2 || damageFlash>0 || health<=0) { searching=null;lastShiftManualWorking=false;Tell("Search interrupted");return; }
             remaining-=dt;
             if(remaining>0) return;
             var obj=searching;searching=null;
+            if(lastShiftManualWorking){CompleteLastShiftManual(obj);return;}
             obj.state.searched=true;Changed(obj);IrisAuditObserve(obj);Tell(obj.state.stock>0?"Found "+Pack.Labels[(int)obj.loot]+" × "+obj.state.stock:"Empty");
             if(scares && health>=32 && !Combat && silence<=0 && !obj.state.spent && (obj.kind==Fixture.Wardrobe || obj.id%13==0))
             {
@@ -356,6 +361,10 @@ namespace Greywood
                 case "Climb":case "Descend":Climb(o);return;
                 case "Leave behind":Climb(o,true);return;
                 case "Release":ReleaseLock(o);return;
+                case LastShiftRead:ReadLastShift(o);return;
+                case LastShiftEvacuate:PlanLastShift(o,1);return;
+                case LastShiftWard:PlanLastShift(o,2);return;
+                case LastShiftManual:BeginLastShiftManual(o);return;
                 case "Isolate alarm":IsolateAlarm(o);return;
                 case "Test freight signal":TestRailSignal(o);return;
                 case EliTrialAction:Tell(RunEliBackupTrial(o));return;
@@ -379,7 +388,7 @@ namespace Greywood
                     if(!(Pack.Perishable((Item)s.item)?bag.AddPerishable((Item)s.item,s.mealDeadline):bag.Insert((Item)s.item,100-s.condition))){Tell("Pack full");return;}
                     changes.Remove(s);drops.Remove(o);s.removed=true;revision++;Refresh(true);return;
                 case "Search":
-                    period=remaining=SearchTime(o.kind)*SearchDurationMultiplier;searching=o;Noise(o.X,o.Z,o.kind is Fixture.Wardrobe or Fixture.Bookcase or Fixture.Box?9:6,"rustle");return;
+                    lastShiftManualWorking=false;period=remaining=SearchTime(o.kind)*SearchDurationMultiplier;searching=o;Noise(o.X,o.Z,o.kind is Fixture.Wardrobe or Fixture.Bookcase or Fixture.Box?9:6,"rustle");return;
                 case "Take":
                     var loot=o.kind==Fixture.Table?(Item)s.item:o.loot;
                     // Original sealed cache meals begin aging on first successful

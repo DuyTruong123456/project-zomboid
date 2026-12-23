@@ -82,7 +82,7 @@ namespace Greywood
             if(medical && !staffPass){Tell("Read the admissions note by the hospital entrance");return;}
             if(!o.house.Power){Tell("Restore power at the west breaker");return;}
             o.state.locked=false;o.state.open=true;Changed(o);Refresh(true);
-            if(medical){pharmacyOpened=true;ArmAlarm(Parcel.WardFloor);LogEntry("Mercy recovery • isolate the ward alarm, secure both floors, and claim the hospital. Build an aid station and generator to restore medical supply production.");}else coldOpened=true;
+            if(medical){pharmacyOpened=true;ObserveLastShiftPoweredRelease();ArmAlarm(Parcel.WardFloor);LogEntry("Mercy recovery • isolate the ward alarm, secure both floors, and claim the hospital. Build an aid station and generator to restore medical supply production.");}else coldOpened=true;
             string text=medical?"Pharmacy unlocked • security alarm":"Cold store open • reserve supplies inside";
             Noise(o.X,o.Z,medical?28:12,medical?"alarm":"interference");Tell(text);LogEntry(text);
         }

@@ -435,7 +435,9 @@ namespace Greywood
             if(game.EliBackupDiscovered)rows.Add((game.EliBackupActive&&game.tracking==Expedition.EliBackupTracking?"Tracked":game.EliBackupLabel,"Power when the line is quiet"));
             if(game.MaraSupplyDiscovered)rows.Add((game.MaraSupplyActive&&game.tracking==Expedition.MaraSupplyTracking?"Tracked":game.MaraSupplyLabel,"Medicine across the county"));
             if(game.IrisReturnDiscovered)rows.Add((game.IrisReturnActive&&game.tracking==Expedition.IrisReturnTracking?"Tracked":game.IrisReturnLabel,"Home after the road"));
+            if(game.LastShiftDiscovered)rows.Add((game.LastShiftActive&&game.tracking==Expedition.LastShiftTracking?"Tracked":game.LastShiftLabel,"Mercy: Last Shift"));
             DrawChronicleRows(x,rows);
+            if(game.LastShiftDiscovered&&chronicleChoice==game.LastShiftRow){LastShiftNotebook(x);return;}
             if(game.IrisReturnDiscovered&&chronicleChoice==game.IrisReturnRow){IrisReturnNotebook(x);return;}
             if(game.MaraSupplyDiscovered&&chronicleChoice==game.MaraSupplyRow){MaraSupplyNotebook(x);return;}
             if(game.EliBackupDiscovered&&chronicleChoice==game.EliBackupRow){EliBackupNotebook(x);return;}
@@ -607,6 +609,19 @@ namespace Greywood
             Text(x,580,405,Tr("Shared book • actual reading break"),15,Green,28);
             if(game.MorganReadingCanFile&&JournalFileButton(x,"File library memory"))game.Tell(game.FileMorganReading());
             if(game.MorganReadingActive&&!game.MorganReadingCanFile&&Button(x,653,198,"Track",game.tracking==Expedition.MorganReadingTracking,48,16))game.TrackMorganReading();
+        }
+        void LastShiftNotebook(float x)
+        {
+            Text(x,402,410,"Mercy: Last Shift",18,Gold,28);
+            Text(x,432,410,game.LastShiftObjective,17,Gold,35);
+            Text(x,470,405,game.LastShiftInstruction,16,Ivory,110);
+            Text(x,584,405,game.LastShiftReleaseLabel,15,Green,28);
+            if(game.LastShiftCanFile)
+            {
+                if(Button(x,653,198,"Keep supplies",false,48,15))game.Tell(game.FileLastShift(false));
+                if(Button(x+209,653,198,"Reserve a kit",true,48,15))game.Tell(game.FileLastShift(true));
+            }
+            else if(game.LastShiftActive&&Button(x,653,198,"Track",game.tracking==Expedition.LastShiftTracking,48,16))game.TrackLastShift();
         }
         void IrisReturnNotebook(float x)
         {
