@@ -76,8 +76,8 @@ namespace Greywood
             for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++)Put("Land",i*84,j*84,0).SetParent(terrainRoot,true);
             for(int i=-27;i<=27;i++)
             {
-                foreach(int lane in County.RoadsX){var tile=Put("Street",lane,9*i,0);tile.SetParent(terrainRoot,true);streets.Add(tile);}
-                foreach(int lane in County.RoadsZ){var tile=Put("Street",9*i,lane,.013f,90);tile.SetParent(terrainRoot,true);streets.Add(tile);}
+                foreach(int lane in County.RoadsX){var palette=RegionalRoadAppearance.At(true,lane,i);var tile=Put("Street",lane,9*i,0,variant:palette.Variant);tile.SetParent(terrainRoot,true);streets.Add(tile);}
+                foreach(int lane in County.RoadsZ){var palette=RegionalRoadAppearance.At(false,lane,i);var tile=Put("Street",9*i,lane,.013f,90,variant:palette.Variant);tile.SetParent(terrainRoot,true);streets.Add(tile);}
             }
             foreach(int cross in new[]{-7,0,9}) Put("Zebra",8,cross,0);
             foreach(int side in new[]{-1,1})

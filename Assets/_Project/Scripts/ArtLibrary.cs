@@ -460,6 +460,8 @@ namespace Greywood
                 else if(key=="Cloth_jeans"||key=="Cloth_boots")color=0x353942;
                 else if(key.StartsWith("Cloth_"))color=0x514451;
             }
+            if(RegionalRoadAppearance.IsVariant(variant)&&(key=="worn_asphalt"||key=="concrete_pavement_02"))
+                color=RegionalRoadAppearance.DryTint(variant,key=="worn_asphalt");
             Texture2D Load(string id)
             {
                 if(id==null) return null;
@@ -527,6 +529,9 @@ namespace Greywood
                 mat.SetFloat("_Cull",(int)CullMode.Off);
             if(glow!=Color.black) { mat.SetColor("_EmissionColor",glow);mat.EnableKeyword("_EMISSION"); }
             finishes[(key,variant)]=mat;
+            if(RegionalRoadAppearance.IsVariant(variant)&&
+                (key=="worn_asphalt"||key=="concrete_pavement_02")&&streetCondition!=(StreetSurfaceCondition)(-1))
+                ApplyStreetWeatherMaterial(mat,RegionalRoadAppearance.DryTint(variant,key=="worn_asphalt"),key=="worn_asphalt");
             return mat;
         }
         public bool HasModel(string id)
@@ -544,7 +549,16 @@ namespace Greywood
             foreach(var r in root.GetComponentsInChildren<Renderer>(true))
             {
                 var mats=r.sharedMaterials;
-                for(int j=0;j<mats.Length;j++) mats[j]=Surface(mats[j].name,variant);
+                for(int j=0;j<mats.Length;j++)
+                {
+                    string key=mats[j].name;
+                    // Only the two road-surface slots get bounded geography
+                    // variants. Preserve original stripe/chalk/drain/curb
+                    // materials and do not proliferate copies of them.
+                    int finish=id=="Street"&&RegionalRoadAppearance.IsVariant(variant)&&
+                        key!="worn_asphalt"&&key!="concrete_pavement_02"?0:variant;
+                    mats[j]=Surface(key,finish);
+                }
                 r.sharedMaterials=mats;
             }
             return root;
@@ -577,23 +591,30 @@ namespace Greywood
         }
         StreetSurfaceCondition streetCondition=(StreetSurfaceCondition)(-1);
         bool streetSubdued;
+        void ApplyStreetWeatherMaterial(Material mat,int baseline,bool asphalt)
+        {
+            Color dry=ColorOf(baseline);float shade=StreetWeatherAppearance.Shade(streetCondition,asphalt);
+            mat.SetColor("_BaseColor",new Color(dry.r*shade,dry.g*shade,dry.b*shade,dry.a));
+            mat.SetFloat("_Smoothness",StreetWeatherAppearance.Gloss(streetCondition,asphalt,streetSubdued));
+            mat.SetFloat("_BumpScale",StreetWeatherAppearance.Bump(streetCondition));
+        }
         public void StreetWeather(StreetSurfaceCondition condition,bool subdued)
         {
             ResidentialRoofWeather(condition,subdued);
             if(streetCondition==condition&&streetSubdued==subdued)return;
             streetCondition=condition;streetSubdued=subdued;
-            // Two shared texture/normal finishes already used by every actual
-            // Street model. No new meshes, renderer scans or surface instances.
-            void Apply(string key,int baseline,bool asphalt)
+            // Legacy base + a bounded 18 regional palettes, still two actual
+            // original shared texture/normal slots. No per-tile instances or
+            // per-frame renderer scans; update only on weather/quality change.
+            void Apply(int variant)
             {
-                if(!finishes.TryGetValue((key,0),out var mat))return;
-                Color dry=ColorOf(baseline);float shade=StreetWeatherAppearance.Shade(condition,asphalt);
-                mat.SetColor("_BaseColor",new Color(dry.r*shade,dry.g*shade,dry.b*shade,dry.a));
-                mat.SetFloat("_Smoothness",StreetWeatherAppearance.Gloss(condition,asphalt,subdued));
-                mat.SetFloat("_BumpScale",StreetWeatherAppearance.Bump(condition));
+                if(finishes.TryGetValue(("worn_asphalt",variant),out var asphalt))
+                    ApplyStreetWeatherMaterial(asphalt,RegionalRoadAppearance.DryTint(variant,true),true);
+                if(finishes.TryGetValue(("concrete_pavement_02",variant),out var pavement))
+                    ApplyStreetWeatherMaterial(pavement,RegionalRoadAppearance.DryTint(variant,false),false);
             }
-            Apply("worn_asphalt",0x939797,true);
-            Apply("concrete_pavement_02",0xb9b1a8,false);
+            Apply(0);
+            for(int i=0;i<RegionalRoadAppearance.VariantCount;i++)Apply(RegionalRoadAppearance.FirstVariant+i);
         }
         GroundFrost groundFrost=(GroundFrost)(-1);
         Texture groundDryMap;Color groundDryTint;

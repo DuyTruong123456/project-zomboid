@@ -5066,12 +5066,20 @@ namespace Greywood
                 var mats=System.Linq.Enumerable.SelectMany(terrainRoot.GetComponentsInChildren<Renderer>(true),r=>r.sharedMaterials);
                 var asphalt=System.Linq.Enumerable.First(mats,m=>m&&m.name=="worn_asphalt");var pavement=System.Linq.Enumerable.First(mats,m=>m&&m.name=="concrete_pavement_02");var stripe=System.Linq.Enumerable.First(mats,m=>m&&m.name=="Stripe");
                 var color=stripe.GetColor("_BaseColor");var asphaltMap=asphalt.mainTexture;
+                var roadSlots=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Distinct(
+                    System.Linq.Enumerable.SelectMany(streets,t=>System.Linq.Enumerable.SelectMany(t.GetComponentsInChildren<Renderer>(true),r=>r.sharedMaterials))));
+                var roadAsphalt=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(roadSlots,m=>m&&m.name=="worn_asphalt"));
+                var roadPavement=System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Where(roadSlots,m=>m&&m.name=="concrete_pavement_02"));
+                Require(roadAsphalt.Length>=7&&roadAsphalt.Length<=RegionalRoadAppearance.VariantCount+1&&roadPavement.Length==roadAsphalt.Length&&
+                    System.Linq.Enumerable.All(roadAsphalt,m=>m.mainTexture==asphaltMap&&m.GetTexture("_BumpMap")==asphalt.GetTexture("_BumpMap")&&Mathf.Abs(m.GetFloat("_Smoothness")-.55f)<.001f)&&
+                    System.Linq.Enumerable.All(roadPavement,m=>m.mainTexture==pavement.mainTexture&&m.GetTexture("_BumpMap")==pavement.GetTexture("_BumpMap")&&Mathf.Abs(m.GetFloat("_Smoothness")-.38f)<.001f),
+                    "actual bounded regional road slots preserve shared textures, normals and wet behavior");
                 Require(g.Raining&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.55f)<.001f&&Mathf.Abs(pavement.GetFloat("_Smoothness")-.38f)<.001f,"actual wet shared asphalt and pavement finishes");
                 yield return Capture("WetGreywoodStreet",.15f);
                 prefs.quietCamera=true;Present();Require(Mathf.Abs(asphalt.GetFloat("_Smoothness")-.43f)<.001f,"subdued wet gloss");prefs.quietCamera=false;
                 g.minutes=600;Present();Require(!g.Raining&&StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Damp&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.37f)<.001f,"actual residual damp");
                 yield return Capture("DampGreywoodStreet",.15f);
-                g.minutes=650;Present();Require(StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Dry&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.28f)<.001f&&stripe.GetColor("_BaseColor")==color&&asphalt.mainTexture==asphaltMap,"dry restored, marking and texture unchanged");
+                g.minutes=650;Present();Require(StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Dry&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.28f)<.001f&&stripe.GetColor("_BaseColor")==color&&asphalt.mainTexture==asphaltMap&&System.Linq.Enumerable.All(roadAsphalt,m=>Mathf.Abs(m.GetFloat("_Smoothness")-.28f)<.001f)&&System.Linq.Enumerable.All(roadPavement,m=>Mathf.Abs(m.GetFloat("_Smoothness")-.19f)<.001f),"dry restored across regional palette, marking and texture unchanged");
                 yield return Capture("DryGreywoodStreet",.15f);economy=oldEco;prefs.quietCamera=oldQuiet;
                 Debug.Log("Street weather smoke PASS: real Greywood shared asphalt/pavement rain, damp and dry visual materials, reduced motion and unchanged markings");inRun=false;RequestOrderlyExit();yield break;
             }
