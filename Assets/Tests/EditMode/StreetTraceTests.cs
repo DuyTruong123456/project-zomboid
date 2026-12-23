@@ -43,11 +43,27 @@ public sealed class StreetTraceTests
         Assert.AreEqual(StreetTracePlanner.EconomyCap,economy.Count);
         for(int i=0;i<economy.Count;i++)Assert.AreEqual(plan[i].id,economy[i].id);
     }
+    [Test] public void CountyFootprintsClearTheFullStreetAndOtherBuildings()
+    {
+        var county=County.Generate();
+        Assert.AreEqual(221,county.Count);
+        foreach(var h in county)
+        {
+            foreach(int x in County.RoadsX)
+                Assert.GreaterOrEqual(Math.Abs(x-h.x)-h.w,County.StreetHalfWidth-.01f,$"Parcel {h.id} intersects vertical street {x}");
+            foreach(int z in County.RoadsZ)
+                Assert.GreaterOrEqual(Math.Abs(z-h.z)-h.d,County.StreetHalfWidth-.01f,$"Parcel {h.id} intersects horizontal street {z}");
+            foreach(var other in county)
+                if(other.id>h.id)
+                    Assert.True(Math.Abs(h.x-other.x)>=h.w+other.w||Math.Abs(h.z-other.z)>=h.d+other.d,$"Parcels {h.id} and {other.id} overlap");
+        }
+    }
     [Test] public void CrossingBuildingAndPondExclusionsAndRevisitsAreDeterministic()
     {
         var county=County.Generate();
         int crossingLane=Array.IndexOf(County.RoadsX,-60);
         bool crossingRejected=false,buildingRejected=false,pondRejected=false;
+        var empty=new List<Parcel>();
         var ids=new HashSet<int>();
         foreach(bool vertical in new[]{true,false})
         for(int lane=0;lane<(vertical?County.RoadsX:County.RoadsZ).Length;lane++)
@@ -59,10 +75,18 @@ public sealed class StreetTraceTests
             if(vertical && lane==crossingLane && Math.Abs(p.z-30)<3)
             {Assert.False(StreetTracePlanner.Safe(p,county));crossingRejected=true;}
             if(Reedwater.InForest(p.x,p.z)){Assert.False(StreetTracePlanner.Safe(p,county));pondRejected=true;}
-            foreach(var h in county)if(h.Contains(p.x,p.z))
-            {Assert.False(StreetTracePlanner.Safe(p,county));buildingRejected=true;break;}
+            // Corrected setbacks mean no real building should occupy a road shoulder anymore.
+            foreach(var h in county)Assert.False(h.Contains(p.x,p.z),$"Parcel {h.id} overlaps street trace {p.id}");
+            // Exercise the production exclusion independently of the corrected layout:
+            // introduce a synthetic footprint over a trace that is otherwise valid.
+            if(!buildingRejected && StreetTracePlanner.Safe(p,empty))
+            {
+                var obstruction=new Parcel{id=9999,zone=1,plan=Plan.Cabin,x=p.x,z=p.z,w=2,d=2};
+                Assert.False(StreetTracePlanner.Safe(p,new List<Parcel>{obstruction}));
+                buildingRejected=true;
+            }
         }
-        // Real authored road tiles grazing the forest are rejected too.
+        // Crossings and forest remain real map fixtures; the synthetic footprint checks the building exclusion.
         Assert.True(crossingRejected);Assert.True(buildingRejected);Assert.True(pondRejected);
         var first=new List<StreetTrace>();var next=new List<StreetTrace>();
         StreetTracePlanner.Fill(first,county,-60,0,false);
