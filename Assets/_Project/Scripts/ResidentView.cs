@@ -640,6 +640,7 @@ namespace Greywood
                         Reach(i,palm,root.right*side*.72f+Vector3.up*.14f);
                     }
                 }
+                if(crawl && kind!=4 && !dead)BraceCrawl(ground);
                 if(!feedingPose&&(crawl || collapse>0 || lunge>0))
                 {
                     for(int i=0;i<2;i++)

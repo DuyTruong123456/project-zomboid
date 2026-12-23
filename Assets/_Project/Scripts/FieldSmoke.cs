@@ -7857,9 +7857,19 @@ namespace Greywood
                 var frame=new Texture2D(1120,700,TextureFormat.RGB24,false);
                 for(int k=0;k<110;k++)
                 {
-                    if(k==9)g.Attack(true,0,1,ZoneHit.Leg);
+                    if(k==9)
+                    {
+                        var rig=GameObject.Find("Infected "+target.id);
+                        var calf=System.Array.Find(rig.GetComponentsInChildren<Transform>(),t=>t.name=="calf_r");
+                        var foot=System.Array.Find(rig.GetComponentsInChildren<Transform>(),t=>t.name=="foot_r");
+                        var aimPoint=view.WorldToScreenPoint(Vector3.Lerp(calf.position,foot.position,.47f));
+                        Require(walkers[0].PickRegion(target,view,aimPoint,out var picked,out int side,out _) &&
+                            picked==ZoneHit.Leg && side==1,"projected right shin selection");
+                        g.Attack(true,0,1,picked,side,target);
+                    }
                     if(k==41)g.Attack(true,0,1,ZoneHit.Arm);
                     yield return new WaitForEndOfFrame();
+                    if(k>=10 && k<41)Require(walkers[0].Skull.y>=Footing(target.x,target.z).y+.115f,"live crawler head clears road frame "+k);
                     if(k==20)Require(target.hp>0 && target.crawler && target.missing==8 &&
                         walkers[0]?.Bodies==1 && walkers[0]?.Sections>=3,"live leg loss and detached section");
                     if(k==65)Require(target.hp<=0 && target.missing==10 &&

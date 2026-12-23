@@ -228,7 +228,8 @@ namespace Greywood
             {swingPending=false;attackTime=0;game.Tell("Strike interrupted");return;}
             if(attackTime>cycleLength-game.Melee.wind)return;
             swingPending=false;
-            game.Attack(false,attackDirection.x,attackDirection.z);
+            game.Attack(false,attackDirection.x,attackDirection.z,swingRegion,swingSide,swingTarget);
+            swingTarget=null;
             // The cooldown includes anticipation.
             game.weaponDelay=Mathf.Max(0,game.weaponDelay-game.Melee.wind);
         }
@@ -237,6 +238,9 @@ namespace Greywood
             if(swingPending || attackTime>0)return;
             if(game.StartReload())reloadTime=game.reloading;
         }
+        ZoneHit swingRegion;
+        int swingSide=-1;
+        Infected swingTarget;
         void Strike(bool gun,bool aim=false)
         {
             if(game.ForestBusy)game.CancelForestWork();
@@ -266,29 +270,27 @@ namespace Greywood
             }
             if(!aim && !aiming && attackDirection.sqrMagnitude>.001f)
             {x=attackDirection.x;z=attackDirection.z;}
-            if(gun)
+            ZoneHit region=ZoneHit.Torso;
+            int side=-1;
+            Infected target=null;
+            if(aim && Mouse.current!=null)
             {
-                ZoneHit region=ZoneHit.Torso;
-                if(aim && Mouse.current!=null)
+                var pointer=Mouse.current.position.ReadValue();
+                float best=1;
+                for(int i=0;i<game.enemies.Count && i<walkers.Count;i++)
                 {
-                    float best=100000;
-                    foreach(var e in game.enemies)
-                    {
-                        if(e.level!=game.level || e.hp<=0 || game.Range(e.x,e.z)>game.FireReach)continue;
-                        Vector2 sole=view.WorldToScreenPoint(Footing(e.x,e.z));
-                        Vector2 delta=Mouse.current.position.ReadValue()-sole;
-                        float pixels=Screen.height/(2*zoom);
-                        float score=delta.x*delta.x+Mathf.Pow(delta.y-pixels*.72f,2);
-                        if(score>=best || score>pixels*pixels*.81f)continue;
-                        best=score;
-                        region=delta.y>pixels*1.05f?ZoneHit.Head:delta.y<pixels*.46f?ZoneHit.Leg:Mathf.Abs(delta.x)>pixels*.17f?ZoneHit.Arm:ZoneHit.Torso;
-                        attackDirection=new Vector3(e.x-game.X,0,e.z-game.Z).normalized;
-                        x=attackDirection.x;z=attackDirection.z;
-                    }
+                    var e=game.enemies[i];
+                    if(walkers[i]==null || e.level!=game.level || e.hp<=0 || e.stair.InFlight ||
+                        e.zooAnimal!=0 || e.wildDeer || game.Range(e.x,e.z)>(gun?game.FireReach:game.Melee.reach))continue;
+                    if(!walkers[i].PickRegion(e,view,pointer,out var part,out var limb,out var score) ||
+                        score>=best || !game.VisualClear(game.X,game.Z,e.x,e.z))continue;
+                    best=score;target=e;region=part;side=limb;
+                    attackDirection=new Vector3(e.x-game.X,0,e.z-game.Z).normalized;
+                    x=attackDirection.x;z=attackDirection.z;
                 }
-                game.Attack(true,x,z,region);
             }
-            else swingPending=true;
+            if(gun)game.Attack(true,x,z,region,side,target);
+            else {swingPending=true;swingTarget=target;swingRegion=region;swingSide=side;}
             cycleLength=gun?game.FireCycle:game.Melee.wind/.475f;attackTime=cycleLength;gunTime=gun?.72f:0;
         }
         void Update()

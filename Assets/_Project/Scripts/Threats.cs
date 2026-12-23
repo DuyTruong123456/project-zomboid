@@ -110,7 +110,7 @@ namespace Greywood
             CrowNoise(x,z,radius);
             foreach(var e in enemies)HearCue(e,x,z,radius);
         }
-        public void Attack(bool gun,float aimX=0,float aimZ=0,ZoneHit zone=ZoneHit.Torso)
+        public void Attack(bool gun,float aimX=0,float aimZ=0,ZoneHit zone=ZoneHit.Torso,int aimedSide=-1,Infected aimedAt=null)
         {
             var weapon=Melee;
             if(health<=0 || weaponDelay>0 || grab>0 || pushTime>0 || (gun?Magazine<=0:Energy<weapon.cost))return;
@@ -141,7 +141,9 @@ namespace Greywood
                 nearest=r;victim=e;
             }
             if(victim==null)return;
-            if(victim.crawler && !gun)zone=ZoneHit.Head;
+            // A nearer actor may screen the selected limb while a swing is winding up.
+            if(aimedAt!=null && aimedAt!=victim){zone=ZoneHit.Torso;aimedSide=-1;}
+            if(victim.crawler && !gun && aimedSide<0)zone=ZoneHit.Head;
             else if(!gun && Primary==Item.Axe && zone==ZoneHit.Torso)zone=victim.hp<=58?ZoneHit.Head:ZoneHit.Arm;
             victim.zone=zone;
             bool finish=!gun && nearest<1.37f && victim.stagger>.48f && !victim.brute;
@@ -152,11 +154,14 @@ namespace Greywood
             victim.impulseX=(victim.x-X)*inv;victim.impulseZ=(victim.z-Z)*inv;
             if(victim.zooAnimal==0&&!victim.wildDeer)
                 RecordCombatImpact(victim.id,victim.level,victim.x,victim.z,victim.impulseX,victim.impulseZ,zone,gun?CombatImpactKind.Shot:CombatImpactKind.Melee);
-            if(victim.zooAnimal==0 && (gun || Primary==Item.Axe))
+            if(victim.zooAnimal==0 && !victim.wildDeer && (gun || Primary==Item.Axe))
             {
-                int side=victim.id&1;
-                if(zone==ZoneHit.Leg)victim.Sever((victim.missing&(4<<side))==0?4<<side:8>>side);
-                if(zone==ZoneHit.Arm)victim.Sever((victim.missing&(1<<side))==0?1<<side:2>>side);
+                int side=aimedSide is 0 or 1?aimedSide:victim.id&1;
+                // Never transfer a precise hit to the opposite limb.
+                if(aimedSide>=0 && zone is ZoneHit.Arm or ZoneHit.Leg)
+                    victim.Sever((zone==ZoneHit.Arm?1:4)<<side);
+                else if(zone==ZoneHit.Leg)victim.Sever((victim.missing&(4<<side))==0?4<<side:8>>side);
+                else if(zone==ZoneHit.Arm)victim.Sever((victim.missing&(1<<side))==0?1<<side:2>>side);
                 if(!gun && zone==ZoneHit.Head && victim.hp<=0)victim.Sever(16);
             }
             victim.stagger=gun?.45f:.21f+weapon.push*.55f;

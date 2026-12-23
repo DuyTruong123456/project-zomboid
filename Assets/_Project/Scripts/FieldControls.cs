@@ -168,7 +168,7 @@ namespace Greywood
             if(aiming)SetAim(point-ScreenPoint(view.WorldToScreenPoint(new Vector3(game.X,FloorHeight+.85f,game.Z))));
             if(mouse.leftButton.wasPressedThisFrame && point.y>159 && point.y<750 && !(point.x<225 && point.y<285) &&
                 !(point.x>w-192 && point.y<490) && !(Mathf.Abs(point.x-w/2)<230 && point.y>530))
-                Strike(game.FirearmDrawn,game.FirearmDrawn);
+                Strike(game.FirearmDrawn,game.FirearmDrawn || game.Primary==Item.Axe);
         }
     }
 }
