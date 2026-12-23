@@ -74,14 +74,15 @@ namespace Greywood
             block.SetColor("_EmissionColor",state==0?Color.black:state==1?new Color(.16f,.09f,.015f):new Color(.07f,.10f,.09f));
             p.wardStatus.SetPropertyBlock(block,p.wardStatusIndex);
         }
-        void ClinicalSign(Chunk c,Transform root,string title,float x,float atY,float z,float width,bool outside=false,int color=0x315b61,bool rearFacing=false)
+        void ClinicalSign(Chunk c,Transform root,string title,float x,float atY,float z,float width,bool outside=false,int color=0x315b61,bool rearFacing=false,float yaw=0)
         {
             if(string.IsNullOrEmpty(title))return;
             var plaque=Structure(root,new Vector3(x,atY,z),new Vector3(width,.34f,.08f),color);
             plaque.name="Clinical plaque / "+title;
             var label=new GameObject(title).AddComponent<TextMesh>();label.transform.SetParent(root,false);
-            label.transform.localPosition=new Vector3(x,atY,z+(rearFacing?.052f:-.052f));
-            if(rearFacing)label.transform.localRotation=Quaternion.Euler(0,180,0);
+            var orientation=Quaternion.Euler(0,rearFacing?180:yaw,0);
+            plaque.localRotation=orientation;label.transform.localRotation=orientation;
+            label.transform.localPosition=new Vector3(x,atY,z)+orientation*Vector3.back*.052f;
             label.anchor=TextAnchor.MiddleCenter;label.alignment=TextAlignment.Center;
             label.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");label.GetComponent<MeshRenderer>().sharedMaterial=label.font.material;
             label.fontSize=56;label.fontStyle=FontStyle.Bold;label.characterSize=Mathf.Min(.058f,width/(title.Length*4.9f));
@@ -200,8 +201,8 @@ namespace Greywood
                     // Wayfinding at actual openings, not additional doors or
                     // imaginary ambulance access. Keep all plaques wall-mounted.
                     var entry=h.Find(Fixture.Door);var rear=h.Find(Fixture.Window);
-                    if(entry!=null)ClinicalSign(c,root,"WALK-IN",entry.X-h.x+2.4f,1.94f,-h.d-.20f,2.6f,true,0x315b61);
-                    if(rear!=null)ClinicalSign(c,root,"WARD WINDOWS",rear.X-h.x+2.2f,1.94f,h.d+.20f,2.2f,true,0x455b59,true);
+                    if(entry!=null)ClinicalSign(c,root,"WALK-IN",entry.X-h.x-2.4f,1.94f,-h.d-.20f,2.6f,true,0x315b61);
+                    if(rear!=null)ClinicalSign(c,root,"WARD WINDOWS",h.w+.20f,1.94f,h.d-1.4f,2.2f,true,0x455b59,false,-90);
                 }
                 ClinicalSign(c,root,MedicalCampusAppearance.FrontLabel(h.id),-2.40f,2.13f,h.Divider-h.z-.15f,2.75f,false,plaque);
                 ClinicalSign(c,root,MedicalCampusAppearance.RearLabel(h.id),2.22f,2.13f,h.Divider-h.z-.15f,3.28f,false,plaque);

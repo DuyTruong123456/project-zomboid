@@ -92,7 +92,7 @@ namespace Greywood {
    Enter(g);
    var door=ground.Find(Fixture.Door);var window=ground.Find(Fixture.Window);
    foreach(var f in new[]{door,window}){
-    g.level=0;g.X=g.CameraX=f.X;g.Z=g.CameraZ=f.Z+(f==door?-2.1f:2.1f);g.Refresh(true);g.Travel(0);g.Plant();zoom=6.1f;Present();yield return null;
+    g.level=0;g.X=g.CameraX=f==door?f.X:ground.x+ground.w+1.6f;g.Z=g.CameraZ=f.Z+(f==door?-2.1f:.7f);g.Refresh(true);g.Travel(0);g.Plant();zoom=6.1f;g.noticeTime=0;Present();yield return null;
     Need(chunks[Parcel.Mercy].facade.Any(t=>t&&t.name==(f==door?"WALK-IN":"WARD WINDOWS")),"original route has dedicated plaque");
     yield return Shot(f==door?"MercyWalkInApproach":"MercyWardWindowsApproach");
    }
@@ -102,9 +102,12 @@ namespace Greywood {
    var prop=Find();
    Need(prop!=null&&prop.model.name=="MercyWardCabinet.0"&&prop.moving.name=="MercyWardCabinetDoor.0"&&prop.wardStatus&&prop.wardLabelLeft&&prop.wardLabelRight,"original secured fixture, unique asset, moving door and markers");
    Color Emission(Prop p){var b=new MaterialPropertyBlock();p.wardStatus.GetPropertyBlock(b,p.wardStatusIndex);return b.GetColor("_EmissionColor");}
-   Need(!ward.Power&&med.state.locked&&prop.wardStatusState==0&&Emission(prop)==Color.black&&prop.content==null,"unpowered locked visual, no phantom stock");
+   yield return Shot("MercyWardCabinetUnpowered");
+   var emission=Emission(prop);
+   Debug.Log("Ward art state power="+ward.Power+" locked="+med.state.locked+" state="+prop.wardStatusState+" emission="+emission+" content="+(bool)prop.content+" visible="+prop.model.gameObject.activeInHierarchy+" hidden="+prop.presentationHidden+" revealed="+g.Revealed(ward,med.X,med.Z)+" level="+g.level+" stock="+med.state.stock);
+   Need(!ward.Power&&med.state.locked&&prop.wardStatusState==0&&emission.maxColorComponent<.0001f&&prop.content==null&&prop.model.gameObject.activeInHierarchy&&!prop.presentationHidden,"unpowered locked visible, no phantom stock");
    Need(prop.model.GetComponentsInChildren<Collider>(true).Length==0&&prop.moving.GetComponentsInChildren<Collider>(true).Length==0&&med.Solid,"unchanged gameplay collision");
-   var closed=prop.moving.rotation;yield return Shot("MercyWardCabinetUnpowered");
+   var closed=prop.moving.rotation;
    At(panel);g.Act(panel,"Switch on");Need(ward.Power,"actual breaker restored");At(med);yield return null;prop=Find();
    Need(prop.wardStatusState==1&&Emission(prop).r>Emission(prop).g&&prop.content==null,"powered locked amber, finite stock still concealed");
    yield return Shot("MercyWardCabinetLocked");

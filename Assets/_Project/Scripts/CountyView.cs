@@ -557,6 +557,7 @@ namespace Greywood
                 }
                 p.wardLabelLeft=WardMedicineLabel(p.model,-1);
                 p.wardLabelRight=WardMedicineLabel(p.model,1);
+                UpdateWardMedicineStatus(p);
             }
             if(name=="ResidenceHamper")p.moving=Rent("ResidenceHamperLid",Vector3.zero,0,1,ResidentialIdentity.FurnitureVariant(o));
             if(name=="ResidenceClock")
