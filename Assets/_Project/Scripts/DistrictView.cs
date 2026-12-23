@@ -104,7 +104,7 @@ namespace Greywood
                 if(i%2==0)
                 {
                     float yaw=Rand(0,360),size=Rand(2.4f,5.8f);
-                    if(SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(2,.57f*size)))foliage.Add(Put("pine_sapling_small",x,z,-.18f,yaw,size));
+                    if(RegionalVegetation.KeepPine(x,z,i)&&SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(2,.57f*size)))foliage.Add(Put("pine_sapling_small",x,z,-.18f,yaw,size));
                 }
             }
             BuildReedwater();
@@ -117,7 +117,7 @@ namespace Greywood
                     if(i%2==0 && Mathf.Abs(x-8)>4 && Mathf.Abs(z)<26)
                     {
                         float yaw=Rand(0,360),size=Rand(2.5f,5.7f);
-                        if(SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(2,.57f*size)))foliage.Add(Put("pine_sapling_small",x,z,-.2f,yaw,size));
+                        if(RegionalVegetation.KeepPine(x,z,1000+i)&&SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(2,.57f*size)))foliage.Add(Put("pine_sapling_small",x,z,-.2f,yaw,size));
                     }
                     continue;
                 }
@@ -128,7 +128,7 @@ namespace Greywood
                 if(i%9==0 && Mathf.Abs(z)>5 && Mathf.Abs(x)>5)
                 {
                     float yaw=Rand(0,360),size=Rand(1.45f,2.45f);
-                    if(SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(1.15f,size*.57f)))foliage.Add(Put("pine_sapling_small",x,z,-.15f,yaw,size));
+                    if(RegionalVegetation.KeepPine(x,z,2000+i)&&SceneryClearance.BuildingFree(game.parcels,x,z,Mathf.Max(1.15f,size*.57f)))foliage.Add(Put("pine_sapling_small",x,z,-.15f,yaw,size));
                 }
             }
         }
