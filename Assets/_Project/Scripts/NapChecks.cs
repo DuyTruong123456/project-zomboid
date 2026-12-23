@@ -42,9 +42,39 @@ namespace Greywood
             Need(g.RestoreCounty()&&g.ByKey(Parcel.MilitaryAidStore).Find(Fixture.Bed).state.padded,"existing fixture change restored exactly");
             Console.WriteLine("Fort relief cot padding: one actual cloth, eight safe minutes, visible-state save, no duplicate, real improved rest and original health economy passed");
         }
+        static void BabyRest()
+        {
+            var home=Shelter();home.minutes=240;
+            var nearby=new Infected(60000,-2.6f,2.4f);
+            home.enemies.Add(nearby);float start=home.MealNow;
+            Need(home.TakeNap().StartsWith("Secure")&&home.MealNow==start,"ordinary nearby infected still prevent a nap");
+            home.Sleep();
+            Need(!home.rested&&home.MealNow==start&&home.boards==2,"ordinary nearby infected still prevent sleeping");
+            home.difficulty=Expedition.BabyDifficulty;home.MaintainBabyNeeds();
+            Need(home.TakeNap()=="One-hour nap complete"&&Math.Abs(home.MealNow-start-60)<.01f&&home.hunger==0&&home.thirst==0,
+                "real stationary Baby infected do not prevent a safe timed nap");
+            home.Sleep();
+            Need(home.rested&&home.boards==2&&home.hunger==0&&home.thirst==0&&
+                home.enemies.Count==1&&nearby.x==-2.6f&&nearby.z==2.4f&&home.notice=="Dawn · The barricade is intact",
+                "real Baby dawn advances tutorial without phantom claw damage or attacker");
+            var g=Shelter();var h=g.ByKey(19);var bed=h.Find(Fixture.Bed);
+            h.Find(Fixture.Door).state.boarded=true;h.Find(Fixture.Window).state.boarded=true;
+            Need(Stand(g,bed),"ordinary safe bed with real nearby actor");
+            var e=new Infected(60001,bed.X,bed.Z){level=h.Level};g.enemies.Add(e);start=g.MealNow;
+            Need(g.TakeNap(bed).StartsWith("Secure"),"ordinary bedroom infected still block nap");
+            g.Act(bed,"Sleep");Need(g.MealNow==start,"ordinary bedroom infected still block full sleep");
+            g.difficulty=Expedition.BabyDifficulty;g.MaintainBabyNeeds();g.fatigue=65;
+            Need(g.TakeNap(bed)=="One-hour nap complete"&&Math.Abs(g.MealNow-start-60)<.01f,"real ordinary bed allows Baby nap");
+            start=g.MealNow;g.Act(bed,"Sleep");
+            Need(Math.Abs(g.MealNow-start-240)<.01f&&g.hunger==0&&g.thirst==0&&e.hp>0&&e.x==bed.X&&e.z==bed.Z,
+                "real Baby bedroom sleep advances normal four hours, passive actor unchanged");
+            h.Find(Fixture.Door).state.boarded=false;h.Find(Fixture.Door).state.open=true;start=g.MealNow;
+            g.fatigue=65;Need(g.TakeNap(bed).StartsWith("Secure")&&g.MealNow==start,"Baby still requires safe secure bed");
+            Console.WriteLine("Baby rest: actual ordinary and tutorial beds, stationary infected, no phantom dawn damage, no need loss, genuine hazards preserved.");
+        }
         public static void Run()
         {
-            FortPadding();
+            FortPadding();BabyRest();
             var dry=Shelter();var wet=Shelter(true);
             float before=dry.MealNow;
             Need(dry.TakeNap()=="One-hour nap complete"&&Math.Abs(dry.MealNow-before-60)<.01f,"actual one-hour safe nap");

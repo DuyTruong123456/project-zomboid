@@ -107,11 +107,11 @@ namespace Greywood
         bool NapPlace(Fitting f)
         {
             if(health<=0||driver!=0||boarding!=0||WalkingStairs||climb>0||grab>0||searching!=null||ForestBusy||Combat||bleeding>0)return false;
-            if(f==null)return AtBed&&!Open&&boards>0&&!enemies.Exists(e=>e.hp>0&&e.level==0&&!e.zooHealthy&&!e.wildDeer&&HomeDistance(e)<4);
+            if(f==null)return AtBed&&!Open&&boards>0&&!enemies.Exists(e=>e.hp>0&&!BabyPassive(e)&&e.level==0&&!e.zooHealthy&&!e.wildDeer&&HomeDistance(e)<4);
             var h=f.house;
             if(h==null||ByKey(h.id)!=h||!h.items.Contains(f)||f.state.removed||f.kind is not (Fixture.Bed or Fixture.Sofa)||
                level!=h.Level||inside!=h||Range(f.X,f.Z)>1.95f||!h.Sight(X,Z,f.X,f.Z)||!(h.below??h).Safe)return false;
-            return !enemies.Exists(e=>e.hp>0&&e.level==level&&!e.zooHealthy&&!e.wildDeer&&h.Contains(e.x,e.z));
+            return !enemies.Exists(e=>e.hp>0&&!BabyPassive(e)&&e.level==level&&!e.zooHealthy&&!e.wildDeer&&h.Contains(e.x,e.z));
         }
         static float HomeDistance(Infected e)=>Math.Max(Math.Abs(e.x),Math.Abs(e.z));
         public const string PadReliefCotAction="Pad relief cot (cloth)";
@@ -133,7 +133,7 @@ namespace Greywood
         {
             if(!NapPlace(f))return "Secure a reachable bed and clear threats before napping";
             if(fatigue<20)return "Not tired enough to nap";
-            if(hunger+pressure*hungerPerHour>=95||thirst+pressure*thirstPerHour>=95)return "Eat and drink before napping";
+            if(!BabyMode&&(hunger+pressure*hungerPerHour>=95||thirst+pressure*thirstPerHour>=95))return "Eat and drink before napping";
             float relief=NapBaseRelief(f);
             if(wetness>=50||chill>=50)relief*=.65f;
             AdvanceStressRest(60);

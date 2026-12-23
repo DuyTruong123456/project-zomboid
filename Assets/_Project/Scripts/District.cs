@@ -146,13 +146,17 @@ namespace Greywood
         }
         public void Sleep()
         {
-            if(!AtBed || Open || boards==0 || bleeding>0 || Combat || enemies.Exists(e=>e.hp>0 && Math.Abs(e.x)<4 && Math.Abs(e.z)<4))
+            if(!AtBed || Open || boards==0 || bleeding>0 || Combat || enemies.Exists(e=>e.hp>0 && !BabyPassive(e) && Math.Abs(e.x)<4 && Math.Abs(e.z)<4))
             { Tell("Close and board the door. Treat wounds and lose pursuers."); return; }
             float hours=(minutes<360?360:1800)-minutes;
-            if(hours<=0 || hunger+pressure*hours*hungerPerHour/60>=100 || thirst+pressure*hours*thirstPerHour/60>=100)
+            if(hours<=0 || !BabyMode&&(hunger+pressure*hours*hungerPerHour/60>=100 || thirst+pressure*hours*thirstPerHour/60>=100))
             { Tell("Eat and drink before sleeping"); return; }
             FullSleep(hours,true); health=Math.Min(100,health+22);
-            boards--; rested=true; Sound?.Invoke("knock",4,0);
+            rested=true;
+            // Passive Baby infected cannot cause a fictitious overnight
+            // claw attack, barricade loss or extra tutorial attacker.
+            if(BabyMode){MaintainBabyNeeds();Tell("Dawn · The barricade is intact");return;}
+            boards--; Sound?.Invoke("knock",4,0);
             if(enemies.Count<35) enemies.Add(new Infected(300+day,8,-6));
             Tell("Dawn · Fresh claw marks on the barricade");
         }

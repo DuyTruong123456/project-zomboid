@@ -446,7 +446,7 @@ namespace Greywood
                 case PadReliefCotAction:Tell(PadReliefCot(o));return;
                 case "Sleep":
                     if(o.kind==Fixture.Sofa && h==shelter){Sleep();return;}
-                    if(!(h.below??h).Safe || Combat || bleeding>0 || enemies.Exists(e=>e.hp>0 && e.level==level && h.Contains(e.x,e.z))){Tell("Board door and window. Clear threats and bleeding");return;}
+                    if(!(h.below??h).Safe || Combat || bleeding>0 || enemies.Exists(e=>e.hp>0 && !BabyPassive(e) && e.level==level && h.Contains(e.x,e.z))){Tell("Board door and window. Clear threats and bleeding");return;}
                     FullSleep(240,o.kind==Fixture.Sofa,o);Tell(lastSleepQuality==1?"Rested four hours":"Rested, but sleep was uncomfortable");break;
                 case "Craft spear":
                     if(bag.Count(Item.Wood)<1 || bag.Count(Item.Parts)<1 || !bag.Add(Item.Spear)){Need("plank, scrap and room");return;}

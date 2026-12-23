@@ -2356,7 +2356,15 @@ namespace Greywood
                 Require(actualCot.state.padded&&cotGame.bag.Count(Item.Cloth)==0&&cotProp.cotPadding&&cotProp.cotPadding.parent==cotProp.model&&
                     cotProp.cotPadding.GetComponentsInChildren<Collider>(true).Length==0&&Expedition.NapBaseRelief(actualCot)==32,"actual visible pad attached, finite cost, no collision");
                 yield return Capture("ReliefCotAfterPadding",.12f);
-                NapChecks.Run();Debug.Log("Nap smoke PASS: actual starter UI, original dawn behavior preserved, actual ordinary secured bed, bilingual and finite fatigue/metabolism");inRun=false;RequestOrderlyExit();yield break;
+                var babyRest=NapChecks.Shelter();babyRest.difficulty=Expedition.BabyDifficulty;babyRest.MaintainBabyNeeds();babyRest.minutes=240;
+                var passiveRestActor=new Infected(60002,-2.6f,2.4f);babyRest.enemies.Add(passiveRestActor);
+                Enter(babyRest);Present();yield return null;int babyBoards=babyRest.boards;
+                babyRest.Sleep();Present();yield return null;
+                Require(babyRest.rested&&babyRest.boards==babyBoards&&babyRest.hunger==0&&babyRest.thirst==0&&
+                    babyRest.enemies.Contains(passiveRestActor)&&Mathf.Abs(passiveRestActor.x+2.6f)<.001f&&Mathf.Abs(passiveRestActor.z-2.4f)<.001f,
+                    "actual Baby dawn remains safe with stationary infected and no imaginary barricade damage");
+                prefs.vi=true;yield return Capture("BabyActualIntactBarricadeDawnVI",.12f);prefs.vi=old;
+                NapChecks.Run();Debug.Log("Nap smoke PASS: actual starter UI, original normal dawn behavior preserved, actual ordinary secured bed, Baby stationary rest, bilingual and finite fatigue/metabolism");inRun=false;RequestOrderlyExit();yield break;
             }
             if(eliBackupShiftSmoke)
             {

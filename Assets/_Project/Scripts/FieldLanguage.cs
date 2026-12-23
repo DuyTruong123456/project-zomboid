@@ -245,6 +245,7 @@ namespace Greywood
             ["DUSK"]="HOÀNG HÔN",
             ["Damage, hunger and thirst"]="Sát thương, đói và khát",
             ["Dawn · Fresh claw marks on the barricade"]="Bình minh · Vết cào mới trên ván chắn",
+            ["Dawn · The barricade is intact"]="Bình minh · Ván chắn vẫn nguyên vẹn",
             ["Day"]="Ngày",
             ["Daypack"]="Ba lô nhỏ",
             ["Dead zone"]="Vùng chết",
