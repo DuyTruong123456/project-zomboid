@@ -1,0 +1,8 @@
+World geography: 14,641 full-map samples, bounded continuous fields, actual landmarks, compatible/invalid profiles, critical injection, 222 stable footprints, pine zoning and preserved 75 authored trees passed.
+91 Ridge water tower: 54 bounded render-only structure parts, 31 existing fittings, 2 preserved passages, actual service/rear finishes + existing entry passed.
+Regional facilities: distinct tower architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.
+Shelter to outer doorsteps 220/220
+4400 doorstep visits with open/close in 555.77 ms, 56 infected, 220 deltas
+Two identical tools retained separate wear
+County interior interaction approaches 5660/5660
+221 parcels, 36 upper floors, 634 upstairs objects

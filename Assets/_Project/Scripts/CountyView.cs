@@ -34,9 +34,9 @@ namespace Greywood
             public bool? clinicalPower;
             public readonly List<ClinicalLampRig> clinicalLamps=new();
             public bool detailed;
-            public Transform tiles,details,grounds,deck,stairDetails,residenceInterior;
+            public Transform tiles,details,grounds,deck,stairDetails,residenceInterior,regionalArchitecture;
             public readonly List<Mesh> residenceFloorMeshes=new();
-            public Mesh tileOpening;
+            public Mesh tileOpening,regionalCylinder;
             public DecayDecor decay;
             public List<ResidentialFloorRig> residentialFloor;
             public FacadeSignRig facadeSign;
@@ -154,6 +154,8 @@ namespace Greywood
             }
             if(c.grounds)Destroy(c.grounds.gameObject);
             if(c.stairDetails)Destroy(c.stairDetails.gameObject);
+            if(c.regionalArchitecture)Destroy(c.regionalArchitecture.gameObject);
+            if(c.regionalCylinder)Destroy(c.regionalCylinder);
             if(c.tileOpening)Destroy(c.tileOpening);
             if(c.details)Destroy(c.details.gameObject);else if(c.tiles)Destroy(c.tiles.gameObject);
             foreach(var t in c.models) Return(t);
@@ -226,10 +228,11 @@ namespace Greywood
             if(detailed && (h.LocalExpansion || h.id is Parcel.AirportCargo or Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             DressResidentialIdentity(c,stairwell);
-            bool parapet=!aircraft&&!fort&&(firehouse||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
+            bool regionalStructure=RegionalFacilityArchitecture.Supports(h);
+            bool parapet=!aircraft&&!fort&&(firehouse||regionalStructure||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
             float cornice=h.above==null || h.above.Elevation<0?2.84f:5.64f;
-            c.roof=aircraft?Add("AirportCabinRoof",h.x,h.z,cornice-.12f):fort?Add("FortPrefabRoof",h.x,h.z,cornice-.12f):(medical||police||firehouse||cinema||airterminal||school||mall)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
-            if(parapet)
+            c.roof=aircraft?Add("AirportCabinRoof",h.x,h.z,cornice-.12f):fort?Add("FortPrefabRoof",h.x,h.z,cornice-.12f):(medical||police||firehouse||cinema||airterminal||school||mall||regionalStructure)?Add("MedicalRoof",h.x,h.z,cornice-.12f):parapet?Add("Foundation",h.x,h.z,cornice,0,1,1):Add("Roof",h.x,h.z,h.above==null?0:2.8f,0,1,v);
+            if(parapet&&!regionalStructure)
             {
                 foreach(int sign in new[]{-1,1})
                 {
@@ -343,6 +346,7 @@ namespace Greywood
                 c.roof.localScale=new Vector3((cross?h.d:h.w)/4,pitch,(cross?h.w:h.d)/4);
             }
             DressResidentialRoof(c);
+            if(regionalStructure)DressRegionalFacility(c);
             foreach(var b in h.walls)
             {
                 bool perimeter=Mathf.Abs(b.x-h.x)>h.w-.05f||Mathf.Abs(b.z-h.z)>h.d-.05f;
@@ -408,7 +412,7 @@ namespace Greywood
             if(h.plan<=Plan.Flat)
             {
                 for(int j=0;j<3;j++)Add("Fence",h.x-h.w-1,h.z+3*j-3,0,90);
-                c.indoor.Add(Add("Carpet",h.x+1.82f,h.z-1.89f,.055f,0,.69f));
+                if(!regionalStructure)c.indoor.Add(Add("Carpet",h.x+1.82f,h.z-1.89f,.055f,0,.69f));
                 for(int j=0;j<5;j++)Add("fern_02",h.x-h.w-.52f,h.z+j-2,-.09f,j*47,1.6f);
             }
             if(h.Parking) Add("covered_car",h.x+h.w+1.68f,h.z-1,-.08f,h.id%2==0?4:176,.94f);
