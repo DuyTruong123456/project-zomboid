@@ -5158,7 +5158,7 @@ namespace Greywood
                     if(h.id==RegionalFacilityArchitecture.MarketWarehouse)
                     {
                         var fitted=c.props.FindAll(p=>RegionalFacilityArchitecture.WarehouseModel(p.o)!=null);
-                        Require(fitted.Count==3&&fitted.TrueForAll(p=>p.model.name==RegionalFacilityArchitecture.WarehouseModel(p.o)+".0"&&p.model.GetComponentsInChildren<Collider>(true).Length==0),"three fitted original warehouse FBX on real fixture identities");
+                        Require(fitted.Count==3&&fitted.TrueForAll(p=>p.model.name==RegionalFacilityArchitecture.WarehouseModel(p.o)+".0"&&p.model.GetComponentsInChildren<Collider>(true).Length==0),"three fitted original warehouse FBX on real fixture identities: "+string.Join(", ",fitted.ConvertAll(p=>p.o.id+":"+p.model.name+"/"+p.model.GetComponentsInChildren<Collider>(true).Length)));
                         var rack=fitted.Find(p=>RegionalFacilityArchitecture.WarehouseRack(p.o));int stock=rack.o.state.stock;
                         Require(stock==3&&rack.o.loot==Item.Journal&&rack.o.Title=="Receiving stock rack","finite original receiving ledger stock");
                         Stand(h,rack.o.X,rack.o.Z-1.05f);g.Act(rack.o,"Open");Require(rack.o.state.open,"real receiving shelf opens");

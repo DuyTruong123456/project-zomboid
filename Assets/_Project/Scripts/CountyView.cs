@@ -528,7 +528,7 @@ namespace Greywood
                 MedicalCampusAppearance.TheatreCase(o)?"medical_box":Model(o.kind);
             name=RegionalFacilityArchitecture.WarehouseModel(o)??ResidentialIdentity.FurnitureModel(o,name);
             int trunk=ResidentialIdentity.Trunk(o);
-            int finish=ResidentialIdentity.FurnitureVariant(o);
+            int finish=RegionalFacilityArchitecture.WarehouseModel(o)!=null?0:ResidentialIdentity.FurnitureVariant(o);
             if(finish!=0 && name is "Chest" or "Couch")finish=100+ResidentialIdentity.Mix(o.id,9,6);
             if(trunk!=0){name="CountyTrunk";finish=trunk;}
             var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw,1,finish)};
