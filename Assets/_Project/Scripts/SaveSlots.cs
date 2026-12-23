@@ -70,30 +70,6 @@ namespace Greywood
             }
             catch(Exception ex) { Debug.LogWarning(ex.Message); return false; }
         }
-        // Fixture changes are relative to their authored base, but people,
-        // loose items and settlement installations use absolute coordinates.
-        static void MoveLegacyInteriors(Expedition g)
-        {
-            void Move(ref float x,ref float z,int floor)
-            {
-                foreach(var h in g.parcels)
-                {
-                    if(floor!=0 && h.above?.id!=floor)continue;
-                    var (dx,dz)=County.Setback(h.id);
-                    if((dx==0&&dz==0)||!h.Contains(x+dx,z+dz))continue;
-                    x+=dx;z+=dz;return;
-                }
-            }
-            Move(ref g.X,ref g.Z,g.level);
-            foreach(var e in g.enemies)Move(ref e.x,ref e.z,e.level);
-            foreach(var p in g.camp.people)Move(ref p.x,ref p.z,p.level);
-            foreach(var c in g.changes)if(c.id>=100000)Move(ref c.x,ref c.z,c.level);
-            foreach(var b in g.outposts)
-            {
-                var (dx,dz)=County.Setback(b.id);
-                foreach(var site in b.sites)if(site.placed){site.worldX+=dx;site.worldZ+=dz;}
-            }
-        }
         public static Expedition Read(string path)
         {
             try
@@ -104,11 +80,12 @@ namespace Greywood
                     !record.data.Contains("\"collected\"") || !record.data.Contains("\"enemies\"")) return null;
                 var g=new Expedition();
                 JsonUtility.FromJsonOverwrite(record.data,g);
-                if(!record.streetSetbacks)MoveLegacyInteriors(g);
                 if(g.entries==null || !Expedition.ValidDifficulty(g.difficulty) || !(g.pressure>=.6f && g.pressure<=1.8f) || g.pistolWear<0 || g.pistolWear>100)return null;
+                var migration=record.streetSetbacks?null:StreetSetbackMigration.BeforeRestore(g);
                 if(!(g.health>0 && g.health<=100 && Math.Abs(g.X)<=County.Edge && Math.Abs(g.Z)<=County.Edge &&
                     g.minutes>=0 && g.minutes<1440 && g.day>0 && g.bag.Valid() && g.locker.Valid()) ||
                     g.collected.Length<6 || g.collected.Length>Site.All.Length || g.enemies.Count>512 || !g.RestoreCounty()) return null;
+                if(migration!=null&&!g.RecoverStreetSetbackCollisions(migration))return null;
                 if(g.collected.Length<Site.All.Length) Array.Resize(ref g.collected,Site.All.Length);
                 for(int i=0;i<g.collected.Length;i++)
                     if(g.collected[i]<0 || g.collected[i]>Site.All[i].loot.Length) return null;
