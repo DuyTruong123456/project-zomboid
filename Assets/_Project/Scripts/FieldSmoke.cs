@@ -5496,6 +5496,14 @@ namespace Greywood
             if(journalLayoutSmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Journal layout smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
+                Require(MinimapContains(60,0,63)&&!MinimapContains(60,60,63)&&Mathf.Abs(MinimapChord(0,59)-59)<.001f&&MinimapChord(61,59)==0,
+                    "circular map clips corners and actual roads to radius");
+                var mapRun=new Expedition{scares=false,silence=999,minutes=740};mapRun.enemies.Clear();
+                mapRun.X=mapRun.CameraX=8;mapRun.Z=mapRun.CameraZ=30;mapRun.Refresh(true);mapRun.Travel(0);mapRun.Plant();mapRun.enemies.Clear();
+                Enter(mapRun);Show(ScreenMode.Play);zoom=6.8f;Present();yield return Capture("CircularMinimapOutdoor",.12f);
+                var mapHouse=mapRun.ByKey(21);var mapBed=mapHouse.Find(Fixture.Bed);
+                Require(NapChecks.Stand(mapRun,mapBed)&&mapRun.inside==mapHouse,"actual ordinary indoor map scene");
+                Present();yield return Capture("CircularMinimapIndoor",.12f);
                 var g=new Expedition{Kit=true,Done=true,rested=true,transmitted=true,pump=true,scares=false,silence=999};g.enemies.Clear();Enter(g);
                 bool oldVi=prefs.vi;float oldType=prefs.type;prefs.vi=true;prefs.type=1.18f;
                 Require(FieldJournalLayout.Pages(9)==3&&FieldJournalLayout.First(2,9)==8&&FieldJournalLayout.End(2,9)==9,"nine actual campaign/world rows fit three pages");
@@ -5503,6 +5511,17 @@ namespace Greywood
                 yield return Capture("JournalCampaignLargeVI",.15f);
                 chronicleChoice=4;yield return Capture("JournalWorldEventsLargeVI",.15f);
                 chronicleChoice=8;yield return Capture("JournalRaidPageLargeVI",.15f);
+                int originalTrack=g.tracking,originalPin=g.pin,originalGuide=g.guideTracking;
+                SetJournalPane(0);yield return Capture("SimplifiedMissionsVI",.15f);
+                Require(objectiveInboxOpen&&!journalToolsOpen,"actual direct missions pane");
+                SetJournalPane(2);yield return Capture("SimplifiedJournalToolsVI",.15f);
+                Require(journalToolsOpen&&!objectiveInboxOpen,"actual secondary tools menu");
+                SetJournalPane(3);Require(fieldLeadsOpen&&!journalToolsOpen,"field reports remain accessible");
+                SetJournalPane(4);Require(guideOpen&&!fieldLeadsOpen,"trail guide remains accessible");
+                SetJournalPane(5);Require(recoveryOpen&&!guideOpen,"recovery remains accessible");
+                SetJournalPane(6);Require(weatherOutlookOpen&&!recoveryOpen,"weather remains accessible");
+                SetJournalPane(1);Require(!objectiveInboxOpen&&!fieldLeadsOpen&&!guideOpen&&!recoveryOpen&&!weatherOutlookOpen&&!journalToolsOpen&&g.tracking==originalTrack&&g.pin==originalPin&&g.guideTracking==originalGuide,
+                    "navigation retains all tools without changing actual quest selection");
                 g.entries.Clear();
                 foreach(int id in new[]{Parcel.Mercy,Parcel.Police,Parcel.FireStation,Parcel.School,Parcel.Prison,Parcel.Mall,Parcel.Cinema,Parcel.Graveyard,Parcel.AirportTerminal})
                 {

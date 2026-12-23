@@ -9,6 +9,7 @@ namespace Greywood
         GUIStyle radioBody;
         bool objectiveInboxOpen,weatherOutlookOpen;
         int objectiveInboxPage;
+        bool journalToolsOpen;
         ObjectiveInboxFilter objectiveInboxFilter;
         Expedition objectiveInboxRun;
         Expedition chronicleRun;
@@ -171,22 +172,29 @@ namespace Greywood
                 int t=i<5?0:i-4;
                 bool done=i<5?game.Stage>i:i==5?game.explored.Count>=9:game.kills>=5;
                 string state=done?"Done":i<5 && i>game.Stage?"Locked":!game.HasPin && !game.HasGuide && game.tracking==t?"Tracked":"Active";
-                if(Button(x,127+i*55,418,Tr(state)+"    /    "+Tr(chapters[i]),taskIndex==i,49))taskIndex=i;
+                float rowY=127+i*55;bool selected=taskIndex==i;
+                if(Button(x,rowY,418,"",selected,49))taskIndex=i;
+                Text(x+14,rowY+3,290,chapters[i],19,selected?Coal:Ivory,43);
+                Text(x+308,rowY+3,96,state,14,selected?Coal:done?Green:Gold,43,TextAnchor.MiddleRight);
             }
-            Text(x,531,405,steps[taskIndex],18,Ivory,93);
+            Text(x,514,405,"Next step",15,Gold,24);
+            Text(x,539,405,steps[taskIndex],19,Ivory,93);
             if(taskIndex==game.Stage && taskIndex<5 || taskIndex==5 && game.explored.Count<9 || taskIndex==6 && game.kills<5)
             {
                 if(Button(x,653,198,"Track",true)){game.tracking=taskIndex<5?0:taskIndex-4;game.pin=-1;game.ClearGuide();}
             }
             }
             if(Button(x+211,FieldJournalLayout.FooterTop,207,"Map"))Show(ScreenMode.Map);
-            if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=weatherOutlookOpen=false;objectiveInboxPage=0;objectiveInboxFilter=ObjectiveInboxFilter.All;}
+            if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=weatherOutlookOpen=journalToolsOpen=false;objectiveInboxPage=0;objectiveInboxFilter=ObjectiveInboxFilter.All;}
             float a=x+458;
             Panel(new Rect(a,125,531,592),Tint(0xe2d3b1));
-            if(Button(a+25,137,114,"Radio log",!fieldLeadsOpen&&!guideOpen&&!recoveryOpen&&!objectiveInboxOpen&&!weatherOutlookOpen,39,15)){fieldLeadsOpen=guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;}
-            if(Button(a+146,137,119,"Field leads",fieldLeadsOpen&&!guideOpen&&!recoveryOpen,39,15)){fieldLeadsOpen=true;guideOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;}
-            if(Button(a+272,137,117,"Trail guide",guideOpen&&!recoveryOpen,39,15)){guideOpen=true;fieldLeadsOpen=recoveryOpen=objectiveInboxOpen=weatherOutlookOpen=false;}
-            if(Button(a+396,137,109,"Recovery",recoveryOpen,39,15)){recoveryOpen=true;guideOpen=fieldLeadsOpen=objectiveInboxOpen=weatherOutlookOpen=false;recoveryDistrict=County.Zone(game.X,game.Z);}
+            bool tools=fieldLeadsOpen||guideOpen||recoveryOpen||weatherOutlookOpen||journalToolsOpen;
+            // Two common jobs at the top level; the less frequent tools
+            // retain their original pages behind a clearly labelled menu.
+            if(Button(a+25,137,170,"Missions",objectiveInboxOpen&&!tools,39,17))SetJournalPane(0);
+            if(Button(a+202,137,165,"Radio log",!objectiveInboxOpen&&!tools,39,17))SetJournalPane(1);
+            if(Button(a+374,137,131,"More",tools,39,17))SetJournalPane(2);
+            if(journalToolsOpen){JournalToolsPanel(a);return;}
             if(recoveryOpen){RecoveryPanel(a);return;}
             if(guideOpen){TrailGuidePanel(a);return;}
             if(fieldLeadsOpen){FieldLeadsPanel(a);return;}
@@ -194,6 +202,33 @@ namespace Greywood
             if(weatherOutlookOpen){WeatherOutlookPanel(a);return;}
             RadioNotebook(a);
 
+        }
+        void SetJournalPane(int pane)
+        {
+            objectiveInboxOpen=fieldLeadsOpen=guideOpen=recoveryOpen=weatherOutlookOpen=journalToolsOpen=false;
+            switch(pane)
+            {
+                case 0:objectiveInboxOpen=true;objectiveInboxPage=0;break;
+                case 2:journalToolsOpen=true;break;
+                case 3:fieldLeadsOpen=true;break;
+                case 4:guideOpen=true;break;
+                case 5:recoveryOpen=true;recoveryDistrict=County.Zone(game.X,game.Z);break;
+                case 6:weatherOutlookOpen=true;break;
+            }
+        }
+        void JournalToolsPanel(float a)
+        {
+            Text(a+28,190,475,"More journal tools",22,Coal,42);
+            string[] titles={"Field leads","Trail guide","Recovery","Weather outlook"};
+            string[] hints={"Local reports and clues","Places and travel advice","Settlement and district progress","Weather and local conditions"};
+            for(int i=0;i<titles.Length;i++)
+            {
+                float y=240+i*89;
+                if(Button(a+28,y,475,"",false,76))SetJournalPane(i+3);
+                Text(a+44,y+4,440,titles[i],20,Ivory,34);
+                Text(a+44,y+38,440,hints[i],15,Green,30);
+            }
+            if(Button(a+28,668,475,"Radio log",false,38,16))SetJournalPane(1);
         }
         void RadioNotebook(float a)
         {
@@ -230,10 +265,8 @@ namespace Greywood
             Text(a+225,623,92,(leaf+1)+" / "+pages,17,Coal);
             if(leaf+1<pages && Button(a+345,620,153,"Older",false,38)){leaf++;radioScroll=Vector2.zero;}
             int open=ObjectiveInbox.Build(game).Count;
-            if(Button(a+28,668,230,Tr("Open objectives")+"   "+open,true,38,16))
-            {objectiveInboxOpen=true;weatherOutlookOpen=false;objectiveInboxPage=0;}
-            if(Button(a+270,668,228,"Weather outlook",false,38,16))
-            {weatherOutlookOpen=true;objectiveInboxOpen=false;}
+            if(Button(a+28,668,230,Tr("Open objectives")+"   "+open,true,38,16))SetJournalPane(0);
+            if(Button(a+270,668,228,"More",false,38,16))SetJournalPane(2);
 
         }
         string WeatherTime(int day,int minute)=>Tr("Day")+" "+day.ToString("00")+"  "+(minute/60).ToString("00")+":"+(minute%60).ToString("00");
@@ -264,13 +297,13 @@ namespace Greywood
                 Text(a+28,251,475,"No working weather receiver",21,Coal,53);
                 Text(a+28,311,475,"Repair the shelter transmitter, or stand beside a switched-on powered radio. Battery lures cannot receive forecasts.",18,Coal,151);
             }
-            if(Button(a+28,668,470,"Radio log",false,38,16))weatherOutlookOpen=false;
+            if(Button(a+28,668,470,"Radio log",false,38,16))SetJournalPane(1);
         }
 
         void ObjectiveInboxPanel(float a)
         {
             var all=ObjectiveInbox.Build(game);
-            Text(a+28,183,475,"Read objectives without changing tracking.",14,Coal,24);
+            Text(a+28,183,475,"Open objectives",17,Coal,24);
             for(int i=0;i<4;i++)
             {
                 var filter=(ObjectiveInboxFilter)i;int count=ObjectiveInbox.FilterCount(all,filter);
@@ -284,7 +317,7 @@ namespace Greywood
             {
                 var row=rows[i];float y=243+(i-first)*87;
                 if(Button(a+28,y,475,"",false,79))OpenObjectiveInboxEntry(row);
-                Text(a+42,y+3,447,row.Title,19,Ivory,38);
+                Text(a+42,y+3,447,row.Title,21,Ivory,38);
                 string status=Tr(row.Status)+(row.Tracked?"    •    "+Tr("Tracked"):"")+
                     (row.Hours>=0?"    •    "+Tr("Hours remaining")+" "+row.Hours:"")+
                     (row.Count>1?"    •    "+Tr("Open calls")+" "+row.Count:"");
@@ -295,7 +328,7 @@ namespace Greywood
             if(objectiveInboxPage>0&&Button(a+28,620,153,"‹",false,38,22))objectiveInboxPage--;
             Text(a+225,623,92,(objectiveInboxPage+1)+" / "+pages,17,Coal);
             if(objectiveInboxPage+1<pages&&Button(a+345,620,153,"›",false,38,22))objectiveInboxPage++;
-            if(Button(a+28,668,470,"Radio log",false,38,16))objectiveInboxOpen=false;
+            if(Button(a+28,668,470,"Radio log",false,38,16))SetJournalPane(1);
         }
         void OpenObjectiveInboxEntry(ObjectiveInboxEntry row)
         {
