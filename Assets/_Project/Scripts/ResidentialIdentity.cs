@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Greywood
 {
-    public enum ResidenceFinish { HoneyBoards, DarkBoards, CabinBoards, BlueCarpet, OliveCarpet, RussetCarpet, CreamVinyl, SlateVinyl }
+    public enum ResidenceFinish { HoneyBoards, DarkBoards, CabinBoards, BlueCarpet, OliveCarpet, RussetCarpet, CreamVinyl, SlateVinyl, Birch, Ash, Redwood, Indigo, Plum, Sand }
     public readonly struct ResidenceFloorPatch
     {
         public readonly float left,right,back,front;
@@ -81,10 +81,27 @@ namespace Greywood
             }
             return original;
         }
+        public static int Trunk(Fitting f)=>f?.kind==Fixture.Case && f.label==null && ArtEligible(f.house)?Mix(f.id,13,5):0;
+        public static string TrunkName(Fitting f)=>Trunk(f) switch {
+            1=>"Cedar trunk",2=>"Steel footlocker",3=>"Travel trunk",4=>"Insulated chest",_=>"Suitcase"};
+        public static InfectedVariant Occupant(int roll)=>roll switch {
+            <28=>InfectedVariant.Classic,<44=>InfectedVariant.Listener,<59=>InfectedVariant.Bramble,
+            <72=>InfectedVariant.MireCrawler,<84=>InfectedVariant.WardDrifter,<94=>InfectedVariant.Wader,_=>InfectedVariant.Caller};
+        // Separate streams keep upholstery, wall coverings and floors independent.
+        public static int Mix(int key,int stream,int count)
+        {
+            unchecked {
+                uint n=(uint)key*0x9e3779b9u+(uint)stream*0x85ebca6bu;
+                n^=n>>16;n*=0x7feb352du;n^=n>>15;n*=0x846ca68bu;n^=n>>16;
+                return (int)(n%(uint)count);
+            }
+        }
         public static ResidenceFinish Wood(Parcel h)=>h.plan==Plan.Cabin?ResidenceFinish.CabinBoards:
-            Palette(h) is 0 or 2 or 4?ResidenceFinish.HoneyBoards:ResidenceFinish.DarkBoards;
-        public static ResidenceFinish Carpet(Parcel h)=>(Palette(h)%3) switch
-        {0=>ResidenceFinish.BlueCarpet,1=>ResidenceFinish.OliveCarpet,_=>ResidenceFinish.RussetCarpet};
+            Mix(h.id,3,5) switch {0=>ResidenceFinish.Birch,1=>ResidenceFinish.Ash,2=>ResidenceFinish.Redwood,
+                3=>ResidenceFinish.HoneyBoards,_=>ResidenceFinish.DarkBoards};
+        public static ResidenceFinish Carpet(Parcel h)=>Mix(h.id,7,6) switch
+        {0=>ResidenceFinish.BlueCarpet,1=>ResidenceFinish.OliveCarpet,2=>ResidenceFinish.Indigo,
+            3=>ResidenceFinish.Plum,4=>ResidenceFinish.Sand,_=>ResidenceFinish.RussetCarpet};
         static ResidenceFinish Wet(Parcel h)=>Palette(h)%2==0?ResidenceFinish.CreamVinyl:ResidenceFinish.SlateVinyl;
 
         // Room geometry follows the actual divider/room model. Front kitchen

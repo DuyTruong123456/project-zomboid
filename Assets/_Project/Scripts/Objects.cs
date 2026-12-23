@@ -17,7 +17,7 @@ namespace Greywood
         public string Title=>label??( MedicalCampusAppearance.TheatreTable(this)?"Operating table":MedicalCampusAppearance.TheatreCase(this)?"Surgical supply case":MedicalCampusAppearance.DispensingRack(this)?"Dispensing records rack":MedicalCampusAppearance.LabBench(this)?"Diagnostic lab bench":kind==Fixture.Drop?Pack.Labels[state.item]:kind switch {
             Fixture.InnerDoor=>"Room door",Fixture.Stairs=>house.above==null?"Go downstairs":"Go upstairs",Fixture.TV=>"Television",Fixture.Panel=>"Circuit breaker",Fixture.Medicine=>"Medicine cabinet",
             Fixture.Box=>"Supply crate",Fixture.Microwave=>"Microwave",Fixture.Note=>"Handwritten note",Fixture.FoodTin=>"Lunch tin",
-            Fixture.Radio=>"Emergency radio",Fixture.Case=>"Suitcase",Fixture.Desk=>"Writing desk",Fixture.Tools=>"Toolbox",
+            Fixture.Radio=>"Emergency radio",Fixture.Case=>ResidentialIdentity.TrunkName(this),Fixture.Desk=>"Writing desk",Fixture.Tools=>"Toolbox",
             Fixture.Fridge=>"Refrigerator",Fixture.Bin=>"Waste bin",Fixture.Laundry=>"Laundry basket",_=>kind.ToString()});
         public bool Container=>kind is Fixture.Fridge or Fixture.Freezer or Fixture.Cupboard or Fixture.Drawer or Fixture.Bin or Fixture.Bookcase or Fixture.Wardrobe or Fixture.Desk or Fixture.Case or Fixture.Medicine or Fixture.Laundry or Fixture.Tools or Fixture.Box or Fixture.FoodTin or Fixture.Fuel;
         public bool Passage=>kind is Fixture.Door or Fixture.Window or Fixture.InnerDoor;

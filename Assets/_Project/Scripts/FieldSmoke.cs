@@ -4062,6 +4062,13 @@ namespace Greywood
                 Require(upgraded.EnableResidentialIdentity(),"actual new-version layout opt-in");
                 upgraded.enemies.Clear();bool originalEconomy=economy;economy=false;Enter(upgraded);
                 bool oldLanguage=prefs.vi;int examples=0;
+                foreach(var id in new[]{19,21,23})
+                {
+                    var h=upgraded.ByKey(id);
+                    upgraded.X=upgraded.CameraX=h.x;upgraded.Z=upgraded.CameraZ=h.z-h.d-4;
+                    upgraded.Refresh(true);upgraded.Travel(0);zoom=7;Present();
+                    yield return Capture("CountyRoof"+id,.24f);
+                }
                 foreach(var id in new[]{23,21,46,19,172,593})
                 {
                     var h=upgraded.ByKey(id);Require(h!=null&&h.residentialLayout==ResidentialIdentity.Version,"real versioned parcel "+id);
@@ -4120,6 +4127,16 @@ namespace Greywood
                     zoom=2.65f;Present();yield return Capture("Residence_"+id+"_Detail",.12f);
                     if(id==21)
                     {
+                        var trunk=h.items.Find(f=>ResidentialIdentity.Trunk(f)>0);
+                        Require(trunk!=null,"real trunk");
+                        BathWaterChecks.Stand(upgraded,trunk);Present();yield return null;
+                        var prop=chunks[h.id].props.Find(p=>p.o==trunk);
+                        Require(prop.trunkLid && prop.model.gameObject.activeInHierarchy,"visible hinged chest");
+                        yield return Capture("CountyChestClosed",.12f);
+                        upgraded.Act(trunk,"Open");
+                        yield return WaitObserved(()=>Quaternion.Angle(Quaternion.identity,prop.trunkLid.localRotation)>80,8,"chest hinge");
+                        yield return Capture("CountyChestOpen",.12f);
+                        upgraded.Act(trunk,"Close");
                         var range=h.Find(Fixture.Oven);
                         Require(range!=null&&ResidentialIdentity.DetailedRange(range),"actual ordinary Oak cooker");
                         BathWaterChecks.Stand(upgraded,range);upgraded.enemies.Clear();Present();yield return null;
@@ -5007,6 +5024,15 @@ namespace Greywood
                 objectiveInboxOpen=true;var row=ObjectiveInbox.Build(g).Find(q=>q.Kind==ObjectiveInboxKind.Flight);int beforeTrack=g.tracking;OpenObjectiveInboxEntry(row);
                 Require(chronicleChoice==10&&g.tracking==beforeTrack,"inbox opens real flight details without auto-tracking");
                 yield return Capture("FlightReliefInbox",.15f);Require(g.TrackFlightRelief(),"explicit actual track");Show(ScreenMode.Play);
+                var cargo=g.ByKey(Parcel.AirportCargo);
+                g.noticeTime=g.eventTime=0;
+                Require(County.StreetDistance(cargo.x,cargo.z)>cargo.w+4,"freight building leaves road clear");
+                At(cargo.x,cargo.z-cargo.d-3);zoom=7;yield return Capture("AirportCargoExterior",.28f);
+                At(cargo.x,cargo.z-3);zoom=4.2f;yield return Capture("AirportCargoInterior",.25f);
+                Require(g.inside==cargo && chunks[cargo.id].tiles.gameObject.activeSelf,"cargo terminal floor");
+                var bag=cargo.Find(Fixture.Case);Search(bag);
+                Require(bag.state.stock==2,"cargo luggage has finite stock");
+                At(184,81);zoom=7;yield return Capture("AirportRunway",.25f);
                 Target(manifest);Use(manifest,"Inspect");Require(g.FlightReliefStep==2,"real cabin manifest");Target(pouch);Search(pouch);int bandages=g.bag.Count(Item.Bandage);Use(pouch,"Take");Require(pouch.state.stock==1&&g.bag.Count(Item.Bandage)==bandages+1&&g.FlightReliefStep==3,"true finite cabin bandage");
                 Target(bulkhead);Use(bulkhead,"Release");Require(!bulkhead.Solid&&g.FlightReliefStep==4,"actual cockpit release");Target(notes);Use(notes,"Inspect");Require(g.FlightReliefStep==5,"real recorder");
                 Target(kit);Search(kit);Use(kit,"Take");Require(g.FlightReliefReady&&kit.state.stock==1,"actual finite cockpit medical kit");yield return Capture("FlightReliefCockpit",.12f);

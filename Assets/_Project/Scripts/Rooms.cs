@@ -11,7 +11,7 @@ namespace Greywood
         public bool Split=>!MilitarySite&&(LocalExpansion || id is AirportTerminal or AirportCabin or Zoo or ZooAnnex || id==FireTower || PoliceStation || Institution || id==Market || Suite || (zone!=4 && (plan<=Plan.Flat || plan is Plan.Cabin or Plan.Ward or Plan.Office)));
         public int Room(float a,float b)=>!Split || b<Divider?0:(Suite || w>5) && a>x?2:1;
         public string RoomName(int i)=>MilitarySite?MilitaryRoomName:id==Cinema?(i==0?"Concessions":"Auditorium"):id==Crypt?(i==0?"Stone passage":"Memorial vault"):
-            id==AirportCabin?(i==0?"Passenger cabin":"Cockpit"):id==Zoo?(i==0?"Keeper office":i==1?"Wolf quarantine":"Water habitat"):
+            id==AirportCargo?(i==0?"Cargo hall":i==1?"Cold store":"Repair bay"):id==AirportCabin?(i==0?"Passenger cabin":"Cockpit"):id==Zoo?(i==0?"Keeper office":i==1?"Wolf quarantine":"Water habitat"):
             id==FireTower?(i==0?"Training landing":"Dormitory and equipment"):id==PoliceFloor?(i==0?"Detention control":i==1?"Holding":"Evidence and armory"):id==Police?(i==0?"Reception":i==1?"Detective records":"Dispatch records"):Institution?Wing(i):id==Mercy?(i==0?"Admissions":"Emergency ward"):id==WardFloor?(i==0?"Surgery":"ICU • Pharmacy"):id==Market?(i==0?"Market":"Cold store"):i==0?(below!=null?"Landing":Suite?"Front room":"Entry"):plan==Plan.Flat?(i==1?"Unit A":"Unit B"):i==1?"West room":"East room";
         public bool Sight(float a,float b,float u,float v)
         {
@@ -342,7 +342,8 @@ namespace Greywood
             }
             // Resolve occupancy once, behind a closed wall. Never add an actor to a visible room.
             surveyed.Add(h.id);
-            if(Roll(100)>=(h.id==Parcel.WardFloor?100:h.zone==2?80:h.below!=null?59:43))return;
+            bool home=ResidentialIdentity.ArtEligible(h);
+            if(Roll(100)>=(h.id==Parcel.AirportCargo?95:home?(h.below!=null?74:62):h.id==Parcel.WardFloor?100:h.zone==2?80:h.below!=null?59:43))return;
             for(int i=0;i<26;i++)
             {
                 float a=h.x+(Roll(2)==0?-1:1)*(1.35f+Roll(21)*.1f),b=h.Divider+1.45f+Roll(20)*.1f;
@@ -350,6 +351,11 @@ namespace Greywood
                 if(enemies.Exists(e=>e.level==level && Distance(e.x,e.z,a,b)<1))continue;
                 var type=h.zone==2 && h.plan==Plan.Ward?InfectedVariant.Listener:
                     h.id==Parcel.WardFloor || h.id==Parcel.Mercy || h.plan==Plan.Ward?InfectedVariant.WardDrifter:InfectedVariant.Classic;
+                if(home||h.id==Parcel.AirportCargo)
+                {
+                    if(camp.people.Exists(p=>p.level==level&&p.hp>0&&p.Gap(a,b)<1.6f))continue;
+                    type=ResidentialIdentity.Occupant(Roll(100));
+                }
                 var occupant=Infected.Wild(3000+h.id,a,b,type,level);occupant.cooldown=1.8f;
                 enemies.Add(occupant);return;
             }

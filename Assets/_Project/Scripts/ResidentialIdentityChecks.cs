@@ -186,7 +186,7 @@ namespace Greywood
                         p.finish is ResidenceFinish.CreamVinyl or ResidenceFinish.SlateVinyl),"kitchen actual wet finish "+a.id);
             }
             Need(updated>=45&&mirrored>=12&&rearranged>=20&&changedGroups>=25&&plans.Count==5,"meaningful diversity across all five residence types");
-            Need(art>=70&&variants.Count==6&&finishes.Count==8,"complete county floor/palette variation");
+            Need(art>=70&&variants.Count==6&&finishes.Count==Enum.GetValues(typeof(ResidenceFinish)).Length,"complete county floor/palette variation");
             Need(cookers>=20,"actual ordinary cooker coverage");
             Console.WriteLine("Detailed residence cookers: "+cookers+" existing fixtures, original stock and geometry unchanged");
             Need(chillers>=20,"actual ordinary refrigerator coverage");

@@ -81,6 +81,7 @@ namespace Greywood
         sealed class Prop
         {
             public Fitting o;
+            public Transform trunkLid;
             public Transform model,moving,board,content,gate,alarmLens;
             public float progress;
             // Per borrowed Prop (not the pooled Transform): hidden fixtures
@@ -121,7 +122,13 @@ namespace Greywood
             {
                 t=stack.Pop();t.gameObject.SetActive(true);t.SetPositionAndRotation(pos,Quaternion.Euler(0,yaw,0));
             }
-            else {t=art.Place(name,pos,yaw,1,variant);t.name=key;}
+            else
+            {
+                t=name=="CountyTrunk"?BuildCountyTrunk(variant):art.Place(name,pos,yaw,1,variant);
+                t.name=key;
+                if(name=="CountyTrunk")t.SetPositionAndRotation(pos,Quaternion.Euler(0,yaw,0));
+                if(name is "Couch" or "Chest" && variant>=100 && variant<106)DressSeatOrChest(t,name,variant-100);
+            }
             t.localScale=Vector3.one*size;
             return t;
         }
@@ -177,7 +184,7 @@ namespace Greywood
                 foreach(var o in h.items)c.props.Add(MakeProp(o));
                 DressFixtureWear(c);DressPassageCondition(c);return c;
             }
-            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h),cinema=CinemaAppearance.Supports(h),aircraft=h.id==Parcel.AirportCabin,airterminal=h.id==Parcel.AirportTerminal,school=SchoolAppearance.Supports(h),mall=MallAppearance.Supports(h),blackridge=BlackridgeAppearance.Supports(h),fort=h.MilitarySite;
+            int v=h.zone+2+h.id%3;bool medical=MedicalCampusAppearance.Clinical(h.id),police=h.PoliceStation,firehouse=FireStationAppearance.Supports(h),cinema=CinemaAppearance.Supports(h),aircraft=h.id==Parcel.AirportCabin,airterminal=h.id is Parcel.AirportTerminal or Parcel.AirportCargo,school=SchoolAppearance.Supports(h),mall=MallAppearance.Supports(h),blackridge=BlackridgeAppearance.Supports(h),fort=h.MilitarySite;
             float baseY=h.Elevation;
             Transform Add(string name,float x,float z,float y=.05f,float yaw=0,float size=1,int variant=0)
             {
@@ -216,7 +223,7 @@ namespace Greywood
             if((h.id==Parcel.FireStation || h.id==Parcel.FireTower) && detailed)FireDesign(c);
             if(h.Institution && h.below==null)Exterior(c);
             if(h.id==GasStopAppearance.ParcelId)DressGasStation(c);
-            if(detailed && (h.LocalExpansion || h.id is Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
+            if(detailed && (h.LocalExpansion || h.id is Parcel.AirportCargo or Parcel.AirportTerminal or Parcel.AirportCabin or Parcel.Zoo or Parcel.ZooAnnex))ExpansionDesign(c);
             if(stairwell.HasValue && c.tiles)CutTileOpening(c,stairwell.Value);
             DressResidentialIdentity(c,stairwell);
             bool parapet=!aircraft&&!fort&&(firehouse||h.plan is Plan.Flat or Plan.Ward or Plan.Office);
@@ -325,6 +332,16 @@ namespace Greywood
                 foreach(float t in new[]{.06f,.30f,.54f,.77f,.94f})Beam(RailPoint(t,.05f),RailPoint(t,.92f),.048f);
             }
             c.roof.localScale=new Vector3(h.w/4,1,h.d/4);
+            if(!parapet && ResidentialRoofAppearance.Supports(h) && ResidentialIdentity.ArtEligible(h))
+            {
+                int shape=ResidentialIdentity.Mix(h.below?.id??h.id,33,6);
+                float pitch=(shape%3) switch {0=>.62f,1=>1f,_=>1.58f};
+                // Scale about the eaves, keeping the roof seated on both storeys.
+                c.roof.position+=Vector3.up*(2.73f*(1-pitch));
+                bool cross=shape>=3;
+                c.roof.rotation=Quaternion.Euler(0,cross?90:0,0);
+                c.roof.localScale=new Vector3((cross?h.d:h.w)/4,pitch,(cross?h.w:h.d)/4);
+            }
             DressResidentialRoof(c);
             foreach(var b in h.walls)
             {
@@ -340,7 +357,8 @@ namespace Greywood
                     mall?(perimeter?"MallExteriorWall":"MallInteriorWall"):
                     blackridge?(perimeter?"BlackridgeExteriorWall":"BlackridgeInteriorWall"):
                     fort?"FortPrefabWall":
-                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort||blackridge?0:(!perimeter&&ResidentialIdentity.ArtEligible(h)?ResidentialIdentity.WallVariant(h):v));
+                    h.Suite && Mathf.Abs(b.x-h.x)>h.w-.05f?"Sash":"Wall",b.x,b.z,.05f,wallYaw,1,medical||police||firehouse||cinema||aircraft||airterminal||school||mall||fort||blackridge?0:(ResidentialIdentity.ArtEligible(h)?
+                        (perimeter?110+ResidentialIdentity.Mix(h.below?.id??h.id,17,6):ResidentialIdentity.WallVariant(h)):v));
                 wall.localScale=new Vector3(Mathf.Max(b.d,b.w)/8,1,1);c.walls.Add(wall);
             }
             DressResidentialDrainage(c);DressPublicLighting(c);
@@ -394,7 +412,7 @@ namespace Greywood
                 for(int j=0;j<5;j++)Add("fern_02",h.x-h.w-.52f,h.z+j-2,-.09f,j*47,1.6f);
             }
             if(h.Parking) Add("covered_car",h.x+h.w+1.68f,h.z-1,-.08f,h.id%2==0?4:176,.94f);
-            if(detailed)
+            if(detailed && !aircraft && !airterminal)
             {
                 // An overgrown strip at the rear, clear of the window and doorway.
                 for(int j=0;j<(economy?3:7);j++)
@@ -488,7 +506,7 @@ namespace Greywood
                 AirportAppearance.DepartureSeat(o)?"AirportDepartureSeat":
                 AirportAppearance.CabinSeat(o)?"AirportCabinSeat":
                 o.house.id==Parcel.AirportCabin&&o.kind is Fixture.Door or Fixture.InnerDoor?"AirportCabinDoor":
-                o.house.id==Parcel.AirportTerminal&&o.kind==Fixture.Door?"AirportTerminalDoor":
+                (o.house.id is Parcel.AirportTerminal or Parcel.AirportCargo)&&o.kind==Fixture.Door?"AirportTerminalDoor":
                 o.house.id==Parcel.Police&&o.kind==Fixture.Door?"PolicePublicDoor":
                 SchoolAppearance.Supports(o.house)&&o.kind==Fixture.Door?"SchoolPublicDoor":
                 MallAppearance.Supports(o.house)&&o.kind==Fixture.Door?"MallPublicDoor":
@@ -503,7 +521,12 @@ namespace Greywood
                 MedicalCampusAppearance.TheatreTable(o)?"MedicalOperatingTable":
                 MedicalCampusAppearance.TheatreCase(o)?"medical_box":Model(o.kind);
             name=ResidentialIdentity.FurnitureModel(o,name);
-            var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw,1,ResidentialIdentity.FurnitureVariant(o))};
+            int trunk=ResidentialIdentity.Trunk(o);
+            int finish=ResidentialIdentity.FurnitureVariant(o);
+            if(finish!=0 && name is "Chest" or "Couch")finish=100+ResidentialIdentity.Mix(o.id,9,6);
+            if(trunk!=0){name="CountyTrunk";finish=trunk;}
+            var p=new Prop{o=o,model=Rent(name,Vector3.zero,o.yaw,1,finish)};
+            if(trunk!=0)p.trunkLid=p.model.Find("Lid");
             if(o.id==AlderbreakPaperMap.Paper)p.alderPaper=BuildAlderPaperProp();
             if(CinemaAppearance.Projector(o))
                 foreach(var rr in p.model.GetComponentsInChildren<Renderer>(true))
@@ -573,6 +596,7 @@ namespace Greywood
             bool open=s.open || s.broken && o.Passage;
             p.progress=Mathf.MoveTowards(p.progress,open?1:0,dt*4.3f);
             float t=Mathf.SmoothStep(0,1,p.progress);
+            if(p.trunkLid)p.trunkLid.localRotation=Quaternion.Euler(-87*t,0,0);
             var hinge=Quaternion.Euler(0,-102*t,0);
             var m=p.model;
             m.gameObject.SetActive(!s.removed && !(s.broken && o.Passage));

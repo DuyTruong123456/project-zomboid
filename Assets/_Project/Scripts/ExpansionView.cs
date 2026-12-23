@@ -82,9 +82,24 @@ namespace Greywood
                     Add(side*(h.w-.56f),1.09f,-2.2f,.53f,.22f,.32f,0xae855b);
                 }
             }
+            else if(h.id==Parcel.AirportCargo)
+            {
+                TextSign("AIR CARGO   /   02",0,3.28f,-h.d-.23f,6.8f,0x174453,true);
+                TextSign("COLD STORE",-3.25f,2.32f,h.Divider-h.z-.17f,2.9f,0x286787,false);
+                TextSign("REPAIR BAY",3.25f,2.32f,h.Divider-h.z-.17f,2.9f,0xa35a23,false);
+                c.tiles=VisualMesh("Quad").transform;c.tiles.SetParent(group,false);
+                c.tiles.localPosition=Vector3.up*.003f;c.tiles.localRotation=Quaternion.Euler(90,0,0);
+                c.tiles.localScale=new Vector3(2*h.w-.21f,2*h.d-.21f,1);
+                c.tiles.GetComponent<Renderer>().sharedMaterial=art.MallGarageFinish(true);
+                for(int side=-1;side<=1;side+=2)
+                {
+                    Add(side*2,.017f,-3.75f,.08f,.01f,4.2f,0xe2b843);
+                    for(int i=0;i<6;i++)Add(side*(2.6f+i*.59f),.017f,-1.96f,.33f,.018f,.1f,0xe2b843);
+                }
+            }
             else if(h.id==Parcel.AirportTerminal)
             {
-                TextSign("GREYWOOD   /   AIRFIELD",0,3.35f,-h.d-.21f,7.8f,0x284951,true);
+                TextSign("GREYWOOD   /   AIRPORT",0,3.35f,-h.d-.21f,7.8f,0x284951,true);
                 var floor=VisualMesh("Quad");floor.name="Regional terminal durable floor";c.tiles=floor.transform;c.tiles.SetParent(group,false);
                 c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));
                 c.tiles.localScale=new Vector3(h.w*2-.19f,h.d*2-.19f,1);
@@ -113,6 +128,19 @@ namespace Greywood
             {
                 var apron=c.grounds=new GameObject("Runway and wings").transform;apron.position=group.position;
                 Structure(apron,new Vector3(0,.017f,0),new Vector3(17,.035f,22),0x62635c);
+                // Threshold, illuminated edge lines and a service taxiway to cargo.
+                Structure(apron,new Vector3(0,.012f,17),new Vector3(17,.034f,12.05f),0x585956);
+                Structure(apron,new Vector3(-13.5f,.012f,-12.8f),new Vector3(16,.034f,5.6f),0x696a62);
+                Structure(apron,new Vector3(-13.5f,.034f,-12.65f),new Vector3(15,.008f,.105f),0xe7b84a);
+                Structure(apron,new Vector3(0,.01f,-14),new Vector3(12,.03f,6),0x656660);
+                Structure(apron,new Vector3(0,.035f,-14),new Vector3(.11f,.01f,5.85f),0xe7b84a);
+                for(int s=-1;s<=1;s+=2)
+                {
+                    Structure(apron,new Vector3(s*7.85f,.04f,6),new Vector3(.13f,.012f,33),0xe2e0ce);
+                    for(int i=0;i<6;i++)Structure(apron,new Vector3(s*(1.5f+i),.041f,20.2f),new Vector3(.5f,.012f,3.6f),0xf5efda);
+                    for(int i=0;i<9;i++)Structure(apron,new Vector3(s*8.15f,.061f,-10+i*4),new Vector3(.14f,.07f,.22f),0x5daddf,true);
+                }
+                for(int i=0;i<3;i++)Structure(apron,new Vector3(0,.041f,11+i*2.7f),new Vector3(.25f,.016f,1.5f),0xeeeece);
                 var floor=VisualMesh("Quad");floor.name="Grounded aircraft cabin carpet";
                 c.tiles=floor.transform;c.tiles.SetParent(group,false);
                 c.tiles.SetPositionAndRotation(new Vector3(h.x,h.Elevation+.062f,h.z),Quaternion.Euler(90,0,0));

@@ -8,6 +8,7 @@ namespace Greywood
     sealed class ArtLibrary
     {
         readonly Material paint;
+        public Material HomeFinish(string key,int style)=>Surface(key,100+style);
         public Material BaseFinish=>paint;
         public Material BlackridgeSteel=>Surface("Pipe",0);
         public Material BlackridgePanel=>Surface("Enamel",0);
@@ -127,6 +128,12 @@ namespace Greywood
                 case "ResidenceFloorHoneyBoards":map="old_wooden_floor_02";color=0xc6ad8b;gloss=.20f;break;
                 case "ResidenceFloorDarkBoards":map="wood_planks_dirt";color=0x95816b;gloss=.14f;break;
                 case "ResidenceFloorCabinBoards":map="old_wooden_floor_02";color=0xa98c6c;gloss=.08f;break;
+                case "ResidenceFloorBirch":map="wood_planks_dirt";color=0xe5cba0;gloss=.19f;break;
+                case "ResidenceFloorAsh":map="wood_planks_dirt";color=0x8a999c;gloss=.12f;break;
+                case "ResidenceFloorRedwood":map="old_wooden_floor_02";color=0xac6350;gloss=.23f;break;
+                case "ResidenceFloorIndigo":map="dirty_carpet";color=0x415479;gloss=.04f;break;
+                case "ResidenceFloorPlum":map="dirty_carpet";color=0x81485c;gloss=.04f;break;
+                case "ResidenceFloorSand":map="dirty_carpet";color=0xd2ab74;gloss=.04f;break;
                 case "ResidenceFloorBlueCarpet":map="dirty_carpet";color=0x718492;gloss=.055f;break;
                 case "ResidenceFloorOliveCarpet":map="dirty_carpet";color=0x879076;gloss=.055f;break;
                 case "ResidenceFloorRussetCarpet":map="dirty_carpet";color=0x986d64;gloss=.055f;break;
@@ -392,6 +399,12 @@ namespace Greywood
                 case "PH_grass_medium_01_0":case "PH_fern_02_0":case "PH_weed_plant_02_0":
                     cut=true;color=0xafaa85;break;
                 case "PH_pine_sapling_small_1":color=0x889b84;break;
+            }
+            if(key=="Plaster" && variant>=110 && variant<116)
+            {
+                map=variant switch {110=>"painted_brick",111=>"wood_plank_wall",112=>"rough_plaster_brick",
+                    113=>"blue_plaster_weathered",114=>"peeling_painted_wall",_=>"plastered_wall_02"};
+                color=variant switch {110=>0xb26650,111=>0xa97f50,112=>0xe2d3bb,113=>0x79a4bb,114=>0x9ca576,_=>0xe8b96e};
             }
             if(variant>=ResidentialIdentity.PaletteBase&&variant<ResidentialIdentity.PaletteBase+ResidentialIdentity.PaletteCount)
             {

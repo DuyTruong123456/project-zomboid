@@ -65,7 +65,7 @@ namespace Greywood
             courier.courier.Active&&(game.transmitted||game.Range(courier.x,courier.z)<15);
         static readonly int[] LandmarkIds={
             Parcel.Mercy,Parcel.Police,Parcel.Market,Parcel.School,Parcel.Prison,Parcel.Mall,
-            Parcel.Cinema,Parcel.Graveyard,Parcel.AirportTerminal,Parcel.AirportCabin,Parcel.Zoo,
+            Parcel.Cinema,Parcel.Graveyard,Parcel.AirportTerminal,Parcel.AirportCabin,Parcel.AirportCargo,Parcel.Zoo,
             Parcel.ObservationPost,Parcel.TestZone,Parcel.ZooAnnex,Parcel.TestBunker,
             Parcel.MilitaryCheckpoint,Parcel.MilitaryBarracks,Parcel.MilitaryAidStore,
             Reedwater.Cabin,Foxglove.Hut,RailYard.Id,OrchardTrade.House,Rainbreak.Lodge,DuskWatch.Cottage,

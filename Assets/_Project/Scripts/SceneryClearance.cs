@@ -29,7 +29,7 @@ namespace Greywood
         {
             if(float.IsNaN(x)||float.IsNaN(z)||float.IsNaN(radius)||float.IsInfinity(x)||float.IsInfinity(z)||float.IsInfinity(radius)||radius<0)return false;
             bool Box(float a,float b,float w,float d)=>Math.Abs(x-a)<w+radius&&Math.Abs(z-b)<d+radius;
-            if(Box(0,0,4,4)||Box(16,0,4,4))return false;
+            if(Box(0,0,4,4)||Box(16,0,4,4)||Box(184,71,8.5f,20)||Box(171,55,10,3))return false;
             if(parcels!=null)foreach(var h in parcels)
                 if(h!=null&&Box(h.x,h.z,h.w,h.d))return false;
             return true;

@@ -22,6 +22,42 @@ namespace Greywood
             cabin.FitCabin();
             all.Add(terminal);
             all.Add(cabin);
+            var cargo=new Parcel{id=AirportCargo,name="Greywood Airport • Air cargo",
+                x=165,z=64,w=6.5f,d=6,zone=County.Zone(165,64),plan=Plan.Office,
+                clue="Freight manifests point east to the grounded plane. Check the cold store and the repair bay."};
+            cargo.FitCargo();
+            all.Add(cargo);
+        }
+
+        public const int AirportCargo=78;
+        void FitCargo()
+        {
+            float m=Divider-z;
+            void Wall(float a,float b,float width,float depth)=>walls.Add(new Block(x+a,z+b,width,depth));
+            Fitting Put(Fixture k,float a,float b,string label,Item loot=Item.Food,int n=0,int yaw=0)
+            {
+                var f=Install(k,a,b,yaw,loot,n,0);f.label=label;return f;
+            }
+            foreach(int s in new[]{-1,1})
+            {
+                Wall(s*w,0,.2f,2*d);
+                Wall(s*(w+1)/2,-d,w-1,.2f);
+                float span=w/2-1;
+                Wall(s*span/2,m,span,.2f);Wall(s*(w-span/2),m,span,.2f);
+                Put(Fixture.InnerDoor,s*w/2,m,s<0?"Cold store":"Repair bay");
+                Put(Fixture.Box,s*5.6f,-4.8f,"Freight pallet",s<0?Item.Food:Item.Water,3);
+                Put(Fixture.Case,s*4.1f,-4.8f,"Unclaimed baggage",s<0?Item.Bandage:Item.Cell,2);
+                Put(Fixture.Box,s*5.6f,-2.8f,"Air freight",s<0?Item.Jeans:Item.Boots,1);
+            }
+            Wall(0,d,w*2,.2f);Wall(0,(d+m)/2,.2f,d-m);
+            Put(Fixture.Door,0,-d,"Cargo entrance");
+            Put(Fixture.Panel,w-.22f,-1.6f,"Cargo breaker",yaw:-90).height=1.15f;
+            Put(Fixture.Desk,-1.75f,-1.4f,"Freight desk",Item.Journal,1,180);
+            Put(Fixture.Freezer,-5.72f,3,"Refrigerated freight",Item.Food,3,90);
+            Put(Fixture.Medicine,-2,5.6f,"Air ambulance stock",Item.Antiseptic,2,180).height=1;
+            Put(Fixture.Workbench,3.2f,5.38f,"Aircraft workshop",yaw:180);
+            Put(Fixture.Tools,5.4f,3.8f,"Mechanic's kit",Item.Torch,1);
+            Put(Fixture.Case,1.18f,2.4f,"Crew luggage",Item.Rucksack,1);
         }
 
         void FitTerminal()
