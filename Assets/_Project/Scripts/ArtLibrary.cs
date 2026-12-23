@@ -29,6 +29,12 @@ namespace Greywood
         public Material ClinicalDispensingFloor=>Surface("MedicalDispensingFloor",0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
         public Material VergeGrowthFinish(CountySeason season)=>Surface("RoadVerges", (int)season);
+        public Material RegionalShoulderFinish(bool gravel)
+        {
+            var mat=Surface(gravel?"RegionalRoadGravel":"RegionalRoadPackedEarth",0);
+            if(streetCondition!=(StreetSurfaceCondition)(-1))ApplyRegionalShoulderWeather(mat,gravel);
+            return mat;
+        }
         public Material GasStopFinish(int piece)=>Surface("GasStop",piece);
         public Material WillowYardFinish(int piece)=>Surface("WillowYard",piece);
         public Material HealthyHair(string name)=>Surface(name,0);
@@ -140,6 +146,8 @@ namespace Greywood
                 case "ResidenceFloorCreamVinyl":map="old_linoleum_flooring_01";color=0xe2d9c0;gloss=.27f;break;
                 case "ResidenceFloorSlateVinyl":map="medical_vinyl_sheet";color=0x8aaba9;gloss=.21f;break;
                 case "RailBallast":map="rail_ballast";color=0xbeb6a7;gloss=.10f;break;
+                case "RegionalRoadPackedEarth":map="woodland_packed_trail";color=0xb5a38b;gloss=.08f;break;
+                case "RegionalRoadGravel":map="rail_ballast";color=0xaaa398;gloss=.10f;break;
                 case "RailTie":map="wood_planks_dirt";color=0x7c6855;gloss=.14f;break;
                 case "RailPaint":map="rusty_painted_metal";color=0xa96745;gloss=.23f;metal=.22f;break;
                 case "RailDoor":map="rusty_painted_metal";color=0x86614b;gloss=.20f;metal=.22f;break;
@@ -469,7 +477,7 @@ namespace Greywood
                 return tex;
             }
             var baseMap=Load(map);
-            var normal=key is "WreckDark" or "WreckSteel"?Load("rusty_painted_metal_N"):map==null||key=="RoadVerges"?null:Load((key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?"denim_fabric_N":key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key=="WoodlandTrail"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
+            var normal=key is "WreckDark" or "WreckSteel"?Load("rusty_painted_metal_N"):map==null||key=="RoadVerges"?null:Load((key is "MedicalLinen" or "BlackridgeLinen" or "BlackridgeMattress")?"denim_fabric_N":key=="WoodlandBirchBark"?"PH_pine_sapling_small_0_N":key is "WoodlandTrail" or "RegionalRoadPackedEarth"?"leafy_grass_N":key is "WoodlandBroadleaf" or "WoodlandFallenLeaf"?"PH_weed_plant_02_0_N":map+"_N");
             if(map!=null && !baseMap) Debug.LogError("Missing surface "+map);
             int flags=(normal?1:0)+(cut?2:0)+(glow!=Color.black?4:0);
             if(!templates.TryGetValue(flags,out var template))
@@ -598,6 +606,13 @@ namespace Greywood
             mat.SetFloat("_Smoothness",StreetWeatherAppearance.Gloss(streetCondition,asphalt,streetSubdued));
             mat.SetFloat("_BumpScale",StreetWeatherAppearance.Bump(streetCondition));
         }
+        void ApplyRegionalShoulderWeather(Material mat,bool gravel)
+        {
+            Color dry=ColorOf(gravel?0xaaa398:0xb5a38b);float shade=RegionalRoadShoulder.Shade(streetCondition);
+            mat.SetColor("_BaseColor",new Color(dry.r*shade,dry.g*shade,dry.b*shade,dry.a));
+            mat.SetFloat("_Smoothness",RegionalRoadShoulder.Gloss(streetCondition,gravel,streetSubdued));
+            mat.SetFloat("_BumpScale",StreetWeatherAppearance.Bump(streetCondition)*(gravel?.70f:.55f));
+        }
         public void StreetWeather(StreetSurfaceCondition condition,bool subdued)
         {
             ResidentialRoofWeather(condition,subdued);
@@ -615,6 +630,8 @@ namespace Greywood
             }
             Apply(0);
             for(int i=0;i<RegionalRoadAppearance.VariantCount;i++)Apply(RegionalRoadAppearance.FirstVariant+i);
+            if(finishes.TryGetValue(("RegionalRoadPackedEarth",0),out var earth))ApplyRegionalShoulderWeather(earth,false);
+            if(finishes.TryGetValue(("RegionalRoadGravel",0),out var gravel))ApplyRegionalShoulderWeather(gravel,true);
         }
         GroundFrost groundFrost=(GroundFrost)(-1);
         Texture groundDryMap;Color groundDryTint;

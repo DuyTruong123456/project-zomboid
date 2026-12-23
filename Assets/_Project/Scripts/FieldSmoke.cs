@@ -5080,8 +5080,20 @@ namespace Greywood
                 g.minutes=600;Present();Require(!g.Raining&&StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Damp&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.37f)<.001f,"actual residual damp");
                 yield return Capture("DampGreywoodStreet",.15f);
                 g.minutes=650;Present();Require(StreetWeatherAppearance.Condition(g)==StreetSurfaceCondition.Dry&&Mathf.Abs(asphalt.GetFloat("_Smoothness")-.28f)<.001f&&stripe.GetColor("_BaseColor")==color&&asphalt.mainTexture==asphaltMap&&System.Linq.Enumerable.All(roadAsphalt,m=>Mathf.Abs(m.GetFloat("_Smoothness")-.28f)<.001f)&&System.Linq.Enumerable.All(roadPavement,m=>Mathf.Abs(m.GetFloat("_Smoothness")-.19f)<.001f),"dry restored across regional palette, marking and texture unchanged");
-                yield return Capture("DryGreywoodStreet",.15f);economy=oldEco;prefs.quietCamera=oldQuiet;
-                Debug.Log("Street weather smoke PASS: real Greywood shared asphalt/pavement rain, damp and dry visual materials, reduced motion and unchanged markings");inRun=false;RequestOrderlyExit();yield break;
+                yield return Capture("DryGreywoodStreet",.15f);
+                void VisitRoad(float x,float z){g.X=g.CameraX=x;g.Z=g.CameraZ=z;g.Refresh(true);g.Travel(0);Present();}
+                VisitRoad(-210,-153);
+                Require(regionalShoulderRenderer&&regionalShoulderRenderer.gameObject.activeSelf&&regionalShoulderPlan.Count>=3&&
+                    regionalShoulderMesh.vertexCount==regionalShoulderPlan.Count*RegionalRoadShoulder.VerticesPerPatch&&
+                    regionalShoulderRenderer.sharedMaterials.Length==2&&regionalShoulderRenderer.sharedMaterials[0].mainTexture==
+                    Resources.Load<Texture2D>("Art/Maps/woodland_packed_trail")&&regionalShoulderRenderer.sharedMaterials[1].mainTexture==Resources.Load<Texture2D>("Art/Maps/rail_ballast"),
+                    "actual streamed rural shoulder drifts reuse source earth and gravel textures");
+                yield return Capture("RegionalRuralRoadShoulders",.15f);
+                VisitRoad(-171,150);Require(regionalShoulderRenderer.gameObject.activeSelf&&regionalShoulderPlan.Count>=2,"freight shoulder context");
+                yield return Capture("RegionalFreightRoadShoulders",.15f);
+                VisitRoad(8,6);Require(regionalShoulderPlan.Count==0&&!regionalShoulderRenderer.gameObject.activeSelf,"clean urban road has no broad rural drifts");
+                economy=oldEco;prefs.quietCamera=oldQuiet;
+                Debug.Log("Street weather smoke PASS: real shared regional asphalt/pavement rain, damp and dry, unchanged markings and bounded rural/freight shoulder drifts");inRun=false;RequestOrderlyExit();yield break;
             }
             if(objectiveFilterSmoke)
             {

@@ -6,7 +6,7 @@ public static class Runner
 {
     public static void Main()
     {
-        Checks.Run();WorldGeographyChecks.Run();RegionalRoadAppearanceChecks.Run();RegionalFacilityArchitectureChecks.Run();
+        Checks.Run();WorldGeographyChecks.Run();RegionalRoadAppearanceChecks.Run();RegionalRoadShoulderChecks.Run();RegionalFacilityArchitectureChecks.Run();
         Console.WriteLine("Residential identity: "+ResidentialIdentityChecks.Run());
         var baby=new Expedition{difficulty=Expedition.BabyDifficulty,scares=true,minutes=720,silence=999};
         if(!baby.ChooseOrigin(SurvivorOrigin.RailTechnician)||!baby.ChooseStartChallenge(StartChallenge.ExhaustedArrival)||baby.hunger!=0||baby.thirst!=0)throw new Exception("Baby starting needs");

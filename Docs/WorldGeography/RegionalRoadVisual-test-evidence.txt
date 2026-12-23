@@ -13,3 +13,20 @@ Two identical tools retained separate wear
 County interior interaction approaches 5660/5660
 221 parcels, 36 upper floors, 634 upstairs objects
 Actual Unity runtime and NUnit source compile PASS; enhanced native street-weather smoke not executed.
+World geography: 14,641 full-map samples, bounded continuous fields, actual landmarks, compatible/invalid profiles, critical injection, 222 stable footprints, pine zoning and preserved 75 authored trees passed.
+Rural dust 0.86; city dust 0.02; freight industrial 1.00; city industrial 0.00
+Regional road palettes: 1045 actual modules, 12 shared variants, avg dust 0.497, industry 0.080, maximum adjacent dust/industry steps 2/1; original road axes, materials, weather semantics and widths preserved.
+Regional shoulders: 1649 deterministic candidates, 1053 actual clear patches (791 earth, 262 gravel); rural 24, city 0, freight 13, economy 20; 361 streaming points, max 32 active. Original geometry/width/road crossings/doors/apron preserved.
+Regional patch dominant land use counts: DeepForest:184, Farmland:561, Village:167, Suburban:4, UrbanResidential:0, CityCentre:0, Industrial:113, SpecialInfrastructure:24
+91 Ridge water tower: 54 bounded render-only structure parts, 31 existing fittings, 2 preserved passages, actual service/rear finishes + existing entry passed.
+96 Market warehouse: 54 bounded render-only structure parts, 35 existing fittings, 2 preserved passages, actual service/rear finishes + existing entry passed.
+97 East school annex: 24 bounded render-only structure parts, 35 existing fittings, 2 preserved passages, actual service/rear finishes + existing entry passed.
+104 Ash playground: 39 bounded render-only structure parts, 35 existing fittings, 2 preserved passages, actual service/rear finishes + existing entry passed.
+105 South terrace shops: 43 bounded render-only structure parts, 35 existing fittings, 2 preserved passages, actual service/rear finishes + existing entry passed.
+Regional facilities: distinct tower/depot/school/playground/terrace architecture, overhead-only access and original functional layout/stock validated. Native scene not yet approved.
+Shelter to outer doorsteps 220/220
+4400 doorstep visits with open/close in 581.39 ms, 56 infected, 220 deltas
+Two identical tools retained separate wear
+County interior interaction approaches 5660/5660
+221 parcels, 36 upper floors, 634 upstairs objects
+Regional shoulder actual Unity runtime/NUnit source compile PASS; extended native weather/shoulder smoke pending.

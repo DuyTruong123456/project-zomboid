@@ -37,7 +37,7 @@ namespace Greywood
             return new RegionalRoadPalette(DustInfluence(s)*(1-arterial*.42f),
                 s.Weight(GeoRegion.Industrial)*(1-arterial*.28f),arterial);
         }
-        public static RegionalRoadPalette At(bool vertical,int lane,int tile)
+        static RegionalRoadPalette Compute(bool vertical,int lane,int tile)
         {
             // lane here is the actual coordinate, not a region index. A three
             // module low-pass blend samples the two neighbors so shared hues
@@ -46,6 +46,23 @@ namespace Greywood
             var a=Raw(vertical,lane,along-ModuleLength);var b=Raw(vertical,lane,along);var c=Raw(vertical,lane,along+ModuleLength);
             return new RegionalRoadPalette((a.Dust+2*b.Dust+c.Dust)*.25f,(a.Industry+2*b.Industry+c.Industry)*.25f,
                 (a.ArterialInfluence+2*b.ArterialInfluence+c.ArterialInfluence)*.25f);
+        }
+        static RegionalRoadPalette[,] Build(bool vertical)
+        {
+            var lanes=vertical?County.RoadsX:County.RoadsZ;
+            var table=new RegionalRoadPalette[lanes.Length,55];
+            for(int lane=0;lane<lanes.Length;lane++)for(int tile=-27;tile<=27;tile++)
+                table[lane,tile+27]=Compute(vertical,lanes[lane],tile);
+            return table;
+        }
+        // Geography and the original road coordinates are static. Reuse all
+        // 1,045 choices across scene construction and shoulder streaming,
+        // rather than allocate geographical samples on every movement update.
+        static readonly RegionalRoadPalette[,] verticalTable=Build(true),horizontalTable=Build(false);
+        public static RegionalRoadPalette At(bool vertical,int lane,int tile)
+        {
+            int index=Array.IndexOf(vertical?County.RoadsX:County.RoadsZ,lane);
+            return index>=0&&tile>=-27&&tile<=27?(vertical?verticalTable:horizontalTable)[index,tile+27]:Compute(vertical,lane,tile);
         }
         static int Blend(int a,int b,float t)
         {

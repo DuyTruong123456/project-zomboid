@@ -94,7 +94,7 @@ namespace Greywood
             ReleasePortraitStudio();
             if(portraitCamera)Destroy(portraitCamera.gameObject);if(portrait)Destroy(portrait);
             foreach(var m in tileFinish)if(m){Destroy(m.mainTexture);Destroy(m);}
-            FreeFittedWheels();FreeWillowPlayground();FreeGasStation();FreeVergeGrowth();foreach(var mat in finishes.Values)Destroy(mat);
+            FreeFittedWheels();FreeWillowPlayground();FreeGasStation();FreeVergeGrowth();FreeRegionalRoadShoulders();foreach(var mat in finishes.Values)Destroy(mat);
             FreeGeneratorServices();if(collectorFunnelMesh)Destroy(collectorFunnelMesh);ReleaseMilitaryPerimeter();
             foreach(var fx in plumes)fx?.Release();
             if(embers)Destroy(embers);
@@ -145,7 +145,7 @@ namespace Greywood
                 }
             }
             if(roadCenterMoved || streetTraceEconomy!=economy)RefreshStreetTraces();
-            UpdateVergeGrowth(roadCenterMoved);
+            UpdateVergeGrowth(roadCenterMoved);UpdateRegionalRoadShoulders(roadCenterMoved);
             art.StreetWeather(StreetWeatherAppearance.Condition(game),economy||prefs.quietCamera);
             art.GroundFrostWeather(CountyFrostAppearance.Condition(game));
             float daylight=Mathf.SmoothStep(0,1,Mathf.Min((game.minutes-300)/60,(1140-game.minutes)/60));
