@@ -5168,6 +5168,13 @@ namespace Greywood
                         yield return Capture("MarketWarehouseActualReceivingShelf",.12f);
                         int before=g.bag.Count(rack.o.loot);g.Act(rack.o,"Take");Require(rack.o.state.stock==stock-1&&g.bag.Count(rack.o.loot)==before+1,"actual finite receiving stock transferred exactly once");
                         g.Act(rack.o,"Close");
+                        // The intentional Take above changes exactly one original stock entry.
+                        // Keep the full parcel comparison strict for every other fixture and property.
+                        int rackIndex=h.items.IndexOf(rack.o);
+                        Require(rackIndex>=0&&originalFixtures[rackIndex].id==rack.o.id&&originalFixtures[rackIndex].stock==stock,
+                            "receiving shelf is the original snapshotted fixture");
+                        var prior=originalFixtures[rackIndex];
+                        originalFixtures[rackIndex]=(prior.id,prior.kind,prior.X,prior.Z,prior.stock-1,prior.loot);
                     }
                     Stand(h,door.X,door.Z-1f);g.Act(door,"Close");Require(!door.state.open&&door.Solid,"original door closes and still blocks passage "+name);
                     if(h.id==RegionalFacilityArchitecture.AshPlayground)
