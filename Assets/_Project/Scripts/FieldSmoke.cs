@@ -5201,6 +5201,10 @@ namespace Greywood
                     regionalShoulderRenderer.sharedMaterials.Length==2&&regionalShoulderRenderer.sharedMaterials[0].mainTexture==
                     Resources.Load<Texture2D>("Art/Maps/woodland_packed_trail")&&regionalShoulderRenderer.sharedMaterials[1].mainTexture==Resources.Load<Texture2D>("Art/Maps/rail_ballast"),
                     "actual streamed rural shoulder drifts reuse source earth and gravel textures");
+                var crossing=junctions.Find(q=>Mathf.Abs(q.position.x+210)<.01f&&Mathf.Abs(q.position.z+150)<.01f);
+                Require(junctions.Count==90&&crossing&&crossing.gameObject.activeSelf&&crossing.GetComponent<MeshFilter>().sharedMesh==junctionAsphalt&&
+                    crossing.GetComponent<MeshRenderer>().sharedMaterial.name=="worn_asphalt"&&crossing.GetComponentsInChildren<Collider>(true).Length==0&&junctionClipped.Count>0&&junctionClipped.Count<=20,
+                    "actual rural intersection uses shared original asphalt and clipped source shoulders");
                 yield return Capture("RegionalRuralRoadShoulders",.15f);
                 VisitRoad(-171,150);Require(regionalShoulderRenderer.gameObject.activeSelf&&regionalShoulderPlan.Count>=2,"freight shoulder context");
                 yield return Capture("RegionalFreightRoadShoulders",.15f);

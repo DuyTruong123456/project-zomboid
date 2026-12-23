@@ -41,13 +41,54 @@ public sealed class StreetWeatherSceneTests
             Shared(roadAsphalt,asphalt);Shared(roadPavement,pavement);
             foreach(var stripe in slots.Where(m=>m.name=="Stripe"))roadStripes.Add(stripe);
         }
+        // Inspect original mesh slots after actual clipping, including UVs
+        // and each triangle's entire longitudinal span, not just its centroid.
+        var checkedMeshes=new System.Collections.Generic.HashSet<Mesh>();
+        void CheckArm(int index,bool vertical,int tile)
+        {
+            if(!RegionalRoadIntersection.Modified(vertical,tile))return;
+            var root=streets[index];var keep=RegionalRoadIntersection.Keep(vertical,tile);
+            foreach(var filter in root.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var mesh=filter.sharedMesh;
+                Assert.IsTrue(mesh.isReadable);Assert.IsTrue(mesh.name.StartsWith("Street original geometry"));
+                if(!checkedMeshes.Add(mesh))continue;
+                Assert.Greater(mesh.vertexCount,0);Assert.AreEqual(mesh.vertexCount,mesh.normals.Length);
+                Assert.AreEqual(mesh.vertexCount,mesh.uv.Length);Assert.AreEqual(mesh.vertexCount,mesh.tangents.Length);
+                var along=mesh.vertices.Select(v=>root.InverseTransformPoint(filter.transform.TransformPoint(v)).z).ToArray();
+                for(int slot=0;slot<mesh.subMeshCount;slot++)
+                {
+                    var indices=mesh.GetTriangles(slot);
+                    for(int i=0;i<indices.Length;i+=3)
+                    {
+                        float a=along[indices[i]],b=along[indices[i+1]],c=along[indices[i+2]];
+                        float min=Mathf.Min(a,Mathf.Min(b,c)),max=Mathf.Max(a,Mathf.Max(b,c));
+                        if(!keep.Any(k=>min>=k.min-.001f&&max<=k.max+.001f))
+                            Assert.Fail("Visible source triangle crosses the actual perpendicular carriageway: "+root.position+" "+slot);
+                    }
+                }
+                Assert.AreEqual(0,root.GetComponentsInChildren<Collider>(true).Length);
+            }
+        }
+        var junctions=(System.Collections.Generic.List<Transform>)klass.GetField("junctions",Private).GetValue(controller);
+        Assert.AreEqual(RegionalRoadIntersection.JunctionCount,junctions.Count);Assert.AreEqual(90,junctions.Count);
+        var fill=junctions[0].GetComponent<MeshFilter>().sharedMesh;
+        Assert.AreEqual(9,fill.vertexCount);Assert.AreEqual(24,fill.triangles.Length);
+        Assert.AreEqual(5.022f,fill.bounds.size.x,.001f);Assert.AreEqual(5.022f,fill.bounds.size.z,.001f);
+        foreach(var root in junctions)
+        {
+            Assert.Contains(Mathf.RoundToInt(root.position.x),County.RoadsX);Assert.Contains(Mathf.RoundToInt(root.position.z),County.RoadsZ);
+            Assert.AreSame(fill,root.GetComponent<MeshFilter>().sharedMesh);
+            Assert.AreEqual("worn_asphalt",root.GetComponent<MeshRenderer>().sharedMaterial.name);
+            Assert.AreEqual(0,root.GetComponentsInChildren<Collider>(true).Length);
+        }
         int index=0;
         for(int tile=-27;tile<=27;tile++)
         {
-            foreach(int lane in County.RoadsX)CheckModule(index++,true,lane,tile);
-            foreach(int lane in County.RoadsZ)CheckModule(index++,false,lane,tile);
+            foreach(int lane in County.RoadsX){CheckArm(index,true,tile);CheckModule(index++,true,lane,tile);}
+            foreach(int lane in County.RoadsZ){CheckArm(index,false,tile);CheckModule(index++,false,lane,tile);}
         }
-        Assert.AreEqual(index,streets.Count);Assert.AreEqual(1045,index);
+        Assert.AreEqual(index,streets.Count);Assert.AreEqual(1045,index);Assert.Greater(checkedMeshes.Count,0);Assert.LessOrEqual(checkedMeshes.Count,20);
         Assert.Greater(roadAsphalt.Count,1);Assert.LessOrEqual(roadAsphalt.Count,RegionalRoadAppearance.VariantCount+1);
         Assert.AreEqual(roadAsphalt.Count,roadAsphalt.Values.Distinct().Count());
         Assert.AreEqual(roadPavement.Count,roadPavement.Values.Distinct().Count());

@@ -113,6 +113,7 @@ namespace Greywood
         public ArtLibrary(Material surface) { paint=surface; }
 
         static Color ColorOf(int hex)=>new Color32((byte)(hex>>16),(byte)(hex>>8),(byte)hex,255);
+        public Material RegionalIntersectionFinish(int variant)=>Surface("worn_asphalt",variant);
         Material Surface(string key,int variant)
         {
             if(finishes.TryGetValue((key,variant),out var result)) return result;

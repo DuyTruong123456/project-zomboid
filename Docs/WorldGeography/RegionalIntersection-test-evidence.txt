@@ -1,0 +1,16 @@
+Regional intersections: 1045 original modules, 350 arms need clipping, 9 unique span patterns, 90 actual continuous crossing centers; 19,800 interval samples passed.
+Rural dust 0.86; city dust 0.02; freight industrial 1.00; city industrial 0.00
+Regional road palettes: 1045 actual modules, 12 shared variants, avg dust 0.497, industry 0.080, maximum adjacent dust/industry steps 2/1; original road axes, materials, weather semantics and widths preserved.
+Regional shoulders: 1649 deterministic candidates, 1053 actual clear patches (791 earth, 262 gravel); rural 24, city 0, freight 13, economy 20; 361 streaming points, max 32 active. Original geometry/width/road crossings/doors/apron preserved.
+Regional patch dominant land use counts: DeepForest:184, Farmland:561, Village:167, Suburban:4, UrbanResidential:0, CityCentre:0, Industrial:113, SpecialInfrastructure:24
+Ridge raw service: actual municipal pump output, natural outage storage, distinct actions, local jug transport, no free resource, capacity, safety, reload, absent legacy state and unrelated taps passed.
+Shelter to outer doorsteps 220/220
+4400 doorstep visits with open/close in 544.28 ms, 56 infected, 220 deltas
+Two identical tools retained separate wear
+County interior interaction approaches 5660/5660
+221 parcels, 36 upper floors, 634 upstairs objects
+
+Runtime Roslyn exit 0
+EditMode Roslyn exit 0
+PlayMode Roslyn exit 0
+Actual native screenshot/Unity import gate pending

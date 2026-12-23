@@ -94,7 +94,7 @@ namespace Greywood
             ReleasePortraitStudio();
             if(portraitCamera)Destroy(portraitCamera.gameObject);if(portrait)Destroy(portrait);
             foreach(var m in tileFinish)if(m){Destroy(m.mainTexture);Destroy(m);}
-            FreeFittedWheels();FreeWillowPlayground();FreeGasStation();FreeVergeGrowth();FreeRegionalRoadShoulders();foreach(var mat in finishes.Values)Destroy(mat);
+            FreeFittedWheels();FreeWillowPlayground();FreeGasStation();FreeVergeGrowth();FreeRegionalRoadShoulders();FreeStreetIntersections();foreach(var mat in finishes.Values)Destroy(mat);
             FreeGeneratorServices();if(collectorFunnelMesh)Destroy(collectorFunnelMesh);ReleaseMilitaryPerimeter();
             foreach(var fx in plumes)fx?.Release();
             if(embers)Destroy(embers);
@@ -143,6 +143,7 @@ namespace Greywood
                     var p=street.position;
                     street.gameObject.SetActive(game.Range(p.x,p.z)<46);
                 }
+                foreach(var junction in junctions){var p=junction.position;junction.gameObject.SetActive(game.Range(p.x,p.z)<46);}
             }
             if(roadCenterMoved || streetTraceEconomy!=economy)RefreshStreetTraces();
             UpdateVergeGrowth(roadCenterMoved);UpdateRegionalRoadShoulders(roadCenterMoved);
