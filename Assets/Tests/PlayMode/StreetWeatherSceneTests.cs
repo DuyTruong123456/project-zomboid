@@ -19,23 +19,95 @@ public sealed class StreetWeatherSceneTests
         var apply=art.GetType().GetMethod("StreetWeather");
         var terrain=(Transform)klass.GetField("terrainRoot",Private).GetValue(controller);
         var mats=terrain.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).Where(m=>m!=null).Distinct().ToArray();
-        var asphalt=mats.Single(m=>m.name=="worn_asphalt");var pavement=mats.Single(m=>m.name=="concrete_pavement_02");
-        var stripe=mats.First(m=>m.name=="Stripe");var stripes=stripe.GetColor("_BaseColor");
-        var asphaltMap=asphalt.mainTexture;var pavementMap=pavement.mainTexture;
-        var g=new Expedition{day=1,minutes=0};
+        // The 9m real street modules share a bounded palette, rather than
+        // exactly one material. Verify the renderers actually use the palette
+        // planned for each original road coordinate and share each palette slot.
+        var streets=(System.Collections.Generic.List<Transform>)klass.GetField("streets",Private).GetValue(controller);
+        var roadAsphalt=new System.Collections.Generic.Dictionary<int,Material>();
+        var roadPavement=new System.Collections.Generic.Dictionary<int,Material>();
+        var roadStripes=new System.Collections.Generic.HashSet<Material>();
+        void CheckModule(int index,bool vertical,int lane,int tile)
+        {
+            var t=streets[index];int variant=RegionalRoadAppearance.At(vertical,lane,tile).Variant;
+            Assert.AreEqual(vertical?lane:tile*9,t.position.x,.01f);
+            Assert.AreEqual(vertical?tile*9:lane,t.position.z,.01f);
+            var slots=t.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).Where(m=>m).Distinct().ToArray();
+            var asphalt=slots.Single(m=>m.name=="worn_asphalt");var pavement=slots.Single(m=>m.name=="concrete_pavement_02");
+            void Shared(System.Collections.Generic.Dictionary<int,Material> map,Material material)
+            {
+                if(map.TryGetValue(variant,out var previous))Assert.AreSame(previous,material,"shared material within palette "+variant);
+                else map.Add(variant,material);
+            }
+            Shared(roadAsphalt,asphalt);Shared(roadPavement,pavement);
+            foreach(var stripe in slots.Where(m=>m.name=="Stripe"))roadStripes.Add(stripe);
+        }
+        int index=0;
+        for(int tile=-27;tile<=27;tile++)
+        {
+            foreach(int lane in County.RoadsX)CheckModule(index++,true,lane,tile);
+            foreach(int lane in County.RoadsZ)CheckModule(index++,false,lane,tile);
+        }
+        Assert.AreEqual(index,streets.Count);Assert.AreEqual(1045,index);
+        Assert.Greater(roadAsphalt.Count,1);Assert.LessOrEqual(roadAsphalt.Count,RegionalRoadAppearance.VariantCount+1);
+        Assert.AreEqual(roadAsphalt.Count,roadAsphalt.Values.Distinct().Count());
+        Assert.AreEqual(roadPavement.Count,roadPavement.Values.Distinct().Count());
+        Assert.AreEqual(roadAsphalt.Count,roadPavement.Count);
+        Assert.AreEqual(1,roadStripes.Count,"paint markings still shared across regional variants");
+
+        var asphalt=mats.Where(m=>m.name=="worn_asphalt").ToArray();
+        var pavement=mats.Where(m=>m.name=="concrete_pavement_02").ToArray();
+        // Include any legacy base material outside the roads as well.
+        CollectionAssert.IsSubsetOf(roadAsphalt.Values.ToArray(),asphalt);
+        CollectionAssert.IsSubsetOf(roadPavement.Values.ToArray(),pavement);
+        Assert.LessOrEqual(asphalt.Length,RegionalRoadAppearance.VariantCount+1);
+        Assert.LessOrEqual(pavement.Length,RegionalRoadAppearance.VariantCount+1);
+        var stripes=mats.Where(m=>m.name=="Stripe").ToDictionary(m=>m,m=>m.GetColor("_BaseColor"));
+        Assert.IsNotEmpty(stripes);
+        var asphaltMap=asphalt[0].mainTexture;var pavementMap=pavement[0].mainTexture;
+        var asphaltNormal=asphalt[0].GetTexture("_BumpMap");var pavementNormal=pavement[0].GetTexture("_BumpMap");
+        Assert.NotNull(asphaltMap);Assert.NotNull(pavementMap);Assert.NotNull(asphaltNormal);Assert.NotNull(pavementNormal);
+
+        var g=new Expedition{day=1,minutes=0};Assert.AreEqual(StreetSurfaceCondition.Dry,StreetWeatherAppearance.Condition(g));
         apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),false});
-        Color asphaltDry=asphalt.GetColor("_BaseColor"),pavementDry=pavement.GetColor("_BaseColor");
-        g.minutes=450;Assert.True(g.Raining);apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),false});
-        Assert.Less(asphalt.GetColor("_BaseColor").r,asphaltDry.r);
-        Assert.Less(pavement.GetColor("_BaseColor").r,pavementDry.r);
-        Assert.AreEqual(.55f,asphalt.GetFloat("_Smoothness"),.001f);Assert.AreEqual(.38f,pavement.GetFloat("_Smoothness"),.001f);
-        apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),true});
-        Assert.AreEqual(.43f,asphalt.GetFloat("_Smoothness"),.001f);
-        g.minutes=600;apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),false});
-        Assert.AreEqual(.37f,asphalt.GetFloat("_Smoothness"),.001f);
-        g.minutes=650;apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),false});
-        Assert.AreEqual(asphaltDry,asphalt.GetColor("_BaseColor"));Assert.AreEqual(pavementDry,pavement.GetColor("_BaseColor"));
-        Assert.AreEqual(stripes,stripe.GetColor("_BaseColor"));Assert.AreSame(asphaltMap,asphalt.mainTexture);Assert.AreSame(pavementMap,pavement.mainTexture);
+        var dry=asphalt.Concat(pavement).ToDictionary(m=>m,m=>m.GetColor("_BaseColor"));
+        void SameColor(Color expected,Color actual,string label)
+        {
+            Assert.AreEqual(expected.r,actual.r,.0001f,label+" R");Assert.AreEqual(expected.g,actual.g,.0001f,label+" G");
+            Assert.AreEqual(expected.b,actual.b,.0001f,label+" B");Assert.AreEqual(expected.a,actual.a,.0001f,label+" A");
+        }
+        Color DryTint(int variant,bool isAsphalt)
+        {int rgb=RegionalRoadAppearance.DryTint(variant,isAsphalt);return new Color32((byte)(rgb>>16),(byte)(rgb>>8),(byte)rgb,255);}
+        foreach(var pair in roadAsphalt)SameColor(DryTint(pair.Key,true),dry[pair.Value],"actual asphalt geographical tint "+pair.Key);
+        foreach(var pair in roadPavement)SameColor(DryTint(pair.Key,false),dry[pair.Value],"actual pavement geographical tint "+pair.Key);
+        void Verify(StreetSurfaceCondition condition,bool subdued)
+        {
+            foreach(var material in asphalt.Concat(pavement))
+            {
+                bool isAsphalt=material.name=="worn_asphalt";Color original=dry[material];
+                float shade=StreetWeatherAppearance.Shade(condition,isAsphalt);
+                var color=material.GetColor("_BaseColor");
+                SameColor(new Color(original.r*shade,original.g*shade,original.b*shade,original.a),color,material.name+" "+condition);
+                if(condition!=StreetSurfaceCondition.Dry)Assert.Less(color.r,original.r);
+                Assert.AreEqual(StreetWeatherAppearance.Gloss(condition,isAsphalt,subdued),material.GetFloat("_Smoothness"),.001f);
+                Assert.AreEqual(StreetWeatherAppearance.Bump(condition),material.GetFloat("_BumpScale"),.001f);
+                Assert.AreSame(isAsphalt?asphaltMap:pavementMap,material.mainTexture);
+                Assert.AreSame(isAsphalt?asphaltNormal:pavementNormal,material.GetTexture("_BumpMap"));
+            }
+            foreach(var pair in stripes)Assert.AreEqual(pair.Value,pair.Key.GetColor("_BaseColor"));
+        }
+        Verify(StreetSurfaceCondition.Dry,false);
+        g.minutes=450;Assert.True(g.Raining);Assert.AreEqual(StreetSurfaceCondition.RainWet,StreetWeatherAppearance.Condition(g));
+        apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),false});Verify(StreetSurfaceCondition.RainWet,false);
+        foreach(var m in asphalt)Assert.AreEqual(.55f,m.GetFloat("_Smoothness"),.001f);
+        foreach(var m in pavement)Assert.AreEqual(.38f,m.GetFloat("_Smoothness"),.001f);
+        apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),true});Verify(StreetSurfaceCondition.RainWet,true);
+        foreach(var m in asphalt)Assert.AreEqual(.43f,m.GetFloat("_Smoothness"),.001f);
+        g.minutes=600;Assert.AreEqual(StreetSurfaceCondition.Damp,StreetWeatherAppearance.Condition(g));
+        apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),false});Verify(StreetSurfaceCondition.Damp,false);
+        foreach(var m in asphalt)Assert.AreEqual(.37f,m.GetFloat("_Smoothness"),.001f);
+        g.minutes=650;Assert.AreEqual(StreetSurfaceCondition.Dry,StreetWeatherAppearance.Condition(g));
+        apply.Invoke(art,new object[]{StreetWeatherAppearance.Condition(g),false});Verify(StreetSurfaceCondition.Dry,false);
+        foreach(var pair in dry)Assert.AreEqual(pair.Value,pair.Key.GetColor("_BaseColor"));
         yield return SceneManager.LoadSceneAsync("Greywood");
         LogAssert.NoUnexpectedReceived();
     }
