@@ -7785,10 +7785,19 @@ namespace Greywood
                 var checkin=terminal.items.Find(AirportAppearance.Checkin);Stand(terminal,checkin.X,checkin.Z+1.25f);Present();yield return null;
                 Require(chunks.TryGetValue(terminal.id,out var terminalView)&&terminalView.props.Exists(p=>p.o==checkin&&p.model.name=="AirportCheckinDesk.0"&&p.moving.name=="DrawerAirportCheckin.0"&&p.airportScreenPower==true)&&terminalView.props.FindAll(p=>AirportAppearance.DepartureSeat(p.o)).Count==3&&terminalView.props.FindAll(p=>AirportAppearance.DepartureSeat(p.o)).TrueForAll(p=>p.model.name=="AirportDepartureSeat.0"),"actual powered check-in screen and real original airport departure seating");
                 Require(terminalView.airportBoardText&&terminalView.airportBoardPower==terminal.Power&&terminalView.tiles&&terminalView.tiles.GetComponent<Renderer>().sharedMaterial.name=="AirportTerminalFloor","actual powered grounded flight board and terminal flooring");
-                var mounted=terminalView.details.Find("Airport mounted / CHECK-IN");
+                // Transform.Find interprets slashes as hierarchy paths; these
+                // renderers have literal slash characters in their direct names.
+                Transform MountedSign(string title)
+                {
+                    foreach(Transform child in terminalView.details)
+                        if(child.name=="Airport mounted / "+title)return child;
+                    return null;
+                }
+                var mounted=MountedSign("CHECK-IN");
+                if(mounted)Debug.Log($"Actual mounted check-in sign position {mounted.position}, children {mounted.childCount}");
                 Require(mounted&&Mathf.Abs(mounted.position.x-(terminal.x-terminal.w+.185f))<.03f&&Mathf.Abs(mounted.position.z-checkin.Z)<.03f&&mounted.childCount==4,
                     "actual check-in sign flush to its real wall, mounted clear of player and desk");
-                Require(terminalView.details.Find("Airport mounted / DEPARTURES")&&terminalView.details.Find("Airport mounted / DISPATCH")&&terminalView.details.Find("Airport mounted / BAGGAGE")&&terminalView.details.Find("Airport mounted / APRON / GATE"),"actual terminal door and waiting signs installed");
+                Require(MountedSign("DEPARTURES")&&MountedSign("DISPATCH")&&MountedSign("BAGGAGE")&&MountedSign("APRON / GATE"),"actual terminal door and waiting signs installed");
                 yield return Capture("AirportActualCheckin",.16f);
                 bool terminalOn=terminal.Find(Fixture.Panel).state.on;terminal.Find(Fixture.Panel).state.on=false;UpdateAirportBoard(terminalView,true);
                 Require(terminalView.airportBoardPower==false&&!terminalView.airportBoardText.gameObject.activeSelf,"actual terminal blackout hides grounded flight display");
