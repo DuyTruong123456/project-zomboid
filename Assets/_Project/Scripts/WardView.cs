@@ -113,7 +113,12 @@ namespace Greywood
             }
             if(rig.diffuser)
             {
-                rig.light=Bulb("Mercy walk-in canopy courtesy light",canopy.position+Vector3.down*.028f+Vector3.back*.28f,Tint(0xd0e8e5),5.2f,0);
+                // All three fixtures share a restrained downward wash. A
+                // point light shone through the opaque roof in the actual night
+                // capture; the directed beam keeps the streetlight independent.
+                rig.light=Bulb("Mercy walk-in canopy courtesy light",canopy.position+Vector3.down*.028f+Vector3.back*.28f,Tint(0xd0e8e5),3.8f,0);
+                rig.light.type=LightType.Spot;rig.light.spotAngle=82;rig.light.innerSpotAngle=54;
+                rig.light.transform.rotation=Quaternion.LookRotation(new Vector3(0,-1,.20f));
                 rig.light.enabled=false;
             }
             // Sign uses the actual original inset on FBX; no second floating
@@ -136,7 +141,7 @@ namespace Greywood
             if(rig.light)
             {
                 rig.light.enabled=active&&game.Range(rig.canopy.position.x,rig.canopy.position.z)<10;
-                rig.light.intensity=rig.light.enabled?2.8f:0;
+                rig.light.intensity=rig.light.enabled?1.45f:0;
             }
             if(rig.active==active)return;
             rig.active=active;

@@ -164,7 +164,7 @@ namespace Greywood {
    Outside();yield return null;r=Rig();Need(r.active==false&&!r.light.enabled&&Emission(r).maxColorComponent<.0001f,"actual night blackout dark lens and no light");
    yield return Shot("MercyEntryNightBlackout");
    Panel();g.Act(panel,"Switch on");Need(ground.Power,"real ground floor breaker restored");
-   Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&Emission(r).g>.1f,"actual night powered lens and bounded entrance light");
+   Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&r.light.type==LightType.Spot&&Vector3.Dot(r.light.transform.forward,Vector3.down)>.95f&&Emission(r).g>.1f,"actual night powered lens and bounded entrance light");
    yield return Shot("MercyEntryNightPowered");
    var oldRenderer=r.diffuser;int oldSlot=r.index;var oldLight=r.light;
    g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Present();yield return null;
