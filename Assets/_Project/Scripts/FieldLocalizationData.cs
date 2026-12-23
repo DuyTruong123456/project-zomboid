@@ -5,6 +5,12 @@ namespace Greywood
     {
         static readonly Dictionary<string,string> supplement=new()
         {
+            ["Packing table"]="Bàn đóng hàng",
+            ["Receiving stock rack"]="Kệ hàng nhập kho",
+            ["Staff break bench"]="Ghế nghỉ nhân viên kho",
+            ["Dispatch monitor"]="Màn hình điều phối hàng",
+            ["Dispatch records drawer"]="Ngăn hồ sơ điều phối",
+            ["Packing supplies cabinet"]="Tủ vật tư đóng hàng",
             ["Use it before dark"]="Dùng bữa trước khi trời tối",
             ["Meal used before spoilage"]="Đã dùng bữa trước khi bị ôi",
             ["Meal kept cold after power returned"]="Bữa ăn tiếp tục được giữ lạnh khi có điện",

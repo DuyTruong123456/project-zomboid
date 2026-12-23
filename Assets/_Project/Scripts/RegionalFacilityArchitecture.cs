@@ -40,6 +40,15 @@ namespace Greywood
         public static bool SchoolExterior(Parcel p)=>Supports(p)&&p.id==EastSchoolAnnex;
         public static bool ServiceFloor(Parcel p,ResidenceFloorPatch patch)=>
             Supports(p)&&patch.front<=p.Divider+.01f;
+        // Parcel 96 front room is the old wholesale receiving hall. Use real
+        // existing interactive fixtures, never duplicate stock or alter save IDs.
+        public static bool WarehouseFront(Fitting f)=>f?.house!=null&&f.house.id==MarketWarehouse&&Supports(f.house)&&f.z<f.house.Divider;
+        public static bool WarehouseRack(Fitting f)=>WarehouseFront(f)&&f.kind==Fixture.Bookcase;
+        public static string WarehouseModel(Fitting f)=>!WarehouseFront(f)?null:f.kind switch{
+            Fixture.Table=>"WarehousePackingTable",Fixture.Bookcase=>"WarehouseReceivingRack",Fixture.Sofa=>"WarehouseStaffBench",_=>null};
+        public static string WarehouseTitle(Fitting f)=>!WarehouseFront(f)?null:f.kind switch{
+            Fixture.Table=>"Packing table",Fixture.Bookcase=>"Receiving stock rack",Fixture.Sofa=>"Staff break bench",
+            Fixture.TV=>"Dispatch monitor",Fixture.Drawer=>"Dispatch records drawer",Fixture.Cupboard=>"Packing supplies cabinet",_=>null};
         public static string Sign(Parcel p)=>p.id==RidgeWaterTower?"RIDGE / WATER SERVICE":p.id==EastSchoolAnnex?"EAST SCHOOL / ANNEX":p.id==AshPlayground?"ASH / PLAYGROUND CLUB":p.id==SouthTerraceShops?"SOUTH TERRACE / LOCAL STORES":"MARKET / STORAGE DEPOT";
         public static float SignWidth(Parcel p)=>p.id==RidgeWaterTower?3.52f:4.30f;
 

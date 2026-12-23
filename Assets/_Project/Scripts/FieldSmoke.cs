@@ -5155,6 +5155,20 @@ namespace Greywood
                         Require(board.gameObject.activeSelf,"actual appropriate room reveal of wall board "+name);
                     }
                     yield return Capture(name+"Interior",.16f);
+                    if(h.id==RegionalFacilityArchitecture.MarketWarehouse)
+                    {
+                        var fitted=c.props.FindAll(p=>RegionalFacilityArchitecture.WarehouseModel(p.o)!=null);
+                        Require(fitted.Count==3&&fitted.TrueForAll(p=>p.model.name==RegionalFacilityArchitecture.WarehouseModel(p.o)+".0"&&p.model.GetComponentsInChildren<Collider>(true).Length==0),"three fitted original warehouse FBX on real fixture identities");
+                        var rack=fitted.Find(p=>RegionalFacilityArchitecture.WarehouseRack(p.o));int stock=rack.o.state.stock;
+                        Require(stock==3&&rack.o.loot==Item.Journal&&rack.o.Title=="Receiving stock rack","finite original receiving ledger stock");
+                        Stand(h,rack.o.X,rack.o.Z-1.05f);g.Act(rack.o,"Open");Require(rack.o.state.open,"real receiving shelf opens");
+                        g.Act(rack.o,"Search");Require(g.searching==rack.o,"actual timed receiving shelf search starts");
+                        yield return WaitObserved(()=>g.searching==null,20,"warehouse receiving stock search");
+                        Present();yield return null;Require(rack.o.state.searched&&rack.o.state.stock==stock&&rack.content&&rack.content.gameObject.activeSelf,"actual visible stock sits on warehouse shelf after search");
+                        yield return Capture("MarketWarehouseActualReceivingShelf",.12f);
+                        int before=g.bag.Count(rack.o.loot);g.Act(rack.o,"Take");Require(rack.o.state.stock==stock-1&&g.bag.Count(rack.o.loot)==before+1,"actual finite receiving stock transferred exactly once");
+                        g.Act(rack.o,"Close");
+                    }
                     Stand(h,door.X,door.Z-1f);g.Act(door,"Close");Require(!door.state.open&&door.Solid,"original door closes and still blocks passage "+name);
                     if(h.id==RegionalFacilityArchitecture.AshPlayground)
                     {

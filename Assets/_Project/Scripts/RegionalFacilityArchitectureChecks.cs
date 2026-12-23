@@ -53,6 +53,17 @@ namespace Greywood
                 g.Act(entry,"Close");Need(!entry.state.open,"real existing entry closes");
                 Console.WriteLine($"{h.id} {h.name}: {parts.Count} bounded render-only structure parts, {count} existing fittings, {doors.Length} preserved passages, actual service/rear finishes + existing entry passed.");
             }
+            var warehouse=depot.items.Where(f=>RegionalFacilityArchitecture.WarehouseModel(f)!=null).ToArray();
+            Need(warehouse.Length==3&&warehouse.All(f=>f.id/100==depot.id&&f.state.id==f.id&&f.z<depot.Divider),"three unchanged front fixtures with depot-specific original models");
+            Need(warehouse.Select(f=>f.kind).ToHashSet().SetEquals(new[]{Fixture.Table,Fixture.Bookcase,Fixture.Sofa}),"packing table, finite rack and real rest bench");
+            Need(warehouse.All(f=>RegionalFacilityArchitecture.WarehouseTitle(f)==f.Title),"contextual title follows real fixture");
+            var receiving=warehouse.Single(f=>f.kind==Fixture.Bookcase);
+            Need(receiving.Container&&receiving.state.stock==3&&receiving.loot==Item.Journal&&receiving.Solid,"original finite record stock, same collision");
+            receiving.state.open=true;receiving.state.searched=true;
+            Need(receiving.Actions(g).Contains("Take")&&receiving.state.stock==3,"open actual rack exposes original finite goods");
+            receiving.state.open=false;receiving.state.searched=false;
+            Need(!receiving.Actions(g).Contains("Take")&&receiving.state.stock==3,"closed rack does not fabricate or reveal loot");
+            Need(g.ByKey(97).items.All(f=>RegionalFacilityArchitecture.WarehouseModel(f)==null&&RegionalFacilityArchitecture.WarehouseTitle(f)==null),"do not relabel school or other family fixtures");
             var tank=RegionalFacilityArchitecture.Parts(tower);
             Need(tank.Count(p=>p.Name=="Steel bearing pad")==4&&tank.Count(p=>p.Name=="Cistern steel column")==4&&
                 tank.Any(p=>p.Name=="Raised municipal storage tank"&&p.Shape==FacilityPartShape.Cylinder&&p.W>3&&p.MinY>5&&p.MaxY>7),"real raised tank with four supports");

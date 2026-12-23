@@ -1,0 +1,264 @@
+{
+  "asset": "WarehouseReceivingRack",
+  "units": "metres",
+  "dims": [
+    0.8799999952316284,
+    0.6439999938011169,
+    1.7599999904632568
+  ],
+  "minimum": [
+    -0.4399999976158142,
+    -0.32199999690055847,
+    0.0
+  ],
+  "maximum": [
+    0.4399999976158142,
+    0.32199999690055847,
+    1.7599999904632568
+  ],
+  "triangles": 2412,
+  "triangle_budget": 3200,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallPaper",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Rolled steel perforated rack upright",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Anchored toe plate",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Rolled steel perforated rack upright.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Anchored toe plate.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Cross bracket",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Cross bracket.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Cross bracket.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Cross bracket.003",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rolled steel perforated rack upright.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Anchored toe plate.002",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Rolled steel perforated rack upright.003",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Anchored toe plate.003",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Cross bracket.004",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Cross bracket.005",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Cross bracket.006",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Cross bracket.007",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Empty stock shelf",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Battered shelf label rail",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker.001",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Empty stock shelf.001",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Battered shelf label rail.001",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker.002",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker.003",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Empty stock shelf.002",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Battered shelf label rail.002",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker.004",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker.005",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Empty stock shelf.003",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Battered shelf label rail.003",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker.006",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Paper shelf location marker.007",
+      "triangles": 12,
+      "materials": [
+        "MallPaper"
+      ]
+    },
+    {
+      "name": "Rear rack anti-sway rail",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "511636ee5d2341b0082e8646dba404111e4f03e3cfacc1920757f8615a78202e",
+  "fbx_bytes": 56268
+}

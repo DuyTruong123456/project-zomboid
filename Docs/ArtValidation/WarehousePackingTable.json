@@ -1,0 +1,138 @@
+{
+  "asset": "WarehousePackingTable",
+  "units": "metres",
+  "dims": [
+    1.1200000047683716,
+    0.6340000033378601,
+    0.800000011920929
+  ],
+  "minimum": [
+    -0.5600000023841858,
+    -0.31700000166893005,
+    0.0
+  ],
+  "maximum": [
+    0.5600000023841858,
+    0.31700000166893005,
+    0.800000011920929
+  ],
+  "triangles": 1620,
+  "triangle_budget": 1900,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallPaper",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Square packing bench leg",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Square packing bench leg.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.001",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Long side welded stretcher",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Square packing bench leg.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.002",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Square packing bench leg.003",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber foot.003",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Long side welded stretcher.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rear support beam",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Scuffed packing worktop",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Tough dark worktop edging",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Lower empty packing shelf",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Faded station number card",
+      "triangles": 108,
+      "materials": [
+        "MallPaper"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "69e375abd6099dcc85348ce282d7d9f6be5dedd433ff6d9b8692d2023999cdde",
+  "fbx_bytes": 46284
+}

@@ -1,0 +1,186 @@
+{
+  "asset": "WarehouseStaffBench",
+  "units": "metres",
+  "dims": [
+    2.0339999198913574,
+    0.7714999914169312,
+    0.9149999618530273
+  ],
+  "minimum": [
+    -1.0169999599456787,
+    -0.3857499957084656,
+    0.0
+  ],
+  "maximum": [
+    1.0169999599456787,
+    0.3857499957084656,
+    0.9149999618530273
+  ],
+  "triangles": 1800,
+  "triangle_budget": 2200,
+  "materials": [
+    "MallDark",
+    "MallLaminate",
+    "MallSteel"
+  ],
+  "parts": [
+    {
+      "name": "Industrial seat leg",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber floor cap",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Industrial seat leg.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber floor cap.001",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Seat brace",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Backrest post",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Industrial seat leg.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber floor cap.002",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Industrial seat leg.003",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber floor cap.003",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Seat brace.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Backrest post.001",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Industrial seat leg.004",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber floor cap.004",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Industrial seat leg.005",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Rubber floor cap.005",
+      "triangles": 12,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Seat brace.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Backrest post.002",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    },
+    {
+      "name": "Worn staff seat",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Sturdy backrest panel",
+      "triangles": 108,
+      "materials": [
+        "MallLaminate"
+      ]
+    },
+    {
+      "name": "Rounded seat front edge",
+      "triangles": 108,
+      "materials": [
+        "MallDark"
+      ]
+    },
+    {
+      "name": "Rear long metal seat rail",
+      "triangles": 108,
+      "materials": [
+        "MallSteel"
+      ]
+    }
+  ],
+  "validation": "PASS",
+  "errors": [],
+  "fbx_sha256": "a0c36a3ea8ae785c1bb50652050cf4cae330681dccb2be51934ba1c57d3dce68",
+  "fbx_bytes": 46876
+}

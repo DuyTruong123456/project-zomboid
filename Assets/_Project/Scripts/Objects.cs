@@ -14,7 +14,7 @@ namespace Greywood
         public float X=>x+state.x;
         public float Z=>z+state.z;
         public string label;
-        public string Title=>label??( MedicalCampusAppearance.TheatreTable(this)?"Operating table":MedicalCampusAppearance.TheatreCase(this)?"Surgical supply case":MedicalCampusAppearance.DispensingRack(this)?"Dispensing records rack":MedicalCampusAppearance.LabBench(this)?"Diagnostic lab bench":kind==Fixture.Drop?Pack.Labels[state.item]:kind switch {
+        public string Title=>label??RegionalFacilityArchitecture.WarehouseTitle(this)??( MedicalCampusAppearance.TheatreTable(this)?"Operating table":MedicalCampusAppearance.TheatreCase(this)?"Surgical supply case":MedicalCampusAppearance.DispensingRack(this)?"Dispensing records rack":MedicalCampusAppearance.LabBench(this)?"Diagnostic lab bench":kind==Fixture.Drop?Pack.Labels[state.item]:kind switch {
             Fixture.InnerDoor=>"Room door",Fixture.Stairs=>house.above==null?"Go downstairs":"Go upstairs",Fixture.TV=>"Television",Fixture.Panel=>"Circuit breaker",Fixture.Medicine=>"Medicine cabinet",
             Fixture.Box=>"Supply crate",Fixture.Microwave=>"Microwave",Fixture.Note=>"Handwritten note",Fixture.FoodTin=>"Lunch tin",
             Fixture.Radio=>"Emergency radio",Fixture.Case=>ResidentialIdentity.TrunkName(this),Fixture.Desk=>"Writing desk",Fixture.Tools=>"Toolbox",

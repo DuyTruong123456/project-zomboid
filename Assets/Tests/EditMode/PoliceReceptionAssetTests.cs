@@ -75,6 +75,9 @@ public sealed class PoliceReceptionAssetTests
     [TestCase("SchoolPublicDoor",1.8f,2.099f,.167f)]
     [TestCase("SchoolClassroomDoor",1.8f,2.1f,.185f)]
     [TestCase("SchoolStairTread",1.435f,.23f,1f)]
+    [TestCase("WarehousePackingTable",1.12f,.8f,.634f)]
+    [TestCase("WarehouseReceivingRack",.88f,1.76f,.644f)]
+    [TestCase("WarehouseStaffBench",2.034f,.915f,.7715f)]
     [TestCase("SchoolStudentDesk",.877f,.817f,.64f)]
     [TestCase("DrawerSchoolDesk",.735f,.155f,.4555f)]
     [TestCase("SchoolClassroomChair",.475f,.8625f,.5395f)]
@@ -101,7 +104,7 @@ public sealed class PoliceReceptionAssetTests
         {
             var renderers=go.GetComponentsInChildren<MeshRenderer>(true);
             Assert.Greater(renderers.Length,0);var bounds=renderers[0].bounds;
-            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.StartsWith("OverturnedWreck")?"Wreck":name.Contains("Blackridge")?"Blackridge":name.StartsWith("Public")?"Public":name.Contains("School")?"School":name.Contains("Mall")?"Mall":name.Contains("Fort")?"Fort":"Police"));}}
+            foreach(var r in renderers){bounds.Encapsulate(r.bounds);foreach(var m in r.sharedMaterials){Assert.NotNull(m);Assert.True(m.name.StartsWith(name.StartsWith("OverturnedWreck")?"Wreck":name.Contains("Blackridge")?"Blackridge":name.StartsWith("Public")?"Public":name.Contains("School")?"School":name.Contains("Mall")||name.StartsWith("Warehouse")?"Mall":name.Contains("Fort")?"Fort":"Police"));}}
             Assert.That(bounds.size.x,Is.EqualTo(w).Within(.025f));Assert.That(bounds.size.y,Is.EqualTo(h).Within(.025f));Assert.That(bounds.size.z,Is.EqualTo(d).Within(.025f));
             Assert.IsEmpty(go.GetComponentsInChildren<Collider>(true));
         }
