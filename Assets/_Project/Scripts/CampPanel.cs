@@ -392,8 +392,8 @@ namespace Greywood
                 if(Button(x,430,468,Tr("Treat wound • bandage + 1 L"),true))response=Message(game.InfirmaryCare(s));
                 if(c.id==Parcel.Mercy)
                 {
-                    string blocker=game.MercyClinicBlocker;
-                    string status=game.mercyClinicPending?game.mercyClinicWork>=Expedition.MercyClinicDuration?"Batch ready • clear storage":$"Batch {game.mercyClinicWork:0}/60 powered min"+(blocker.Length>0?" • paused":""):blocker.Length>0?blocker:"Ready • "+game.mercyClinicBatches+(game.mercyClinicBatches==1?" batch completed":" batches completed");
+                    string blocker=game.MercyClinicAwaitingDelivery?game.MercyClinicDeliveryBlocker:game.MercyClinicBlocker;
+                    string status=game.mercyClinicPending?game.MercyClinicAwaitingDelivery?"Medical batch ready for delivery":$"Batch {game.mercyClinicWork:0}/60 powered min"+(blocker.Length>0?" • paused":""):blocker.Length>0?blocker:"Ready • "+game.mercyClinicBatches+(game.mercyClinicBatches==1?" batch completed":" batches completed");
                     Text(x,490,468,"MERCY MEDICAL WORKBENCH",17,Gold,24);
                     Text(x,515,467,status,15,blocker.Length>0?Red:Green,37);
                     if(!game.mercyClinicInstalled)

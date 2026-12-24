@@ -108,13 +108,31 @@ namespace Greywood
             }
             return true;
         }
+        // Completed work remains paid even when the settlement cannot receive
+        // the output. Report the exact delivery blocker, not a new crafting fee.
+        public bool MercyClinicAwaitingDelivery=>mercyClinicPending&&mercyClinicWork>=MercyClinicDuration;
+        public string MercyClinicDeliveryBlocker
+        {
+            get
+            {
+                if(!MercyClinicAwaitingDelivery)return "";
+                string security=MercySecurity();if(security.Length>0)return security;
+                if(MercyClinicStation?.Ready!=true)return "Repair or rebuild the medical workbench's aid station";
+                return MercyClinicStagedOutput(MercyClinicSource)==null?"Make room for 2 bandages and 1 salve":"";
+            }
+        }
+        Pack MercyClinicStagedOutput(Settlement source)
+        {
+            if(source==null)return null;
+            // Stage in a snapshot so full storage never partially emits a batch.
+            var staged=source.stores.Copy();
+            return staged.Add(Item.Bandage,2)&&staged.Add(Item.Antiseptic)?staged:null;
+        }
         bool MercyClinicOutput(Settlement source)
         {
-            // Stage in a snapshot so full storage never partially emits a batch.
-            var stores=source.stores;
-            var staged=stores.Copy();
-            if(!staged.Add(Item.Bandage,2)||!staged.Add(Item.Antiseptic))return false;
-            stores.Apply(staged);return true;
+            var staged=MercyClinicStagedOutput(source);
+            if(staged==null)return false;
+            source.stores.Apply(staged);return true;
         }
         void MercyClinicClock(float elapsed)
         {

@@ -217,7 +217,7 @@ namespace Greywood
     Need(g.FileLastShift(true)=="Last shift already recorded"&&g.locker.Count(Item.Kit)==before+(reserve?1:0),"no repeated debit or reward");
     return g;
   }
-  public static Expedition Ward()
+  public static Expedition Ward(bool blockedDelivery=false)
   {
     var g=Discover(2);var h=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);
     g.camp.claimed=true;Use(g,ward.Find(Fixture.Panel),"Switch on");Use(g,ward.Find(Fixture.Medicine),"Release");Use(g,g.AlarmAt(ward.id),"Isolate alarm");
@@ -237,7 +237,28 @@ namespace Greywood
     Need(g.InstallMercyClinic(station)=="Medical workbench installed","real paid workbench");
     Need(g.Assign(p,Duty.Medic,station.bay)=="Emily • Medic"&&g.MercyClinicBlocker=="","actual Emily in service");
     Need(g.QueueMercyClinic(station).StartsWith("Medical supply batch queued")&&!g.LastShiftCanFile,"genuine pending batch");
-    g.Advance(60);Need(g.mercyClinicBatches==1&&b.stores.Count(Item.Bandage)==2&&g.LastShiftCanFile,"real production qualifies");
+    if(blockedDelivery)
+    {
+      // The finite stock can fit the two bandages but not the complete
+      // output. Actual clock must hold the paid batch atomically.
+      Need(b.stores.Add(Item.Wood),"controlled occupied storage");
+      int capacity=b.stores.limit;b.stores.limit=b.stores.Load+2;
+      int cloth=g.bag.Count(Item.Cloth),herbs=g.bag.Count(Item.Herbs);
+      g.Advance(60);
+      Need(g.MercyClinicAwaitingDelivery&&g.mercyClinicBatches==0&&
+        b.stores.Count(Item.Bandage)==0&&b.stores.Count(Item.Antiseptic)==0&&!g.LastShiftCanFile,"completed paid batch does not emit partial stock");
+      Need(g.MercyClinicDeliveryBlocker=="Make room for 2 bandages and 1 salve"&&
+        g.LastShiftObjective==g.MercyClinicDeliveryBlocker,"real full storage reason in ward objective");
+      // Warding off a new threat takes precedence over the storage issue.
+      g.enemies.Add(new Infected(999,h.x,h.z));Need(g.MercyClinicDeliveryBlocker=="Clear infected from Mercy and the ward","actual new threat blocks delivery");
+      g.enemies.Clear();
+      Need(b.stores.Take(Item.Wood),"release actual occupied stock");
+      Need(g.MercyClinicDeliveryBlocker==""&&g.LastShiftObjective=="Receive the completed medical batch","eligible output no longer reports full storage");
+      g.Advance(1);b.stores.limit=capacity;
+      Need(g.bag.Count(Item.Cloth)==cloth&&g.bag.Count(Item.Herbs)==herbs,"delivery does not charge the batch again");
+    }
+    else g.Advance(60);
+    Need(g.mercyClinicBatches==1&&b.stores.Count(Item.Bandage)==2&&b.stores.Count(Item.Antiseptic)==1&&g.LastShiftCanFile,"real production qualifies");
     int before=b.stores.Count(Item.Kit);
     Need(g.FileLastShift(true)=="Last shift recorded • medical kit reserved"&&g.lastShiftOutcome==2&&g.lastShiftBase==b.id&&b.stores.Count(Item.Kit)==before+1&&g.bag.Count(Item.Kit)==0,"real local service outcome and finite delivery");
     return g;
@@ -306,6 +327,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

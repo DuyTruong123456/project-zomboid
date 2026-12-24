@@ -40,6 +40,7 @@ public class MercyLastShiftModelTests
  [Test] public void ExistingPoweredReleaseStillWorksAndRecordsAlternative(){MercyLastShiftChecks.Powered();}
  [Test] public void RealEvacuationOutcomeKeepsOrAtomicallyReservesKit(){MercyLastShiftChecks.Evacuated(false);MercyLastShiftChecks.Evacuated(true);}
  [Test] public void LocalWardOutcomeRequiresRealPoweredMedicalBatch(){MercyLastShiftChecks.Ward();}
+ [Test] public void CompletedMedicalBatchWaitsForActualDeliveryCapacity(){MercyLastShiftChecks.Ward(true);}
  [Test] public void BothRecordedOutcomesPersistWithoutDuplicatingSupplies()
  {
   foreach(var g in new[]{MercyLastShiftChecks.Evacuated(true),MercyLastShiftChecks.Ward()})

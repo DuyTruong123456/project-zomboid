@@ -188,6 +188,11 @@ namespace Greywood
                 if(LastShiftSiteSecurityBlocker(blocker))return blocker;
                 var p=LastShiftEmily;
                 if(p!=null&&(!p.joined||p.homeId!=Parcel.Mercy||p.escort))return "Settle Emily at claimed Mercy";
+                if(mercyClinicBatches==0&&MercyClinicAwaitingDelivery)
+                {
+                    string delivery=MercyClinicDeliveryBlocker;
+                    return delivery.Length>0?delivery:"Receive the completed medical batch";
+                }
                 if(blocker.Length>0)return blocker;
                 if(mercyClinicBatches==0)return mercyClinicPending?"Await the staffed medical batch":"Queue a medical supply batch";
                 return "Meet Emily safely at Mercy";
