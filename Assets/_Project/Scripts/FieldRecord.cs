@@ -184,7 +184,7 @@ namespace Greywood
                 if(Button(x,653,198,"Track",true)){game.tracking=taskIndex<5?0:taskIndex-4;game.pin=-1;game.ClearGuide();}
             }
             }
-            if(Button(x+211,FieldJournalLayout.FooterTop,207,"Map"))Show(ScreenMode.Map);
+            if(JournalMapButton(x+211,FieldJournalLayout.FooterTop))Show(ScreenMode.Map);
             if(objectiveInboxRun!=game){objectiveInboxRun=game;objectiveInboxOpen=weatherOutlookOpen=journalToolsOpen=false;objectiveInboxPage=0;objectiveInboxFilter=ObjectiveInboxFilter.All;}
             float a=x+458;
             Panel(new Rect(a,125,531,592),Tint(0xe2d3b1));
@@ -202,6 +202,24 @@ namespace Greywood
             if(weatherOutlookOpen){WeatherOutlookPanel(a);return;}
             RadioNotebook(a);
 
+        }
+        // A small font-independent map symbol is a persistent affordance
+        // even during a localized font atlas rebuild. The original hit
+        // rectangle and localized label stay intact.
+        bool JournalMapButton(float x,float y)
+        {
+            bool clicked=Button(x,y,207,"");
+            Color c=Tint(Ivory);
+            const float edge=2;
+            float ix=x+16,iy=y+14;
+            Panel(new Rect(ix,iy,25,edge),c);
+            Panel(new Rect(ix,iy+18,25,edge),c);
+            Panel(new Rect(ix,iy,edge,20),c);
+            Panel(new Rect(ix+23,iy,edge,20),c);
+            Panel(new Rect(ix+8,iy+2,edge,16),c);
+            Panel(new Rect(ix+16,iy+2,edge,16),c);
+            Text(x+45,y,155,"Map",17,Ivory,48,TextAnchor.MiddleCenter);
+            return clicked;
         }
         void SetJournalPane(int pane)
         {

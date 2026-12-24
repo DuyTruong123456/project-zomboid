@@ -15,6 +15,24 @@ namespace Greywood {
    void State(params Key[] a){kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(a));}
    IEnumerator Tap(Key k){State();yield return null;State(k);yield return null;State();yield return null;}
    IEnumerator Shot(string n){yield return new WaitForSecondsRealtime(.15f);yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,n+".png"),tex.EncodeToPNG());Destroy(tex);Debug.Log("Field check "+n+" "+mode+" "+game.Drawn+" magazine "+game.rounds);}
+   // Inspect actual rendered pixels in the text area (exclude artwork,
+   // icon, control border and the rest of the journal). This catches a
+   // missing label that model/UI-action assertions alone cannot observe.
+   IEnumerator MapFooterPixels(string tag){
+    yield return new WaitForEndOfFrame();
+    var tex=ScreenCapture.CaptureScreenshotAsTexture();
+    int left=Mathf.Clamp(Mathf.RoundToInt((inset+(w/2-490+211+48)*scale)*tex.width/Screen.width),0,tex.width-1);
+    int right=Mathf.Clamp(Mathf.RoundToInt((inset+(w/2-490+211+197)*scale)*tex.width/Screen.width),left+1,tex.width);
+    int bottom=Mathf.Clamp(Mathf.RoundToInt((Screen.height-topInset-(FieldJournalLayout.FooterTop+40)*scale)*tex.height/Screen.height),0,tex.height-1);
+    int top=Mathf.Clamp(Mathf.RoundToInt((Screen.height-topInset-(FieldJournalLayout.FooterTop+8)*scale)*tex.height/Screen.height),bottom+1,tex.height);
+    var pixels=tex.GetPixels32();int bright=0;
+    for(int y=bottom;y<top;y++)for(int x=left;x<right;x++){
+     var c=pixels[y*tex.width+x];if(c.r>165&&c.g>160&&c.b>145)bright++;
+    }
+    File.WriteAllBytes(Path.Combine(output,tag+".png"),tex.EncodeToPNG());Destroy(tex);
+    Debug.Log("Field check "+tag+" "+mode+" map_label_bright="+bright);
+    Need(bright>=Mathf.Max(10,Mathf.RoundToInt(22*scale*scale)),"actual rendered journal footer label "+tag+" pixels="+bright);
+   }
    void At(Expedition g,Fitting f){g.level=f.house.Level;g.X=g.CameraX=f.X+(f.X>f.house.x?-.7f:.7f);g.Z=g.CameraZ=f.Z;g.Plant();g.Refresh(true);g.Travel(0);Present();}
    // Actual physical crossing of the two existing authored openings in
    // independent geometry/smoke setups; no claim of a continuous expedition.
@@ -165,6 +183,14 @@ namespace Greywood {
    Need(batchRun.LastShiftCanFile,"actual completed batch exposes both historical choices");
    prefs.vi=false;yield return Shot("MercyPaidBatchReceivedEN");
    prefs.vi=true;yield return Shot("MercyPaidBatchReceivedVI");
+   // Multiple real language switches at the exact ready decision screen.
+   // Both the original transitional frame and following frames must render.
+   for(int probe=0;probe<6;probe++){
+    prefs.vi=(probe%2==0);yield return null;
+    yield return MapFooterPixels("MercyMapFooter"+probe+"A");
+    yield return null;yield return MapFooterPixels("MercyMapFooter"+probe+"B");
+   }
+   prefs.vi=true;
    int reserveBefore=deliverySite.stores.Count(Item.Kit),packBefore=batchRun.bag.Count(Item.Kit);
    Need(packBefore>0&&batchRun.FileLastShift(true)=="Last shift recorded • medical kit reserved"&&
     batchRun.lastShiftOutcome==2&&batchRun.lastShiftReservedKit&&deliverySite.stores.Count(Item.Kit)==reserveBefore+1&&batchRun.bag.Count(Item.Kit)==packBefore-1,

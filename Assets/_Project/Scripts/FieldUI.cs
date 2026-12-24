@@ -113,8 +113,12 @@ namespace Greywood
                 }
                 fit=new LabelFit(best<0?"":bestText,floor,wrap,true);
             }
+            // Dynamic fonts can rebuild their atlas while a screen switches
+            // languages. Never preserve an empty fit for nonempty text.
+            // Retry measurement on the next repaint instead.
             if(labelFitCache.Count>=1024)labelFitCache.Clear();
-            labelFitCache[key]=fit;return fit;
+            if(!string.IsNullOrEmpty(fit.Value)||string.IsNullOrEmpty(text))labelFitCache[key]=fit;
+            return fit;
         }
         void DrawFittedLabel(Rect rect,LabelFit fit,int color,TextAnchor anchor)
         {
@@ -169,6 +173,11 @@ namespace Greywood
             label.font=prefs.vi && vietnameseFont?vietnameseFont:GUI.skin.label.font;
             entry.font=prefs.vi && vietnameseFont?vietnameseFont:GUI.skin.textField.font;
             Measure();
+            // Warm this small persistent journal control before laying out
+            // the longer localized radio and mission text. It is requested
+            // at the actual user-scaled bold size, not a separate font.
+            if(Event.current.type==EventType.Repaint&&mode==ScreenMode.Journal&&label.font&&label.font.dynamic)
+                label.font.RequestCharactersInTexture(Tr("Map"),Mathf.RoundToInt(17*Mathf.Clamp(prefs.type,.9f,1.18f)),FontStyle.Bold);
             GUI.matrix=Matrix4x4.TRS(new Vector3(inset,topInset,0),Quaternion.identity,new Vector3(scale,scale,1));
             var baseMatrix=GUI.matrix;overflowHint=null;
             try { DrawUi(); }
