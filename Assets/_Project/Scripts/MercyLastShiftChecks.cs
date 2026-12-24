@@ -93,6 +93,33 @@ namespace Greywood
     Need(g.LastShiftManualOffered(med),"ordinary pharmacy exploration remains available after rescue loss");
     g.enemies.Clear();return g;
   }
+  public static void WardRouteGuidance()
+  {
+    var g=Discover(2);g.enemies.Clear();var h=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);
+    var door=ward.Find(Fixture.InnerDoor);var panel=ward.Find(Fixture.Panel);var med=ward.Find(Fixture.Medicine);
+    var alarm=g.AlarmAt(ward.id);int stock=med.state.stock;
+    void Target(Fitting f,string label)
+    {
+      Need(g.LastShiftDestination(out float x,out float z)&&Math.Abs(x-f.X)<.001f&&Math.Abs(z-f.Z)<.001f&&g.LastShiftObjective==label,"actual stage guidance "+label);
+    }
+    At(g,h.x,h.z-h.d-1.4f);Target(h.Find(Fixture.Door),"Enter Mercy Hospital");
+    At(g,h.x,h.z-h.d+1.4f);Target(h.Find(Fixture.Stairs),"Take the east stairs");
+    while(g.bag.Take(Item.Parts)){}
+    At(g,door.X,door.Z-1.15f,ward.Level);Target(panel,"Restore the ICU breaker upstairs");
+    Need(g.bag.Add(Item.Parts),"finite optional manual route");
+    Target(door,"Open the ICU corridor door");
+    g.Act(door,"Open");Target(door,"Cross the ICU corridor door");
+    At(g,med.X-.85f,med.Z,ward.Level);Target(med,"Manual release or restore power");
+    Need(med.state.locked&&med.state.stock==stock&&g.bag.Count(Item.Parts)==1,"guidance never releases or debits");
+    Use(g,panel,"Switch on");At(g,door.X,door.Z-1.1f,ward.Level);Target(door,"Cross the ICU corridor door");
+    At(g,med.X-.85f,med.Z,ward.Level);Target(med,"Release the pharmacy lock");
+    g.Act(med,"Release");Need(g.AlarmLive(alarm),"actual powered release");
+    Target(door,"Cross the ICU corridor door");
+    At(g,alarm.X,alarm.Z+.85f,ward.Level);Target(alarm,"Isolate the pharmacy security alarm");
+    g.Act(alarm,"Isolate alarm");
+    Need(!g.AlarmLive(alarm)&&g.LastShiftObjective=="Recover the pharmacy and staff Mercy","returns to original ward recovery");
+    Need(med.state.stock==stock&&g.bag.Count(Item.Parts)==1&&g.lastShiftOutcome==0,"no fake recovery or reward");
+  }
   public static void Manual()
   {
     var g=Discover(1);var ward=g.ByKey(Parcel.WardFloor);var med=ward.Find(Fixture.Medicine);int stock=med.state.stock;
@@ -233,6 +260,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

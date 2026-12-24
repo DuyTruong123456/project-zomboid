@@ -26,7 +26,7 @@ namespace Greywood
         public bool LastShiftManualOffered(Fitting o)=>lastShiftDiscovered&&lastShiftOutcome==0&&staffPass&&o!=null&&o==ByKey(Parcel.WardFloor)?.Find(Fixture.Medicine)&&o.state.locked&&!o.state.removed&&!o.house.Power;
         public string LastShiftLabel=>LastShiftFailed?LastShiftLoss:lastShiftOutcome switch{1=>"Emily evacuated to a settlement",2=>"Emily supports the Mercy ward",_=>lastShiftPlan==1?"Evacuation planned":lastShiftPlan==2?"Ward recovery planned":"Open"};
         public string LastShiftObjective=>!LastShiftActive?LastShiftLabel:lastShiftPlan==0?"Choose a response at Mercy admissions":
-            LastShiftCanFile?"Record the shift with Emily":lastShiftPlan==1?"Escort Emily to a safe claimed settlement":"Recover the pharmacy and staff Mercy";
+            LastShiftCanFile?"Record the shift with Emily":lastShiftPlan==1?"Escort Emily to a safe claimed settlement":LastShiftWardObjective;
         public string LastShiftInstruction=>lastShiftOutcome!=0?(lastShiftReservedKit?"Emily made it to shelter. You left a medical kit in the settlement supplies for the next emergency.":"Emily made it to shelter. You kept the medical supplies for the road ahead."):
             LastShiftFailed?"Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.":
             lastShiftPlan==0?"The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.":
@@ -147,14 +147,51 @@ namespace Greywood
             return "Last Shift reserve used";
         }
         public bool TrackLastShift(){if(!LastShiftActive)return false;tracking=LastShiftTracking;pin=-1;ClearGuide();return true;}
+        // Guidance follows actual existing geometry and state, not a new
+        // quest flag. The player can ignore it and use the other release.
+        bool LastShiftWardPrerequisites(Parcel ward)=>!pharmacyOpened||ward?.Power!=true||AlarmLive(AlarmAt(Parcel.WardFloor));
+        string LastShiftWardObjective
+        {
+            get
+            {
+                if(!LastShiftWardPrerequisites(ByKey(Parcel.WardFloor)))return "Recover the pharmacy and staff Mercy";
+                LastShiftWardWaypoint(out string objective);return objective;
+            }
+        }
+        Fitting LastShiftWardWaypoint(out string objective)
+        {
+            var h=ByKey(Parcel.Mercy);var ward=ByKey(Parcel.WardFloor);
+            objective="Recover the pharmacy and staff Mercy";
+            if(h==null||ward==null)return null;
+            if(level!=ward.Level)
+            {
+                if(level!=0){objective="Return to ground floor";return ByKey(level)?.Find(Fixture.Stairs);}
+                if(!h.Contains(X,Z)){objective="Enter Mercy Hospital";return h.Find(Fixture.Door);}
+                objective="Take the east stairs";return h.Find(Fixture.Stairs);
+            }
+            var med=ward.Find(Fixture.Medicine);var panel=ward.Find(Fixture.Panel);var door=ward.Find(Fixture.InnerDoor);
+            Fitting target;
+            if(AlarmLive(AlarmAt(ward.id)))
+            {target=AlarmAt(ward.id);objective="Isolate the pharmacy security alarm";}
+            else if(!ward.Power&&(pharmacyOpened||!LastShiftManualOffered(med)||bag.Count(Item.Parts)<1))
+            {target=panel;objective="Restore the ICU breaker upstairs";}
+            else
+            {target=med;objective=ward.Power?"Release the pharmacy lock":"Manual release or restore power";}
+            if(target!=null&&door!=null&&(Z<door.Z)!=(target.Z<door.Z))
+            {
+                objective=door.Solid?"Open the ICU corridor door":"Cross the ICU corridor door";
+                return door;
+            }
+            return target;
+        }
         public bool LastShiftDestination(out float x,out float z)
         {
             x=z=0;if(!LastShiftActive)return false;
             var p=LastShiftEmily;var h=ByKey(Parcel.Mercy);var ward=ByKey(Parcel.WardFloor);
             if(lastShiftPlan==0){var note=LastShiftAdmissions;x=note.X;z=note.Z;return true;}
-            if(lastShiftPlan==2&&(!pharmacyOpened||ward?.Power!=true||AlarmLive(AlarmAt(Parcel.WardFloor))))
+            if(lastShiftPlan==2&&LastShiftWardPrerequisites(ward))
             {
-                var f=level==Parcel.WardFloor?(!pharmacyOpened?ward.Find(Fixture.Medicine):!ward.Power?ward.Find(Fixture.Panel):AlarmAt(Parcel.WardFloor)):h.Find(Fixture.Stairs);
+                var f=LastShiftWardWaypoint(out _);
                 if(f==null)return false;x=f.X;z=f.Z;return true;
             }
             if(level!=0){var f=ByKey(level)?.Find(Fixture.Stairs);if(f==null)return false;x=f.X;z=f.Z;return true;}
