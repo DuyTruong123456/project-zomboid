@@ -9,7 +9,7 @@ public class MercyLastShiftModelTests
   var g=new Expedition();g.enemies.Clear();
   var h=g.ByKey(Parcel.Mercy);var cabinet=h.Find(Fixture.Cupboard);
   g.X=g.CameraX=cabinet.X;g.Z=g.CameraZ=cabinet.Z;g.Refresh(true);
-  cabinet.state.stock=1;cabinet.state.searched=true;g.changes.Add(cabinet);
+  cabinet.state.stock=1;cabinet.state.searched=true;g.changes.Add(cabinet.state);
   float x=g.X,z=g.Z,hp=g.health;string f=Path.GetTempFileName();
   try{
    Assert.True(SaveSlots.Write(f,g));string legacy=File.ReadAllText(f).Replace("\"mercyAdmissionsClearance\":true","\"mercyAdmissionsClearance\":false");
