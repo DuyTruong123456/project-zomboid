@@ -25,17 +25,43 @@ namespace Greywood
         public bool LastShiftNote(Fitting o)=>o!=null&&o.kind==Fixture.Note&&o.house?.id==Parcel.Mercy&&o==LastShiftAdmissions;
         public bool LastShiftManualOffered(Fitting o)=>lastShiftDiscovered&&lastShiftOutcome==0&&staffPass&&o!=null&&o==ByKey(Parcel.WardFloor)?.Find(Fixture.Medicine)&&o.state.locked&&!o.state.removed&&!o.house.Power;
         public string LastShiftLabel=>LastShiftFailed?LastShiftLoss:lastShiftOutcome switch{1=>"Emily evacuated to a settlement",2=>"Emily supports the Mercy ward",_=>lastShiftPlan==1?"Evacuation planned":lastShiftPlan==2?"Ward recovery planned":"Open"};
-        public string LastShiftObjective=>!LastShiftActive?LastShiftLabel:lastShiftPlan==0?"Choose a response at Mercy admissions":
-            LastShiftCanFile?"Record the shift with Emily":lastShiftPlan==1?"Escort Emily to a safe claimed settlement":LastShiftWardObjective;
+        // An initial plan is historical intention, not a constraint on a
+        // rescue destination actually chosen through the survivor dialogue.
+        // Once escorting/settled, guide the real path and retain the plan.
+        bool LastShiftActualWard
+        {
+            get
+            {
+                var p=LastShiftEmily;
+                return p!=null&&(p.joined||p.escort)?p.homeId==Parcel.Mercy:lastShiftPlan==2;
+            }
+        }
+        public string LastShiftObjective
+        {
+            get
+            {
+                if(!LastShiftActive)return LastShiftLabel;
+                if(lastShiftPlan==0)return "Choose a response at Mercy admissions";
+                if(LastShiftCanFile)return "Record the shift with Emily";
+                var p=LastShiftEmily;
+                var home=p==null?null:Base(p.homeId);
+                if(p?.escort==true&&home!=null)return "Escort Emily to "+home.Name;
+                if(p?.joined==true&&home!=null&&!LastShiftActualWard)return "Meet Emily safely at "+home.Name;
+                if(LastShiftActualWard)return LastShiftWardObjective;
+                if(p==null||!p.talked)return "Speak with Emily in the rear ward";
+                if(!p.aided)return "Bring a bandage to Emily";
+                return "Choose a claimed evacuation shelter";
+            }
+        }
         public string LastShiftInstruction=>lastShiftOutcome!=0?(lastShiftReservedKit?"Emily made it to shelter. You left a medical kit in the settlement supplies for the next emergency.":"Emily made it to shelter. You kept the medical supplies for the road ahead."):
             LastShiftFailed?"Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.":
             lastShiftPlan==0?"The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.":
-            lastShiftPlan==1?"Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
+            !LastShiftActualWard?"Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
             "Read admissions, take the east stairs, and open the ICU corridor door before reaching the pharmacy. Choose powered or emergency manual release; isolate the alarm, secure Mercy and staff the medical workbench.";
         // Preparation counts only carried supplies and the existing Mercy
         // settlement stores, never the player's distant Greywood locker.
         // Materials already committed to placed facilities aren't charged again.
-        public bool LastShiftShowPreparation=>LastShiftActive&&lastShiftPlan==2&&mercyClinicBatches==0;
+        public bool LastShiftShowPreparation=>LastShiftActive&&lastShiftPlan!=0&&LastShiftActualWard&&mercyClinicBatches==0;
         public (int plank,int scrap,int fuel,int cloth,int herbs,int water) LastShiftPreparation
         {
             get
@@ -246,18 +272,25 @@ namespace Greywood
             x=z=0;if(!LastShiftActive)return false;
             var p=LastShiftEmily;var h=ByKey(Parcel.Mercy);var ward=ByKey(Parcel.WardFloor);
             if(lastShiftPlan==0){var note=LastShiftAdmissions;x=note.X;z=note.Z;return true;}
-            if(lastShiftPlan==2&&LastShiftWardPrerequisites(ward))
+            // Guide an active escort to the actual reserved gate before
+            // asking the player to backtrack for clinical service work.
+            if(p?.escort==true)
+            {
+                if(level!=0){var stairs=ByKey(level)?.Find(Fixture.Stairs);if(stairs==null)return false;x=stairs.X;z=stairs.Z;return true;}
+                var shelter=Base(p.homeId);if(shelter==null)return false;x=shelter.GateX;z=shelter.GateZ;return true;
+            }
+            if(LastShiftActualWard&&LastShiftWardPrerequisites(ward))
             {
                 var f=LastShiftWardWaypoint(out _);
                 if(f==null)return false;x=f.X;z=f.Z;return true;
             }
-            if(lastShiftPlan==2&&LastShiftSiteSecurityBlocker(MercyClinicBlocker))
+            if(LastShiftActualWard&&LastShiftSiteSecurityBlocker(MercyClinicBlocker))
             {
                 var f=LastShiftSecurityWaypoint(h,ward,MercyClinicBlocker);
                 if(f==null)return false;x=f.X;z=f.Z;return true;
             }
             if(level!=0){var f=ByKey(level)?.Find(Fixture.Stairs);if(f==null)return false;x=f.X;z=f.Z;return true;}
-            if(lastShiftPlan==2&&p?.joined==true&&p.homeId==Parcel.Mercy&&!LastShiftCanFile){x=h.x;z=h.z;return true;}
+            if(LastShiftActualWard&&p?.joined==true&&p.homeId==Parcel.Mercy&&!LastShiftCanFile){x=h.x;z=h.z;return true;}
             if(p==null||p.hp<=0)return false;
             if(p.joined||p.escort){var b=Base(p.homeId);if(b==null)return false;x=b.GateX;z=b.GateZ;if(p.joined&&Range(p.x,p.z)<16){x=p.x;z=p.z;}return true;}
             // Ledger gives authored rear-ward clue, not omniscient tracking.

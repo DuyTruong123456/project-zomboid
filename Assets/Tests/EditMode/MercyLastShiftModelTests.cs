@@ -42,6 +42,16 @@ public class MercyLastShiftModelTests
  [Test] public void LocalWardOutcomeRequiresRealPoweredMedicalBatch(){MercyLastShiftChecks.Ward();}
  [Test] public void CompletedMedicalBatchWaitsForActualDeliveryCapacity(){MercyLastShiftChecks.Ward(true);}
  [Test] public void ExplicitLocalShelterChoiceKeepsRealReservationAndGate(){MercyLastShiftChecks.ExplicitEscortDestination();}
+ [Test] public void ActualEvacuationMayDifferFromInitialWardPlan()
+ {
+  MercyLastShiftChecks.WardPlanActuallyEvacuates();
+  const string travel="Escort Emily to Greywood",meet="Meet Emily safely at Greywood";
+  Assert.AreEqual(travel,FieldLocalization.Translate(travel,false));
+  Assert.AreEqual(meet,FieldLocalization.Translate(meet,false));
+  StringAssert.StartsWith("Hộ tống Emily tới ",FieldLocalization.Translate(travel,true));
+  StringAssert.StartsWith("Gặp Emily an toàn tại ",FieldLocalization.Translate(meet,true));
+  Assert.AreEqual("Mang băng gạc cho Emily",FieldLocalization.Translate("Bring a bandage to Emily",true));
+ }
  [Test] public void BothRecordedOutcomesPersistWithoutDuplicatingSupplies()
  {
   foreach(var g in new[]{MercyLastShiftChecks.Evacuated(true),MercyLastShiftChecks.Ward()})
