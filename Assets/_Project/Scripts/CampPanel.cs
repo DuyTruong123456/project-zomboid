@@ -444,8 +444,16 @@ namespace Greywood
             if(!p.joined){
                 Text(x,286,646,p.escort?"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs":p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
                 if(p.id==HikerRescue.Index && game.HikerUrgent)Text(x,376,645,game.HikerTimeLabel,17,Red);
-                if(Button(x,405,318,"Talk",!p.talked))response=game.Recruit(p,"Talk");
-                if(!p.aided && Button(x+335,405,326,p.id==3?"Area clear":p.id==HikerRescue.Index?"Offer bandage or kit":"Offer "+Pack.Labels[(int)Resident.Gifts[p.id]],p.talked))response=game.Recruit(p,"Help");
+                if(p.aided&&(p.hp<100||p.bleedRate>0||p.woundSeverity>0))
+                {
+                    if(Button(x,405,318,"Bandage survivor"))response=game.Supply(p,Item.Bandage);
+                    if(Button(x+335,405,326,"Medical kit"))response=game.Supply(p,Item.Kit);
+                }
+                else
+                {
+                    if(Button(x,405,318,"Talk",!p.talked))response=game.Recruit(p,"Talk");
+                    if(!p.aided && Button(x+335,405,326,p.id==3?"Area clear":p.id==HikerRescue.Index?"Offer bandage or kit":"Offer "+Pack.Labels[(int)Resident.Gifts[p.id]],p.talked))response=game.Recruit(p,"Help");
+                }
                 if(!p.escort && Button(x,477,318,"Follow me",p.aided))response=game.Recruit(p,"Follow");
                 if(p.escort && Button(x,477,318,"Wait here"))response=game.Recruit(p,"Wait");
                 if(Button(x+335,477,326,"Leave"))Show(ScreenMode.Play);

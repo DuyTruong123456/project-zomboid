@@ -21,6 +21,7 @@ public class MercyLastShiftModelTests
    Assert.AreEqual(loaded.X,again.X);Assert.AreEqual(loaded.Z,again.Z);
   }finally{File.Delete(f);}
  }
+ [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
  [Test] public void GroundTriageDividerKeepsOriginalOpenRouteAndCanBeClosed(){MercyLastShiftChecks.TriageDivider();}
  [Test] public void TimedManualAccessRequiresActualSuppliesAndLeavesAlarmArmed(){MercyLastShiftChecks.Manual();}
  [Test] public void ExistingPoweredReleaseStillWorksAndRecordsAlternative(){MercyLastShiftChecks.Powered();}

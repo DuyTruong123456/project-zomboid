@@ -60,6 +60,24 @@ namespace Greywood {
    At(run,ward.Find(Fixture.Panel));run.Act(ward.Find(Fixture.Panel),"Switch on");
    Need(run.AlarmLive(run.AlarmAt(ward.id)),"actual alarm on restored current");
    yield return Shot("LastShiftAlarmLive");
+   // Real E opens the previously helped, injured survivor's own roster
+   // context. Disposable controlled wounds; direct Supply action is the exact
+   // UI handler, not an asserted hardware mouse click.
+   var aid=new Expedition{scares=false,silence=999,minutes=740};aid.enemies.Clear();
+   var patient=aid.camp.people[2];aid.camp.claimed=true;
+   aid.level=patient.level;aid.X=aid.CameraX=patient.x;aid.Z=aid.CameraZ=patient.z-.65f;
+   aid.Refresh(true);aid.Travel(0);Enter(aid);yield return null;
+   Need(aid.TalkNear()==patient,"actual local Emily contact");
+   aid.Recruit(patient,"Talk");Need(aid.Recruit(patient,"Help")=="Ready to travel","real paid initial rescue");
+   aid.selectedCamp=0;Need(aid.Recruit(patient,"Follow").StartsWith("Escort to"),"real escort accepted");
+   patient.hp=40;patient.woundSeverity=55;patient.bleedRate=1.5f;
+   yield return Tap(Key.E);Need(mode==ScreenMode.Camp,"actual E opened unjoined survivor roster");
+   bool beforeLanguage=prefs.vi;prefs.vi=false;yield return Shot("MercyEscortFieldCareEN");
+   prefs.vi=true;yield return Shot("MercyEscortFieldCareVI");prefs.vi=beforeLanguage;
+   int bandages=aid.bag.Count(Item.Bandage);
+   response=aid.Supply(patient,Item.Bandage);
+   Need(patient.escort&&!patient.joined&&patient.hp>40&&patient.bleedRate==0&&aid.bag.Count(Item.Bandage)==bandages-1,"actual UI action handler pays for finite rescue field care");
+   yield return Shot("MercyEscortFieldCarePaid");
    // Existing valid settlement simulations exercise the two outcomes with
    // documented controlled arrival setups, not fictitious full player paths.
    foreach(bool local in new[]{false,true}){

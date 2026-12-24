@@ -100,7 +100,20 @@ namespace Greywood
         }
         public string Supply(Resident p,Item item)
         {
-            if(!p.joined || p.hp<=0 || !(p.level==level && Range(p.x,p.z)<3 || AtCamp && !p.team && p.homeId==Current.id && p.Gap(Current.X,Current.Z)<18))return "Move closer";
+            // After the first rescue gift, an injured, unjoined evacuee
+            // can receive ordinary finite field aid before reaching camp.
+            // Do not broaden the roster's remote supplies or first-help gate.
+            if(p==null||p.hp<=0)return "Move closer";
+            bool fieldAid=!p.joined;
+            if(fieldAid)
+            {
+                if(!p.aided||!p.talked||item is not (Item.Bandage or Item.Kit))return "Help them first";
+                if(health<=0||driver!=0||boarding!=0||WalkingStairs||climb>0||p.ride.Active||p.stair.Active||
+                    p.level!=level||Range(p.x,p.z)>=2.6f||!Clear(X,Z,p.x,p.z))return "Walk up to this survivor";
+                if(Combat||enemies.Exists(e=>e.hp>0&&!e.zooHealthy&&!e.wildDeer&&!BabyPassive(e)&&e.level==level&&
+                    (Range(e.x,e.z)<4||p.Gap(e.x,e.z)<4)))return "Clear the threats before treating the survivor";
+            }
+            else if(!(p.level==level && Range(p.x,p.z)<3 || AtCamp && !p.team && p.homeId==Current.id && p.Gap(Current.X,Current.Z)<18))return "Move closer";
             if(item==Item.Ammo && p.spare>=24)return "Reserve full";
             if(item is Item.Bandage or Item.Antiseptic or Item.Kit && p.hp>=100 && p.woundSeverity==0 && p.bleedRate==0)return "No treatment needed";
             if(p.courier.Active&&p.courierIncident==CourierNeedsAid&&(item is Item.Bandage or Item.Kit))
@@ -116,7 +129,7 @@ namespace Greywood
                 !p.ride.Active&&p.level==level&&Range(p.x,p.z)<3&&Clear(X,Z,p.x,p.z)&&
                 (oldBleed>0||oldWound>=12||oldHealth<=75);
             bool wasBleeding=p.bleedRate>0;
-            if(!(AtCamp?Pay(item,1):bag.Take(item)))return "Need "+Pack.Labels[(int)item];
+            if(!(fieldAid?bag.Take(item):AtCamp?Pay(item,1):bag.Take(item)))return "Need "+Pack.Labels[(int)item];
             switch(item){
                 case Item.Ammo:p.pistol=true;p.armed=true;p.spare++;break;
                 case Item.Parts:p.wear=0;break;

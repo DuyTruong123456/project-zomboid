@@ -55,6 +55,25 @@ namespace Greywood
     Need(g.RecoverMercyAdmissionsClearance()&&!cupboard.Bounds.Overlaps(g.X,g.Z)&&Expedition.Distance(a,b,g.X,g.Z)<=2.01f,"legacy overlap moves minimally inside admissions");
     Need(g.Energy==energy&&g.minutes==time&&g.health==hp&&cupboard.state.stock==stock&&h.Contains(g.X,g.Z),"legacy recovery preserves gameplay and stock");
   }
+  public static void EscortFieldCare()
+  {
+    var g=New();g.enemies.Clear();var p=g.camp.people[2];At(g,p.x,p.z-.65f,p.level);
+    int stock=g.bag.Count(Item.Bandage);
+    Need(g.Supply(p,Item.Bandage)=="Help them first"&&g.bag.Count(Item.Bandage)==stock,"ordinary first-help gate unchanged");
+    g.Recruit(p,"Talk");Need(g.Recruit(p,"Help")=="Ready to travel","actual initial finite help");
+    g.camp.claimed=true;g.selectedCamp=0;
+    Need(g.Recruit(p,"Follow").StartsWith("Escort to"),"actual initial follow");
+    p.hp=42;p.woundSeverity=55;p.bleedRate=1.5f;
+    int home=p.homeId;int available=g.bag.Count(Item.Bandage);
+    At(g,p.x+6,p.z,p.level);Need(g.Supply(p,Item.Bandage)=="Walk up to this survivor"&&g.bag.Count(Item.Bandage)==available,"no remote aid");
+    At(g,p.x,p.z-.65f,p.level);
+    g.enemies.Add(new Infected(998,p.x+.75f,p.z){level=p.level});
+    Need(g.Supply(p,Item.Bandage)=="Clear the threats before treating the survivor"&&p.hp==42&&g.bag.Count(Item.Bandage)==available,"no aid in unsafe combat");
+    g.enemies.Clear();Need(g.Supply(p,Item.Food)=="Help them first","no remote roster supplies before joining");
+    Need(g.Supply(p,Item.Bandage).StartsWith(p.Name)&&g.bag.Count(Item.Bandage)==available-1&&p.hp>42&&p.bleedRate==0&&p.woundSeverity<55,"paid ordinary field aid stops actual wound");
+    Need(p.escort&&!p.joined&&p.homeId==home,"treatment does not resolve escort or change destination");
+    Need(g.Supply(p,Item.Bandage).StartsWith("Need ")&&p.escort,"finite pack debit cannot repeat without supplies");
+  }
   public static void Manual()
   {
     var g=Discover(1);var ward=g.ByKey(Parcel.WardFloor);var med=ward.Find(Fixture.Medicine);int stock=med.state.stock;
@@ -195,6 +214,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }
