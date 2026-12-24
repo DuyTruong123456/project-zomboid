@@ -19,7 +19,7 @@ namespace Greywood
         string PauseMercyEscort(Resident p)
         {
             if(!CanScoutMercyEscort(p))return "Scout only from a safe place beside Emily";
-            p.order=Order.Stay;p.delayed=0;p.activity="Waiting while you scout";
+            p.order=Order.Stay;p.delayed=0;p.civilianRetry=0;p.activity="Waiting while you scout";
             return "Emily will wait here; her bed is reserved";
         }
         // A rescue can genuinely fail. Actor death is already persisted in
@@ -83,7 +83,7 @@ namespace Greywood
                 if(LastShiftFailed)return "Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.";
                 if(lastShiftPlan==0)return "The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.";
                 var p=LastShiftEmily;
-                if(p?.EscortScouting==true)return "Emily is waiting at the last safe position. Check the exit yourself, return to her and resume the escort. She can still be injured.";
+                if(p?.EscortScouting==true)return "Emily may seek nearby cover if threatened. Check the exit, return to her current position and resume the escort. She can still be injured.";
                 if(p?.escort==true)return "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
                 if(LastShiftCanFile&&LastShiftActualWard)return "The ward has produced medical supplies. Meet Emily safely at Mercy to record the recovery and decide whether to reserve a kit.";
                 if(LastShiftCanFile||p?.joined==true&&!LastShiftActualWard)return "Emily has reached her shelter. Meet her safely to record the actual rescue; decide whether to keep or reserve a medical kit.";

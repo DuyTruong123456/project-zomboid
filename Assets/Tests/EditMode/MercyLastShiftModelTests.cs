@@ -38,6 +38,19 @@ public class MercyLastShiftModelTests
    Assert.AreEqual(1,restored.BedsUsed(restored.camp,true));
   }finally{File.Delete(f);}
  }
+ [Test] public void HeldEmilySeeksPhysicalCoverWithoutCancellingHerReservation()
+ {
+  var g=MercyLastShiftChecks.ScoutCover();var p=g.camp.people[2];float x=p.x,z=p.z;
+  string f=Path.GetTempFileName();
+  try{
+   Assert.True(SaveSlots.Write(f,g));var copy=SaveSlots.Read(f);Assert.NotNull(copy);
+   var q=copy.camp.people[2];Assert.True(q.EscortScouting);Assert.AreEqual(x,q.x);Assert.AreEqual(z,q.z);
+   Assert.AreEqual(1,copy.BedsUsed(copy.camp,true));Assert.False(q.civilianCover);
+   g.enemies.Clear();g.X=g.CameraX=p.x;g.Z=g.CameraZ=p.z-.55f;g.Plant();g.Refresh(true);
+   StringAssert.StartsWith("Escort to",g.RecruitTo(p,0));Assert.False(p.civilianCover);Assert.True(p.Following);
+   Assert.AreNotEqual("Scout hold",FieldLocalization.Translate("Scout hold",true));
+  }finally{File.Delete(f);}
+ }
  [Test] public void ActualEscortCasualtyCreatesPersistedFailureWithoutReward()
  {
   var g=MercyLastShiftChecks.FailedEscort();string f=Path.GetTempFileName();

@@ -156,7 +156,7 @@ namespace Greywood
                 Panel(new Rect(a,713,182,72),ink);
                 if(faces[p.id])GUI.DrawTexture(new Rect(a+4,717,46,63),faces[p.id]);
                 Text(a+53,716,126,p.Name+"   "+(int)p.hp+" HP",15,p.hp<35?Red:Green);
-                Text(a+53,738,125,(p.ride.Active?game.RideLabel(p):p.escort?"Escort":p.order.ToString())+"  "+(int)game.Range(p.x,p.z)+" m"+(p.pistol?"  "+p.ammo+"/"+p.spare:""),14,Green,21);
+                Text(a+53,738,125,(p.ride.Active?game.RideLabel(p):p.EscortScouting?"Scout hold":p.escort?"Escort":p.order.ToString())+"  "+(int)game.Range(p.x,p.z)+" m"+(p.pistol?"  "+p.ammo+"/"+p.spare:""),14,Green,21);
                 string need=game.FieldNeedLabel(p);
                 if(need.Length>0)Text(a+53,759,125,Tr(need),13,need=="Resting under cover"?Green:Gold,21);
             }

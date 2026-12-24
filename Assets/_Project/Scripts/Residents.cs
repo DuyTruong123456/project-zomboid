@@ -60,7 +60,7 @@ namespace Greywood
             if(action=="Talk"){p.talked=p.seen=true;return Resident.Stories[p.id];}
             if(!p.talked)return "Ask what happened first";
             if(action=="Scout ahead")return PauseMercyEscort(p);
-            if(action=="Wait"){p.escort=false;return "Waiting here";}
+            if(action=="Wait"){p.escort=false;if(p.id==2)EndCivilianCover(p);return "Waiting here";}
             if(action=="Help" && !p.aided)
             {
                 if(p.id==HikerRescue.Index)return AidHiker(p);
@@ -86,7 +86,7 @@ namespace Greywood
             var b=Base(destination);
             if(EscortVacancies(p,b)==0)return "Claim the house or add a bunk";
             if(Combat)return "Lose your pursuers first";
-            p.homeId=b.id;p.escort=true;if(p.id==2){p.order=Order.Follow;p.delayed=0;}return "Escort to "+b.Name+" entrance";
+            p.homeId=b.id;p.escort=true;if(p.id==2){EndCivilianCover(p);p.order=Order.Follow;p.delayed=0;}return "Escort to "+b.Name+" entrance";
         }
         public string Assign(Resident p,Duty job,int bay=-1,int seed=0)
         {

@@ -11,8 +11,21 @@ namespace Greywood
     }
     public sealed partial class Expedition
     {
+        // A patient asked to wait at Mercy can seek actual cover inside
+        // the current hospital instead of blindly standing in an exposed
+        // position. Her reserved settlement may be far away; it does not
+        // define the local cover search. Nothing changes for ordinary escorts.
+        Parcel ScoutCoverSite(Resident p)
+        {
+            if(!p.EscortScouting||p.level!=0||level!=0)return null;
+            var h=ByKey(Parcel.Mercy);
+            return h?.Contains(p.x,p.z)==true?h:null;
+        }
         bool CivilianCoverEligible(Resident p,Settlement home)
         {
+            if(ScoutCoverSite(p)!=null)
+                return p.hp>0&&!p.ride.Active&&!p.stair.Active&&Range(p.x,p.z)<33&&
+                    !FireNear(p.x,p.z,ResidentHeatPlan);
             return p.joined&&!p.team&&!p.escort&&!p.courier.Active&&!p.courier.HasCargo&&
                 !p.ride.Active&&!p.stair.Active&&p.level==0&&level==0&&home!=null&&home.claimed&&
                 p.job is Duty.Rest or Duty.Farmer or Duty.Builder or Duty.Cook&&
@@ -27,7 +40,8 @@ namespace Greywood
         }
         bool CivilianSpot(Resident p,Settlement home,float x,float z)
         {
-            if(!Free(x,z)||Distance(x,z,home.X,home.Z)>=17||Range(x,z)<.86f||
+            var scout=ScoutCoverSite(p);
+            if(!Free(x,z)||(scout!=null?!scout.Contains(x,z):Distance(x,z,home.X,home.Z)>=17)||Range(x,z)<.86f||
                FireNear(x,z,ResidentHeatPlan)||HeatOnRoute(p.x,p.z,x,z,ResidentHeatPlan)||
                !Clear(p.x,p.z,x,z,movement:true,padding:.29f)||(Car?.Contains(x,z,.44f)??false))return false;
             foreach(var q in camp.people)
@@ -38,9 +52,10 @@ namespace Greywood
         bool TryCivilianCover(Resident p,Settlement home,float dt)
         {
             if(!CivilianCoverEligible(p,home)){EndCivilianCover(p);return false;}
+            int coverSite=ScoutCoverSite(p)?.id??home.id;
             if(p.civilianCover)
             {
-                if(p.civilianHome!=home.id||p.civilianDuty!=p.job||MealNow>=p.civilianUntil||
+                if(p.civilianHome!=coverSite||p.civilianDuty!=p.job||MealNow>=p.civilianUntil||
                    !CivilianSpot(p,home,p.civilianX,p.civilianZ))
                 {EndCivilianCover(p);return false;}
                 if(p.Gap(p.civilianX,p.civilianZ)>.48f)
@@ -90,7 +105,7 @@ namespace Greywood
             }
             p.civilianRetry=MealNow+8;
             if(best==float.MaxValue)return false;
-            p.civilianCover=true;p.civilianHome=home.id;p.civilianDuty=p.job;
+            p.civilianCover=true;p.civilianHome=coverSite;p.civilianDuty=p.job;
             p.civilianX=gx;p.civilianZ=gz;p.civilianUntil=MealNow+12;
             p.waitRoute=0;p.task=0;
             CancelWaterBreak(p);

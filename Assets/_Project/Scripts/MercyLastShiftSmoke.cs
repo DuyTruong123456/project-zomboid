@@ -130,6 +130,21 @@ namespace Greywood {
    prefs.vi=false;yield return Shot("MercyScoutJournalEN");prefs.vi=true;yield return Shot("MercyScoutJournalVI");
    response=chosen.RecruitTo(evacuee,0);Need(evacuee.Following&&!evacuee.EscortScouting&&chosen.BedsUsed(chosen.camp,true)==1,"actual local resume handler keeps bed");
    prefs.vi=choiceLanguage;
+   // Native movement through the actual hospital interior. Isolated setup
+   // creates a visible game actor and a legitimately paused evacuee, then
+   // the ordinary native frame loop performs her bounded physical retreat.
+   var coverRun=MercyLastShiftChecks.ScoutCover(beforeMovement:true);
+   var held=coverRun.camp.people[2];var danger=coverRun.enemies.Single(e=>e.id==996);
+   float hx=held.x,hz=held.z;Enter(coverRun);zoom=6.1f;yield return null;
+   float coverDeadline=Time.realtimeSinceStartup+8f;
+   while(held.activity!="Waiting behind cover"&&Time.realtimeSinceStartup<coverDeadline)yield return null;
+   Need(held.activity=="Waiting behind cover"&&held.EscortScouting&&held.Active&&!held.Following&&held.Gap(hx,hz)>.70f&&
+       !coverRun.VisualClear(held.x,held.z,danger.x,danger.z)&&coverRun.BedsUsed(coverRun.camp,true)==1,
+       "actual native held Emily physically finds hospital cover and keeps reservation");
+   bool coverLanguage=prefs.vi;prefs.vi=false;yield return Shot("MercyScoutCoverWorldEN");
+   prefs.vi=true;yield return Shot("MercyScoutCoverWorldVI");
+   Show(ScreenMode.Camp);SelectMember(held.id);yield return null;
+   prefs.vi=false;yield return Shot("MercyScoutCoverRosterEN");prefs.vi=true;yield return Shot("MercyScoutCoverRosterVI");prefs.vi=coverLanguage;
    // Actual paid work from the shared controlled model fixture. Finite
    // output remains pending at capacity, even when part of it could fit.
    var batchRun=MercyLastShiftChecks.Ward(holdPaidBatch:true);var deliverySite=batchRun.MercyClinicSource;

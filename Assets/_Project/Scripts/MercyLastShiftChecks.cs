@@ -101,6 +101,40 @@ namespace Greywood
     Need(g.Recruit(p,"Scout ahead").StartsWith("Emily will wait"),"persistible actual hold");
     return g;
   }
+  public static Expedition ScoutCover(bool beforeMovement=false)
+  {
+    var g=Discover(1);g.camp.claimed=true;var p=g.camp.people[2];At(g,p.x,p.z-.65f);
+    g.Recruit(p,"Talk");Need(g.Recruit(p,"Help")=="Ready to travel","actual paid preparation for cover");
+    Need(g.RecruitTo(p,0).StartsWith("Escort to")&&g.Recruit(p,"Scout ahead").StartsWith("Emily will wait"),"real bed and hold");
+    var h=g.ByKey(Parcel.Mercy);var divider=h.items.Single(o=>o.id==Parcel.MercyTriageDoor);
+    Need(divider.state.open,"actual original open triage passage");
+    // Disposable controlled positions in the authored Mercy corridor,
+    // only for testing whether a physically reachable cover spot exists.
+    // No movement is injected once the observed threat has been added.
+    p.x=h.x;p.z=h.z+1.55f;At(g,h.x+.9f,h.z+2.0f);g.enemies.Clear();
+    var e=new Infected(996,h.x,h.z-2.60f){stagger=999};
+    Need(h.Contains(p.x,p.z)&&!g.obstacles.Exists(b=>b.Overlaps(p.x,p.z)||b.Overlaps(e.x,e.z))&&g.VisualClear(p.x,p.z,e.x,e.z),"actual observed threat through open divider");
+    // A hidden infected at identical coordinates must not activate
+    // cover. Reveal only in this isolated model test setup.
+    var concealed=new Infected(995,e.x,e.z){stagger=999,injury=Affliction.Ambush};g.enemies.Add(concealed);
+    g.Step(0,0,false,false,false,.05f);
+    Need(!p.civilianCover&&p.activity=="Waiting while you scout","no held-cover response to a concealed actor");
+    g.enemies.Remove(concealed);g.enemies.Add(e);
+    if(beforeMovement)return g;
+    int beds=g.BedsUsed(g.camp,true);float sx=p.x,sz=p.z;
+    g.Step(0,0,false,false,false,.05f);
+    Need(p.civilianCover&&p.civilianHome==h.id&&p.EscortScouting&&p.Active,"held Emily chooses cover in actual hospital, not distant shelter");
+    bool reached=false;
+    for(int i=0;i<100;i++){
+      float a=p.x,b=p.z;g.Step(0,0,false,false,false,.05f);
+      Need(p.Gap(a,b)<.30f&&h.Contains(p.x,p.z)&&!g.obstacles.Exists(o=>o.Overlaps(p.x,p.z)),"bounded physical interior movement");
+      if(p.activity=="Waiting behind cover"){reached=true;break;}
+    }
+    Need(reached&&p.Gap(sx,sz)>.70f&&!g.VisualClear(p.x,p.z,e.x,e.z),"actual physical cover breaks sight reached="+reached+" gap="+p.Gap(sx,sz)+" los="+g.VisualClear(p.x,p.z,e.x,e.z)+" activity="+p.activity+" at="+p.x+","+p.z+" target="+p.civilianX+","+p.civilianZ);
+    Need(p.EscortScouting&&!p.Following&&p.homeId==0&&g.BedsUsed(g.camp,true)==beds,"moving behind cover never settles, cancels or changes bed");
+    Need(g.LastShiftDestination(out float x,out float z)&&Math.Abs(x-p.x)<.01f&&Math.Abs(z-p.z)<.01f,"tracking follows actual changed waiting position");
+    return g;
+  }
   public static Expedition FailedEscort()
   {
     var g=Discover(1);var p=g.camp.people[2];
@@ -419,6 +453,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();EscortFieldCare();ScoutEscort();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();ScoutEscort();ScoutCover();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }
