@@ -2528,6 +2528,7 @@ namespace Greywood
             ("{0} joined {1}","{0} gia nhập {1}"),
             ("{0} returned","{0} đã trở về"),
             ("{0} needs help • check the map and open the route","{0} cần giúp đỡ • kiểm tra bản đồ và mở đường"),
+            ("{0} is falling behind • slow down","{0} đang tụt lại • đi chậm hơn"),
             ("Returning to {0}","Đang về {0}"),
             ("Delivering to {0}","Đang giao đến {0}"),
             ("{0} dispatched to {1} with {2}","{0} được cử đến {1} với {2}"),

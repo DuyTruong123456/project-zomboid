@@ -33,6 +33,15 @@ public static class CompanionNeedsChecks
         g.Advance(60);Need(p.fatigue<70&&p.order==Order.Stay,"real slow rest, orders unchanged");
         float old=p.fatigue;g.enemies.Add(new Infected(999,p.x+3,p.z));g.Advance(60);Need(!g.FieldRestSafe(p)&&p.fatigue>old,"threat interrupts rest");
         g.enemies.Clear();At(g,p.x+2,p.z);p.order=Order.Follow;old=p.fatigue;g.Advance(60);Need(p.fatigue>old,"following cannot rest");
+        // Controlled local unjoined escort in open road. Actual ordinary
+        // movement, injury and delay warning; no fake health/resource grant.
+        g=Start();At(g,8,20);g.obstacles.Clear();g.camp.claimed=true;g.camp.nextRaid=99;
+        p=g.camp.people[2];p.seen=p.aided=p.escort=true;p.joined=p.team=false;
+        p.homeId=g.camp.id;p.level=0;p.x=8;p.z=28;p.hp=32;p.woundSeverity=0;p.bleedRate=0;
+        Need(g.FieldNeedLabel(p)=="Needs bandage","helped weak evacuee has actual care need");
+        int beforeBandage=g.bag.Count(Item.Bandage);bool warned=false;
+        for(int i=0;i<90;i++){g.Step(1,-1,true,false,false,.05f);if(g.notice.Contains("is falling behind")){warned=true;break;}}
+        Need(warned&&p.escort&&!p.joined&&g.bag.Count(Item.Bandage)==beforeBandage&&p.hp==32,"actual earlier physical lag warning without forced aid or teleport");
         Console.WriteLine("Companion needs: physical endurance, rate-limited requests, manual supplies and safe field rest passed");
     }
 }

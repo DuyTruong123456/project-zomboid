@@ -14,7 +14,9 @@ namespace Greywood
             if(p.hp<=0||!p.team&&!p.escort)return 0;
             if(p.bleedRate>0)return 5;
             if(p.woundSeverity>=50)return 6;
-            if(!p.joined)return 0;
+            // Previously helped evacuees can now receive paid follow-up care.
+            // A low-health escort without a bleed still needs the same warning.
+            if(!p.joined)return p.escort&&p.aided&&p.hp<40?1:0;
             if(p.hp<40)return 1;
             if(p.thirst>=72)return 2;
             if(p.hunger>=72)return 3;

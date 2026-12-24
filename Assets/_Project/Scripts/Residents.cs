@@ -338,8 +338,15 @@ namespace Greywood
                     if(p.escort)
                     {
                         p.activity="Escorting to "+home.Name;
-                        if(range>16 || p.repick>1)p.delayed+=dt;else if(range<4)p.delayed=0;
-                        if(p.delayed>2){Tell(p.Name+" needs help • check the map and open the route");p.delayed=-13;}
+                        // Hurt evacuees really move more slowly. Warn at a
+                        // shorter physical gap while they are vulnerable, but
+                        // do not teleport them, stop attacks or grant healing.
+                        bool woundedLag=p.aided&&(p.hp<40||p.bleedRate>0||p.woundSeverity>=50)&&range>7;
+                        if(range>16 || p.repick>1 || woundedLag)p.delayed+=dt;else if(range<4)p.delayed=0;
+                        if(p.delayed>2){
+                            Tell(p.Name+(woundedLag&&range<=16?" is falling behind • slow down":" needs help • check the map and open the route"));
+                            p.delayed=-13;
+                        }
                     }
                     float dx=X,dz=Z;
                     float flank=p.id%2==0?1:-1;
