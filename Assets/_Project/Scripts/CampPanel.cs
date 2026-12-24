@@ -445,7 +445,7 @@ namespace Greywood
             else if(p.salvageLoad>0||p.courier.HasCargo)Text(x+122,243,552,"Cargo: "+game.CrewCargo(p),15,Gold,25);
             else if(p.RelationshipLevel>0)Text(x+122,239,552,p.RelationshipEvidenceText,13,Gold,26);
             if(!p.joined){
-                Text(x,286,646,p.escort?"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs":p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
+                Text(x,286,646,p.EscortScouting?"Emily will wait here; her bed is reserved":p.escort?"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs":p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
                 if(p.id==HikerRescue.Index && game.HikerUrgent)Text(x,376,645,game.HikerTimeLabel,17,Red);
                 if(p.aided&&(p.hp<100||p.bleedRate>0||p.woundSeverity>0))
                 {
@@ -460,13 +460,27 @@ namespace Greywood
                 var destination=game.Base(escortDestinationPreview)??c;
                 if(!p.escort && Button(x,477,318,"Follow me",p.aided&&game.EscortVacancies(p,destination)>0))
                     response=game.RecruitTo(p,destination.id);
-                if(p.escort && Button(x,477,318,"Wait here"))
+                if(p.escort && Button(x,477,318,p.id==2&&game.LastShiftActive?"Cancel escort":"Wait here"))
                 {escortDestinationPreview=p.homeId;response=game.Recruit(p,"Wait");}
                 if(Button(x+335,477,326,"Leave"))Show(ScreenMode.Play);
                 if(!p.aided||p.escort)
                 {
                     var home=p.escort?game.Base(p.homeId):destination;
-                    Text(x,561,648,"Escort to "+home.Name+" entrance. A spare bed is required.",17,Green,63);return;
+                    if(p.escort&&p.id==2&&game.LastShiftActive)
+                    {
+                        if(p.EscortScouting)
+                        {
+                            if(Button(x,540,318,"Resume escort",false,42,16))response=game.RecruitTo(p,p.homeId);
+                            Text(x,589,648,"Return when the exit is clear. Emily can still be injured.",16,Gold,58);
+                        }
+                        else
+                        {
+                            if(Button(x,540,318,"Scout ahead",game.CanScoutMercyEscort(p),42,16))response=game.Recruit(p,"Scout ahead");
+                            Text(x,589,648,"Scout the exit before bringing Emily outside.",16,Gold,58);
+                        }
+                    }
+                    else Text(x,561,648,"Escort to "+home.Name+" entrance. A spare bed is required.",17,Green,63);
+                    return;
                 }
                 int count=game.outposts.Count+1;
                 int at=destination==game.camp?0:game.outposts.IndexOf(destination)+1;

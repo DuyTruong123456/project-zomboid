@@ -13,6 +13,15 @@ namespace Greywood
         public int lastShiftReservePatient=-1;
         [NonSerialized] bool lastShiftManualWorking;
         public bool LastShiftDiscovered=>lastShiftDiscovered;
+        public bool CanScoutMercyEscort(Resident p)=>LastShiftActive&&p==LastShiftEmily&&p.escort&&!p.EscortScouting&&
+            p.hp>0&&p.level==level&&!p.stair.Active&&!p.ride.Active&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&
+            Range(p.x,p.z)<2.6f&&Clear(X,Z,p.x,p.z)&&!Combat;
+        string PauseMercyEscort(Resident p)
+        {
+            if(!CanScoutMercyEscort(p))return "Scout only from a safe place beside Emily";
+            p.order=Order.Stay;p.delayed=0;p.activity="Waiting while you scout";
+            return "Emily will wait here; her bed is reserved";
+        }
         // A rescue can genuinely fail. Actor death is already persisted in
         // resident state; never invent a completion, respawn, or new save flag.
         public bool LastShiftFailed=>lastShiftDiscovered&&lastShiftOutcome==0&&LastShiftEmily?.hp<=0;
@@ -45,6 +54,7 @@ namespace Greywood
                 if(LastShiftCanFile)return "Record the shift with Emily";
                 var p=LastShiftEmily;
                 var home=p==null?null:Base(p.homeId);
+                if(p?.EscortScouting==true)return "Return to Emily after scouting";
                 if(p?.escort==true&&home!=null)return "Escort Emily to "+home.Name;
                 if(p?.joined==true&&home!=null&&!LastShiftActualWard)return "Meet Emily safely at "+home.Name;
                 if(LastShiftActualWard)return LastShiftWardObjective;
@@ -59,6 +69,7 @@ namespace Greywood
             {
                 var p=LastShiftEmily;
                 if(!LastShiftActive||lastShiftPlan==0)return LastShiftLabel;
+                if(p?.EscortScouting==true)return "Escort paused for scouting";
                 if(p?.escort==true)return "Evacuation under way";
                 if(p?.joined==true)return LastShiftActualWard?"Ward resident settled":"Evacuation reached shelter";
                 return LastShiftLabel;
@@ -72,6 +83,7 @@ namespace Greywood
                 if(LastShiftFailed)return "Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.";
                 if(lastShiftPlan==0)return "The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.";
                 var p=LastShiftEmily;
+                if(p?.EscortScouting==true)return "Emily is waiting at the last safe position. Check the exit yourself, return to her and resume the escort. She can still be injured.";
                 if(p?.escort==true)return "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
                 if(LastShiftCanFile&&LastShiftActualWard)return "The ward has produced medical supplies. Meet Emily safely at Mercy to record the recovery and decide whether to reserve a kit.";
                 if(LastShiftCanFile||p?.joined==true&&!LastShiftActualWard)return "Emily has reached her shelter. Meet her safely to record the actual rescue; decide whether to keep or reserve a medical kit.";
@@ -343,6 +355,7 @@ namespace Greywood
             if(p?.escort==true)
             {
                 if(level!=0){var stairs=ByKey(level)?.Find(Fixture.Stairs);if(stairs==null)return false;x=stairs.X;z=stairs.Z;return true;}
+                if(p.EscortScouting){x=p.x;z=p.z;return true;}
                 var shelter=Base(p.homeId);if(shelter==null)return false;x=shelter.GateX;z=shelter.GateZ;return true;
             }
             if(LastShiftActualWard&&LastShiftWardPrerequisites(ward))

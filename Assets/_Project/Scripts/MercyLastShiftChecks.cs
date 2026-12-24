@@ -74,6 +74,33 @@ namespace Greywood
     Need(p.escort&&!p.joined&&p.homeId==home,"treatment does not resolve escort or change destination");
     Need(g.Supply(p,Item.Bandage).StartsWith("Need ")&&p.escort,"finite pack debit cannot repeat without supplies");
   }
+  public static Expedition ScoutEscort()
+  {
+    var g=Discover(1);g.camp.claimed=true;var p=g.camp.people[2];At(g,p.x,p.z-.65f);
+    g.Recruit(p,"Talk");Need(g.Recruit(p,"Help")=="Ready to travel","actual first help");
+    Need(g.RecruitTo(p,0).StartsWith("Escort to")&&g.BedsUsed(g.camp,true)==1,"existing bed reservation");
+    int stock=g.bag.Count(Item.Bandage);float x=p.x,z=p.z;
+    Need(g.CanScoutMercyEscort(p)&&g.Recruit(p,"Scout ahead")=="Emily will wait here; her bed is reserved","local safe scouting request");
+    Need(p.EscortScouting&&p.Active&&!p.Following&&g.BedsUsed(g.camp,true)==1,"hold is active, not cancelled, no duplicate bed");
+    Need(g.LastShiftObjective=="Return to Emily after scouting"&&g.LastShiftInboxStatus=="Escort paused for scouting"&&
+      g.LastShiftDestination(out float a,out float b)&&Math.Abs(a-x)<.01f&&Math.Abs(b-z)<.01f,"journal and map point to actual waiting survivor");
+    // Disposable isolated model positioning: ordinary simulation must not
+    // follow the departing player or grant resources.
+    At(g,x,z-4);for(int i=0;i<50;i++)g.Step(0,0,false,false,false,.05f);
+    Need(p.Gap(x,z)<.05f&&p.EscortScouting&&g.bag.Count(Item.Bandage)==stock,"real waiting motion without unrelated debit");
+    Need(g.RecruitTo(p,0)=="Walk up to this survivor"&&p.EscortScouting,"no remote resume");
+    At(g,x,z-.65f);Need(g.RecruitTo(p,0).StartsWith("Escort to")&&p.Following&&!p.EscortScouting&&g.BedsUsed(g.camp,true)==1,"same reserved bed resumes actual follow");
+    Need(g.Recruit(p,"Scout ahead").StartsWith("Emily will wait")&&p.EscortScouting,"can pause again");
+    // Held evacuee remains vulnerable to genuine ordinary infected contact.
+    p.x=8;p.z=24;p.hp=95;At(g,8,20);g.obstacles.Clear();
+    g.enemies.Add(new Infected(999,8,24.6f){brute=true});g.Think(.05f,false);
+    Need(p.hp<95&&p.hp>0&&p.EscortScouting&&g.BedsUsed(g.camp,true)==1,"scouting does not grant immunity");
+    g.enemies.Clear();At(g,p.x,p.z-.65f);
+    Need(g.Recruit(p,"Wait")=="Waiting here"&&!p.escort&&!p.EscortScouting&&g.BedsUsed(g.camp,true)==0,"existing cancellation releases bed");
+    Need(g.RecruitTo(p,0).StartsWith("Escort to")&&p.Following,"cancelled then local recruitment resets hold");
+    Need(g.Recruit(p,"Scout ahead").StartsWith("Emily will wait"),"persistible actual hold");
+    return g;
+  }
   public static Expedition FailedEscort()
   {
     var g=Discover(1);var p=g.camp.people[2];
@@ -392,6 +419,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();ScoutEscort();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

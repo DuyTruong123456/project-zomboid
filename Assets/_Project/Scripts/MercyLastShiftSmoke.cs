@@ -119,7 +119,17 @@ namespace Greywood {
    Need(evacuee.escort&&evacuee.homeId==0&&chosen.BedsUsed(chosen.camp,true)==1&&chosen.Current.id==Parcel.Mercy,"real exact local destination action");
    Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=chosen.LastShiftRow;yield return null;
    Need(chosen.LastShiftInboxStatus=="Evacuation under way"&&!chosen.LastShiftShowPreparation&&chosen.LastShiftInstruction.StartsWith("Stay close to Emily."),"actual changed route stage avoids ward redirect");
-   prefs.vi=false;yield return Shot("MercyActualEscortingEN");prefs.vi=true;yield return Shot("MercyActualEscortingVI");prefs.vi=choiceLanguage;
+   prefs.vi=false;yield return Shot("MercyActualEscortingEN");prefs.vi=true;yield return Shot("MercyActualEscortingVI");
+   Show(ScreenMode.Camp);SelectMember(evacuee.id);yield return null;
+   prefs.vi=false;yield return Shot("MercyScoutOfferedEN");prefs.vi=true;yield return Shot("MercyScoutOfferedVI");
+   response=chosen.Recruit(evacuee,"Scout ahead");
+   Need(evacuee.EscortScouting&&evacuee.Active&&!evacuee.Following&&chosen.BedsUsed(chosen.camp,true)==1,"actual local scout handler preserves real bed and vulnerability");
+   prefs.vi=false;yield return Shot("MercyScoutPausedEN");prefs.vi=true;yield return Shot("MercyScoutPausedVI");
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=chosen.LastShiftRow;yield return null;
+   Need(chosen.LastShiftObjective=="Return to Emily after scouting"&&chosen.LastShiftDestination(out float sx,out float sz)&&System.Math.Abs(sx-evacuee.x)<.01f&&System.Math.Abs(sz-evacuee.z)<.01f,"real held survivor tracking");
+   prefs.vi=false;yield return Shot("MercyScoutJournalEN");prefs.vi=true;yield return Shot("MercyScoutJournalVI");
+   response=chosen.RecruitTo(evacuee,0);Need(evacuee.Following&&!evacuee.EscortScouting&&chosen.BedsUsed(chosen.camp,true)==1,"actual local resume handler keeps bed");
+   prefs.vi=choiceLanguage;
    // Actual paid work from the shared controlled model fixture. Finite
    // output remains pending at capacity, even when part of it could fit.
    var batchRun=MercyLastShiftChecks.Ward(holdPaidBatch:true);var deliverySite=batchRun.MercyClinicSource;

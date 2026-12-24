@@ -22,6 +22,22 @@ public class MercyLastShiftModelTests
   }finally{File.Delete(f);}
  }
  [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
+ [Test] public void ScoutPauseKeepsActorAndReservationAndResumesAfterSave()
+ {
+  var g=MercyLastShiftChecks.ScoutEscort();string f=Path.GetTempFileName();
+  try{
+   Assert.True(SaveSlots.Write(f,g));var restored=SaveSlots.Read(f);Assert.NotNull(restored);
+   var p=restored.camp.people[2];Assert.True(p.EscortScouting);Assert.True(p.Active);Assert.False(p.Following);
+   Assert.AreEqual(1,restored.BedsUsed(restored.camp,true));
+   Assert.AreEqual("Return to Emily after scouting",restored.LastShiftObjective);
+   Assert.True(restored.LastShiftDestination(out float x,out float z));Assert.AreEqual(p.x,x);Assert.AreEqual(p.z,z);
+   Assert.AreNotEqual("Scout ahead",FieldLocalization.Translate("Scout ahead",true));
+   Assert.AreNotEqual("Resume escort",FieldLocalization.Translate("Resume escort",true));
+   restored.enemies.Clear();restored.X=restored.CameraX=p.x;restored.Z=restored.CameraZ=p.z-.65f;restored.Plant();restored.Refresh(true);
+   StringAssert.StartsWith("Escort to",restored.RecruitTo(p,0));Assert.True(p.Following);Assert.False(p.EscortScouting);
+   Assert.AreEqual(1,restored.BedsUsed(restored.camp,true));
+  }finally{File.Delete(f);}
+ }
  [Test] public void ActualEscortCasualtyCreatesPersistedFailureWithoutReward()
  {
   var g=MercyLastShiftChecks.FailedEscort();string f=Path.GetTempFileName();

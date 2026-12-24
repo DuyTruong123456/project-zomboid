@@ -42,7 +42,10 @@ namespace Greywood
         public bool Active=>hp>0 && (joined || escort);
         public int NaturalSkill(Duty role)=>role==Trades[id]?3:role==Duty.Builder && id==3 || role==Duty.Guard && id==2 || role==Duty.Cook && id==0?2:1;
         public float Gap(float a,float b)=>Expedition.Distance(x,z,a,b);
-        public bool Following=>escort || team && order is Order.Follow or Order.Avoid or Order.Regroup or Order.Attack;
+        // A locally requested Mercy scouting pause keeps the reservation and
+        // the survivor in the world. It is not the existing cancel/Wait action.
+        public bool EscortScouting=>id==2&&escort&&order==Order.Stay;
+        public bool Following=>escort&&!EscortScouting || team && order is Order.Follow or Order.Avoid or Order.Regroup or Order.Attack;
     }
     public sealed partial class Expedition
     {
@@ -56,6 +59,7 @@ namespace Greywood
             if(p.joined || p.hp<=0 || level!=p.level || Range(p.x,p.z)>2.6f || !Clear(X,Z,p.x,p.z))return "Walk up to this survivor";
             if(action=="Talk"){p.talked=p.seen=true;return Resident.Stories[p.id];}
             if(!p.talked)return "Ask what happened first";
+            if(action=="Scout ahead")return PauseMercyEscort(p);
             if(action=="Wait"){p.escort=false;return "Waiting here";}
             if(action=="Help" && !p.aided)
             {
@@ -82,7 +86,7 @@ namespace Greywood
             var b=Base(destination);
             if(EscortVacancies(p,b)==0)return "Claim the house or add a bunk";
             if(Combat)return "Lose your pursuers first";
-            p.homeId=b.id;p.escort=true;return "Escort to "+b.Name+" entrance";
+            p.homeId=b.id;p.escort=true;if(p.id==2){p.order=Order.Follow;p.delayed=0;}return "Escort to "+b.Name+" entrance";
         }
         public string Assign(Resident p,Duty job,int bay=-1,int seed=0)
         {
@@ -333,13 +337,16 @@ namespace Greywood
                 p.hurt=Math.Max(0,p.hurt-dt);p.swing=Math.Max(0,p.swing-dt);p.cooldown-=dt;
                 p.faceX=p.faceZ=0;
                 var home=Base(p.homeId);
-                if(p.escort && level==0 && (p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
+                if(p.escort && !p.EscortScouting && level==0 && (p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
                 {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);if(p.id==HikerRescue.Index)HikerArrived();}
                 if(EscapeHeat(p,dt) || Fight(p,dt)){EndCivilianCover(p);EndFollowerBreak(p);CancelResidentWash(p);continue;}
                 if(TryCivilianCover(p,home,dt))continue;
                 if(p.courier.Active){CourierLocal(p,dt);continue;}
                 if(TryFollowerBreak(p,dt))continue;
                 FieldNeedTick(p,dt,range);
+                // Threats, fire and real wounds are processed above even
+                // while asking Emily to wait. Never grant scripted immunity.
+                if(p.EscortScouting){p.activity="Waiting while you scout";continue;}
                 if(p.team && p.order!=Order.Return)p.activity=FieldRestSafe(p)?"Resting under cover":p.order.ToString();
                 if(p.team && p.order==Order.Return)
                 {
