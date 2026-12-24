@@ -476,7 +476,9 @@ namespace Greywood
                         else
                         {
                             if(Button(x,540,318,"Scout ahead",game.CanScoutMercyEscort(p),42,16))response=game.Recruit(p,"Scout ahead");
-                            Text(x,589,648,game.MercyLocalAdmissions(p)?"Secure the entrance and check the admissions aisle.":"Scout the exit before bringing Emily outside.",16,Gold,58);
+                            if(game.MercyLocalAdmissions(p)&&Button(x+335,540,326,"Rear ward check-in",game.MercyRearIntakeBlocker(p).Length==0,42,16))
+                                response=game.Recruit(p,"Rear ward check-in");
+                            Text(x,589,648,game.MercyIntakeAdvice(p),16,Gold,58);
                         }
                     }
                     else Text(x,561,648,"Escort to "+home.Name+" entrance. A spare bed is required.",17,Green,63);

@@ -60,6 +60,7 @@ namespace Greywood
             if(action=="Talk"){p.talked=p.seen=true;return Resident.Stories[p.id];}
             if(!p.talked)return "Ask what happened first";
             if(action=="Scout ahead")return PauseMercyEscort(p);
+            if(action=="Rear ward check-in")return MercyRearCheckIn(p);
             if(action=="Wait"){p.escort=false;if(p.id==2)EndCivilianCover(p);return "Waiting here";}
             if(action=="Help" && !p.aided)
             {
@@ -88,6 +89,13 @@ namespace Greywood
             if(Combat)return "Lose your pursuers first";
             p.homeId=b.id;p.escort=true;if(p.id==2){EndCivilianCover(p);p.order=Order.Follow;p.delayed=0;}
             return MercyLocalAdmissions(p)?"Escort to Mercy admissions":"Escort to "+b.Name+" entrance";
+        }
+        void FinishEscortArrival(Resident p,Settlement home,string checkIn)
+        {
+            p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;
+            RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);
+            if(checkIn!=null)LogEntry(checkIn);
+            if(p.id==HikerRescue.Index)HikerArrived();
         }
         public string Assign(Resident p,Duty job,int bay=-1,int seed=0)
         {
@@ -340,7 +348,7 @@ namespace Greywood
                 var home=Base(p.homeId);
                 bool localAdmission=p.escort&&p.id==2&&MercyAdmissionsArrival(p,home);
                 if(p.escort && !p.EscortScouting && level==0 && (localAdmission||p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
-                {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);if(localAdmission)LogEntry("Emily checked in at Mercy admissions");if(p.id==HikerRescue.Index)HikerArrived();}
+                FinishEscortArrival(p,home,localAdmission?"Emily checked in at Mercy admissions":null);
                 if(EscapeHeat(p,dt) || Fight(p,dt)){EndCivilianCover(p);EndFollowerBreak(p);CancelResidentWash(p);continue;}
                 if(TryCivilianCover(p,home,dt))continue;
                 if(p.courier.Active){CourierLocal(p,dt);continue;}

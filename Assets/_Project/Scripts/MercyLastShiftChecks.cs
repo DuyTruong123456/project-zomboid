@@ -97,6 +97,37 @@ namespace Greywood
     At(q,px,pz);Need(q.RecruitTo(p2,Parcel.Mercy)=="Escort to Mercy admissions","local resume");
     q.Step(0,0,false,false,false,.05f);Need(p2.joined&&q.BedsUsed(q.Base(Parcel.Mercy),true)==1,"only real safe local resumed arrival");
   }
+  public static void RearWardIntake()
+  {
+    var g=Discover(2);var h=g.ByKey(Parcel.Mercy);g.camp.claimed=true;
+    At(g,h.x,h.z);Need(g.Establish().Contains("claimed"),"ordinary claim before rear intake");
+    var home=g.Base(Parcel.Mercy);var p=g.camp.people[2];var divider=h.items.Single(o=>o.id==Parcel.MercyTriageDoor);
+    var entrance=h.Find(Fixture.Door);
+    At(g,p.x,p.z-.65f);int stock=g.bag.Count(Item.Bandage);
+    g.Recruit(p,"Talk");Need(g.Recruit(p,"Help")=="Ready to travel"&&stock-g.bag.Count(Item.Bandage)==1,"paid ordinary rear aid");
+    Need(g.RecruitTo(p,h.id)=="Escort to Mercy admissions","actual shelter reservation before choice");
+    Need(g.Recruit(p,"Rear ward check-in")=="Close the triage divider for rear intake"&&!p.joined,"open divider does not allow alternate");
+    // Ordinary local door interaction; test fixture places player nearby
+    // and returns to the original physical treatment bay.
+    At(g,divider.X,divider.Z+.65f);g.Act(divider,"Close");Need(divider.Solid,"actual local rear divider closure");
+    At(g,p.x,p.z-.65f);
+    entrance.state.open=true;g.Refresh(true);
+    Need(g.Recruit(p,"Rear ward check-in")=="Secure the hospital entrance"&&!p.joined,"front cannot be left open");
+    entrance.state.open=false;g.Refresh(true);
+    g.enemies.Add(new Infected(997,h.x,h.z+1.5f){level=0});
+    Need(g.Recruit(p,"Rear ward check-in")=="Check-in paused: danger nearby"&&!p.joined,"inside threat preserves genuine safety gate");
+    g.enemies.Clear();At(g,p.x,p.z-.65f);
+    Need(g.Recruit(p,"Scout ahead").StartsWith("Emily will wait"),"explicit pause retains reservation");
+    Need(g.Recruit(p,"Rear ward check-in")=="Resume the local escort first"&&!p.joined,"cannot settle while on hold");
+    Need(g.RecruitTo(p,h.id)=="Escort to Mercy admissions","local resume");
+    // Exterior threat near the front, but not near either actor in
+    // the rear treatment bay. Local check-in is not whole-clinic security.
+    g.enemies.Add(new Infected(996,h.x-h.w-.45f,h.z-h.d+.55f){level=0});
+    Need(g.MercyRearIntakeBlocker(p)=="","safe rear choice without approaching front danger");
+    Need(g.Recruit(p,"Rear ward check-in")=="Emily checked in at the rear ward"&&p.joined&&!p.escort&&p.homeId==h.id&&g.BedsUsed(home,true)==1,"ordinary existing arrival through explicit rear choice");
+    Need(g.Recruit(p,"Rear ward check-in")=="Walk up to this survivor"&&g.BedsUsed(home,true)==1,"no duplicated arrival");
+    Need(g.bag.Count(Item.Bandage)==stock-1&&g.lastShiftOutcome==0&&!g.LastShiftCanFile&&!g.mercyClinicInstalled,"no extra aid, reward or premature clinical completion");
+  }
   public static void EscortFieldCare()
   {
     var g=New();g.enemies.Clear();var p=g.camp.people[2];At(g,p.x,p.z-.65f,p.level);
@@ -495,6 +526,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();LocalAdmissions();EscortFieldCare();ScoutEscort();ScoutCover();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();LocalAdmissions();RearWardIntake();EscortFieldCare();ScoutEscort();ScoutCover();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

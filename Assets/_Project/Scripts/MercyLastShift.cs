@@ -29,19 +29,58 @@ namespace Greywood
             // Walkable aisle immediately east of the authored west desk.
             x=note.X+1.45f;z=note.Z+.35f;return true;
         }
-        bool MercyAdmissionsArrival(Resident p,Settlement home)
+        // Both intake paths share the exact local safety/reservation gate.
+        // The rear alternative does not waive any danger or award extra supplies.
+        string MercyIntakeBlocker(Resident p,Settlement home)
         {
             if(!MercyLocalAdmissions(p)||p.EscortScouting||p.stair.Active||p.ride.Active||
-                WalkingStairs||driver!=0||boarding!=0||climb>0||health<=0||Combat||
-                home==null||BedsUsed(home,true)>home.Capacity||
-                !MercyAdmissionsPosition(out float x,out float z))return false;
+                WalkingStairs||driver!=0||boarding!=0||climb>0||health<=0||
+                home==null||BedsUsed(home,true)>home.Capacity)return "Resume the local escort first";
             var door=home.house.Find(Fixture.Door);
-            if(door==null||!door.Solid||door.state.broken||
-                fires.Exists(f=>f.Active&&f.building==home.house.id)||
-                enemies.Exists(e=>e.hp>0&&e.level==0&&
-                    (home.house.Contains(e.x,e.z)||Range(e.x,e.z)<4||p.Gap(e.x,e.z)<4)))return false;
+            if(door==null||!door.Solid||door.state.broken)return "Secure the hospital entrance";
+            if(fires.Exists(f=>f.Active&&f.building==home.house.id))return "Extinguish the hospital fire";
+            if(Combat||enemies.Exists(e=>e.hp>0&&e.level==0&&
+                (home.house.Contains(e.x,e.z)||Range(e.x,e.z)<4||p.Gap(e.x,e.z)<4)))
+                return "Check-in paused: danger nearby";
+            return "";
+        }
+        bool MercyAdmissionsArrival(Resident p,Settlement home)
+        {
+            if(MercyIntakeBlocker(p,home).Length>0||!MercyAdmissionsPosition(out float x,out float z))return false;
             return Range(x,z)<1.5f&&p.Gap(x,z)<2.25f&&Range(p.x,p.z)<2.6f&&
                 Clear(X,Z,p.x,p.z)&&Clear(X,Z,x,z)&&Clear(p.x,p.z,x,z);
+        }
+        public string MercyRearIntakeBlocker(Resident p)
+        {
+            var home=Base(Parcel.Mercy);
+            if(!MercyLocalAdmissions(p)||!p.aided||home==null)return "Resume the local escort first";
+            var h=home.house;
+            // The original ledger names the rear treatment bay. Only the
+            // actual ground-floor space around that bay can be used.
+            float x=h.x-1.3f,z=h.z+2.58f;
+            if(h.Room(X,Z)==0||h.Room(p.x,p.z)==0||Range(x,z)>2.3f||
+                p.Gap(x,z)>2.75f||Range(p.x,p.z)>2.6f||
+                !Clear(X,Z,p.x,p.z)||!Clear(X,Z,x,z)||!Clear(p.x,p.z,x,z))
+                return "Return together to the rear treatment bay";
+            var divider=h.items.Find(o=>o.id==Parcel.MercyTriageDoor);
+            if(divider==null||!divider.Solid||divider.state.broken)return "Close the triage divider for rear intake";
+            return MercyIntakeBlocker(p,home);
+        }
+        string MercyRearCheckIn(Resident p)
+        {
+            string blocker=MercyRearIntakeBlocker(p);if(blocker.Length>0)return blocker;
+            var home=Base(Parcel.Mercy);
+            FinishEscortArrival(p,home,"Emily checked in at the rear ward");
+            return "Emily checked in at the rear ward";
+        }
+        public string MercyIntakeAdvice(Resident p)
+        {
+            var home=Base(Parcel.Mercy);
+            if(!MercyLocalAdmissions(p))return "Scout the exit before bringing Emily outside.";
+            string blocker=MercyIntakeBlocker(p,home);
+            if(blocker=="Check-in paused: danger nearby")return "Check-in paused: danger nearby. Scout without Emily.";
+            if(blocker.Length>0)return blocker;
+            return "Use admissions, or close the triage divider for rear intake.";
         }
         public bool CanScoutMercyEscort(Resident p)=>LastShiftActive&&p==LastShiftEmily&&p.escort&&!p.EscortScouting&&
             p.hp>0&&p.level==level&&!p.stair.Active&&!p.ride.Active&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&
@@ -116,7 +155,7 @@ namespace Greywood
                 var p=LastShiftEmily;
                 if(p?.EscortScouting==true)return "Emily may seek nearby cover if threatened. Check the exit, return to her current position and resume the escort. She can still be injured.";
                 if(p?.escort==true)return MercyLocalAdmissions(p)?
-                    "Stay close to Emily. Secure the entrance and walk together to the admissions desk. You do not need to go outside. Treat injuries somewhere safe.":
+                    "Stay close to Emily. Use admissions or close the triage divider for rear ward check-in. Scout ahead if unsafe.":
                     "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
                 if(LastShiftCanFile&&LastShiftActualWard)return "The ward has produced medical supplies. Meet Emily safely at Mercy to record the recovery and decide whether to reserve a kit.";
                 if(LastShiftCanFile||p?.joined==true&&!LastShiftActualWard)return "Emily has reached her shelter. Meet her safely to record the actual rescue; decide whether to keep or reserve a medical kit.";

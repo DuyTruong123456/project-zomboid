@@ -26,6 +26,11 @@ public class MercyLastShiftModelTests
   MercyLastShiftChecks.LocalAdmissions();
   Assert.AreNotEqual("Escort Emily to Mercy admissions",FieldLocalization.Translate("Escort Emily to Mercy admissions",true));
  }
+ [Test] public void RearMercyIntakeIsExplicitAndRequiresPhysicalClosedSafeWard()
+ {
+  MercyLastShiftChecks.RearWardIntake();
+  Assert.AreNotEqual("Rear ward check-in",FieldLocalization.Translate("Rear ward check-in",true));
+ }
  [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
  [Test] public void ScoutPauseKeepsActorAndReservationAndResumesAfterSave()
  {

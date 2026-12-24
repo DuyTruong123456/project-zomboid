@@ -162,6 +162,28 @@ namespace Greywood {
    yield return Shot("MercyLocalIntakeArrival");
    Show(ScreenMode.Camp);SelectMember(resident.id);yield return null;
    prefs.vi=false;yield return Shot("MercyLocalIntakeArrivedEN");prefs.vi=true;yield return Shot("MercyLocalIntakeArrivedVI");prefs.vi=intakeLanguage;
+   // Distinct actual rear-ward protocol; the front approach is dangerous
+   // in this controlled fixture and Emily must not be dragged toward it.
+   var rearIntake=new Expedition{scares=false,silence=999,minutes=740};rearIntake.enemies.Clear();rearIntake.camp.claimed=true;
+   var rh=rearIntake.ByKey(Parcel.Mercy);var rl=rh.Find(Fixture.Note);var rd=rh.items.Find(o=>o.id==Parcel.MercyTriageDoor);
+   rearIntake.X=rearIntake.CameraX=rh.x;rearIntake.Z=rearIntake.CameraZ=rh.z;rearIntake.Plant();rearIntake.Refresh(true);rearIntake.Travel(0);
+   Need(rearIntake.Establish().Contains("claimed"),"actual Mercy claim for rear intake");
+   Enter(rearIntake);At(rearIntake,rl);rearIntake.Act(rl,Expedition.LastShiftRead);rearIntake.Act(rl,Expedition.LastShiftWard);
+   rearIntake.X=rearIntake.CameraX=rd.X;rearIntake.Z=rearIntake.CameraZ=rd.Z+.65f;rearIntake.Plant();rearIntake.Refresh(true);
+   rearIntake.Act(rd,"Close");Need(rd.Solid,"actual local triage divider closed");
+   var rearPatient=rearIntake.camp.people[2];rearIntake.level=rearPatient.level;rearIntake.X=rearIntake.CameraX=rearPatient.x;rearIntake.Z=rearIntake.CameraZ=rearPatient.z-.65f;
+   rearIntake.Plant();rearIntake.Refresh(true);rearIntake.Travel(0);Present();yield return null;
+   Need(rearIntake.TalkNear()==rearPatient,"rear physical local contact");
+   int rearBandages=rearIntake.bag.Count(Item.Bandage);rearIntake.Recruit(rearPatient,"Talk");Need(rearIntake.Recruit(rearPatient,"Help")=="Ready to travel","paid rear aid");
+   yield return Tap(Key.E);Need(mode==ScreenMode.Camp,"actual rear roster");
+   SelectMember(rearPatient.id);Need(rearIntake.RecruitTo(rearPatient,Parcel.Mercy)=="Escort to Mercy admissions","rear choice reserved bed");
+   rearIntake.enemies.Add(new Infected(996,rh.x-rh.w-.45f,rh.z-rh.d+.55f){level=0});
+   Need(rearIntake.MercyRearIntakeBlocker(rearPatient)=="","rear safe at actual bay despite exterior threat");
+   prefs.vi=false;yield return Shot("MercyRearIntakeChoiceEN");prefs.vi=true;yield return Shot("MercyRearIntakeChoiceVI");
+   response=rearIntake.Recruit(rearPatient,"Rear ward check-in");
+   Need(response=="Emily checked in at the rear ward"&&rearPatient.joined&&!rearPatient.escort&&rearIntake.BedsUsed(rearIntake.Base(Parcel.Mercy),true)==1&&rearIntake.bag.Count(Item.Bandage)==rearBandages-1&&
+     rearIntake.lastShiftOutcome==0&&!rearIntake.LastShiftCanFile&&rd.Solid,"actual local rear action reuses existing arrival without bonus or premature service");
+   yield return Shot("MercyRearIntakeArrivedVI");prefs.vi=intakeLanguage;
    // Controlled native presentation of the real two-shelter choice. Use
    // ordinary E, actual local/paid model handlers and UI-only preview. No
    // claim of a complete natural expedition or simulated mouse click.
