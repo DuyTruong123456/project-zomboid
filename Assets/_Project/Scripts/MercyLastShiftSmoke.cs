@@ -44,7 +44,25 @@ namespace Greywood {
    Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=run.LastShiftRow;yield return null;
    Need(ObjectiveInbox.Build(run).Any(q=>q.Kind==ObjectiveInboxKind.LastShift&&q.Selection==run.LastShiftRow),"actual inbox row");
    bool old=prefs.vi;prefs.vi=false;yield return Shot("LastShiftJournalEN");prefs.vi=true;yield return Shot("LastShiftJournalVI");prefs.vi=old;
-   Show(ScreenMode.Play);At(run,med);yield return null;
+   // Real physical upper-floor approach from the corridor. V6 reached
+   // the breaker/stairs but walked into a wall rather than the existing door.
+   Show(ScreenMode.Play);
+   var partition=ward.Find(Fixture.InnerDoor);
+   run.level=ward.Level;run.X=run.CameraX=partition.X;run.Z=run.CameraZ=partition.Z-1.15f;run.Plant();run.Refresh(true);run.Travel(0);Present();yield return null;
+   Need(!partition.state.open&&partition.Solid&&choices.Contains(partition),"existing closed ICU corridor door is reachable");
+   for(int i=0;i<choices.Count+1&&focus!=partition;i++)yield return Tap(Key.Q);
+   Need(focus==partition,"actual ICU divider focused");
+   yield return Tap(Key.E);Need(partition.state.open&&!partition.Solid,"actual E opens original ICU divider");
+   yield return Shot("MercyUpperDividerOpened");
+   State(Key.D,Key.W);float reach=Time.realtimeSinceStartup+12;
+   while(run.Z<med.Z-.10f&&Time.realtimeSinceStartup<reach)yield return null;
+   State();yield return null;
+   Need(run.level==ward.Level&&run.Z>partition.Z+.65f&&Mathf.Abs(run.Z-med.Z)<.3f,"physical crossing into ICU");
+   State(Key.D,Key.S);reach=Time.realtimeSinceStartup+12;
+   while(run.X<med.X-.85f&&Time.realtimeSinceStartup<reach)yield return null;
+   State();yield return null;yield return null;
+   Need(run.Range(med.X,med.Z)<1.2f&&choices.Contains(med)&&ward.Room(run.X,run.Z)==ward.Room(med.X,med.Z),"physical approach to secured cabinet from ICU door");
+   yield return Shot("MercyCabinetReachedOnFoot");
    Need(med.Actions(run).Contains(Expedition.LastShiftManual)&&!ward.Power,"genuine manual action on locked unpowered pharmacy");
    int stock=med.state.stock,parts=run.bag.Count(Item.Parts);
    run.Act(med,Expedition.LastShiftManual);Need(run.LastShiftManualWorking&&run.bag.Count(Item.Parts)==parts,"timed actual manual attempt");
