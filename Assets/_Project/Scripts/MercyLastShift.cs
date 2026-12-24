@@ -32,6 +32,31 @@ namespace Greywood
             lastShiftPlan==0?"The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.":
             lastShiftPlan==1?"Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
             "Read admissions, take the east stairs, and open the ICU corridor door before reaching the pharmacy. Choose powered or emergency manual release; isolate the alarm, secure Mercy and staff the medical workbench.";
+        // Preparation counts only carried supplies and the existing Mercy
+        // settlement stores, never the player's distant Greywood locker.
+        // Materials already committed to placed facilities aren't charged again.
+        public bool LastShiftShowPreparation=>LastShiftActive&&lastShiftPlan==2&&mercyClinicBatches==0;
+        public (int plank,int scrap,int fuel,int cloth,int herbs,int water) LastShiftPreparation
+        {
+            get
+            {
+                if(!LastShiftShowPreparation)return (0,0,0,0,0,0);
+                var site=MercyClinicSource;int wood=0,parts=0;
+                foreach(var kind in new[]{Facility.Infirmary,Facility.Generator})
+                {
+                    if(site?.sites.Exists(s=>s.kind==kind)==true)continue;
+                    var cost=PlanCost.All[(int)kind];wood+=cost.wood;parts+=cost.scrap;
+                }
+                if(!mercyClinicInstalled){wood++;parts+=2;}
+                int Available(Item item)=>bag.Count(item)+(site?.stores.Count(item)??0);
+                int Missing(Item item,int needed)=>Math.Max(0,needed-Available(item));
+                int fuel=Missing(Item.Fuel,site?.diesel>0?0:1);
+                bool batchPaid=mercyClinicPending;
+                return (Missing(Item.Wood,wood),Missing(Item.Parts,parts),fuel,
+                    Missing(Item.Cloth,batchPaid?0:2),Missing(Item.Herbs,batchPaid?0:1),
+                    Math.Max(0,(batchPaid?0:1)-(site?.water??0)-Available(Item.Water)));
+            }
+        }
         public string LastShiftReleaseLabel=>lastShiftReleasePath==2?"Manual release used":lastShiftReleasePath==1?"Powered release used":"Pharmacy route not recorded";
         bool LastShiftNear(Fitting o)=>o!=null&&o.house?.Level==level&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0&&Range(o.X,o.Z)<2&&!o.state.removed&&
             (!LastShiftNote(o)||o.house.Contains(X,Z)&&o.house.Sight(X,Z,o.X,o.Z));

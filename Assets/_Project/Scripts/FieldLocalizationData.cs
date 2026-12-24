@@ -40,6 +40,8 @@ namespace Greywood
             ["Record the shift with Emily"]="Ghi lại ca trực cùng Emily",
             ["Escort Emily to a safe claimed settlement"]="Hộ tống Emily đến khu trú ẩn an toàn",
             ["Recover the pharmacy and staff Mercy"]="Khôi phục kho thuốc và bố trí người tại Mercy",
+            ["Missing build"]="Thiếu xây dựng",
+            ["Missing batch"]="Thiếu mẻ thuốc",
             ["Enter Mercy Hospital"]="Vào bệnh viện Mercy",
             ["Return to ground floor"]="Quay về tầng trệt",
             ["Take the east stairs"]="Lên cầu thang phía đông",

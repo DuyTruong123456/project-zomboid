@@ -617,6 +617,14 @@ namespace Greywood
             Text(x,470,405,game.LastShiftInstruction,16,Ivory,110);
             Text(x,584,405,game.LastShiftReleaseLabel,15,Green,28);
             if(game.LastShiftReserveUsed)Text(x,612,405,Tr("Reserve used")+" • "+game.LastShiftReserveResident,15,Green,30,localize:false);
+            else if(game.LastShiftShowPreparation)
+            {
+                var need=game.LastShiftPreparation;
+                string Build=Tr("Missing build")+": "+Tr("Plank")+" "+need.plank+" • "+Tr("Scrap")+" "+need.scrap+" • "+Tr("Fuel")+" "+need.fuel;
+                string Batch=Tr("Missing batch")+": "+Tr("Cloth")+" "+need.cloth+" • "+Tr("Herbs")+" "+need.herbs+" • "+Tr("Water")+" "+need.water+" L";
+                Text(x,610,405,Build,13,need.plank+need.scrap+need.fuel>0?Gold:Green,19,localize:false);
+                Text(x,631,405,Batch,13,need.cloth+need.herbs+need.water>0?Gold:Green,19,localize:false);
+            }
             if(game.LastShiftCanFile)
             {
                 if(Button(x,653,198,"Keep supplies",false,48,15))game.Tell(game.FileLastShift(false));

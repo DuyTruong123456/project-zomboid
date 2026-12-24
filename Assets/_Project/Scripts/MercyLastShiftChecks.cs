@@ -93,6 +93,29 @@ namespace Greywood
     Need(g.LastShiftManualOffered(med),"ordinary pharmacy exploration remains available after rescue loss");
     g.enemies.Clear();return g;
   }
+  public static void WardPreparationBudget()
+  {
+    var g=Discover(2);
+    var baseline=g.LastShiftPreparation;
+    Need(g.LastShiftShowPreparation&&baseline.plank==Math.Max(0,5-g.bag.Count(Item.Wood))&&
+      baseline.scrap==Math.Max(0,8-g.bag.Count(Item.Parts)),"actual blueprint plus workbench costs");
+    Need(g.locker.Add(Item.Wood,2)&&g.locker.Add(Item.Parts,2),"controlled remote stock");
+    Need(g.LastShiftPreparation==baseline,"remote locker is not treated as available carried stock");
+    var h=g.ByKey(Parcel.Mercy);
+    var site=new Settlement{id=h.id,house=h,claimed=true};
+    site.people.Clear();g.outposts.Add(site);
+    site.sites.Add(new Installation{bay=0,kind=Facility.Infirmary,work=20});
+    var partly=g.LastShiftPreparation;
+    Need(partly.plank==Math.Max(0,3-g.bag.Count(Item.Wood))&&partly.scrap==Math.Max(0,6-g.bag.Count(Item.Parts)),"already placed aid station is not charged again");
+    Need(site.stores.Add(Item.Parts,2),"controlled local stock");
+    Need(g.LastShiftPreparation.scrap==Math.Max(0,partly.scrap-2),"local settlement inventory counts");
+    int prior=g.bag.Count(Item.Parts);g.mercyClinicPending=true;
+    var pending=g.LastShiftPreparation;
+    Need(pending.cloth==0&&pending.herbs==0&&pending.water==0,"already paid batch not charged twice");
+    Need(g.bag.Count(Item.Parts)==prior&&site.stores.Count(Item.Parts)==2,"pure preparation never debits or grants");
+    g.lastShiftPlan=1;
+    Need(!g.LastShiftShowPreparation&&g.LastShiftPreparation==(0,0,0,0,0,0),"evacuation not given unrelated ward checklist");
+  }
   public static void WardRouteGuidance()
   {
     var g=Discover(2);g.enemies.Clear();var h=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);
@@ -260,6 +283,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }
