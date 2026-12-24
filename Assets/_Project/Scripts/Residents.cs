@@ -86,7 +86,8 @@ namespace Greywood
             var b=Base(destination);
             if(EscortVacancies(p,b)==0)return "Claim the house or add a bunk";
             if(Combat)return "Lose your pursuers first";
-            p.homeId=b.id;p.escort=true;if(p.id==2){EndCivilianCover(p);p.order=Order.Follow;p.delayed=0;}return "Escort to "+b.Name+" entrance";
+            p.homeId=b.id;p.escort=true;if(p.id==2){EndCivilianCover(p);p.order=Order.Follow;p.delayed=0;}
+            return MercyLocalAdmissions(p)?"Escort to Mercy admissions":"Escort to "+b.Name+" entrance";
         }
         public string Assign(Resident p,Duty job,int bay=-1,int seed=0)
         {
@@ -337,8 +338,9 @@ namespace Greywood
                 p.hurt=Math.Max(0,p.hurt-dt);p.swing=Math.Max(0,p.swing-dt);p.cooldown-=dt;
                 p.faceX=p.faceZ=0;
                 var home=Base(p.homeId);
-                if(p.escort && !p.EscortScouting && level==0 && (p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
-                {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);if(p.id==HikerRescue.Index)HikerArrived();}
+                bool localAdmission=p.escort&&p.id==2&&MercyAdmissionsArrival(p,home);
+                if(p.escort && !p.EscortScouting && level==0 && (localAdmission||p.Gap(home.GateX,home.GateZ)<2.4f || home==camp && p.Gap(-6,0)<2.4f))
+                {p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);if(localAdmission)LogEntry("Emily checked in at Mercy admissions");if(p.id==HikerRescue.Index)HikerArrived();}
                 if(EscapeHeat(p,dt) || Fight(p,dt)){EndCivilianCover(p);EndFollowerBreak(p);CancelResidentWash(p);continue;}
                 if(TryCivilianCover(p,home,dt))continue;
                 if(p.courier.Active){CourierLocal(p,dt);continue;}

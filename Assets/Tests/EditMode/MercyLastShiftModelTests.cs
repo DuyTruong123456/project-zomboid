@@ -21,6 +21,11 @@ public class MercyLastShiftModelTests
    Assert.AreEqual(loaded.X,again.X);Assert.AreEqual(loaded.Z,again.Z);
   }finally{File.Delete(f);}
  }
+ [Test] public void LocalMercyAdmissionsUsesPhysicalInsideRouteAndExistingReservation()
+ {
+  MercyLastShiftChecks.LocalAdmissions();
+  Assert.AreNotEqual("Escort Emily to Mercy admissions",FieldLocalization.Translate("Escort Emily to Mercy admissions",true));
+ }
  [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
  [Test] public void ScoutPauseKeepsActorAndReservationAndResumesAfterSave()
  {

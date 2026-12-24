@@ -445,7 +445,7 @@ namespace Greywood
             else if(p.salvageLoad>0||p.courier.HasCargo)Text(x+122,243,552,"Cargo: "+game.CrewCargo(p),15,Gold,25);
             else if(p.RelationshipLevel>0)Text(x+122,239,552,p.RelationshipEvidenceText,13,Gold,26);
             if(!p.joined){
-                Text(x,286,646,p.EscortScouting?"Emily will wait here; her bed is reserved":p.escort?"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs":p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
+                Text(x,286,646,p.EscortScouting?"Emily will wait here; her bed is reserved":p.escort?(game.MercyLocalAdmissions(p)?"Escort to Mercy admissions • stay inside":"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs"):p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
                 if(p.id==HikerRescue.Index && game.HikerUrgent)Text(x,376,645,game.HikerTimeLabel,17,Red);
                 if(p.aided&&(p.hp<100||p.bleedRate>0||p.woundSeverity>0))
                 {
@@ -471,12 +471,12 @@ namespace Greywood
                         if(p.EscortScouting)
                         {
                             if(Button(x,540,318,"Resume escort",false,42,16))response=game.RecruitTo(p,p.homeId);
-                            Text(x,589,648,"Return when the exit is clear. Emily can still be injured.",16,Gold,58);
+                            Text(x,589,648,game.MercyLocalAdmissions(p)?"Return when admissions is clear. Emily can still be injured.":"Return when the exit is clear. Emily can still be injured.",16,Gold,58);
                         }
                         else
                         {
                             if(Button(x,540,318,"Scout ahead",game.CanScoutMercyEscort(p),42,16))response=game.Recruit(p,"Scout ahead");
-                            Text(x,589,648,"Scout the exit before bringing Emily outside.",16,Gold,58);
+                            Text(x,589,648,game.MercyLocalAdmissions(p)?"Secure the entrance and check the admissions aisle.":"Scout the exit before bringing Emily outside.",16,Gold,58);
                         }
                     }
                     else Text(x,561,648,"Escort to "+home.Name+" entrance. A spare bed is required.",17,Green,63);

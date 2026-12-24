@@ -114,6 +114,54 @@ namespace Greywood {
    response=aid.Supply(patient,Item.Bandage);
    Need(patient.escort&&!patient.joined&&patient.hp>40&&patient.bleedRate==0&&aid.bag.Count(Item.Bandage)==bandages-1,"actual UI action handler pays for finite rescue field care");
    yield return Shot("MercyEscortFieldCarePaid");
+   // Physical local intake in controlled native fixture: the rear ward
+   // occupant and player actually walk to the original inside desk; no
+   // coordinate placement after the genuine escort starts.
+   var intake=new Expedition{scares=false,silence=999,minutes=740};intake.enemies.Clear();intake.camp.claimed=true;
+   var ih=intake.ByKey(Parcel.Mercy);var il=ih.Find(Fixture.Note);
+   intake.X=intake.CameraX=ih.x;intake.Z=intake.CameraZ=ih.z;intake.Plant();intake.Refresh(true);intake.Travel(0);
+   Need(intake.Establish().Contains("claimed"),"actual Mercy claim for local intake");
+   Enter(intake);At(intake,il);intake.Act(il,Expedition.LastShiftRead);intake.Act(il,Expedition.LastShiftWard);
+   var resident=intake.camp.people[2];
+   intake.level=resident.level;intake.X=intake.CameraX=resident.x;intake.Z=intake.CameraZ=resident.z-.65f;
+   intake.Plant();intake.Refresh(true);intake.Travel(0);Present();yield return null;
+   Need(intake.TalkNear()==resident,"actual local admissions survivor contact");
+   int intakeBandages=intake.bag.Count(Item.Bandage);
+   intake.Recruit(resident,"Talk");Need(intake.Recruit(resident,"Help")=="Ready to travel","paid local admissions aid");
+   yield return Tap(Key.E);Need(mode==ScreenMode.Camp,"real local admissions roster opened");
+   SelectMember(resident.id);
+   Need(intake.RecruitTo(resident,Parcel.Mercy)=="Escort to Mercy admissions"&&intake.BedsUsed(intake.Current,true)==1,"real local destination action preserves bed");
+   bool intakeLanguage=prefs.vi;prefs.vi=false;yield return Shot("MercyLocalIntakeRosterEN");prefs.vi=true;yield return Shot("MercyLocalIntakeRosterVI");
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=intake.LastShiftRow;yield return null;
+   bool intakePosition=intake.MercyAdmissionsPosition(out float intakeX,out float intakeZ);
+   Need(intake.LastShiftObjective=="Escort Emily to Mercy admissions"&&intakePosition&&
+    intake.LastShiftDestination(out float intakeDestX,out float intakeDestZ)&&Mathf.Abs(intakeDestX-intakeX)<.001f&&Mathf.Abs(intakeDestZ-intakeZ)<.001f,"actual authored indoor destination");
+   prefs.vi=false;yield return Shot("MercyLocalIntakeJournalEN");prefs.vi=true;yield return Shot("MercyLocalIntakeJournalVI");
+   Show(ScreenMode.Play);zoom=6.1f;yield return null;
+   IEnumerator IntakeWalk(float tx,float tz)
+   {
+    float limitTime=Time.realtimeSinceStartup+16;
+    while(intake.Range(tx,tz)>.40f&&Time.realtimeSinceStartup<limitTime)
+    {
+     float a=tx-intake.X,b=tz-intake.Z;
+     if(Mathf.Abs(a)>Mathf.Abs(b)) {if(a>0)State(Key.D,Key.S,Key.C);else State(Key.A,Key.W,Key.C);}
+     else {if(b>0)State(Key.D,Key.W,Key.C);else State(Key.A,Key.S,Key.C);}
+     yield return null;
+     Need(ih.Contains(intake.X,intake.Z)&&ih.Contains(resident.x,resident.z),"actual intake stays inside");
+    }
+    State();yield return null;Need(intake.Range(tx,tz)<.75f,"actual inside aisle keyboard segment");
+   }
+   yield return IntakeWalk(ih.x,intake.Z);
+   yield return IntakeWalk(ih.x,intakeZ);
+   yield return IntakeWalk(intakeX,intakeZ);
+   float intakeUntil=Time.realtimeSinceStartup+8;
+   while(!resident.joined&&Time.realtimeSinceStartup<intakeUntil)yield return null;
+   Need(resident.joined&&!resident.escort&&resident.homeId==Parcel.Mercy&&resident.hp>0&&
+    intake.BedsUsed(intake.Base(Parcel.Mercy),true)==1&&intake.bag.Count(Item.Bandage)==intakeBandages-1&&
+    intake.lastShiftOutcome==0&&!intake.LastShiftCanFile,"actual keyboard indoor arrival without exterior gate or extra reward");
+   yield return Shot("MercyLocalIntakeArrival");
+   Show(ScreenMode.Camp);SelectMember(resident.id);yield return null;
+   prefs.vi=false;yield return Shot("MercyLocalIntakeArrivedEN");prefs.vi=true;yield return Shot("MercyLocalIntakeArrivedVI");prefs.vi=intakeLanguage;
    // Controlled native presentation of the real two-shelter choice. Use
    // ordinary E, actual local/paid model handlers and UI-only preview. No
    // claim of a complete natural expedition or simulated mouse click.

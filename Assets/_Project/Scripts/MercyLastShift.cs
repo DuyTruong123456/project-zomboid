@@ -13,6 +13,36 @@ namespace Greywood
         public int lastShiftReservePatient=-1;
         [NonSerialized] bool lastShiftManualWorking;
         public bool LastShiftDiscovered=>lastShiftDiscovered;
+        // A resident already inside a claimed hospital may check in at the
+        // original admissions desk. Do not force them through the exterior
+        // gate. This uses the same reserved bed and normal arrival transition.
+        public bool MercyLocalAdmissions(Resident p)
+        {
+            if(p==null||p.id!=2||!p.escort||p.homeId!=Parcel.Mercy||p.hp<=0||
+                level!=0||p.level!=0||!LastShiftActive||p!=LastShiftEmily)return false;
+            var h=ByKey(Parcel.Mercy);
+            return h!=null&&Base(h.id)?.claimed==true&&h.Contains(X,Z)&&h.Contains(p.x,p.z);
+        }
+        public bool MercyAdmissionsPosition(out float x,out float z)
+        {
+            x=z=0;var note=LastShiftAdmissions;if(note==null)return false;
+            // Walkable aisle immediately east of the authored west desk.
+            x=note.X+1.45f;z=note.Z+.35f;return true;
+        }
+        bool MercyAdmissionsArrival(Resident p,Settlement home)
+        {
+            if(!MercyLocalAdmissions(p)||p.EscortScouting||p.stair.Active||p.ride.Active||
+                WalkingStairs||driver!=0||boarding!=0||climb>0||health<=0||Combat||
+                home==null||BedsUsed(home,true)>home.Capacity||
+                !MercyAdmissionsPosition(out float x,out float z))return false;
+            var door=home.house.Find(Fixture.Door);
+            if(door==null||!door.Solid||door.state.broken||
+                fires.Exists(f=>f.Active&&f.building==home.house.id)||
+                enemies.Exists(e=>e.hp>0&&e.level==0&&
+                    (home.house.Contains(e.x,e.z)||Range(e.x,e.z)<4||p.Gap(e.x,e.z)<4)))return false;
+            return Range(x,z)<1.5f&&p.Gap(x,z)<2.25f&&Range(p.x,p.z)<2.6f&&
+                Clear(X,Z,p.x,p.z)&&Clear(X,Z,x,z)&&Clear(p.x,p.z,x,z);
+        }
         public bool CanScoutMercyEscort(Resident p)=>LastShiftActive&&p==LastShiftEmily&&p.escort&&!p.EscortScouting&&
             p.hp>0&&p.level==level&&!p.stair.Active&&!p.ride.Active&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&
             Range(p.x,p.z)<2.6f&&Clear(X,Z,p.x,p.z)&&!Combat;
@@ -55,7 +85,8 @@ namespace Greywood
                 var p=LastShiftEmily;
                 var home=p==null?null:Base(p.homeId);
                 if(p?.EscortScouting==true)return "Return to Emily after scouting";
-                if(p?.escort==true&&home!=null)return "Escort Emily to "+home.Name;
+                if(p?.escort==true&&home!=null)
+                    return MercyLocalAdmissions(p)?"Escort Emily to Mercy admissions":"Escort Emily to "+home.Name;
                 if(p?.joined==true&&home!=null&&!LastShiftActualWard)return "Meet Emily safely at "+home.Name;
                 if(LastShiftActualWard)return LastShiftWardObjective;
                 if(p==null||!p.talked)return "Speak with Emily in the rear ward";
@@ -84,7 +115,9 @@ namespace Greywood
                 if(lastShiftPlan==0)return "The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.";
                 var p=LastShiftEmily;
                 if(p?.EscortScouting==true)return "Emily may seek nearby cover if threatened. Check the exit, return to her current position and resume the escort. She can still be injured.";
-                if(p?.escort==true)return "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
+                if(p?.escort==true)return MercyLocalAdmissions(p)?
+                    "Stay close to Emily. Secure the entrance and walk together to the admissions desk. You do not need to go outside. Treat injuries somewhere safe.":
+                    "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
                 if(LastShiftCanFile&&LastShiftActualWard)return "The ward has produced medical supplies. Meet Emily safely at Mercy to record the recovery and decide whether to reserve a kit.";
                 if(LastShiftCanFile||p?.joined==true&&!LastShiftActualWard)return "Emily has reached her shelter. Meet her safely to record the actual rescue; decide whether to keep or reserve a medical kit.";
                 if(!LastShiftActualWard)return "Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.";
@@ -356,7 +389,14 @@ namespace Greywood
             {
                 if(level!=0){var stairs=ByKey(level)?.Find(Fixture.Stairs);if(stairs==null)return false;x=stairs.X;z=stairs.Z;return true;}
                 if(p.EscortScouting){x=p.x;z=p.z;return true;}
-                var shelter=Base(p.homeId);if(shelter==null)return false;x=shelter.GateX;z=shelter.GateZ;return true;
+                var shelter=Base(p.homeId);if(shelter==null)return false;
+                if(MercyLocalAdmissions(p))
+                {
+                    var entrance=shelter.house.Find(Fixture.Door);
+                    if(entrance!=null&&!entrance.Solid){x=entrance.X;z=entrance.Z;return true;}
+                    return MercyAdmissionsPosition(out x,out z);
+                }
+                x=shelter.GateX;z=shelter.GateZ;return true;
             }
             if(LastShiftActualWard&&LastShiftWardPrerequisites(ward))
             {
