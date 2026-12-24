@@ -32,6 +32,7 @@ public class MercyLastShiftModelTests
    Assert.False(copy.LastShiftReserveAvailable);Assert.False(copy.LastShiftCanFile);
   }finally{File.Delete(f);}
  }
+ [Test] public void WardServiceStepsFollowRealSecurityAndStaffingBlockers(){MercyLastShiftChecks.WardServiceSteps();}
  [Test] public void WardPreparationUsesOnlyRealLocalUnpaidCosts(){MercyLastShiftChecks.WardPreparationBudget();}
  [Test] public void WardGuidanceUsesActualDoorPowerAndAlarmState(){MercyLastShiftChecks.WardRouteGuidance();}
  [Test] public void GroundTriageDividerKeepsOriginalOpenRouteAndCanBeClosed(){MercyLastShiftChecks.TriageDivider();}

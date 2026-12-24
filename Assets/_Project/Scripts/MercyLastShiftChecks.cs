@@ -140,8 +140,31 @@ namespace Greywood
     Target(door,"Cross the ICU corridor door");
     At(g,alarm.X,alarm.Z+.85f,ward.Level);Target(alarm,"Isolate the pharmacy security alarm");
     g.Act(alarm,"Isolate alarm");
-    Need(!g.AlarmLive(alarm)&&g.LastShiftObjective=="Recover the pharmacy and staff Mercy","returns to original ward recovery");
+    Need(!g.AlarmLive(alarm)&&g.LastShiftObjective=="Claim Mercy Hospital ground floor","next real ward security step follows original isolation");
     Need(med.state.stock==stock&&g.bag.Count(Item.Parts)==1&&g.lastShiftOutcome==0,"no fake recovery or reward");
+  }
+  public static void WardServiceSteps()
+  {
+    var g=Discover(2);g.enemies.Clear();var h=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);
+    var med=ward.Find(Fixture.Medicine);var breaker=ward.Find(Fixture.Panel);var divider=ward.Find(Fixture.InnerDoor);
+    Use(g,breaker,"Switch on");Use(g,med,"Release");Use(g,g.AlarmAt(ward.id),"Isolate alarm");
+    At(g,h.x,h.z-h.d+1.3f);
+    Need(g.LastShiftObjective=="Claim Mercy Hospital ground floor","no fabricated local claim");
+    g.camp.claimed=true;
+    var door=h.Find(Fixture.Door);
+    if(door.state.open)g.Act(door,"Close");
+    Need(g.Establish().Contains("claimed"),"actual ordinary claim");
+    if(!divider.state.open)Use(g,divider,"Open");
+    At(g,h.x,h.z-h.d+1.3f);
+    Need(g.LastShiftObjective=="Close the upper ward door"&&g.LastShiftDestination(out float x,out float z)&&Math.Abs(x-h.Find(Fixture.Stairs).X)<.001f&&Math.Abs(z-h.Find(Fixture.Stairs).Z)<.001f,"physical upper threshold stage, not a remote actor");
+    // From the real south corridor rather than standing in the swept door opening.
+    At(g,divider.X,divider.Z-1.10f,ward.Level);g.Act(divider,"Close");
+    Need(divider.Solid,"actual upper door closed from clear stance");
+    At(g,h.x,h.z-h.d+1.3f);
+    Need(g.LastShiftObjective=="Settle Emily at claimed Mercy","real settlement needed before staffed ward, actual "+g.LastShiftObjective);
+    var p=g.camp.people[2];p.joined=true;p.homeId=h.id;p.escort=false; // controlled settled actor fixture
+    Need(g.LastShiftObjective=="Install the medical workbench at an aid station","actual existing clinical blocker after settlement");
+    Need(g.lastShiftOutcome==0&&!g.LastShiftCanFile,"guidance does not manufacture production or a historical outcome");
   }
   public static void Manual()
   {
@@ -283,6 +306,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

@@ -179,9 +179,36 @@ namespace Greywood
         {
             get
             {
-                if(!LastShiftWardPrerequisites(ByKey(Parcel.WardFloor)))return "Recover the pharmacy and staff Mercy";
-                LastShiftWardWaypoint(out string objective);return objective;
+                if(LastShiftWardPrerequisites(ByKey(Parcel.WardFloor)))
+                {LastShiftWardWaypoint(out string objective);return objective;}
+                string blocker=MercyClinicBlocker;
+                // Service recovery is a real sequence, not a vague loot goal.
+                // First secure the location, then settle the existing medic,
+                // then expose the actual current workbench/fuel/patient blocker.
+                if(LastShiftSiteSecurityBlocker(blocker))return blocker;
+                var p=LastShiftEmily;
+                if(p!=null&&(!p.joined||p.homeId!=Parcel.Mercy||p.escort))return "Settle Emily at claimed Mercy";
+                if(blocker.Length>0)return blocker;
+                if(mercyClinicBatches==0)return mercyClinicPending?"Await the staffed medical batch":"Queue a medical supply batch";
+                return "Meet Emily safely at Mercy";
             }
+        }
+        static bool LastShiftSiteSecurityBlocker(string blocker)=>blocker is
+            "Claim Mercy Hospital ground floor" or "Secure the hospital entrance" or
+            "Close the upper ward door" or "Clear infected from Mercy and the ward" or "Extinguish the hospital fire";
+        // No hidden infected position is revealed: direct the player to the
+        // actual clinical threshold or known location, never to an unseen actor.
+        Fitting LastShiftSecurityWaypoint(Parcel h,Parcel ward,string blocker)
+        {
+            if(h==null||ward==null)return null;
+            if(blocker=="Close the upper ward door")
+            {
+                if(level==ward.Level)return ward.Find(Fixture.InnerDoor);
+                if(level!=0)return ByKey(level)?.Find(Fixture.Stairs);
+                return h.Contains(X,Z)?h.Find(Fixture.Stairs):h.Find(Fixture.Door);
+            }
+            if(level!=0)return ByKey(level)?.Find(Fixture.Stairs);
+            return h.Find(Fixture.Door);
         }
         Fitting LastShiftWardWaypoint(out string objective)
         {
@@ -217,6 +244,11 @@ namespace Greywood
             if(lastShiftPlan==2&&LastShiftWardPrerequisites(ward))
             {
                 var f=LastShiftWardWaypoint(out _);
+                if(f==null)return false;x=f.X;z=f.Z;return true;
+            }
+            if(lastShiftPlan==2&&LastShiftSiteSecurityBlocker(MercyClinicBlocker))
+            {
+                var f=LastShiftSecurityWaypoint(h,ward,MercyClinicBlocker);
                 if(f==null)return false;x=f.X;z=f.Z;return true;
             }
             if(level!=0){var f=ByKey(level)?.Find(Fixture.Stairs);if(f==null)return false;x=f.X;z=f.Z;return true;}
