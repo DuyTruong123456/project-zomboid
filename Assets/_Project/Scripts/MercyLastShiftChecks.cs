@@ -74,6 +74,25 @@ namespace Greywood
     Need(p.escort&&!p.joined&&p.homeId==home,"treatment does not resolve escort or change destination");
     Need(g.Supply(p,Item.Bandage).StartsWith("Need ")&&p.escort,"finite pack debit cannot repeat without supplies");
   }
+  public static Expedition FailedEscort()
+  {
+    var g=Discover(1);var p=g.camp.people[2];
+    g.camp.claimed=true;At(g,p.x,p.z-.65f);g.Recruit(p,"Talk");
+    Need(g.Recruit(p,"Help")=="Ready to travel","ordinary finite rescue help");
+    g.selectedCamp=0;Need(g.Recruit(p,"Follow").StartsWith("Escort to"),"ordinary real escort");
+    // Disposable isolated adversarial test setup. The actual game Think
+    // strike below—not an assigned zero value—causes the terminal loss.
+    p.x=8;p.z=24;p.hp=1;At(g,8,20);g.obstacles.Clear();
+    g.enemies.Add(new Infected(999,8,24.6f){brute=true});
+    g.Think(.05f,false);
+    Need(p.hp==0&&g.LastShiftFailed&&!g.LastShiftActive&&g.lastShiftOutcome==0,"real casualty ends rescue, never records false success");
+    Need(g.tracking==0&&!g.TrackLastShift()&&!g.LastShiftDestination(out _,out _)&&!ObjectiveInbox.Build(g).Any(q=>q.Kind==ObjectiveInboxKind.LastShift),"closed rescue no longer occupies tracker or active inbox");
+    int pack=g.bag.Count(Item.Kit),store=g.locker.Count(Item.Kit);
+    Need(g.FileLastShift(true)==g.LastShiftLabel&&g.bag.Count(Item.Kit)==pack&&g.locker.Count(Item.Kit)==store&&!g.LastShiftReserveAvailable,"failed rescue gives no reward or fabricated reserve");
+    var med=g.ByKey(Parcel.WardFloor).Find(Fixture.Medicine);
+    Need(g.LastShiftManualOffered(med),"ordinary pharmacy exploration remains available after rescue loss");
+    g.enemies.Clear();return g;
+  }
   public static void Manual()
   {
     var g=Discover(1);var ward=g.ByKey(Parcel.WardFloor);var med=ward.Find(Fixture.Medicine);int stock=med.state.stock;
@@ -214,6 +233,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();EscortFieldCare();TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();EscortFieldCare();FailedEscort();TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

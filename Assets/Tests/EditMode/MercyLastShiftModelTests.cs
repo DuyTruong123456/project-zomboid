@@ -22,6 +22,16 @@ public class MercyLastShiftModelTests
   }finally{File.Delete(f);}
  }
  [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
+ [Test] public void ActualEscortCasualtyCreatesPersistedFailureWithoutReward()
+ {
+  var g=MercyLastShiftChecks.FailedEscort();string f=Path.GetTempFileName();
+  try{
+   Assert.True(SaveSlots.Write(f,g));var copy=SaveSlots.Read(f);Assert.NotNull(copy);
+   Assert.True(copy.LastShiftFailed);Assert.False(copy.LastShiftActive);
+   Assert.AreEqual(0,copy.lastShiftOutcome);Assert.AreEqual(0,copy.tracking);
+   Assert.False(copy.LastShiftReserveAvailable);Assert.False(copy.LastShiftCanFile);
+  }finally{File.Delete(f);}
+ }
  [Test] public void GroundTriageDividerKeepsOriginalOpenRouteAndCanBeClosed(){MercyLastShiftChecks.TriageDivider();}
  [Test] public void TimedManualAccessRequiresActualSuppliesAndLeavesAlarmArmed(){MercyLastShiftChecks.Manual();}
  [Test] public void ExistingPoweredReleaseStillWorksAndRecordsAlternative(){MercyLastShiftChecks.Powered();}

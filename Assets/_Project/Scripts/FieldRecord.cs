@@ -613,7 +613,7 @@ namespace Greywood
         void LastShiftNotebook(float x)
         {
             Text(x,402,410,"Mercy: Last Shift",18,Gold,28);
-            Text(x,432,410,game.LastShiftObjective,17,Gold,35);
+            Text(x,432,410,game.LastShiftObjective,17,game.LastShiftFailed?Red:Gold,35);
             Text(x,470,405,game.LastShiftInstruction,16,Ivory,110);
             Text(x,584,405,game.LastShiftReleaseLabel,15,Green,28);
             if(game.LastShiftReserveUsed)Text(x,612,405,Tr("Reserve used")+" • "+game.LastShiftReserveResident,15,Green,30,localize:false);

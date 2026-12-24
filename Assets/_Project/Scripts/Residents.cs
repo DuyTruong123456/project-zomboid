@@ -268,6 +268,7 @@ namespace Greywood
             if(p.hp<=0)
             {
                 p.salvageRun=0;p.team=p.escort=false;if(p.id==HikerRescue.Index)p.seen=true;Milestone(p.Name+" died");
+                ObserveLastShiftCasualty(p);
                 foreach(var other in camp.people)if(other.joined)other.morale=Math.Max(0,other.morale-18);
             }
         }

@@ -31,6 +31,8 @@ namespace Greywood
             ["Manual pharmacy release"]="Mở tủ thuốc bằng tay",
             ["Emily evacuated to a settlement"]="Emily đã sơ tán đến khu trú ẩn",
             ["Emily supports the Mercy ward"]="Emily hỗ trợ khoa Mercy",
+            ["Mercy: Emily did not survive"]="Mercy: Emily không sống sót",
+            ["Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim."]="Emily đã mất trước khi cuộc giải cứu được ghi nhận. Bạn vẫn có thể khám phá và phục hồi Mercy, nhưng không có kết quả giải cứu hay vật tư dự trữ để nhận.",
             ["Evacuation planned"]="Đã chọn sơ tán",
             ["Ward recovery planned"]="Đã chọn phục hồi khoa",
             ["Choose a response at Mercy admissions"]="Chọn kế hoạch tại quầy tiếp nhận Mercy",

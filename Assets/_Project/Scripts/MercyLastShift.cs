@@ -13,17 +13,22 @@ namespace Greywood
         public int lastShiftReservePatient=-1;
         [NonSerialized] bool lastShiftManualWorking;
         public bool LastShiftDiscovered=>lastShiftDiscovered;
-        public bool LastShiftActive=>lastShiftDiscovered&&lastShiftOutcome==0;
+        // A rescue can genuinely fail. Actor death is already persisted in
+        // resident state; never invent a completion, respawn, or new save flag.
+        public bool LastShiftFailed=>lastShiftDiscovered&&lastShiftOutcome==0&&LastShiftEmily?.hp<=0;
+        public bool LastShiftActive=>lastShiftDiscovered&&lastShiftOutcome==0&&!LastShiftFailed;
+        const string LastShiftLoss="Mercy: Emily did not survive";
         public bool LastShiftManualWorking=>lastShiftManualWorking&&searching!=null;
         public int LastShiftRow=>IrisReturnRow+(IrisReturnDiscovered?1:0);
         Fitting LastShiftAdmissions=>ByKey(Parcel.Mercy)?.Find(Fixture.Note);
         Resident LastShiftEmily=>camp.people.Find(p=>p.id==2);
         public bool LastShiftNote(Fitting o)=>o!=null&&o.kind==Fixture.Note&&o.house?.id==Parcel.Mercy&&o==LastShiftAdmissions;
-        public bool LastShiftManualOffered(Fitting o)=>LastShiftActive&&staffPass&&o!=null&&o==ByKey(Parcel.WardFloor)?.Find(Fixture.Medicine)&&o.state.locked&&!o.state.removed&&!o.house.Power;
-        public string LastShiftLabel=>lastShiftOutcome switch{1=>"Emily evacuated to a settlement",2=>"Emily supports the Mercy ward",_=>lastShiftPlan==1?"Evacuation planned":lastShiftPlan==2?"Ward recovery planned":"Open"};
+        public bool LastShiftManualOffered(Fitting o)=>lastShiftDiscovered&&lastShiftOutcome==0&&staffPass&&o!=null&&o==ByKey(Parcel.WardFloor)?.Find(Fixture.Medicine)&&o.state.locked&&!o.state.removed&&!o.house.Power;
+        public string LastShiftLabel=>LastShiftFailed?LastShiftLoss:lastShiftOutcome switch{1=>"Emily evacuated to a settlement",2=>"Emily supports the Mercy ward",_=>lastShiftPlan==1?"Evacuation planned":lastShiftPlan==2?"Ward recovery planned":"Open"};
         public string LastShiftObjective=>!LastShiftActive?LastShiftLabel:lastShiftPlan==0?"Choose a response at Mercy admissions":
             LastShiftCanFile?"Record the shift with Emily":lastShiftPlan==1?"Escort Emily to a safe claimed settlement":"Recover the pharmacy and staff Mercy";
         public string LastShiftInstruction=>lastShiftOutcome!=0?(lastShiftReservedKit?"Emily made it to shelter. You left a medical kit in the settlement supplies for the next emergency.":"Emily made it to shelter. You kept the medical supplies for the road ahead."):
+            LastShiftFailed?"Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.":
             lastShiftPlan==0?"The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.":
             lastShiftPlan==1?"Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
             "Read admissions, reach the upstairs pharmacy and choose powered release or an emergency manual release in darkness. Manage the alarm, secure the hospital and get the staffed medical workbench running before recording the shift.";
@@ -36,7 +41,14 @@ namespace Greywood
             Act(o,"Inspect"); // preserve the existing staff pass, personal and field-lead hooks
             lastShiftDiscovered=true;
             LogEntry("Mercy last shift • Emily was sheltering near the rear ward");
-            Tell("Mercy last shift • choose evacuation or ward recovery");
+            if(LastShiftFailed)ObserveLastShiftCasualty(LastShiftEmily);
+            else Tell("Mercy last shift • choose evacuation or ward recovery");
+        }
+        void ObserveLastShiftCasualty(Resident p)
+        {
+            if(p!=LastShiftEmily||!LastShiftFailed)return;
+            if(tracking==LastShiftTracking)tracking=0;
+            LogEntry(LastShiftLoss);Tell(LastShiftLoss);
         }
         void PlanLastShift(Fitting o,int plan)
         {
@@ -64,7 +76,7 @@ namespace Greywood
             LogEntry("Mercy pharmacy manually released • alarm armed, power off");
             Tell("Manual release complete • one scrap used");
         }
-        void ObserveLastShiftPoweredRelease(){if(LastShiftActive&&lastShiftReleasePath==0)lastShiftReleasePath=1;}
+        void ObserveLastShiftPoweredRelease(){if(lastShiftDiscovered&&lastShiftOutcome==0&&lastShiftReleasePath==0)lastShiftReleasePath=1;}
         int LastShiftReadyOutcome()
         {
             if(!LastShiftActive||HandsBusy||Combat||level!=0||driver!=0||boarding!=0||WalkingStairs)return 0;
@@ -78,6 +90,7 @@ namespace Greywood
         public string FileLastShift(bool reserve)
         {
             if(lastShiftOutcome!=0)return "Last shift already recorded";
+            if(LastShiftFailed)return LastShiftLoss;
             int result=LastShiftReadyOutcome();if(result==0)return "Meet Emily safely at her shelter";
             var b=Base(LastShiftEmily.homeId);
             if(reserve)

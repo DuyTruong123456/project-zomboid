@@ -78,6 +78,13 @@ namespace Greywood {
    response=aid.Supply(patient,Item.Bandage);
    Need(patient.escort&&!patient.joined&&patient.hp>40&&patient.bleedRate==0&&aid.bag.Count(Item.Bandage)==bandages-1,"actual UI action handler pays for finite rescue field care");
    yield return Shot("MercyEscortFieldCarePaid");
+   // The controlled casualty helper uses the real infected strike. The
+   // resulting closed mission remains readable in the actual journal.
+   var lost=MercyLastShiftChecks.FailedEscort();
+   Enter(lost);Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=lost.LastShiftRow;yield return null;
+   Need(lost.LastShiftFailed&&!lost.LastShiftActive&&!lost.LastShiftCanFile,"actual lost rescue has no file or tracking action");
+   bool failedLanguage=prefs.vi;prefs.vi=false;yield return Shot("MercyEscortLossEN");
+   prefs.vi=true;yield return Shot("MercyEscortLossVI");prefs.vi=failedLanguage;
    // Existing valid settlement simulations exercise the two outcomes with
    // documented controlled arrival setups, not fictitious full player paths.
    foreach(bool local in new[]{false,true}){
