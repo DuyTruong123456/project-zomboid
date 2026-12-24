@@ -96,6 +96,44 @@ namespace Greywood {
    response=aid.Supply(patient,Item.Bandage);
    Need(patient.escort&&!patient.joined&&patient.hp>40&&patient.bleedRate==0&&aid.bag.Count(Item.Bandage)==bandages-1,"actual UI action handler pays for finite rescue field care");
    yield return Shot("MercyEscortFieldCarePaid");
+   // Controlled native presentation of the real two-shelter choice. Use
+   // ordinary E, actual local/paid model handlers and UI-only preview. No
+   // claim of a complete natural expedition or simulated mouse click.
+   var chosen=new Expedition{scares=false,silence=999,minutes=740};chosen.enemies.Clear();chosen.camp.claimed=true;
+   var ch=chosen.ByKey(Parcel.Mercy);var ledger=ch.Find(Fixture.Note);
+   chosen.X=chosen.CameraX=ch.x;chosen.Z=chosen.CameraZ=ch.z;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);
+   Need(chosen.Establish().Contains("claimed")&&chosen.Current.id==Parcel.Mercy,"real second available shelter");
+   Enter(chosen);At(chosen,ledger);chosen.Act(ledger,Expedition.LastShiftRead);chosen.Act(ledger,Expedition.LastShiftWard);
+   var evacuee=chosen.camp.people[2];
+   chosen.level=evacuee.level;chosen.X=chosen.CameraX=evacuee.x;chosen.Z=chosen.CameraZ=evacuee.z-.65f;
+   chosen.Plant();chosen.Refresh(true);chosen.Travel(0);Present();yield return null;
+   Need(chosen.TalkNear()==evacuee,"real local shelter choice contact");
+   chosen.Recruit(evacuee,"Talk");Need(chosen.Recruit(evacuee,"Help")=="Ready to travel","real paid rescue before choice");
+   yield return Tap(Key.E);Need(mode==ScreenMode.Camp,"real E opens destination choice");
+   SelectMember(evacuee.id);escortDestinationPreview=0;
+   bool choiceLanguage=prefs.vi;prefs.vi=false;yield return Shot("MercyEvacDestinationGreywoodEN");
+   prefs.vi=true;yield return Shot("MercyEvacDestinationGreywoodVI");
+   escortDestinationPreview=Parcel.Mercy;yield return Shot("MercyEvacDestinationMercyVI");
+   Need(!evacuee.escort&&chosen.BedsUsed(chosen.camp,true)==0&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==0,"preview never reserves either bed");
+   escortDestinationPreview=0;response=chosen.RecruitTo(evacuee,0);
+   Need(evacuee.escort&&evacuee.homeId==0&&chosen.BedsUsed(chosen.camp,true)==1&&chosen.Current.id==Parcel.Mercy,"real exact local destination action");
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=chosen.LastShiftRow;yield return null;
+   Need(chosen.LastShiftInboxStatus=="Evacuation under way"&&!chosen.LastShiftShowPreparation&&chosen.LastShiftInstruction.StartsWith("Stay close to Emily."),"actual changed route stage avoids ward redirect");
+   prefs.vi=false;yield return Shot("MercyActualEscortingEN");prefs.vi=true;yield return Shot("MercyActualEscortingVI");prefs.vi=choiceLanguage;
+   // Actual paid work from the shared controlled model fixture. Finite
+   // output remains pending at capacity, even when part of it could fit.
+   var batchRun=MercyLastShiftChecks.Ward(holdPaidBatch:true);var deliverySite=batchRun.MercyClinicSource;
+   Need(batchRun.mercyClinicPending&&batchRun.mercyClinicBatches==0&&deliverySite.stores.Add(Item.Wood),"actual queued medical batch and occupied storage");
+   int limit=deliverySite.stores.limit;deliverySite.stores.limit=deliverySite.stores.Load+2;batchRun.Advance(60);
+   Need(batchRun.MercyClinicAwaitingDelivery&&batchRun.MercyClinicDeliveryBlocker=="Make room for 2 bandages and 1 salve"&&deliverySite.stores.Count(Item.Bandage)==0&&deliverySite.stores.Count(Item.Antiseptic)==0,"actual paid output blocked atomically");
+   Enter(batchRun);Show(ScreenMode.Camp);section=2;bay=batchRun.MercyClinicStation.bay;yield return null;
+   bool stockLanguage=prefs.vi;prefs.vi=false;yield return Shot("MercyPaidBatchBlockedEN");prefs.vi=true;yield return Shot("MercyPaidBatchBlockedVI");
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=batchRun.LastShiftRow;yield return null;
+   yield return Shot("MercyPaidBatchObjectiveVI");
+   Need(deliverySite.stores.Take(Item.Wood),"real supply capacity released");
+   batchRun.Advance(1);deliverySite.stores.limit=limit;
+   Need(batchRun.mercyClinicBatches==1&&!batchRun.mercyClinicPending&&deliverySite.stores.Count(Item.Bandage)==2&&deliverySite.stores.Count(Item.Antiseptic)==1,"actual finite delivery completed once");
+   yield return Shot("MercyPaidBatchReceivedVI");prefs.vi=stockLanguage;
    // The controlled casualty helper uses the real infected strike. The
    // resulting closed mission remains readable in the actual journal.
    var lost=MercyLastShiftChecks.FailedEscort();

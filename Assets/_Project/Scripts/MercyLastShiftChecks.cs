@@ -268,7 +268,7 @@ namespace Greywood
     At(g,p.x,p.z-.45f);
     Need(g.LastShiftCanFile&&g.FileLastShift(false)=="Last shift recorded • supplies kept"&&g.lastShiftOutcome==1,"genuine changed plan, actual evacuation outcome");
   }
-  public static Expedition Ward(bool blockedDelivery=false)
+  public static Expedition Ward(bool blockedDelivery=false,bool holdPaidBatch=false)
   {
     var g=Discover(2);var h=g.ByKey(Parcel.Mercy);var ward=g.ByKey(Parcel.WardFloor);
     g.camp.claimed=true;Use(g,ward.Find(Fixture.Panel),"Switch on");Use(g,ward.Find(Fixture.Medicine),"Release");Use(g,g.AlarmAt(ward.id),"Isolate alarm");
@@ -288,6 +288,7 @@ namespace Greywood
     Need(g.InstallMercyClinic(station)=="Medical workbench installed","real paid workbench");
     Need(g.Assign(p,Duty.Medic,station.bay)=="Emily • Medic"&&g.MercyClinicBlocker=="","actual Emily in service");
     Need(g.QueueMercyClinic(station).StartsWith("Medical supply batch queued")&&!g.LastShiftCanFile,"genuine pending batch");
+    if(holdPaidBatch)return g; // Native controlled fixture: real paid queue, no completed output.
     if(blockedDelivery)
     {
       // The finite stock can fit the two bandages but not the complete
