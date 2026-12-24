@@ -53,15 +53,35 @@ namespace Greywood
                 return "Choose a claimed evacuation shelter";
             }
         }
-        public string LastShiftInstruction=>lastShiftOutcome!=0?(lastShiftReservedKit?"Emily made it to shelter. You left a medical kit in the settlement supplies for the next emergency.":"Emily made it to shelter. You kept the medical supplies for the road ahead."):
-            LastShiftFailed?"Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.":
-            lastShiftPlan==0?"The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.":
-            !LastShiftActualWard?"Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
-            "Read admissions, take the east stairs, and open the ICU corridor door before reaching the pharmacy. Choose powered or emergency manual release; isolate the alarm, secure Mercy and staff the medical workbench.";
+        public string LastShiftInboxStatus
+        {
+            get
+            {
+                var p=LastShiftEmily;
+                if(!LastShiftActive||lastShiftPlan==0)return LastShiftLabel;
+                if(p?.escort==true)return "Evacuation under way";
+                if(p?.joined==true)return LastShiftActualWard?"Ward resident settled":"Evacuation reached shelter";
+                return LastShiftLabel;
+            }
+        }
+        public string LastShiftInstruction
+        {
+            get
+            {
+                if(lastShiftOutcome!=0)return lastShiftReservedKit?"Emily made it to shelter. You left a medical kit in the settlement supplies for the next emergency.":"Emily made it to shelter. You kept the medical supplies for the road ahead.";
+                if(LastShiftFailed)return "Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.";
+                if(lastShiftPlan==0)return "The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.";
+                var p=LastShiftEmily;
+                if(p?.escort==true)return "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
+                if(LastShiftCanFile||p?.joined==true&&!LastShiftActualWard)return "Emily has reached her shelter. Meet her safely to record the actual rescue; decide whether to keep or reserve a medical kit.";
+                if(!LastShiftActualWard)return "Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.";
+                return "Read admissions, take the east stairs, and open the ICU corridor door before reaching the pharmacy. Choose powered or emergency manual release; isolate the alarm, secure Mercy and staff the medical workbench.";
+            }
+        }
         // Preparation counts only carried supplies and the existing Mercy
         // settlement stores, never the player's distant Greywood locker.
         // Materials already committed to placed facilities aren't charged again.
-        public bool LastShiftShowPreparation=>LastShiftActive&&lastShiftPlan!=0&&LastShiftActualWard&&mercyClinicBatches==0;
+        public bool LastShiftShowPreparation=>LastShiftActive&&lastShiftPlan!=0&&LastShiftActualWard&&LastShiftEmily?.escort!=true&&mercyClinicBatches==0;
         public (int plank,int scrap,int fuel,int cloth,int herbs,int water) LastShiftPreparation
         {
             get

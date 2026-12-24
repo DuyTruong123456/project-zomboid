@@ -243,6 +243,7 @@ namespace Greywood
     a.joined=c.joined=false;a.homeId=c.homeId=0;
     Need(g.Recruit(p,"Wait")=="Waiting here"&&!p.escort&&g.BedsUsed(g.camp,true)==0,"wait releases the real reservation");
     Need(g.RecruitTo(p,b.id).StartsWith("Escort to")&&p.homeId==b.id&&g.BedsUsed(b,true)==1,"local alternate reserve");
+    Need(!g.LastShiftShowPreparation&&g.LastShiftInboxStatus=="Evacuation under way"&&g.LastShiftInstruction.StartsWith("Stay close to Emily.")&&ObjectiveInbox.Build(g).Any(q=>q.Kind==ObjectiveInboxKind.LastShift&&q.Status=="Evacuation under way"),"escort journal and inbox stay on actual gate, no unrelated service instruction");
     Need(g.EscortVacancies(p,b)>0&&g.bag.Count(Item.Bandage)==aid-1,"no extra payment for choosing destination");
     // Actual arrival logic will only record the chosen home, not a nearby
     // other settlement. Controlled isolated fixture position, ordinary Step.
@@ -251,7 +252,7 @@ namespace Greywood
     p.x=b.GateX;p.z=b.GateZ;At(g,p.x,p.z);
     for(int i=0;i<100&&!p.joined;i++)g.Step(0,0,false,false,false,.05f);
     Need(p.joined&&p.homeId==b.id&&g.BedsUsed(b,true)==1,"actual chosen gate settles exactly once");
-    Need(g.lastShiftPlan==1&&g.LastShiftShowPreparation&&!g.LastShiftCanFile&&g.LastShiftObjective!="Escort Emily to a safe claimed settlement","actual Mercy arrival switches guidance to genuine ward requirements, never edits initial plan or files early");
+    Need(g.lastShiftPlan==1&&g.LastShiftShowPreparation&&!g.LastShiftCanFile&&g.LastShiftObjective!="Escort Emily to a safe claimed settlement"&&g.LastShiftInboxStatus=="Ward resident settled","actual Mercy arrival switches guidance to genuine ward requirements, never edits initial plan or files early");
   }
   public static void WardPlanActuallyEvacuates()
   {
@@ -263,7 +264,7 @@ namespace Greywood
     for(int i=0;i<100&&!p.joined;i++)g.Step(0,0,false,false,false,.05f);
     Need(p.joined&&p.homeId==0&&g.lastShiftPlan==2&&!g.LastShiftShowPreparation,"actual different route retains initial intent");
     At(g,80,80);
-    Need(g.LastShiftObjective=="Meet Emily safely at "+g.camp.Name&&!g.LastShiftCanFile&&!g.pharmacyOpened,"real alternate outcome requires safe local record, not unrelated ICU work");
+    Need(g.LastShiftObjective=="Meet Emily safely at "+g.camp.Name&&!g.LastShiftCanFile&&!g.pharmacyOpened&&g.LastShiftInboxStatus=="Evacuation reached shelter"&&g.LastShiftInstruction.StartsWith("Emily has reached her shelter."),"real alternate outcome requires safe local record, not unrelated ICU work");
     At(g,p.x,p.z-.45f);
     Need(g.LastShiftCanFile&&g.FileLastShift(false)=="Last shift recorded • supplies kept"&&g.lastShiftOutcome==1,"genuine changed plan, actual evacuation outcome");
   }

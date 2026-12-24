@@ -51,6 +51,10 @@ public class MercyLastShiftModelTests
   StringAssert.StartsWith("Hộ tống Emily tới ",FieldLocalization.Translate(travel,true));
   StringAssert.StartsWith("Gặp Emily an toàn tại ",FieldLocalization.Translate(meet,true));
   Assert.AreEqual("Mang băng gạc cho Emily",FieldLocalization.Translate("Bring a bandage to Emily",true));
+  Assert.AreEqual("Đang sơ tán",FieldLocalization.Translate("Evacuation under way",true));
+  Assert.AreEqual("Cư dân đã tới khoa",FieldLocalization.Translate("Ward resident settled",true));
+  Assert.AreEqual("Đã đến nơi trú ẩn",FieldLocalization.Translate("Evacuation reached shelter",true));
+  StringAssert.StartsWith("Bám sát Emily",FieldLocalization.Translate("Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.",true));
  }
  [Test] public void BothRecordedOutcomesPersistWithoutDuplicatingSupplies()
  {

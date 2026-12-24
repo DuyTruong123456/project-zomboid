@@ -116,7 +116,7 @@ namespace Greywood
             if(g.MaraWardActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.MaraWard,"The living ward",g.MaraWardLabel,Tracked(Expedition.MaraWardTracking)));
             if(g.PersonalStoryActive)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Personal,g.PersonalStoryTitle,g.PersonalStoryStage==3?"RETURN":"Active",Tracked(Expedition.PersonalStoryTracking)));
-            if(g.LastShiftActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.LastShift,"Mercy: Last Shift",g.LastShiftCanFile?"RETURN":g.LastShiftLabel,Tracked(Expedition.LastShiftTracking),selection:g.LastShiftRow));
+            if(g.LastShiftActive)rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.LastShift,"Mercy: Last Shift",g.LastShiftCanFile?"RETURN":g.LastShiftInboxStatus,Tracked(Expedition.LastShiftTracking),selection:g.LastShiftRow));
             int chapter=g.CampaignChapter;
             if(chapter>=0&&chapter<9)
                 rows.Add(new ObjectiveInboxEntry(ObjectiveInboxKind.Campaign,chapter<5?InitialChapter(chapter):Expedition.CampaignTitle(chapter),
