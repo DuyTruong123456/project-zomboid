@@ -210,6 +210,17 @@ namespace Greywood {
    prefs.vi=true;yield return Shot("MercyAdmissionsResponseVI");prefs.vi=old;
    yield return Tap(Key.Escape);Need(!context&&mode==ScreenMode.Play,"actual close leaves choice undecided");
    Present();yield return Shot("MercyAdmissionsDiscovered");
+   float startZ=g.Z;float aisle=hospital.x;
+   State(Key.D,Key.S,Key.C);float walkUntil=Time.realtimeSinceStartup+18;
+   while(g.X<aisle-.25f&&Time.realtimeSinceStartup<walkUntil)yield return null;
+   State();yield return null;
+   Need(g.X>=aisle-.35f&&Mathf.Abs(g.Z-startZ)<.25f&&hospital.Contains(g.X,g.Z),"actual keyboard departure from formerly trapped note corner to aisle");
+   yield return Shot("MercyAdmissionsClearAisle");
+   State(Key.A,Key.W,Key.C);walkUntil=Time.realtimeSinceStartup+18;
+   while(g.X>note.X+.95f&&Time.realtimeSinceStartup<walkUntil)yield return null;
+   State();yield return null;
+   Need(g.X<=note.X+1.05f&&choices.Contains(note),"actual keyboard return to same readable ledger");
+
    g.minutes=1300;Present();yield return Shot("MercyAdmissionsNight");
    var other=g.ByKey(Parcel.Police).Find(Fixture.Note);At(other);yield return null;
    var otherProp=chunks[Parcel.Police].props.Find(p=>p.o==other);

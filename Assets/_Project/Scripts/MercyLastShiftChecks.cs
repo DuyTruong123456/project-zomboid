@@ -36,6 +36,25 @@ namespace Greywood
     g.Act(d,"Open");Need(d.state.open&&!d.Solid&&g.Clear(d.X,d.Z-1.20f,d.X,d.Z+1.20f,movement:true),"ordinary reopening preserves original route");
     Need(g.ByKey(Parcel.WardFloor).Find(Fixture.InnerDoor).id!=d.id,"original upper ward door unchanged");
   }
+  public static void AdmissionsCirculation()
+  {
+    var g=New();g.enemies.Clear();var h=g.ByKey(Parcel.Mercy);var note=h.Find(Fixture.Note);
+    var cupboard=h.Find(Fixture.Cupboard);int stock=cupboard.state.stock;
+    float x=note.X+.64f,z=note.Z-.15f;
+    At(g,x,z);
+    Need(g.Clear(x,z,h.x,z,movement:true,padding:.29f),"full body-width circulation from actual ledger stance to entrance aisle");
+    Need(note.id==4905&&cupboard.state.stock==stock&&g.lastShiftPlan==0,"original note and fixed stock retained");
+    g.Act(note,Expedition.LastShiftRead);Need(g.LastShiftDiscovered&&g.staffPass,"actual local read from untrapped stance");
+    for(int i=0;i<110&&g.X<h.x-.20f;i++)g.Step(1,-1,false,true,false,.05f);
+    Need(g.X>h.x-.25f&&Math.Abs(g.Z-z)<.20f&&g.level==0,"actual physical crouch walk leaves west desk");
+    for(int i=0;i<110&&g.X>x+.20f;i++)g.Step(-1,1,false,true,false,.05f);
+    Need(g.X<x+.35f&&Math.Abs(g.Z-z)<.20f&&g.lastShiftPlan==0&&cupboard.state.stock==stock,"actual return to real note without altered stock");
+    // Explicit isolated old-save-overlap setup; only restore may move the
+    // affected player, never a live expedition or unrelated floor.
+    At(g,cupboard.X,cupboard.Z);float a=g.X,b=g.Z,energy=g.Energy,time=g.minutes,hp=g.health;
+    Need(g.RecoverMercyAdmissionsClearance()&&!cupboard.Bounds.Overlaps(g.X,g.Z)&&Expedition.Distance(a,b,g.X,g.Z)<=2.01f,"legacy overlap moves minimally inside admissions");
+    Need(g.Energy==energy&&g.minutes==time&&g.health==hp&&cupboard.state.stock==stock&&h.Contains(g.X,g.Z),"legacy recovery preserves gameplay and stock");
+  }
   public static void Manual()
   {
     var g=Discover(1);var ward=g.ByKey(Parcel.WardFloor);var med=ward.Find(Fixture.Medicine);int stock=med.state.stock;
@@ -176,6 +195,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

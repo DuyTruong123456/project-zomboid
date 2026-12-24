@@ -10,7 +10,7 @@ namespace Greywood
         {
             public int version;
             public string data;
-            public bool ended,streetSetbacks;
+            public bool ended,streetSetbacks,mercyAdmissionsClearance;
         }
         const string LegacyMacProduct="After the Fall";
         public static string ResolveSaveRoot(string current,string legacy)
@@ -61,7 +61,7 @@ namespace Greywood
             {
                 bool ended=run.hardcore && run.health<=0;
                 if(!ended && run.health<=0) return false;
-                var record=new Record{version=1,streetSetbacks=true,data=ended?"":JsonUtility.ToJson(run),ended=ended};
+                var record=new Record{version=1,streetSetbacks=true,mercyAdmissionsClearance=true,data=ended?"":JsonUtility.ToJson(run),ended=ended};
                 string temp=path+".writing";
                 File.WriteAllText(temp,JsonUtility.ToJson(record));
                 if(File.Exists(path)) File.Replace(temp,path,null);
@@ -86,6 +86,7 @@ namespace Greywood
                     g.minutes>=0 && g.minutes<1440 && g.day>0 && g.bag.Valid() && g.locker.Valid()) ||
                     g.collected.Length<6 || g.collected.Length>Site.All.Length || g.enemies.Count>512 || !g.RestoreCounty()) return null;
                 if(migration!=null&&!g.RecoverStreetSetbackCollisions(migration))return null;
+                if(!record.mercyAdmissionsClearance&&!g.RecoverMercyAdmissionsClearance())return null;
                 if(g.collected.Length<Site.All.Length) Array.Resize(ref g.collected,Site.All.Length);
                 for(int i=0;i<g.collected.Length;i++)
                     if(g.collected[i]<0 || g.collected[i]>Site.All[i].loot.Length) return null;

@@ -3,6 +3,24 @@ using Greywood;
 using NUnit.Framework;
 public class MercyLastShiftModelTests
 {
+ [Test] public void AdmissionsCirculationIsWalkableAndLegacyOverlapRecovers(){MercyLastShiftChecks.AdmissionsCirculation();}
+ [Test] public void LegacyAdmissionsCabinetOverlapRoundTrip()
+ {
+  var g=new Expedition();g.enemies.Clear();
+  var h=g.ByKey(Parcel.Mercy);var cabinet=h.Find(Fixture.Cupboard);
+  g.X=g.CameraX=cabinet.X;g.Z=g.CameraZ=cabinet.Z;g.Refresh(true);
+  cabinet.state.stock=1;cabinet.state.searched=true;g.changes.Add(cabinet);
+  float x=g.X,z=g.Z,hp=g.health;string f=Path.GetTempFileName();
+  try{
+   Assert.True(SaveSlots.Write(f,g));string legacy=File.ReadAllText(f).Replace("\"mercyAdmissionsClearance\":true","\"mercyAdmissionsClearance\":false");
+   Assert.True(legacy.Contains("\"mercyAdmissionsClearance\":false"));File.WriteAllText(f,legacy);
+   var loaded=SaveSlots.Read(f);Assert.NotNull(loaded);var relocated=loaded.ByKey(Parcel.Mercy).Find(Fixture.Cupboard);
+   Assert.False(relocated.Bounds.Overlaps(loaded.X,loaded.Z));Assert.LessOrEqual(Expedition.Distance(x,z,loaded.X,loaded.Z),2.01f);
+   Assert.AreEqual(hp,loaded.health);Assert.AreEqual(1,relocated.state.stock);Assert.True(relocated.state.searched);
+   Assert.True(SaveSlots.Write(f,loaded));var again=SaveSlots.Read(f);Assert.NotNull(again);
+   Assert.AreEqual(loaded.X,again.X);Assert.AreEqual(loaded.Z,again.Z);
+  }finally{File.Delete(f);}
+ }
  [Test] public void GroundTriageDividerKeepsOriginalOpenRouteAndCanBeClosed(){MercyLastShiftChecks.TriageDivider();}
  [Test] public void TimedManualAccessRequiresActualSuppliesAndLeavesAlarmArmed(){MercyLastShiftChecks.Manual();}
  [Test] public void ExistingPoweredReleaseStillWorksAndRecordsAlternative(){MercyLastShiftChecks.Powered();}
