@@ -5,6 +5,8 @@ namespace Greywood
     {
         int section,bay,turn,blueprint,seedIndex,member,trade,area=-1;
         int courierMember=-1,courierReceiver=-1,courierMaterial,courierAmount=2;
+        // UI-only preview; no save change or remote reservation.
+        int escortDestinationPreview=-1;
         string response="";
         readonly RenderTexture[] faces=new RenderTexture[Resident.Names.Length];
         static readonly string[] campPages={"Overview","Build","Food & water","Residents","Expedition","Settlements"};
@@ -408,6 +410,7 @@ namespace Greywood
         void SelectMember(int i)
         {
             member=i;var p=game.camp.people[i];trade=(int)p.job;area=p.bay;seedIndex=p.seed;
+            escortDestinationPreview=p.escort?p.homeId:-1;
         }
         void Roster(float x)
         {
@@ -454,10 +457,28 @@ namespace Greywood
                     if(Button(x,405,318,"Talk",!p.talked))response=game.Recruit(p,"Talk");
                     if(!p.aided && Button(x+335,405,326,p.id==3?"Area clear":p.id==HikerRescue.Index?"Offer bandage or kit":"Offer "+Pack.Labels[(int)Resident.Gifts[p.id]],p.talked))response=game.Recruit(p,"Help");
                 }
-                if(!p.escort && Button(x,477,318,"Follow me",p.aided))response=game.Recruit(p,"Follow");
-                if(p.escort && Button(x,477,318,"Wait here"))response=game.Recruit(p,"Wait");
+                var destination=game.Base(escortDestinationPreview)??c;
+                if(!p.escort && Button(x,477,318,"Follow me",p.aided&&game.EscortVacancies(p,destination)>0))
+                    response=game.RecruitTo(p,destination.id);
+                if(p.escort && Button(x,477,318,"Wait here"))
+                {escortDestinationPreview=p.homeId;response=game.Recruit(p,"Wait");}
                 if(Button(x+335,477,326,"Leave"))Show(ScreenMode.Play);
-                Text(x,561,648,"Escort to "+c.Name+" entrance. A spare bed is required.",17,Green,63);return;
+                if(!p.aided||p.escort)
+                {
+                    var home=p.escort?game.Base(p.homeId):destination;
+                    Text(x,561,648,"Escort to "+home.Name+" entrance. A spare bed is required.",17,Green,63);return;
+                }
+                int count=game.outposts.Count+1;
+                int at=destination==game.camp?0:game.outposts.IndexOf(destination)+1;
+                int vacancies=game.EscortVacancies(p,destination);
+                Text(x,540,648,Tr("Choose evacuation shelter"),16,Gold,23,localize:false);
+                if(count>1&&Button(x,569,110,"<",false,40,18))
+                {int i=(at+count-1)%count;escortDestinationPreview=i==0?game.camp.id:game.outposts[i-1].id;}
+                Text(x+120,569,408,Tr(destination.Name)+" • "+Tr("Spare beds")+": "+vacancies,16,vacancies>0?Green:Red,40,TextAnchor.MiddleCenter,localize:false);
+                if(count>1&&Button(x+538,569,110,">",false,40,18))
+                {int i=(at+1)%count;escortDestinationPreview=i==0?game.camp.id:game.outposts[i-1].id;}
+                if(vacancies==0)Text(x,614,648,"Claim the house or add a bunk",15,Red,29);
+                return;
             }
             Text(x,272,660,(p.pistol?"Pistol   "+p.ammo+" / "+p.spare:"Bat")+"     •     "+(100-p.wear)+"%    /    "+(game.Base(p.homeId).Name+"   /   "+(p.team?"On expedition":p.job.ToString())),17);
             if(section==4 || p.team)

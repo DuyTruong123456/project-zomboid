@@ -64,10 +64,25 @@ namespace Greywood
                 else if(!bag.Take(Resident.Gifts[p.id]))return "Need "+Pack.Labels[(int)Resident.Gifts[p.id]]+" in pack";
                 p.aided=true;p.hp=100;p.morale=85;TreatResidentTrauma(p,Item.Kit);RelationshipInitialHelp(p);return "Ready to travel";
             }
+            return RecruitTo(p,Current.id);
+        }
+        // A rescue destination is an explicit local choice, independent of
+        // the settlement currently shown by the global camp panel.
+        public int EscortVacancies(Resident p,Settlement b)
+        {
+            if(b==null||!b.claimed||Base(b.id)!=b)return 0;
+            int reserved= p!=null&&p.hp>0&&p.escort&&p.homeId==b.id&&!p.joined?1:0;
+            return Math.Max(0,b.Capacity-BedsUsed(b,true)+reserved);
+        }
+        public string RecruitTo(Resident p,int destination)
+        {
+            if(p==null||p.joined||p.hp<=0||level!=p.level||Range(p.x,p.z)>2.6f||!Clear(X,Z,p.x,p.z))return "Walk up to this survivor";
+            if(!p.talked)return "Ask what happened first";
             if(!p.aided)return "Help them first";
-            if(!Current.claimed || BedsUsed(Current,true)>=Current.Capacity)return "Claim the house or add a bunk";
+            var b=Base(destination);
+            if(EscortVacancies(p,b)==0)return "Claim the house or add a bunk";
             if(Combat)return "Lose your pursuers first";
-            p.homeId=Current.id;p.escort=true;return "Escort to "+Current.Name+" entrance";
+            p.homeId=b.id;p.escort=true;return "Escort to "+b.Name+" entrance";
         }
         public string Assign(Resident p,Duty job,int bay=-1,int seed=0)
         {

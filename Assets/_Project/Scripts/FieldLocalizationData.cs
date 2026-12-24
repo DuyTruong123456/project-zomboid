@@ -1677,6 +1677,8 @@ namespace Greywood
             ["Walk up to this survivor"]="Đến gần người sống sót này",
             ["Ask what happened first"]="Hỏi chuyện đã xảy ra trước",
             ["Waiting here"]="Đang chờ ở đây",
+            ["Choose evacuation shelter"]="Chọn nơi trú ẩn để sơ tán",
+            ["Spare beds"]="Giường trống",
             ["Clear the area first"]="Dọn sạch khu vực trước",
             ["Ready to travel"]="Sẵn sàng di chuyển",
             ["Help them first"]="Giúp họ trước",
