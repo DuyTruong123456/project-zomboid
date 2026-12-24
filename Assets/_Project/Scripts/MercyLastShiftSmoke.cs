@@ -133,7 +133,18 @@ namespace Greywood {
    Need(deliverySite.stores.Take(Item.Wood),"real supply capacity released");
    batchRun.Advance(1);deliverySite.stores.limit=limit;
    Need(batchRun.mercyClinicBatches==1&&!batchRun.mercyClinicPending&&deliverySite.stores.Count(Item.Bandage)==2&&deliverySite.stores.Count(Item.Antiseptic)==1,"actual finite delivery completed once");
-   yield return Shot("MercyPaidBatchReceivedVI");prefs.vi=stockLanguage;
+   // Actual UI had the second historical choice covered by the generic
+   // Map footer. Capture the ready two-choice journal in both languages
+   // at its real responsive layout; invoke the exact existing menu handler,
+   // distinct from claiming a physical mouse click.
+   Need(batchRun.LastShiftCanFile,"actual completed batch exposes both historical choices");
+   prefs.vi=false;yield return Shot("MercyPaidBatchReceivedEN");
+   prefs.vi=true;yield return Shot("MercyPaidBatchReceivedVI");
+   int reserveBefore=deliverySite.stores.Count(Item.Kit),packBefore=batchRun.bag.Count(Item.Kit);
+   Need(packBefore>0&&batchRun.FileLastShift(true)=="Last shift recorded • medical kit reserved"&&
+    batchRun.lastShiftOutcome==2&&batchRun.lastShiftReservedKit&&deliverySite.stores.Count(Item.Kit)==reserveBefore+1&&batchRun.bag.Count(Item.Kit)==packBefore-1,
+    "actual paid historical reserve via the same visible action handler once");
+   yield return Shot("MercyPaidBatchFiledVI");prefs.vi=stockLanguage;
    // The controlled casualty helper uses the real infected strike. The
    // resulting closed mission remains readable in the actual journal.
    var lost=MercyLastShiftChecks.FailedEscort();

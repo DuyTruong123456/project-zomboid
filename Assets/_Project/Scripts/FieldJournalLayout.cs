@@ -7,6 +7,10 @@ namespace Greywood
     {
         public const int PageSize=4;
         public const float FullActionTop=617,FullActionHeight=32,FooterTop=653;
+        // The two historical choices occupy the dedicated action row, not
+        // the Map footer which is always drawn later by Notebook().
+        public const float LastShiftChoiceWidth=198,LastShiftChoiceOffset=209;
+        public const float LastShiftChoiceTop=FullActionTop,LastShiftChoiceHeight=FullActionHeight;
         public static int Pages(int count)=>Math.Max(1,(Math.Max(0,count)+PageSize-1)/PageSize);
         public static int ClampPage(int page,int count)=>Math.Max(0,Math.Min(Pages(count)-1,page));
         public static int ClampEntry(int entry,int count)=>Math.Max(0,Math.Min(count-1,entry));

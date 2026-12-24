@@ -627,8 +627,8 @@ namespace Greywood
             }
             if(game.LastShiftCanFile)
             {
-                if(Button(x,653,198,"Keep supplies",false,48,15))game.Tell(game.FileLastShift(false));
-                if(Button(x+209,653,198,"Reserve a kit",true,48,15))game.Tell(game.FileLastShift(true));
+                if(Button(x,FieldJournalLayout.LastShiftChoiceTop,FieldJournalLayout.LastShiftChoiceWidth,"Keep supplies",false,FieldJournalLayout.LastShiftChoiceHeight,15))game.Tell(game.FileLastShift(false));
+                if(Button(x+FieldJournalLayout.LastShiftChoiceOffset,FieldJournalLayout.LastShiftChoiceTop,FieldJournalLayout.LastShiftChoiceWidth,"Reserve a kit",true,FieldJournalLayout.LastShiftChoiceHeight,15))game.Tell(game.FileLastShift(true));
             }
             else if(game.LastShiftActive&&Button(x,653,198,"Track",game.tracking==Expedition.LastShiftTracking,48,16))game.TrackLastShift();
         }

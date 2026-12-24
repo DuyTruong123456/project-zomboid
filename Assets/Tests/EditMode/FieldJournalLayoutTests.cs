@@ -47,6 +47,13 @@ public sealed class FieldJournalLayoutTests
         Assert.Less(4*FieldJournalLayout.RadioRowHeight(23f),444);
         Assert.Greater(4*FieldJournalLayout.RadioRowHeight(139.3f),444);
     }
+    [Test] public void LastShiftBothChoicesFitAboveMapFooterAndAfterReleaseLabel()
+    {
+        Assert.GreaterOrEqual(FieldJournalLayout.LastShiftChoiceTop,584+28+4);
+        Assert.GreaterOrEqual(FieldJournalLayout.FooterTop-(FieldJournalLayout.LastShiftChoiceTop+FieldJournalLayout.LastShiftChoiceHeight),4);
+        Assert.GreaterOrEqual(FieldJournalLayout.LastShiftChoiceOffset-FieldJournalLayout.LastShiftChoiceWidth,8);
+        Assert.LessOrEqual(FieldJournalLayout.LastShiftChoiceOffset+FieldJournalLayout.LastShiftChoiceWidth,418);
+    }
     [Test] public void MissionActionRowIsSeparatedFromMapFooter()
     {
         Assert.Less(FieldJournalLayout.FullActionTop+FieldJournalLayout.FullActionHeight,FieldJournalLayout.FooterTop);
