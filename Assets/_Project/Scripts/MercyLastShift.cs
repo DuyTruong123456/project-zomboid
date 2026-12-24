@@ -73,9 +73,42 @@ namespace Greywood
                 if(lastShiftPlan==0)return "The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.";
                 var p=LastShiftEmily;
                 if(p?.escort==true)return "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
+                if(LastShiftCanFile&&LastShiftActualWard)return "The ward has produced medical supplies. Meet Emily safely at Mercy to record the recovery and decide whether to reserve a kit.";
                 if(LastShiftCanFile||p?.joined==true&&!LastShiftActualWard)return "Emily has reached her shelter. Meet her safely to record the actual rescue; decide whether to keep or reserve a medical kit.";
                 if(!LastShiftActualWard)return "Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.";
-                return "Read admissions, take the east stairs, and open the ICU corridor door before reaching the pharmacy. Choose powered or emergency manual release; isolate the alarm, secure Mercy and staff the medical workbench.";
+                // The short journal follows the same real prerequisite that
+                // drives the objective and map; never direct a settled
+                // resident back through a completed admissions/pharmacy step.
+                return LastShiftWardObjective switch {
+                    "Enter Mercy Hospital" or "Return to ground floor" or "Take the east stairs" or "Open the ICU corridor door" or "Cross the ICU corridor door" or
+                    "Restore the ICU breaker upstairs" or "Release the pharmacy lock" or "Manual release or restore power" or "Recover the pharmacy and staff Mercy" =>
+                        "Use the east stairs and the ICU corridor door. Restore power or spend scrap on the manual release if offered.",
+                    "Isolate the pharmacy security alarm" =>
+                        "The pharmacy alarm is active. Return through the ICU door to the isolator before the ward can recover.",
+                    "Claim Mercy Hospital ground floor" =>
+                        "Return to the ground floor. Secure the front entrance and claim Mercy from inside.",
+                    "Secure the hospital entrance" or "Close the upper ward door" or "Clear infected from Mercy and the ward" or "Extinguish the hospital fire" =>
+                        "Mercy is not secure yet. Follow the current security requirement before restoring the medical service.",
+                    "Settle Emily at claimed Mercy" =>
+                        "Find Emily in the rear ward. Give her the required aid and choose claimed Mercy as her shelter; walk to its gate together.",
+                    "Install the medical workbench at an aid station" or "Build and fuel a hospital generator" or "Queue a medical supply batch" =>
+                        LastShiftMissingSupplyWeight>Math.Max(0,bag.limit-bag.Load)?
+                            "The missing supplies will not all fit in your pack. Stage materials in the claimed Mercy locker over several trips.":
+                            "Use the carried or Mercy locker supplies to build and fuel the service. Pay only for the unfinished steps.",
+                    "Repair or rebuild the medical workbench's aid station" =>
+                        "Repair the existing aid station or rebuild it before resuming the ward service.",
+                    "Assign a healthy medic to the aid station" or "Wait for medic to reach the workbench" or "Medic is treating wounded residents first" =>
+                        "The clinic needs a healthy available medic at the workbench. Let urgent resident care finish before production.",
+                    "Await the staffed medical batch" =>
+                        "The batch has been paid for. Keep Mercy secure and powered while the medic works.",
+                    "Make room for 2 bandages and 1 salve" =>
+                        "The paid medical batch is ready. Make space in Mercy storage for the whole batch; do not pay again.",
+                    "Receive the completed medical batch" =>
+                        "The paid medical batch is ready to be delivered to Mercy storage.",
+                    "Meet Emily safely at Mercy" =>
+                        "The medical service has produced a batch. Find a safe moment to meet Emily at Mercy and record the recovery.",
+                    _ => "Follow Mercy's current service requirement. Any completed steps stay recorded."
+                };
             }
         }
         // Preparation counts only carried supplies and the existing Mercy
@@ -101,6 +134,19 @@ namespace Greywood
                 return (Missing(Item.Wood,wood),Missing(Item.Parts,parts),fuel,
                     Missing(Item.Cloth,batchPaid?0:2),Missing(Item.Herbs,batchPaid?0:1),
                     Math.Max(0,(batchPaid?0:1)-(site?.water??0)-Available(Item.Water)));
+            }
+        }
+        // A conservative weight-only lower bound for the still missing
+        // supplies. Stack slots or additional survival gear can require more
+        // trips; do not promise that a load will fit just because weight does.
+        public int LastShiftMissingSupplyWeight
+        {
+            get
+            {
+                var n=LastShiftPreparation;
+                return n.plank*Pack.Weight[(int)Item.Wood]+n.scrap*Pack.Weight[(int)Item.Parts]+
+                    n.fuel*Pack.Weight[(int)Item.Fuel]+n.cloth*Pack.Weight[(int)Item.Cloth]+
+                    n.herbs*Pack.Weight[(int)Item.Herbs]+n.water*Pack.Weight[(int)Item.Water];
             }
         }
         public string LastShiftReleaseLabel=>lastShiftReleasePath==2?"Manual release used":lastShiftReleasePath==1?"Powered release used":"Pharmacy route not recorded";

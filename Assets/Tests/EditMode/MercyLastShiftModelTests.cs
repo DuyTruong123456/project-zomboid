@@ -56,6 +56,27 @@ public class MercyLastShiftModelTests
   Assert.AreEqual("Đã đến nơi trú ẩn",FieldLocalization.Translate("Evacuation reached shelter",true));
   StringAssert.StartsWith("Bám sát Emily",FieldLocalization.Translate("Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.",true));
  }
+ [Test] public void WardStageHelpIsLocalizedInBothLanguages()
+ {
+  foreach(var text in new[]{
+   "The ward has produced medical supplies. Meet Emily safely at Mercy to record the recovery and decide whether to reserve a kit.",
+   "Use the east stairs and the ICU corridor door. Restore power or spend scrap on the manual release if offered.",
+   "The pharmacy alarm is active. Return through the ICU door to the isolator before the ward can recover.",
+   "Return to the ground floor. Secure the front entrance and claim Mercy from inside.",
+   "Mercy is not secure yet. Follow the current security requirement before restoring the medical service.",
+   "Find Emily in the rear ward. Give her the required aid and choose claimed Mercy as her shelter; walk to its gate together.",
+   "The missing supplies will not all fit in your pack. Stage materials in the claimed Mercy locker over several trips.",
+   "Use the carried or Mercy locker supplies to build and fuel the service. Pay only for the unfinished steps.",
+   "Repair the existing aid station or rebuild it before resuming the ward service.",
+   "The clinic needs a healthy available medic at the workbench. Let urgent resident care finish before production.",
+   "The batch has been paid for. Keep Mercy secure and powered while the medic works.",
+   "The paid medical batch is ready. Make space in Mercy storage for the whole batch; do not pay again.",
+   "The paid medical batch is ready to be delivered to Mercy storage.",
+   "The medical service has produced a batch. Find a safe moment to meet Emily at Mercy and record the recovery.",
+   "Follow Mercy's current service requirement. Any completed steps stay recorded."
+  })
+  {Assert.AreEqual(text,FieldLocalization.Translate(text,false));Assert.AreNotEqual(text,FieldLocalization.Translate(text,true));}
+ }
  [Test] public void BothRecordedOutcomesPersistWithoutDuplicatingSupplies()
  {
   foreach(var g in new[]{MercyLastShiftChecks.Evacuated(true),MercyLastShiftChecks.Ward()})

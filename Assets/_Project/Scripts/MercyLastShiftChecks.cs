@@ -101,6 +101,8 @@ namespace Greywood
       baseline.scrap==Math.Max(0,8-g.bag.Count(Item.Parts)),"actual blueprint plus workbench costs");
     Need(g.locker.Add(Item.Wood,2)&&g.locker.Add(Item.Parts,2),"controlled remote stock");
     Need(g.LastShiftPreparation==baseline,"remote locker is not treated as available carried stock");
+    Need(g.LastShiftMissingSupplyWeight==baseline.plank*Pack.Weight[(int)Item.Wood]+baseline.scrap*Pack.Weight[(int)Item.Parts]+
+      baseline.fuel*Pack.Weight[(int)Item.Fuel]+baseline.cloth*Pack.Weight[(int)Item.Cloth]+baseline.herbs*Pack.Weight[(int)Item.Herbs]+baseline.water*Pack.Weight[(int)Item.Water],"weight matches actual remaining costs");
     var h=g.ByKey(Parcel.Mercy);
     var site=new Settlement{id=h.id,house=h,claimed=true};
     site.people.Clear();g.outposts.Add(site);
@@ -109,12 +111,14 @@ namespace Greywood
     Need(partly.plank==Math.Max(0,3-g.bag.Count(Item.Wood))&&partly.scrap==Math.Max(0,6-g.bag.Count(Item.Parts)),"already placed aid station is not charged again");
     Need(site.stores.Add(Item.Parts,2),"controlled local stock");
     Need(g.LastShiftPreparation.scrap==Math.Max(0,partly.scrap-2),"local settlement inventory counts");
+    Need(g.LastShiftMissingSupplyWeight<baseline.plank*Pack.Weight[(int)Item.Wood]+baseline.scrap*Pack.Weight[(int)Item.Parts]+
+      baseline.fuel*Pack.Weight[(int)Item.Fuel]+baseline.cloth*Pack.Weight[(int)Item.Cloth]+baseline.herbs*Pack.Weight[(int)Item.Herbs]+baseline.water*Pack.Weight[(int)Item.Water],"already paid and locally stocked costs reduce missing weight");
     int prior=g.bag.Count(Item.Parts);g.mercyClinicPending=true;
     var pending=g.LastShiftPreparation;
     Need(pending.cloth==0&&pending.herbs==0&&pending.water==0,"already paid batch not charged twice");
     Need(g.bag.Count(Item.Parts)==prior&&site.stores.Count(Item.Parts)==2,"pure preparation never debits or grants");
     g.lastShiftPlan=1;
-    Need(!g.LastShiftShowPreparation&&g.LastShiftPreparation==(0,0,0,0,0,0),"evacuation not given unrelated ward checklist");
+    Need(!g.LastShiftShowPreparation&&g.LastShiftPreparation==(0,0,0,0,0,0)&&g.LastShiftMissingSupplyWeight==0,"evacuation not given unrelated ward checklist");
   }
   public static void WardRouteGuidance()
   {
@@ -149,7 +153,7 @@ namespace Greywood
     var med=ward.Find(Fixture.Medicine);var breaker=ward.Find(Fixture.Panel);var divider=ward.Find(Fixture.InnerDoor);
     Use(g,breaker,"Switch on");Use(g,med,"Release");Use(g,g.AlarmAt(ward.id),"Isolate alarm");
     At(g,h.x,h.z-h.d+1.3f);
-    Need(g.LastShiftObjective=="Claim Mercy Hospital ground floor","no fabricated local claim");
+    Need(g.LastShiftObjective=="Claim Mercy Hospital ground floor"&&g.LastShiftInstruction.StartsWith("Return to the ground floor."),"no fabricated local claim or repeated upstairs instruction");
     g.camp.claimed=true;
     var door=h.Find(Fixture.Door);
     if(door.state.open)g.Act(door,"Close");
@@ -161,9 +165,18 @@ namespace Greywood
     At(g,divider.X,divider.Z-1.10f,ward.Level);g.Act(divider,"Close");
     Need(divider.Solid,"actual upper door closed from clear stance");
     At(g,h.x,h.z-h.d+1.3f);
-    Need(g.LastShiftObjective=="Settle Emily at claimed Mercy","real settlement needed before staffed ward, actual "+g.LastShiftObjective);
+    Need(g.LastShiftObjective=="Settle Emily at claimed Mercy"&&g.LastShiftInstruction.StartsWith("Find Emily in the rear ward."),"real settlement needed before staffed ward, actual "+g.LastShiftObjective);
     var p=g.camp.people[2];p.joined=true;p.homeId=h.id;p.escort=false; // controlled settled actor fixture
     Need(g.LastShiftObjective=="Install the medical workbench at an aid station","actual existing clinical blocker after settlement");
+    var b=g.Base(h.id);
+    Need(g.LastShiftMissingSupplyWeight>Math.Max(0,g.bag.limit-g.bag.Load)&&g.LastShiftInstruction.StartsWith("The missing supplies will not all fit"),"actual mixed load requires staged supply trips");
+    Need(b.stores.Add(Item.Wood,3)&&b.stores.Add(Item.Parts,3),"controlled local staged supplies");
+    int load=g.bag.Load,stored=b.stores.Load;
+    Need(g.LastShiftMissingSupplyWeight<=Math.Max(0,g.bag.limit-g.bag.Load)&&g.LastShiftInstruction.StartsWith("Use the carried or Mercy locker supplies"),"local staging narrows the missing load without charging");
+    Need(g.bag.Load==load&&b.stores.Load==stored,"reading stage never moves or pays stock");
+    g.enemies.Add(new Infected(999,h.x,h.z));
+    Need(g.LastShiftObjective=="Clear infected from Mercy and the ward"&&g.LastShiftInstruction.StartsWith("Mercy is not secure yet."),"actual security blocker overrides supply staging");
+    g.enemies.Clear();
     Need(g.lastShiftOutcome==0&&!g.LastShiftCanFile,"guidance does not manufacture production or a historical outcome");
   }
   public static void Manual()
@@ -287,7 +300,7 @@ namespace Greywood
     Need(!g.LastShiftCanFile,"no premature service outcome");
     Need(g.InstallMercyClinic(station)=="Medical workbench installed","real paid workbench");
     Need(g.Assign(p,Duty.Medic,station.bay)=="Emily • Medic"&&g.MercyClinicBlocker=="","actual Emily in service");
-    Need(g.QueueMercyClinic(station).StartsWith("Medical supply batch queued")&&!g.LastShiftCanFile,"genuine pending batch");
+    Need(g.QueueMercyClinic(station).StartsWith("Medical supply batch queued")&&!g.LastShiftCanFile&&g.LastShiftInstruction.StartsWith("The batch has been paid for."),"genuine pending batch with no repeated payment instruction");
     if(holdPaidBatch)return g; // Native controlled fixture: real paid queue, no completed output.
     if(blockedDelivery)
     {
@@ -300,7 +313,7 @@ namespace Greywood
       Need(g.MercyClinicAwaitingDelivery&&g.mercyClinicBatches==0&&
         b.stores.Count(Item.Bandage)==0&&b.stores.Count(Item.Antiseptic)==0&&!g.LastShiftCanFile,"completed paid batch does not emit partial stock");
       Need(g.MercyClinicDeliveryBlocker=="Make room for 2 bandages and 1 salve"&&
-        g.LastShiftObjective==g.MercyClinicDeliveryBlocker,"real full storage reason in ward objective");
+        g.LastShiftObjective==g.MercyClinicDeliveryBlocker&&g.LastShiftInstruction.StartsWith("The paid medical batch is ready. Make space"),"real full storage reason in ward objective");
       // Warding off a new threat takes precedence over the storage issue.
       g.enemies.Add(new Infected(999,h.x,h.z));Need(g.MercyClinicDeliveryBlocker=="Clear infected from Mercy and the ward","actual new threat blocks delivery");
       g.enemies.Clear();
@@ -310,7 +323,7 @@ namespace Greywood
       Need(g.bag.Count(Item.Cloth)==cloth&&g.bag.Count(Item.Herbs)==herbs,"delivery does not charge the batch again");
     }
     else g.Advance(60);
-    Need(g.mercyClinicBatches==1&&b.stores.Count(Item.Bandage)==2&&b.stores.Count(Item.Antiseptic)==1&&g.LastShiftCanFile,"real production qualifies");
+    Need(g.mercyClinicBatches==1&&b.stores.Count(Item.Bandage)==2&&b.stores.Count(Item.Antiseptic)==1&&g.LastShiftCanFile&&g.LastShiftInstruction.StartsWith("The ward has produced medical supplies."),"real production qualifies with ward-specific historical instruction");
     int before=b.stores.Count(Item.Kit);
     Need(g.FileLastShift(true)=="Last shift recorded • medical kit reserved"&&g.lastShiftOutcome==2&&g.lastShiftBase==b.id&&b.stores.Count(Item.Kit)==before+1&&g.bag.Count(Item.Kit)==0,"real local service outcome and finite delivery");
     return g;
