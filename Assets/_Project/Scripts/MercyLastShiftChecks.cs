@@ -14,7 +14,9 @@ namespace Greywood
     Need(!g.LastShiftActive&&!med.Actions(g).Contains(Expedition.LastShiftManual),"hidden objective and old secured action unchanged");
     Need(note.Title=="Admissions ledger"&&System.Linq.Enumerable.First(note.Actions(g))==Expedition.LastShiftRead,"actual authored note is direct local discovery");
     var other=g.ByKey(Parcel.Police).Find(Fixture.Note);
-    Need(other.Title=="Handwritten note"&&!System.Linq.Enumerable.Contains(other.Actions(g),Expedition.LastShiftRead),"unrelated original notes keep their identity");
+    Need(other.Title==Parcel.DispatchLog&&!other.Actions(g).Contains(Expedition.LastShiftRead),"original authored police dispatch note keeps identity");
+    var home=g.shelter.Find(Fixture.Note);
+    Need(home.Title=="Handwritten note"&&!home.Actions(g).Contains(Expedition.LastShiftRead),"ordinary shelter note keeps original identity");
     g.Act(note,Expedition.LastShiftRead);Need(!g.LastShiftDiscovered,"no remote discovery");
     At(g,note.X-.85f,note.Z,note.house.Level);g.Act(note,Expedition.LastShiftRead);
     Need(g.Range(note.X,note.Z)<2&&!note.house.Contains(g.X,g.Z)&&!g.LastShiftDiscovered&&!g.staffPass,"no reading through exterior wall despite nearby coordinates");
