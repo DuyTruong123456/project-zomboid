@@ -28,7 +28,8 @@ namespace Greywood
             lastShiftPlan==1?"Use the rear window or front entrance, treat Emily with a bandage and escort her to a claimed settlement. Meet her safely there to record the outcome; you may keep or donate a kit.":
             "Read admissions, reach the upstairs pharmacy and choose powered release or an emergency manual release in darkness. Manage the alarm, secure the hospital and get the staffed medical workbench running before recording the shift.";
         public string LastShiftReleaseLabel=>lastShiftReleasePath==2?"Manual release used":lastShiftReleasePath==1?"Powered release used":"Pharmacy route not recorded";
-        bool LastShiftNear(Fitting o)=>o!=null&&o.house?.Level==level&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0&&Range(o.X,o.Z)<2&&!o.state.removed;
+        bool LastShiftNear(Fitting o)=>o!=null&&o.house?.Level==level&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0&&Range(o.X,o.Z)<2&&!o.state.removed&&
+            (!LastShiftNote(o)||o.house.Contains(X,Z)&&o.house.Sight(X,Z,o.X,o.Z));
         void ReadLastShift(Fitting o)
         {
             if(!LastShiftNote(o)||!LastShiftNear(o)||lastShiftDiscovered)return;

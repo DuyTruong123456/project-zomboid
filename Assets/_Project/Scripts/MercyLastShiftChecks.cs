@@ -12,7 +12,12 @@ namespace Greywood
     var g=New();g.enemies.Clear();
     var note=g.ByKey(Parcel.Mercy).Find(Fixture.Note);var med=g.ByKey(Parcel.WardFloor).Find(Fixture.Medicine);
     Need(!g.LastShiftActive&&!med.Actions(g).Contains(Expedition.LastShiftManual),"hidden objective and old secured action unchanged");
+    Need(note.Title=="Admissions ledger"&&System.Linq.Enumerable.First(note.Actions(g))==Expedition.LastShiftRead,"actual authored note is direct local discovery");
+    var other=g.ByKey(Parcel.Police).Find(Fixture.Note);
+    Need(other.Title=="Handwritten note"&&!System.Linq.Enumerable.Contains(other.Actions(g),Expedition.LastShiftRead),"unrelated original notes keep their identity");
     g.Act(note,Expedition.LastShiftRead);Need(!g.LastShiftDiscovered,"no remote discovery");
+    At(g,note.X-.85f,note.Z,note.house.Level);g.Act(note,Expedition.LastShiftRead);
+    Need(g.Range(note.X,note.Z)<2&&!note.house.Contains(g.X,g.Z)&&!g.LastShiftDiscovered&&!g.staffPass,"no reading through exterior wall despite nearby coordinates");
     Use(g,note,Expedition.LastShiftRead);Need(g.staffPass&&g.LastShiftDiscovered&&g.LastShiftActive,"actual original local admissions note discovers event");
     Use(g,note,plan==1?Expedition.LastShiftEvacuate:Expedition.LastShiftWard);Need(g.lastShiftPlan==plan,"actual local choice");
     Need(g.TrackLastShift()&&ObjectiveInbox.Build(g).Any(q=>q.Kind==ObjectiveInboxKind.LastShift&&q.Tracked&&q.Selection==g.LastShiftRow),"separate journal objective tracking");

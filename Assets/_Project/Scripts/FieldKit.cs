@@ -26,6 +26,14 @@ namespace Greywood
         void QuickUse(Fitting o)
         {
             if(o==null || game.searching!=null)return;
+            if(game.LastShiftNote(o)&&(!game.LastShiftDiscovered||game.LastShiftActive))
+            {
+                if(!game.LastShiftDiscovered)game.Act(o,Expedition.LastShiftRead);
+                // Only show the existing legal local actions after actual
+                // discovery. Never choose the player's response for them.
+                if(game.LastShiftActive&&choices.Contains(o)){context=true;placeSlot=-1;}
+                return;
+            }
             if(o.kind==Fixture.Stairs){game.Tell("Walk onto the steps to change floors");return;}
             if(o.Container && !o.state.locked && !o.state.broken && !o.state.open)game.Act(o,"Open");
             if(o.kind==Fixture.Drop){game.Act(o,"Pick up");return;}
@@ -255,11 +263,13 @@ namespace Greywood
                 string verb="Inspect";foreach(var action in o.Actions(game)){verb=action;break;}
                 if(o.Container && !o.state.searched && !o.state.locked)verb="Search";
                 if(game.Secured(o))verb="Release";else if(o.Passage && o.state.locked)verb="Unlock";
-                if(!Mobile && Button(w/2-156,620,312,"E    /    "+Tr(verb)+" "+Tr(o.Title),true))QuickUse(o);
+                string prompt=game.LastShiftNote(o)&&(!game.LastShiftDiscovered||game.LastShiftActive)?
+                    Tr(game.LastShiftDiscovered?"Choose response":"Read admissions ledger"):Tr(verb)+" "+Tr(o.Title);
+                if(!Mobile && Button(w/2-156,620,312,"E    /    "+prompt,true))QuickUse(o);
                 if(Button(w/2+160,Mobile?563:620,82,Mobile?"More":"Q  +"))context=true;
                 if(Mobile && game.Prompt.Length==0){
                     Panel(new Rect(w/2-141,567,282,45),ink);
-                    Text(w/2-137,567,274,Tr(verb)+" "+Tr(o.Title),17,Gold,45,TextAnchor.MiddleCenter);}
+                    Text(w/2-137,567,274,prompt,17,Gold,45,TextAnchor.MiddleCenter);}
                 return;
             }
             float x=w-390,y=281;
@@ -274,6 +284,7 @@ namespace Greywood
             if(game.RadioLureActive(o))state=Tr("Battery lure active");
             else if(o.kind==Fixture.Curtain)state=Tr(s.open?"Curtain open":"Curtain closed");
             else if(o.Passage)state=Tr(state)+"    •    "+(s.boarded?s.barricadeIntegrity:s.condition)+"% integrity";
+            else if(game.LastShiftNote(o)&&game.LastShiftDiscovered)state=Tr(game.LastShiftLabel);
             else if(o.house!=null)state=Tr(state)+"    •    "+Tr(o.house.Power?"Powered":"No mains");
             if(o.Container && s.open && s.searched || o.kind==Fixture.Table && s.stock>0)
             {

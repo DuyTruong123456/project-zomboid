@@ -359,7 +359,9 @@ namespace Greywood
             }
             if(interact && focus!=null && (context || game.Prompt.Length==0))
             {
-                QuickUse(focus);context=false;
+                // Clear previous context first. QuickUse may deliberately
+                // open the local admissions response menu after real reading.
+                context=false;QuickUse(focus);
                 interact=false;
             }
             if(mode!=ScreenMode.Play)return;

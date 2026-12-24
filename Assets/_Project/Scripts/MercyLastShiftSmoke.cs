@@ -185,6 +185,11 @@ namespace Greywood {
    IEnumerator Shot(string n){yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,n+".png"),tex.EncodeToPNG());Destroy(tex);Debug.Log("Field check "+n+" "+mode+" "+game.Drawn);}
    var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
    var hospital=g.ByKey(Parcel.Mercy);var note=hospital.Find(Fixture.Note);
+   InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
+   var kb=InputSystem.AddDevice<Keyboard>();smokeKeyboard=kb;
+   InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;yield return null;
+   void State(params Key[] a){kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(a));}
+   IEnumerator Tap(Key k){State();yield return null;State(k);yield return null;State();yield return null;}
    Enter(g);
    void At(Fitting f){g.level=f.house.Level;g.X=g.CameraX=f.X+(f.X>f.house.x?-.82f:.82f);g.Z=g.CameraZ=f.Z;g.Plant();g.Refresh(true);g.Travel(0);zoom=5.1f;Present();}
    At(note);yield return null;
@@ -192,11 +197,18 @@ namespace Greywood {
    var prop=Find();Need(prop!=null&&prop.model.name=="MercyAdmissionsLedger.0"&&prop.model.gameObject.activeInHierarchy&&note.id==Parcel.Mercy*100+5,"original actual note and clipped wall document visible");
    Need(Vector3.Dot(prop.model.forward,Vector3.right)>.99f&&Vector3.Dot(prop.model.up,Vector3.up)>.99f&&prop.model.localScale==Vector3.one&&prop.model.GetComponentsInChildren<Collider>(true).Length==0,"actual upright interior-facing document, no artificial collider");
    Need(!g.LastShiftDiscovered&&!g.staffPass&&!ObjectiveInbox.Build(g).Any(x=>x.Kind==ObjectiveInboxKind.LastShift),"no premature objective or discovery before interaction");
-   Need(choices.Contains(note)&&note.Actions(g).Contains(Expedition.LastShiftRead),"normal local context offers reading original note");
+   Need(choices.Contains(note)&&note.Actions(g).First()==Expedition.LastShiftRead&&note.Title=="Admissions ledger","normal local context defaults to reading real ledger");
+   for(int i=0;i<choices.Count+1&&focus!=note;i++)yield return Tap(Key.Q);
+   Need(focus==note,"actual local admissions note focused");
    yield return Shot("MercyAdmissionsUndiscovered");
-   // Explicit synthetic selection of a genuine action from the actual local
-   // context; unlike continuous expedition audit, this is controlled setup.
-   g.Act(note,Expedition.LastShiftRead);Need(g.LastShiftDiscovered&&g.staffPass&&g.LastShiftActive&&ObjectiveInbox.Build(g).Any(x=>x.Kind==ObjectiveInboxKind.LastShift),"actual ledger reading preserves original staff access and reveals real story");
+   // Controlled local placement only; actual virtual E must discover the
+   // real ledger and present the two genuine, unselected options.
+   yield return Tap(Key.E);
+   Need(g.LastShiftDiscovered&&g.staffPass&&g.LastShiftActive&&g.lastShiftPlan==0&&context&&focus==note&&ObjectiveInbox.Build(g).Any(x=>x.Kind==ObjectiveInboxKind.LastShift),"actual E reads local ledger and presents response choices without choosing");
+   Need(note.Actions(g).Contains(Expedition.LastShiftEvacuate)&&note.Actions(g).Contains(Expedition.LastShiftWard),"both actual existing responses available");
+   bool old=prefs.vi;prefs.vi=false;yield return Shot("MercyAdmissionsResponseEN");
+   prefs.vi=true;yield return Shot("MercyAdmissionsResponseVI");prefs.vi=old;
+   yield return Tap(Key.Escape);Need(!context&&mode==ScreenMode.Play,"actual close leaves choice undecided");
    Present();yield return Shot("MercyAdmissionsDiscovered");
    g.minutes=1300;Present();yield return Shot("MercyAdmissionsNight");
    var other=g.ByKey(Parcel.Police).Find(Fixture.Note);At(other);yield return null;

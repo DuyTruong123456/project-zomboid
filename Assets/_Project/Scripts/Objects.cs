@@ -14,7 +14,7 @@ namespace Greywood
         public float X=>x+state.x;
         public float Z=>z+state.z;
         public string label;
-        public string Title=>label??RegionalFacilityArchitecture.WarehouseTitle(this)??( MedicalCampusAppearance.TheatreTable(this)?"Operating table":MedicalCampusAppearance.TheatreCase(this)?"Surgical supply case":MedicalCampusAppearance.DispensingRack(this)?"Dispensing records rack":MedicalCampusAppearance.LabBench(this)?"Diagnostic lab bench":kind==Fixture.Drop?Pack.Labels[state.item]:kind switch {
+        public string Title=>label??(kind==Fixture.Note&&id==Parcel.Mercy*100+5&&house?.id==Parcel.Mercy?"Admissions ledger":null)??RegionalFacilityArchitecture.WarehouseTitle(this)??( MedicalCampusAppearance.TheatreTable(this)?"Operating table":MedicalCampusAppearance.TheatreCase(this)?"Surgical supply case":MedicalCampusAppearance.DispensingRack(this)?"Dispensing records rack":MedicalCampusAppearance.LabBench(this)?"Diagnostic lab bench":kind==Fixture.Drop?Pack.Labels[state.item]:kind switch {
             Fixture.InnerDoor=>"Room door",Fixture.Stairs=>house.above==null?"Go downstairs":"Go upstairs",Fixture.TV=>"Television",Fixture.Panel=>"Circuit breaker",Fixture.Medicine=>"Medicine cabinet",
             Fixture.Box=>"Supply crate",Fixture.Microwave=>"Microwave",Fixture.Note=>"Handwritten note",Fixture.FoodTin=>"Lunch tin",
             Fixture.Radio=>"Emergency radio",Fixture.Case=>ResidentialIdentity.TrunkName(this),Fixture.Desk=>"Writing desk",Fixture.Tools=>"Toolbox",
@@ -124,11 +124,11 @@ namespace Greywood
             if(g.EliWeatherCanListen(this))yield return Expedition.EliWeatherListen;
             if(g.TrainingNoteAvailable(this))yield return "Study training notes";
             if(g.NoaWinterCanPrepare(this))yield return Expedition.NoaWinterPrepareAction;
+            // The actual authored wall ledger should be discoverable by
+            // normal quick-use, not hidden behind generic Inspect.
+            if(g.LastShiftNote(this)&&!g.LastShiftDiscovered)yield return Expedition.LastShiftRead;
             yield return "Inspect";
-            if(g.LastShiftNote(this)){
-                if(!g.LastShiftDiscovered)yield return Expedition.LastShiftRead;
-                else if(g.LastShiftActive){yield return Expedition.LastShiftEvacuate;yield return Expedition.LastShiftWard;}
-            }
+            if(g.LastShiftNote(this)&&g.LastShiftActive){yield return Expedition.LastShiftEvacuate;yield return Expedition.LastShiftWard;}
         }
     }
     public sealed partial class Expedition
