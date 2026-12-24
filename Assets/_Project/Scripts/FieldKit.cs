@@ -242,7 +242,14 @@ namespace Greywood
             if(wheel || game.switching>0 || game.reloading>0)return;
             if(game.grab>0){if(Button(w*.5f-116,493,232,Mobile?"Break free":"Space • Break free",true))game.Push();return;}
             if(game.ReachFire()!=null && !context)return;
-            if(!context && game.TalkNear() is Resident nearby){if(Button(w/2-131,615,262,Mobile?"Talk • "+nearby.Name:"E    /    Talk to "+nearby.Name,true)){Show(ScreenMode.Camp);response=game.Recruit(nearby,"Talk");}return;}
+            if(!context && game.TalkNear() is Resident nearby)
+            {
+                if(Button(w/2-131,615,262,Mobile?"Talk • "+nearby.Name:"E    /    Talk to "+nearby.Name,true)){Show(ScreenMode.Camp);response=game.Recruit(nearby,"Talk");}
+                // Emily can stand beside the live triage threshold. Offer
+                // the existing object menu rather than hiding door actions.
+                if(choices.Exists(f=>f.id==Parcel.MercyTriageDoor)&&Button(w/2+139,615,82,Mobile?"More":"Q  +"))context=true;
+                return;
+            }
             if(focus==null || game.climb>0)return;
             var o=focus;
             if(game.searching!=null)
@@ -284,7 +291,7 @@ namespace Greywood
             if(game.RadioLureActive(o))state=Tr("Battery lure active");
             else if(o.kind==Fixture.Curtain)state=Tr(s.open?"Curtain open":"Curtain closed");
             else if(o.Passage)state=Tr(state)+"    •    "+(s.boarded?s.barricadeIntegrity:s.condition)+"% integrity";
-            else if(game.LastShiftNote(o)&&game.LastShiftDiscovered)state=Tr(game.LastShiftLabel);
+            else if(game.LastShiftNote(o)&&game.LastShiftDiscovered)state=Tr(game.LastShiftActive&&game.lastShiftPlan==0?"Choose response":game.LastShiftLabel);
             else if(o.house!=null)state=Tr(state)+"    •    "+Tr(o.house.Power?"Powered":"No mains");
             if(o.Container && s.open && s.searched || o.kind==Fixture.Table && s.stock>0)
             {
@@ -299,6 +306,18 @@ namespace Greywood
                 Text(x+16,y+130,335,game.BathWaterInspect(o),13,BathWater.Remaining(o)>0?Green:Gold,20);
             else if(game.ScheduledUtility(o)&&o.kind==Fixture.Panel)
                 Text(x+16,y+130,335,Tr(game.LocalMainsStatus(o))+" "+Tr("Day")+" "+game.LocalMainsNextDay(o)+" "+game.LocalMainsNextTime(o),13,o.house.MainsAvailable?Green:Gold,20);
+            // Two equal, explicitly described responses, not an arbitrary
+            // gold generic Inspect button. The original inspect remains
+            // available separately and neither plan is selected for the player.
+            if(game.LastShiftNote(o)&&game.LastShiftActive)
+            {
+                if(Button(x+14,y+151,330,Tr(Expedition.LastShiftEvacuate),false,44,16))ActOn(o,Expedition.LastShiftEvacuate);
+                Text(x+20,y+197,320,Tr("Help Emily and leave by a real exit."),14,Ivory,38);
+                if(Button(x+14,y+242,330,Tr(Expedition.LastShiftWard),false,44,16))ActOn(o,Expedition.LastShiftWard);
+                Text(x+20,y+288,320,Tr("Restore the pharmacy and staff the ward."),14,Ivory,38);
+                if(Button(x+14,y+330,330,Tr("Inspect"),false,34,15))ActOn(o,"Inspect");
+                return;
+            }
             int j=0;
             if(placeSlot>=0)
             {

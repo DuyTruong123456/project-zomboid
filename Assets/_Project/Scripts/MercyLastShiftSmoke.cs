@@ -263,8 +263,15 @@ namespace Greywood {
    // Independent safe geometry control reopens the door, and the original
    // actual keyboard crossing uses its preexisting passage.
    g.enemies.Clear();At(door.Z+1.25f);yield return null;
+   // Emily is actually in conversational range from this side; explicitly
+   // choose the nearby door context so E does not start an NPC conversation.
+   Need(g.TalkNear()?.id==2,"real Emily nearby from rear side of divider");
+   Need(prop.model.position.y>-.10f,"closed divider remains visibly above the floor from rear side");
+   if(!context)yield return Tap(Key.Q);
    for(int i=0;i<choices.Count+1&&focus!=door;i++)yield return Tap(Key.Q);
-   Need(focus==door,"actual reopening context");yield return Tap(Key.E);Need(door.state.open&&!door.Solid,"actual ordinary opening restores passage");
+   Need(context&&focus==door,"actual reopening context even beside Emily");
+   yield return Shot("MercyTriageDoorRearContext");
+   yield return Tap(Key.E);Need(door.state.open&&!door.Solid,"actual ordinary opening restores passage");
    State(Key.A,Key.S);float deadline=Time.realtimeSinceStartup+13;
    while(g.Z>=door.Z-.45f&&Time.realtimeSinceStartup<deadline)yield return null;
    State();yield return null;Need(g.Z<door.Z-.45f,"actual keyboard fully crosses reopened divider");

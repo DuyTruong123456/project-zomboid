@@ -642,7 +642,10 @@ namespace Greywood
                 float width=triage?1.25f:1;
                 if(triage)m.localScale=new Vector3(width,1,1);
                 float pivot=.9f*width;pos+=Vector3.left*pivot+hinge*Vector3.right*pivot;q=hinge;
-                if(o.house.Contains(game.X,game.Z) && game.Z>o.Z && game.Z<o.Z+2.8f)pos.y-=1.75f;
+                // The new divider must visibly communicate that it blocks
+                // the rear room; the standard below-floor cutaway made it
+                // look like an empty threshold from Emily's side.
+                if(!triage&&o.house.Contains(game.X,game.Z) && game.Z>o.Z && game.Z<o.Z+2.8f)pos.y-=1.75f;
             }
             if(p.gate)
             {

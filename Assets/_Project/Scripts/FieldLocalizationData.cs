@@ -24,6 +24,8 @@ namespace Greywood
             ["Triage divider door"]="Cửa ngăn khu phân loại",
             ["Read admissions ledger"]="Đọc sổ tiếp nhận",
             ["Choose response"]="Chọn phương án",
+            ["Help Emily and leave by a real exit."]="Giúp Emily rồi rời viện bằng lối thoát có thật.",
+            ["Restore the pharmacy and staff the ward."]="Phục hồi kho thuốc và bố trí người tại khoa.",
             ["Plan quiet evacuation"]="Lên kế hoạch sơ tán yên lặng",
             ["Plan local ward recovery"]="Lên kế hoạch phục hồi khoa",
             ["Manual pharmacy release"]="Mở tủ thuốc bằng tay",
