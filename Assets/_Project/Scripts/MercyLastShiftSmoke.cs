@@ -221,6 +221,57 @@ namespace Greywood {
    Debug.Log("Mercy admissions art smoke PASS: exact original note, natural local discovery, unchanged other journal, day/night and streamed persistent history");
    inRun=false;RequestOrderlyExit();
   }
+  IEnumerator MercyTriageDoorSmoke()
+  {
+   Application.runInBackground=true;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;smoke=true;
+   string output=Path.Combine(Application.temporaryCachePath,"FieldSmoke");Directory.CreateDirectory(output);Debug.Log("Field captures "+output);
+   var kb=InputSystem.AddDevice<Keyboard>();smokeKeyboard=kb;InputSystem.QueueStateEvent(kb,new KeyboardState());yield return null;yield return null;
+   void Need(bool ok,string what){if(ok)return;Debug.LogError("Mercy triage door smoke failed: "+what);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(what);}
+   void State(params Key[] a){kb.MakeCurrent();InputSystem.QueueStateEvent(kb,new KeyboardState(a));}
+   IEnumerator Tap(Key k){State();yield return null;State(k);yield return null;State();yield return null;}
+   IEnumerator Shot(string n){yield return new WaitForSecondsRealtime(.25f);yield return new WaitForEndOfFrame();var tex=ScreenCapture.CaptureScreenshotAsTexture();File.WriteAllBytes(Path.Combine(output,n+".png"),tex.EncodeToPNG());Destroy(tex);Debug.Log("Field check "+n+" "+mode+" "+game.Drawn);}
+   var g=new Expedition{scares=false,silence=999,minutes=740};g.enemies.Clear();
+   var h=g.ByKey(Parcel.Mercy);var door=h.items.Single(x=>x.id==Parcel.MercyTriageDoor);
+   Enter(g);
+   void At(float z){g.level=0;g.X=g.CameraX=door.X;g.Z=g.CameraZ=z;g.Plant();g.Refresh(true);g.Travel(0);zoom=5.5f;Present();}
+   At(door.Z-1.25f);yield return null;
+   var prop=chunks[h.id].props.Find(p=>p.o==door);
+   Need(door.state.open&&!door.Solid&&prop!=null&&prop.model.name.StartsWith("MedicalDoor.")&&g.Clear(door.X,door.Z-1.25f,door.X,door.Z+1.25f,movement:true),"original divider gap remains open by default, actual fitted frame");
+   yield return Shot("MercyTriageDoorOpen");
+   for(int i=0;i<choices.Count+1&&focus!=door;i++)yield return Tap(Key.Q);
+   Need(focus==door,"actual divider door context");
+   yield return Tap(Key.E);Need(door.Solid&&!door.state.open&&!g.Clear(door.X,door.Z-1.25f,door.X,door.Z+1.25f,movement:true),"ordinary E actually blocks existing corridor");
+   yield return Shot("MercyTriageDoorClosed");
+   // Isolated controlled pressure fixture: actual AI and door damage run,
+   // not an invented natural continuous encounter or direct condition write.
+   At(door.Z+1.3f);
+   var pursuer=new Infected(15976,door.X,door.Z-1.15f){intent=Intent.Hunt,tx=g.X,tz=g.Z,memory=10};
+   g.enemies.Add(pursuer);g.Refresh(true);Present();
+   int before=door.state.condition;float end=Time.realtimeSinceStartup+14;
+   while(door.state.condition==before&&g.health>0&&Time.realtimeSinceStartup<end)yield return null;
+   Need(door.state.condition<before&&door.Solid&&pursuer.z<door.Z,"real infected attack damages closed divider from other side");
+   yield return Shot("MercyTriageDoorSiege");
+   // Exact closed state is saved/reloaded separately; do not write user saves.
+   string file=Path.Combine(output,"triage-door-disposable.json");
+   try{
+    var older=new Expedition();Need(SaveSlots.Write(file,older),"untouched open-default disposable save");
+    var original=SaveSlots.Read(file);
+    Need(original!=null&&original.mercyTriageDoorVersion==0&&original.ByKey(h.id).items.Single(x=>x.id==Parcel.MercyTriageDoor).state.open,"untouched/legacy shape keeps freely open corridor");
+    Need(SaveSlots.Write(file,g),"disposable closed door save");var copy=SaveSlots.Read(file);
+    Need(copy!=null&&copy.ByKey(h.id).items.Single(x=>x.id==Parcel.MercyTriageDoor).Solid&&copy.ByKey(h.id).items.Single(x=>x.id==Parcel.MercyTriageDoor).state.condition==door.state.condition&&!copy.changes.Any(x=>x.id==Parcel.MercyTriageDoor),"actual damaged closed state persists in optional field, old changes list remains compatible");
+   }finally{if(File.Exists(file))File.Delete(file);}
+   // Independent safe geometry control reopens the door, and the original
+   // actual keyboard crossing uses its preexisting passage.
+   g.enemies.Clear();At(door.Z+1.25f);yield return null;
+   for(int i=0;i<choices.Count+1&&focus!=door;i++)yield return Tap(Key.Q);
+   Need(focus==door,"actual reopening context");yield return Tap(Key.E);Need(door.state.open&&!door.Solid,"actual ordinary opening restores passage");
+   State(Key.A,Key.S);float deadline=Time.realtimeSinceStartup+13;
+   while(g.Z>=door.Z-.45f&&Time.realtimeSinceStartup<deadline)yield return null;
+   State();yield return null;Need(g.Z<door.Z-.45f,"actual keyboard fully crosses reopened divider");
+   yield return Shot("MercyTriageDoorReopened");
+   Debug.Log("Mercy triage door smoke PASS: original open geometry, actual E closure and sight/movement, real infected siege, saved damage and original keyboard crossing");
+   inRun=false;RequestOrderlyExit();
+  }
   IEnumerator MercyReserveSmoke()
   {
    Application.runInBackground=true;InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;smoke=true;

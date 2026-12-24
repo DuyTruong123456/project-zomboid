@@ -21,6 +21,7 @@ namespace Greywood
             ["Mercy: Last Shift"]="Mercy: Ca trực cuối",
             ["Read the last shift ledger"]="Đọc sổ ca trực cuối",
             ["Admissions ledger"]="Sổ tiếp nhận",
+            ["Triage divider door"]="Cửa ngăn khu phân loại",
             ["Read admissions ledger"]="Đọc sổ tiếp nhận",
             ["Choose response"]="Chọn phương án",
             ["Plan quiet evacuation"]="Lên kế hoạch sơ tán yên lặng",

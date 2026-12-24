@@ -16,6 +16,7 @@ namespace Greywood
             if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyWardArtSmoke")){yield return MercyWardArtSmoke();yield break;}
             if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyEntryArtSmoke")){yield return MercyEntryArtSmoke();yield break;}
             if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyAdmissionsArtSmoke")){yield return MercyAdmissionsArtSmoke();yield break;}
+            if(System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-mercyTriageDoorSmoke")){yield return MercyTriageDoorSmoke();yield break;}
             bool cookingPracticeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-cookingPracticeSmoke");
             bool morganRefugeSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-morganRefugeSmoke");
             bool originFabricDetailSmoke=System.Array.Exists(System.Environment.GetCommandLineArgs(),v=>v=="-originFabricDetailSmoke");

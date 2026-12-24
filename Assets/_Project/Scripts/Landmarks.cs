@@ -3,7 +3,7 @@ namespace Greywood
 {
     public sealed partial class Parcel
     {
-        public const int Mercy=49,WardFloor=449,Market=31;
+        public const int Mercy=49,WardFloor=449,Market=31,MercyTriageDoor=Mercy*100+96;
         Fitting Install(Fixture kind,float a,float b,int yaw=0,Item loot=Item.Food,int count=0,float height=0)
         {
             int key=id*100+items.Count+1;
@@ -23,6 +23,11 @@ namespace Greywood
                 Install(Fixture.Stairs,3.5f,1.06f-d);
                 Install(Fixture.Lamp,-2.6f,-.83f);
                 Install(Fixture.Chair,-1.64f,-1.21f,180);
+                // Fit an actual closable clinical door into the existing
+                // ground divider opening. Open initially, including old
+                // saves with no change for this new stable ID.
+                items.Add(new Fitting{id=MercyTriageDoor,kind=Fixture.InnerDoor,house=this,x=x,z=Divider,
+                    label="Triage divider door",state=new Change{id=MercyTriageDoor,open=true}});
                 above=new Parcel{id=WardFloor,name="Mercy • ICU and pharmacy",zone=zone,x=x,z=z,w=w,d=d,plan=Plan.Ward,below=this,
                     clue="The cold room tripped. Reconnect the breaker on the west wall. Staff passes are at reception."};
                 above.FitLandmark();

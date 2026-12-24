@@ -437,7 +437,15 @@ namespace Greywood
             }
             if(h.id%3==1&&!AirportAppearance.Airfield(h))Add("street_lamp_01",h.x+2.87f,h.z-h.d-1.31f,-.086f);
             if(h.zone==2)Add("old_military_crate",h.x-2.15f,h.z-h.d-1,-.08f);
-            foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage)) c.props.Add(MakeProp(o));
+            foreach(var o in h.items) if(o.kind!=Fixture.Stairs && (detailed || o.Passage))
+            {
+                c.props.Add(MakeProp(o));
+                if(o.id==Parcel.MercyTriageDoor&&h.id==Parcel.Mercy)
+                {
+                    var jamb=Add("MedicalJamb",o.X,o.Z,.05f);
+                    jamb.localScale=new Vector3(1.25f,1,1);c.indoor.Add(jamb);
+                }
+            }
             foreach(var prop in c.props)
                 if(MedicalCampusAppearance.LabBench(prop.o))
                     foreach(var renderer in prop.model.GetComponentsInChildren<Renderer>(true))
@@ -630,7 +638,10 @@ namespace Greywood
             if(p.alderPaper){m.gameObject.SetActive(false);p.alderPaper.gameObject.SetActive(!s.removed);p.alderPaper.SetPositionAndRotation(pos+Vector3.back*.075f,Quaternion.identity);}
             if(f is Fixture.Door or Fixture.InnerDoor)
             {
-                pos+=Vector3.left*.9f+hinge*Vector3.right*.9f;q=hinge;
+                bool triage=o.id==Parcel.MercyTriageDoor&&o.house.id==Parcel.Mercy;
+                float width=triage?1.25f:1;
+                if(triage)m.localScale=new Vector3(width,1,1);
+                float pivot=.9f*width;pos+=Vector3.left*pivot+hinge*Vector3.right*pivot;q=hinge;
                 if(o.house.Contains(game.X,game.Z) && game.Z>o.Z && game.Z<o.Z+2.8f)pos.y-=1.75f;
             }
             if(p.gate)

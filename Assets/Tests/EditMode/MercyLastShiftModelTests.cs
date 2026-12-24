@@ -3,6 +3,7 @@ using Greywood;
 using NUnit.Framework;
 public class MercyLastShiftModelTests
 {
+ [Test] public void GroundTriageDividerKeepsOriginalOpenRouteAndCanBeClosed(){MercyLastShiftChecks.TriageDivider();}
  [Test] public void TimedManualAccessRequiresActualSuppliesAndLeavesAlarmArmed(){MercyLastShiftChecks.Manual();}
  [Test] public void ExistingPoweredReleaseStillWorksAndRecordsAlternative(){MercyLastShiftChecks.Powered();}
  [Test] public void RealEvacuationOutcomeKeepsOrAtomicallyReservesKit(){MercyLastShiftChecks.Evacuated(false);MercyLastShiftChecks.Evacuated(true);}

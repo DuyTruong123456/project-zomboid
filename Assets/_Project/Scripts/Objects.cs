@@ -29,6 +29,7 @@ namespace Greywood
             {
                 float w=kind switch {Fixture.Door or Fixture.InnerDoor=>2,Fixture.Window=>1.56f,Fixture.Sofa or Fixture.Bed=>2.1f,Fixture.Table=>1.16f,Fixture.Workbench or Fixture.Bath=>1.78f,Fixture.Chair=>.52f,_=>.88f};
                 float d=Passage?.16f:kind is Fixture.Bed or Fixture.Sofa?.93f:.65f;
+                if(id==Parcel.MercyTriageDoor&&kind==Fixture.InnerDoor&&house?.id==Parcel.Mercy)w=2.60f;
                 // One genuine full-length surgery table replaces the small
                 // generic table; retain its ID, stock, interactions and place.
                 if(MedicalCampusAppearance.TheatreTable(this)){w=2f;d=.70f;}
@@ -134,6 +135,11 @@ namespace Greywood
     public sealed partial class Expedition
     {
         public List<Change> changes=new List<Change>();
+        // Append-only optional save field, not a new ID in the legacy
+        // changes list. The previous signed release ignores these two
+        // fields and retains its original open corridor on a rollback.
+        public int mercyTriageDoorVersion;
+        public Change mercyTriageDoorState;
         public List<Mark> marks=new List<Mark>();
         public List<int> visited=new List<int>{0};
         public List<int> explored=new List<int>{4};
@@ -192,7 +198,7 @@ namespace Greywood
                 if(obj.Passage&&c.broken)c.condition=0;
                 obj.state=c;
             }
-            if(climb<0 || climb>1)return false;
+            if(!RestoreMercyTriageDoor()||climb<0 || climb>1)return false;
             if(!RestoreStairWalk() || !RestoreAgentStairs() || !RestorePassengerRides())return false;
             RestoreHiker();RestoreWaterGrid();RestoreRidgeRawReserve();RestoreMercyClinic();RestoreGuardWatch();if(!RestoreCouriers())return false;
             ApplyLegacySites();
@@ -221,9 +227,25 @@ namespace Greywood
                 }
             }
         }
+        bool RestoreMercyTriageDoor()
+        {
+            var door=ByKey(Parcel.Mercy)?.items.Find(o=>o.id==Parcel.MercyTriageDoor);
+            if(door==null||changes.Exists(c=>c.id==Parcel.MercyTriageDoor))return false;
+            if(mercyTriageDoorVersion==0){mercyTriageDoorState=null;return true;}
+            var s=mercyTriageDoorState;
+            if(mercyTriageDoorVersion!=1||s==null||s.id!=door.id||s.condition<0||s.condition>100||
+               s.barricadeIntegrity<0||s.barricadeIntegrity>100||s.stock!=0||s.item!=0||s.removed||s.x!=0||s.z!=0)return false;
+            if(s.boarded&&s.barricadeIntegrity==0)s.barricadeIntegrity=100;
+            if(s.broken)s.condition=0;
+            door.state=s;return true;
+        }
         void Changed(Fitting o)
         {
-            if(!changes.Contains(o.state)) changes.Add(o.state);
+            if(o.id==Parcel.MercyTriageDoor&&o.house?.id==Parcel.Mercy)
+            {
+                mercyTriageDoorVersion=1;mercyTriageDoorState=o.state;
+            }
+            else if(!changes.Contains(o.state)) changes.Add(o.state);
             revision++;
         }
         [NonSerialized] public readonly List<Parcel> nearby=new List<Parcel>();

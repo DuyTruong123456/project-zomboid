@@ -23,6 +23,17 @@ namespace Greywood
     Need(g.TrackLastShift()&&ObjectiveInbox.Build(g).Any(q=>q.Kind==ObjectiveInboxKind.LastShift&&q.Tracked&&q.Selection==g.LastShiftRow),"separate journal objective tracking");
     return g;
   }
+  public static void TriageDivider()
+  {
+    var g=New();g.enemies.Clear();var h=g.ByKey(Parcel.Mercy);var d=h.items.Single(x=>x.id==Parcel.MercyTriageDoor);
+    Need(d.kind==Fixture.InnerDoor&&d.state.open&&!d.Solid&&d.id==4996,"legacy/default existing divider stays freely traversable");
+    At(g,d.X,d.Z-1.20f);Need(g.Clear(d.X,d.Z-1.20f,d.X,d.Z+1.20f,movement:true),"open divider physical route");
+    g.Act(d,"Close");Need(d.Solid&&!g.Clear(d.X,d.Z-1.20f,d.X,d.Z+1.20f,movement:true),"real ordinary closure blocks existing opening");
+    Need(!h.Sight(d.X,d.Z-1.20f,d.X,d.Z+1.20f),"actual divider interrupts line of sight");
+    Need(g.mercyTriageDoorVersion==1&&g.mercyTriageDoorState==d.state&&!g.changes.Exists(x=>x.id==d.id),"new field preserves old changes list for rollback");
+    g.Act(d,"Open");Need(d.state.open&&!d.Solid&&g.Clear(d.X,d.Z-1.20f,d.X,d.Z+1.20f,movement:true),"ordinary reopening preserves original route");
+    Need(g.ByKey(Parcel.WardFloor).Find(Fixture.InnerDoor).id!=d.id,"original upper ward door unchanged");
+  }
   public static void Manual()
   {
     var g=Discover(1);var ward=g.ByKey(Parcel.WardFloor);var med=ward.Find(Fixture.Medicine);int stock=med.state.stock;
@@ -163,6 +174,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){TriageDivider();Manual();Powered();Evacuated(false);Evacuated(true);Ward();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }
