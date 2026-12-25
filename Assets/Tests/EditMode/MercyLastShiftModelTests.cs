@@ -35,6 +35,22 @@ public class MercyLastShiftModelTests
   Assert.AreEqual("Kho thuốc: chưa ghi",FieldLocalization.Translate("Release: unrecorded",true));
   Assert.AreEqual("Về nhiệm vụ",FieldLocalization.Translate("Return to mission",true));
  }
+ [Test] public void HeldDestinationChangeIsLocalAtomicAndRemainsPaused()
+ {
+  var g=MercyLastShiftChecks.HeldMercyDestinationChange();
+  Assert.AreEqual("Giữ giường nơi đã chọn",FieldLocalization.Translate("Reserve selected shelter",true));
+  Assert.AreEqual("Đã giữ giường mới; Emily vẫn đang chờ",FieldLocalization.Translate("New shelter reserved; Emily is still waiting",true));
+  var p=g.camp.people[2];StringAssert.StartsWith("Emily will wait",g.Recruit(p,"Scout ahead"));
+  Assert.AreEqual("New shelter reserved; Emily is still waiting",g.ChangeHeldMercyDestination(p,Parcel.Mercy));
+  string f=Path.GetTempFileName();
+  try{
+   Assert.True(SaveSlots.Write(f,g));var restored=SaveSlots.Read(f);Assert.NotNull(restored);
+   var q=restored.camp.people[2];Assert.True(q.EscortScouting);Assert.False(q.Following);
+   Assert.AreEqual(Parcel.Mercy,q.homeId);Assert.AreEqual(0,restored.BedsUsed(restored.camp,true));
+   Assert.AreEqual(1,restored.BedsUsed(restored.Base(Parcel.Mercy),true));Assert.AreEqual(0,restored.lastShiftOutcome);
+   Assert.AreEqual("Return to Emily after scouting",restored.LastShiftTrackedObjective);
+  }finally{File.Delete(f);}
+ }
  [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
  [Test] public void ScoutPauseKeepsActorAndReservationAndResumesAfterSave()
  {

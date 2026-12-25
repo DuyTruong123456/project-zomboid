@@ -90,6 +90,31 @@ namespace Greywood
             p.homeId=b.id;p.escort=true;if(p.id==2){EndCivilianCover(p);p.order=Order.Follow;p.delayed=0;}
             return MercyLocalAdmissions(p)?"Escort to Mercy admissions":"Escort to "+b.Name+" entrance";
         }
+        // A deliberate change of reserved shelter while Emily stays held.
+        // Validate every condition before changing the single existing homeId.
+        // Do not resume the escort, end cover, grant a second bed or edit the
+        // historical plan. Arrival remains the normal real local gate action.
+        public string HeldMercyDestinationBlocker(Resident p,int destination)
+        {
+            if(p==null||p.joined||p!=LastShiftEmily||!LastShiftActive||!p.EscortScouting||!p.aided||!p.talked)
+                return "Only change shelter while Emily is waiting";
+            if(p.hp<=0||health<=0||level!=p.level||Range(p.x,p.z)>2.6f||!Clear(X,Z,p.x,p.z)||
+                p.stair.Active||p.ride.Active||WalkingStairs||driver!=0||boarding!=0||climb>0)
+                return "Walk up to this survivor";
+            if(Combat)return "Lose your pursuers first";
+            var b=Base(destination);
+            if(EscortVacancies(p,b)==0)return "Claim the house or add a bunk";
+            if(p.homeId==b.id)return "Reserved shelter unchanged";
+            return "";
+        }
+        public string ChangeHeldMercyDestination(Resident p,int destination)
+        {
+            string blocked=HeldMercyDestinationBlocker(p,destination);
+            if(blocked.Length>0)return blocked;
+            p.homeId=destination;
+            LogEntry("Mercy: shelter reservation changed");
+            return "New shelter reserved; Emily is still waiting";
+        }
         void FinishEscortArrival(Resident p,Settlement home,string checkIn)
         {
             p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;p.activity=null;

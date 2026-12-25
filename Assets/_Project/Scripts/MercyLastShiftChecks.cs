@@ -445,6 +445,35 @@ namespace Greywood
     Need(p.joined&&p.homeId==b.id&&g.BedsUsed(b,true)==1,"actual chosen gate settles exactly once");
     Need(g.lastShiftPlan==1&&g.LastShiftShowPreparation&&!g.LastShiftCanFile&&g.LastShiftObjective!="Escort Emily to a safe claimed settlement"&&g.LastShiftInboxStatus=="Ward resident settled","actual Mercy arrival switches guidance to genuine ward requirements, never edits initial plan or files early");
   }
+  public static Expedition HeldMercyDestinationChange()
+  {
+    var g=Discover(2);g.camp.claimed=true;var h=g.ByKey(Parcel.Mercy);
+    At(g,h.x,h.z);g.Establish();var ward=g.Base(Parcel.Mercy);Need(ward!=null,"actual claimed Mercy");
+    var p=g.camp.people[2];At(g,p.x,p.z-.65f);
+    int stock=g.bag.Count(Item.Bandage);g.Recruit(p,"Talk");Need(g.Recruit(p,"Help")=="Ready to travel","paid aid");
+    Need(g.RecruitTo(p,ward.id)=="Escort to Mercy admissions","first bed at Mercy");
+    Need(g.ChangeHeldMercyDestination(p,0)=="Only change shelter while Emily is waiting","cannot change while following");
+    Need(g.Recruit(p,"Scout ahead").StartsWith("Emily will wait")&&p.EscortScouting,"explicit local hold");
+    int campBed=g.BedsUsed(g.camp,true),wardBed=g.BedsUsed(ward,true);
+    float px=p.x,pz=p.z,hp=p.hp;
+    At(g,80,80);
+    Need(g.ChangeHeldMercyDestination(p,0)=="Walk up to this survivor"&&p.homeId==ward.id,"remote change refused, bed retained");
+    At(g,p.x,p.z-.65f);
+    Need(g.ChangeHeldMercyDestination(p,99999)=="Claim the house or add a bunk"&&g.BedsUsed(ward,true)==wardBed,"unknown shelter no lost bed");
+    var a=g.camp.people[0];var b=g.camp.people[1];a.joined=b.joined=true;a.homeId=b.homeId=0;
+    Need(g.EscortVacancies(p,g.camp)==0&&g.ChangeHeldMercyDestination(p,0)=="Claim the house or add a bunk"&&p.homeId==ward.id&&g.BedsUsed(ward,true)==wardBed,"full alternative preserves old reservation");
+    a.joined=b.joined=false;
+    Need(g.TrackMercyResupply()&&g.MercyResupplyActive,"real home tracking selected while held");
+    Need(g.ChangeHeldMercyDestination(p,0)=="New shelter reserved; Emily is still waiting"&&
+      p.homeId==0&&p.EscortScouting&&!p.Following&&g.BedsUsed(ward,true)==wardBed-1&&g.BedsUsed(g.camp,true)==campBed+1,"one atomic local change, no follow");
+    Need(g.ChangeHeldMercyDestination(p,0)=="Reserved shelter unchanged"&&g.BedsUsed(g.camp,true)==campBed+1,"same choice idempotent");
+    Need(p.x==px&&p.z==pz&&p.hp==hp&&g.bag.Count(Item.Bandage)==stock-1&&g.lastShiftPlan==2&&g.lastShiftOutcome==0,"no movement/healing/payment or false outcome");
+    Need(g.MercyResupplyActive&&g.LastShiftDestination(out float sx,out float sz)&&Math.Abs(sx-g.camp.GateX)<.01f&&Math.Abs(sz-g.camp.GateZ)<.01f,"changing reservation preserves explicit home tracking");
+    Need(g.TrackLastShift()&&!g.MercyResupplyActive,"player chooses return to patient");
+    Need(g.LastShiftDestination(out float x,out float z)&&Math.Abs(x-p.x)<.01f&&Math.Abs(z-p.z)<.01f,"held objective still actual patient");
+    Need(g.RecruitTo(p,0).StartsWith("Escort to")&&p.Following&&!p.EscortScouting&&g.LastShiftDestination(out x,out z)&&
+      Math.Abs(x-g.camp.GateX)<.01f&&Math.Abs(z-g.camp.GateZ)<.01f,"real resumed destination only after player command");return g;
+  }
   public static void WardPlanActuallyEvacuates()
   {
     var g=Discover(2);g.camp.claimed=true;var p=g.camp.people[2];
@@ -570,6 +599,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();LocalAdmissions();RearWardIntake();EscortFieldCare();ScoutEscort();ScoutCover();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();LocalAdmissions();RearWardIntake();EscortFieldCare();ScoutEscort();ScoutCover();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();HeldMercyDestinationChange();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

@@ -218,6 +218,26 @@ namespace Greywood {
    response=chosen.Recruit(evacuee,"Scout ahead");
    Need(evacuee.EscortScouting&&evacuee.Active&&!evacuee.Following&&chosen.BedsUsed(chosen.camp,true)==1,"actual local scout handler preserves real bed and vulnerability");
    prefs.vi=false;yield return Shot("MercyScoutPausedEN");prefs.vi=true;yield return Shot("MercyScoutPausedVI");
+   // Preview only; no transfer until explicit local model action.
+   Need(chosen.HeldMercyDestinationBlocker(evacuee,0)=="Reserved shelter unchanged","current reservation is visibly non-actionable");
+   prefs.vi=false;yield return Shot("MercyHeldShelterCurrentEN");prefs.vi=true;yield return Shot("MercyHeldShelterCurrentVI");
+   escortDestinationPreview=Parcel.Mercy;
+   var capA=chosen.camp.people[0];var capB=chosen.camp.people[1];bool capAJoined=capA.joined,capBJoined=capB.joined;int capAHome=capA.homeId,capBHome=capB.homeId;
+   capA.joined=capB.joined=true;capA.homeId=capB.homeId=Parcel.Mercy;
+   Need(chosen.HeldMercyDestinationBlocker(evacuee,Parcel.Mercy)=="Claim the house or add a bunk","full alternative is visibly non-actionable");
+   prefs.vi=false;yield return Shot("MercyHeldShelterFullEN");prefs.vi=true;yield return Shot("MercyHeldShelterFullVI");
+   capA.joined=capAJoined;capB.joined=capBJoined;capA.homeId=capAHome;capB.homeId=capBHome;
+   Need(chosen.HeldMercyDestinationBlocker(evacuee,Parcel.Mercy)=="","available local alternative action");
+   prefs.vi=false;yield return Shot("MercyHeldShelterPreviewEN");prefs.vi=true;yield return Shot("MercyHeldShelterPreviewVI");
+   Need(evacuee.homeId==0&&chosen.BedsUsed(chosen.camp,true)==1&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==0,
+        "held alternative preview does not transfer actual bed");
+   response=chosen.ChangeHeldMercyDestination(evacuee,Parcel.Mercy);
+   Need(response=="New shelter reserved; Emily is still waiting"&&evacuee.EscortScouting&&!evacuee.Following&&
+        chosen.BedsUsed(chosen.camp,true)==0&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==1&&chosen.lastShiftOutcome==0,"held destination transfer is one real reservation");
+   yield return Shot("MercyHeldShelterChangedVI");prefs.vi=false;yield return Shot("MercyHeldShelterChangedEN");prefs.vi=true;
+   escortDestinationPreview=0;Need(chosen.ChangeHeldMercyDestination(evacuee,0)=="New shelter reserved; Emily is still waiting"&&
+        chosen.BedsUsed(chosen.camp,true)==1&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==0,"explicit return to original destination");
+
    Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=chosen.LastShiftRow;yield return null;
    Need(chosen.LastShiftObjective=="Return to Emily after scouting"&&chosen.LastShiftDestination(out float sx,out float sz)&&System.Math.Abs(sx-evacuee.x)<.01f&&System.Math.Abs(sz-evacuee.z)<.01f,"real held survivor tracking");
    prefs.vi=false;yield return Shot("MercyScoutJournalEN");yield return Shot("MercyResupplyOfferedEN");

@@ -471,7 +471,35 @@ namespace Greywood
                         if(p.EscortScouting)
                         {
                             if(Button(x,540,318,"Resume escort",false,42,16))response=game.RecruitTo(p,p.homeId);
-                            Text(x,589,648,game.MercyLocalAdmissions(p)?"Return when admissions is clear. Emily can still be injured.":"Return when the exit is clear. Emily can still be injured.",16,Gold,58);
+                            var reserved=game.Base(p.homeId);
+                            int shelterCount=game.outposts.Count+1;
+                            if(shelterCount>1)
+                            {
+                                var preview=game.Base(escortDestinationPreview)??reserved??game.camp;
+                                int shelterIndex=preview==game.camp?0:game.outposts.IndexOf(preview)+1;
+                                int free=game.EscortVacancies(p,preview);
+                                // Button's primary flag is styling, not a disabled state.
+                                // A full candidate is not actionable; keep the current bed reserved.
+                                string blocked=game.HeldMercyDestinationBlocker(p,preview.id);
+                                if(blocked.Length>0)
+                                    Text(x+335,540,326,blocked,15,preview.id==p.homeId&&blocked=="Reserved shelter unchanged"?Green:Red,42,TextAnchor.MiddleCenter);
+                                else if(Button(x+335,540,326,"Reserve selected shelter",true,42,15))
+                                    response=game.ChangeHeldMercyDestination(p,preview.id);
+                                if(Button(x,588,110,"<",false,34,17))
+                                {
+                                    int i=(shelterIndex+shelterCount-1)%shelterCount;
+                                    escortDestinationPreview=i==0?game.camp.id:game.outposts[i-1].id;
+                                }
+                                Text(x+120,588,408,Tr(preview.Name)+" • "+Tr("Spare beds")+": "+free,15,free>0?Green:Red,34,TextAnchor.MiddleCenter,localize:false);
+                                if(Button(x+538,588,110,">",false,34,17))
+                                {
+                                    int i=(shelterIndex+1)%shelterCount;
+                                    escortDestinationPreview=i==0?game.camp.id:game.outposts[i-1].id;
+                                }
+                                Text(x,626,648,Tr("Reserved shelter")+": "+Tr(game.Base(p.homeId)?.Name??"Unavailable"),15,Green,22,localize:false);
+                                Text(x,651,648,"Changing shelter does not make the route safe.",14,Gold,33);
+                            }
+                            else Text(x,589,648,game.MercyLocalAdmissions(p)?"Return when admissions is clear. Emily can still be injured.":"Return when the exit is clear. Emily can still be injured.",16,Gold,58);
                         }
                         else
                         {
