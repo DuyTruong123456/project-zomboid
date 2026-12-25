@@ -488,6 +488,25 @@ namespace Greywood {
     Need(restoredLamp.state.removed&&restoredLamp.state.spent&&!restoredLampRun.MercyLampSalvageOffered(restoredLamp)&&
       restoredLampRun.bag.Count(Item.Parts)==beforeLamp+1,"persisted loss and finite scrap, no repeat after actual reload");
    }finally{if(File.Exists(lampSave))File.Delete(lampSave);}
+   // Real local seat versus carried plank; no new stock or duplicate reward.
+   var chairRun=MercyLastShiftChecks.MercyChairTradeoffFixture();
+   var chair=chairRun.ByKey(Parcel.Mercy).Find(Fixture.Chair);int chairWood=chairRun.bag.Count(Item.Wood);
+   Enter(chairRun);zoom=5.5f;yield return null;
+   if(!context)yield return Tap(Key.Q);
+   for(int i=0;i<choices.Count+1&&focus!=chair;i++)yield return Tap(Key.Q);
+   Need(focus==chair&&context&&chair.Actions(chairRun).Contains("Rest")&&chair.Actions(chairRun).Contains("Dismantle"),"actual local chair context and rest retained");
+   prefs.vi=false;yield return Shot("MercyChairTradeoffEN");prefs.vi=true;yield return Shot("MercyChairTradeoffVI");
+   int packLimit=chairRun.bag.limit;chairRun.bag.limit=chairRun.bag.Load;
+   ActOn(chair,"Dismantle");yield return null;Need(!chair.state.removed&&chairRun.bag.Count(Item.Wood)==chairWood,"actual full pack preserves seat");
+   chairRun.bag.limit=packLimit;ActOn(chair,"Dismantle");yield return null;
+   Need(chair.state.removed&&chairRun.bag.Count(Item.Wood)==chairWood+1,"one existing plank and lost real chair");
+   context=false;yield return Shot("MercyChairAfterDismantleVI");
+   string chairSave=Path.Combine(output,"mercy-chair-disposable.json");
+   try{
+    Need(SaveSlots.Write(chairSave,chairRun),"actual disposable chair save");
+    var restored=SaveSlots.Read(chairSave);
+    Need(restored!=null&&restored.ByKey(Parcel.Mercy).Find(Fixture.Chair).state.removed&&restored.bag.Count(Item.Wood)==chairWood+1,"real destroyed seat and finite plank persisted");
+   }finally{if(File.Exists(chairSave))File.Delete(chairSave);}
    // Real three-spear crate in the existing Ash barn. Both independent
    // actions are captured before handling; invoke the exact GUI action
    // method in controlled fixtures (not a claim of physical mouse input).
@@ -604,8 +623,22 @@ namespace Greywood {
    g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
    Need(r.apronMesh.vertices.Any(v=>{var vWorld=r.apron.TransformPoint(v);return vWorld.z>rear.Z+1.5f&&Mathf.Abs(vWorld.x-rear.X)<1.3f;}),
        "actual rear maintenance landing exists on authored window ground");
+   var exteriorChunk=chunks[Parcel.Mercy];
+   Color CoverTint((Transform mask,int room) cover){var block=new MaterialPropertyBlock();cover.mask.GetComponentInChildren<Renderer>(true).GetPropertyBlock(block);return block.GetColor("_BaseColor");}
+   Need(exteriorChunk.mercyExteriorMaskStyle==true&&exteriorChunk.covers.All(c=>c.mask.gameObject.activeInHierarchy&&CoverTint(c).b>.15f)&&
+      exteriorChunk.props.Where(p=>p.o.kind is not (Fixture.Door or Fixture.Window)).All(p=>p.presentationHidden),
+      "exterior cutaway remains opaque, hidden fixtures remain hidden with restrained slate tint");
+   float side=ground.x+ground.w+1.32f;
+   Need(r.apronMesh.vertices.Any(v=>{var p=r.apron.TransformPoint(v);return Mathf.Abs(p.x-side)<.68f&&p.z>rear.Z+1.3f;})&&
+       r.apronMesh.vertices.Any(v=>{var p=r.apron.TransformPoint(v);return Mathf.Abs(p.x-side)<.68f&&p.z<entry.Z-1.5f;}),
+       "actual connected service path reaches rear landing and public sidewalk");
    yield return Shot("MercyEntryRearService");
+   g.X=g.CameraX=side;g.Z=g.CameraZ=ground.z;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
+   Need(g.inside==null&&g.level==0,"actual public flank remains exterior and walkable");
+   yield return Shot("MercyEntryServiceFlank");
    Panel();yield return null;
+   Need(chunks[Parcel.Mercy].mercyExteriorMaskStyle==false&&chunks[Parcel.Mercy].covers.All(c=>CoverTint(c).b<.01f),
+      "interior restores original dark unseen room mask");
    Need(ground.Contains(g.X,g.Z)&&cross&&!cross.gameObject.activeInHierarchy,"interior cut hides outer facade cross");
    yield return Shot("MercyEntryInteriorCrossHidden");
    Outside();yield return null;

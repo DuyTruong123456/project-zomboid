@@ -270,6 +270,23 @@ namespace Greywood
     Need(g.MercyLampSalvageOffered(other)&&!other.state.removed,"separate existing upper lamp remains");
     Need(!g.MercyLampSalvageOffered(g.shelter.Find(Fixture.Lamp)),"ordinary home lights unchanged");
   }
+  public static Expedition MercyChairTradeoffFixture()
+  {
+    var g=Discover(2);var h=g.ByKey(Parcel.Mercy);var chair=h.Find(Fixture.Chair);
+    Need(chair!=null&&chair.Actions(g).Contains("Rest")&&chair.Actions(g).Contains("Dismantle"),"actual existing chair offers rest or dismantle");
+    At(g,chair.X,chair.Z-.85f);return g;
+  }
+  public static void MercyChairTradeoff()
+  {
+    var g=MercyChairTradeoffFixture();var chair=g.ByKey(Parcel.Mercy).Find(Fixture.Chair);
+    int wood=g.bag.Count(Item.Wood);
+    int limit=g.bag.limit;g.bag.limit=g.bag.Load;
+    g.Act(chair,"Dismantle");Need(!chair.state.removed&&g.bag.Count(Item.Wood)==wood,"full pack preserves the real chair");
+    g.bag.limit=limit;g.Act(chair,"Dismantle");
+    Need(chair.state.removed&&g.changes.Contains(chair.state)&&g.bag.Count(Item.Wood)==wood+1,"existing actual finite one plank and lost seat");
+    g.Act(chair,"Dismantle");Need(g.bag.Count(Item.Wood)==wood+1,"no repeat dismantle");
+    g.Refresh(true);Need(chair.state.removed,"existing change persists");
+  }
   public static void EscortFieldCare()
   {
     var g=New();g.enemies.Clear();var p=g.camp.people[2];At(g,p.x,p.z-.65f,p.level);
@@ -805,6 +822,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();AdmissionsCabinetStockCycle();HeldWardChoiceSuggestion();LocalAdmissions();RearWardIntake();BreachChoice();FiniteMercyLampSalvage();EscortFieldCare();ScoutEscort();ScoutCover();RearScoutStandOff();RearImpactMemory();JoinedRearRiskChoice();HeldRearReview();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();HeldMercyDestinationChange();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();AdmissionsCabinetStockCycle();HeldWardChoiceSuggestion();LocalAdmissions();RearWardIntake();BreachChoice();FiniteMercyLampSalvage();MercyChairTradeoff();EscortFieldCare();ScoutEscort();ScoutCover();RearScoutStandOff();RearImpactMemory();JoinedRearRiskChoice();HeldRearReview();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();HeldMercyDestinationChange();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }

@@ -328,6 +328,8 @@ namespace Greywood
                 Text(x+16,y+130,335,Tr("Front breach heard • Emily behind divider"),13,Gold,20);
             else if(game.MercyRearExitChoice(o))
                 Text(x+16,y+130,335,Tr(game.MercyRearExitStatus),13,Gold,20);
+            else if(game.LastShiftActive&&game.lastShiftPlan==2&&o.house?.id==Parcel.Mercy&&o.kind==Fixture.Chair&&!o.state.removed)
+                Text(x+16,y+130,335,Tr("Dismantle: one plank • seat lost"),13,Gold,20);
             else if(game.MercyLampSalvageOffered(o))
                 Text(x+16,y+130,335,Tr(o.state.on?"Switch the lamp off first":"One scrap • lamp and light lost"),13,Gold,20);
             else if(game.ScheduledUtility(o)&&o.kind==Fixture.Panel)

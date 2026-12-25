@@ -236,6 +236,36 @@ namespace Greywood
                         Quad(x-.032f,z,x+.032f,z+.21f,y+.005f,2);
                     }
             }
+            // Draw a worn maintenance walk around the east wall to the public
+            // sidewalk. It joins the actual service landing, does not cross
+            // hospital rooms, and is never a promise that the route is safe.
+            bool OutsideRect(float x1,float z1,float x2,float z2)
+            {
+                if(x2<=x1||z2<=z1)return false;
+                foreach(var lane in County.RoadsX)if(x1<lane+County.StreetHalfWidth&&x2>lane-County.StreetHalfWidth)return false;
+                foreach(var lane in County.RoadsZ)if(z1<lane+County.StreetHalfWidth&&z2>lane-County.StreetHalfWidth)return false;
+                foreach(var parcel in game.parcels)
+                    if(parcel.Level==0&&x1<parcel.x+parcel.w+.10f&&x2>parcel.x-parcel.w-.10f&&
+                      z1<parcel.z+parcel.d+.10f&&z2>parcel.z-parcel.d-.10f)return false;
+                return true;
+            }
+            float east=h.x+h.w+.66f,eastEdge=east+1.32f,back=rear.Z+1.40f,backEdge=back+1.20f;
+            if(rearClear&&OutsideRect(bx,back,eastEdge,backEdge)&&OutsideRect(east,sidewalk,eastEdge,back))
+            {
+                Quad(bx,back,eastEdge,backEdge,y,0);
+                Quad(east,sidewalk,eastEdge,back,y,0);
+                // Construction seams are ordinary environmental geometry,
+                // not quest markers. Cracked joints fade near the rear yard.
+                for(float seam=sidewalk+1.45f;seam<back-.1f;seam+=1.55f)
+                    Quad(east+.025f,seam-.012f,eastEdge-.04f,seam+.012f,y+.003f,1);
+                for(float seam=bx+1.4f;seam<eastEdge-.15f;seam+=1.55f)
+                    Quad(seam-.009f,back+.025f,seam+.009f,backEdge-.03f,y+.003f,1);
+                for(int k=0;k<4;k++)
+                {
+                    float z=sidewalk+.20f+k*.48f;
+                    Quad(east+.10f,z,east+.15f,z+.28f,y+.005f,2);
+                }
+            }
             rig.apron=new GameObject("Mercy original walk-in apron").transform;
             rig.apron.position=new Vector3(h.x,h.Elevation,h.z);
             rig.apronMesh=new Mesh{name="Mercy textured concrete approach and worn painted queue"};

@@ -35,6 +35,7 @@ namespace Greywood
             public MercyEntryRig mercyEntry;
             public readonly List<ClinicalLampRig> clinicalLamps=new();
             public bool detailed;
+            public bool? mercyExteriorMaskStyle;
             public Transform tiles,details,grounds,deck,stairDetails,residenceInterior,regionalArchitecture,regionalIndoor,regionalGround;
             public readonly List<Mesh> residenceFloorMeshes=new();
             public Mesh tileOpening,regionalCylinder;
@@ -885,6 +886,21 @@ namespace Greywood
                 foreach(var part in c.indoor)part.gameObject.SetActive(inside && game.Revealed(h,part.position.x,part.position.z));
                 foreach(var part in c.steps)part.gameObject.SetActive(inside && h.Room(game.X,game.Z)==0);
                 int current=inside?h.Room(game.X,game.Z):-1;
+                // Outside-only opaque mask style: preserve all visibility
+                // and hidden-room state. Transition-only property updates.
+                if(h.id==Parcel.Mercy)
+                {
+                    bool exterior=occluded&&!inside&&!peek;
+                    if(c.mercyExteriorMaskStyle!=exterior)
+                    {
+                        c.mercyExteriorMaskStyle=exterior;
+                        var block=new MaterialPropertyBlock();
+                        block.SetColor("_BaseColor",exterior?Tint(0x263039):new Color(.002f,.003f,.006f));
+                        foreach(var cover in c.covers)
+                            foreach(var renderer in cover.mask.GetComponentsInChildren<Renderer>())
+                                renderer.SetPropertyBlock(block);
+                    }
+                }
                 foreach(var cover in c.covers)
                 {
                     bool see=current==cover.room;
