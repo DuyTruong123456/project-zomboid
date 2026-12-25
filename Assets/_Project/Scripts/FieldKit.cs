@@ -72,9 +72,12 @@ namespace Greywood
             Text(x,378,446,ItemCatalog.Notes[id],17,Ivory,62);
             bool weapon=Pack.Gear(item)==5;
             if(weapon)Text(x,450,460,$"Melee   {s.condition}%    /    {Weapon.For(item).power} hit   vs   {game.Melee.name} {game.Melee.power}",18,Green);
-            bool equip=weapon && Button(x,589,431,"Take and equip",false,58);
+            // Multi-item gear caches need both distinct actions; keep the
+            // original wide row for a lone action.
+            bool splitActions=weapon && qty>2;
+            bool equip=weapon && Button(x,589,splitActions?207:431,"Take and equip",false,58);
             bool all=qty>1 && Button(x+220,516,211,"Take all",false,58);
-            bool half=qty>2 && Button(x,589,431,"Take half",false,58);
+            bool half=qty>2 && Button(splitActions?x+220:x,589,splitActions?211:431,"Take half",false,58);
             if(Button(x,516,qty>1?207:431,"Take one",true,58) || equip || all || half)
             {
                 int dest=System.Array.IndexOf(game.bag.counts,0);
