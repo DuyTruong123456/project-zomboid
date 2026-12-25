@@ -66,6 +66,7 @@ namespace Greywood
             if(divider==null||!divider.Solid||divider.state.broken)return "Close the triage divider for rear intake";
             return MercyIntakeBlocker(p,home);
         }
+        public bool MercyRearIntakeReady(Resident p)=>MercyRearIntakeBlocker(p).Length==0;
         string MercyRearCheckIn(Resident p)
         {
             string blocker=MercyRearIntakeBlocker(p);if(blocker.Length>0)return blocker;
@@ -125,7 +126,9 @@ namespace Greywood
                 var home=p==null?null:Base(p.homeId);
                 if(p?.EscortScouting==true)return "Return to Emily after scouting";
                 if(p?.escort==true&&home!=null)
-                    return MercyLocalAdmissions(p)?"Escort Emily to Mercy admissions":"Escort Emily to "+home.Name;
+                    return MercyLocalAdmissions(p)?
+                        (MercyRearIntakeReady(p)?"Check Emily in at the rear ward":"Escort Emily to Mercy admissions"):
+                        "Escort Emily to "+home.Name;
                 if(p?.joined==true&&home!=null&&!LastShiftActualWard)return "Meet Emily safely at "+home.Name;
                 if(LastShiftActualWard)return LastShiftWardObjective;
                 if(p==null||!p.talked)return "Speak with Emily in the rear ward";
@@ -155,7 +158,8 @@ namespace Greywood
                 var p=LastShiftEmily;
                 if(p?.EscortScouting==true)return "Emily may seek nearby cover if threatened. Check the exit, return to her current position and resume the escort. She can still be injured.";
                 if(p?.escort==true)return MercyLocalAdmissions(p)?
-                    "Stay close to Emily. Use admissions or close the triage divider for rear ward check-in. Scout ahead if unsafe.":
+                    (MercyRearIntakeReady(p)?"Stay close to Emily. Rear ward check-in is available in the resident panel. Do not leave the building.":
+                    "Stay close to Emily. Use admissions or close the triage divider for rear ward check-in. Scout ahead if unsafe."):
                     "Stay close to Emily. Open doors and walk stairs together. Stop somewhere safe to treat injuries before continuing to the reserved shelter gate.";
                 if(LastShiftCanFile&&LastShiftActualWard)return "The ward has produced medical supplies. Meet Emily safely at Mercy to record the recovery and decide whether to reserve a kit.";
                 if(LastShiftCanFile||p?.joined==true&&!LastShiftActualWard)return "Emily has reached her shelter. Meet her safely to record the actual rescue; decide whether to keep or reserve a medical kit.";
@@ -171,8 +175,10 @@ namespace Greywood
                         "The pharmacy alarm is active. Return through the ICU door to the isolator before the ward can recover.",
                     "Claim Mercy Hospital ground floor" =>
                         "Return to the ground floor. Secure the front entrance and claim Mercy from inside.",
-                    "Secure the hospital entrance" or "Close the upper ward door" or "Clear infected from Mercy and the ward" or "Extinguish the hospital fire" =>
-                        "Mercy is not secure yet. Follow the current security requirement before restoring the medical service.",
+                    "Secure the hospital entrance"=>"Mercy is not secure yet. Secure the front entrance before restoring the medical service.",
+                    "Close the upper ward door"=>"Mercy is not secure yet. Return through the stairs and close the ICU corridor door.",
+                    "Clear infected from Mercy and the ward"=>"Mercy is not secure yet. Check the yards and both floors. Choose a scouting location or return later.",
+                    "Extinguish the hospital fire"=>"Mercy is not secure yet. Deal with the fire before restarting the medical service.",
                     "Settle Emily at claimed Mercy" =>
                         "Find Emily in the rear ward. Give her the required aid and choose claimed Mercy as her shelter; walk to its gate together.",
                     "Install the medical workbench at an aid station" or "Build and fuel a hospital generator" or "Queue a medical supply batch" =>
@@ -347,7 +353,76 @@ namespace Greywood
             LogEntry("Mercy reserve helped an injured resident");
             return "Last Shift reserve used";
         }
-        public bool TrackLastShift(){if(!LastShiftActive)return false;tracking=LastShiftTracking;pin=-1;ClearGuide();return true;}
+        // Optional physical scouting: player chooses a known authored place,
+        // not an enemy locator. The ordinary clinic/escort guards remain the
+        // sole authority; a recorded observation is not a security clearance.
+        [NonSerialized] int mercyInspection;
+        public const int MercyInspectionCount=5;
+        static readonly string[] mercyInspectionNames={"","Admissions aisle","Rear treatment bay","Front courtyard","Rear service yard","Upper ICU corridor"};
+        public bool MercyInspectionAvailable
+        {
+            get
+            {
+                var h=ByKey(Parcel.Mercy);var p=LastShiftEmily;
+                if(!LastShiftActive||lastShiftPlan==0||LastShiftCanFile||h==null||
+                   Range(h.x,h.z)>25||health<=0||p==null||p.escort&&!p.EscortScouting)return false;
+                if(p.EscortScouting)return p.Gap(h.x,h.z)<20;
+                return LastShiftActualWard&&(MercyClinicBlocker is
+                    "Claim Mercy Hospital ground floor" or "Clear infected from Mercy and the ward" or
+                    "Secure the hospital entrance" or "Close the upper ward door" or "Extinguish the hospital fire");
+            }
+        }
+        public bool MercyInspectionActive=>tracking==LastShiftTracking&&mercyInspection>=1&&
+            mercyInspection<=MercyInspectionCount&&MercyInspectionAvailable;
+        public string MercyInspectionName=>MercyInspectionActive?mercyInspectionNames[mercyInspection]:"Scout locations";
+        public string LastShiftTrackedObjective=>MercyInspectionActive?"Scout • "+MercyInspectionName:LastShiftObjective;
+        public bool CycleMercyInspection()
+        {
+            if(!MercyInspectionAvailable)return false;
+            int next=MercyInspectionActive?mercyInspection+1:1;
+            TrackLastShift();mercyInspection=next>MercyInspectionCount?0:next;return true;
+        }
+        bool MercyInspectionPoint(out float x,out float z,out int floor)
+        {
+            x=z=0;floor=0;
+            if(!MercyInspectionActive)return false;
+            var h=ByKey(Parcel.Mercy);var ward=ByKey(Parcel.WardFloor);
+            switch(mercyInspection)
+            {
+                case 1:return MercyAdmissionsPosition(out x,out z);
+                case 2:x=h.x-1.3f;z=h.z+2.58f;return true;
+                case 3:var entrance=h.Find(Fixture.Door);if(entrance==null)return false;x=entrance.X;z=entrance.Z-1.45f;return true;
+                case 4:var window=h.Find(Fixture.Window);if(window==null)return false;x=window.X;z=window.Z+1.45f;return true;
+                case 5:if(ward==null)return false;floor=ward.Level;x=ward.x;z=ward.Divider-1.05f;return true;
+                default:return false;
+            }
+        }
+        public bool MercyInspectionCanRecord
+        {
+            get
+            {
+                if(!MercyInspectionPoint(out float x,out float z,out int floor)||level!=floor||Range(x,z)>1.25f||
+                   driver!=0||boarding!=0||WalkingStairs||climb>0||Combat)return false;
+                return Clear(X,Z,x,z);
+            }
+        }
+        public string RecordMercyInspection()
+        {
+            if(!MercyInspectionCanRecord)return "Observe this location on foot when safe";
+            LogEntry("Mercy scout observation • "+MercyInspectionName+" • Observation only, not clearance");
+            mercyInspection=0;
+            return "Observation recorded; return to the mission";
+        }
+        bool MercyInspectionDestination(out float x,out float z)
+        {
+            if(!MercyInspectionPoint(out x,out z,out int floor))return false;
+            if(level==floor)return true;
+            var h=ByKey(Parcel.Mercy);
+            Fitting access=level!=0?ByKey(level)?.Find(Fixture.Stairs):
+                h.Contains(X,Z)?h.Find(Fixture.Stairs):h.Find(Fixture.Door);
+            if(access==null)return false;x=access.X;z=access.Z;return true;
+        }
+        public bool TrackLastShift(){if(!LastShiftActive)return false;mercyInspection=0;tracking=LastShiftTracking;pin=-1;ClearGuide();return true;}
         // Guidance follows actual existing geometry and state, not a new
         // quest flag. The player can ignore it and use the other release.
         bool LastShiftWardPrerequisites(Parcel ward)=>!pharmacyOpened||ward?.Power!=true||AlarmLive(AlarmAt(Parcel.WardFloor));
@@ -420,6 +495,7 @@ namespace Greywood
         public bool LastShiftDestination(out float x,out float z)
         {
             x=z=0;if(!LastShiftActive)return false;
+            if(MercyInspectionActive&&MercyInspectionDestination(out x,out z))return true;
             var p=LastShiftEmily;var h=ByKey(Parcel.Mercy);var ward=ByKey(Parcel.WardFloor);
             if(lastShiftPlan==0){var note=LastShiftAdmissions;x=note.X;z=note.Z;return true;}
             // Guide an active escort to the actual reserved gate before
@@ -433,6 +509,7 @@ namespace Greywood
                 {
                     var entrance=shelter.house.Find(Fixture.Door);
                     if(entrance!=null&&!entrance.Solid){x=entrance.X;z=entrance.Z;return true;}
+                    if(MercyRearIntakeReady(p)&&h!=null){x=h.x-1.3f;z=h.z+2.58f;return true;}
                     return MercyAdmissionsPosition(out x,out z);
                 }
                 x=shelter.GateX;z=shelter.GateZ;return true;
@@ -456,7 +533,7 @@ namespace Greywood
         }
         void RestoreLastShift()
         {
-            lastShiftManualWorking=false;
+            lastShiftManualWorking=false;mercyInspection=0;
             if(!lastShiftDiscovered||lastShiftPlan<0||lastShiftPlan>2||lastShiftReleasePath<0||lastShiftReleasePath>2||lastShiftOutcome<0||lastShiftOutcome>2||
                 lastShiftOutcome!=0&&(lastShiftBase<0||float.IsNaN(lastShiftFiledAt)||float.IsInfinity(lastShiftFiledAt)||lastShiftFiledAt<=0))
             {lastShiftDiscovered=false;lastShiftPlan=lastShiftReleasePath=lastShiftOutcome=0;lastShiftBase=-1;lastShiftReservedKit=false;lastShiftFiledAt=0;}

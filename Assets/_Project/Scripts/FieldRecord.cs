@@ -633,9 +633,20 @@ namespace Greywood
             Text(x,402,410,"Mercy: Last Shift",18,Gold,28);
             Text(x,432,410,game.LastShiftObjective,17,game.LastShiftFailed?Red:Gold,35);
             Text(x,470,405,game.LastShiftInstruction,16,Ivory,110);
-            Text(x,584,405,game.LastShiftReleaseLabel,15,Green,28);
-            if(game.LastShiftReserveUsed)Text(x,612,405,Tr("Reserve used")+" • "+game.LastShiftReserveResident,15,Green,30,localize:false);
-            else if(game.LastShiftShowPreparation)
+            bool inspection=game.MercyInspectionAvailable,scouting=game.MercyInspectionActive;
+            if(scouting)
+            {
+                if(Button(x,584,198,Tr(game.MercyInspectionName),true,35,14))game.CycleMercyInspection();
+                if(Button(x+209,584,198,"Record view",game.MercyInspectionCanRecord,35,14))game.Tell(game.RecordMercyInspection());
+                Text(x,621,405,"Observation only, not clearance",14,Gold,28);
+            }
+            else
+            {
+                Text(x,584,inspection?198:405,game.LastShiftReleaseLabel,15,Green,24);
+                if(inspection&&Button(x+209,582,198,"Scout locations",false,26,14))game.CycleMercyInspection();
+                if(game.LastShiftReserveUsed)Text(x,612,405,Tr("Reserve used")+" • "+game.LastShiftReserveResident,15,Green,30,localize:false);
+            }
+            if(!scouting&&!game.LastShiftReserveUsed&&game.LastShiftShowPreparation)
             {
                 var need=game.LastShiftPreparation;
                 string Build=Tr("Missing build")+": "+Tr("Plank")+" "+need.plank+" • "+Tr("Scrap")+" "+need.scrap+" • "+Tr("Fuel")+" "+need.fuel;

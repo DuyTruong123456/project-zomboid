@@ -30,6 +30,8 @@ public class MercyLastShiftModelTests
  {
   MercyLastShiftChecks.RearWardIntake();
   Assert.AreNotEqual("Rear ward check-in",FieldLocalization.Translate("Rear ward check-in",true));
+  Assert.AreEqual("Trinh sát • Khu điều trị phía sau",FieldLocalization.Translate("Scout • Rear treatment bay",true));
+  Assert.AreEqual("Chỉ quan sát, chưa xác nhận an toàn",FieldLocalization.Translate("Observation only, not clearance",true));
  }
  [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
  [Test] public void ScoutPauseKeepsActorAndReservationAndResumesAfterSave()
@@ -46,6 +48,21 @@ public class MercyLastShiftModelTests
    restored.enemies.Clear();restored.X=restored.CameraX=p.x;restored.Z=restored.CameraZ=p.z-.65f;restored.Plant();restored.Refresh(true);
    StringAssert.StartsWith("Escort to",restored.RecruitTo(p,0));Assert.True(p.Following);Assert.False(p.EscortScouting);
    Assert.AreEqual(1,restored.BedsUsed(restored.camp,true));
+  }finally{File.Delete(f);}
+ }
+ [Test] public void OptionalScoutSelectionDoesNotReplaceSavedEscortReturn()
+ {
+  var g=MercyLastShiftChecks.ScoutCover(beforeMovement:true);
+  Assert.True(g.MercyInspectionAvailable&&g.CycleMercyInspection()&&g.MercyInspectionActive);
+  string f=Path.GetTempFileName();
+  try{
+   Assert.True(SaveSlots.Write(f,g));var restored=SaveSlots.Read(f);Assert.NotNull(restored);
+   var patient=restored.camp.people[2];
+   Assert.True(patient.EscortScouting);Assert.False(restored.MercyInspectionActive);
+   Assert.AreEqual(1,restored.BedsUsed(restored.camp,true));
+   Assert.AreEqual("Return to Emily after scouting",restored.LastShiftTrackedObjective);
+   Assert.True(restored.LastShiftDestination(out float x,out float z));
+   Assert.AreEqual(patient.x,x);Assert.AreEqual(patient.z,z);
   }finally{File.Delete(f);}
  }
  [Test] public void HeldEmilySeeksPhysicalCoverWithoutCancellingHerReservation()

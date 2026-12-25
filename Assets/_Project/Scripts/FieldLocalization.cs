@@ -39,6 +39,27 @@ namespace Greywood
             return true;
         }
 
+        // Roster labels include a changing skill counter. Translate the role
+        // first instead of passing the composite English button to the phrase
+        // resolver. Keep the contextual duty names short for the 3-column UI.
+        public static string RosterDutyCaption(Duty duty,int skill,bool vietnamese)
+        {
+            string role=vietnamese?duty switch
+            {
+                Duty.Rest=>"Nghỉ",
+                Duty.Farmer=>"Trồng trọt",
+                Duty.Builder=>"Xây dựng",
+                Duty.Guard=>"Canh gác",
+                Duty.Water=>"Cấp nước",
+                Duty.Cook=>"Nấu ăn",
+                Duty.Medic=>"Y tá",
+                Duty.Mechanic=>"Sửa chữa",
+                Duty.Scavenger=>"Thu gom",
+                _=>duty.ToString()
+            }:duty.ToString();
+            return role+"   "+skill.ToString(CultureInfo.InvariantCulture)+"/3";
+        }
+
         public static string Translate(string value,bool vietnamese)
         {
             if(!vietnamese || string.IsNullOrEmpty(value))return value;

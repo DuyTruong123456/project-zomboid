@@ -445,7 +445,7 @@ namespace Greywood
             else if(p.salvageLoad>0||p.courier.HasCargo)Text(x+122,243,552,"Cargo: "+game.CrewCargo(p),15,Gold,25);
             else if(p.RelationshipLevel>0)Text(x+122,239,552,p.RelationshipEvidenceText,13,Gold,26);
             if(!p.joined){
-                Text(x,286,646,p.EscortScouting?"Emily will wait here; her bed is reserved":p.escort?(game.MercyLocalAdmissions(p)?"Escort to Mercy admissions • stay inside":"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs"):p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
+                Text(x,286,646,p.EscortScouting?"Emily will wait here; her bed is reserved":p.escort?(game.MercyLocalAdmissions(p)?(game.MercyRearIntakeReady(p)?"Rear ward check-in available • stay inside":"Escort to Mercy admissions • stay inside"):"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs"):p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
                 if(p.id==HikerRescue.Index && game.HikerUrgent)Text(x,376,645,game.HikerTimeLabel,17,Red);
                 if(p.aided&&(p.hp<100||p.bleedRate>0||p.woundSeverity>0))
                 {
@@ -476,7 +476,7 @@ namespace Greywood
                         else
                         {
                             if(Button(x,540,318,"Scout ahead",game.CanScoutMercyEscort(p),42,16))response=game.Recruit(p,"Scout ahead");
-                            if(game.MercyLocalAdmissions(p)&&Button(x+335,540,326,"Rear ward check-in",game.MercyRearIntakeBlocker(p).Length==0,42,16))
+                            if(game.MercyLocalAdmissions(p)&&Button(x+335,540,326,"Rear ward check-in",game.MercyRearIntakeReady(p),42,16))
                                 response=game.Recruit(p,"Rear ward check-in");
                             Text(x,589,648,game.MercyIntakeAdvice(p),16,Gold,58);
                         }
@@ -520,7 +520,7 @@ namespace Greywood
                 targetPractice==0?Tr("Mastered duty"):
                 Tr("Practice")+"   "+p.Practice(selectedDuty)+" / "+targetPractice+"    •    "+Tr("Today")+" "+p.PracticeToday(selectedDuty,game.day)+" / 3";
             Text(x,299,651,practice,15,Green,24);
-            for(int j=0;j<9;j++)if(Button(x+j%3*219,326+j/3*57,211,(Duty)j+"   "+p.Skill((Duty)j)+"/3",trade==j))trade=j;
+            for(int j=0;j<9;j++)if(Button(x+j%3*219,326+j/3*57,211,FieldLocalization.RosterDutyCaption((Duty)j,p.Skill((Duty)j),prefs.vi),trade==j))trade=j;
             if(Button(x,508,311,area<0?"Area • automatic":"Site "+(area+1)+" • "+(c.At(area)?.Plan.name??"Empty")))
             {
                 int idx=c.sites.FindIndex(q=>q.bay==area)+1;area=idx<c.sites.Count?c.sites[idx].bay:-1;

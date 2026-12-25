@@ -119,11 +119,41 @@ namespace Greywood
     g.enemies.Clear();At(g,p.x,p.z-.65f);
     Need(g.Recruit(p,"Scout ahead").StartsWith("Emily will wait"),"explicit pause retains reservation");
     Need(g.Recruit(p,"Rear ward check-in")=="Resume the local escort first"&&!p.joined,"cannot settle while on hold");
+    // Optional real local observation, separate from the clinic guard and
+    // original held actor marker. Explicit selection only, no safety flag.
+    Need(g.MercyInspectionAvailable&&g.LastShiftObjective=="Return to Emily after scouting"&&
+      g.LastShiftDestination(out float ex,out float ez)&&ex==p.x&&ez==p.z,"ordinary hold target before optional scout selection");
+    float sx=0,sz=0;
+    Need(g.CycleMercyInspection()&&g.MercyInspectionName=="Admissions aisle"&&g.LastShiftTrackedObjective=="Scout • Admissions aisle"&&
+      g.MercyAdmissionsPosition(out float ax,out float az)&&g.LastShiftDestination(out sx,out sz)&&sx==ax&&sz==az,"optional known admissions target");
+    Need(!g.MercyInspectionCanRecord&&g.RecordMercyInspection()=="Observe this location on foot when safe","remote observation cannot record");
+    Need(g.CycleMercyInspection()&&g.MercyInspectionName=="Rear treatment bay"&&g.LastShiftDestination(out sx,out sz)&&
+      Math.Abs(sx-(h.x-1.3f))<.001f&&Math.Abs(sz-(h.z+2.58f))<.001f,"actual known rear bay");
+    At(g,sx,sz,Parcel.WardFloor);Need(!g.MercyInspectionCanRecord,"same coordinates on other floor cannot record");
+    At(g,sx,sz);Need(g.MercyInspectionCanRecord&&g.RecordMercyInspection()=="Observation recorded; return to the mission"&&
+      g.entries.Any(line=>line.EndsWith("Mercy scout observation • Rear treatment bay • Observation only, not clearance")),"actual local timestamped observation");
+    Need(!g.MercyInspectionActive&&g.LastShiftObjective=="Return to Emily after scouting"&&p.EscortScouting&&
+      g.BedsUsed(home,true)==1&&g.bag.Count(Item.Bandage)==stock-1&&!g.mercyClinicInstalled&&!g.LastShiftCanFile,"observation returns to ordinary objective without clearance, resource, or reward");
+    // Cycle other real authored places; crossing floors still goes via
+    // ordinary stairs. Cancel returns to the held patient rather than a pin.
+    Need(g.CycleMercyInspection()&&g.CycleMercyInspection()&&g.CycleMercyInspection()&&g.MercyInspectionName=="Front courtyard"&&
+      g.LastShiftDestination(out sx,out sz)&&sx==entrance.X&&sz==entrance.Z-1.45f,"actual front exterior point");
+    var window=h.Find(Fixture.Window);
+    Need(g.CycleMercyInspection()&&g.MercyInspectionName=="Rear service yard"&&g.LastShiftDestination(out sx,out sz)&&sx==window.X&&sz==window.Z+1.45f,"actual rear exterior point");
+    var stairs=h.Find(Fixture.Stairs);
+    Need(g.CycleMercyInspection()&&g.MercyInspectionName=="Upper ICU corridor"&&g.LastShiftDestination(out sx,out sz)&&sx==stairs.X&&sz==stairs.Z,"upper observation goes by actual stairs from ground");
+    Need(g.TrackLastShift()&&!g.MercyInspectionActive&&g.LastShiftDestination(out sx,out sz)&&sx==p.x&&sz==p.z,"explicit return to mission");
+    At(g,p.x,p.z-.65f);
     Need(g.RecruitTo(p,h.id)=="Escort to Mercy admissions","local resume");
     // Exterior threat near the front, but not near either actor in
     // the rear treatment bay. Local check-in is not whole-clinic security.
     g.enemies.Add(new Infected(996,h.x-h.w-.45f,h.z-h.d+.55f){level=0});
     Need(g.MercyRearIntakeBlocker(p)=="","safe rear choice without approaching front danger");
+    Need(g.LastShiftObjective=="Check Emily in at the rear ward"&&g.LastShiftDestination(out float bx,out float bz)&&
+      Math.Abs(bx-(h.x-1.3f))<.001f&&Math.Abs(bz-(h.z+2.58f))<.001f&&g.LastShiftInstruction.Contains("resident panel"),"ready rear marker and actual panel guidance, not the front desk");
+    g.enemies.Add(new Infected(998,h.x,h.z+1.5f){level=0});
+    Need(!g.MercyRearIntakeReady(p)&&g.LastShiftObjective=="Escort Emily to Mercy admissions","new threat revokes ready rear guidance without weakening local guard");
+    g.enemies.RemoveAll(e=>e.id==998);
     Need(g.Recruit(p,"Rear ward check-in")=="Emily checked in at the rear ward"&&p.joined&&!p.escort&&p.homeId==h.id&&g.BedsUsed(home,true)==1,"ordinary existing arrival through explicit rear choice");
     Need(g.Recruit(p,"Rear ward check-in")=="Walk up to this survivor"&&g.BedsUsed(home,true)==1,"no duplicated arrival");
     Need(g.bag.Count(Item.Bandage)==stock-1&&g.lastShiftOutcome==0&&!g.LastShiftCanFile&&!g.mercyClinicInstalled,"no extra aid, reward or premature clinical completion");

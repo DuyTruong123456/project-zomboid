@@ -14,6 +14,21 @@ public sealed class FieldLocalizationPolishTests
         Assert.AreNotEqual(text,Tr(text),text);
         Assert.AreEqual(text,FieldLocalization.Translate(text,false),"English changed: "+text);
     }
+    [Test] public void AllNineRosterDutyButtonsLocalizeBeforeSkillCounter()
+    {
+        string[] names={"Nghỉ","Trồng trọt","Xây dựng","Canh gác","Cấp nước","Nấu ăn","Y tá","Sửa chữa","Thu gom"};
+        Assert.AreEqual(names.Length,Enum.GetValues(typeof(Duty)).Length);
+        for(int j=0;j<names.Length;j++)
+        for(int skill=0;skill<=3;skill++)
+        {
+            var duty=(Duty)j;
+            string counter="   "+skill+"/3";
+            Assert.AreEqual(duty+counter,FieldLocalization.RosterDutyCaption(duty,skill,false));
+            string label=FieldLocalization.RosterDutyCaption(duty,skill,true);
+            Assert.AreEqual(names[j]+counter,label);
+            Assert.AreEqual(label,FieldLocalization.Translate(label,true),"button localization must preserve the already-localized caption");
+        }
+    }
     [Test] public void DefaultSurvivorAndEmptySaveHaveCompactVietnameseLabels()
     {
         Assert.AreEqual("Cư dân Greywood",Tr(SurvivorBackground.Role(SurvivorOrigin.Morgan)));

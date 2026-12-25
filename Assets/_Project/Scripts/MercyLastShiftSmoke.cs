@@ -180,10 +180,14 @@ namespace Greywood {
    rearIntake.enemies.Add(new Infected(996,rh.x-rh.w-.45f,rh.z-rh.d+.55f){level=0});
    Need(rearIntake.MercyRearIntakeBlocker(rearPatient)=="","rear safe at actual bay despite exterior threat");
    prefs.vi=false;yield return Shot("MercyRearIntakeChoiceEN");prefs.vi=true;yield return Shot("MercyRearIntakeChoiceVI");
+   Need(rearIntake.LastShiftObjective=="Check Emily in at the rear ward"&&rearIntake.LastShiftDestination(out float rearX,out float rearZ)&&
+     Mathf.Abs(rearX-(rh.x-1.3f))<.001f&&Mathf.Abs(rearZ-(rh.z+2.58f))<.001f,"actual ready rear target, not front");
+
    response=rearIntake.Recruit(rearPatient,"Rear ward check-in");
    Need(response=="Emily checked in at the rear ward"&&rearPatient.joined&&!rearPatient.escort&&rearIntake.BedsUsed(rearIntake.Base(Parcel.Mercy),true)==1&&rearIntake.bag.Count(Item.Bandage)==rearBandages-1&&
      rearIntake.lastShiftOutcome==0&&!rearIntake.LastShiftCanFile&&rd.Solid,"actual local rear action reuses existing arrival without bonus or premature service");
-   yield return Shot("MercyRearIntakeArrivedVI");prefs.vi=intakeLanguage;
+   yield return Shot("MercyRearIntakeArrivedVI");
+   prefs.vi=false;yield return Shot("MercyRearIntakeArrivedEN");prefs.vi=intakeLanguage;
    // Controlled native presentation of the real two-shelter choice. Use
    // ordinary E, actual local/paid model handlers and UI-only preview. No
    // claim of a complete natural expedition or simulated mouse click.
@@ -216,6 +220,13 @@ namespace Greywood {
    Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=chosen.LastShiftRow;yield return null;
    Need(chosen.LastShiftObjective=="Return to Emily after scouting"&&chosen.LastShiftDestination(out float sx,out float sz)&&System.Math.Abs(sx-evacuee.x)<.01f&&System.Math.Abs(sz-evacuee.z)<.01f,"real held survivor tracking");
    prefs.vi=false;yield return Shot("MercyScoutJournalEN");prefs.vi=true;yield return Shot("MercyScoutJournalVI");
+   Need(chosen.MercyInspectionAvailable&&chosen.CycleMercyInspection()&&!chosen.MercyInspectionCanRecord&&
+       chosen.CycleMercyInspection()&&chosen.MercyInspectionName=="Rear treatment bay"&&chosen.MercyInspectionCanRecord,
+       "actual held local optional inspection target, no remote record");
+   prefs.vi=false;yield return Shot("MercyObservationChoiceEN");prefs.vi=true;yield return Shot("MercyObservationChoiceVI");
+   response=chosen.RecordMercyInspection();Need(response=="Observation recorded; return to the mission"&&!chosen.MercyInspectionActive&&
+       evacuee.EscortScouting&&chosen.BedsUsed(chosen.camp,true)==1&&chosen.lastShiftOutcome==0,"observation is not safety clearance or reward");
+   yield return Shot("MercyObservationRecordedVI");
    response=chosen.RecruitTo(evacuee,0);Need(evacuee.Following&&!evacuee.EscortScouting&&chosen.BedsUsed(chosen.camp,true)==1,"actual local resume handler keeps bed");
    prefs.vi=choiceLanguage;
    // Native movement through the actual hospital interior. Isolated setup
