@@ -200,6 +200,42 @@ namespace Greywood
                 float x=cx+sx*1.28f;
                 Quad(x-.105f,sidewalk+.22f*length,x+.105f,sidewalk+.235f*length,y+.005f,2);
             }
+            // The fixed isometric cutaway hides north-facing wall signage
+            // during actual rear approach. A painted maintenance landing
+            // on the real window's outside ground conveys function even
+            // when the wall is clipped. Reuse the existing mesh/materials.
+            float ax=rear.X-1.20f,bx=rear.X+1.20f,az=rear.Z+.18f,bz=rear.Z+2.60f;
+            bool rearClear=true;
+            foreach(float x in new[]{ax,bx})foreach(float z in new[]{az,bz})
+                if(County.StreetDistance(x,z)<County.StreetHalfWidth)rearClear=false;
+            foreach(var parcel in game.parcels)
+                if(parcel!=h&&parcel.Level==0&&ax<parcel.x+parcel.w&&bx>parcel.x-parcel.w&&
+                   az<parcel.z+parcel.d&&bz>parcel.z-parcel.d){rearClear=false;break;}
+            if(rearClear)
+            {
+                Quad(ax,az,bx,bz,y,0);
+                Quad(ax+.025f,az+1.10f,bx-.025f,az+1.118f,y+.003f,1);
+                // Original simple 3x5 stencil geometry, not a billboard or
+                // glowing objective. The layout is readable from above.
+                string[] letters={"111101111001111","111100110100111","110101110101101","101101101101010",
+                    "111010010010111","111100100100111","111100110100111"};
+                const float dot=.068f;float x0=rear.X-letters.Length*dot*2;
+                float z0=az+1.52f;
+                for(int c=0;c<letters.Length;c++)for(int row=0;row<5;row++)for(int col=0;col<3;col++)
+                {
+                    if(letters[c][row*3+col]!='1')continue;
+                    float px=x0+(c*4+col)*dot,pz=z0+(4-row)*dot;
+                    Quad(px,pz,px+dot*.86f,pz+dot*.86f,y+.005f,2);
+                }
+                // Two quiet, interrupted edge stripes at the real window,
+                // leaving the center approach unobstructed.
+                foreach(float x in new[]{ax+.12f,bx-.12f})
+                    for(int k=0;k<3;k++)
+                    {
+                        float z=az+.10f+k*.34f;
+                        Quad(x-.032f,z,x+.032f,z+.21f,y+.005f,2);
+                    }
+            }
             rig.apron=new GameObject("Mercy original walk-in apron").transform;
             rig.apron.position=new Vector3(h.x,h.Elevation,h.z);
             rig.apronMesh=new Mesh{name="Mercy textured concrete approach and worn painted queue"};

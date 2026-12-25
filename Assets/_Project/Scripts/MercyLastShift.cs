@@ -56,15 +56,27 @@ namespace Greywood
             door.house?.id==Parcel.Mercy&&!door.state.boarded&&!door.state.open&&Range(door.X,door.Z)<2;
 
         public const string MercyRearExitCue="Emily waits inside • check the rear exit first";
-        // This warning is grounded in the physically exposed waiting patient,
+        [NonSerialized] float mercyRearImpactHeardAt=-1;
+        internal void ObserveMercyRearImpact(Fitting target)
+        {
+            // Only a real local siege impact at the authored rear window.
+            // Remember hearing, not the position/identity of unseen actors.
+            if(!LastShiftActive||target?.kind!=Fixture.Window||target.house?.id!=Parcel.Mercy||
+                target.house.Find(Fixture.Window)!=target||level!=target.house.Level||Range(target.X,target.Z)>=6)return;
+            mercyRearImpactHeardAt=MealNow;
+        }
+        public bool MercyRearImpactRecent=>mercyRearImpactHeardAt>=0&&MealNow>=mercyRearImpactHeardAt&&MealNow-mercyRearImpactHeardAt<=18;
+        public string MercyRearExitStatus=>MercyRearImpactRecent?"Rear impacts heard • Emily waits inside":MercyRearExitCue;
+        // This warning is grounded in the physically exposed held or admitted patient,
         // not in knowledge of an unseen infected. No action is forbidden.
         public bool MercyRearExitChoice(Fitting o)
         {
             var patient=LastShiftEmily;
-            return MercyRearHoldScoutAdvice(patient)&&o?.kind==Fixture.Window&&o.house?.id==Parcel.Mercy&&
+            return (MercyRearHoldScoutAdvice(patient)||patient?.joined==true&&MercyRearPatientPartition(patient))&&o?.kind==Fixture.Window&&o.house?.id==Parcel.Mercy&&
                 o.house.Find(Fixture.Window)==o&&o.Solid&&(o.state.boarded||!o.state.broken)&&Range(o.X,o.Z)<2;
         }
-        string MercyRearExitInspection(Fitting rear)=>rear.state.boarded?
+        string MercyRearExitInspection(Fitting rear)=>MercyRearImpactRecent?
+            "Recent impacts heard at the rear window. Do not assume it is clear.":rear.state.boarded?
             "Barricade blocks the view. Opening may expose Emily.": "A closed window is not clearance. Check what you see and hear.";
         // Original standing lamps are finite salvage alternatives. A player
         // chooses real loss of light in exchange for one carried scrap, not
@@ -112,9 +124,9 @@ namespace Greywood
         }
         // Both intake paths share the exact local safety/reservation gate.
         // The rear alternative does not waive any danger or award extra supplies.
-        string MercyIntakeBlocker(Resident p,Settlement home)
+        string MercyIntakeBlocker(Resident p,Settlement home,bool heldReview=false)
         {
-            if(!MercyLocalAdmissions(p)||p.EscortScouting||p.stair.Active||p.ride.Active||
+            if(!MercyLocalAdmissions(p)||p.EscortScouting&&!heldReview||p.stair.Active||p.ride.Active||
                 WalkingStairs||driver!=0||boarding!=0||climb>0||health<=0||
                 home==null||BedsUsed(home,true)>home.Capacity)return "Resume the local escort first";
             var door=home.house.Find(Fixture.Door);
@@ -131,7 +143,8 @@ namespace Greywood
             return Range(x,z)<1.5f&&p.Gap(x,z)<2.25f&&Range(p.x,p.z)<2.6f&&
                 Clear(X,Z,p.x,p.z)&&Clear(X,Z,x,z)&&Clear(p.x,p.z,x,z);
         }
-        public string MercyRearIntakeBlocker(Resident p)
+        public string MercyRearIntakeBlocker(Resident p)=>MercyRearIntakeBlocker(p,false);
+        string MercyRearIntakeBlocker(Resident p,bool heldReview)
         {
             var home=Base(Parcel.Mercy);
             if(!MercyLocalAdmissions(p)||!p.aided||home==null)return "Resume the local escort first";
@@ -145,7 +158,23 @@ namespace Greywood
                 return "Return together to the rear treatment bay";
             var divider=h.items.Find(o=>o.id==Parcel.MercyTriageDoor);
             if(divider==null||!divider.Solid||divider.state.broken)return "Close the triage divider for rear intake";
-            return MercyIntakeBlocker(p,home);
+            if(heldReview)
+            {
+                var rear=h.Find(Fixture.Window);
+                if(rear==null||!rear.Solid||rear.state.broken)return "Secure the rear window before check-in";
+            }
+            return MercyIntakeBlocker(p,home,heldReview);
+        }
+        public bool MercyHeldReviewAvailable(Resident p)=>p?.EscortScouting==true&&MercyLocalAdmissions(p)&&p.aided;
+        public string MercyHeldReviewBlocker(Resident p)=>MercyHeldReviewAvailable(p)?MercyRearIntakeBlocker(p,true):"Resume the local escort first";
+        string ReviewHeldRearIntake(Resident p)
+        {
+            string blocker=MercyHeldReviewBlocker(p);if(blocker.Length>0)return blocker;
+            // Same physical arrival and danger gate; the patient need not
+            // follow into danger just to request this deliberate local check.
+            EndCivilianCover(p);p.order=Order.Follow;
+            FinishEscortArrival(p,Base(Parcel.Mercy),"Emily checked in at the rear ward");
+            return "Emily checked in at the rear ward";
         }
         public bool MercyRearIntakeReady(Resident p)=>MercyRearIntakeBlocker(p).Length==0;
         // A reserved local bed does not itself settle Emily. In the real
@@ -653,7 +682,7 @@ namespace Greywood
         }
         void RestoreLastShift()
         {
-            lastShiftManualWorking=false;mercyInspection=0;mercyResupply=false;
+            lastShiftManualWorking=false;mercyInspection=0;mercyResupply=false;mercyRearImpactHeardAt=-1;
             if(!lastShiftDiscovered||lastShiftPlan<0||lastShiftPlan>2||lastShiftReleasePath<0||lastShiftReleasePath>2||lastShiftOutcome<0||lastShiftOutcome>2||
                 lastShiftOutcome!=0&&(lastShiftBase<0||float.IsNaN(lastShiftFiledAt)||float.IsInfinity(lastShiftFiledAt)||lastShiftFiledAt<=0))
             {lastShiftDiscovered=false;lastShiftPlan=lastShiftReleasePath=lastShiftOutcome=0;lastShiftBase=-1;lastShiftReservedKit=false;lastShiftFiledAt=0;}

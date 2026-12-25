@@ -496,7 +496,12 @@ namespace Greywood
                                 // Button's primary flag is styling, not a disabled state.
                                 // A full candidate is not actionable; keep the current bed reserved.
                                 string blocked=game.HeldMercyDestinationBlocker(p,preview.id);
-                                if(blocked.Length>0)
+                                if(preview.id==p.homeId&&game.MercyHeldReviewAvailable(p))
+                                {
+                                    if(Button(x+335,540,326,"Recheck rear intake",game.MercyHeldReviewBlocker(p).Length==0,42,15))
+                                        response=game.Recruit(p,"Recheck rear intake");
+                                }
+                                else if(blocked.Length>0)
                                     Text(x+335,540,326,blocked,15,preview.id==p.homeId&&blocked=="Reserved shelter unchanged"?Green:Red,42,TextAnchor.MiddleCenter);
                                 else if(Button(x+335,540,326,"Reserve selected shelter",true,42,15))
                                     response=game.ChangeHeldMercyDestination(p,preview.id);
@@ -516,7 +521,8 @@ namespace Greywood
                                     escortDestinationPreview=i==0?game.camp.id:game.outposts[i-1].id;
                                 }
                                 Text(x,626,648,Tr("Reserved shelter")+": "+Tr(game.Base(p.homeId)?.Name??"Unavailable"),15,Green,22,localize:false);
-                                Text(x,651,648,"Changing shelter does not make the route safe.",14,Gold,33);
+                                Text(x,651,648,preview.id==p.homeId&&game.MercyHeldReviewAvailable(p)?
+                                    "Recheck keeps Emily waiting if unsafe.": "Changing shelter does not make the route safe.",14,Gold,33);
                             }
                             else Text(x,589,648,game.MercyLocalAdmissions(p)?"Return when admissions is clear. Emily can still be injured.":"Return when the exit is clear. Emily can still be injured.",16,Gold,58);
                         }

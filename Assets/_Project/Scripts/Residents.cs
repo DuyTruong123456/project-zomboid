@@ -61,6 +61,7 @@ namespace Greywood
             if(!p.talked)return "Ask what happened first";
             if(action=="Scout ahead")return PauseMercyEscort(p);
             if(action=="Rear ward check-in")return MercyRearCheckIn(p);
+            if(action=="Recheck rear intake")return ReviewHeldRearIntake(p);
             if(action=="Wait"){p.escort=false;if(p.id==2)EndCivilianCover(p);return "Waiting here";}
             if(action=="Help" && !p.aided)
             {

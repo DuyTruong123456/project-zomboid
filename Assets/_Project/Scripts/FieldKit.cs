@@ -39,7 +39,7 @@ namespace Greywood
             // changes the quick-use prompt to an explicit choice. The normal
             // Open action remains legal on the context menu, never locked.
             if(game.MercyRearExitChoice(o)&&choices.Contains(o))
-            {context=true;placeSlot=-1;game.Tell(Expedition.MercyRearExitCue);return;}
+            {context=true;placeSlot=-1;game.Tell(game.MercyRearExitStatus);return;}
             if(game.MercyDividerBreachWarning(o)&&choices.Contains(o))
             {context=true;placeSlot=-1;game.Tell(Expedition.MercyBreachCue);return;}
             if(o.Container && !o.state.locked && !o.state.broken && !o.state.open)game.Act(o,"Open");
@@ -322,7 +322,7 @@ namespace Greywood
             else if(game.MercyDividerBreachWarning(o))
                 Text(x+16,y+130,335,Tr("Front breach heard • Emily behind divider"),13,Gold,20);
             else if(game.MercyRearExitChoice(o))
-                Text(x+16,y+130,335,Tr(Expedition.MercyRearExitCue),13,Gold,20);
+                Text(x+16,y+130,335,Tr(game.MercyRearExitStatus),13,Gold,20);
             else if(game.MercyLampSalvageOffered(o))
                 Text(x+16,y+130,335,Tr(o.state.on?"Switch the lamp off first":"One scrap • lamp and light lost"),13,Gold,20);
             else if(game.ScheduledUtility(o)&&o.kind==Fixture.Panel)

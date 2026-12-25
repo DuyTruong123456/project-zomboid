@@ -436,6 +436,39 @@ namespace Greywood {
    prefs.vi=false;yield return Shot("MercyRearPatientStandOffEN");prefs.vi=true;yield return Shot("MercyRearPatientStandOffVI");
    ActOn(rearWindow,"Open");yield return null;Need(rearWindow.state.open&&!rearWindow.Solid,"explicit rear open remains ordinary legal action");
    yield return Shot("MercyRearWindowExplicitOpenVI");
+   var reviewRun=MercyLastShiftChecks.HeldRearReviewFixture();var reviewPatient=reviewRun.camp.people[2];var reviewHouse=reviewRun.ByKey(Parcel.Mercy);
+   Enter(reviewRun);zoom=5.5f;yield return null;
+   Show(ScreenMode.Camp);section=3;SelectMember(2);yield return null;
+   prefs.vi=false;yield return Shot("MercyHeldRecheckEN");prefs.vi=true;yield return Shot("MercyHeldRecheckVI");
+   reviewRun.enemies.Add(new Infected(9974,reviewHouse.x,reviewHouse.z+1.5f){level=0});
+   response=reviewRun.Recruit(reviewPatient,"Recheck rear intake");
+   Need(response=="Check-in paused: danger nearby"&&reviewPatient.EscortScouting&&!reviewPatient.joined,"native review refusal retains held state");
+   prefs.vi=false;yield return Shot("MercyHeldRecheckBlockedEN");prefs.vi=true;yield return Shot("MercyHeldRecheckBlockedVI");
+   reviewRun.enemies.Clear();response=reviewRun.Recruit(reviewPatient,"Recheck rear intake");
+   Need(reviewPatient.joined&&!reviewPatient.escort&&reviewRun.lastShiftOutcome==0,"native explicit safe recheck admitted, no fabricated mission finish");
+   yield return Shot("MercyHeldRecheckArrivedVI");
+   var joinedRear=reviewHouse.Find(Fixture.Window);
+   Show(ScreenMode.Play);
+   reviewRun.X=reviewRun.CameraX=joinedRear.X-.8f;reviewRun.Z=reviewRun.CameraZ=joinedRear.Z-1.15f;
+   reviewRun.Plant();reviewRun.Refresh(true);reviewRun.Travel(0);Present();yield return null;
+   if(!context)yield return Tap(Key.Q);
+   for(int i=0;i<choices.Count+1&&focus!=joinedRear;i++)yield return Tap(Key.Q);
+   Need(focus==joinedRear&&context&&reviewRun.MercyRearExitChoice(joinedRear),"native joined local rear risk context");
+   yield return Tap(Key.E);Need(joinedRear.Solid&&context,"actual E keeps joined patient rear closed");
+   prefs.vi=false;yield return Shot("MercyJoinedRearRiskEN");prefs.vi=true;yield return Shot("MercyJoinedRearRiskVI");
+   // Actual local siege sound, in a separate controlled held-patient run.
+   var impactRun=MercyLastShiftChecks.RearScoutStandOffFixture();var impactHouse=impactRun.ByKey(Parcel.Mercy);
+   var impactRear=impactHouse.Find(Fixture.Window);impactRun.bag.Add(Item.Wood);impactRun.Act(impactRear,"Board");
+   Enter(impactRun);zoom=5.5f;yield return null;
+   impactRun.enemies.Add(new Infected(9973,impactRear.X,impactRear.Z+1.15f){intent=Intent.Investigate,tx=impactRun.X,tz=impactRun.Z,memory=12,level=0});
+   impactRun.Refresh(true);float impactUntil=Time.realtimeSinceStartup+10;
+   while(!impactRun.MercyRearImpactRecent&&Time.realtimeSinceStartup<impactUntil)yield return null;
+   Need(impactRun.MercyRearImpactRecent&&impactRear.Solid&&impactRear.state.boarded,"actual nearby rear impact produces audible memory without exposure");
+   if(!context)yield return Tap(Key.Q);
+   for(int i=0;i<choices.Count+1&&focus!=impactRear;i++)yield return Tap(Key.Q);
+   Need(focus==impactRear&&context,"native impacted rear window context");
+   yield return Tap(Key.E);Need(impactRear.state.boarded&&impactRear.Solid,"native E does not remove impacted board");
+   prefs.vi=false;yield return Shot("MercyRearHeardImpactEN");prefs.vi=true;yield return Shot("MercyRearHeardImpactVI");
    // Actual finite trade-off: existing original lamp is lost, one carried scrap.
    var lampRun=MercyLastShiftChecks.MercyLampSalvageFixture();var lampHouse=lampRun.ByKey(Parcel.Mercy);var lamp=lampHouse.Find(Fixture.Lamp);
    int beforeLamp=lampRun.bag.Count(Item.Parts);Enter(lampRun);zoom=5.5f;yield return null;
@@ -569,6 +602,8 @@ namespace Greywood {
    yield return Shot("MercyEntryDay");
    var rear=ground.Find(Fixture.Window);g.X=g.CameraX=rear.X;g.Z=g.CameraZ=rear.Z+2.1f;
    g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
+   Need(r.apronMesh.vertices.Any(v=>{var vWorld=r.apron.TransformPoint(v);return vWorld.z>rear.Z+1.5f&&Mathf.Abs(vWorld.x-rear.X)<1.3f;}),
+       "actual rear maintenance landing exists on authored window ground");
    yield return Shot("MercyEntryRearService");
    Panel();yield return null;
    Need(ground.Contains(g.X,g.Z)&&cross&&!cross.gameObject.activeInHierarchy,"interior cut hides outer facade cross");

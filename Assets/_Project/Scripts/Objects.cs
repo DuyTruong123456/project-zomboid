@@ -428,7 +428,7 @@ namespace Greywood
                     s.item=bag.ids[slot];s.condition=100-bag.wear[slot];s.stock=1;s.mealDeadline=Pack.Perishable((Item)s.item)?(bag.PerishableDeadline(slot)==0?-1:bag.PerishableDeadline(slot)):0;bag.RemoveAt(slot);break;
                 case "Lock":case "Unlock":s.locked=!s.locked;break;
                 case "Open":case "Close":
-                    if(s.open && o.Passage && Busy(o.Bounds)){Tell("Clear the opening");return;}
+                    if(s.open && o.Passage && Busy(o.Bounds)){Tell(o.Bounds.Overlaps(X,Z)?"Step clear of the opening first":"Clear the opening");return;}
                     s.open=!s.open;ClearMercyFrontBreach(o);ObserveCalderStationBay(o);Noise(o.X,o.Z,5,"door");break;
                 case "Board":if(Busy(o.Bounds)){Tell("Step back first");return;}if(!bag.Take(Item.Wood)){Need("a plank");return;}s.boarded=true;s.barricadeIntegrity=100;ObserveCalderStationBoard(o);Noise(o.X,o.Z,12,"knock");break;
                 case "Unboard":if(s.barricadeIntegrity>=50&&!bag.Add(Item.Wood)){Tell("Pack full");return;}s.boarded=false;break;

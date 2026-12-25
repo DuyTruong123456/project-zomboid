@@ -76,7 +76,7 @@ namespace Greywood
                 s.condition=Math.Max(0,s.condition-damage);
                 if(s.condition==0){s.broken=true;s.glassCleared=false;s.open=true;s.locked=false;yielded=true;}
             }
-            Changed(target);
+            Changed(target);ObserveMercyRearImpact(target);
             if(yielded)
             {
                 Refresh(true);passageNoise=true;
