@@ -410,12 +410,22 @@ namespace Greywood {
    void Outside(){g.level=0;g.X=g.CameraX=entry.X;g.Z=g.CameraZ=entry.Z-2.1f;g.Refresh(true);g.Travel(0);g.Plant();g.noticeTime=0;zoom=6.1f;Present();}
    void Panel(){g.level=0;g.X=g.CameraX=panel.X+(panel.X>ground.x?-.85f:.85f);g.Z=g.CameraZ=panel.Z;g.Refresh(true);g.Travel(0);g.Plant();Present();}
    MercyEntryRig Rig()=>chunks[Parcel.Mercy].mercyEntry;
+   Transform Sign(Chunk c)=>c.facade.Find(t=>t&&t.name=="Cross.0");
    Color Emission(MercyEntryRig rig){var b=new MaterialPropertyBlock();rig.diffuser.GetPropertyBlock(b,rig.index);return b.GetColor("_EmissionColor");}
    Outside();yield return null;
    var r=Rig();Need(r!=null&&r.canopy.name=="MercyEntryCanopy.0"&&r.diffuser&&r.light&&r.canopy.gameObject.activeInHierarchy,"actual dedicated main canopy, physical fixture and material binding");
    Need(r.canopy.GetComponentsInChildren<Collider>(true).Length==0&&entry.Solid&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="WALK-IN")==1,"original closed door collision preserved and exactly one actual sign");
    Need(r.active==false&&!r.light.enabled&&Emission(r).maxColorComponent<.0001f,"actual daylight no fake exterior glow");
+   var cross=Sign(chunks[Parcel.Mercy]);
+   Need(cross&&cross.gameObject.activeInHierarchy&&!chunks[Parcel.Mercy].trim.Contains(cross)&&
+        chunks[Parcel.Mercy].models.Count(t=>t==cross)==1&&cross.GetComponentsInChildren<Collider>(true).Length==0,
+        "actual original exterior cross is visible once, facade scoped and noncolliding");
    yield return Shot("MercyEntryDay");
+   Panel();yield return null;
+   Need(ground.Contains(g.X,g.Z)&&cross&&!cross.gameObject.activeInHierarchy,"interior cut hides outer facade cross");
+   yield return Shot("MercyEntryInteriorCrossHidden");
+   Outside();yield return null;
+   Need(cross&&cross.gameObject.activeInHierarchy,"return outside restores original cross");
    // Controlled illumination scenario changes clock through test setup only.
    g.minutes=1300;Panel();if(ground.Power)g.Act(panel,"Switch off");Need(!ground.Power,"real ground floor breaker off");
    Outside();yield return null;r=Rig();Need(r.active==false&&!r.light.enabled&&Emission(r).maxColorComponent<.0001f,"actual night blackout dark lens and no light");
@@ -429,8 +439,18 @@ namespace Greywood {
    if(oldRenderer){var block=new MaterialPropertyBlock();oldRenderer.GetPropertyBlock(block,oldSlot);Need(block.isEmpty,"actual retired lens property block cleared");}
    Need(!oldLight,"old exterior light destroyed on retirement");
    Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="WALK-IN")==1,"real restored circuit and no duplicate sign after streaming");
+   var returnedCross=Sign(chunks[Parcel.Mercy]);
+   Need(returnedCross&&returnedCross.gameObject.activeInHierarchy&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="Cross.0")==1,"exterior cross restored exactly once after streamed return");
    var other=g.ByKey(MedicalCampusAppearance.WestClinic);g.X=g.CameraX=other.x;g.Z=g.CameraZ=other.z-other.d-2;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
    Need(chunks.TryGetValue(other.id,out var oc)&&oc.mercyEntry==null&&oc.facade.Exists(t=>t&&t.name.StartsWith("MedicalCanopy.")),"other real medical site retains original generic canopy");
+   if(other.plan==Plan.Ward)
+   {
+    var otherCross=Sign(oc);
+    Need(otherCross&&otherCross.gameObject.activeInHierarchy&&!oc.trim.Contains(otherCross),"other ward retains visible actual exterior sign");
+    var interior=other.Find(Fixture.Door);Need(interior!=null,"other real door");
+    g.X=g.CameraX=interior.X;g.Z=g.CameraZ=interior.Z+1.5f;g.Refresh(true);g.Travel(0);Present();yield return null;
+    Need(other.Contains(g.X,g.Z)&&otherCross&&!otherCross.gameObject.activeInHierarchy,"other ward cut hides facade cross");
+   }
    Debug.Log("Mercy entry art smoke PASS: actual main-only canopy, original door collision, daylight/night power, streamed cleanup and unchanged other site");
    inRun=false;RequestOrderlyExit();
   }

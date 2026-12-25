@@ -394,8 +394,11 @@ namespace Greywood
             }
             else if(!school&&!mall){Add("Sill",h.x,h.z+h.d).localScale=new Vector3(.20f,3.1f,1);
                 Add("Sill",h.x,h.z+h.d,2.25f).localScale=new Vector3(.21f,1.65f,1);}
-            if(h.plan==Plan.Ward)Add("Cross",h.x-2.36f,h.z-h.d-.15f,1.64f,0,1.78f);
             for(int i=firstTrim;i<c.models.Count;i++)c.trim.Add(c.models[i]);
+            // This is an exterior wall sign, not doorway trim. Keep it with
+            // the facade so an interior/peek/obstruction cut never leaves a
+            // floating red cross in the revealed admissions aisle.
+            if(h.plan==Plan.Ward)c.facade.Add(Add("Cross",h.x-2.36f,h.z-h.d-.15f,1.64f,0,1.78f));
             if(h.Suite || h.id>=150)
             {
                 var path=Add("Foundation",h.x,h.z-h.d-1.46f,-.085f,0,1,1);
