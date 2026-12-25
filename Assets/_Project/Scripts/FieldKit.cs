@@ -79,23 +79,26 @@ namespace Greywood
             bool all=qty>1 && Button(x+220,516,211,"Take all",false,58);
             bool half=qty>2 && Button(splitActions?x+220:x,589,splitActions?211:431,"Take half",false,58);
             if(Button(x,516,qty>1?207:431,"Take one",true,58) || equip || all || half)
-            {
-                int dest=System.Array.IndexOf(game.bag.counts,0);
-                int before=game.bag.Count(item);
-                for(int i=0;i<(all?qty:half?qty/2:1);i++)
-                {
-                    game.Act(o,floor?"Pick up":"Take");
-                    if(game.bag.Count(item)==before+i)break;
-                }
-                int taken=game.bag.Count(item)-before;
-                if(taken>0)
-                {
-                    game.Tell(Tr(Pack.Labels[id])+"   +"+taken+(all && taken<qty?"   /   "+Tr("Pack full"):""));
-                    if(equip && !Switch(id+1,dest))game.Tell("Stored in pack • hands busy");
-                    if(equip || taken==qty)Show(ScreenMode.Play);
-                }
-            }
+                TakeLootSelection(o,item,floor,qty,equip,all,half);
             Text(x,680,950,game.noticeTime>0?Message(game.notice):"",18,Gold);
+        }
+        void TakeLootSelection(Fitting o,Item item,bool floor,int qty,bool equip,bool all,bool half)
+        {
+            int id=(int)item;
+            int dest=System.Array.IndexOf(game.bag.counts,0);
+            int before=game.bag.Count(item);
+            for(int i=0;i<(all?qty:half?qty/2:1);i++)
+            {
+                game.Act(o,floor?"Pick up":"Take");
+                if(game.bag.Count(item)==before+i)break;
+            }
+            int taken=game.bag.Count(item)-before;
+            if(taken>0)
+            {
+                game.Tell(Tr(Pack.Labels[id])+"   +"+taken+(all && taken<qty?"   /   "+Tr("Pack full"):""));
+                if(equip && !Switch(id+1,dest))game.Tell("Stored in pack • hands busy");
+                if(equip || taken==qty)Show(ScreenMode.Play);
+            }
         }
         bool work;
         static readonly string[] labels={"Head","Body","Legs","Feet","Backpack","Primary","Secondary","Belt","Light"};

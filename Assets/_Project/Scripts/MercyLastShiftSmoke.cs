@@ -179,6 +179,16 @@ namespace Greywood {
    SelectMember(rearPatient.id);Need(rearIntake.RecruitTo(rearPatient,Parcel.Mercy)=="Escort to Mercy admissions","rear choice reserved bed");
    rearIntake.enemies.Add(new Infected(996,rh.x-rh.w-.45f,rh.z-rh.d+.55f){level=0});
    Need(rearIntake.MercyRearIntakeBlocker(rearPatient)=="","rear safe at actual bay despite exterior threat");
+   // Controlled local out-of-position actor: show the real objective and
+   // original bay marker until the player returns to the intake stance.
+   float approachOldX=rearIntake.X,approachOldZ=rearIntake.Z;
+   rearIntake.X=rearIntake.CameraX=rh.x+2f;rearIntake.Z=rearIntake.CameraZ=rh.z+2.58f;rearIntake.Plant();rearIntake.Refresh(true);rearIntake.Travel(0);Present();
+   Need(rearIntake.MercyRearIntakeApproach(rearPatient)&&!rearIntake.MercyRearIntakeReady(rearPatient),"genuine local rear approach, not premature check-in");
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=rearIntake.LastShiftRow;yield return null;
+   prefs.vi=false;yield return Shot("MercyRearApproachJournalEN");prefs.vi=true;yield return Shot("MercyRearApproachJournalVI");
+   rearIntake.X=rearIntake.CameraX=approachOldX;rearIntake.Z=rearIntake.CameraZ=approachOldZ;rearIntake.Plant();rearIntake.Refresh(true);rearIntake.Travel(0);Present();
+   Show(ScreenMode.Camp);SelectMember(rearPatient.id);yield return null;
+   Need(rearIntake.MercyRearIntakeReady(rearPatient),"return to exact original valid intake stance");
    prefs.vi=false;yield return Shot("MercyRearIntakeChoiceEN");prefs.vi=true;yield return Shot("MercyRearIntakeChoiceVI");
    Need(rearIntake.LastShiftObjective=="Check Emily in at the rear ward"&&rearIntake.LastShiftDestination(out float rearX,out float rearZ)&&
      Mathf.Abs(rearX-(rh.x-1.3f))<.001f&&Mathf.Abs(rearZ-(rh.z+2.58f))<.001f,"actual ready rear target, not front");
@@ -359,6 +369,25 @@ namespace Greywood {
      Need(copy.FileLastShift(true)=="Last shift already recorded"&&count==(copy.lastShiftBase==0?copy.locker.Count(Item.Kit):copy.Base(copy.lastShiftBase).stores.Count(Item.Kit)),"no repeat debit after actual load");
     }finally{if(File.Exists(file))File.Delete(file);}
    }
+   // Real three-spear crate in the existing Ash barn. Both independent
+   // actions are captured before handling; invoke the exact GUI action
+   // method in controlled fixtures (not a claim of physical mouse input).
+   foreach(bool equipLoot in new[]{false,true}){
+    var lootRun=new Expedition{scares=false,silence=999,minutes=740};lootRun.enemies.Clear();
+    var ash=lootRun.ByKey(1);var crate=ash?.items.Find(f=>f.id==111);
+    Need(ash!=null&&crate!=null&&crate.kind==Fixture.Box&&crate.loot==Item.Spear&&crate.state.stock==3,"genuine authored three-spear crate");
+    Enter(lootRun);At(lootRun,crate);yield return null;
+    lootRun.Act(crate,"Open");lootRun.Act(crate,"Search");
+    float searchEnd=Time.realtimeSinceStartup+20;while(lootRun.searching!=null&&Time.realtimeSinceStartup<searchEnd)yield return null;
+    Need(crate.state.searched&&crate.state.stock==3&&mode==ScreenMode.Loot&&lootSource==crate,"actual ordinary timed search opens three-weapon loot panel");
+    int beforeSpears=lootRun.bag.Count(Item.Spear),beforeDraw=lootRun.Drawn;
+    if(!equipLoot){prefs.vi=false;yield return Shot("LootThreeSpearsEN");prefs.vi=true;yield return Shot("LootThreeSpearsVI");}
+    TakeLootSelection(crate,Item.Spear,false,3,equipLoot,false,!equipLoot);yield return null;
+    Need(crate.state.stock==2,"exact one from three for each independent action");
+    if(equipLoot){yield return new WaitForSecondsRealtime(.8f);Need(lootRun.Drawn==(int)Item.Spear+1&&mode==ScreenMode.Play,"take and equip switches real weapon after finite take");}
+    else {Need(lootRun.bag.Count(Item.Spear)==beforeSpears+1&&lootRun.Drawn==beforeDraw&&mode==ScreenMode.Loot,"take half stays in loot without switching");yield return Shot("LootTwoSpearsVI");}
+   }
+   prefs.vi=failedLanguage;
    Debug.Log("Mercy Last Shift smoke PASS: two real keyboard entries, bilingual discovery, real timed manual release, alarm restores, distinct actual outcome records and save reload");
    inRun=false;RequestOrderlyExit();
   }
