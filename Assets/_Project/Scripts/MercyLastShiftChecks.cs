@@ -172,6 +172,16 @@ namespace Greywood
     Need(g.TrackLastShift()&&!g.MercyInspectionActive&&g.LastShiftDestination(out sx,out sz)&&sx==p.x&&sz==p.z,"explicit return to mission");
     At(g,p.x,p.z-.65f);
     Need(g.RecruitTo(p,h.id)=="Escort to Mercy admissions","local resume");
+    // Exact controlled local geometry: the closed divider is behind them,
+    // Emily is near the treatment bay but the player is still several
+    // steps away. The ordinary rear guard refuses check-in, yet navigation
+    // must point at the real bay, not send them across a closed divider.
+    float playerX=g.X,playerZ=g.Z;
+    At(g,h.x+2.0f,h.z+2.58f);
+    Need(g.MercyRearIntakeApproach(p)&&!g.MercyRearIntakeReady(p)&&g.LastShiftObjective=="Approach the rear treatment bay together"&&
+      g.LastShiftDestination(out float approachX,out float approachZ)&&Math.Abs(approachX-(h.x-1.3f))<.001f&&Math.Abs(approachZ-(h.z+2.58f))<.001f,"local approach marker without early arrival");
+    Need(!p.joined&&g.BedsUsed(home,true)==1&&g.bag.Count(Item.Bandage)==stock-1,"advisory preserves bed and paid aid");
+    At(g,playerX,playerZ);
     // Exterior threat near the front, but not near either actor in
     // the rear treatment bay. Local check-in is not whole-clinic security.
     g.enemies.Add(new Infected(996,h.x-h.w-.45f,h.z-h.d+.55f){level=0});
