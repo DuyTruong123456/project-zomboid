@@ -137,9 +137,9 @@ namespace Greywood
     // Cycle other real authored places; crossing floors still goes via
     // ordinary stairs. Cancel returns to the held patient rather than a pin.
     Need(g.CycleMercyInspection()&&g.CycleMercyInspection()&&g.CycleMercyInspection()&&g.MercyInspectionName=="Front courtyard"&&
-      g.LastShiftDestination(out sx,out sz)&&sx==entrance.X&&sz==entrance.Z-1.45f,"actual front exterior point");
+      g.LastShiftDestination(out sx,out sz)&&Math.Abs(sx-entrance.X)<.001f&&Math.Abs(sz-(entrance.Z-1.45f))<.001f,"actual front exterior point "+g.MercyInspectionName+" actual "+sx+","+sz+" target "+entrance.X+","+(entrance.Z-1.45f));
     var window=h.Find(Fixture.Window);
-    Need(g.CycleMercyInspection()&&g.MercyInspectionName=="Rear service yard"&&g.LastShiftDestination(out sx,out sz)&&sx==window.X&&sz==window.Z+1.45f,"actual rear exterior point");
+    Need(g.CycleMercyInspection()&&g.MercyInspectionName=="Rear service yard"&&g.LastShiftDestination(out sx,out sz)&&Math.Abs(sx-window.X)<.001f&&Math.Abs(sz-(window.Z+1.45f))<.001f,"actual rear exterior point "+g.MercyInspectionName+" actual "+sx+","+sz);
     var stairs=h.Find(Fixture.Stairs);
     Need(g.CycleMercyInspection()&&g.MercyInspectionName=="Upper ICU corridor"&&g.LastShiftDestination(out sx,out sz)&&sx==stairs.X&&sz==stairs.Z,"upper observation goes by actual stairs from ground");
     Need(g.TrackLastShift()&&!g.MercyInspectionActive&&g.LastShiftDestination(out sx,out sz)&&sx==p.x&&sz==p.z,"explicit return to mission");
