@@ -220,7 +220,9 @@ namespace Greywood {
    prefs.vi=false;yield return Shot("MercyScoutPausedEN");prefs.vi=true;yield return Shot("MercyScoutPausedVI");
    Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=chosen.LastShiftRow;yield return null;
    Need(chosen.LastShiftObjective=="Return to Emily after scouting"&&chosen.LastShiftDestination(out float sx,out float sz)&&System.Math.Abs(sx-evacuee.x)<.01f&&System.Math.Abs(sz-evacuee.z)<.01f,"real held survivor tracking");
-   prefs.vi=false;yield return Shot("MercyScoutJournalEN");prefs.vi=true;yield return Shot("MercyScoutJournalVI");
+   prefs.vi=false;yield return Shot("MercyScoutJournalEN");yield return Shot("MercyResupplyOfferedEN");
+   prefs.vi=true;yield return Shot("MercyScoutJournalVI");yield return Shot("MercyResupplyOfferedVI");
+   Need(!chosen.LastShiftShowPreparation&&!chosen.LastShiftCanFile,"held resupply action row is not occupied by preparation or historical choice");
    Need(chosen.MercyResupplyAvailable&&chosen.TrackMercyResupply()&&chosen.MercyResupplyActive&&
        chosen.LastShiftTrackedObjective=="Return home for supplies"&&chosen.LastShiftDestination(out float rx,out float rz)&&
        System.Math.Abs(rx-chosen.camp.GateX)<.01f&&System.Math.Abs(rz-chosen.camp.GateZ)<.01f,

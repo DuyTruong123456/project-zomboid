@@ -663,8 +663,14 @@ namespace Greywood
             {
                 bool resupply=game.MercyResupplyActive;
                 if(Button(x,653,198,scouting||resupply?"Return to mission":"Track",game.tracking==Expedition.LastShiftTracking,48,16))game.TrackLastShift();
-                if(game.MercyResupplyAvailable&&!resupply&&Button(x+209,653,198,"Resupply at home",false,48,15))game.TrackMercyResupply();
-                if(resupply)Text(x+209,655,198,"No guarantee of safety",14,Gold,42);
+                // The right footer always belongs to Map, drawn later.
+                // Use the dedicated action row only when the observation
+                // warning is not occupying it. Return to mission exits scouting.
+                if(!scouting&&game.MercyResupplyAvailable)
+                {
+                    if(resupply)Text(x,FieldJournalLayout.FullActionTop,405,"No guarantee of safety",14,Gold,FieldJournalLayout.FullActionHeight,TextAnchor.MiddleCenter);
+                    else if(Button(x,FieldJournalLayout.FullActionTop,405,"Resupply at home",false,FieldJournalLayout.FullActionHeight,15))game.TrackMercyResupply();
+                }
             }
         }
         void IrisReturnNotebook(float x)

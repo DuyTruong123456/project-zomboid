@@ -54,6 +54,12 @@ public sealed class FieldJournalLayoutTests
         Assert.GreaterOrEqual(FieldJournalLayout.LastShiftChoiceOffset-FieldJournalLayout.LastShiftChoiceWidth,8);
         Assert.LessOrEqual(FieldJournalLayout.LastShiftChoiceOffset+FieldJournalLayout.LastShiftChoiceWidth,418);
     }
+    [Test] public void MercyResupplyRowFitsBetweenScoutSelectorAndMap()
+    {
+        Assert.GreaterOrEqual(FieldJournalLayout.FullActionTop,584+24+4);
+        Assert.GreaterOrEqual(FieldJournalLayout.FooterTop-FieldJournalLayout.FullActionTop-FieldJournalLayout.FullActionHeight,4);
+        Assert.Less(405f,418f);
+    }
     [Test] public void MissionActionRowIsSeparatedFromMapFooter()
     {
         Assert.Less(FieldJournalLayout.FullActionTop+FieldJournalLayout.FullActionHeight,FieldJournalLayout.FooterTop);
