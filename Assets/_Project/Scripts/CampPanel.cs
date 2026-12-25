@@ -445,7 +445,7 @@ namespace Greywood
             else if(p.salvageLoad>0||p.courier.HasCargo)Text(x+122,243,552,"Cargo: "+game.CrewCargo(p),15,Gold,25);
             else if(p.RelationshipLevel>0)Text(x+122,239,552,p.RelationshipEvidenceText,13,Gold,26);
             if(!p.joined){
-                Text(x,286,646,p.EscortScouting?"Emily will wait here; her bed is reserved":p.escort?(game.MercyLocalAdmissions(p)?(game.MercyRearIntakeReady(p)?"Rear ward check-in available • stay inside":"Escort to Mercy admissions • stay inside"):"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs"):p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
+                Text(x,286,646,p.EscortScouting?(game.HeldMercyWardBedAvailable(p)?"Local ward bed available. Choose Mercy below before scouting outside.":"Emily will wait here; her bed is reserved"):p.escort?(game.MercyLocalAdmissions(p)?(game.MercyRearIntakeReady(p)?"Rear ward check-in available • stay inside":"Escort to Mercy admissions • stay inside"):"Escort to "+game.Base(p.homeId).Name+" • stay close through doors and stairs"):p.talked?Resident.Stories[p.id]:"Approach and ask what happened.",19,Ivory,83);
                 if(p.id==HikerRescue.Index && game.HikerUrgent)Text(x,376,645,game.HikerTimeLabel,17,Red);
                 if(p.aided&&(p.hp<100||p.bleedRate>0||p.woundSeverity>0))
                 {
@@ -490,7 +490,11 @@ namespace Greywood
                                     int i=(shelterIndex+shelterCount-1)%shelterCount;
                                     escortDestinationPreview=i==0?game.camp.id:game.outposts[i-1].id;
                                 }
-                                Text(x+120,588,408,Tr(preview.Name)+" • "+Tr("Spare beds")+": "+free,15,free>0?Green:Red,34,TextAnchor.MiddleCenter,localize:false);
+                                // EscortVacancies deliberately includes her own reservation:
+                                // that is availability to Emily, not a free bed for others.
+                                bool ownReservation=preview.id==p.homeId;
+                                string bedStatus=ownReservation?Tr("Emily's bed reserved"):Tr("Spare beds")+": "+free;
+                                Text(x+120,588,408,Tr(preview.Name)+" • "+bedStatus,15,ownReservation||free>0?Green:Red,34,TextAnchor.MiddleCenter,localize:false);
                                 if(Button(x+538,588,110,">",false,34,17))
                                 {
                                     int i=(shelterIndex+1)%shelterCount;

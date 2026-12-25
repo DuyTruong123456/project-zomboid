@@ -978,6 +978,28 @@ namespace Greywood
 
 
                     yield return Capture(id==Parcel.Mercy?"MercyEmergencyCubicle":"MercyICUCubicles",.18f);
+                    if(id==Parcel.Mercy)
+                    {
+                        var supplies=h.Find(Fixture.Cupboard);var cabinet=c.props.Find(p=>p.o==supplies);
+                        Require(supplies.id==4917&&supplies.state.stock==2&&supplies.loot==Item.Bandage&&supplies.Solid&&
+                            cabinet!=null&&cabinet.model.name=="MedicalCabinet.0"&&cabinet.moving&&cabinet.moving.name=="MedicalCabinetDoor.0"&&
+                            Quaternion.Angle(cabinet.model.rotation,Quaternion.Euler(0,90,0))<.2f&&
+                            cabinet.model.GetComponentsInChildren<Collider>(true).Length==0&&cabinet.moving.GetComponentsInChildren<Collider>(true).Length==0,
+                            "actual clinical cabinet and hinge only on original stocked fitting");
+                        g.X=g.CameraX=supplies.X+1.1f;g.Z=g.CameraZ=supplies.Z;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
+                        Require(h.Contains(g.X,g.Z)&&!supplies.Bounds.Overlaps(g.X,g.Z)&&g.Range(supplies.X,supplies.Z)<2,"actual room-side cabinet stance");
+                        c=chunks[Parcel.Mercy];cabinet=c.props.Find(p=>p.o==supplies);
+                        var hingeClosed=cabinet.moving.rotation;
+                        yield return Capture("MercyAdmissionsCabinetClosed",.18f);
+                        int stock=supplies.state.stock;
+                        g.Act(supplies,"Open");Require(supplies.state.open,"actual ordinary cabinet open");
+                        Animate(cabinet,1);Present();yield return null;
+                        Require(Quaternion.Angle(hingeClosed,cabinet.moving.rotation)>80&&supplies.state.stock==stock&&supplies.Solid,"actual independent door opens while physical footprint and stock remain");
+                        yield return Capture("MercyAdmissionsCabinetOpened",.18f);
+                        g.Act(supplies,"Close");Animate(cabinet,1);Present();yield return null;
+                        Require(!supplies.state.open&&supplies.state.stock==stock&&Quaternion.Angle(hingeClosed,cabinet.moving.rotation)<.2f,"actual cabinet closes on original hinge");
+                        yield return Capture("MercyAdmissionsCabinetReclosed",.18f);
+                    }
                 }
                 var surgery=g.ByKey(Parcel.WardFloor);var table=surgery.Find(Fixture.Table);var medicalCase=surgery.Find(Fixture.Case);
                 Require(MedicalCampusAppearance.TheatreTable(table)&&MedicalCampusAppearance.TheatreCase(medicalCase)&&table.Bounds.w==2&&table.Bounds.d==.70f&&table.Solid&&medicalCase.state.stock==2,"actual full-sized surgery table and finite supply case on original IDs");

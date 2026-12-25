@@ -106,6 +106,8 @@ namespace Greywood
             ["Mercy: shelter reservation changed"]="Mercy: đã đổi nơi giữ giường",
             ["Reserve selected shelter"]="Giữ giường nơi đã chọn",
             ["Reserved shelter"]="Nơi đang giữ giường",
+            ["Emily's bed reserved"]="Đã giữ giường cho Emily",
+            ["Local ward bed available. Choose Mercy below before scouting outside."]="Có giường trong viện. Chọn Mercy bên dưới trước khi trinh sát bên ngoài.",
             ["Changing shelter does not make the route safe."]="Đổi nơi trú không có nghĩa đường đi an toàn.",
             ["Scout only from a safe place beside Emily"]="Chỉ trinh sát khi đang ở nơi an toàn cạnh Emily",
             ["Emily will wait here; her bed is reserved"]="Emily chờ tại đây; vẫn giữ giường cho cô ấy",

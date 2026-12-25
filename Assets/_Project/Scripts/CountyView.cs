@@ -512,7 +512,7 @@ namespace Greywood
                 medical&&o.kind is Fixture.Door or Fixture.InnerDoor?"MedicalDoor":
                 game.LastShiftNote(o)&&o.id==Parcel.Mercy*100+5?"MercyAdmissionsLedger":
                 MedicalCampusAppearance.SecuredWardMedicine(o)?"MercyWardCabinet":
-                medical&&o.kind==Fixture.Medicine?"MedicalCabinet":
+                (medical&&o.kind==Fixture.Medicine||MedicalCampusAppearance.AdmissionsSuppliesCabinet(o))?"MedicalCabinet":
                 MedicalCampusAppearance.DispensingRack(o)?"MedicalDispensingRack":
                 MedicalCampusAppearance.LabBench(o)?"MedicalLabBench":
                 MedicalCampusAppearance.BedsideCabinet(o)?"MedicalBedsideCabinet":

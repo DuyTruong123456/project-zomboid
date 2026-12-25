@@ -139,6 +139,16 @@ public static class WorldChecks
         Check(MedicalCampusAppearance.TheatreTable(operating)&&operating.Bounds.w==2&&operating.Bounds.d==.70f&&operating.Solid&&
             operating.Title=="Operating table"&&MedicalCampusAppearance.TheatreCase(supply)&&supply.state.stock==2,"actual enlarged surgery table and unchanged finite case stock");
         Check(!MedicalCampusAppearance.TheatreTable(g.shelter.Find(Fixture.Table)),"no global table size changes");
+        var admissions=g.ByKey(Parcel.Mercy);var supplies=admissions.Find(Fixture.Cupboard);
+        Check(MedicalCampusAppearance.AdmissionsSuppliesCabinet(supplies)&&supplies.id==4917&&supplies.kind==Fixture.Cupboard&&
+            supplies.loot==Item.Bandage&&supplies.state.stock==2&&supplies.Container&&supplies.Solid&&
+            Math.Abs(supplies.Bounds.w-.65f)<.001f&&Math.Abs(supplies.Bounds.d-.88f)<.001f&&
+            MedicalCampusAppearance.DisplayYaw(supplies)==90&&admissions.Room(supplies.X,supplies.Z)==0,
+            "original fixed admissions cabinet, finite bandages and physical footprint");
+        Check(!MedicalCampusAppearance.AdmissionsSuppliesCabinet(g.shelter.Find(Fixture.Cupboard))&&
+            !MedicalCampusAppearance.AdmissionsSuppliesCabinet(g.ByKey(51).Find(Fixture.Cupboard))&&
+            !MedicalCampusAppearance.AdmissionsSuppliesCabinet(admissions.Find(Fixture.Medicine)),
+            "no residential or other medical cupboard appearance changes");
 
 
     }

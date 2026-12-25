@@ -21,6 +21,13 @@ public class MercyLastShiftModelTests
    Assert.AreEqual(loaded.X,again.X);Assert.AreEqual(loaded.Z,again.Z);
   }finally{File.Delete(f);}
  }
+ [Test] public void ClinicalAdmissionsCabinetPreservesRealStockAndInteraction(){MercyLastShiftChecks.AdmissionsCabinetStockCycle();}
+ [Test] public void LocalWardChoiceSuggestionIsExplicitAndSafeToOffer()
+ {
+  MercyLastShiftChecks.HeldWardChoiceSuggestion();
+  Assert.AreNotEqual("Local ward bed available. Choose Mercy below before scouting outside.",FieldLocalization.Translate("Local ward bed available. Choose Mercy below before scouting outside.",true));
+  Assert.AreNotEqual("Emily's bed reserved",FieldLocalization.Translate("Emily's bed reserved",true));
+ }
  [Test] public void LocalMercyAdmissionsUsesPhysicalInsideRouteAndExistingReservation()
  {
   MercyLastShiftChecks.LocalAdmissions();

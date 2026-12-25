@@ -107,6 +107,17 @@ namespace Greywood
             if(p.homeId==b.id)return "Reserved shelter unchanged";
             return "";
         }
+        // A real claimed local alternative is worth pointing out before
+        // a held patient is exposed by scouting another exit. This is only
+        // a suggestion; the ordinary reserve and intake guards remain.
+        public bool HeldMercyWardBedAvailable(Resident p)
+        {
+            if(p==null||p.homeId==Parcel.Mercy||HeldMercyDestinationBlocker(p,Parcel.Mercy).Length>0||level!=0)return false;
+            var h=ByKey(Parcel.Mercy);
+            if(h==null||!h.Contains(X,Z)||!h.Contains(p.x,p.z)||h.Room(X,Z)==0||h.Room(p.x,p.z)==0)return false;
+            var divider=h.items.Find(f=>f.id==Parcel.MercyTriageDoor);var door=h.Find(Fixture.Door);
+            return divider!=null&&divider.Solid&&!divider.state.broken&&door!=null&&door.Solid&&!door.state.broken;
+        }
         public string ChangeHeldMercyDestination(Resident p,int destination)
         {
             string blocked=HeldMercyDestinationBlocker(p,destination);

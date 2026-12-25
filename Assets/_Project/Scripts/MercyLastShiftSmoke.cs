@@ -218,6 +218,20 @@ namespace Greywood {
    response=chosen.Recruit(evacuee,"Scout ahead");
    Need(evacuee.EscortScouting&&evacuee.Active&&!evacuee.Following&&chosen.BedsUsed(chosen.camp,true)==1,"actual local scout handler preserves real bed and vulnerability");
    prefs.vi=false;yield return Shot("MercyScoutPausedEN");prefs.vi=true;yield return Shot("MercyScoutPausedVI");
+   // V20 actual rear preparation claimed a local vacant ward but missed
+   // the choice before opening an unsafe exit. Observe the advisory UI with
+   // that exact physical closed-divider state, without auto-reserving.
+   var hintDivider=ch.items.Find(f=>f.id==Parcel.MercyTriageDoor);
+   Need(!chosen.HeldMercyWardBedAvailable(evacuee),"open divider does not suggest local ward");
+   Show(ScreenMode.Play);chosen.X=chosen.CameraX=hintDivider.X;chosen.Z=chosen.CameraZ=hintDivider.Z+1.05f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);
+   chosen.Act(hintDivider,"Close");Need(hintDivider.Solid,"real ordinary divider closed for advisory");
+   chosen.X=chosen.CameraX=evacuee.x;chosen.Z=chosen.CameraZ=evacuee.z-.65f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);Present();yield return null;
+   Show(ScreenMode.Camp);SelectMember(evacuee.id);Need(chosen.HeldMercyWardBedAvailable(evacuee)&&evacuee.homeId==0&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==0,"advisory only no reservation");
+   prefs.vi=false;yield return Shot("MercyHeldLocalWardHintEN");prefs.vi=true;yield return Shot("MercyHeldLocalWardHintVI");
+   Show(ScreenMode.Play);chosen.X=chosen.CameraX=hintDivider.X;chosen.Z=chosen.CameraZ=hintDivider.Z+1.05f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);chosen.Act(hintDivider,"Open");
+   Need(!hintDivider.Solid,"restore original divider before old fixture");
+   chosen.X=chosen.CameraX=evacuee.x;chosen.Z=chosen.CameraZ=evacuee.z-.65f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);Present();yield return null;
+   Show(ScreenMode.Camp);SelectMember(evacuee.id);
    // Preview only; no transfer until explicit local model action.
    Need(chosen.HeldMercyDestinationBlocker(evacuee,0)=="Reserved shelter unchanged","current reservation is visibly non-actionable");
    prefs.vi=false;yield return Shot("MercyHeldShelterCurrentEN");prefs.vi=true;yield return Shot("MercyHeldShelterCurrentVI");
