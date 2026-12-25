@@ -498,7 +498,7 @@ namespace Greywood
                     if(h.Find(Fixture.Stairs) is Fitting stair && Math.Abs(o.X-stair.X)<1.7f && o.Z<h.Divider)blocked=true;
                     foreach(var other in h.items) if(other!=o && (other.Solid||other.Passage) && Overlap(moved,other.Bounds)) blocked=true;
                     if(blocked){s.x=dx;s.z=dz;Tell("Blocked • push from another side");return;}break;
-                case "Dismantle":if(s.stock>0){Tell("Empty it first");return;}if(!bag.Add(Item.Wood)){Tell("Pack full");return;}s.removed=true;Noise(o.X,o.Z,15,"knock");break;
+                case "Dismantle":if(s.stock>0){Tell("Empty it first");return;}if(!bag.Add(Item.Wood)){Tell("Pack full");return;}s.removed=true;Noise(o.X,o.Z,15,"knock");Tell("Recovered one plank • object dismantled");break;
             }
             Changed(o);Refresh(true);
         }

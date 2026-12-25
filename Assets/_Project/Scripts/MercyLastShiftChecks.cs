@@ -281,7 +281,7 @@ namespace Greywood
     var g=MercyChairTradeoffFixture();var chair=g.ByKey(Parcel.Mercy).Find(Fixture.Chair);
     int wood=g.bag.Count(Item.Wood);
     int limit=g.bag.limit;g.bag.limit=g.bag.Load;
-    g.Act(chair,"Dismantle");Need(!chair.state.removed&&g.bag.Count(Item.Wood)==wood,"full pack preserves the real chair");
+    g.Act(chair,"Dismantle");Need(!chair.state.removed&&g.bag.Count(Item.Wood)==wood&&g.notice=="Pack full","full pack preserves the real chair and explains why");
     g.bag.limit=limit;g.Act(chair,"Dismantle");
     Need(chair.state.removed&&g.changes.Contains(chair.state)&&g.bag.Count(Item.Wood)==wood+1,"existing actual finite one plank and lost seat");
     g.Act(chair,"Dismantle");Need(g.bag.Count(Item.Wood)==wood+1,"no repeat dismantle");

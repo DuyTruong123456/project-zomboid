@@ -49,6 +49,7 @@ namespace Greywood
             ["Inspect the rear exit before crossing"]="Kiểm tra lối sau trước khi đi",
             ["Salvage lamp"]="Tháo đèn",
             ["Dismantle: one plank • seat lost"]="Tháo ghế: một ván • mất chỗ ngồi",
+            ["Recovered one plank • object dismantled"]="Thu được một ván • đã tháo đồ vật",
             ["One scrap • lamp and light lost"]="Một phế liệu • mất đèn và ánh sáng",
             ["No salvageable Mercy lamp"]="Không còn đèn Mercy để tháo",
             ["Switch the lamp off first"]="Tắt đèn trước",
