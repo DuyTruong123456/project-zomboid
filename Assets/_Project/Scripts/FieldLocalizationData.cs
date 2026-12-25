@@ -88,6 +88,7 @@ namespace Greywood
             ["Stay close to Emily. Use admissions or close the triage divider for rear ward check-in. Scout ahead if unsafe."]="Bám sát Emily. Đến quầy tiếp nhận hoặc đóng cửa ngăn để tiếp nhận ở khu phía sau. Đi trinh sát nếu chưa an toàn.",
             ["Rear ward check-in"]="Tiếp nhận ở khu phía sau",
             ["Recheck rear intake"]="Kiểm tra tiếp nhận lại",
+            ["Nearby object"]="Đồ vật gần",
             ["Recheck keeps Emily waiting if unsafe."]="Nếu chưa an toàn, Emily vẫn chờ.",
             ["Secure the rear window before check-in"]="Đóng chắc cửa sổ sau trước khi tiếp nhận",
             ["Resume the local escort first"]="Tiếp tục hộ tống tại chỗ trước",

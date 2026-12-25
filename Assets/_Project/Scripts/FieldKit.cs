@@ -287,7 +287,12 @@ namespace Greywood
                     Tr(game.LastShiftDiscovered?"Choose response":"Read admissions ledger"):Tr(verb)+" "+Tr(o.Title);
                 if(game.MercyDividerBreachWarning(o))prompt=Tr("Check divider risk");
                 if(game.MercyRearExitChoice(o))prompt=Tr("Check rear exit risk");
-                if(!Mobile && Button(w/2-156,620,312,"E    /    "+prompt,true))QuickUse(o);
+                // Keyboard E uses the existing world prompt when it is present.
+                // Keep the mouse action and Q/More, but do not display another
+                // contradictory E label for a nearby fixture.
+                bool legacyPrompt=game.Prompt.Length>0;
+                string objectButton=legacyPrompt?Tr("Nearby object")+" / "+prompt:"E    /    "+prompt;
+                if(!Mobile && Button(w/2-156,620,312,objectButton,!legacyPrompt,48,legacyPrompt?15:17))QuickUse(o);
                 if(Button(w/2+160,Mobile?563:620,82,Mobile?"More":"Q  +"))context=true;
                 if(Mobile && game.Prompt.Length==0){
                     Panel(new Rect(w/2-141,567,282,45),ink);

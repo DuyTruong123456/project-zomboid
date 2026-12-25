@@ -2362,7 +2362,17 @@ namespace Greywood
             if(sleepQualitySmoke)
             {
                 void Require(bool ok,string why){if(ok)return;Debug.LogError("Sleep quality smoke failed: "+why);inRun=false;RequestOrderlyExit(1);throw new System.InvalidOperationException(why);}
-                var g=SleepQualityChecks.Home(true);Enter(g);g.Sleep();Present();Require(g.lastSleepQuality>=2&&g.fatigue>10&&g.rested,"actual cold game sleep with historical quality");
+                var g=SleepQualityChecks.Home(true);
+                // Exact starter-bed overlap observed in actual V24 audit:
+                // within AtBed and the real nearby drawer interaction range.
+                g.X=g.CameraX=-1.37f;g.Z=g.CameraZ=1.59f;g.Plant();g.Refresh(true);g.Travel(0);
+                Enter(g);Present();yield return null;var drawer=g.shelter.Find(Fixture.Drawer);
+                Require(g.AtBed&&g.Prompt=="E   Sleep until dawn"&&choices.Contains(drawer),"legacy E sleep and actual nearby drawer coexist");
+                choice=choices.IndexOf(drawer);context=false;yield return null;
+                bool promptLanguage=prefs.vi;prefs.vi=false;yield return Capture("SleepPrimaryNearbyObjectEN",.12f);prefs.vi=true;yield return Capture("SleepPrimaryNearbyObjectVI",.12f);prefs.vi=promptLanguage;
+                Require(focus==drawer&&!context,"nearby drawer remains selectable, no competing keyboard E");
+                yield return KeyTap(Key.E);Present();
+                Require(g.lastSleepQuality>=2&&g.fatigue>10&&g.rested&&!drawer.state.searched,"actual E still sleeps with original historical quality, not search");
                 yield return KeyUntil(Key.H,()=>mode==ScreenMode.Record);skillsOpen=false;yield return Capture("ColdSleepRecordEN",.12f);bool old=prefs.vi;prefs.vi=true;yield return Capture("ColdSleepRecordVI",.12f);prefs.vi=old;
                 string path=Path.Combine(output,"sleep-quality-smoke.json");try{Require(SaveSlots.Write(path,g),"actual disposable save");var copy=SaveSlots.Read(path);Require(copy!=null&&copy.lastSleepQuality==g.lastSleepQuality&&Mathf.Abs(copy.fatigue-g.fatigue)<.001f,"actual saved sleep history");}finally{if(File.Exists(path))File.Delete(path);}
                 SleepQualityChecks.Run();Debug.Log("Sleep quality smoke PASS: actual real timed wet/cold sleep, original dawn and safe warm sleep, localized record and persistent status");inRun=false;RequestOrderlyExit();yield break;
