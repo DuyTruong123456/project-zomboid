@@ -497,9 +497,9 @@ namespace Greywood {
    Need(focus==chair&&context&&chair.Actions(chairRun).Contains("Rest")&&chair.Actions(chairRun).Contains("Dismantle"),"actual local chair context and rest retained");
    prefs.vi=false;yield return Shot("MercyChairTradeoffEN");prefs.vi=true;yield return Shot("MercyChairTradeoffVI");
    int packLimit=chairRun.bag.limit;chairRun.bag.limit=chairRun.bag.Load;
-   ActOn(chair,"Dismantle");yield return null;Need(!chair.state.removed&&chairRun.bag.Count(Item.Wood)==chairWood,"actual full pack preserves seat");
+   ActOn(chair,"Dismantle");yield return null;Need(!chair.state.removed&&chairRun.bag.Count(Item.Wood)==chairWood&&chairRun.notice=="Pack full","actual full pack preserves seat and explains refusal");
    chairRun.bag.limit=packLimit;ActOn(chair,"Dismantle");yield return null;
-   Need(chair.state.removed&&chairRun.bag.Count(Item.Wood)==chairWood+1,"one existing plank and lost real chair");
+   Need(chair.state.removed&&chairRun.bag.Count(Item.Wood)==chairWood+1&&chairRun.notice=="Recovered one plank • object dismantled","one existing plank and lost real chair, success replaces stale failure");
    context=false;yield return Shot("MercyChairAfterDismantleVI");
    string chairSave=Path.Combine(output,"mercy-chair-disposable.json");
    try{

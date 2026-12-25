@@ -283,7 +283,7 @@ namespace Greywood
     int limit=g.bag.limit;g.bag.limit=g.bag.Load;
     g.Act(chair,"Dismantle");Need(!chair.state.removed&&g.bag.Count(Item.Wood)==wood&&g.notice=="Pack full","full pack preserves the real chair and explains why");
     g.bag.limit=limit;g.Act(chair,"Dismantle");
-    Need(chair.state.removed&&g.changes.Contains(chair.state)&&g.bag.Count(Item.Wood)==wood+1,"existing actual finite one plank and lost seat");
+    Need(chair.state.removed&&g.changes.Contains(chair.state)&&g.bag.Count(Item.Wood)==wood+1&&g.notice=="Recovered one plank • object dismantled","existing finite one plank and lost seat, successful notice replaces earlier error");
     g.Act(chair,"Dismantle");Need(g.bag.Count(Item.Wood)==wood+1,"no repeat dismantle");
     g.Refresh(true);Need(chair.state.removed,"existing change persists");
   }
