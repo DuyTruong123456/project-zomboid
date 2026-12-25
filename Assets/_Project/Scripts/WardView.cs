@@ -221,10 +221,10 @@ namespace Greywood
                     "111010010010111","111100100100111","111100110100111"};
                 const float dot=.068f;float x0=rear.X-letters.Length*dot*2;
                 float z0=az+1.52f;
-                for(int c=0;c<letters.Length;c++)for(int row=0;row<5;row++)for(int col=0;col<3;col++)
+                for(int glyph=0;glyph<letters.Length;glyph++)for(int row=0;row<5;row++)for(int col=0;col<3;col++)
                 {
-                    if(letters[c][row*3+col]!='1')continue;
-                    float px=x0+(c*4+col)*dot,pz=z0+(4-row)*dot;
+                    if(letters[glyph][row*3+col]!='1')continue;
+                    float px=x0+(glyph*4+col)*dot,pz=z0+(4-row)*dot;
                     Quad(px,pz,px+dot*.86f,pz+dot*.86f,y+.005f,2);
                 }
                 // Two quiet, interrupted edge stripes at the real window,
