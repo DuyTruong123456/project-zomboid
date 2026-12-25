@@ -35,6 +35,11 @@ namespace Greywood
                 return;
             }
             if(o.kind==Fixture.Stairs){game.Tell("Walk onto the steps to change floors");return;}
+            // A real local breach with a living patient behind the divider
+            // changes the quick-use prompt to an explicit choice. The normal
+            // Open action remains legal on the context menu, never locked.
+            if(game.MercyDividerBreachWarning(o)&&choices.Contains(o))
+            {context=true;placeSlot=-1;game.Tell(Expedition.MercyBreachCue);return;}
             if(o.Container && !o.state.locked && !o.state.broken && !o.state.open)game.Act(o,"Open");
             if(o.kind==Fixture.Drop){game.Act(o,"Pick up");return;}
             if(game.Secured(o)){game.Act(o,"Release");return;}
@@ -278,6 +283,7 @@ namespace Greywood
                 if(game.Secured(o))verb="Release";else if(o.Passage && o.state.locked)verb="Unlock";
                 string prompt=game.LastShiftNote(o)&&(!game.LastShiftDiscovered||game.LastShiftActive)?
                     Tr(game.LastShiftDiscovered?"Choose response":"Read admissions ledger"):Tr(verb)+" "+Tr(o.Title);
+                if(game.MercyDividerBreachWarning(o))prompt=Tr("Check divider risk");
                 if(!Mobile && Button(w/2-156,620,312,"E    /    "+prompt,true))QuickUse(o);
                 if(Button(w/2+160,Mobile?563:620,82,Mobile?"More":"Q  +"))context=true;
                 if(Mobile && game.Prompt.Length==0){
@@ -310,6 +316,8 @@ namespace Greywood
                 Text(x+16,y+130,335,Tr(game.ColdStorageStatus)+"   "+game.coldStorage.Load+"/"+Expedition.ColdStorageCapacity+" kg",13,game.ColdStorageCooling?Green:Gold,20);
             else if(BathWater.Eligible(o))
                 Text(x+16,y+130,335,game.BathWaterInspect(o),13,BathWater.Remaining(o)>0?Green:Gold,20);
+            else if(game.MercyDividerBreachWarning(o))
+                Text(x+16,y+130,335,Tr("Front breach heard • Emily behind divider"),13,Gold,20);
             else if(game.ScheduledUtility(o)&&o.kind==Fixture.Panel)
                 Text(x+16,y+130,335,Tr(game.LocalMainsStatus(o))+" "+Tr("Day")+" "+game.LocalMainsNextDay(o)+" "+game.LocalMainsNextTime(o),13,o.house.MainsAvailable?Green:Gold,20);
             // Two equal, explicitly described responses, not an arbitrary
@@ -346,7 +354,8 @@ namespace Greywood
             {
                 float a=x+14+j%2*169,b=y+151+j/2*52;
                 string icon=action switch {"Search"=>"?","Open"=>"›","Close"=>"‹","Take" or "Pick up"=>"+","Inspect"=>"i","Break"=>"!","Board"=>"=",_=>"·"};
-                if(Button(a,b,161,icon+"   "+Tr(action),j==0,46,16))
+                bool breachChoice=action=="Open"&&game.MercyDividerBreachWarning(o);
+                if(Button(a,b,161,breachChoice?Tr("Open anyway"):icon+"   "+Tr(action),j==0&&!breachChoice,46,16))
                 {
                     ActOn(o,action);
                     break;

@@ -11,7 +11,37 @@ namespace Greywood
         public bool lastShiftDiscovered,lastShiftReservedKit;
         public float lastShiftFiledAt,lastShiftReserveUsedAt;
         public int lastShiftReservePatient=-1;
-        [NonSerialized] bool lastShiftManualWorking;
+        [NonSerialized] bool lastShiftManualWorking,mercyFrontBreachHeard;
+        public const string MercyBreachCue="Mercy front breach heard • keep the divider closed";
+        public const string MercyRearScoutAdvice="Keep the divider closed. Scout the rear service yard alone, then return to Emily.";
+        public const string MercyBreachJournalAdvice="Front breach heard. Keep the divider closed; inspect the rear exit before crossing.";
+        // Local knowledge is acquired only by the real nearby breach sound.
+        // No enemy position, remote damage check, immunity or saved quest flag.
+        bool MercyRearPatientPartition(Resident p)
+        {
+            if(!LastShiftActive||p==null||p!=LastShiftEmily||p.hp<=0||(!p.joined&&!p.escort)||
+                p.homeId!=Parcel.Mercy||level!=0||p.level!=0)return false;
+            var h=ByKey(Parcel.Mercy);var d=h?.items.Find(f=>f.id==Parcel.MercyTriageDoor);
+            return h!=null&&Base(h.id)?.claimed==true&&h.Contains(X,Z)&&h.Contains(p.x,p.z)&&
+                h.Room(X,Z)>0&&h.Room(p.x,p.z)>0&&d!=null&&d.Solid&&!d.state.broken;
+        }
+        internal bool ObserveMercyFrontBreach(Fitting door)
+        {
+            if(door==null||door.house?.id!=Parcel.Mercy||door.kind!=Fixture.Door||
+                level!=0||Range(door.X,door.Z)>=12||!door.state.broken)return false;
+            mercyFrontBreachHeard=true;
+            return MercyRearPatientPartition(LastShiftEmily);
+        }
+        internal void ClearMercyFrontBreach(Fitting door)
+        {
+            if(door?.house?.id==Parcel.Mercy&&door.kind==Fixture.Door&&!door.state.broken&&door.Solid)
+                mercyFrontBreachHeard=false;
+        }
+        public bool MercyRearHoldScoutAdvice(Resident p)=>p?.EscortScouting==true&&MercyRearPatientPartition(p);
+        public bool MercyRearBreachRisk=>mercyFrontBreachHeard&&MercyRearPatientPartition(LastShiftEmily);
+        public bool MercyDividerBreachWarning(Fitting door)=>MercyRearBreachRisk&&door?.id==Parcel.MercyTriageDoor&&
+            door.house?.id==Parcel.Mercy&&!door.state.boarded&&!door.state.open&&Range(door.X,door.Z)<2;
+
         public bool LastShiftDiscovered=>lastShiftDiscovered;
         // A resident already inside a claimed hospital may check in at the
         // original admissions desk. Do not force them through the exterior
@@ -169,6 +199,8 @@ namespace Greywood
                 if(LastShiftFailed)return "Emily was lost before the rescue could be recorded. You can still explore and restore Mercy, but there is no completed rescue or medical reserve to claim.";
                 if(lastShiftPlan==0)return "The admissions ledger names Emily in the rear ward. Choose a quiet evacuation or a local ward response; do not assume the front corridor is safe.";
                 var p=LastShiftEmily;
+                if(MercyRearHoldScoutAdvice(p))return MercyRearScoutAdvice;
+                if(MercyRearBreachRisk&&p?.joined==true)return MercyBreachJournalAdvice;
                 if(p?.EscortScouting==true)return MercyLocalRearShelter(p)?
                     "Mercy bed reserved. Resume together toward the rear treatment bay when safe. Emily can still be injured.":
                     "Scout the exit or return home for supplies. Emily may seek cover, but can still be injured. Her reserved bed remains until the escort ends.";

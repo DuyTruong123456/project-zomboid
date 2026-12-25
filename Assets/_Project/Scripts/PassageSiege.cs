@@ -81,7 +81,8 @@ namespace Greywood
             {
                 Refresh(true);passageNoise=true;
                 try{Noise(target.X,target.Z,14,target.kind==Fixture.Window?"glass":"knock");}finally{passageNoise=false;}
-                if(Range(target.X,target.Z)<12)Tell(s.broken?"Infected breached "+target.Title:"Barricade torn down");
+                if(Range(target.X,target.Z)<12)Tell(ObserveMercyFrontBreach(target)?MercyBreachCue:
+                    s.broken?"Infected breached "+target.Title:"Barricade torn down");
                 e.pathDelay=0;
                 if(!target.Solid){e.breachTarget=0;e.breachInterest=0;e.memory=Math.Max(4,e.memory);}
             }

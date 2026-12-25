@@ -272,6 +272,18 @@ namespace Greywood {
    Need(response=="New shelter reserved; Emily is still waiting"&&evacuee.EscortScouting&&!evacuee.Following&&
         chosen.BedsUsed(chosen.camp,true)==0&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==1&&chosen.lastShiftOutcome==0,"held destination transfer is one real reservation");
    yield return Shot("MercyHeldShelterChangedVI");prefs.vi=false;yield return Shot("MercyHeldShelterChangedEN");prefs.vi=true;
+   // The genuinely reserved local ward is now held behind a real closed
+   // divider. Offer a meaningful solitary rear scouting choice.
+   Show(ScreenMode.Play);chosen.X=chosen.CameraX=hintDivider.X;chosen.Z=chosen.CameraZ=hintDivider.Z+1.05f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);
+   chosen.Act(hintDivider,"Close");
+   chosen.X=chosen.CameraX=evacuee.x;chosen.Z=chosen.CameraZ=evacuee.z-.65f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);Present();yield return null;
+   Need(chosen.MercyRearHoldScoutAdvice(evacuee)&&chosen.LastShiftInstruction==Expedition.MercyRearScoutAdvice&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==1,"actual held-local scouting guidance with original finite reservation");
+   Show(ScreenMode.Camp);SelectMember(evacuee.id);prefs.vi=false;yield return Shot("MercyProtectedHoldEN");prefs.vi=true;yield return Shot("MercyProtectedHoldVI");
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=chosen.LastShiftRow;
+   prefs.vi=false;yield return Shot("MercyProtectedScoutJournalEN");prefs.vi=true;yield return Shot("MercyProtectedScoutJournalVI");
+   Show(ScreenMode.Play);chosen.X=chosen.CameraX=hintDivider.X;chosen.Z=chosen.CameraZ=hintDivider.Z+1.05f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);chosen.Act(hintDivider,"Open");
+   chosen.X=chosen.CameraX=evacuee.x;chosen.Z=chosen.CameraZ=evacuee.z-.65f;chosen.Plant();chosen.Refresh(true);chosen.Travel(0);Present();yield return null;
+   Show(ScreenMode.Camp);SelectMember(evacuee.id);
    escortDestinationPreview=0;Need(chosen.ChangeHeldMercyDestination(evacuee,0)=="New shelter reserved; Emily is still waiting"&&
         chosen.BedsUsed(chosen.camp,true)==1&&chosen.BedsUsed(chosen.Base(Parcel.Mercy),true)==0,"explicit return to original destination");
 
@@ -369,6 +381,32 @@ namespace Greywood {
      Need(copy.FileLastShift(true)=="Last shift already recorded"&&count==(copy.lastShiftBase==0?copy.locker.Count(Item.Kit):copy.Base(copy.lastShiftBase).stores.Count(Item.Kit)),"no repeat debit after actual load");
     }finally{if(File.Exists(file))File.Delete(file);}
    }
+   // Actual AI front breach while a living joined patient is in rear ward.
+   // Controlled starting fixture, then ordinary native frames and keyboard.
+   var breachRun=MercyLastShiftChecks.BreachWarningFixture();
+   var breachHouse=breachRun.ByKey(Parcel.Mercy);
+   var breachEntry=breachHouse.Find(Fixture.Door);
+   var breachDivider=breachHouse.items.Single(o=>o.id==Parcel.MercyTriageDoor);
+   Enter(breachRun);zoom=5.5f;yield return null;
+   float breachUntil=Time.realtimeSinceStartup+12;
+   while(!breachEntry.state.broken&&Time.realtimeSinceStartup<breachUntil)yield return null;
+   Need(breachEntry.state.broken&&breachRun.MercyDividerBreachWarning(breachDivider)&&breachDivider.Solid,"actual front breach and local protected partition");
+   // Game clock is paused for the local journal capture, then real keyboard
+   // quick-use opens decision context rather than exposing the patient.
+   Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=breachRun.LastShiftRow;
+   prefs.vi=false;yield return Shot("MercyBreachJournalEN");prefs.vi=true;yield return Shot("MercyBreachJournalVI");
+   Show(ScreenMode.Play);yield return null;
+   if(!context)yield return Tap(Key.Q);
+   for(int i=0;i<choices.Count+1&&focus!=breachDivider;i++)yield return Tap(Key.Q);
+   Need(focus==breachDivider&&context,"actual closed divider selected via keyboard");
+   yield return Tap(Key.E);
+   Need(context&&breachDivider.Solid&&breachRun.MercyRearBreachRisk,"actual E does not blindly open the divider after heard breach");
+   prefs.vi=false;yield return Shot("MercyBreachChoiceEN");prefs.vi=true;yield return Shot("MercyBreachChoiceVI");
+   // Exact button handler, not a physical mouse click; explicit open stays
+   // possible and changes real geometry, without making patient invulnerable.
+   ActOn(breachDivider,"Open");yield return null;
+   Need(breachDivider.state.open&&!breachDivider.Solid,"explicit actual Open action remains legal");
+   yield return Shot("MercyBreachExplicitOpenVI");
    // Real three-spear crate in the existing Ash barn. Both independent
    // actions are captured before handling; invoke the exact GUI action
    // method in controlled fixtures (not a claim of physical mouse input).
