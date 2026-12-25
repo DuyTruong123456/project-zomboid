@@ -240,6 +240,7 @@ namespace Greywood
             }
         }
         public string LastShiftReleaseLabel=>lastShiftReleasePath==2?"Manual release used":lastShiftReleasePath==1?"Powered release used":"Pharmacy route not recorded";
+        public string LastShiftCompactReleaseLabel=>lastShiftReleasePath==2?"Release: manual":lastShiftReleasePath==1?"Release: power":"Release: unrecorded";
         bool LastShiftNear(Fitting o)=>o!=null&&o.house?.Level==level&&health>0&&driver==0&&boarding==0&&!WalkingStairs&&climb<=0&&Range(o.X,o.Z)<2&&!o.state.removed&&
             (!LastShiftNote(o)||o.house.Contains(X,Z)&&o.house.Sight(X,Z,o.X,o.Z));
         void ReadLastShift(Fitting o)

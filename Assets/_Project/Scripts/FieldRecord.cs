@@ -636,13 +636,13 @@ namespace Greywood
             bool inspection=game.MercyInspectionAvailable,scouting=game.MercyInspectionActive;
             if(scouting)
             {
-                if(Button(x,584,198,Tr(game.MercyInspectionName),true,35,14))game.CycleMercyInspection();
+                if(Button(x,584,198,Tr(game.MercyInspectionName)+"  ›",true,35,14))game.CycleMercyInspection();
                 if(Button(x+209,584,198,"Record view",game.MercyInspectionCanRecord,35,14))game.Tell(game.RecordMercyInspection());
                 Text(x,621,405,"Observation only, not clearance",14,Gold,28);
             }
             else
             {
-                Text(x,584,inspection?198:405,game.LastShiftReleaseLabel,15,Green,24);
+                Text(x,584,inspection?198:405,inspection?game.LastShiftCompactReleaseLabel:game.LastShiftReleaseLabel,15,Green,24);
                 if(inspection&&Button(x+209,582,198,"Scout locations",false,26,14))game.CycleMercyInspection();
                 if(game.LastShiftReserveUsed)Text(x,612,405,Tr("Reserve used")+" • "+game.LastShiftReserveResident,15,Green,30,localize:false);
             }
@@ -659,7 +659,7 @@ namespace Greywood
                 if(Button(x,FieldJournalLayout.LastShiftChoiceTop,FieldJournalLayout.LastShiftChoiceWidth,"Keep supplies",false,FieldJournalLayout.LastShiftChoiceHeight,15))game.Tell(game.FileLastShift(false));
                 if(Button(x+FieldJournalLayout.LastShiftChoiceOffset,FieldJournalLayout.LastShiftChoiceTop,FieldJournalLayout.LastShiftChoiceWidth,"Reserve a kit",true,FieldJournalLayout.LastShiftChoiceHeight,15))game.Tell(game.FileLastShift(true));
             }
-            else if(game.LastShiftActive&&Button(x,653,198,"Track",game.tracking==Expedition.LastShiftTracking,48,16))game.TrackLastShift();
+            else if(game.LastShiftActive&&Button(x,653,198,scouting?"Return to mission":"Track",game.tracking==Expedition.LastShiftTracking,48,16))game.TrackLastShift();
         }
         void IrisReturnNotebook(float x)
         {

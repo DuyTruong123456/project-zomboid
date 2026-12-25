@@ -32,6 +32,8 @@ public class MercyLastShiftModelTests
   Assert.AreNotEqual("Rear ward check-in",FieldLocalization.Translate("Rear ward check-in",true));
   Assert.AreEqual("Trinh sát • Khu điều trị phía sau",FieldLocalization.Translate("Scout • Rear treatment bay",true));
   Assert.AreEqual("Chỉ quan sát, chưa xác nhận an toàn",FieldLocalization.Translate("Observation only, not clearance",true));
+  Assert.AreEqual("Kho thuốc: chưa ghi",FieldLocalization.Translate("Release: unrecorded",true));
+  Assert.AreEqual("Về nhiệm vụ",FieldLocalization.Translate("Return to mission",true));
  }
  [Test] public void PreviouslyAidedEscortCanReceiveFiniteLocalSafeFieldTreatment(){MercyLastShiftChecks.EscortFieldCare();}
  [Test] public void ScoutPauseKeepsActorAndReservationAndResumesAfterSave()
