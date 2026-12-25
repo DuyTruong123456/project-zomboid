@@ -154,7 +154,8 @@ namespace Greywood
     g.enemies.Add(new Infected(998,h.x,h.z+1.5f){level=0});
     Need(!g.MercyRearIntakeReady(p)&&g.LastShiftObjective=="Escort Emily to Mercy admissions","new threat revokes ready rear guidance without weakening local guard");
     g.enemies.RemoveAll(e=>e.id==998);
-    Need(g.Recruit(p,"Rear ward check-in")=="Emily checked in at the rear ward"&&p.joined&&!p.escort&&p.homeId==h.id&&g.BedsUsed(home,true)==1,"ordinary existing arrival through explicit rear choice");
+    p.activity="Escorting to "+home.Name;
+    Need(g.Recruit(p,"Rear ward check-in")=="Emily checked in at the rear ward"&&p.joined&&!p.escort&&p.activity==null&&p.job==Duty.Rest&&p.homeId==h.id&&g.BedsUsed(home,true)==1,"ordinary existing arrival through explicit rear choice clears previous escort activity immediately");
     Need(g.Recruit(p,"Rear ward check-in")=="Walk up to this survivor"&&g.BedsUsed(home,true)==1,"no duplicated arrival");
     Need(g.bag.Count(Item.Bandage)==stock-1&&g.lastShiftOutcome==0&&!g.LastShiftCanFile&&!g.mercyClinicInstalled,"no extra aid, reward or premature clinical completion");
   }
@@ -187,12 +188,25 @@ namespace Greywood
     Need(p.EscortScouting&&p.Active&&!p.Following&&g.BedsUsed(g.camp,true)==1,"hold is active, not cancelled, no duplicate bed");
     Need(g.LastShiftObjective=="Return to Emily after scouting"&&g.LastShiftInboxStatus=="Escort paused for scouting"&&
       g.LastShiftDestination(out float a,out float b)&&Math.Abs(a-x)<.01f&&Math.Abs(b-z)<.01f,"journal and map point to actual waiting survivor");
+    // Separate optional resupply navigation; no actor, inventory or bed mutation.
+    int beds=g.BedsUsed(g.camp,true),water=g.bag.Count(Item.Water),home=p.homeId;
+    float hp=p.hp;
+    Need(g.MercyResupplyAvailable&&g.TrackMercyResupply()&&g.MercyResupplyActive&&!g.MercyInspectionActive,
+      "explicit home resupply tracker while held");
+    Need(g.LastShiftTrackedObjective=="Return home for supplies"&&g.LastShiftDestination(out float rx,out float rz)&&
+      Math.Abs(rx-g.camp.GateX)<.01f&&Math.Abs(rz-g.camp.GateZ)<.01f,"actual claimed home gate, no fabricated destination");
+    Need(p.EscortScouting&&p.homeId==home&&p.hp==hp&&g.BedsUsed(g.camp,true)==beds&&
+      g.bag.Count(Item.Water)==water&&g.bag.Count(Item.Bandage)==stock&&g.lastShiftOutcome==0,
+      "navigation cannot grant supplies, safety or completion");
+    Need(g.TrackLastShift()&&!g.MercyResupplyActive&&g.LastShiftDestination(out rx,out rz)&&
+      Math.Abs(rx-x)<.01f&&Math.Abs(rz-z)<.01f,"return to exact held survivor");
     // Disposable isolated model positioning: ordinary simulation must not
     // follow the departing player or grant resources.
     At(g,x,z-4);for(int i=0;i<50;i++)g.Step(0,0,false,false,false,.05f);
     Need(p.Gap(x,z)<.05f&&p.EscortScouting&&g.bag.Count(Item.Bandage)==stock,"real waiting motion without unrelated debit");
     Need(g.RecruitTo(p,0)=="Walk up to this survivor"&&p.EscortScouting,"no remote resume");
     At(g,x,z-.65f);Need(g.RecruitTo(p,0).StartsWith("Escort to")&&p.Following&&!p.EscortScouting&&g.BedsUsed(g.camp,true)==1,"same reserved bed resumes actual follow");
+    Need(!g.MercyResupplyAvailable&&!g.TrackMercyResupply(),"no solo resupply route while Emily follows");
     Need(g.Recruit(p,"Scout ahead").StartsWith("Emily will wait")&&p.EscortScouting,"can pause again");
     // Held evacuee remains vulnerable to genuine ordinary infected contact.
     p.x=8;p.z=24;p.hp=95;At(g,8,20);g.obstacles.Clear();

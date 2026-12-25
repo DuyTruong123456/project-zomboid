@@ -67,6 +67,29 @@ public class MercyLastShiftModelTests
    Assert.AreEqual(patient.x,x);Assert.AreEqual(patient.z,z);
   }finally{File.Delete(f);}
  }
+ [Test] public void OptionalResupplySelectionResetsOnSaveWithoutMovingHeldPatient()
+ {
+  var g=MercyLastShiftChecks.ScoutEscort();var patient=g.camp.people[2];
+  g.camp.claimed=false;Assert.False(g.MercyResupplyAvailable);Assert.False(g.TrackMercyResupply());
+  g.camp.claimed=true;
+  Assert.True(g.TrackMercyResupply());Assert.True(g.MercyResupplyActive);
+  Assert.AreEqual("Về nhà lấy đồ",FieldLocalization.Translate("Return home for supplies",true));
+  Assert.AreEqual("Về nhà tiếp tế",FieldLocalization.Translate("Resupply at home",true));
+  Assert.AreEqual("Chưa chắc an toàn",FieldLocalization.Translate("No guarantee of safety",true));
+  int water=g.bag.Count(Item.Water),bandages=g.bag.Count(Item.Bandage),bed=patient.homeId;
+  float px=patient.x,pz=patient.z,hp=patient.hp;
+  string f=Path.GetTempFileName();
+  try{
+   Assert.True(SaveSlots.Write(f,g));var restored=SaveSlots.Read(f);Assert.NotNull(restored);
+   var q=restored.camp.people[2];Assert.True(q.EscortScouting);Assert.False(restored.MercyResupplyActive);
+   Assert.AreEqual(px,q.x);Assert.AreEqual(pz,q.z);Assert.AreEqual(hp,q.hp);Assert.AreEqual(bed,q.homeId);
+   Assert.AreEqual(1,restored.BedsUsed(restored.camp,true));Assert.AreEqual(water,restored.bag.Count(Item.Water));
+   Assert.AreEqual(bandages,restored.bag.Count(Item.Bandage));Assert.AreEqual(0,restored.lastShiftOutcome);
+   Assert.AreEqual("Return to Emily after scouting",restored.LastShiftTrackedObjective);
+   Assert.True(restored.LastShiftDestination(out float x,out float z));Assert.AreEqual(q.x,x);Assert.AreEqual(q.z,z);
+   Assert.True(restored.TrackMercyResupply());Assert.True(restored.MercyResupplyActive);
+  }finally{File.Delete(f);}
+ }
  [Test] public void HeldEmilySeeksPhysicalCoverWithoutCancellingHerReservation()
  {
   var g=MercyLastShiftChecks.ScoutCover();var p=g.camp.people[2];float x=p.x,z=p.z;

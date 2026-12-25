@@ -92,7 +92,7 @@ namespace Greywood
         }
         void FinishEscortArrival(Resident p,Settlement home,string checkIn)
         {
-            p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;
+            p.escort=false;p.joined=true;p.job=Duty.Rest;p.delayed=0;p.activity=null;
             RelationshipRescueArrived(p);Milestone(p.Name+" joined "+home.Name);
             if(checkIn!=null)LogEntry(checkIn);
             if(p.id==HikerRescue.Index)HikerArrived();

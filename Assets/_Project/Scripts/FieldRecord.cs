@@ -631,7 +631,7 @@ namespace Greywood
         void LastShiftNotebook(float x)
         {
             Text(x,402,410,"Mercy: Last Shift",18,Gold,28);
-            Text(x,432,410,game.LastShiftObjective,17,game.LastShiftFailed?Red:Gold,35);
+            Text(x,432,410,game.MercyResupplyActive?game.LastShiftTrackedObjective:game.LastShiftObjective,17,game.LastShiftFailed?Red:Gold,35);
             Text(x,470,405,game.LastShiftInstruction,16,Ivory,110);
             bool inspection=game.MercyInspectionAvailable,scouting=game.MercyInspectionActive;
             if(scouting)
@@ -659,7 +659,13 @@ namespace Greywood
                 if(Button(x,FieldJournalLayout.LastShiftChoiceTop,FieldJournalLayout.LastShiftChoiceWidth,"Keep supplies",false,FieldJournalLayout.LastShiftChoiceHeight,15))game.Tell(game.FileLastShift(false));
                 if(Button(x+FieldJournalLayout.LastShiftChoiceOffset,FieldJournalLayout.LastShiftChoiceTop,FieldJournalLayout.LastShiftChoiceWidth,"Reserve a kit",true,FieldJournalLayout.LastShiftChoiceHeight,15))game.Tell(game.FileLastShift(true));
             }
-            else if(game.LastShiftActive&&Button(x,653,198,scouting?"Return to mission":"Track",game.tracking==Expedition.LastShiftTracking,48,16))game.TrackLastShift();
+            else if(game.LastShiftActive)
+            {
+                bool resupply=game.MercyResupplyActive;
+                if(Button(x,653,198,scouting||resupply?"Return to mission":"Track",game.tracking==Expedition.LastShiftTracking,48,16))game.TrackLastShift();
+                if(game.MercyResupplyAvailable&&!resupply&&Button(x+209,653,198,"Resupply at home",false,48,15))game.TrackMercyResupply();
+                if(resupply)Text(x+209,655,198,"No guarantee of safety",14,Gold,42);
+            }
         }
         void IrisReturnNotebook(float x)
         {
