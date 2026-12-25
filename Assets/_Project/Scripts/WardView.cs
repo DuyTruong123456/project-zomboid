@@ -94,7 +94,8 @@ namespace Greywood
         // No new circuit, movement obstacle, accessibility gate or item.
         sealed class MercyEntryRig
         {
-            public Transform canopy;
+            public Transform canopy,apron;
+            public Mesh apronMesh;
             public Renderer diffuser;
             public int index;
             public Light light;
@@ -132,7 +133,90 @@ namespace Greywood
             text.fontSize=56;text.fontStyle=FontStyle.Bold;text.characterSize=.041f;
             text.text="WALK-IN";text.color=Tint(0x304b4b);
             c.facade.Add(text.transform);
+            DressMercyArrivalApproach(c,rig);
             UpdateMercyEntry(c);
+        }
+        // Original render-only walk-in approach and service-window identity.
+        // The real existing door/window, stairs, routes, stocks and save IDs
+        // remain authoritative. Build one three-material mesh, not prop spam.
+        void DressMercyArrivalApproach(Chunk c,MercyEntryRig rig)
+        {
+            var h=c.parcel;var entry=h.Find(Fixture.Door);var rear=h.Find(Fixture.Window);
+            if(entry==null||rear==null)return;
+            // Road ends at its original sidewalk edge. Derive safe apron
+            // bounds from actual current parcel and road coordinates, not a
+            // decorative slab projected into the carriageway.
+            float road=float.NegativeInfinity;
+            foreach(var z in County.RoadsZ)if(z<entry.Z&&z>road)road=z;
+            float sidewalk=road+County.StreetHalfWidth+.025f,end=entry.Z-.16f;
+            if(end-sidewalk<.65f||end-sidewalk>5.5f)return;
+            float half=1.51f,cx=entry.X;
+            if(cx-half<h.x-h.w+.15f||cx+half>h.x+h.w-.15f)return;
+            foreach(float x in new[]{cx-half,cx+half})
+                foreach(float z in new[]{sidewalk,end})
+                    if(County.StreetDistance(x,z)<County.StreetHalfWidth)return;
+            var vertices=new System.Collections.Generic.List<Vector3>();
+            var uv=new System.Collections.Generic.List<Vector2>();
+            var normals=new System.Collections.Generic.List<Vector3>();
+            var indices=new System.Collections.Generic.List<int>[] {new(),new(),new()};
+            // Surface y follows known outdoor grade, not player-level
+            // Footing/Elevation (chunk may be spawned from upstairs).
+            const float y=-.082f;
+            void Quad(float x1,float z1,float x2,float z2,float yAt,int layer)
+            {
+                if(x2<=x1||z2<=z1)return;
+                int i=vertices.Count;
+                foreach(var p in new[]{new Vector3(x1-h.x,yAt,z1-h.z),new Vector3(x1-h.x,yAt,z2-h.z),
+                    new Vector3(x2-h.x,yAt,z1-h.z),new Vector3(x2-h.x,yAt,z2-h.z)})
+                {
+                    vertices.Add(p);normals.Add(Vector3.up);uv.Add(new Vector2(p.x*.48f,p.z*.48f));
+                }
+                indices[layer].AddRange(new[]{i,i+1,i+2,i+2,i+1,i+3});
+            }
+            // Slightly staggered casting joints, washed concrete in three
+            // long bays, with interrupted queue-line paint rather than a
+            // pristine glowing marker. All are visually flat.
+            Quad(cx-half,sidewalk,cx+half,end,y,0);
+            float length=end-sidewalk;
+            foreach(float t in new[]{.33f,.69f})
+            {
+                float seam=sidewalk+t*length;
+                Quad(cx-half+.025f,seam-.009f,cx+half-.035f,seam+.009f,y+.003f,1);
+            }
+            for(int side=-1;side<=1;side+=2)
+            {
+                float x=cx+1.12f*side;
+                for(int i=0;i<5;i++)
+                {
+                    float z=sidewalk+(.08f+i*.19f)*length;
+                    float seg=.095f*length*(i==3&&side<0?.52f:1f);
+                    Quad(x-.041f,z,x+.041f,z+seg,y+.005f,2);
+                }
+            }
+            // Interrupted transverse waiting marks at actual public approach;
+            // they stop short of the central two-metre accessible passage.
+            foreach(float sx in new[]{-1f,1f})
+            {
+                float x=cx+sx*1.28f;
+                Quad(x-.105f,sidewalk+.22f*length,x+.105f,sidewalk+.235f*length,y+.005f,2);
+            }
+            rig.apron=new GameObject("Mercy original walk-in apron").transform;
+            rig.apron.position=new Vector3(h.x,h.Elevation,h.z);
+            rig.apronMesh=new Mesh{name="Mercy textured concrete approach and worn painted queue"};
+            rig.apronMesh.SetVertices(vertices);rig.apronMesh.SetNormals(normals);rig.apronMesh.SetUVs(0,uv);
+            rig.apronMesh.subMeshCount=indices.Length;
+            for(int i=0;i<indices.Length;i++)rig.apronMesh.SetTriangles(indices[i],i);
+            rig.apronMesh.RecalculateBounds();
+            rig.apron.gameObject.AddComponent<MeshFilter>().sharedMesh=rig.apronMesh;
+            var renderer=rig.apron.gameObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials=new[]{art.MercyApproachFinish,Enamel(0x77756d),Enamel(0xb2a476)};
+            renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+            // A real service-yard window, not a fictitious emergency door.
+            // Sign is fixed to original rear wall; no sign marks a route safe.
+            float rearX=rear.X-h.x;
+            float signX=rearX>0?Mathf.Max(-h.w+1.25f,rearX-2.35f):Mathf.Min(h.w-1.25f,rearX+2.35f);
+            if(Mathf.Abs(signX-rearX)>1.6f)
+                ClinicalSign(c,c.details,"SERVICE WINDOW",signX,2.18f,h.d+.12f,1.88f,true,0x526965,true);
         }
         void UpdateMercyEntry(Chunk c)
         {
@@ -155,6 +239,8 @@ namespace Greywood
             var rig=c.mercyEntry;if(rig==null)return;
             if(rig.diffuser)rig.diffuser.SetPropertyBlock(null,rig.index);
             if(rig.light)Destroy(rig.light.gameObject);
+            if(rig.apron)Destroy(rig.apron.gameObject);
+            if(rig.apronMesh)Destroy(rig.apronMesh);
             c.mercyEntry=null;
         }
         void DressMedicalStores(Chunk c)

@@ -27,6 +27,7 @@ namespace Greywood
         public Material WoodlandDetail(string key)=>Surface(key,0);
         public Material ResidenceFloorFinish(ResidenceFinish finish)=>Surface("ResidenceFloor"+finish,0);
         public Material ClinicalDispensingFloor=>Surface("MedicalDispensingFloor",0);
+        public Material MercyApproachFinish=>Surface("MercyApproachConcrete",0);
         public Material HospitalCubicleFinish(bool fabric)=>Surface(fabric?"HospitalPleat":"HospitalRail",0);
         public Material VergeGrowthFinish(CountySeason season)=>Surface("RoadVerges", (int)season);
         public Material RegionalShoulderFinish(bool gravel)
@@ -182,6 +183,7 @@ namespace Greywood
                 case "FortRoofSheet":map="rusty_painted_metal";color=0x838f79;gloss=.23f;metal=.13f;break;
                 case "FortGlass":map=null;color=0x536c70;gloss=.68f;break;
                 case "FortUtilityFloor":map="concrete_pavement_02";color=0xa8aba0;gloss=.16f;break;
+                case "MercyApproachConcrete":map="cracked_concrete_02";color=0xa9aca3;gloss=.11f;break;
                 case "FortAidFloor":map="medical_vinyl_sheet";color=0xdde2d6;gloss=.26f;break;
                 case "FortSteel":map="rusty_painted_metal";color=0x687762;gloss=.31f;metal=.39f;break;
                 case "FortCanvas":map="mall_fabric";color=0x87906c;gloss=.10f;break;

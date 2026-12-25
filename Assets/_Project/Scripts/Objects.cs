@@ -68,7 +68,7 @@ namespace Greywood
                 yield return g.DuskWatchClattering?"Muffle chime":"Inspect";yield break;
             }
             if(label==Parcel.WaterManifold){yield return "Charge water main";yield break;}
-            if(Passage && s.boarded) {yield return "Unboard";if(s.barricadeIntegrity<100)yield return "Reinforce";yield break;}
+            if(Passage && s.boarded) {yield return "Unboard";if(s.barricadeIntegrity<100)yield return "Reinforce";if(g.MercyRearExitChoice(this))yield return "Inspect";yield break;}
             if(s.broken)
             {
                 if(Expedition.SharpWindow(this))yield return Expedition.ClearWindowGlassAction;
@@ -118,6 +118,7 @@ namespace Greywood
             foreach(string action in g.RidgeWaterActions(this))yield return action;
             if(g.playerGrime>=20&&g.CleanClothesFixture(this))yield return Expedition.CleanClothesAction;
             if(Expedition.SalvageableCurtain(this))yield return Expedition.SalvageCurtainAction;
+            if(g.MercyLampSalvageOffered(this))yield return Expedition.MercyLampSalvageAction;
             if(kind==Fixture.Radio && s.on) yield return "Tune";
             if(g.BatteryRadio(this)&&!s.on)yield return "Start battery lure";
             if(kind is Fixture.Chair or Fixture.Sofa or Fixture.Table or Fixture.Box)
@@ -394,6 +395,7 @@ namespace Greywood
                 case EliWeatherListen:Tell(TuneEliWeather(o));return;
                 case NoaWinterPrepareAction:Tell(PrepareNoaWinter(o));return;
                 case "Inspect":
+                    if(MercyRearExitChoice(o)){Tell(MercyRearExitInspection(o));return;}
                     FieldLeadInspect(o);PersonalStoryInspect(o);ObserveNoaWinterNote(o);ObserveEliWeatherNote(o);ObserveEliGridPanel(o);ObserveCalderMillNote(o);ObserveMaraFollowNote(o);ObserveMorganLunchNote(o);
                     if(RainbreakClue(o) || InspectAlarm(o) || ReadFoxglove(o) || ReadRailManifest(o))return;
                     if(InspectFortMission(o) || InspectIrisAudit(o) || InspectRegentVigil(o) || InspectPrisonReview(o) || ReadCampus(o) || ReadPolice(o) || ReadFireLog(o))return;
@@ -469,6 +471,7 @@ namespace Greywood
                 case CleanClothesAction:Tell(CleanClothes(o));return;
                 case ClearWindowGlassAction:Tell(ClearWindowGlass(o));return;
                 case SalvageCurtainAction:Tell(SalvageCurtain(o));return;
+                case MercyLampSalvageAction:Tell(SalvageMercyLamp(o));return;
                 case SalvageWasherClothAction:Tell(RecoverWasherCloth(o));return;
                 case MachineWashAction:Tell(MachineWash(o));return;
                 case "Wash":Tell(TakeShower(o));return;

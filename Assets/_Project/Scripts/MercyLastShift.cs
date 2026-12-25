@@ -13,7 +13,7 @@ namespace Greywood
         public int lastShiftReservePatient=-1;
         [NonSerialized] bool lastShiftManualWorking,mercyFrontBreachHeard;
         public const string MercyBreachCue="Mercy front breach heard • keep the divider closed";
-        public const string MercyRearScoutAdvice="Keep the divider closed. Scout the rear service yard alone, then return to Emily.";
+        public const string MercyRearScoutAdvice="Keep both exits closed. Give Emily time to move away if possible; check the rear exit from inside.";
         public const string MercyBreachJournalAdvice="Front breach heard. Keep the divider closed; inspect the rear exit before crossing.";
         // Local knowledge is acquired only by the real nearby breach sound.
         // No enemy position, remote damage check, immunity or saved quest flag.
@@ -39,9 +39,60 @@ namespace Greywood
         }
         public bool MercyRearHoldScoutAdvice(Resident p)=>p?.EscortScouting==true&&MercyRearPatientPartition(p);
         public bool MercyRearBreachRisk=>mercyFrontBreachHeard&&MercyRearPatientPartition(LastShiftEmily);
+        public const string MercyInspectRearObjective="Inspect the rear exit before crossing";
+        // A local advisory waypoint ends inside the actual rear window, not
+        // through it. Never substitute an enemy position or promise clearance.
+        // Explicit scouting/resupply navigation retains its existing priority.
+        bool MercyRearRiskInspection(out float x,out float z)
+        {
+            x=z=0;
+            if(!MercyRearBreachRisk||LastShiftEmily?.joined!=true||LastShiftCanFile)return false;
+            var h=ByKey(Parcel.Mercy);var rear=h?.Find(Fixture.Window);
+            if(rear==null||rear.state.removed)return false;
+            x=rear.X;z=rear.Z-1.15f;
+            return h.Contains(x,z)&&h.Room(x,z)>0;
+        }
         public bool MercyDividerBreachWarning(Fitting door)=>MercyRearBreachRisk&&door?.id==Parcel.MercyTriageDoor&&
             door.house?.id==Parcel.Mercy&&!door.state.boarded&&!door.state.open&&Range(door.X,door.Z)<2;
 
+        public const string MercyRearExitCue="Emily waits inside • check the rear exit first";
+        // This warning is grounded in the physically exposed waiting patient,
+        // not in knowledge of an unseen infected. No action is forbidden.
+        public bool MercyRearExitChoice(Fitting o)
+        {
+            var patient=LastShiftEmily;
+            return MercyRearHoldScoutAdvice(patient)&&o?.kind==Fixture.Window&&o.house?.id==Parcel.Mercy&&
+                o.house.Find(Fixture.Window)==o&&o.Solid&&(o.state.boarded||!o.state.broken)&&Range(o.X,o.Z)<2;
+        }
+        string MercyRearExitInspection(Fitting rear)=>rear.state.boarded?
+            "Barricade blocks the view. Opening may expose Emily.": "A closed window is not clearance. Check what you see and hear.";
+        // Original standing lamps are finite salvage alternatives. A player
+        // chooses real loss of light in exchange for one carried scrap, not
+        // an invented reward or a waiver of the hospital security conditions.
+        public const string MercyLampSalvageAction="Salvage lamp";
+        public bool MercyLampSalvageOffered(Fitting o)
+        {
+            if(!LastShiftActive||o?.house==null||o.kind!=Fixture.Lamp||o.state.removed||o.state.spent||o.state.broken||
+                o.house.id is not (Parcel.Mercy or Parcel.WardFloor))return false;
+            return ByKey(o.house.id)==o.house&&o.house.Find(Fixture.Lamp)==o;
+        }
+        bool MercyLampSalvageSafe(Fitting o)=>MercyLampSalvageOffered(o)&&!o.state.on&&health>0&&driver==0&&boarding==0&&
+            !WalkingStairs&&climb<=0&&!HandsBusy&&!Combat&&o.house.Level==level&&o.house.Contains(X,Z)&&
+            Range(o.X,o.Z)<1.9f&&o.house.Sight(X,Z,o.X,o.Z)&&
+            !enemies.Exists(e=>e.hp>0&&!BabyPassive(e)&&!e.zooHealthy&&e.level==level&&Range(e.x,e.z)<4);
+        public string SalvageMercyLamp(Fitting o)
+        {
+            if(!MercyLampSalvageOffered(o))return "No salvageable Mercy lamp";
+            if(o.state.on)return "Switch the lamp off first";
+            if(!MercyLampSalvageSafe(o))return "Approach the lamp safely";
+            if(!bag.Copy().Add(Item.Parts))return "Pack full";
+            Noise(o.X,o.Z,8,"rustle");Advance(4);
+            if(!MercyLampSalvageSafe(o))return "Lamp salvage interrupted";
+            if(!bag.Add(Item.Parts))return "Pack full";
+            o.state.spent=true;o.state.removed=true;Changed(o);Refresh(true);
+            LogEntry("Mercy lamp salvaged • light lost");
+            return "Recovered one scrap • lamp removed";
+        }
         public bool LastShiftDiscovered=>lastShiftDiscovered;
         // A resident already inside a claimed hospital may check in at the
         // original admissions desk. Do not force them through the exterior
@@ -168,6 +219,7 @@ namespace Greywood
                 var p=LastShiftEmily;
                 var home=p==null?null:Base(p.homeId);
                 if(p?.EscortScouting==true)return "Return to Emily after scouting";
+                if(MercyRearRiskInspection(out _,out _))return MercyInspectRearObjective;
                 if(p?.escort==true&&home!=null)
                     return MercyLocalAdmissions(p)?
                         (MercyRearIntakeReady(p)?"Check Emily in at the rear ward":MercyRearIntakeApproach(p)?"Approach the rear treatment bay together":"Escort Emily to Mercy admissions"):
@@ -223,7 +275,10 @@ namespace Greywood
                         "The pharmacy alarm is active. Return through the ICU door to the isolator before the ward can recover.",
                     "Claim Mercy Hospital ground floor" =>
                         "Return to the ground floor. Secure the front entrance and claim Mercy from inside.",
-                    "Secure the hospital entrance"=>"Mercy is not secure yet. Secure the front entrance before restoring the medical service.",
+                    "Secure the hospital entrance"=>bag.Count(Item.Parts)==0&&ByKey(Parcel.Mercy)?.Find(Fixture.Door)?.state.broken==true&&
+                       (MercyLampSalvageOffered(ByKey(Parcel.Mercy)?.Find(Fixture.Lamp))||MercyLampSalvageOffered(ByKey(Parcel.WardFloor)?.Find(Fixture.Lamp)))?
+                       "Repair needs scrap. Salvage a switched-off Mercy lamp if safe, or bring scrap; the light will be lost.":
+                       "Mercy is not secure yet. Secure the front entrance before restoring the medical service.",
                     "Close the upper ward door"=>"Mercy is not secure yet. Return through the stairs and close the ICU corridor door.",
                     "Clear infected from Mercy and the ward"=>"Mercy is not secure yet. Check the yards and both floors. Choose a scouting location or return later.",
                     "Extinguish the hospital fire"=>"Mercy is not secure yet. Deal with the fire before restarting the medical service.",
@@ -562,6 +617,7 @@ namespace Greywood
             if(MercyInspectionActive&&MercyInspectionDestination(out x,out z))return true;
             var p=LastShiftEmily;var h=ByKey(Parcel.Mercy);var ward=ByKey(Parcel.WardFloor);
             if(lastShiftPlan==0){var note=LastShiftAdmissions;x=note.X;z=note.Z;return true;}
+            if(MercyRearRiskInspection(out x,out z))return true;
             // Guide an active escort to the actual reserved gate before
             // asking the player to backtrack for clinical service work.
             if(p?.escort==true)

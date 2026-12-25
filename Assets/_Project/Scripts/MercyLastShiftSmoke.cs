@@ -391,6 +391,12 @@ namespace Greywood {
    float breachUntil=Time.realtimeSinceStartup+12;
    while(!breachEntry.state.broken&&Time.realtimeSinceStartup<breachUntil)yield return null;
    Need(breachEntry.state.broken&&breachRun.MercyDividerBreachWarning(breachDivider)&&breachDivider.Solid,"actual front breach and local protected partition");
+   var breachedRear=breachHouse.Find(Fixture.Window);
+   Need(breachRun.TrackLastShift()&&breachRun.LastShiftTrackedObjective==Expedition.MercyInspectRearObjective&&
+        breachRun.LastShiftDestination(out float guideX,out float guideZ)&&
+        Mathf.Abs(guideX-breachedRear.X)<.01f&&Mathf.Abs(guideZ-(breachedRear.Z-1.15f))<.01f&&
+        breachHouse.Contains(guideX,guideZ),"actual local guide targets rear interior, not unsafe east stairs");
+   prefs.vi=false;yield return Shot("MercyBreachLocalGuideEN");prefs.vi=true;yield return Shot("MercyBreachLocalGuideVI");
    // Game clock is paused for the local journal capture, then real keyboard
    // quick-use opens decision context rather than exposing the patient.
    Show(ScreenMode.Journal);chroniclePage=true;personalPage=false;chronicleChoice=breachRun.LastShiftRow;
@@ -407,6 +413,48 @@ namespace Greywood {
    ActOn(breachDivider,"Open");yield return null;
    Need(breachDivider.state.open&&!breachDivider.Solid,"explicit actual Open action remains legal");
    yield return Shot("MercyBreachExplicitOpenVI");
+   // Actual held rear patient moves physically while both exits stay closed.
+   var rearRun=MercyLastShiftChecks.RearScoutStandOffFixture();
+   var rearHospital=rearRun.ByKey(Parcel.Mercy);var rearPatient=rearRun.camp.people[2];var rearWindow=rearHospital.Find(Fixture.Window);
+   rearRun.bag.Add(Item.Wood);rearRun.Act(rearWindow,"Board");Need(rearWindow.state.boarded,"native controlled finite board");
+   float rearStartX=rearPatient.x,rearStartZ=rearPatient.z;Enter(rearRun);zoom=5.5f;yield return null;
+   Need(rearRun.MercyRearExitChoice(rearWindow),"actual rear patient and local window risk");
+   if(!context)yield return Tap(Key.Q);
+   for(int i=0;i<choices.Count+1&&focus!=rearWindow;i++)yield return Tap(Key.Q);
+   Need(focus==rearWindow&&context,"actual rear window selected via keyboard");
+   yield return Tap(Key.E);
+   Need(context&&rearWindow.state.boarded&&rearWindow.Solid,"actual E does not unboard protected rear window");
+   prefs.vi=false;yield return Shot("MercyRearWindowBoardedRiskEN");prefs.vi=true;yield return Shot("MercyRearWindowBoardedRiskVI");
+   ActOn(rearWindow,"Unboard");yield return null;
+   Need(!rearWindow.state.boarded&&rearWindow.Solid&&rearRun.MercyRearExitChoice(rearWindow),"explicit ordinary Unboard leaves real rear closed");
+   yield return Tap(Key.E);Need(context&&rearWindow.Solid,"actual E does not open protected rear window");
+   prefs.vi=false;yield return Shot("MercyRearWindowClosedRiskEN");prefs.vi=true;yield return Shot("MercyRearWindowClosedRiskVI");
+   context=false;float retreatUntil=Time.realtimeSinceStartup+12;
+   while(rearPatient.Gap(rearWindow.X,rearWindow.Z)<3.6f&&Time.realtimeSinceStartup<retreatUntil)yield return null;
+   Need(rearPatient.Gap(rearStartX,rearStartZ)>.7f&&rearPatient.Gap(rearWindow.X,rearWindow.Z)>=3.6f&&rearPatient.EscortScouting&&rearWindow.Solid,
+      "native actual patient moved away while rear closed, no auto intake");
+   prefs.vi=false;yield return Shot("MercyRearPatientStandOffEN");prefs.vi=true;yield return Shot("MercyRearPatientStandOffVI");
+   ActOn(rearWindow,"Open");yield return null;Need(rearWindow.state.open&&!rearWindow.Solid,"explicit rear open remains ordinary legal action");
+   yield return Shot("MercyRearWindowExplicitOpenVI");
+   // Actual finite trade-off: existing original lamp is lost, one carried scrap.
+   var lampRun=MercyLastShiftChecks.MercyLampSalvageFixture();var lampHouse=lampRun.ByKey(Parcel.Mercy);var lamp=lampHouse.Find(Fixture.Lamp);
+   int beforeLamp=lampRun.bag.Count(Item.Parts);Enter(lampRun);zoom=5.5f;yield return null;
+   if(!context)yield return Tap(Key.Q);
+   for(int i=0;i<choices.Count+1&&focus!=lamp;i++)yield return Tap(Key.Q);
+   Need(focus==lamp&&context&&lampRun.MercyLampSalvageOffered(lamp),"actual finite lamp context");
+   if(lamp.state.on)ActOn(lamp,"Switch off");
+   prefs.vi=false;yield return Shot("MercyLampTradeoffEN");prefs.vi=true;yield return Shot("MercyLampTradeoffVI");
+   ActOn(lamp,Expedition.MercyLampSalvageAction);yield return null;
+   Need(lamp.state.removed&&lampRun.bag.Count(Item.Parts)==beforeLamp+1,"actual lamp lost and one scrap paid into pack");
+   context=false;yield return Shot("MercyLampAfterSalvageVI");
+   string lampSave=Path.Combine(output,"mercy-lamp-disposable.json");
+   try{
+    Need(SaveSlots.Write(lampSave,lampRun),"actual disposable save after lamp removal");
+    var restoredLampRun=SaveSlots.Read(lampSave);Need(restoredLampRun!=null,"actual loaded lamp fixture save");
+    var restoredLamp=restoredLampRun.ByKey(Parcel.Mercy).Find(Fixture.Lamp);
+    Need(restoredLamp.state.removed&&restoredLamp.state.spent&&!restoredLampRun.MercyLampSalvageOffered(restoredLamp)&&
+      restoredLampRun.bag.Count(Item.Parts)==beforeLamp+1,"persisted loss and finite scrap, no repeat after actual reload");
+   }finally{if(File.Exists(lampSave))File.Delete(lampSave);}
    // Real three-spear crate in the existing Ash barn. Both independent
    // actions are captured before handling; invoke the exact GUI action
    // method in controlled fixtures (not a claim of physical mouse input).
@@ -510,11 +558,18 @@ namespace Greywood {
    var r=Rig();Need(r!=null&&r.canopy.name=="MercyEntryCanopy.0"&&r.diffuser&&r.light&&r.canopy.gameObject.activeInHierarchy,"actual dedicated main canopy, physical fixture and material binding");
    Need(r.canopy.GetComponentsInChildren<Collider>(true).Length==0&&entry.Solid&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="WALK-IN")==1,"original closed door collision preserved and exactly one actual sign");
    Need(r.active==false&&!r.light.enabled&&Emission(r).maxColorComponent<.0001f,"actual daylight no fake exterior glow");
+   Need(r.apron&&r.apronMesh&&r.apronMesh.subMeshCount==3&&r.apron.GetComponentsInChildren<Collider>(true).Length==0&&
+     r.apron.GetComponent<MeshRenderer>().sharedMaterials.Length==3,"actual distinct worn approach is one noncolliding three-material mesh");
+   foreach(var v in r.apronMesh.vertices){var world=r.apron.TransformPoint(v);Need(County.StreetDistance(world.x,world.z)>=County.StreetHalfWidth-.001f&&world.y<.02f&&world.y>-.12f,"actual apron vertices outside street and on grade");}
+   Need(chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="SERVICE WINDOW")==1,"one actual rear service window sign");
    var cross=Sign(chunks[Parcel.Mercy]);
    Need(cross&&cross.gameObject.activeInHierarchy&&!chunks[Parcel.Mercy].trim.Contains(cross)&&
         chunks[Parcel.Mercy].models.Count(t=>t==cross)==1&&cross.GetComponentsInChildren<Collider>(true).Length==0,
         "actual original exterior cross is visible once, facade scoped and noncolliding");
    yield return Shot("MercyEntryDay");
+   var rear=ground.Find(Fixture.Window);g.X=g.CameraX=rear.X;g.Z=g.CameraZ=rear.Z+2.1f;
+   g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;
+   yield return Shot("MercyEntryRearService");
    Panel();yield return null;
    Need(ground.Contains(g.X,g.Z)&&cross&&!cross.gameObject.activeInHierarchy,"interior cut hides outer facade cross");
    yield return Shot("MercyEntryInteriorCrossHidden");
@@ -527,12 +582,14 @@ namespace Greywood {
    Panel();g.Act(panel,"Switch on");Need(ground.Power,"real ground floor breaker restored");
    Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&r.light.type==LightType.Spot&&Vector3.Dot(r.light.transform.forward,Vector3.down)>.95f&&Emission(r).g>.1f,"actual night powered lens and bounded entrance light");
    yield return Shot("MercyEntryNightPowered");
-   var oldRenderer=r.diffuser;int oldSlot=r.index;var oldLight=r.light;
+   var oldRenderer=r.diffuser;int oldSlot=r.index;var oldLight=r.light;var oldApron=r.apron;var oldApronMesh=r.apronMesh;
    g.X=g.CameraX=0;g.Z=g.CameraZ=0;g.Refresh(true);g.Travel(0);Present();yield return null;
    Need(!chunks.ContainsKey(Parcel.Mercy),"original main chunk retired");
    if(oldRenderer){var block=new MaterialPropertyBlock();oldRenderer.GetPropertyBlock(block,oldSlot);Need(block.isEmpty,"actual retired lens property block cleared");}
-   Need(!oldLight,"old exterior light destroyed on retirement");
-   Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="WALK-IN")==1,"real restored circuit and no duplicate sign after streaming");
+   Need(!oldLight&&!oldApron&&!oldApronMesh,"old exterior light and original apron mesh destroyed on retirement");
+   Outside();yield return null;r=Rig();Need(r.active==true&&r.light.enabled&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="WALK-IN")==1&&
+      r.apron&&r.apronMesh&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="SERVICE WINDOW")==1,"real restored circuit, apron and no duplicate sign after streaming");
+   yield return Shot("MercyEntryApproachRestream");
    var returnedCross=Sign(chunks[Parcel.Mercy]);
    Need(returnedCross&&returnedCross.gameObject.activeInHierarchy&&chunks[Parcel.Mercy].facade.Count(t=>t&&t.name=="Cross.0")==1,"exterior cross restored exactly once after streamed return");
    var other=g.ByKey(MedicalCampusAppearance.WestClinic);g.X=g.CameraX=other.x;g.Z=g.CameraZ=other.z-other.d-2;g.Refresh(true);g.Travel(0);g.Plant();Present();yield return null;

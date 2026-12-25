@@ -224,15 +224,51 @@ namespace Greywood
     Need(entrance.state.broken&&g.MercyRearBreachRisk&&g.MercyDividerBreachWarning(d)&&d.Solid,
        "actual nearby infected breaches front and warns before opening divider");
     Need(g.LastShiftInstruction==Expedition.MercyBreachJournalAdvice&&d.Actions(g).Contains("Open"),"clear local notice, explicit legal open remains");
+    var rear=h.Find(Fixture.Window);
+    Need(g.LastShiftObjective==Expedition.MercyInspectRearObjective&&g.TrackLastShift()&&
+       g.LastShiftTrackedObjective==Expedition.MercyInspectRearObjective&&g.LastShiftDestination(out float gx,out float gz)&&
+       Math.Abs(gx-rear.X)<.01f&&Math.Abs(gz-(rear.Z-1.15f))<.01f&&h.Contains(gx,gz)&&h.Room(gx,gz)>0,
+       "heard breach changes actual mission waypoint to interior rear inspection, never automatic crossing");
     Need(p.hp>0&&p.joined&&g.BedsUsed(g.Base(h.id),true)==beds&&g.bag.Count(Item.Bandage)==stock&&g.lastShiftOutcome==0,"no automatic outcome, damage immunity, items or bed changes");
-    At(g,h.x,h.z-1.5f);Need(!g.MercyDividerBreachWarning(d),"no warning on front side of divider");
+    At(g,h.x,h.z-1.5f);Need(!g.MercyDividerBreachWarning(d)&&g.LastShiftObjective!=Expedition.MercyInspectRearObjective,
+       "no local rear risk guidance on front side of divider");
+    At(g,rear.X,rear.Z+1.45f);Need(g.LastShiftObjective!=Expedition.MercyInspectRearObjective,"outside no automatic rear inspection guidance");
     At(g,d.X,d.Z+1.25f);Need(g.MercyDividerBreachWarning(d),"real previous audible breach remembered on rear return");
     g.enemies.Clear();g.Act(d,"Open");Need(d.state.open&&!d.Solid&&!g.MercyDividerBreachWarning(d),"explicit normal choice opens without bypass");
     g.Act(d,"Close");Need(d.Solid&&g.MercyDividerBreachWarning(d),"closing restores contextual caution");
     // Actual front repair and actual closure clear remembered breach.
     g.bag.Add(Item.Parts);At(g,entrance.X,entrance.Z+1.2f);g.Act(entrance,"Repair");g.Act(entrance,"Close");
     Need(!entrance.state.broken&&entrance.Solid,"actual front repaired and closed");
-    At(g,d.X,d.Z+1.25f);Need(!g.MercyDividerBreachWarning(d),"no stale warning after repair/closure");
+    At(g,d.X,d.Z+1.25f);Need(!g.MercyDividerBreachWarning(d)&&g.LastShiftObjective!=Expedition.MercyInspectRearObjective,
+       "no stale warning or waypoint after repair/closure");
+  }
+  public static Expedition MercyLampSalvageFixture()
+  {
+    var g=Discover(2);var lamp=g.ByKey(Parcel.Mercy).Find(Fixture.Lamp);
+    At(g,lamp.X+.55f,lamp.Z);return g;
+  }
+  public static void FiniteMercyLampSalvage()
+  {
+    var g=MercyLampSalvageFixture();var h=g.ByKey(Parcel.Mercy);var lamp=h.Find(Fixture.Lamp);
+    int before=g.bag.Count(Item.Parts);float t=g.MealNow;
+    Need(lamp!=null&&lamp.Actions(g).Contains(Expedition.MercyLampSalvageAction),"actual admissions standing lamp offers material/light trade-off");
+    At(g,h.x,h.z+h.d+2);
+    Need(g.SalvageMercyLamp(lamp)=="Approach the lamp safely"&&g.bag.Count(Item.Parts)==before&&!lamp.state.removed&&g.MealNow==t,
+       "no remote salvage or time debit");
+    At(g,lamp.X+.55f,lamp.Z);
+    lamp.state.on=true;
+    Need(g.SalvageMercyLamp(lamp)=="Switch the lamp off first"&&!lamp.state.removed&&g.bag.Count(Item.Parts)==before,"lit lamp not dismantled");
+    g.Act(lamp,"Switch off");Need(!lamp.state.on,"ordinary lamp switch");
+    var oldLimit=g.bag.limit;g.bag.limit=g.bag.Load;
+    Need(g.SalvageMercyLamp(lamp)=="Pack full"&&!lamp.state.removed&&g.bag.Count(Item.Parts)==before,"full pack preserves original light");
+    g.bag.limit=oldLimit;
+    g.Act(lamp,Expedition.MercyLampSalvageAction);
+    Need(lamp.state.removed&&lamp.state.spent&&!lamp.state.on&&g.bag.Count(Item.Parts)==before+1&&g.changes.Contains(lamp.state),
+       "one finite scrap from real persisted removal, no extra materials");
+    Need(g.SalvageMercyLamp(lamp)=="No salvageable Mercy lamp"&&g.bag.Count(Item.Parts)==before+1,"no repeated salvage");
+    var ward=g.ByKey(Parcel.WardFloor);var other=ward.Find(Fixture.Lamp);
+    Need(g.MercyLampSalvageOffered(other)&&!other.state.removed,"separate existing upper lamp remains");
+    Need(!g.MercyLampSalvageOffered(g.shelter.Find(Fixture.Lamp)),"ordinary home lights unchanged");
   }
   public static void EscortFieldCare()
   {
@@ -326,6 +362,45 @@ namespace Greywood
     Need(p.EscortScouting&&!p.Following&&p.homeId==0&&g.BedsUsed(g.camp,true)==beds,"moving behind cover never settles, cancels or changes bed");
     Need(g.LastShiftDestination(out float x,out float z)&&Math.Abs(x-p.x)<.01f&&Math.Abs(z-p.z)<.01f,"tracking follows actual changed waiting position");
     return g;
+  }
+  public static Expedition RearScoutStandOffFixture()
+  {
+    var g=Discover(1);g.camp.claimed=true;var p=g.camp.people[2];At(g,p.x,p.z-.65f);
+    g.Recruit(p,"Talk");Need(g.Recruit(p,"Help")=="Ready to travel","real paid aid before hold");
+    var h=g.ByKey(Parcel.Mercy);At(g,h.x,h.z);Need(g.Establish().Contains("claimed"),"actual Mercy claim");
+    At(g,p.x,p.z-.65f);Need(g.RecruitTo(p,h.id).StartsWith("Escort to")&&g.Recruit(p,"Scout ahead").StartsWith("Emily will wait"),
+       "real held patient and bed");
+    var d=h.items.Single(f=>f.id==Parcel.MercyTriageDoor);var rear=h.Find(Fixture.Window);
+    At(g,d.X,d.Z+1.25f);g.Act(d,"Close");Need(d.Solid&&rear.Solid,"actual closed exits");
+    // Controlled starting position only; no injected movement after.
+    p.x=rear.X;p.z=rear.Z-1.9f;
+    At(g,rear.X-.9f,rear.Z-1.1f);g.enemies.Clear();
+    return g;
+  }
+  public static void RearScoutStandOff()
+  {
+    var g=RearScoutStandOffFixture();var h=g.ByKey(Parcel.Mercy);var p=g.camp.people[2];
+    var rear=h.Find(Fixture.Window);var d=h.items.Single(f=>f.id==Parcel.MercyTriageDoor);
+    Need(g.MercyRearExitChoice(rear)&&!g.MercyRearExitChoice(h.Find(Fixture.Door))&&rear.Actions(g).Contains("Open"),
+       "only real local held-rear window warns, ordinary open legal");
+    g.bag.Add(Item.Wood);int plank=g.bag.Count(Item.Wood);
+    g.Act(rear,"Board");Need(rear.state.boarded&&g.MercyRearExitChoice(rear)&&g.bag.Count(Item.Wood)==plank-1,
+       "actual finite board retains rear warning");
+    g.Act(rear,"Inspect");Need(g.notice.Contains("Barricade blocks")&&rear.state.boarded,"actual state inspection without unboarding");
+    g.Act(rear,"Unboard");Need(!rear.state.boarded&&g.MercyRearExitChoice(rear)&&g.bag.Count(Item.Wood)==plank,
+       "explicit ordinary unboard returns plank, no automatic opening");
+    g.Act(rear,"Open");Need(rear.state.open&&!g.MercyRearExitChoice(rear),"explicit open remains legal");
+    g.Act(rear,"Close");Need(rear.Solid&&g.MercyRearExitChoice(rear),"real closure restores local risk choice");
+    float sx=p.x,sz=p.z,hp=p.hp;int beds=g.BedsUsed(g.Base(h.id),true);
+    for(int i=0;i<200;i++)
+    {
+      float a=p.x,b=p.z;g.Step(0,0,false,false,false,.05f);
+      Need(p.Gap(a,b)<.35f&&h.Contains(p.x,p.z)&&h.Room(p.x,p.z)>0,"bounded physical movement in same rear room");
+      if(p.activity=="Waiting away from the rear exit")break;
+    }
+    Need(p.Gap(sx,sz)>.70f&&p.Gap(rear.X,rear.Z)>=3.6f&&p.hp==hp&&p.EscortScouting&&
+       g.BedsUsed(g.Base(h.id),true)==beds&&!p.joined&&g.lastShiftOutcome==0&&d.Solid&&rear.Solid,
+       "patient moved away physically, reservation/safety and outcome unchanged");
   }
   public static Expedition FailedEscort()
   {
@@ -677,6 +752,6 @@ namespace Greywood
     At(g,p.x+.8f,p.z);Need(g.bag.Add(Item.Kit),"ordinary pack kit");int before=g.bag.Count(Item.Kit);
     Need(g.TreatMedicalAppeal(Item.Kit).Contains(p.Name)&&g.bag.Count(Item.Kit)==before-1&&!g.LastShiftReserveUsed,"retained supplies preserve ordinary paid care");
   }
-  public static void Run(){AdmissionsCirculation();AdmissionsCabinetStockCycle();HeldWardChoiceSuggestion();LocalAdmissions();RearWardIntake();BreachChoice();EscortFieldCare();ScoutEscort();ScoutCover();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();HeldMercyDestinationChange();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
+  public static void Run(){AdmissionsCirculation();AdmissionsCabinetStockCycle();HeldWardChoiceSuggestion();LocalAdmissions();RearWardIntake();BreachChoice();FiniteMercyLampSalvage();EscortFieldCare();ScoutEscort();ScoutCover();RearScoutStandOff();FailedEscort();TriageDivider();WardRouteGuidance();WardPreparationBudget();WardServiceSteps();Manual();Powered();Evacuated(false);Evacuated(true);Ward();Ward(true);ExplicitEscortDestination();HeldMercyDestinationChange();WardPlanActuallyEvacuates();ReserveCare(false);ReserveCare(true);ReserveRetained();Console.WriteLine("Mercy Last Shift: actual discovery, powered/manual alternative, paid timed cancel/complete, real escort arrival and two outcomes, atomic finite reservation and later one-time paid reserve use at both settlements, retained and stale/remote/safety guards passed");}
  }
 }
