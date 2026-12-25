@@ -219,10 +219,25 @@ namespace Greywood
                 if(Button(x,578,431,"Open county map")){Show(ScreenMode.Map);pan=new Vector2(-c.X,c.Z)*chartScale;}
             }
             x+=497;
+            if(game.LastShiftShowWardSupplyOverview)
+            {
+                var need=game.LastShiftPreparation;
+                Text(x,211,463,"MERCY WARD SUPPLIES",19,Gold);
+                Text(x,246,454,"Remaining after pack and Mercy locker stock",16,Green,30);
+                string build=Tr("Missing build")+": "+Tr("Plank")+" "+need.plank+" • "+Tr("Scrap")+" "+need.scrap+" • "+Tr("Fuel")+" "+need.fuel;
+                string batch=Tr("Missing batch")+": "+Tr("Cloth")+" "+need.cloth+" • "+Tr("Herbs")+" "+need.herbs+" • "+Tr("Water")+" "+need.water+" L";
+                Text(x,281,454,build,16,need.plank+need.scrap+need.fuel>0?Gold:Green,30,localize:false);
+                Text(x,315,454,batch,16,need.cloth+need.herbs+need.water>0?Gold:Green,30,localize:false);
+                int missing=game.LastShiftMissingSupplyWeight,free=game.LastShiftFreePackWeight;
+                Text(x,352,454,Tr("Missing weight")+" "+missing+" kg   /   "+Tr("Free pack weight")+" "+free+" kg",16,missing>free?Gold:Green,43,localize:false);
+                Text(x,397,454,missing>free?"Stage several loads in the Mercy locker.":"Weight alone does not guarantee free pack slots.",16,Ivory,48);
+            }
+            else {
             Text(x,211,463,"FIELD SUPPLIES",19,Gold);
             if(c!=game.camp)Text(x,257,454,"Bring supplies in your pack. Store them indoors or build a chest for yard access. Collect rain or dig a well for water.",18,Ivory,97);
             else Text(x,257,454,"Leave by the east door. Follow the south wall to the pump and timber box. Walk west around the house to reach the yard.",18,Ivory,97);
             if(c==game.camp)Text(x,371,448,"Mill • timber north     /     Greenhouse • seeds south\nFire station • parts southeast     /     Relay • west",16,Green,68);
+            }
             int index=game.CacheNear();
             var lost=game.LostCargoNear();
             if(lost!=null && Button(x,459,465,"Recover "+lost.Name+"'s cargo",true,54))response=game.RecoverCrewCargo();

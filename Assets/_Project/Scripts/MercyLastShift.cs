@@ -205,6 +205,11 @@ namespace Greywood
         // settlement stores, never the player's distant Greywood locker.
         // Materials already committed to placed facilities aren't charged again.
         public bool LastShiftShowPreparation=>LastShiftActive&&lastShiftPlan!=0&&LastShiftActualWard&&LastShiftEmily?.escort!=true&&mercyClinicBatches==0;
+        // The local overview helps stage one real expedition load at a time.
+        // Never show a Mercy supply board inside another settlement or after
+        // the real rescue has switched away from ward recovery.
+        public bool LastShiftShowWardSupplyOverview=>LastShiftShowPreparation&&Current.id==Parcel.Mercy&&Current.claimed&&AtCamp;
+        public int LastShiftFreePackWeight=>Math.Max(0,bag.limit-bag.Load);
         public (int plank,int scrap,int fuel,int cloth,int herbs,int water) LastShiftPreparation
         {
             get

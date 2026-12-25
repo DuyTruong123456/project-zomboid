@@ -374,6 +374,9 @@ namespace Greywood
     var p=g.camp.people[2];p.joined=true;p.homeId=h.id;p.escort=false; // controlled settled actor fixture
     Need(g.LastShiftObjective=="Install the medical workbench at an aid station","actual existing clinical blocker after settlement");
     var b=g.Base(h.id);
+    Need(g.LastShiftShowWardSupplyOverview&&g.LastShiftFreePackWeight==Math.Max(0,g.bag.limit-g.bag.Load),"local claimed Mercy overview shares real supply and pack budget");
+    int overviewCamp=g.selectedCamp;g.selectedCamp=0;
+    Need(!g.LastShiftShowWardSupplyOverview,"overview hidden at unrelated settlement");g.selectedCamp=overviewCamp;
     Need(g.LastShiftMissingSupplyWeight>Math.Max(0,g.bag.limit-g.bag.Load)&&g.LastShiftInstruction.StartsWith("The missing supplies will not all fit"),"actual mixed load requires staged supply trips");
     Need(b.stores.Add(Item.Wood,3)&&b.stores.Add(Item.Parts,3),"controlled local staged supplies");
     int load=g.bag.Load,stored=b.stores.Load;

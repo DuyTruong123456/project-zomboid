@@ -189,6 +189,19 @@ namespace Greywood {
      rearIntake.lastShiftOutcome==0&&!rearIntake.LastShiftCanFile&&rd.Solid,"actual local rear action reuses existing arrival without bonus or premature service");
    yield return Shot("MercyRearIntakeArrivedVI");
    prefs.vi=false;yield return Shot("MercyRearIntakeArrivedEN");prefs.vi=intakeLanguage;
+   // Real post-intake supply overview. This controlled fixture stages only
+   // its own test stock; screenshots retain the exact ordinary UI state.
+   section=0;yield return null;
+   Need(rearIntake.LastShiftShowWardSupplyOverview,"local claimed ward supplies visible after intake");
+   int missingBefore=rearIntake.LastShiftMissingSupplyWeight,packBeforeBoard=rearIntake.bag.Load;
+   var boardStore=rearIntake.Base(Parcel.Mercy).stores;
+   int oldStore=boardStore.Load;var oldBoardStock=boardStore.Copy();
+   prefs.vi=false;yield return Shot("MercySupplyOverviewMissingEN");prefs.vi=true;yield return Shot("MercySupplyOverviewMissingVI");
+   Need(boardStore.Add(Item.Wood)&&boardStore.Add(Item.Parts),"controlled finite locker staging");
+   Need(rearIntake.LastShiftMissingSupplyWeight<missingBefore&&rearIntake.bag.Load==packBeforeBoard,"supply board reflects real staged stock without charging");
+   prefs.vi=false;yield return Shot("MercySupplyOverviewStagedEN");prefs.vi=true;yield return Shot("MercySupplyOverviewStagedVI");
+   boardStore.Apply(oldBoardStock);Need(boardStore.Load==oldStore&&rearIntake.LastShiftMissingSupplyWeight==missingBefore,"restore exact test locker stock");
+   prefs.vi=intakeLanguage;
    // Controlled native presentation of the real two-shelter choice. Use
    // ordinary E, actual local/paid model handlers and UI-only preview. No
    // claim of a complete natural expedition or simulated mouse click.
