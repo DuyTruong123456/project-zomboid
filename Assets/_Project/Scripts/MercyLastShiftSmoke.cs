@@ -415,9 +415,9 @@ namespace Greywood {
    yield return Shot("MercyBreachExplicitOpenVI");
    // Actual held rear patient moves physically while both exits stay closed.
    var rearRun=MercyLastShiftChecks.RearScoutStandOffFixture();
-   var rearHospital=rearRun.ByKey(Parcel.Mercy);var rearPatient=rearRun.camp.people[2];var rearWindow=rearHospital.Find(Fixture.Window);
+   var rearHospital=rearRun.ByKey(Parcel.Mercy);var riskRearPatient=rearRun.camp.people[2];var rearWindow=rearHospital.Find(Fixture.Window);
    rearRun.bag.Add(Item.Wood);rearRun.Act(rearWindow,"Board");Need(rearWindow.state.boarded,"native controlled finite board");
-   float rearStartX=rearPatient.x,rearStartZ=rearPatient.z;Enter(rearRun);zoom=5.5f;yield return null;
+   float rearStartX=riskRearPatient.x,rearStartZ=riskRearPatient.z;Enter(rearRun);zoom=5.5f;yield return null;
    Need(rearRun.MercyRearExitChoice(rearWindow),"actual rear patient and local window risk");
    if(!context)yield return Tap(Key.Q);
    for(int i=0;i<choices.Count+1&&focus!=rearWindow;i++)yield return Tap(Key.Q);
@@ -430,8 +430,8 @@ namespace Greywood {
    yield return Tap(Key.E);Need(context&&rearWindow.Solid,"actual E does not open protected rear window");
    prefs.vi=false;yield return Shot("MercyRearWindowClosedRiskEN");prefs.vi=true;yield return Shot("MercyRearWindowClosedRiskVI");
    context=false;float retreatUntil=Time.realtimeSinceStartup+12;
-   while(rearPatient.Gap(rearWindow.X,rearWindow.Z)<3.6f&&Time.realtimeSinceStartup<retreatUntil)yield return null;
-   Need(rearPatient.Gap(rearStartX,rearStartZ)>.7f&&rearPatient.Gap(rearWindow.X,rearWindow.Z)>=3.6f&&rearPatient.EscortScouting&&rearWindow.Solid,
+   while(riskRearPatient.Gap(rearWindow.X,rearWindow.Z)<3.6f&&Time.realtimeSinceStartup<retreatUntil)yield return null;
+   Need(riskRearPatient.Gap(rearStartX,rearStartZ)>.7f&&riskRearPatient.Gap(rearWindow.X,rearWindow.Z)>=3.6f&&riskRearPatient.EscortScouting&&rearWindow.Solid,
       "native actual patient moved away while rear closed, no auto intake");
    prefs.vi=false;yield return Shot("MercyRearPatientStandOffEN");prefs.vi=true;yield return Shot("MercyRearPatientStandOffVI");
    ActOn(rearWindow,"Open");yield return null;Need(rearWindow.state.open&&!rearWindow.Solid,"explicit rear open remains ordinary legal action");
